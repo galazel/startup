@@ -69,6 +69,24 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px">
 <sc-for list="{{ fileRows }}" as="f" hint-placeholder-count="5"><label style="{{ f.style }}"><input type="{{ inputType }}" name="ws-files" checked="{{ f.on }}" onChange="{{ f.toggle }}" style="width: 18px; height: 18px; accent-color: #3B3FD8"><span style="flex: 1; font-size: 13px; font-weight: 600; line-height: 1.3">{{ f.name }}</span><sc-if value="{{ f.isNew }}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: #FFF4D1; color: #6B4A00">NEW</span></sc-if></label></sc-for>
 </div></div>
+<sc-if value="{{ isCourse }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #5A6280">Details</span>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Course name<input type="text" value="{{ courseName }}" onChange="{{ onCourseName }}" placeholder="e.g. UPCAT Geometry Crash Course" style="height: 44px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 12px; font: inherit; font-weight: 600; color: #10162F"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Description<textarea rows="3" value="{{ courseDesc }}" onChange="{{ onCourseDesc }}" placeholder="What should this course cover, and for which exam? The AI uses this to plan the lessons." style="border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 10px 12px; font: inherit; font-weight: 500; color: #10162F; resize: vertical"></textarea></label>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #5A6280">How big should it be?</span>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Lessons<select value="{{ lessons }}" onChange="{{ onLessons }}" style="height: 44px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 10px; font: inherit; font-weight: 600; color: #10162F; background: #FFFFFF"><option value="5">5 lessons</option><option value="10">10 lessons</option><option value="20">20 lessons</option></select><span style="font-size: 12px; font-weight: 500; color: #4A5270">Grouped into units by topic.</span></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Practice questions<select value="{{ bank }}" onChange="{{ onBank }}" style="height: 44px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 10px; font: inherit; font-weight: 600; color: #10162F; background: #FFFFFF"><option value="50">50 questions</option><option value="100">100 questions</option><option value="200">200 questions</option></select><span style="font-size: 12px; font-weight: 500; color: #4A5270">Used for quizzes and a diagnostic.</span></label>
+</div></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #5A6280">How should this run?</span>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+<sc-for list="{{ modes }}" as="m" hint-placeholder-count="2"><button type="button" onClick="{{ m.pick }}" style="{{ m.style }}"><span style="font-weight: 800; font-size: 14px">{{ m.t }}</span><span style="font-size: 12px; color: #4A5270; line-height: 1.4">{{ m.d }}</span></button></sc-for>
+</div></div>
+<div style="background: #F5F7FB; border-radius: 14px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px"><span>Estimate: <b>{{ estCredits }} credits</b> · about {{ estMins }} min</span><span style="color: #4A5270">You have 146 credits</span></div>
+</div>
+</sc-if>
 <sc-if value="{{ hasSettings }}" hint-placeholder-val="{{ true }}">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px">
 <sc-for list="{{ cur.settings }}" as="s" hint-placeholder-count="3"><label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">{{ s.label }}<select style="height: 44px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 10px; font: inherit; font-weight: 600; color: #10162F; background: #FFFFFF"><sc-for list="{{ s.opts }}" as="o" hint-placeholder-count="3"><option>{{ o }}</option></sc-for></select></label></sc-for>
@@ -89,12 +107,12 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { tool: null, picked: { 0: true }, uploaded: false }; }
+constructor(props) { super(props); this.state = { tool: null, picked: { 0: true }, uploaded: false, courseName: '', courseDesc: '', lessons: '10', bank: '100', mode: 'auto' }; }
 renderVals() {
 const T = [
 { id: 'flash', label: 'Flashcards', bg: '#FFC93C', fg: '#10162F', d: 'M7 4h12v14H7zM4 7v13h12', desc: 'Turn key terms in your files into a deck.', href: 'Flashcards.dc.html', cta: 'Create flashcards', settings: [{ label: 'Number of cards', opts: ['20', '40', '60'] }, { label: 'Card style', opts: ['Term → definition', 'Question → answer'] }] },
 { id: 'quiz', label: 'Quiz', bg: '#3B3FD8', fg: '#FFFFFF', d: 'M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15M12 19h.01', desc: 'Practice questions with instant feedback.', href: 'Quiz.dc.html', cta: 'Create quiz', settings: [{ label: 'Items', opts: ['10', '20', '30'] }, { label: 'Question type', opts: ['Multiple choice', 'True or false', 'Mixed'] }, { label: 'Difficulty', opts: ['Mixed', 'Easy', 'Exam-level'] }] },
-{ id: 'course', label: 'Course', bg: '#7FD8C4', fg: '#10162F', d: 'M4 6h16M4 12h10M4 18h7', desc: 'Lessons in order, built from your files.', href: 'CollegePrep.dc.html', cta: 'Create course', settings: [{ label: 'Lessons', opts: ['Auto', '5', '10'] }, { label: 'Include quizzes', opts: ['After each lesson', 'At the end', 'None'] }] },
+{ id: 'course', label: 'Course', bg: '#7FD8C4', fg: '#10162F', d: 'M4 6h16M4 12h10M4 18h7', desc: 'Lessons in order, built from your files.', href: 'CollegePrep.dc.html', cta: 'Create course', settings: [] },
 { id: 'mock', label: 'Mock exam', bg: '#FF8A5B', fg: '#10162F', d: 'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2 2M10 2h4', desc: 'A timed practice test from your files.', href: 'MockSetup.dc.html', cta: 'Create mock exam', settings: [{ label: 'Items', opts: ['30', '50', '100'] }, { label: 'Duration', opts: ['45 min', '1 hour', '2 hours', 'Untimed'] }, { label: 'Difficulty', opts: ['Mixed', 'Easy', 'Exam-level'] }] },
 { id: 'game', label: 'Games', bg: '#8E91FF', fg: '#10162F', d: 'M6 8h12a3 3 0 0 1 3 3v3a3 3 0 0 1-5 2l-1-1H9l-1 1a3 3 0 0 1-5-2v-3a3 3 0 0 1 3-3zM8 11v3M6.5 12.5h3M16 12h.01M18 13h.01', desc: 'Learn a topic by playing.', href: 'Game.dc.html', cta: 'Create game', settings: [{ label: 'Game', opts: ['Match Rush', 'Speed quiz', 'Word hunt'] }, { label: 'Rounds', opts: ['5', '10', '15'] }] },
 { id: 'study', label: 'Study Mode', bg: '#10162F', fg: '#FFC93C', d: 'M3 5h8v14H3zM13 5h8v9h-5l-3 3z', desc: 'Open one file beside the AI Tutor.', href: 'StudyMode.dc.html', cta: 'Open Study Mode', single: true, settings: [] }
@@ -108,11 +126,21 @@ const files = [['UPCAT Reading Reviewer.pdf', 'PDF', '42 pages', '#FFEDDF'], ['A
 const list = this.state.uploaded ? [['Geometry Practice Set.pdf', 'PDF', '14 pages', '#FFEDDF', 'new']].concat(files) : files;
 const single = !!cur.single;
 const fileRows = list.map((f, i) => { const key = f[4] === 'new' ? 'new' : (this.state.uploaded ? i - 1 : i); const on = !!this.state.picked[key];
-return { name: f[0], isNew: f[4] === 'new', on,
+return {  name: f[0], isNew: f[4] === 'new', on,
 toggle: () => this.setState({ picked: single ? { [key]: true } : { ...this.state.picked, [key]: !this.state.picked[key] } }),
 style: 'display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; cursor: pointer; ' + (on ? 'background: #ECEDFF; border: 1.5px solid #3B3FD8;' : 'background: #FFFFFF; border: 1.5px solid #E3E7F0;') }; });
 const pickedCount = fileRows.filter(f => f.on).length;
-return {
+const cst = this.state;
+const courseVals = { isCourse: cst.tool === 'course',
+courseName: cst.courseName, onCourseName: (e) => this.setState({ courseName: e.target.value }),
+courseDesc: cst.courseDesc, onCourseDesc: (e) => this.setState({ courseDesc: e.target.value }),
+lessons: cst.lessons, onLessons: (e) => this.setState({ lessons: e.target.value }),
+bank: cst.bank, onBank: (e) => this.setState({ bank: e.target.value }),
+estCredits: Math.round(Number(cst.lessons) * 3 + Number(cst.bank) * 0.1),
+estMins: Math.max(2, Math.round(Number(cst.lessons) * 0.5 + Number(cst.bank) / 50)),
+modes: [['auto', 'Build it all', 'Rebyu writes every lesson and question, then tells you when it is ready.'], ['review', 'Let me review', 'Pause after the outline so you can edit it before lessons are written.']].map(([id, t, d]) => ({ t, d, pick: () => this.setState({ mode: id }),
+style: 'text-align: left; display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 14px; font: inherit; color: #10162F; cursor: pointer; ' + (cst.mode === id ? 'background: #ECEDFF; border: 2px solid #3B3FD8;' : 'background: #FFFFFF; border: 2px solid #E3E7F0;') })) };
+return { ...courseVals, 
 tools, toolTabs, cur, modal: curId !== null, close: () => this.setState({ tool: null }),
 addUpload: () => this.setState({ uploaded: true, picked: single ? { new: true } : { ...this.state.picked, new: true } }),
 fileRows, pickedCount, inputType: single ? 'radio' : 'checkbox', singleNote: single ? ' (one file)' : '',

@@ -34,7 +34,7 @@
 
   const SVG_NS = "http://www.w3.org/2000/svg";
   const HOLE = /\{\{\s*([\s\S]+?)\s*\}\}/g;
-  const ONLY_HOLE = /^\s*\{\{\s*([\s\S]+?)\s*\}\}\s*$/;
+  const ONLY_HOLE = /^\s*\{\{\s*((?:(?!\}\})[\s\S])+?)\s*\}\}\s*$/;
   const BOOL_PROPS = new Set(["checked", "disabled", "selected", "readonly", "required", "open", "hidden", "multiple"]);
   const exprCache = new Map();
   const components = new Map(); // name -> {template, Cls, defaults, styles}

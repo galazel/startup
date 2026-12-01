@@ -45,12 +45,14 @@ Open them as a visual and behavioral reference — they are NOT production code
 
 ### Learner
 
-- `Dashboard.dc.html` — Dashboard (matches the capstone MVP bento: today's plan + this week, daily streak, exam readiness gauge, exam countdown, up next, study this first, study notes, score across retakes, mastery by topic, assessment history; exam selector, Customize layout, Export)
+- `Dashboard.dc.html` — Dashboard (matches the capstone MVP bento: today's plan + this week, daily streak, exam readiness gauge, exam countdown, up next, study this first, study notes, score across retakes, mastery by topic, assessment history; exam selector with "+ Add an exam to monitor" (exam picker, target date, start with diagnostic), Customize layout, Export)
 - `AIUsage.dc.html` — Learner AI usage (NEW: credits left, use by feature, cost per action, usage history, Pro upsell)
 - `Rewards.dc.html` — Rewards (NEW: level & XP, coins → AI credits, badges, weekly leaderboard, weekly challenge)
 - `Diagnostic.dc.html` — Diagnostic test (NEW: before/after views; not in the sidebar, linked from the plan builder and the dashboard)
 - `CollegePrep.dc.html` — College Prep
-- `Workspace.dc.html` — Workspace
+- `Subject.dc.html` — College Prep subject, like the capstone certification pages (NEW). Three states with a preview switcher: Not enrolled (learning process, course content, requirements, enroll card) → Enrolled (diagnostic gate, path locked) → Learning path (units with mastery, lessons, adaptive unit quizzes, up next, assessments). Opened from each College Prep card (`?s=<subject>`)
+- `Lesson.dc.html` — Lesson page (NEW): course outline, lesson content with figure / worked example / quick check / key points, mark complete (+XP), and the AI Tutor panel with practice widgets saved to the Library
+- `Workspace.dc.html` — Workspace (Course tool now follows the capstone Generate Certification form: Details — course name and description; How big should it be? — lessons and practice questions; How should this run? — build it all or review the outline first; credit and time estimate)
 - `StudyMode.dc.html` — Study Mode
 - `Flashcards.dc.html` — Flashcards
 - `Quiz.dc.html` — Quiz

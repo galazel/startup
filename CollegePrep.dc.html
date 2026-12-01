@@ -31,7 +31,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div style="display: flex; justify-content: space-between; align-items: center"><h3 style="margin: 0; font-size: 18px">{{ s.name }}</h3><sc-if value="{{ s.locked }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #F0F2F7; color: #4A5270">Locked</span></sc-if></div>
 <span style="font-size: 13px; color: #4A5270">{{ s.lessons }} lessons · {{ s.sets }} practice sets</span>
 <div style="height: 8px; border-radius: 99px; background: #F0F2F7"><div style="height: 8px; border-radius: 99px; background: #3B3FD8; width: {{ s.pct }}%"></div></div>
-<a href="StudyMode.dc.html" style="text-align: center; padding: 11px; border-radius: 12px; background: #ECEDFF; color: #3B3FD8; font-weight: 700; font-size: 14px; text-decoration: none">{{ s.cta }}</a>
+<a href="Subject.dc.html?s={{ s.name }}" style="text-align: center; padding: 11px; border-radius: 12px; background: #ECEDFF; color: #3B3FD8; font-weight: 700; font-size: 14px; text-decoration: none">{{ s.cta }}</a>
 </article>
 </sc-for>
 </div>
