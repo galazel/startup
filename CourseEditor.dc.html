@@ -95,46 +95,45 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <!-- QUESTION BANK -->
 <sc-if value="{{ isBank }}" hint-placeholder-val="{{ false }}">
 <section style="{{ card }}">
-<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 18px">Question bank · {{ bankCount }} questions</h2><span style="font-size: 13px; color: #4A5270">Every lesson needs at least one question</span></div>
-<div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px">
-<sc-for list="{{ bankModes }}" as="b" hint-placeholder-count="3"><button type="button" onClick="{{ b.pick }}" style="{{ b.style }}"><span style="font-size: 22px">{{ b.icon }}</span><b>{{ b.t }}</b><span style="font-size: 12px; color: #4A5270; line-height: 1.4">{{ b.d }}</span></button></sc-for>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap"><div><h2 style="margin: 0; font-size: 18px">Question bank · 214 questions</h2><span style="font-size: 13px; color: #4A5270">Every lesson needs at least one question. Assessments draw from here.</span></div>
+<div style="display: flex; gap: 8px"><a href="QuestionImport.dc.html" style="{{ ghost }} text-decoration: none">⇪ Upload PDF</a><a href="QuestionBank.dc.html" style="{{ primary }} text-decoration: none">Open question bank</a></div></div>
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px">
+<a href="QuestionBank.dc.html" style="text-decoration: none; color: #10162F; border: 1px solid #E3E7F0; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 20px">◧</span><b>Question Builder</b><span style="font-size: 12px; color: #4A5270">Add multiple choice, short answer, problem solving and 5 more types.</span></a>
+<a href="QuestionImport.dc.html" style="text-decoration: none; color: #10162F; border: 1px solid #E3E7F0; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 20px">⇪</span><b>Import questions</b><span style="font-size: 12px; color: #4A5270">Papers and answer keys: upload, scan &amp; tag, review &amp; save.</span></a>
+<a href="QuestionBank.dc.html" style="text-decoration: none; color: #10162F; border: 1px solid #E3E7F0; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 20px">☰</span><b>All Questions</b><span style="font-size: 12px; color: #4A5270">Search, filter by lesson, type and source, and edit.</span></a>
 </div>
-<sc-if value="{{ bmManual }}" hint-placeholder-val="{{ true }}">
-<div style="background: #F5F7FB; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
-<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px"><label style="{{ lbl }}">Type<select style="{{ field }}"><option>Multiple choice</option><option>Multiple answer</option><option>Short answer</option><option>Problem solving</option><option>Descriptive</option></select></label><label style="{{ lbl }}">Lesson<select style="{{ field }}"><option>Fractions &amp; decimals</option><option>Linear equations</option><option>Circles &amp; arcs</option></select></label><label style="{{ lbl }}">Difficulty<select style="{{ field }}"><option>Medium</option><option>Easy</option><option>Hard</option></select></label></div>
-<label style="{{ lbl }}">Question<textarea rows="2" placeholder="Write the question…" style="{{ field }} height: auto; padding: 10px 12px"></textarea></label>
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px"><sc-for list="{{ choices }}" as="c" hint-placeholder-count="4"><label style="display: flex; gap: 8px; align-items: center; padding: 8px 10px; border-radius: 10px; background: #FFFFFF; border: 1px solid #E3E7F0; font-size: 14px"><input type="radio" name="key" checked="{{ c.on }}" style="accent-color: #0F6B5A">{{ c.l }}. <input type="text" placeholder="Choice" style="flex: 1; border: 0; outline: 0; font: inherit"></label></sc-for></div>
-<label style="{{ lbl }}">Explanation · why the right answer is right<textarea rows="2" style="{{ field }} height: auto; padding: 10px 12px"></textarea></label>
-<label style="{{ lbl }}">Common mistake · why the wrong answers are wrong<textarea rows="2" style="{{ field }} height: auto; padding: 10px 12px"></textarea></label>
-<button type="button" style="align-self: flex-start; {{ primary }}">Add to bank</button>
-</div>
-</sc-if>
-<sc-if value="{{ bmImport }}" hint-placeholder-val="{{ false }}">
-<div style="background: #FFF4D1; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
-<div style="border: 1.5px dashed #C89A00; border-radius: 14px; padding: 18px; text-align: center; background: #FFFFFF"><b>Drop past papers or reviewers (PDF, DOCX)</b><div style="font-size: 12px; color: #4A5270">You match each question to a lesson and set its difficulty. Questions already in the bank are skipped.</div></div>
-<div style="display: flex; flex-direction: column; gap: 6px; font-size: 13px"><sc-for list="{{ importSteps }}" as="s" hint-placeholder-count="4"><div style="display: flex; gap: 8px"><span>{{ s.icon }}</span><span style="flex: 1">{{ s.t }}</span><span style="color: #4A5270">{{ s.n }}</span></div></sc-for></div>
-<button type="button" style="align-self: flex-start; {{ primary }}">Review imported questions · 38</button>
-</div>
-</sc-if>
-<div style="display: flex; gap: 8px; flex-wrap: wrap"><input type="search" placeholder="Search questions" style="{{ field }} flex: 1; min-width: 200px"><select style="{{ field }} width: auto"><option>All lessons</option></select><select style="{{ field }} width: auto"><option>All sources</option><option>Manual</option><option>Imported</option></select></div>
-<sc-for list="{{ questions }}" as="q" hint-placeholder-count="4"><div style="display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 12px; border: 1px solid #EEF0F5"><span style="flex: 1; font-size: 14px; font-weight: 600">{{ q.t }}</span><span style="font-size: 11px; color: #4A5270">{{ q.lesson }}</span><span style="{{ q.srcStyle }}">{{ q.src }}</span><span style="font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #F0F2F7">{{ q.type }}</span><a href="#" style="font-size: 12px; font-weight: 700">Edit</a></div></sc-for>
+<b style="font-size: 14px">Lessons without questions</b>
+<sc-for list="{{ emptyLessons }}" as="e" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 12px; background: #FFEDDF; font-size: 13px"><span><b>{{ e.t }}</b> · {{ e.path }}</span><a href="QuestionBank.dc.html" style="font-weight: 700">Add questions</a></div></sc-for>
 </section>
 </sc-if>
 
-<!-- ASSESSMENTS -->
+<!-- ASSESSMENTS: one required assessment per lesson, middle category and major category -->
 <sc-if value="{{ isAsmt }}" hint-placeholder-val="{{ false }}">
-<section style="{{ card }}">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap"><h2 style="margin: 0; font-size: 18px">Assessments</h2><div style="display: flex; gap: 8px"><button type="button" style="{{ ghost }}">+ Build manually</button><button type="button" style="{{ ghost }}">Pick from the question bank</button></div></div>
-<sc-for list="{{ assessments }}" as="a" hint-placeholder-count="4">
-<div style="display: flex; gap: 14px; align-items: center; padding: 14px; border-radius: 14px; border: 1px solid #E3E7F0; flex-wrap: wrap">
-<span style="font-size: 22px">{{ a.icon }}</span>
-<div style="flex: 1; min-width: 220px"><b>{{ a.t }}</b><div style="font-size: 12px; color: #4A5270">{{ a.d }}</div></div>
-<span style="font-size: 12px; color: #4A5270">{{ a.meta }}</span>
-<span style="{{ a.statusStyle }}">{{ a.status }}</span>
-<a href="InstAssessments.dc.html" style="font-size: 13px; font-weight: 700">Edit</a>
+<section style="{{ card }} gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap"><div><h2 style="margin: 0; font-size: 18px">Assessments</h2><span style="font-size: 13px; color: #4A5270">Every lesson, module and major category in the curriculum needs its own assessment before you can publish.</span></div>
+<span style="{{ reqChip }}">{{ builtCount }} of {{ reqCount }} required built</span></div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+<sc-for list="{{ courseLevel }}" as="a" hint-placeholder-count="2"><div style="border: 1px solid #E3E7F0; border-radius: 14px; padding: 12px 14px; display: flex; gap: 10px; align-items: center"><span style="font-size: 20px">{{ a.icon }}</span><div style="flex: 1"><div style="display: flex; gap: 6px; align-items: center"><b>{{ a.t }}</b><span style="{{ reqTag }}">REQUIRED</span></div><div style="font-size: 12px; color: #4A5270">{{ a.d }}</div></div><span style="{{ a.statusStyle }}">{{ a.status }}</span><button type="button" onClick="{{ a.build }}" style="{{ a.btnStyle }}">{{ a.btn }}</button></div></sc-for>
+</div>
+
+<sc-for list="{{ asmtTree }}" as="mj" hint-placeholder-count="2">
+<div style="border: 1px solid #E3E7F0; border-radius: 16px; overflow: hidden">
+<div style="display: flex; gap: 10px; align-items: center; padding: 12px 14px; background: #F5F7FB">
+<div style="flex: 1"><span style="font-size: 11px; font-weight: 800; color: #3B3FD8">MAJOR CATEGORY {{ mj.n }}</span><div style="font-weight: 800">{{ mj.title }} exam <span style="{{ reqTag }}">REQUIRED</span></div><div style="font-size: 12px; color: #4A5270">Adaptive · served from every question under this major category</div></div>
+<span style="{{ mj.statusStyle }}">{{ mj.status }}</span><button type="button" onClick="{{ mj.build }}" style="{{ mj.btnStyle }}">{{ mj.btn }}</button>
+</div>
+<div style="padding: 10px 14px 14px; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ mj.middles }}" as="md" hint-placeholder-count="2">
+<div style="border-left: 3px solid #E3E7F0; padding-left: 12px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; gap: 10px; align-items: center"><div style="flex: 1"><b style="font-size: 14px">{{ md.title }} exam</b> <span style="{{ reqTag }}">REQUIRED</span><div style="font-size: 12px; color: #4A5270">Middle category · {{ md.countLabel }} · adaptive</div></div><span style="{{ md.statusStyle }}">{{ md.status }}</span><button type="button" onClick="{{ md.build }}" style="{{ md.btnStyle }}">{{ md.btn }}</button></div>
+<sc-for list="{{ md.lessons }}" as="l" hint-placeholder-count="2"><div style="display: flex; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px; background: #F9FAFC; font-size: 13px"><span style="flex: 1">📝 {{ l.t }} · lesson quiz <span style="{{ reqTag }}">REQUIRED</span></span><span style="{{ l.statusStyle }}">{{ l.status }}</span><button type="button" onClick="{{ l.build }}" style="{{ l.btnStyle }}">{{ l.btn }}</button></div></sc-for>
+<sc-if value="{{ md.noLessons }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #B4480C">Add lessons to this module first; each one needs a quiz.</span></sc-if>
 </div>
 </sc-for>
-<div style="background: #FFEDDF; border-radius: 14px; padding: 12px 14px; font-size: 13px"><b>Specialization exam can’t be published yet:</b> the question bank is too small for an adaptive exam (needs 45, has 28). Add questions in the Question bank tab.</div>
+</div>
+</div>
+</sc-for>
 </section>
 </sc-if>
 
@@ -219,6 +218,28 @@ remove: () => this.setState({ removed: { ...(this.state.removed || {}), ['M' + i
 addMiddle: () => this.setState({ addedMiddles: { ...(this.state.addedMiddles || {}), [i]: ((this.state.addedMiddles || {})[i] || []).concat(['New module']) } }) };
 });
 const everyModuleHasLesson = majors.every(m => m.middles.every(md => md.lessons.length > 0));
+
+// Required assessments mirror the curriculum: course (diagnostic, mock) → major exam → middle exam → lesson quiz
+const builtSet = st.built || { 'course:diag': false, 'course:mock': false, 'M0': true, 'M0-0': true, 'L0-0-0': true, 'L0-0-1': true, 'L0-0-2': true, 'M0-1': true, 'L0-1-0': true, 'L0-1-1': true, 'L1-0-0': true, 'L1-0-1': true };
+const statusOf = (key) => !!builtSet[key];
+const mkBuild = (key) => () => this.setState({ built: { ...(this.state.built || builtSet), [key]: true } });
+const chip = (ok) => 'font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; white-space: nowrap; ' + (ok ? 'background: #DDF5EF; color: #0F6B5A;' : 'background: #FFEDDF; color: #B4480C;');
+const btn = (ok) => 'padding: 6px 12px; border-radius: 9px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; ' + (ok ? 'background: #FFFFFF; border: 1px solid #C4CAD9; color: #10162F;' : 'background: #3B3FD8; border: 1px solid #3B3FD8; color: #FFFFFF;');
+const node = (key, extra) => { const ok = statusOf(key); return { ...extra, status: ok ? 'Built' : 'Missing', statusStyle: chip(ok), btn: ok ? 'Edit' : 'Build', btnStyle: btn(ok), build: mkBuild(key), ok }; };
+let reqCount = 0, builtCount = 0;
+const count = (n) => { reqCount += 1; if (n.ok) builtCount += 1; return n; };
+const courseLevel = [count(node('course:diag', { icon: '🎯', t: 'Diagnostic', d: 'Fixed paper · one question per lesson' })), count(node('course:mock', { icon: '⏱', t: 'Mock board exam', d: 'Fixed paper in the real LET format' }))];
+const asmtTree = tree.map((mj, i) => ({ mj, i })).filter(({ i }) => !removed['M' + i]).map(({ mj, i }, mi) => {
+const mids = mj.middles.concat((addedM[i] || []).map(t => ({ title: t, lessons: [] })));
+const middles = mids.map((md, j) => ({ md, j })).filter(({ j }) => !removed['M' + i + '-' + j]).map(({ md, j }) => {
+const key = i + '-' + j;
+const ls = md.lessons.concat((addedL[key] || []).map(t => [t, 'empty']));
+const lessons = ls.map((l, k) => ({ l, k })).filter(({ k }) => !removed['L' + key + '-' + k]).map(({ l, k }) => count(node('L' + key + '-' + k, { t: l[0] })));
+return count(node('M' + key, { title: md.title, count: lessons.length, countLabel: lessons.length + (lessons.length === 1 ? ' lesson' : ' lessons'), lessons, noLessons: lessons.length === 0 }));
+});
+return count(node('M' + i, { n: mi + 1, title: mj.title, middles }));
+});
+const emptyLessons = [{ t: 'Earth and life science', path: 'General Education › Science' }, { t: 'Area and perimeter', path: 'Specialization › Geometry' }];
 const tabDefs = [['curr', 'Curriculum', ''], ['bank', 'Question bank', ''], ['asmt', 'Assessments', '']];
 const tabs = tabDefs.map(([id, label, badge]) => ({ label, badge, cur: st.tab === id ? 'page' : 'false', go: () => this.setState({ tab: id }),
 style: 'flex: 1; padding: 10px 12px; border-radius: 12px; border: 0; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; ' + (st.tab === id ? 'background: #ECEDFF; color: #3B3FD8;' : 'background: transparent; color: #4A5270;') }));
@@ -239,7 +260,7 @@ const assessments = [['📝', 'Lesson quizzes', 'One per lesson · fixed 5–10 
 const S = [['✅', 'Documents & curriculum plan', '2 files read'], ['✅', 'Planning the curriculum', '3 major categories · 8 modules · 17 lessons'], ['⏸', 'Writing a lesson', 'waiting for you · 1 of 5'], ['⏳', 'Building the question bank', 'queued'], ['⏳', 'Tagging lessons & difficulty', 'queued'], ['⏳', 'Building the diagnostic exam', 'queued'], ['⏳', 'Building the mock exam', 'queued']];
 const steps = S.map(([icon, t, note], i) => { const done = !st.waiting && i === 2; return { icon: done ? '✅' : icon, t, note: done ? 'approved · writing the next lesson' : note, bg: (i === 2 && st.waiting) ? '#FFF4D1' : '#F5F7FB' }; });
 const hasDraft = true;
-const checks = [['Program details filled in', 1], ['Every module has at least one lesson', everyModuleHasLesson ? 1 : 0], ['Every lesson has a question in the bank', 0], ['Diagnostic and mock exam built', 0]]
+const checks = [['Program details filled in', 1], ['Every module has at least one lesson', everyModuleHasLesson ? 1 : 0], ['Every lesson has a question in the bank', 0], ['Every required assessment built (' + builtCount + ' of ' + reqCount + ')', builtCount === reqCount ? 1 : 0]]
 .map(([t, ok]) => ({ t, icon: ok ? '✓' : '!', ink: ok ? '#0F6B5A' : '#B4480C', ok }));
 const cantPublish = st.published || checks.some(c => !c.ok);
 const lbl = 'display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700;';
@@ -250,7 +271,7 @@ editing: !!st.edit, editTitle: st.edit || '', closeEdit: () => this.setState({ e
 bankModes, bmManual: st.bm === 'manual', bmAi: st.bm === 'ai', bmImport: st.bm === 'import', bankCount: 214, questions,
 choices: ['A', 'B', 'C', 'D'].map((l, i) => ({ l, on: i === 0 })),
 importSteps: [['✅', 'Reading pages', '12 of 12'], ['✅', 'Checking against the text layer', 'no mismatches'], ['✅', 'Skipping questions already in the bank', '4 skipped'], ['⏳', 'Tagging lesson and difficulty', '38 of 42']].map(([icon, t, n]) => ({ icon, t, n })),
-assessments, steps, waiting: st.waiting, decided: !!st.decision, decision: st.decision,
+courseLevel, asmtTree, reqCount, builtCount, emptyLessons, reqTag: 'font-size: 9px; font-weight: 800; letter-spacing: 0.06em; padding: 2px 6px; border-radius: 6px; background: #FFF4D1; color: #6B4A00; vertical-align: middle;', reqChip: 'font-size: 12px; font-weight: 800; padding: 6px 12px; border-radius: 999px; ' + (builtCount === reqCount ? 'background: #DDF5EF; color: #0F6B5A;' : 'background: #FFEDDF; color: #B4480C;'), steps, waiting: st.waiting, decided: !!st.decision, decision: st.decision,
 feedback: st.feedback, onFeedback: e => this.setState({ feedback: e.target.value }),
 approve: () => this.setState({ waiting: false, decision: 'Approved. Writing “Area and perimeter” next.' }),
 editDraft: () => { location.href = 'LessonEditor.dc.html?l=' + encodeURIComponent('Circles: arcs and inscribed angles'); },

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rebyu — Import questions</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F7FB}
+a{color:#3B3FD8}a:hover{color:#272AA8}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 1080px; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; color: #10162F; background: #F5F7FB">
+
+<header style="display: flex; align-items: center; gap: 16px; padding: 14px 22px; background: #FFFFFF; border-bottom: 1px solid #E3E7F0">
+<a href="QuestionBank.dc.html" style="padding: 8px 12px; border-radius: 10px; border: 1px solid #E3E7F0; text-decoration: none; color: #10162F; font-weight: 700; font-size: 13px">‹ Question bank</a>
+<div><div style="font-size: 12px; color: #4A5270">Question bank</div><div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 18px">LET Secondary Math Major</div></div>
+</header>
+
+<main style="padding: 28px 22px; display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 860px; margin: 0 auto; box-sizing: border-box">
+
+<section style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; overflow: hidden">
+<div style="padding: 22px 24px; display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; align-items: flex-start">
+<div style="max-width: 440px"><h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800">Import questions</h1><p style="margin: 6px 0 0; color: #4A5270; line-height: 1.5">Add papers and their answer keys. One pass on the server scans every page, checks the answers and tags each question — you can leave while it runs, and stop it any time.</p></div>
+<ol aria-label="Import steps" style="list-style: none; margin: 0; padding: 4px; display: flex; border: 1px solid #E3E7F0; border-radius: 14px"><sc-for list="{{ steps }}" as="s" hint-placeholder-count="3"><li style="{{ s.style }}"><span style="{{ s.dot }}">{{ s.mark }}</span>{{ s.label }}</li></sc-for></ol>
+</div>
+<button type="button" onClick="{{ toggleReq }}" aria-expanded="{{ reqOpen }}" style="width: 100%; text-align: left; padding: 12px 24px; border: 0; border-top: 1px solid #EEF0F5; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">{{ reqArrow }} File requirements</button>
+<sc-if value="{{ showReq }}" hint-placeholder-val="{{ false }}"><ul style="margin: 0; padding: 0 24px 18px 44px; font-size: 14px; color: #4A5270; line-height: 1.7"><li>PDF or Word (.docx, .doc). Up to 10 files, 50 MB each.</li><li>Upload the answer key with its paper, or as its own file named like the paper.</li><li>Scanned papers work; text-layer PDFs are read more accurately.</li><li>Only upload papers you may use. Cite the source on imported questions when the licence asks for it.</li></ul></sc-if>
+</section>
+
+<!-- STEP 1: upload -->
+<sc-if value="{{ isUpload }}" hint-placeholder-val="{{ true }}">
+<section style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="border: 1.5px dashed #C4CAD9; border-radius: 16px; padding: 34px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<span style="width: 46px; height: 46px; border-radius: 50%; border: 1px solid #E3E7F0; display: flex; align-items: center; justify-content: center; font-size: 20px">📄</span>
+<b>Drop papers and answer keys here</b>
+<span style="font-size: 13px; color: #4A5270">PDF or Word (.docx, .doc). Up to 10 files, 50 MB each.</span>
+<button type="button" onClick="{{ addFile }}" style="margin-top: 4px; padding: 11px 16px; border-radius: 12px; border: 1px solid #C4CAD9; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">⇪ Select files</button>
+</div>
+<sc-for list="{{ files }}" as="f" hint-placeholder-count="2"><div style="display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: #F5F7FB; font-size: 14px"><span>📄</span><span style="flex: 1; font-weight: 600">{{ f.n }}</span><span style="font-size: 12px; padding: 2px 8px; border-radius: 999px; background: {{ f.bg }}">{{ f.kind }}</span><span style="font-size: 12px; color: #4A5270">{{ f.size }}</span></div></sc-for>
+<sc-if value="{{ hasFiles }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ startScan }}" style="align-self: flex-end; padding: 12px 20px; border-radius: 12px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer">Start import</button></sc-if>
+</section>
+</sc-if>
+
+<!-- STEP 2: scan & tag -->
+<sc-if value="{{ isScan }}" hint-placeholder-val="{{ false }}">
+<section style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center"><b>Scanning 2 files · 12 pages</b><button type="button" onClick="{{ stop }}" style="padding: 8px 12px; border-radius: 10px; border: 1px solid #F2B8A0; background: #FFFFFF; color: #B4480C; font: inherit; font-weight: 700; cursor: pointer">Stop import</button></div>
+<div style="height: 10px; border-radius: 99px; background: #F0F2F7"><div style="height: 10px; width: 78%; border-radius: 99px; background: #3B3FD8"></div></div>
+<sc-for list="{{ scanSteps }}" as="s" hint-placeholder-count="5"><div style="display: flex; gap: 10px; font-size: 14px"><span style="width: 22px">{{ s.icon }}</span><span style="flex: 1">{{ s.t }}</span><span style="color: #4A5270">{{ s.n }}</span></div></sc-for>
+<span style="font-size: 12px; color: #4A5270">You can leave this page. The import keeps running and you’ll get a notification when it’s ready to review.</span>
+<button type="button" onClick="{{ toReview }}" style="align-self: flex-end; padding: 8px 12px; border-radius: 10px; border: 1px dashed #C4CAD9; background: #FFFFFF; font: inherit; font-size: 12px; cursor: pointer">Preview: scan finished →</button>
+</section>
+</sc-if>
+
+<!-- STEP 3: review & save -->
+<sc-if value="{{ isReview }}" hint-placeholder-val="{{ false }}">
+<section style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap"><b>Review imported questions · {{ keepCount }} to save</b><span style="font-size: 13px; color: #4A5270">4 already in the bank were skipped</span></div>
+<sc-for list="{{ found }}" as="q" hint-placeholder-count="4">
+<div style="border: 1px solid #E3E7F0; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; {{ q.dim }}">
+<div style="display: flex; justify-content: space-between; gap: 10px"><span style="font-weight: 600; font-size: 14px">{{ q.t }}</span><button type="button" onClick="{{ q.toggle }}" aria-label="{{ q.toggleLabel }}" style="border: 0; background: transparent; cursor: pointer; color: #8990A8">{{ q.toggleIcon }}</button></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; font-size: 12px"><span style="padding: 2px 8px; border-radius: 999px; background: #DDF5EF; color: #0F6B5A; font-weight: 700">Answer: {{ q.ans }}</span><select aria-label="Lesson" style="height: 28px; border-radius: 8px; border: 1px solid #C4CAD9; font: inherit; font-size: 12px"><option>{{ q.lesson }}</option><option>Linear equations</option><option>Quadratic functions</option></select><select aria-label="Difficulty" style="height: 28px; border-radius: 8px; border: 1px solid #C4CAD9; font: inherit; font-size: 12px"><option>{{ q.diff }}</option><option>Easy</option><option>Hard</option></select><span style="color: #4A5270">Source: {{ q.src }}</span><sc-if value="{{ q.warn }}" hint-placeholder-val="{{ false }}"><span style="color: #B4480C; font-weight: 700">⚠ {{ q.warn }}</span></sc-if></div>
+</div>
+</sc-for>
+<button type="button" onClick="{{ saveAll }}" style="align-self: flex-end; padding: 12px 20px; border-radius: 12px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer">{{ saveLabel }}</button>
+</section>
+</sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { step: 1, files: 0, req: false, drop: {}, saved: false }; }
+renderVals() {
+const st = this.state;
+const steps = [['Upload', 1], ['Scan & tag', 2], ['Review & save', 3]].map(([label, n]) => { const on = st.step === n, done = st.step > n; return { label, mark: done ? '✓' : n,
+style: 'display: flex; gap: 8px; align-items: center; padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; ' + (on ? 'background: #ECEDFF; color: #3B3FD8;' : 'color: #4A5270;'),
+dot: 'width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; ' + (on || done ? 'background: #3B3FD8; color: #FFFFFF;' : 'background: #F0F2F7; color: #4A5270;') }; });
+const FILES = [['LET 2019 Mathematics Major.pdf', 'Paper', '#ECEDFF', '4.2 MB'], ['LET 2019 Math answer key.docx', 'Answer key', '#DDF5EF', '0.3 MB']];
+const FOUND = [['If 3x − 7 = 11, what is x?', 'C · 6', 'Linear equations', 'Easy', 'LET 2019 Q12', ''], ['The vertex of y = x² − 4x + 1 is at…', 'A · (2, −3)', 'Quadratic functions', 'Medium', 'LET 2019 Q18', ''], ['An inscribed angle cuts off a 100° arc. The angle is…', 'B · 50°', 'Circles: arcs and inscribed angles', 'Medium', 'LET 2019 Q27', ''], ['Which of the following is a prime number?', '—', 'Numbers and operations', 'Easy', 'LET 2019 Q31', 'No answer found in the key']];
+const found = FOUND.map(([t, ans, lesson, diff, src, warn], i) => { const off = !!st.drop[i]; return { t, ans, lesson, diff, src, warn, dim: off ? 'opacity: 0.45;' : '',
+toggleIcon: off ? '↺' : '🗑', toggleLabel: off ? 'Keep this question' : 'Delete this question from the import', toggle: () => this.setState({ drop: { ...this.state.drop, [i]: !this.state.drop[i] } }) }; });
+const keep = FOUND.length - Object.values(st.drop).filter(Boolean).length;
+return { steps, isUpload: st.step === 1, isScan: st.step === 2, isReview: st.step === 3,
+reqOpen: st.req ? 'true' : 'false', showReq: st.req, reqArrow: st.req ? '▾' : '▸', toggleReq: () => this.setState({ req: !this.state.req }),
+files: FILES.slice(0, st.files).map(([n, kind, bg, size]) => ({ n, kind, bg, size })), hasFiles: st.files > 0,
+addFile: () => this.setState({ files: Math.min(2, this.state.files + 1) }), startScan: () => this.setState({ step: 2 }),
+stop: () => this.setState({ step: 1 }), toReview: () => this.setState({ step: 3 }),
+scanSteps: [['✅', 'Reading pages', '12 of 12'], ['✅', 'Checking against the text layer', 'no mismatches'], ['✅', 'Matching answers from the key', '41 of 42'], ['✅', 'Skipping questions already in the bank', '4 skipped'], ['⏳', 'Tagging lesson and difficulty', '31 of 38']].map(([icon, t, n]) => ({ icon, t, n })),
+found, keepCount: keep, saveAll: () => this.setState({ saved: true }), saveLabel: st.saved ? 'Saved to the bank ✓' : 'Save ' + keep + ' questions'
+};
+}
+}
+</script>
+</body>
+</html>
