@@ -67,7 +67,7 @@ Open them as a visual and behavioral reference — they are NOT production code
 - `Community.dc.html` — Community
 - `Videos.dc.html` — Videos
 - `VideoWatch.dc.html` — Video watch page (side panel: Assessments and Up next; no AI Tutor)
-- `Library.dc.html` — Library
+- `Library.dc.html` — Library, as in the capstone: category tabs with counts (All, Games & activities, Quizzes, Flashcards, Mind maps, plus My uploads, Saved videos and Shared with me from the spec), search, exam filter, game type filter, sort (newest, oldest, title), items grouped by lesson or source with type, AI badge, date, last score, Play / Play again / Open, and Remove with a Keep it confirmation
 - `Profile.dc.html` — Account settings, as in the capstone: avatar header (choose an avatar or upload, online dot, Learner badge, review rank and XP) and tabs Profile (details, review levels, achievements, exam badges, enrolled programs, gifts sent), Account (email, phone), AI & usage (daily and weekly limits, usage breakdown, included capabilities), Plan & billing (plan, access source, period, manage / see plans / cancel), Notifications (daily reminder with time, streak, achievements, community, sound) and Security (change password, sessions with sign out everywhere, delete-account request reviewed by an administrator)
 - `Sidebar.dc.html` — Component · Learner sidebar
 
