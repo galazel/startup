@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rebyu — Learner dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F7FB}
+a{color:#3B3FD8}a:hover{color:#272AA8}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F">
+<div style="flex: 1 1 248px; max-width: 280px; min-width: 220px">
+<dc-import name="Sidebar" active="dashboard" hint-size="100%,1000px"></dc-import>
+</div>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 14px; color: #4A5270; font-weight: 500">Wednesday, Dec 2</span>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 36px">Magandang araw, Juan!</h1>
+</div>
+<div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap">
+<label style="display: flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 14px; padding: 0 14px; height: 46px; min-width: 260px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A5270" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"></path></svg>
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search</span>
+<input type="search" placeholder="Search lessons, topics, educators" style="border: 0; outline: 0; font: inherit; font-size: 14px; flex: 1; background: transparent; color: #10162F">
+</label>
+<button type="button" aria-label="Notifications" style="width: 46px; height: 46px; border-radius: 14px; border: 1px solid #E3E7F0; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10162F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4zM10 21h4"></path></svg></button>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<div style="background: #3B3FD8; color: #FFFFFF; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 14px; font-weight: 600; color: #E4E5FF">Chance of passing</span>
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 52px; font-weight: 800; line-height: 1">68%</span><span style="font-size: 14px; font-weight: 600; color: #FFC93C">+6 this week</span></div>
+<span style="font-size: 12px; color: #E4E5FF">An estimate, not a guarantee of passing.</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 14px; font-weight: 600; color: #4A5270">Exam countdown</span>
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 52px; font-weight: 800; line-height: 1">47</span><span style="font-size: 16px; font-weight: 600">days</span></div>
+<span style="font-size: 13px; color: #4A5270">UPCAT · target date [EXAM DATE]</span>
+</div>
+<div style="background: #FFC93C; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 14px; font-weight: 700">Study streak</span><span style="font-size: 13px; font-weight: 600">Best: 21</span></div>
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 52px; font-weight: 800; line-height: 1">12</span><span style="font-size: 16px; font-weight: 600">days</span></div>
+<div style="display: flex; gap: 6px" aria-label="Last 7 days: 6 of 7 studied">
+<span style="flex: 1; height: 10px; border-radius: 99px; background: #10162F"></span><span style="flex: 1; height: 10px; border-radius: 99px; background: #10162F"></span><span style="flex: 1; height: 10px; border-radius: 99px; background: #10162F"></span><span style="flex: 1; height: 10px; border-radius: 99px; background: rgba(16,22,47,0.2)"></span><span style="flex: 1; height: 10px; border-radius: 99px; background: #10162F"></span><span style="flex: 1; height: 10px; border-radius: 99px; background: #10162F"></span><span style="flex: 1; height: 10px; border-radius: 99px; background: #10162F"></span>
+</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 14px; font-weight: 600; color: #4A5270">This week</span>
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 52px; font-weight: 800; line-height: 1">312</span><span style="font-size: 16px; font-weight: 600">min</span></div>
+<span style="font-size: 13px; color: #4A5270">Good focus · on pace for your goal of 360</span>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section style="flex: 3 1 460px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 700">Today’s plan</h2><span style="font-size: 14px; color: #4A5270; font-weight: 600">{{ doneCount }} of 4 done · ~55 min</span></div>
+<sc-for list="{{ tasks }}" as="task" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 16px; border: 1px solid #E3E7F0">
+<button type="button" onClick="{{ task.toggle }}" aria-label="{{ task.aria }}" style="{{ task.checkStyle }}"><sc-if value="{{ task.done }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></sc-if></button>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="{{ task.titleStyle }}">{{ task.title }}</span><span style="font-size: 13px; color: #4A5270">{{ task.kind }} · {{ task.time }}</span></div>
+<a href="{{ task.href }}" style="padding: 10px 16px; border-radius: 12px; background: #ECEDFF; color: #3B3FD8; font-weight: 700; font-size: 14px; text-decoration: none">Start</a>
+</div>
+</sc-for>
+</section>
+
+<section style="flex: 2 1 320px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 700">Study this first</h2><a href="MistakeBank.dc.html" style="font-size: 14px; font-weight: 600">Mistake bank</a></div>
+<sc-for list="{{ weak }}" as="w" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span style="font-weight: 600">{{ w.topic }}</span><span style="font-weight: 700; color: {{ w.color }}">{{ w.pct }}%</span></div>
+<div style="height: 10px; border-radius: 99px; background: #F0F2F7"><div style="height: 10px; border-radius: 99px; width: {{ w.pct }}%; background: {{ w.color }}"></div></div>
+<span style="font-size: 12px; color: #4A5270">{{ w.subject }}</span>
+</div>
+</sc-for>
+<a href="MockSetup.dc.html" style="margin-top: 4px; text-align: center; padding: 14px; border-radius: 14px; background: #10162F; color: #FFFFFF; font-weight: 700; text-decoration: none">Take a focused mock exam</a>
+</section>
+</div>
+
+<section style="background: #ECEDFF; border-radius: 24px; padding: 24px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 360px"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700">Turn your reviewers into study tools</h2><p style="margin: 0; color: #4A5270; font-size: 15px">Upload a PDF and Rebyu makes flashcards, quizzes, a course or a mock exam from it.</p></div>
+<a href="Workspace.dc.html" style="padding: 14px 22px; border-radius: 14px; background: #3B3FD8; color: #FFFFFF; font-weight: 700; text-decoration: none">Open Workspace</a>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { done: { 0: true } }; }
+renderVals() {
+const raw = [
+{ title: 'Reading Comprehension · Lesson 4', kind: 'Lesson', time: '15 min', href: 'StudyMode.dc.html' },
+{ title: 'Algebra recall quiz', kind: 'Recall quiz', time: '10 min', href: 'Quiz.dc.html' },
+{ title: 'Earth Science practice set', kind: 'Practice set', time: '20 min', href: 'MockSetup.dc.html' },
+{ title: 'Review 6 saved mistakes', kind: 'Mistake bank', time: '10 min', href: 'MistakeBank.dc.html' }
+];
+const done = this.state.done;
+const tasks = raw.map((t, i) => {
+const d = !!done[i];
+return { ...t, done: d,
+aria: (d ? 'Mark not done: ' : 'Mark done: ') + t.title,
+toggle: () => this.setState({ done: { ...this.state.done, [i]: !this.state.done[i] } }),
+checkStyle: 'width: 28px; height: 28px; border-radius: 9px; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; ' + (d ? 'background: #3B3FD8; border: 2px solid #3B3FD8;' : 'background: #FFFFFF; border: 2px solid #C4CAD9;'),
+titleStyle: 'font-weight: 600; font-size: 15px; ' + (d ? 'text-decoration: line-through; color: #5A6280;' : 'color: #10162F;')
+};
+});
+const weak = [
+{ topic: 'Geometry: circles & arcs', subject: 'Math', pct: 38 },
+{ topic: 'Philippine literature', subject: 'Language Proficiency', pct: 45 },
+{ topic: 'Chemistry: stoichiometry', subject: 'Science', pct: 52 },
+{ topic: 'Data interpretation', subject: 'Math', pct: 61 }
+].map(w => ({ ...w, color: w.pct < 50 ? '#B4480C' : '#3B3FD8' }));
+return { tasks, weak, doneCount: tasks.filter(t => t.done).length };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rebyu — College Prep</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F7FB}
+a{color:#3B3FD8}a:hover{color:#272AA8}
+</style>
+</helmet>
+<div style="position: relative; display: flex; flex-wrap: wrap; width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F">
+<div style="flex: 1 1 248px; max-width: 280px; min-width: 220px"><dc-import name="Sidebar" active="prep" hint-size="100%,1000px"></dc-import></div>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+<div><h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 36px">College Prep</h1><p style="margin: 6px 0 0; color: #4A5270">One shared subject set for college entrance, scholarship and qualifying exams. For preparation only — not an official exam source.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" onClick="{{ openModal }}" style="display: flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 14px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Create mock exam</button>
+<a href="#" style="display: flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 14px; background: #FFC93C; color: #10162F; font-weight: 800; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11V8a6 6 0 1 1 12 0M5 11h14v10H5z"></path></svg>Unlock all lessons · [PRICE]</a></div>
+</div>
+
+<h2 style="margin: 4px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 700">Subjects</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px">
+<sc-for list="{{ subjects }}" as="s" hint-placeholder-count="6">
+<article style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="height: 88px; border-radius: 16px; background: {{ s.bg }}; display: flex; align-items: center; justify-content: center"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#10162F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ s.d }}"></path></svg></div>
+<div style="display: flex; justify-content: space-between; align-items: center"><h3 style="margin: 0; font-size: 18px">{{ s.name }}</h3><sc-if value="{{ s.locked }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #F0F2F7; color: #4A5270">Locked</span></sc-if></div>
+<span style="font-size: 13px; color: #4A5270">{{ s.lessons }} lessons · {{ s.sets }} practice sets</span>
+<div style="height: 8px; border-radius: 99px; background: #F0F2F7"><div style="height: 8px; border-radius: 99px; background: #3B3FD8; width: {{ s.pct }}%"></div></div>
+<a href="StudyMode.dc.html" style="text-align: center; padding: 11px; border-radius: 12px; background: #ECEDFF; color: #3B3FD8; font-weight: 700; font-size: 14px; text-decoration: none">{{ s.cta }}</a>
+</article>
+</sc-for>
+</div>
+
+</main>
+<sc-if value="{{ modal }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(16,22,47,0.55); display: flex; justify-content: center; align-items: flex-start; padding: 40px 24px; box-sizing: border-box; z-index: 10">
+<div role="dialog" aria-modal="true" aria-labelledby="cm-title" style="width: 100%; max-width: 760px; background: #FFFFFF; border-radius: 28px; box-shadow: 0 32px 64px rgba(16,22,47,0.25); display: flex; flex-direction: column; max-height: 1000px; overflow: hidden">
+<div style="padding: 22px 28px; border-bottom: 1px solid #E3E7F0; display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<div><h2 id="cm-title" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 800">Create a mock exam</h2><p style="margin: 4px 0 0; font-size: 14px; color: #4A5270">Pick the subjects you want covered. Practice only — not an official exam.</p></div>
+<button type="button" onClick="{{ closeModal }}" aria-label="Close" style="width: 44px; height: 44px; border-radius: 12px; border: 0; background: #F5F7FB; cursor: pointer; font-size: 22px; color: #10162F">×</button>
+</div>
+<div style="padding: 22px 28px; overflow-y: auto; display: flex; flex-direction: column; gap: 22px">
+
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Exam name
+<input type="text" value="{{ name }}" onChange="{{ onName }}" style="height: 48px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 14px; font: inherit; font-weight: 500; color: #10162F"></label>
+
+<fieldset style="border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px">
+<legend style="font-size: 14px; font-weight: 700; padding: 0; margin-bottom: 10px">Subject coverage</legend>
+<sc-for list="{{ subRows }}" as="r" hint-placeholder-count="6">
+<div style="{{ r.rowStyle }}">
+<label style="flex: 1; display: flex; gap: 12px; align-items: center; font-weight: 600; cursor: pointer"><input type="checkbox" checked="{{ r.checked }}" onChange="{{ r.toggle }}" style="width: 22px; height: 22px; accent-color: #3B3FD8">{{ r.name }}</label>
+<label style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #4A5270">Items
+<select value="{{ r.count }}" onChange="{{ r.setCount }}" disabled="{{ r.off }}" style="height: 40px; border-radius: 10px; border: 1px solid #C4CAD9; padding: 0 8px; font: inherit; font-weight: 600; color: #10162F; background: #FFFFFF">
+<option value="5">5</option><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="25">25</option><option value="30">30</option>
+</select></label>
+</div>
+</sc-for>
+<div style="display: flex; gap: 12px; font-size: 13px"><button type="button" onClick="{{ selectAll }}" style="padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: #3B3FD8; cursor: pointer">Select all</button><button type="button" onClick="{{ clearAll }}" style="padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: #4A5270; cursor: pointer">Clear</button></div>
+</fieldset>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Duration
+<select value="{{ dur }}" onChange="{{ onDur }}" style="height: 48px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 12px; font: inherit; font-weight: 600; color: #10162F; background: #FFFFFF">
+<option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">1 hour</option><option value="90">1 hour 30 minutes</option><option value="120">2 hours</option><option value="0">Untimed</option>
+</select></label>
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700"><span>Difficulty</span>
+<div role="radiogroup" aria-label="Difficulty" style="display: flex; gap: 4px; background: #F5F7FB; padding: 4px; border-radius: 12px">
+<sc-for list="{{ diffs }}" as="d" hint-placeholder-count="4"><button type="button" role="radio" aria-checked="{{ d.sel }}" onClick="{{ d.pick }}" style="{{ d.style }}">{{ d.label }}</button></sc-for>
+</div></div>
+</div>
+
+<fieldset style="border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px">
+<legend style="font-size: 14px; font-weight: 700; padding: 0; margin-bottom: 10px">Question sources</legend>
+<sc-for list="{{ srcRows }}" as="r" hint-placeholder-count="3"><label style="display: flex; gap: 12px; align-items: center; font-size: 15px; cursor: pointer"><input type="checkbox" checked="{{ r.checked }}" onChange="{{ r.toggle }}" style="width: 20px; height: 20px; accent-color: #3B3FD8">{{ r.label }}</label></sc-for>
+</fieldset>
+
+<fieldset style="border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px">
+<legend style="font-size: 14px; font-weight: 700; padding: 0; margin-bottom: 10px">Exam options</legend>
+<sc-for list="{{ optRows }}" as="r" hint-placeholder-count="4"><label style="display: flex; gap: 12px; align-items: center; font-size: 15px; cursor: pointer"><input type="checkbox" checked="{{ r.checked }}" onChange="{{ r.toggle }}" style="width: 20px; height: 20px; accent-color: #3B3FD8">{{ r.label }}</label></sc-for>
+</fieldset>
+
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; font-weight: 700"><span>When</span>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; font-weight: 500; font-size: 15px">
+<label style="display: flex; gap: 8px; align-items: center; cursor: pointer"><input type="radio" name="when" checked="{{ whenNow }}" onChange="{{ setNow }}" style="width: 20px; height: 20px; accent-color: #3B3FD8">Start now</label>
+<label style="display: flex; gap: 8px; align-items: center; cursor: pointer"><input type="radio" name="when" checked="{{ whenLater }}" onChange="{{ setLater }}" style="width: 20px; height: 20px; accent-color: #3B3FD8">Schedule on my Calendar</label>
+<sc-if value="{{ whenLater }}" hint-placeholder-val="{{ false }}"><label style="display: flex; gap: 8px; align-items: center"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Date and time</span><input type="datetime-local" style="height: 40px; border-radius: 10px; border: 1px solid #C4CAD9; padding: 0 10px; font: inherit; color: #10162F"></label></sc-if>
+</div></div>
+</div>
+<div style="padding: 18px 28px; border-top: 1px solid #E3E7F0; background: #F9FAFC; display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<div style="flex: 1 1 240px; display: flex; flex-direction: column"><span style="font-weight: 800; font-size: 16px">{{ total }} items · {{ durLabel }}</span><span style="font-size: 13px; color: #4A5270">{{ subCount }} subjects · {{ diff }} difficulty</span></div>
+<button type="button" onClick="{{ closeModal }}" style="padding: 14px 18px; border-radius: 14px; border: 1.5px solid #C4CAD9; background: #FFFFFF; font: inherit; font-weight: 700; color: #10162F; cursor: pointer">Save as draft</button>
+<sc-if value="{{ canCreate }}" hint-placeholder-val="{{ true }}"><a href="{{ createHref }}" style="padding: 14px 22px; border-radius: 14px; background: #3B3FD8; color: #FFFFFF; font-weight: 800; text-decoration: none">{{ createLabel }}</a></sc-if>
+<sc-if value="{{ cannotCreate }}" hint-placeholder-val="{{ false }}"><span style="padding: 14px 22px; border-radius: 14px; background: #E3E7F0; color: #4A5270; font-weight: 800">Pick at least one subject</span></sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { modal: false, name: 'My Mock Exam 4', subs: { 0: true, 1: true, 2: true, 3: true }, counts: { 0: 15, 1: 20, 2: 15, 3: 10, 4: 10, 5: 10 }, dur: '60', diff: 'Mixed', src: { bank: true, prog: true, files: false }, opt: { shuffle: true, explain: false, mistakes: true, pause: false }, when: 'now' }; }
+renderVals() {
+const S = [['English', 24, 10, 72, '#ECEDFF', 'M4 19V5h11a3 3 0 0 1 3 3v11zM8 9h6M8 13h6'], ['Mathematics', 30, 14, 48, '#FFF4D1', 'M5 5h14v14H5zM8 9h3M9.5 7.5v3M13 9h3M8 15l3-3M8 12l3 3M13 14h3M13 16h3'], ['Science', 28, 12, 55, '#DDF5EF', 'M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3'], ['Reading Comprehension', 18, 8, 80, '#FFEDDF', 'M3 5h8v14H3zM13 5h8v14h-8z'], ['Filipino', 16, 6, 30, '#ECEDFF', 'M4 5h16v11H9l-5 4z'], ['Abstract Reasoning', 12, 6, 0, '#FFF4D1', 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM17 14l3 6h-6z']];
+const subjects = S.map(([name, lessons, sets, pct, bg, d]) => ({ name, lessons, sets, pct, bg, d, locked: pct === 0, cta: pct === 0 ? 'Preview free lesson' : 'Continue' }));
+const st = this.state;
+const subRows = S.map(([name], i) => {
+const on = !!st.subs[i];
+return { name, checked: on, off: !on, count: String(st.counts[i]),
+toggle: () => this.setState({ subs: { ...this.state.subs, [i]: !this.state.subs[i] } }),
+setCount: (e) => this.setState({ counts: { ...this.state.counts, [i]: Number(e.target.value) } }),
+rowStyle: 'display: flex; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 14px; ' + (on ? 'background: #ECEDFF; border: 1.5px solid #3B3FD8;' : 'background: #FFFFFF; border: 1.5px solid #E3E7F0;') };
+});
+const total = S.reduce((a, _, i) => a + (st.subs[i] ? st.counts[i] : 0), 0);
+const subCount = Object.values(st.subs).filter(Boolean).length;
+const diffs = ['Easy', 'Mixed', 'Exam-level', 'Adaptive'].map(label => ({ label, sel: label === st.diff ? 'true' : 'false', pick: () => this.setState({ diff: label }),
+style: 'flex: 1; padding: 10px 6px; min-height: 40px; border: 0; border-radius: 9px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; ' + (label === st.diff ? 'background: #FFFFFF; color: #3B3FD8; box-shadow: 0 1px 3px rgba(16,22,47,0.15);' : 'background: transparent; color: #4A5270;') }));
+const tog = (key, k) => () => this.setState({ [key]: { ...this.state[key], [k]: !this.state[key][k] } });
+const srcRows = [['bank', 'Rebyu question bank'], ['prog', 'My enrolled review programs'], ['files', 'My uploaded files in Workspace']].map(([k, label]) => ({ label, checked: !!st.src[k], toggle: tog('src', k) }));
+const optRows = [['shuffle', 'Shuffle question order'], ['explain', 'Show the answer and explanation after each item'], ['mistakes', 'Save wrong answers to my Mistake bank'], ['pause', 'Allow pausing the timer']].map(([k, label]) => ({ label, checked: !!st.opt[k], toggle: tog('opt', k) }));
+const durMap = { '30': '30 min', '45': '45 min', '60': '1 hour', '90': '1 hr 30 min', '120': '2 hours', '0': 'Untimed' };
+const modalVals = {
+modal: st.modal, openModal: () => this.setState({ modal: true }), closeModal: () => this.setState({ modal: false }),
+name: st.name, onName: (e) => this.setState({ name: e.target.value }),
+subRows, total, subCount, diffs, diff: st.diff, srcRows, optRows,
+dur: st.dur, durLabel: durMap[st.dur], onDur: (e) => this.setState({ dur: e.target.value }),
+selectAll: () => this.setState({ subs: { 0: true, 1: true, 2: true, 3: true, 4: true, 5: true } }),
+clearAll: () => this.setState({ subs: {} }),
+whenNow: st.when === 'now', whenLater: st.when === 'later',
+setNow: () => this.setState({ when: 'now' }), setLater: () => this.setState({ when: 'later' }),
+canCreate: subCount > 0, cannotCreate: subCount === 0,
+createHref: st.when === 'now' ? 'MockExam.dc.html' : 'Calendar.dc.html',
+createLabel: st.when === 'now' ? 'Create & start' : 'Create & schedule'
+};
+return { subjects, ...modalVals };
+}
+}
+</script>
+</body>
+</html>

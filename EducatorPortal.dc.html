@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rebyu — Educator portal dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F7FB}
+a{color:#3B3FD8}a:hover{color:#272AA8}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F">
+<div style="flex: 1 1 248px; max-width: 280px; min-width: 220px"><dc-import name="PortalNav" role="educator" active="dashboard" hint-size="100%,1000px"></dc-import></div>
+
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<div><span style="font-size: 14px; color: #4A5270; font-weight: 500">Overview</span><h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 36px">Welcome back, Bituin team</h1></div>
+<a href="CourseEditor.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 14px 20px; border-radius: 14px; background: #3B3FD8; color: #FFFFFF; font-weight: 700; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Create review program</a>
+</div>
+
+<sc-if value="{{ showAlert }}" hint-placeholder-val="{{ true }}">
+<div role="status" style="background: #FFF4D1; border: 1px solid #FFC93C; border-radius: 18px; padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6B4A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2zM12 10v4M12 17h.01"></path></svg>
+<div style="flex: 1 1 320px"><b>Finish verification to receive payouts.</b> <span style="color: #4A5270">Upload your DTI/SEC registration, BIR 2303 and a valid ID.</span></div>
+<a href="PayoutKYC.dc.html" style="padding: 10px 16px; border-radius: 12px; background: #10162F; color: #FFFFFF; font-weight: 700; font-size: 14px; text-decoration: none">Continue verification</a>
+<button type="button" onClick="{{ dismiss }}" aria-label="Dismiss" style="width: 40px; height: 40px; border: 0; border-radius: 10px; background: transparent; cursor: pointer; font-size: 20px; color: #6B4A00">×</button>
+</div>
+</sc-if>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; color: #4A5270; font-weight: 600">Enrolled students</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; font-weight: 800">2,418</span><span style="font-size: 13px; color: #3B3FD8; font-weight: 600">+86 this week</span></div>
+<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; color: #4A5270; font-weight: 600">Active courses</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; font-weight: 800">6</span><span style="font-size: 13px; color: #4A5270">2 drafts</span></div>
+<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 14px; color: #4A5270; font-weight: 600">Available balance</span><span style="font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 999px; background: #FFF4D1; color: #6B4A00">Planned</span></div><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; font-weight: 800">₱48,250</span><span style="font-size: 13px; color: #4A5270">₱12,900 pending</span></div>
+<div style="background: #3B3FD8; color: #FFFFFF; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; color: #E4E5FF; font-weight: 600">AI credits</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; font-weight: 800">1,250</span><div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 13px; color: #E4E5FF">~45 mock exams left</span><a href="AICredits.dc.html" style="padding: 6px 10px; border-radius: 10px; background: #FFC93C; color: #10162F; font-size: 13px; font-weight: 700; text-decoration: none">+ Buy credits</a></div></div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start">
+<section style="flex: 3 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700">Review programs</h2><a href="Courses.dc.html" style="font-size: 14px; font-weight: 600">View all</a></div>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 520px">
+<thead><tr style="text-align: left; color: #4A5270; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em"><th style="padding: 10px 8px; font-weight: 700">Program</th><th style="padding: 10px 8px; font-weight: 700">Price</th><th style="padding: 10px 8px; font-weight: 700">Enrolled</th><th style="padding: 10px 8px; font-weight: 700">Status</th></tr></thead>
+<tbody>
+<sc-for list="{{ courses }}" as="c" hint-placeholder-count="5">
+<tr style="border-top: 1px solid #EEF0F5"><td style="padding: 14px 8px"><div style="font-weight: 600">{{ c.name }}</div><div style="font-size: 12px; color: #4A5270">{{ c.batch }}</div></td><td style="padding: 14px 8px; font-weight: 600">{{ c.price }}</td><td style="padding: 14px 8px">{{ c.enrolled }}</td><td style="padding: 14px 8px"><span style="{{ c.statusStyle }}">{{ c.status }}</span></td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+
+<section style="flex: 2 1 300px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700">Recent activity</h2>
+<sc-for list="{{ activity }}" as="a" hint-placeholder-count="5">
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<span style="width: 36px; height: 36px; flex: 0 0 36px; border-radius: 10px; background: {{ a.tint }}; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10162F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ a.d }}"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600">{{ a.text }}</span><span style="font-size: 12px; color: #4A5270">{{ a.when }}</span></div>
+</div>
+</sc-for>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { alert: true }; }
+renderVals() {
+const pill = 'display: inline-block; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; ';
+const courses = [
+{ name: 'UPCAT Full Review 2027', batch: 'Batch 3 · Jan–Jul', price: '₱4,500', enrolled: 812, status: 'Published' },
+{ name: 'DOST-SEI Science Intensive', batch: 'Batch 1 · Feb–May', price: '₱3,200', enrolled: 426, status: 'Published' },
+{ name: 'Civil Service Pro Review', batch: 'Rolling', price: '₱1,800', enrolled: 655, status: 'Published' },
+{ name: 'ACET Math Sprint', batch: '6 weeks', price: '₱1,200', enrolled: 0, status: 'Draft' },
+{ name: 'Reading Comprehension Bootcamp', batch: '4 weeks', price: '₱950', enrolled: 0, status: 'Draft' }
+].map(c => ({ ...c, statusStyle: pill + (c.status === 'Published' ? 'background: #ECEDFF; color: #3B3FD8;' : 'background: #F0F2F7; color: #4A5270;') }));
+const activity = [
+{ text: '14 new enrollments in UPCAT Full Review 2027', when: '12 min ago', tint: '#ECEDFF', d: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c1-4 4-6 7-6s6 2 7 6' },
+{ text: 'Instructor Ana generated a 50-item Science mock exam · 60 credits', when: '1 hr ago', tint: '#FFF4D1', d: 'M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.5-.8z' },
+{ text: 'Payout of ₱20,000 to BDO •••• 4821 completed', when: 'Yesterday', tint: '#DDF5EF', d: 'M5 12l5 5 9-10' },
+{ text: 'Draft “ACET Math Sprint” saved', when: '2 days ago', tint: '#F0F2F7', d: 'M4 6h16M4 12h10M4 18h7' }
+];
+return { courses, activity, showAlert: this.state.alert, dismiss: () => this.setState({ alert: false }) };
+}
+}
+</script>
+</body>
+</html>

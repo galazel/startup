@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rebyu — Sign in or create account</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F7FB}
+a{color:#3B3FD8}a:hover{color:#272AA8}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; width: 100%; min-height: 1080px; font-family: Inter, system-ui, sans-serif; color: #10162F; background: #FFFFFF">
+<section style="flex: 1 1 480px; position: relative; overflow: hidden; background: #3B3FD8; color: #FFFFFF; padding: 48px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; min-height: 560px">
+<svg width="100%" height="100%" viewBox="0 0 600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; inset: 0"><circle cx="520" cy="120" r="160" fill="#FFC93C" opacity="0.35"></circle><circle cx="60" cy="860" r="200" fill="#8E91FF" opacity="0.45"></circle><rect x="360" y="620" width="120" height="120" rx="30" fill="#7FD8C4" opacity="0.5" transform="rotate(16 420 680)"></rect></svg>
+<a href="Main.dc.html" style="position: relative; display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF"><span style="width: 40px; height: 40px; border-radius: 12px; background: #FFFFFF; color: #3B3FD8; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px">R</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px">Rebyu</span></a>
+<div style="position: relative; display: flex; flex-direction: column; gap: 16px; max-width: 460px">
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 56px; line-height: 1.02">Study Smarter.<br>Dream Bigger.</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #E4E5FF">One place for your reviewers, practice tests and review programs.</p>
+</div>
+<span style="position: relative; font-size: 13px; color: #E4E5FF">Your goals. Your pace. Your future.</span>
+</section>
+<section style="flex: 1 1 480px; display: flex; align-items: center; justify-content: center; padding: 48px 24px; box-sizing: border-box">
+<div style="width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 20px">
+<div role="tablist" style="display: flex; gap: 4px; background: #F5F7FB; padding: 4px; border-radius: 14px">
+<sc-for list="{{ modes }}" as="m" hint-placeholder-count="2"><button type="button" role="tab" aria-selected="{{ m.sel }}" onClick="{{ m.pick }}" style="{{ m.style }}">{{ m.label }}</button></sc-for>
+</div>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 34px; font-weight: 800">{{ heading }}</h2>
+<sc-if value="{{ isSignup }}" hint-placeholder-val="{{ false }}">
+<fieldset style="border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px">
+<legend style="font-size: 14px; font-weight: 700; padding: 0; margin-bottom: 8px">I am a…</legend>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ roles }}" as="r" hint-placeholder-count="3"><button type="button" role="radio" aria-checked="{{ r.sel }}" onClick="{{ r.pick }}" style="{{ r.style }}"><span style="width: 36px; height: 36px; border-radius: 50%; background: {{ r.bg }}; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10162F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ r.d }}"></path></svg></span>{{ r.label }}</button></sc-for>
+</div>
+<sc-if value="{{ isInstructor }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #4A5270; background: #DDF5EF; padding: 10px 12px; border-radius: 10px">Instructors join through an invitation from a review center. Enter the invite code you received.</span></sc-if>
+</fieldset>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Full name<input type="text" autocomplete="name" style="height: 48px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 14px; font: inherit; color: #10162F"></label>
+<sc-if value="{{ isInstructor }}" hint-placeholder-val="{{ false }}"><label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Invite code<input type="text" style="height: 48px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 14px; font: inherit; color: #10162F; letter-spacing: 0.1em"></label></sc-if>
+</sc-if>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Email<input type="email" autocomplete="email" style="height: 48px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 14px; font: inherit; color: #10162F"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Password<input type="password" autocomplete="current-password" style="height: 48px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 14px; font: inherit; color: #10162F"></label>
+<sc-if value="{{ isSignin }}" hint-placeholder-val="{{ true }}"><a href="#" style="align-self: flex-end; font-size: 14px; font-weight: 600; margin-top: -8px">Forgot password?</a></sc-if>
+<sc-if value="{{ isSignup }}" hint-placeholder-val="{{ false }}"><label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: #4A5270; line-height: 1.5"><input type="checkbox" style="width: 18px; height: 18px; accent-color: #3B3FD8; margin-top: 1px">I agree to the Terms of Service and Privacy Policy, including how my study data is used.</label></sc-if>
+<a href="{{ nextHref }}" style="text-align: center; padding: 15px; border-radius: 14px; background: #3B3FD8; color: #FFFFFF; font-weight: 800; font-size: 16px; text-decoration: none">{{ cta }}</a>
+<div style="display: flex; align-items: center; gap: 12px; font-size: 13px; color: #5A6280"><span style="flex: 1; height: 1px; background: #E3E7F0"></span>or<span style="flex: 1; height: 1px; background: #E3E7F0"></span></div>
+<a href="{{ nextHref }}" style="display: flex; align-items: center; justify-content: center; gap: 10px; padding: 14px; border-radius: 14px; border: 1.5px solid #C4CAD9; color: #10162F; font-weight: 700; text-decoration: none"><span style="width: 20px; height: 20px; border-radius: 50%; border: 2px solid #10162F; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800">G</span>Continue with Google</a>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { mode: 'signin', role: 'learner' }; }
+renderVals() {
+const mode = this.state.mode, role = this.state.role;
+const modes = [['signin', 'Sign in'], ['signup', 'Create account']].map(([id, label]) => ({ label, sel: id === mode ? 'true' : 'false', pick: () => this.setState({ mode: id }),
+style: 'flex: 1; padding: 11px; min-height: 44px; border: 0; border-radius: 11px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; ' + (id === mode ? 'background: #FFFFFF; color: #10162F; box-shadow: 0 1px 4px rgba(16,22,47,0.12);' : 'background: transparent; color: #4A5270;') }));
+const roles = [['learner', 'Learner', '#FFC93C', 'M12 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM5 21c1-4 4-6 7-6s6 2 7 6'], ['educator', 'Educator', '#8E91FF', 'M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6'], ['instructor', 'Instructor', '#7FD8C4', 'M3 4h14v10H3zM7 18l3-4 3 4']].map(([id, label, bg, d]) => ({ label, bg, d, sel: id === role ? 'true' : 'false', pick: () => this.setState({ role: id }),
+style: 'display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 6px; border-radius: 14px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; color: #10162F; ' + (id === role ? 'background: #ECEDFF; border: 2px solid #3B3FD8;' : 'background: #FFFFFF; border: 2px solid #E3E7F0;') }));
+const dest = { learner: 'Onboarding.dc.html', educator: 'EducatorPortal.dc.html', instructor: 'InstDashboard.dc.html' };
+const isSignup = mode === 'signup';
+return { modes, roles, isSignup, isSignin: !isSignup, isInstructor: isSignup && role === 'instructor',
+heading: isSignup ? 'Create your account' : 'Welcome back',
+cta: isSignup ? 'Create account' : 'Sign in',
+nextHref: isSignup ? dest[role] : 'Dashboard.dc.html' };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rebyu — For Instructors</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F7FB}
+a{color:#3B3FD8}a:hover{color:#272AA8}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #10162F; background: #F5F7FB; width: 100%">
+<dc-import name="SiteHeader" active="instructors" hint-size="100%,80px"></dc-import>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 20px">
+<span style="align-self: flex-start; padding: 8px 14px; border-radius: 999px; background: #DDF5EF; color: #0F6B5A; font-weight: 700; font-size: 13px; letter-spacing: 0.08em">FOR INSTRUCTORS</span>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 64px; line-height: 1.02">Focus on Teaching. Help Students Grow.</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #4A5270">Prepare lessons, create assessments, manage class sessions and monitor student progress in one workspace.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="InstDashboard.dc.html" style="padding: 16px 26px; border-radius: 14px; background: #0F6B5A; color: #FFFFFF; font-weight: 700; text-decoration: none">Explore Instructor Tools</a><a href="ForEducators.dc.html" style="padding: 16px 26px; border-radius: 14px; border: 1.5px solid #10162F; color: #10162F; font-weight: 700; text-decoration: none">Become an Educator</a></div>
+</div>
+<div style="flex: 1 1 420px; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 24px 48px rgba(16,22,47,0.08)">
+<span style="font-weight: 700">My assigned courses</span>
+<div style="background: #DDF5EF; border-radius: 16px; padding: 16px; display: flex; justify-content: space-between"><span style="font-weight: 600">UPCAT Math · Batch 3</span><span style="font-size: 13px; font-weight: 700">212 students</span></div>
+<div style="background: #ECEDFF; border-radius: 16px; padding: 16px; display: flex; justify-content: space-between"><span style="font-weight: 600">DOST-SEI Science</span><span style="font-size: 13px; font-weight: 700">148 students</span></div>
+<div style="background: #FFF4D1; border-radius: 16px; padding: 16px; display: flex; justify-content: space-between"><span style="font-weight: 600">Live Q&amp;A · Thu 7:00 PM</span><span style="font-size: 13px; font-weight: 700">Zoom</span></div>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border-top: 1px solid #E3E7F0; border-bottom: 1px solid #E3E7F0">
+<div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 28px">
+<div style="max-width: 760px; display: flex; flex-direction: column; gap: 12px"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px">Your Teaching Workspace.</h2><p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A5270">Instructors support learners in courses assigned by a review center, within the permissions given to them.</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px">
+<sc-for list="{{ features }}" as="f" hint-placeholder-count="9"><a href="{{ f.href }}" style="border: 1px solid #E3E7F0; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #10162F"><span style="font-weight: 700">{{ f.t }}</span><span style="font-size: 14px; color: #4A5270; line-height: 1.5">{{ f.d }}</span></a></sc-for>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px">
+<sc-for list="{{ tools }}" as="t" hint-placeholder-count="4">
+<div style="background: {{ t.bg }}; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 12px"><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800">{{ t.title }}</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4A5270">{{ t.text }}</p><a href="{{ t.href }}" style="align-self: flex-start; font-weight: 700">See the screen →</a></div>
+</sc-for>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 24px 72px">
+<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 28px; padding: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 800; color: #0F6B5A">Instructor can</span><span style="color: #4A5270; line-height: 1.6">Work on assigned courses, prepare lessons, assess students and support their class.</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 800; color: #3B3FD8">Educator can</span><span style="color: #4A5270; line-height: 1.6">Own and price programs, manage enrollments and team roles, and handle authorized payouts.</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 800; color: #B4480C">Instructor cannot</span><span style="color: #4A5270; line-height: 1.6">Withdraw review center funds by default. Shared credits only when the center allows.</span></div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 24px 72px; display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px">How to Get Started</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px">
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="6"><div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 10px"><span style="width: 36px; height: 36px; border-radius: 10px; background: #7FD8C4; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800">{{ s.n }}</span><span style="font-weight: 600; font-size: 14px; line-height: 1.45">{{ s.t }}</span></div></sc-for>
+</div>
+</section>
+
+<section style="max-width: 900px; margin: 0 auto; padding: 0 24px 72px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px">Instructor FAQ</h2>
+<sc-for list="{{ faq }}" as="q" hint-placeholder-count="5"><details style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 18px; padding: 18px 22px"><summary style="font-weight: 700; font-size: 17px; cursor: pointer">{{ q.q }}</summary><p style="margin: 10px 0 0; color: #4A5270; line-height: 1.6">{{ q.a }}</p></details></sc-for>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 24px 72px">
+<div style="background: #0F6B5A; color: #FFFFFF; border-radius: 36px; padding: 56px 40px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 52px">Make Every Lesson Count.</h2>
+<p style="margin: 0; font-size: 18px; color: #D4F2EA">Keep teaching materials, student progress and class activities organized.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center"><a href="InstDashboard.dc.html" style="padding: 16px 26px; border-radius: 14px; background: #FFC93C; color: #10162F; font-weight: 700; text-decoration: none">Explore Instructor Tools</a><a href="ForEducators.dc.html" style="padding: 16px 26px; border-radius: 14px; border: 1.5px solid #FFFFFF; color: #FFFFFF; font-weight: 700; text-decoration: none">Become an Educator</a></div>
+</div>
+</section>
+<dc-import name="SiteFooter" hint-size="100%,320px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3100}}'>
+class Component extends DCLogic {
+renderVals() {
+const F = [['Dashboard', 'Assigned courses, students, upcoming sessions and recent activity.', 'InstDashboard.dc.html'], ['Assigned Courses', 'Programs and subjects given to you.', 'InstCourses.dc.html'], ['Lesson Management', 'Upload PDFs, videos, slides and handouts.', 'InstCourses.dc.html'], ['Assessment Builder', 'Quizzes and timed mock exams with keys and explanations.', 'InstAssessments.dc.html'], ['AI Teaching Assistant', 'Draft outlines, summaries, questions and explanations.', 'InstAssessments.dc.html'], ['Student Analytics', 'Scores, lesson completion and commonly missed topics.', 'InstStudents.dc.html'], ['Live Classes', 'Schedule sessions and share links or recordings.', 'InstSchedule.dc.html'], ['Students & Q&A', 'Class rosters and learner questions.', 'InstStudents.dc.html'], ['Personal AI Credits', 'Balance, purchases and usage.', 'InstAICredits.dc.html']];
+return {
+features: F.map(([t, d, href]) => ({ t, d, href })),
+tools: [
+{ title: 'Everything You Teach, Organized.', text: 'Open your assigned courses and find the lessons, files and assessments you need.', href: 'InstCourses.dc.html', bg: '#DDF5EF' },
+{ title: 'See What Students Understand.', text: 'Create practice tests, review class results and spot topics that need another explanation.', href: 'InstAssessments.dc.html', bg: '#ECEDFF' },
+{ title: 'Spend Less Time on Repetitive Preparation.', text: 'Generate drafts, then check accuracy and edit everything before sharing.', href: 'InstAICredits.dc.html', bg: '#FFF4D1' },
+{ title: 'Keep Classes and Questions Together.', text: 'Plan sessions, share Zoom or Google Meet links, upload replays and answer questions.', href: 'InstSchedule.dc.html', bg: '#FFEDDF' }
+],
+steps: ['Receive an invitation from a review center.', 'Open your instructor workspace.', 'Review assigned courses.', 'Prepare lessons and assessments.', 'Teach and support learners.', 'Review performance and improve.'].map((t, i) => ({ t, n: i + 1 })),
+faq: [
+{ q: 'How do I become an instructor?', a: 'A review center assigns or invites you, according to its onboarding process.' },
+{ q: 'Can I publish my own paid program?', a: 'That belongs to an educator account.' },
+{ q: 'Can I view all students?', a: 'Only students within granted access.' },
+{ q: 'Can I use AI?', a: 'Yes, if the feature and required credits are available.' },
+{ q: 'Can I host live classes?', a: 'Where the center has enabled supported session tools.' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

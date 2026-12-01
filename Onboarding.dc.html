@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rebyu — Set up your study plan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F7FB}
+a{color:#3B3FD8}a:hover{color:#272AA8}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F; display: flex; flex-direction: column">
+<header style="max-width: 880px; width: 100%; margin: 0 auto; padding: 28px 24px 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px">Rebyu</span><a href="Dashboard.dc.html" style="font-size: 14px; font-weight: 600">Skip for now</a></div>
+<ol aria-label="Progress" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="3"><li aria-current="{{ s.current }}" style="display: flex; flex-direction: column; gap: 8px"><span style="height: 8px; border-radius: 99px; background: {{ s.bar }}"></span><span style="font-size: 13px; font-weight: 700; color: {{ s.color }}">{{ s.n }}. {{ s.t }}</span></li></sc-for>
+</ol>
+</header>
+<main style="flex: 1; max-width: 880px; width: 100%; margin: 0 auto; padding: 40px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+
+<sc-if value="{{ s1 }}" hint-placeholder-val="{{ true }}">
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px">What are you preparing for?</h1>
+<p style="margin: 0; color: #4A5270; font-size: 17px">Pick one or more. You can change this later in your Profile.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px">
+<sc-for list="{{ exams }}" as="e" hint-placeholder-count="9"><button type="button" onClick="{{ e.toggle }}" aria-pressed="{{ e.pressed }}" style="{{ e.style }}"><span style="font-weight: 800; font-size: 16px">{{ e.name }}</span><span style="font-size: 13px; color: #4A5270">{{ e.kind }}</span></button></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px">When is your exam?</h1>
+<p style="margin: 0; color: #4A5270; font-size: 17px">We’ll build a countdown and a daily plan around it.</p>
+<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Target exam date<input type="date" value="2027-01-18" style="height: 48px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 12px; font: inherit; color: #10162F"></label>
+<label style="display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; align-self: end; height: 48px"><input type="checkbox" style="width: 20px; height: 20px; accent-color: #3B3FD8">I don’t know the date yet</label>
+<div style="grid-column: span 2; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 14px; font-weight: 700">Daily study goal</span>
+<div role="radiogroup" aria-label="Daily study goal" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px"><sc-for list="{{ goals }}" as="g" hint-placeholder-count="4"><button type="button" role="radio" aria-checked="{{ g.sel }}" onClick="{{ g.pick }}" style="{{ g.style }}"><b style="font-size: 20px; font-family: 'Bricolage Grotesque', sans-serif">{{ g.m }}</b><span style="font-size: 12px; color: #4A5270">{{ g.l }}</span></button></sc-for></div></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px">How do you want to study?</h1>
+<p style="margin: 0; color: #4A5270; font-size: 17px">Start with a short diagnostic so your plan focuses on the right topics.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+<sc-for list="{{ ways }}" as="w" hint-placeholder-count="3"><button type="button" role="radio" aria-checked="{{ w.sel }}" onClick="{{ w.pick }}" style="{{ w.style }}"><span style="width: 44px; height: 44px; border-radius: 50%; background: {{ w.bg }}; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10162F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ w.d }}"></path></svg></span><b style="font-size: 16px">{{ w.t }}</b><span style="font-size: 13px; color: #4A5270; line-height: 1.45">{{ w.x }}</span></button></sc-for>
+</div>
+<div style="background: #ECEDFF; border-radius: 20px; padding: 18px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center"><div style="flex: 1 1 300px"><b>Diagnostic test · 40 items · about 35 min</b><div style="font-size: 13px; color: #4A5270">Optional now — you can take it anytime from your Dashboard.</div></div><a href="MockExam.dc.html" style="padding: 12px 18px; border-radius: 12px; background: #FFFFFF; color: #10162F; font-weight: 700; text-decoration: none">Take it now</a></div>
+</sc-if>
+</main>
+<footer style="max-width: 880px; width: 100%; margin: 0 auto; padding: 0 24px 40px; box-sizing: border-box; display: flex; justify-content: space-between; gap: 12px">
+<button type="button" onClick="{{ back }}" disabled="{{ atStart }}" style="{{ backStyle }}">Back</button>
+<sc-if value="{{ notLast }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ next }}" style="padding: 15px 28px; border-radius: 14px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer">Continue</button></sc-if>
+<sc-if value="{{ isLast }}" hint-placeholder-val="{{ false }}"><a href="Dashboard.dc.html" style="padding: 15px 28px; border-radius: 14px; background: #3B3FD8; color: #FFFFFF; font-weight: 800; font-size: 16px; text-decoration: none">Go to my dashboard</a></sc-if>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { step: 1, ex: { 0: true }, goal: 1, way: 2 }; }
+renderVals() {
+const st = this.state.step;
+const card = (on) => 'display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 18px; border-radius: 18px; font: inherit; color: #10162F; cursor: pointer; text-align: left; ' + (on ? 'background: #ECEDFF; border: 2px solid #3B3FD8;' : 'background: #FFFFFF; border: 2px solid #E3E7F0;');
+const E = [['UPCAT', 'College entrance'], ['ACET', 'College entrance'], ['USTET', 'College entrance'], ['PUPCET', 'College entrance'], ['DOST-SEI', 'Scholarship'], ['Civil Service Exam', 'Qualifying'], ['LET', 'Licensure · Teaching'], ['NLE', 'Licensure · Nursing'], ['Other exam', 'Tell us later']];
+return {
+s1: st === 1, s2: st === 2, s3: st === 3, atStart: st === 1, notLast: st < 3, isLast: st === 3,
+steps: ['Exam goal', 'Exam date', 'Study style'].map((t, i) => ({ t, n: i + 1, current: i + 1 === st ? 'step' : 'false', bar: i + 1 <= st ? '#3B3FD8' : '#E3E7F0', color: i + 1 <= st ? '#10162F' : '#5A6280' })),
+exams: E.map(([name, kind], i) => { const on = !!this.state.ex[i]; return { name, kind, pressed: on ? 'true' : 'false', style: card(on), toggle: () => this.setState({ ex: { ...this.state.ex, [i]: !this.state.ex[i] } }) }; }),
+goals: [['15', 'min / day', 'Light'], ['30', 'min / day', 'Steady'], ['60', 'min / day', 'Serious'], ['90+', 'min / day', 'Intense']].map(([m, l], i) => ({ m, l, sel: i === this.state.goal ? 'true' : 'false', pick: () => this.setState({ goal: i }), style: card(i === this.state.goal) + ' align-items: center;' })),
+ways: [['On my own', 'Upload reviewers and use Rebyu’s study tools.', '#FFC93C', 'M3 7h6l2 2h10v10H3z'], ['With a review program', 'Join a program from a review center or creator.', '#8E91FF', 'M4 21V9l8-5 8 5v12M9 21v-6h6v6'], ['Both', 'Study on your own and follow a program.', '#7FD8C4', 'M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.5-.8z']].map(([t, x, bg, d], i) => ({ t, x, bg, d, sel: i === this.state.way ? 'true' : 'false', pick: () => this.setState({ way: i }), style: card(i === this.state.way) })),
+next: () => this.setState({ step: Math.min(3, st + 1) }), back: () => this.setState({ step: Math.max(1, st - 1) }),
+backStyle: 'padding: 15px 24px; border-radius: 14px; border: 1.5px solid #C4CAD9; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer; color: #10162F; ' + (st === 1 ? 'visibility: hidden;' : '')
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rebyu — Study game</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#10162F}
+a{color:#FFC93C}a:hover{color:#FFE08A}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 1080px; background: #10162F; font-family: Inter, system-ui, sans-serif; color: #FFFFFF; display: flex; flex-direction: column">
+<header style="max-width: 1100px; width: 100%; margin: 0 auto; padding: 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+<a href="Workspace.dc.html" style="padding: 10px 14px; border-radius: 12px; background: #1C2445; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 14px">‹ Workspace</a>
+<div style="flex: 1 1 240px"><div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px">Match Rush</div><div style="font-size: 13px; color: #C9CEE0">From: Chemistry Stoichiometry Drills.pdf</div></div>
+<div role="tablist" aria-label="Game type" style="display: flex; gap: 6px; background: #1C2445; padding: 4px; border-radius: 12px">
+<button type="button" role="tab" aria-selected="true" style="padding: 8px 14px; border: 0; border-radius: 9px; background: #FFC93C; color: #10162F; font: inherit; font-size: 13px; font-weight: 700">Match</button>
+<button type="button" role="tab" aria-selected="false" style="padding: 8px 14px; border: 0; border-radius: 9px; background: transparent; color: #C9CEE0; font: inherit; font-size: 13px; font-weight: 700">Speed quiz</button>
+<button type="button" role="tab" aria-selected="false" style="padding: 8px 14px; border: 0; border-radius: 9px; background: transparent; color: #C9CEE0; font: inherit; font-size: 13px; font-weight: 700">Word hunt</button>
+</div>
+</header>
+<div style="max-width: 1100px; width: 100%; margin: 0 auto; padding: 0 24px; box-sizing: border-box; display: flex; gap: 12px; flex-wrap: wrap">
+<div style="background: #1C2445; border-radius: 16px; padding: 14px 18px"><div style="font-size: 12px; color: #C9CEE0">Matched</div><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800">{{ matched }} / 5</div></div>
+<div style="background: #1C2445; border-radius: 16px; padding: 14px 18px"><div style="font-size: 12px; color: #C9CEE0">Combo</div><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800; color: #FFC93C">x{{ combo }}</div></div>
+<div style="background: #1C2445; border-radius: 16px; padding: 14px 18px"><div style="font-size: 12px; color: #C9CEE0">Best time</div><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800">0:48</div></div>
+</div>
+<main style="flex: 1; max-width: 1100px; width: 100%; margin: 0 auto; padding: 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 20px; align-content: flex-start">
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 12px"><span style="font-size: 13px; font-weight: 700; color: #C9CEE0; letter-spacing: 0.06em">TERMS</span>
+<sc-for list="{{ left }}" as="c" hint-placeholder-count="5"><button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.pressed }}" style="{{ c.style }}">{{ c.text }}</button></sc-for></div>
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 12px"><span style="font-size: 13px; font-weight: 700; color: #C9CEE0; letter-spacing: 0.06em">MEANINGS</span>
+<sc-for list="{{ right }}" as="c" hint-placeholder-count="5"><button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.pressed }}" style="{{ c.style }}">{{ c.text }}</button></sc-for></div>
+<sc-if value="{{ done }}" hint-placeholder-val="{{ false }}"><div style="flex: 1 1 100%; background: #FFC93C; color: #10162F; border-radius: 20px; padding: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 800">All matched! +40 XP</span><button type="button" onClick="{{ reset }}" style="padding: 12px 20px; border-radius: 12px; border: 0; background: #10162F; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Play again</button></div></sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { l: null, r: null, done: {}, combo: 1 }; }
+tryMatch(l, r) {
+if (l === null || r === null) return;
+if (l === r) this.setState({ l: null, r: null, done: { ...this.state.done, [l]: true }, combo: this.state.combo + 1 });
+else this.setState({ l: null, r: null, combo: 1 });
+}
+renderVals() {
+const P = [['Mole', '6.022 × 10²³ particles of a substance'], ['Molar mass', 'Mass of one mole, in grams per mole'], ['Limiting reactant', 'The reactant used up first'], ['Yield', 'Amount of product actually formed'], ['Coefficient', 'Number in front of a formula in a balanced equation']];
+const order = [2, 0, 4, 1, 3];
+const { l, r, done } = this.state;
+const st = (isDone, sel) => 'text-align: left; padding: 18px 20px; min-height: 64px; border-radius: 16px; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; ' + (isDone ? 'background: #3B3FD8; color: #FFFFFF; border: 2px solid #3B3FD8; opacity: 0.55;' : sel ? 'background: #FFC93C; color: #10162F; border: 2px solid #FFC93C;' : 'background: #1C2445; color: #FFFFFF; border: 2px solid #2E3A66;');
+const left = P.map((p, k) => ({ text: p[0], pressed: l === k ? 'true' : 'false', style: st(done[k], l === k), pick: () => { if (done[k]) return; this.setState({ l: k }); this.tryMatch(k, r); } }));
+const right = order.map(k => ({ text: P[k][1], pressed: r === k ? 'true' : 'false', style: st(done[k], r === k), pick: () => { if (done[k]) return; this.setState({ r: k }); this.tryMatch(l, k); } }));
+const matched = Object.keys(done).length;
+return { left, right, matched, combo: this.state.combo, done: matched === 5, reset: () => this.setState({ l: null, r: null, done: {}, combo: 1 }) };
+}
+}
+</script>
+</body>
+</html>

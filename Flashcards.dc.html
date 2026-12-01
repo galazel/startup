@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rebyu — Flashcards</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F7FB}
+a{color:#3B3FD8}a:hover{color:#272AA8}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F; display: flex; flex-direction: column">
+<header style="background: #FFFFFF; border-bottom: 1px solid #E3E7F0; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+<a href="Workspace.dc.html" style="padding: 10px 14px; border-radius: 12px; background: #F5F7FB; color: #10162F; text-decoration: none; font-weight: 600; font-size: 14px">‹ Workspace</a>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px"><div style="display: flex; justify-content: space-between; font-size: 14px"><span style="font-weight: 700">Reading Comprehension · Key terms</span><span style="color: #4A5270; font-weight: 600">Card {{ num }} of {{ total }}</span></div><div style="height: 8px; border-radius: 99px; background: #ECEDFF"><div style="height: 8px; border-radius: 99px; background: #3B3FD8; width: {{ pct }}%"></div></div></div>
+<span style="padding: 8px 12px; border-radius: 999px; background: #FFF4D1; font-weight: 700; font-size: 13px">{{ known }} mastered</span>
+</header>
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 40px 24px">
+<button type="button" onClick="{{ flip }}" aria-label="Flip card" style="{{ cardStyle }}">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; opacity: 0.8">{{ side }}</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: {{ size }}; font-weight: 800; line-height: 1.2; text-align: center">{{ text }}</span>
+<span style="font-size: 13px; opacity: 0.8">Click or tap to flip</span>
+</button>
+<sc-if value="{{ flipped }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center">
+<button type="button" onClick="{{ again }}" style="padding: 14px 22px; min-width: 120px; border-radius: 14px; border: 1.5px solid #B4480C; background: #FFEDDF; color: #8A3608; font: inherit; font-weight: 700; cursor: pointer">Again</button>
+<button type="button" onClick="{{ good }}" style="padding: 14px 22px; min-width: 120px; border-radius: 14px; border: 1.5px solid #C4CAD9; background: #FFFFFF; color: #10162F; font: inherit; font-weight: 700; cursor: pointer">Good</button>
+<button type="button" onClick="{{ easy }}" style="padding: 14px 22px; min-width: 120px; border-radius: 14px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Easy</button>
+</div>
+</sc-if>
+<sc-if value="{{ notFlipped }}" hint-placeholder-val="{{ true }}"><p style="margin: 0; color: #4A5270; font-size: 14px">Think of the answer first, then flip.</p></sc-if>
+<p style="margin: 0; font-size: 12px; color: #5A6280">AI-generated from your file · edit any card in Library</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { i: 0, flipped: false, known: 3 }; }
+renderVals() {
+const cards = [
+['Main idea', 'The single point the author wants the reader to understand.'],
+['Supporting detail', 'Evidence that explains how, why or what kind — the main idea still stands without it.'],
+['Inference', 'A conclusion drawn from clues in the text that is not stated directly.'],
+['Tone', 'The author’s attitude toward the subject, shown through word choice.'],
+['Context clue', 'Nearby words that help you work out the meaning of an unfamiliar word.']
+];
+const { i, flipped } = this.state;
+const c = cards[i % cards.length];
+const go = (k) => () => this.setState({ i: (i + 1) % cards.length, flipped: false, known: this.state.known + k });
+return {
+num: i + 1, total: cards.length, pct: Math.round((i + 1) / cards.length * 100), known: this.state.known,
+flipped, notFlipped: !flipped,
+side: flipped ? 'ANSWER' : 'TERM', text: flipped ? c[1] : c[0], size: flipped ? '30px' : '52px',
+cardStyle: 'width: 100%; max-width: 720px; min-height: 380px; border-radius: 32px; padding: 40px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 20px; cursor: pointer; font: inherit; box-shadow: 0 24px 48px rgba(16,22,47,0.10); ' + (flipped ? 'background: #3B3FD8; color: #FFFFFF; border: 0;' : 'background: #FFFFFF; color: #10162F; border: 1px solid #E3E7F0;'),
+flip: () => this.setState({ flipped: !flipped }),
+again: go(0), good: go(1), easy: go(1)
+};
+}
+}
+</script>
+</body>
+</html>

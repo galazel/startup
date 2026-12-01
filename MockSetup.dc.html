@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rebyu — Mock exams</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F7FB}
+a{color:#3B3FD8}a:hover{color:#272AA8}
+</style>
+</helmet>
+<div style="position: relative; display: flex; flex-wrap: wrap; width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F">
+<div style="flex: 1 1 248px; max-width: 280px; min-width: 220px"><dc-import name="Sidebar" active="workspace" hint-size="100%,1000px"></dc-import></div>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+<div><a href="Workspace.dc.html" style="font-size: 14px; font-weight: 600; text-decoration: none">‹ Workspace</a><h1 style="margin: 4px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 36px">Mock exams</h1><p style="margin: 6px 0 0; color: #4A5270">Every mock exam you’ve created from your files. Practice only — not official exams.</p></div>
+<button type="button" onClick="{{ open }}" style="display: flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 14px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"></path></svg>Upload files to create</button>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<div role="tablist" style="display: flex; gap: 4px; background: #FFFFFF; border: 1px solid #E3E7F0; padding: 4px; border-radius: 12px">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }} <span style="opacity: 0.7">{{ t.count }}</span></button></sc-for>
+</div>
+<span style="margin-left: auto; font-size: 14px; color: #4A5270">{{ shown }} mock exams</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{ exams }}" as="e" hint-placeholder-count="5">
+<article style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center">
+<span style="width: 52px; height: 52px; flex: 0 0 52px; border-radius: 16px; background: {{ e.bg }}; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10162F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2 2M10 2h4"></path></svg></span>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-size: 18px">{{ e.name }}</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ e.files }}" as="f" hint-placeholder-count="2"><span style="font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 999px; background: #F5F7FB; color: #4A5270">{{ f }}</span></sc-for></div>
+<span style="font-size: 13px; color: #4A5270">{{ e.items }} items · {{ e.time }} · created {{ e.date }}</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px; min-width: 110px">
+<span style="font-size: 12px; font-weight: 600; color: #4A5270">{{ e.scoreLabel }}</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 800; color: {{ e.scoreColor }}">{{ e.score }}</span>
+</div>
+<div style="display: flex; gap: 8px">
+<sc-if value="{{ e.taken }}" hint-placeholder-val="{{ true }}"><a href="MockResults.dc.html" style="padding: 11px 14px; border-radius: 12px; border: 1.5px solid #C4CAD9; color: #10162F; font-weight: 700; font-size: 14px; text-decoration: none">Results</a></sc-if>
+<a href="MockExam.dc.html" style="padding: 11px 16px; border-radius: 12px; background: #3B3FD8; color: #FFFFFF; font-weight: 700; font-size: 14px; text-decoration: none">{{ e.cta }}</a>
+</div>
+</article>
+</sc-for>
+</div>
+</main>
+
+<sc-if value="{{ modal }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(16,22,47,0.55); display: flex; justify-content: center; align-items: flex-start; padding: 48px 24px; box-sizing: border-box">
+<div role="dialog" aria-modal="true" aria-labelledby="up-title" style="width: 100%; max-width: 720px; background: #FFFFFF; border-radius: 28px; box-shadow: 0 32px 64px rgba(16,22,47,0.25); display: flex; flex-direction: column; overflow: hidden">
+<div style="padding: 22px 28px; border-bottom: 1px solid #E3E7F0; display: flex; justify-content: space-between; align-items: center"><div><h2 id="up-title" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 800">Create a mock exam from files</h2><p style="margin: 4px 0 0; font-size: 14px; color: #4A5270">Upload reviewers or pick files already in your Workspace.</p></div><button type="button" onClick="{{ close }}" aria-label="Close" style="width: 44px; height: 44px; border-radius: 12px; border: 0; background: #F5F7FB; cursor: pointer; font-size: 22px; color: #10162F">×</button></div>
+<div style="padding: 22px 28px; display: flex; flex-direction: column; gap: 18px">
+<button type="button" onClick="{{ addUpload }}" style="border: 2px dashed #B9BEF5; background: #ECEDFF; border-radius: 20px; padding: 24px; display: flex; gap: 16px; align-items: center; font: inherit; color: #10162F; cursor: pointer; text-align: left">
+<span style="width: 52px; height: 52px; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3B3FD8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 16px">Drop files here or browse</b><span style="font-size: 13px; color: #4A5270">PDF, Word or slides · [SIZE LIMIT] · saved to your Workspace</span></span>
+</button>
+<fieldset style="border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px">
+<legend style="font-size: 14px; font-weight: 700; padding: 0; margin-bottom: 8px">Files to use ({{ pickedCount }} selected)</legend>
+<sc-for list="{{ fileRows }}" as="f" hint-placeholder-count="5">
+<label style="{{ f.style }}"><input type="checkbox" checked="{{ f.on }}" onChange="{{ f.toggle }}" style="width: 20px; height: 20px; accent-color: #3B3FD8"><span style="flex: 1; font-weight: 600; font-size: 14px">{{ f.name }}</span><sc-if value="{{ f.isNew }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #FFF4D1; color: #6B4A00">Just uploaded</span></sc-if><span style="font-size: 12px; color: #4A5270">{{ f.meta }}</span></label>
+</sc-for>
+</fieldset>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<label style="grid-column: span 3; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Mock exam name<input type="text" value="Reading + Algebra Mock" style="height: 46px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 14px; font: inherit; font-weight: 500; color: #10162F"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Items<select style="height: 46px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 10px; font: inherit; font-weight: 600; color: #10162F; background: #FFFFFF"><option>20</option><option selected>30</option><option>50</option><option>100</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Duration<select style="height: 46px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 10px; font: inherit; font-weight: 600; color: #10162F; background: #FFFFFF"><option>30 min</option><option selected>45 min</option><option>1 hour</option><option>Untimed</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Question type<select style="height: 46px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 10px; font: inherit; font-weight: 600; color: #10162F; background: #FFFFFF"><option>Multiple choice</option><option>Mixed</option><option>True or false</option></select></label>
+</div>
+<span style="font-size: 12px; color: #5A6280">Questions are AI-generated from your files and labeled. Check them against the source.</span>
+</div>
+<div style="padding: 18px 28px; border-top: 1px solid #E3E7F0; background: #F9FAFC; display: flex; gap: 12px; justify-content: flex-end">
+<button type="button" onClick="{{ close }}" style="padding: 13px 18px; border-radius: 14px; border: 1.5px solid #C4CAD9; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer; color: #10162F">Cancel</button>
+<button type="button" onClick="{{ create }}" style="padding: 13px 22px; border-radius: 14px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer">Create mock exam</button>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { tab: 'All', modal: false, picked: { 0: true, 1: true }, uploaded: false, created: false }; }
+renderVals() {
+const base = [
+['Reading Comprehension Mock 1', ['UPCAT Reading Reviewer.pdf'], 50, '60 min', 'Nov 28', '86%'],
+['Algebra Speed Mock', ['Algebra Formulas.pdf'], 30, '30 min', 'Nov 25', '72%'],
+['Science Mixed Mock', ['Earth Science Notes.docx', 'Stoichiometry Drills.pdf'], 50, '1 hour', 'Nov 20', '64%'],
+['Philippine Lit Mock', ['Philippine Literature Timeline.pptx'], 25, '30 min', 'Nov 14', ''],
+['Full Review Mock', ['5 files'], 100, '2 hours', 'Nov 9', '']
+];
+if (this.state.created) base.unshift(['Reading + Algebra Mock', ['UPCAT Reading Reviewer.pdf', 'Algebra Formulas.pdf'], 30, '45 min', 'Dec 2', '']);
+const bgs = ['#ECEDFF', '#FFF4D1', '#DDF5EF', '#FFEDDF'];
+const all = base.map(([name, files, items, time, date, score], i) => ({ name, files, items, time, date,
+taken: !!score, score: score || '—', scoreLabel: score ? 'Best score' : 'Not taken yet', cta: score ? 'Retake' : 'Start',
+scoreColor: !score ? '#5A6280' : (parseInt(score) < 70 ? '#B4480C' : '#3B3FD8'), bg: bgs[i % 4] }));
+const tab = this.state.tab;
+const filt = (t) => all.filter(e => t === 'All' || (t === 'Taken' ? e.taken : !e.taken));
+const tabs = ['All', 'Taken', 'Not taken'].map(label => ({ label, count: filt(label).length, sel: label === tab ? 'true' : 'false', pick: () => this.setState({ tab: label }),
+style: 'padding: 8px 14px; min-height: 36px; border: 0; border-radius: 9px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; ' + (label === tab ? 'background: #10162F; color: #FFFFFF;' : 'background: transparent; color: #4A5270;') }));
+const files = [['UPCAT Reading Reviewer.pdf', '42 pages'], ['Algebra Formulas.pdf', '18 pages'], ['Earth Science Notes.docx', '11 pages'], ['Philippine Literature Timeline.pptx', '24 slides'], ['Stoichiometry Drills.pdf', '9 pages']];
+if (this.state.uploaded) files.unshift(['Geometry Practice Set.pdf', '14 pages']);
+const off = this.state.uploaded ? 1 : 0;
+const fileRows = files.map(([name, meta], i) => { const k = i - off; const key = k < 0 ? 'new' : k; const on = !!this.state.picked[key]; return { name, meta, on, isNew: k < 0,
+toggle: () => this.setState({ picked: { ...this.state.picked, [key]: !this.state.picked[key] } }),
+style: 'display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 14px; cursor: pointer; ' + (on ? 'background: #ECEDFF; border: 1.5px solid #3B3FD8;' : 'background: #FFFFFF; border: 1.5px solid #E3E7F0;') }; });
+const exams = filt(tab);
+return { tabs, exams, shown: exams.length, modal: this.state.modal, fileRows, pickedCount: fileRows.filter(f => f.on).length,
+open: () => this.setState({ modal: true }), close: () => this.setState({ modal: false }),
+addUpload: () => this.setState({ uploaded: true, picked: { ...this.state.picked, new: true } }),
+create: () => this.setState({ modal: false, created: true, tab: 'All' }) };
+}
+}
+</script>
+</body>
+</html>

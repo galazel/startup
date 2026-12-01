@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rebyu — Live classes and schedule</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F7FB}
+a{color:#3B3FD8}a:hover{color:#272AA8}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F">
+<div style="flex: 1 1 248px; max-width: 280px; min-width: 220px"><dc-import name="PortalNav" role="instructor" active="schedule" hint-size="100%,1000px"></dc-import></div>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between">
+<div><h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 36px">Live classes &amp; schedule</h1><p style="margin: 6px 0 0; color: #4A5270">Week of Dec 1 – 7, 2026</p></div>
+<button type="button" onClick="{{ toggleForm }}" style="padding: 14px 20px; border-radius: 14px; border: 0; background: #0F6B5A; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">{{ formBtn }}</button>
+</div>
+<sc-if value="{{ showForm }}" hint-placeholder-val="{{ false }}">
+<section style="background: #FFFFFF; border: 1.5px solid #0F6B5A; border-radius: 22px; padding: 20px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: end">
+<label style="grid-column: span 2; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Session title<input type="text" value="Sector area re-explanation" style="height: 44px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 12px; font: inherit; color: #10162F"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Course<select style="height: 44px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 10px; font: inherit; color: #10162F; background: #FFFFFF"><option>UPCAT Math · Batch 3</option><option>DOST-SEI Science</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Date &amp; time<input type="datetime-local" value="2026-12-06T19:00" style="height: 44px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 10px; font: inherit; color: #10162F"></label>
+<label style="grid-column: span 3; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Zoom or Google Meet link<input type="url" placeholder="https://" style="height: 44px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 12px; font: inherit; color: #10162F"></label>
+<button type="button" onClick="{{ toggleForm }}" style="height: 44px; border-radius: 12px; border: 0; background: #0F6B5A; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Schedule</button>
+</section>
+</sc-if>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ week }}" as="d" hint-placeholder-count="7">
+<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 16px; padding: 10px; min-height: 130px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 700; color: #4A5270">{{ d.day }}</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">{{ d.n }}</span>
+<sc-for list="{{ d.ev }}" as="e" hint-placeholder-count="1"><span style="font-size: 11px; font-weight: 700; padding: 5px 7px; border-radius: 8px; background: {{ e.bg }}; line-height: 1.3">{{ e.t }}</span></sc-for>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px">Upcoming</h2>
+<sc-for list="{{ upcoming }}" as="s" hint-placeholder-count="3"><div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 18px; padding: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center"><div style="flex: 1 1 220px"><b>{{ s.t }}</b><div style="font-size: 13px; color: #4A5270">{{ s.c }} · {{ s.when }}</div><div style="font-size: 13px; color: #0F6B5A; font-weight: 600; margin-top: 4px">{{ s.tool }} link added</div></div><button type="button" style="padding: 9px 14px; border-radius: 10px; border: 1.5px solid #C4CAD9; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer; color: #10162F">Edit</button><a href="#" style="padding: 9px 14px; border-radius: 10px; background: #0F6B5A; color: #FFFFFF; font-weight: 700; text-decoration: none; font-size: 14px">Start</a></div></sc-for>
+</section>
+<section style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px">Past sessions &amp; replays</h2>
+<sc-for list="{{ past }}" as="s" hint-placeholder-count="3"><div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 18px; padding: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center"><div style="flex: 1 1 200px"><b>{{ s.t }}</b><div style="font-size: 13px; color: #4A5270">{{ s.when }} · {{ s.att }} attended</div></div><sc-if value="{{ s.has }}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #DDF5EF; color: #0F6B5A">Replay uploaded</span></sc-if><sc-if value="{{ s.missing }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ s.upload }}" style="padding: 9px 14px; border-radius: 10px; border: 1.5px dashed #0F6B5A; background: #FFFFFF; color: #0F6B5A; font: inherit; font-weight: 700; cursor: pointer">Upload replay</button></sc-if></div></sc-for>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { form: false, up: {} }; }
+renderVals() {
+const M = '#DDF5EF', S = '#ECEDFF';
+const ev = { 4: [{ t: '7 PM · UPCAT Math Q&A', bg: M }], 6: [{ t: '9 AM · DOST-SEI Science', bg: S }], 7: [{ t: '7 PM · Math drills', bg: M }] };
+const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+return {
+showForm: this.state.form, formBtn: this.state.form ? 'Close' : '+ Schedule session', toggleForm: () => this.setState({ form: !this.state.form }),
+week: days.map((day, i) => ({ day, n: i + 1, ev: ev[i + 1] || [] })),
+upcoming: [['UPCAT Math Q&A', 'UPCAT Math · Batch 3', 'Thu, Dec 4 · 7:00 PM', 'Zoom'], ['DOST-SEI Science live review', 'DOST-SEI Science', 'Sat, Dec 6 · 9:00 AM', 'Google Meet'], ['Math speed drills', 'UPCAT Math · Batch 3', 'Sun, Dec 7 · 7:00 PM', 'Zoom']].map(([t, c, when, tool]) => ({ t, c, when, tool })),
+past: [['Linear equations clinic', 'Nov 27', 141, true], ['Stoichiometry walkthrough', 'Nov 25', 96, false], ['Fractions warm-up', 'Nov 20', 158, true]].map(([t, when, att, has], i) => { const h = has || !!this.state.up[i]; return { t, when, att, has: h, missing: !h, upload: () => this.setState({ up: { ...this.state.up, [i]: true } }) }; })
+};
+}
+}
+</script>
+</body>
+</html>

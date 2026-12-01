@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rebyu — Quiz</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F7FB}
+a{color:#3B3FD8}a:hover{color:#272AA8}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 1080px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; color: #10162F; display: flex; flex-direction: column">
+<header style="max-width: 960px; width: 100%; margin: 0 auto; padding: 24px; box-sizing: border-box; display: flex; gap: 16px; align-items: center">
+<a href="Workspace.dc.html" aria-label="Close quiz" style="width: 44px; height: 44px; border-radius: 12px; background: #F5F7FB; display: flex; align-items: center; justify-content: center; color: #10162F; text-decoration: none; font-size: 22px">×</a>
+<div style="flex: 1; height: 14px; border-radius: 99px; background: #ECEDFF"><div style="height: 14px; border-radius: 99px; background: #3B3FD8; width: {{ pct }}%"></div></div>
+<span style="display: flex; gap: 6px; align-items: center; font-weight: 800; color: #10162F"><svg width="20" height="20" viewBox="0 0 24 24" fill="#FFC93C" stroke="#10162F" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.5-.8z"></path></svg>{{ xp }} XP</span>
+</header>
+<main style="flex: 1; max-width: 760px; width: 100%; margin: 0 auto; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<span style="font-size: 13px; font-weight: 700; color: #3B3FD8; letter-spacing: 0.06em">ALGEBRA RECALL QUIZ · QUESTION {{ num }} OF 3</span>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 34px; font-weight: 800; line-height: 1.25">{{ q.text }}</h1>
+<div role="radiogroup" aria-label="Answers" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<sc-for list="{{ choices }}" as="c" hint-placeholder-count="4"><button type="button" role="radio" aria-checked="{{ c.checked }}" onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.text }}</button></sc-for>
+</div>
+</main>
+<footer style="{{ footStyle }}">
+<div style="max-width: 760px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 4px; flex: 1 1 360px">
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">{{ verdict }}</span>
+<span style="font-size: 15px; line-height: 1.5">{{ explain }}</span>
+</div>
+<button type="button" onClick="{{ action }}" style="{{ btnStyle }}">{{ btnLabel }}</button>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { i: 0, pick: null, checked: false, xp: 20 }; }
+renderVals() {
+const Q = [
+{ text: 'Solve for x: 2x + 6 = 14', choices: ['x = 3', 'x = 4', 'x = 10', 'x = 7'], a: 1, why: 'Subtract 6 from both sides (2x = 8), then divide by 2.' },
+{ text: 'What is the slope of y = −3x + 5?', choices: ['5', '3', '−3', '−5'], a: 2, why: 'In y = mx + b, the slope is m, the number multiplying x.' },
+{ text: 'Simplify: (x²)(x³)', choices: ['x⁵', 'x⁶', '2x⁵', 'x¹'], a: 0, why: 'When multiplying powers with the same base, add the exponents.' }
+];
+const { i, pick, checked } = this.state;
+const q = Q[i % Q.length];
+const right = pick === q.a;
+const choices = q.choices.map((text, k) => {
+let st = 'padding: 22px; min-height: 80px; border-radius: 18px; font: inherit; font-size: 20px; font-weight: 700; cursor: pointer; color: #10162F; ';
+if (checked && k === q.a) st += 'background: #ECEDFF; border: 2px solid #3B3FD8; box-shadow: 0 4px 0 #3B3FD8;';
+else if (checked && k === pick) st += 'background: #FFEDDF; border: 2px solid #B4480C; box-shadow: 0 4px 0 #B4480C;';
+else if (k === pick) st += 'background: #ECEDFF; border: 2px solid #3B3FD8; box-shadow: 0 4px 0 #3B3FD8;';
+else st += 'background: #FFFFFF; border: 2px solid #E3E7F0; box-shadow: 0 4px 0 #E3E7F0;';
+return { text, checked: k === pick ? 'true' : 'false', style: st, pick: () => { if (!checked) this.setState({ pick: k }); } };
+});
+const btnBase = 'padding: 16px 32px; min-width: 180px; border-radius: 16px; border: 0; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; ';
+let footStyle = 'border-top: 2px solid #E3E7F0; background: #FFFFFF; color: #10162F;';
+let verdict = 'Pick an answer', explain = 'Then press Check.';
+if (checked) {
+footStyle = right ? 'background: #ECEDFF; color: #1E2290;' : 'background: #FFEDDF; color: #8A3608;';
+verdict = right ? 'Correct! +10 XP' : 'Not quite — saved to your Mistake bank';
+explain = q.why;
+}
+return {
+q, choices, num: i % Q.length + 1, pct: Math.round(((i % Q.length) + (checked ? 1 : 0)) / Q.length * 100), xp: this.state.xp,
+footStyle, verdict, explain,
+btnLabel: checked ? 'Continue' : 'Check',
+btnStyle: btnBase + (pick === null && !checked ? 'background: #E3E7F0; color: #5A6280;' : (checked && !right ? 'background: #B4480C; color: #FFFFFF;' : 'background: #3B3FD8; color: #FFFFFF;')),
+action: () => {
+if (!checked) { if (pick !== null) this.setState({ checked: true, xp: this.state.xp + (right ? 10 : 0) }); }
+else this.setState({ i: i + 1, pick: null, checked: false });
+}
+};
+}
+}
+</script>
+</body>
+</html>

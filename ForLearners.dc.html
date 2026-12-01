@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rebyu — For Learners</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F7FB}
+a{color:#3B3FD8}a:hover{color:#272AA8}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #10162F; background: #F5F7FB; width: 100%">
+<dc-import name="SiteHeader" active="learners" hint-size="100%,80px"></dc-import>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 20px">
+<span style="align-self: flex-start; padding: 8px 14px; border-radius: 999px; background: #ECEDFF; color: #3B3FD8; font-weight: 700; font-size: 13px; letter-spacing: 0.08em">FOR LEARNERS</span>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 64px; line-height: 1.02">Prepare for Your Next Big Exam.</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #4A5270">Organize your reviewers, practice with quizzes and mock exams, get AI study help and see where you can improve.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="SignIn.dc.html" style="padding: 16px 26px; border-radius: 14px; background: #3B3FD8; color: #FFFFFF; font-weight: 700; text-decoration: none">Start Studying Free</a><a href="Exams.dc.html" style="padding: 16px 26px; border-radius: 14px; border: 1.5px solid #10162F; color: #10162F; font-weight: 700; text-decoration: none">Explore Exams</a></div>
+</div>
+<div style="flex: 1 1 420px; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 28px; padding: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; box-shadow: 0 24px 48px rgba(16,22,47,0.08)">
+<div style="grid-column: span 2; background: #3B3FD8; color: #FFFFFF; border-radius: 20px; padding: 20px; display: flex; justify-content: space-between; align-items: center"><div><div style="font-size: 13px; color: #E4E5FF">UPCAT countdown</div><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; font-weight: 800">47 days</div></div><span style="background: #FFC93C; color: #10162F; padding: 8px 12px; border-radius: 999px; font-weight: 700; font-size: 13px">12-day streak</span></div>
+<div style="background: #FFF4D1; border-radius: 18px; padding: 16px"><div style="font-size: 13px; font-weight: 600">Today’s plan</div><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800">4 tasks</div></div>
+<div style="background: #ECEDFF; border-radius: 18px; padding: 16px"><div style="font-size: 13px; font-weight: 600">Readiness estimate</div><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800">68%</div></div>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border-top: 1px solid #E3E7F0; border-bottom: 1px solid #E3E7F0">
+<div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 28px">
+<div style="max-width: 760px; display: flex; flex-direction: column; gap: 12px"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px">Your Exam Preparation, Organized.</h2><p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A5270">Instead of switching between files, videos, notes and practice questions, keep your exam preparation in one place. Study independently or join a review program.</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px">
+<sc-for list="{{ features }}" as="f" hint-placeholder-count="12">
+<div style="border: 1px solid #E3E7F0; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 8px; background: #FFFFFF">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 700; font-size: 17px">{{ f.t }}</span><sc-if value="{{ f.soon }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #FFF4D1; color: #6B4A00">Coming Soon</span></sc-if></div>
+<span style="font-size: 14px; color: #4A5270; line-height: 1.5">{{ f.d }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 24px">
+<sc-for list="{{ tools }}" as="t" hint-placeholder-count="3">
+<div style="background: {{ t.bg }}; border-radius: 32px; padding: 40px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 12px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #4A5270">FEATURED TOOL</span><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 36px; font-weight: 800">{{ t.title }}</h3><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4A5270">{{ t.text }}</p><span style="font-size: 13px; color: #4A5270">{{ t.note }}</span><a href="{{ t.href }}" style="align-self: flex-start; margin-top: 6px; padding: 14px 22px; border-radius: 14px; background: #10162F; color: #FFFFFF; font-weight: 700; text-decoration: none">Try it</a></div>
+<div style="flex: 1 1 380px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<sc-for list="{{ t.steps }}" as="s" hint-placeholder-count="4"><span style="background: #FFFFFF; padding: 14px 16px; border-radius: 16px; font-weight: 600; font-size: 15px; box-shadow: 0 4px 12px rgba(16,22,47,0.06)">{{ s }}</span></sc-for>
+</div>
+</div>
+</sc-for>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 24px 72px; display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px">How to Get Started</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px">
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="6">
+<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 12px"><span style="width: 40px; height: 40px; border-radius: 12px; background: #FFC93C; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px">{{ s.n }}</span><span style="font-weight: 600; line-height: 1.45">{{ s.t }}</span></div>
+</sc-for>
+</div>
+</section>
+
+<section style="max-width: 900px; margin: 0 auto; padding: 0 24px 72px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px">Learner FAQ</h2>
+<sc-for list="{{ faq }}" as="q" hint-placeholder-count="5"><details style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 18px; padding: 18px 22px"><summary style="font-weight: 700; font-size: 17px; cursor: pointer">{{ q.q }}</summary><p style="margin: 10px 0 0; color: #4A5270; line-height: 1.6">{{ q.a }}</p></details></sc-for>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 24px 72px">
+<div style="background: #3B3FD8; color: #FFFFFF; border-radius: 36px; padding: 56px 40px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 52px">Make Your Study Time Count.</h2>
+<p style="margin: 0; font-size: 18px; color: #E4E5FF">Start preparing with a clearer plan and tools that support your goals.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center"><a href="Dashboard.dc.html" style="padding: 16px 26px; border-radius: 14px; background: #FFC93C; color: #10162F; font-weight: 700; text-decoration: none">Start Studying Free</a><a href="CollegePrep.dc.html" style="padding: 16px 26px; border-radius: 14px; border: 1.5px solid #FFFFFF; color: #FFFFFF; font-weight: 700; text-decoration: none">Explore Exams</a></div>
+</div>
+</section>
+<dc-import name="SiteFooter" hint-size="100%,320px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3300}}'>
+class Component extends DCLogic {
+renderVals() {
+const F = (t, d, soon) => ({ t, d, soon: !!soon });
+return {
+features: [
+F('Dashboard & Analytics', 'Exam countdown, study plan, streaks, topic performance and estimated readiness.'),
+F('College Prep', 'Exam-specific subjects, lessons and practice sets.'),
+F('Workspace', 'Upload reviewers and generate flashcards, quizzes, courses, mock exams and games.'),
+F('AI Study Mode', 'Read a document beside an AI Tutor and check source references.'),
+F('Mock Exams', 'Timed practice tests with results you can review.'),
+F('Mistake Bank', 'Save incorrect answers and practice them again.'),
+F('Review Program Discovery', 'Browse courses from educators and review centers.'),
+F('Library', 'Find saved and generated resources.'),
+F('Calendar', 'Plan study sessions and important exam dates.'),
+F('Profile & Achievements', 'Manage goals, badges and streaks.'),
+F('Community & Study Together', 'Ask questions, discuss and study in rooms.', true),
+F('Video Learning', 'Watch educator lessons with study aids alongside.', true)
+],
+tools: [
+{ title: 'Turn Your Reviewers Into Study Tools.', text: 'Upload a PDF or document, then create practice resources from it.', note: 'AI responses can be inaccurate; check the original material.', href: 'Workspace.dc.html', bg: '#ECEDFF', steps: ['Upload a file', '→', 'Generate flashcards or quizzes', '→', 'Open beside the AI Tutor', '→', 'Ask for explanations'] },
+{ title: 'Know What to Study Next.', text: 'Set your target exam and date, review your study tasks and see which topics need more practice.', note: 'Readiness is an estimate, not a promise of passing.', href: 'Dashboard.dc.html', bg: '#FFF4D1', steps: ['Exam countdown', 'Daily tasks', 'Completed lessons', 'Weak topics', 'Recent scores', 'Readiness estimate'] },
+{ title: 'Practice. Learn From Mistakes. Improve.', text: 'Try timed practice exams, check explanations and revisit questions you missed.', note: 'Practice exams are not official exams.', href: 'MockSetup.dc.html', bg: '#DDF5EF', steps: ['Take exam', '→', 'See results', '→', 'Save missed questions', '→', 'Retry by topic'] }
+],
+steps: ['Create a learner account.', 'Choose your exam and target date.', 'Add materials or explore a review program.', 'Study using lessons, quizzes and AI help.', 'Take mock exams and review mistakes.', 'Track progress and adjust your plan.'].map((t, i) => ({ t, n: i + 1 })),
+faq: [
+{ q: 'Can I upload my own reviewers?', a: '[SUPPORTED FILE TYPES AND LIMITS]' },
+{ q: 'Can I study without a review center?', a: 'Yes, independent study is a planned learner pathway.' },
+{ q: 'Are mock exams official?', a: 'No. Practice materials are clearly labeled with their source.' },
+{ q: 'Can the AI Tutor make mistakes?', a: 'Yes. Verify important answers against your materials.' },
+{ q: 'Is everything free?', a: '[PLAN LIMITS — add when pricing is final]' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rebyu — Mock exam in progress</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F7FB}
+a{color:#3B3FD8}a:hover{color:#272AA8}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F; display: flex; flex-direction: column">
+<header style="background: #FFFFFF; border-bottom: 1px solid #E3E7F0; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+<a href="MockSetup.dc.html" style="padding: 10px 14px; border-radius: 12px; background: #F5F7FB; color: #10162F; text-decoration: none; font-weight: 600; font-size: 14px">Exit</a>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span style="font-weight: 700">UPCAT Full Review · Mock 3</span><span style="color: #4A5270; font-weight: 600">{{ answeredCount }} of 50 answered</span></div>
+<div style="height: 8px; border-radius: 99px; background: #ECEDFF"><div style="height: 8px; border-radius: 99px; background: #3B3FD8; width: {{ progressPct }}%"></div></div>
+</div>
+<div role="timer" aria-label="Time left" style="display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 12px; background: #10162F; color: #FFFFFF; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 22px; font-variant-numeric: tabular-nums">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFC93C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2 2M10 2h4"></path></svg>{{ clock }}</div>
+<a href="MockResults.dc.html" style="padding: 12px 18px; border-radius: 12px; background: #3B3FD8; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 14px">Submit exam</a>
+</header>
+
+<div style="flex: 1; max-width: 1280px; width: 100%; margin: 0 auto; padding: 32px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section style="flex: 3 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 28px; padding: 36px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px">
+<span style="font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: #ECEDFF; color: #3B3FD8">{{ q.subject }}</span>
+<button type="button" onClick="{{ toggleFlag }}" aria-pressed="{{ flagPressed }}" style="{{ flagStyle }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5"></path></svg>{{ flagLabel }}</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 14px; font-weight: 600; color: #4A5270">Question {{ qNum }} of 50</span>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 28px; line-height: 1.3">{{ q.text }}</h1>
+</div>
+<div role="radiogroup" aria-label="Choices" style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{ choices }}" as="c" hint-placeholder-count="4">
+<button type="button" role="radio" aria-checked="{{ c.checked }}" onClick="{{ c.pick }}" style="{{ c.style }}">
+<span style="{{ c.letterStyle }}">{{ c.letter }}</span>
+<span style="flex: 1; text-align: left">{{ c.text }}</span>
+</button>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding-top: 8px">
+<button type="button" onClick="{{ prev }}" style="padding: 14px 22px; border-radius: 14px; border: 1.5px solid #C4CAD9; background: #FFFFFF; font: inherit; font-weight: 700; color: #10162F; cursor: pointer">Previous</button>
+<button type="button" onClick="{{ next }}" style="padding: 14px 26px; border-radius: 14px; border: 0; background: #3B3FD8; font: inherit; font-weight: 700; color: #FFFFFF; cursor: pointer">Next question</button>
+</div>
+</section>
+
+<aside style="flex: 1 1 280px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700">Questions</h2>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="50">
+<button type="button" onClick="{{ n.go }}" aria-label="{{ n.aria }}" style="{{ n.style }}">{{ n.num }}</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #4A5270">
+<span style="display: flex; gap: 8px; align-items: center"><span style="width: 14px; height: 14px; border-radius: 4px; background: #3B3FD8"></span>Answered</span>
+<span style="display: flex; gap: 8px; align-items: center"><span style="width: 14px; height: 14px; border-radius: 4px; background: #FFC93C"></span>Flagged for review</span>
+<span style="display: flex; gap: 8px; align-items: center"><span style="width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid #C4CAD9"></span>Not answered</span>
+</div>
+</aside>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+const ans = {}; for (let i = 0; i < 11; i++) ans[i] = (i * 7) % 4;
+this.state = { cur: 11, ans, flags: { 4: true, 9: true }, secs: 42 * 60 + 18 };
+}
+componentDidMount() { this.timer = setInterval(() => this.setState({ secs: Math.max(0, this.state.secs - 1) }), 1000); }
+componentWillUnmount() { clearInterval(this.timer); }
+renderVals() {
+const bank = [
+{ subject: 'Mathematics', text: 'If 3x − 7 = 2x + 5, what is the value of x?', choices: ['−2', '2', '12', '−12'] },
+{ subject: 'Reading Comprehension', text: 'Which choice best states the main idea of a paragraph that lists three causes of coastal erosion?', choices: ['Waves move sand', 'Coastal erosion has several causes', 'Seawalls stop erosion', 'Beaches are shrinking in Luzon'] },
+{ subject: 'Science', text: 'Which of the following is a chemical change?', choices: ['Ice melting', 'Salt dissolving in water', 'Iron rusting', 'Paper being cut'] },
+{ subject: 'Language Proficiency', text: 'Choose the correctly punctuated sentence.', choices: ['However the rain stopped.', 'However, the rain stopped.', 'However; the rain stopped.', 'However the rain, stopped.'] },
+{ subject: 'Abstract Reasoning', text: 'What comes next in the series 2, 6, 12, 20, 30, … ?', choices: ['36', '40', '42', '44'] }
+];
+const cur = this.state.cur;
+const q = bank[cur % bank.length];
+const picked = this.state.ans[cur];
+const L = ['A', 'B', 'C', 'D'];
+const choices = q.choices.map((text, i) => {
+const on = picked === i;
+return { text, letter: L[i], checked: on ? 'true' : 'false',
+pick: () => this.setState({ ans: { ...this.state.ans, [cur]: i } }),
+style: 'display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px 18px; min-height: 60px; border-radius: 16px; font: inherit; font-size: 17px; font-weight: 500; color: #10162F; cursor: pointer; ' + (on ? 'background: #ECEDFF; border: 2px solid #3B3FD8;' : 'background: #FFFFFF; border: 2px solid #E3E7F0;'),
+letterStyle: 'width: 34px; height: 34px; flex: 0 0 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; ' + (on ? 'background: #3B3FD8; color: #FFFFFF;' : 'background: #F5F7FB; color: #10162F;')
+};
+});
+const nav = [];
+for (let i = 0; i < 50; i++) {
+const a = this.state.ans[i] !== undefined, f = !!this.state.flags[i], c = i === cur;
+let st = 'height: 40px; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; ';
+if (f) st += 'background: #FFC93C; color: #10162F; border: 2px solid #FFC93C;';
+else if (a) st += 'background: #3B3FD8; color: #FFFFFF; border: 2px solid #3B3FD8;';
+else st += 'background: #FFFFFF; color: #10162F; border: 1.5px solid #C4CAD9;';
+if (c) st += ' outline: 3px solid #10162F; outline-offset: 2px;';
+nav.push({ num: i + 1, style: st, aria: 'Question ' + (i + 1) + (a ? ', answered' : '') + (f ? ', flagged' : ''), go: () => this.setState({ cur: i }) });
+}
+const s = this.state.secs, flagged = !!this.state.flags[cur];
+const answeredCount = Object.keys(this.state.ans).length;
+return {
+q, choices, nav, qNum: cur + 1, answeredCount,
+progressPct: Math.round(answeredCount / 50 * 100),
+clock: String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'),
+flagPressed: flagged ? 'true' : 'false',
+flagLabel: flagged ? 'Flagged' : 'Flag for review',
+flagStyle: 'display: flex; align-items: center; gap: 6px; padding: 10px 14px; min-height: 40px; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; color: #10162F; ' + (flagged ? 'background: #FFC93C; border: 1.5px solid #FFC93C;' : 'background: #FFFFFF; border: 1.5px solid #C4CAD9;'),
+toggleFlag: () => this.setState({ flags: { ...this.state.flags, [cur]: !this.state.flags[cur] } }),
+prev: () => this.setState({ cur: Math.max(0, cur - 1) }),
+next: () => this.setState({ cur: Math.min(49, cur + 1) })
+};
+}
+}
+</script>
+</body>
+</html>

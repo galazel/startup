@@ -1,0 +1,100 @@
+# Rebyu — Design Handoff
+
+Clickable prototype exported from Claude Design. Each `*.dc.html` file is one screen.
+Open them as a visual and behavioral reference — they are NOT production code
+(they use a design-runtime format with `{{ holes }}`, `<sc-for>` and `<sc-if>`).
+
+## Design tokens
+| Token | Value |
+|---|---|
+| Primary (indigo) | `#3B3FD8` |
+| Accent (sunflower) | `#FFC93C` |
+| Ink | `#10162F` |
+| Muted text | `#4A5270` |
+| Background | `#F5F7FB` |
+| Border | `#E3E7F0` |
+| Soft indigo | `#ECEDFF` |
+| Soft yellow | `#FFF4D1` |
+| Instructor teal | `#0F6B5A` / soft `#DDF5EF` |
+| Warning / weak topic | `#B4480C` / soft `#FFEDDF` |
+| Headings font | Bricolage Grotesque 700–800 |
+| Body font | Inter 400–700 |
+| Radius | cards 20–28px, buttons 12–16px, pills 999px |
+
+## Shared components
+- `SiteHeader.dc.html` — public nav with "Who It's For" dropdown
+- `SiteFooter.dc.html` — public footer
+- `Sidebar.dc.html` — learner app sidebar (prop `active`)
+- `PortalNav.dc.html` — educator / instructor sidebar (props `role`, `active`)
+
+## Screens
+
+### Website
+
+- `Main.dc.html` — Home
+- `ForLearners.dc.html` — For Learners
+- `ForEducators.dc.html` — For Educators
+- `ForInstructors.dc.html` — For Instructors
+- `About.dc.html` — About Us
+- `SiteHeader.dc.html` — Component · Site header
+- `SiteFooter.dc.html` — Component · Site footer
+- `SignIn.dc.html` — Sign in / create account
+- `Onboarding.dc.html` — Learner onboarding
+- `Exams.dc.html` — Explore exams
+- `Contact.dc.html` — Contact
+
+### Learner
+
+- `Dashboard.dc.html` — Dashboard
+- `CollegePrep.dc.html` — College Prep
+- `Workspace.dc.html` — Workspace
+- `StudyMode.dc.html` — Study Mode
+- `Flashcards.dc.html` — Flashcards
+- `Quiz.dc.html` — Quiz
+- `Game.dc.html` — Study game
+- `MockSetup.dc.html` — Mock exams
+- `MockExam.dc.html` — Mock exam in progress
+- `MockResults.dc.html` — Mock exam results
+- `MistakeBank.dc.html` — Mistake bank
+- `Calendar.dc.html` — Calendar
+- `Educators.dc.html` — Educators
+- `EducatorProfile.dc.html` — Educator profile
+- `Community.dc.html` — Community
+- `Videos.dc.html` — Videos
+- `VideoWatch.dc.html` — Video watch page
+- `Library.dc.html` — Library
+- `Profile.dc.html` — Profile
+- `Sidebar.dc.html` — Component · Learner sidebar
+
+### Educator
+
+- `EducatorPortal.dc.html` — Dashboard
+- `Courses.dc.html` — Courses
+- `CourseEditor.dc.html` — Create / edit course
+- `Students.dc.html` — Enrolled students
+- `Wallet.dc.html` — Wallet & payouts
+- `AICredits.dc.html` — AI credits & usage
+- `PayoutKYC.dc.html` — Payout & KYC settings
+- `CenterProfile.dc.html` — Center profile & team
+- `PortalNav.dc.html` — Component · Portal nav (educator / instructor)
+
+### Instructor
+
+- `InstDashboard.dc.html` — Dashboard
+- `InstCourses.dc.html` — Assigned courses & lesson builder
+- `InstAssessments.dc.html` — Assessments & mock exams
+- `InstSchedule.dc.html` — Live classes & schedule
+- `InstStudents.dc.html` — Students & Q&A
+- `InstAICredits.dc.html` — Personal AI credits
+
+## Suggested stack mapping
+- Public site + apps: React (Vite) + React Router, one route per screen
+- Backend: Spring Boot + JPA (existing Rebyu backend)
+- Roles: LEARNER, EDUCATOR (review center / independent creator), INSTRUCTOR
+
+## Prompt to paste into Claude Code
+> Read HANDOFF.md and every `*.dc.html` file in this folder. They are design screens for my
+> exam-prep platform Rebyu. Build them as a React + Vite app with React Router, one route per
+> screen, using the design tokens in HANDOFF.md. Make shared components for SiteHeader,
+> SiteFooter, the learner Sidebar and the PortalNav. Start with the Website pages and the
+> learner Dashboard, then continue screen by screen. Keep placeholder text in [BRACKETS].

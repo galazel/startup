@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rebyu — Library</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F7FB}
+a{color:#3B3FD8}a:hover{color:#272AA8}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F">
+<div style="flex: 1 1 248px; max-width: 280px; min-width: 220px"><dc-import name="Sidebar" active="library" hint-size="100%,1000px"></dc-import></div>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between">
+<div><h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 36px">Library</h1><p style="margin: 6px 0 0; color: #4A5270">Your uploads and everything you saved or generated. The Workspace is for creating; the Library is for finding things again.</p></div>
+<label style="display: flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 12px; padding: 0 12px; height: 46px; min-width: 280px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A5270" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"></path></svg><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search library</span><input type="search" placeholder="Search your library" style="border: 0; outline: 0; font: inherit; flex: 1; background: transparent; color: #10162F"></label>
+</div>
+<div role="tablist" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="6"><button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }} <span style="opacity: 0.7">{{ t.count }}</span></button></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px">
+<sc-for list="{{ items }}" as="i" hint-placeholder-count="8">
+<a href="{{ i.href }}" style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 12px; text-decoration: none; color: #10162F">
+<div style="height: 110px; border-radius: 16px; background: {{ i.bg }}; display: flex; align-items: center; justify-content: center"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#10162F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ i.d }}"></path></svg></div>
+<span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 999px; background: #F5F7FB; color: #4A5270">{{ i.kind }}</span>
+<span style="font-weight: 700; font-size: 15px; line-height: 1.35">{{ i.t }}</span>
+<span style="font-size: 13px; color: #4A5270">{{ i.meta }}</span>
+</a>
+</sc-for>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { tab: 'All' }; }
+renderVals() {
+const D = { deck: 'M7 4h12v14H7zM4 7v13h12', quiz: 'M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15M12 19h.01', video: 'M4 5h16v14H4zM10 9l5 3-5 3z', map: 'M12 12m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0M12 10V4M12 14v6M10 12H4M14 12h6', doc: 'M6 3h9l4 4v14H6zM14 3v5h5' };
+const all = [
+['Reading key terms', 'Flashcard deck', 'Generated · 40 cards', '#ECEDFF', D.deck, 'Generated', 'Flashcards.dc.html'],
+['Algebra recall quiz', 'Quiz', 'Generated · 10 items', '#FFF4D1', D.quiz, 'Generated', 'Quiz.dc.html'],
+['Circles & arcs: full walkthrough', 'Video', 'Saved · Sir Migs Math', '#FFF4D1', D.video, 'Saved videos', 'VideoWatch.dc.html'],
+['Stoichiometry mind map', 'Mind map', 'Generated from notes', '#DDF5EF', D.map, 'Generated', 'StudyMode.dc.html'],
+['Stoichiometry deck (shared)', 'Flashcard deck', 'Shared by kuya_jun · r/DOST-SEI', '#DDF5EF', D.deck, 'From study groups', 'Flashcards.dc.html'],
+['UPCAT Full Review · Module 2 handout', 'PDF', 'Bituin Review Hub', '#ECEDFF', D.doc, 'From programs', 'StudyMode.dc.html'],
+['Earth science summary', 'Summary', 'Generated · 2 pages', '#FFEDDF', D.doc, 'Generated', 'StudyMode.dc.html'],
+['Main idea in 5 minutes', 'Video', 'Saved · Ma’am Ria Reads', '#ECEDFF', D.video, 'Saved videos', 'VideoWatch.dc.html'],
+['UPCAT Reading Reviewer.pdf', 'PDF', 'Uploaded · 42 pages', '#FFEDDF', D.doc, 'My uploads', 'StudyMode.dc.html'],
+['Algebra Formulas.pdf', 'PDF', 'Uploaded · 18 pages', '#FFEDDF', D.doc, 'My uploads', 'StudyMode.dc.html'],
+['Earth Science Notes.docx', 'DOC', 'Uploaded · 11 pages', '#ECEDFF', D.doc, 'My uploads', 'StudyMode.dc.html'],
+['Philippine Literature Timeline.pptx', 'PPT', 'Uploaded · 24 slides', '#FFF4D1', D.doc, 'My uploads', 'StudyMode.dc.html'],
+['Stoichiometry Drills.pdf', 'PDF', 'Uploaded · 9 pages', '#FFEDDF', D.doc, 'My uploads', 'StudyMode.dc.html']
+].map(([t, kind, meta, bg, d, cat, href]) => ({ t, kind, meta, bg, d, cat, href }));
+const tab = this.state.tab;
+const labels = ['All', 'My uploads', 'Saved videos', 'Generated', 'From study groups', 'From programs'];
+const tabs = labels.map(label => ({ label, count: label === 'All' ? all.length : all.filter(i => i.cat === label).length, sel: label === tab ? 'true' : 'false', pick: () => this.setState({ tab: label }),
+style: 'padding: 9px 16px; min-height: 40px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; ' + (label === tab ? 'background: #10162F; color: #FFFFFF; border: 1.5px solid #10162F;' : 'background: #FFFFFF; color: #10162F; border: 1.5px solid #C4CAD9;') }));
+return { tabs, items: all.filter(i => tab === 'All' || i.cat === tab) };
+}
+}
+</script>
+</body>
+</html>

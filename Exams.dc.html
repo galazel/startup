@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rebyu — Explore exams</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F7FB}
+a{color:#3B3FD8}a:hover{color:#272AA8}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #10162F; background: #F5F7FB; width: 100%">
+<dc-import name="SiteHeader" active="exams" hint-size="100%,80px"></dc-import>
+<section style="max-width: 1240px; margin: 0 auto; padding: 64px 24px 32px; display: flex; flex-direction: column; gap: 18px">
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 56px">Explore Exams</h1>
+<p style="margin: 0; font-size: 18px; color: #4A5270; max-width: 720px; line-height: 1.6">Find your exam, see what it covers and choose how to prepare. Each track is for preparation — not an official credential or certification.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<label style="display: flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 14px; padding: 0 14px; height: 52px; flex: 1 1 320px; max-width: 520px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A5270" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"></path></svg><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search exams</span><input type="search" value="{{ q }}" onChange="{{ onQ }}" placeholder="Search an exam, e.g. UPCAT" style="border: 0; outline: 0; font: inherit; font-size: 16px; flex: 1; background: transparent; color: #10162F"></label>
+<div role="tablist" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ cats }}" as="c" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{ c.sel }}" onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for></div>
+</div>
+</section>
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 24px 72px; display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px">
+<sc-for list="{{ exams }}" as="e" hint-placeholder-count="9">
+<article style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 26px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 14px; align-items: center"><span style="width: 56px; height: 56px; border-radius: 16px; background: {{ e.bg }}; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 14px">{{ e.tag }}</span><div><h2 style="margin: 0; font-size: 20px">{{ e.name }}</h2><span style="font-size: 13px; color: #4A5270">{{ e.full }}</span></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ e.subs }}" as="s" hint-placeholder-count="4"><span style="font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: #F5F7FB">{{ s }}</span></sc-for></div>
+<div style="display: flex; gap: 18px; font-size: 13px; color: #4A5270; padding-top: 10px; border-top: 1px solid #EEF0F5"><span><b style="color: #10162F">{{ e.programs }}</b> review programs</span><span>{{ e.cat }}</span></div>
+<div style="display: flex; gap: 10px"><a href="SignIn.dc.html" style="flex: 1; text-align: center; padding: 12px; border-radius: 12px; background: #3B3FD8; color: #FFFFFF; font-weight: 700; text-decoration: none">Start studying</a><a href="Educators.dc.html" style="flex: 1; text-align: center; padding: 12px; border-radius: 12px; border: 1.5px solid #C4CAD9; color: #10162F; font-weight: 700; text-decoration: none">See programs</a></div>
+</article>
+</sc-for>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #4A5270">No exams match. Try another name.</p></sc-if>
+</section>
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 24px 72px">
+<div style="background: #FFF4D1; border-radius: 24px; padding: 24px 28px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center"><span style="flex: 1 1 400px; font-size: 15px; line-height: 1.6">Don’t see your exam? Licensure tracks are added as partner review centers join. Rebyu is not affiliated with any official exam body.</span><a href="Contact.dc.html" style="padding: 12px 18px; border-radius: 12px; background: #10162F; color: #FFFFFF; font-weight: 700; text-decoration: none">Request an exam</a></div>
+</section>
+<dc-import name="SiteFooter" hint-size="100%,320px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1700}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { c: 'All', q: '' }; }
+renderVals() {
+const CS = ['English', 'Math', 'Science', 'Reading', 'Abstract Reasoning'];
+const all = [
+['UPCAT', 'UP College Admission Test', 'College & scholarship', CS, 6, '#ECEDFF'],
+['ACET', 'Ateneo College Entrance Test', 'College & scholarship', CS, 3, '#FFF4D1'],
+['USTET', 'UST Entrance Test', 'College & scholarship', CS, 2, '#DDF5EF'],
+['PUPCET', 'PUP College Entrance Test', 'College & scholarship', CS, 2, '#FFEDDF'],
+['DOST-SEI', 'DOST-SEI Undergraduate Scholarship Exam', 'College & scholarship', ['Science', 'Math', 'English', 'Abstract Reasoning'], 4, '#ECEDFF'],
+['CSE', 'Civil Service Exam', 'Qualifying', ['Verbal', 'Numerical', 'Analytical', 'General Information'], 5, '#FFF4D1'],
+['LET', 'Licensure Exam for Teachers', 'Licensure', ['General Education', 'Professional Education', 'Majorship'], 4, '#DDF5EF'],
+['NLE', 'Nursing Licensure Exam', 'Licensure', ['Nursing Practice I–V'], 3, '#FFEDDF'],
+['CPALE', 'CPA Licensure Exam', 'Licensure', ['FAR', 'AFAR', 'Auditing', 'Taxation', 'MS', 'RFBT'], 2, '#ECEDFF']
+].map(([name, full, cat, subs, programs, bg]) => ({ name, full, cat, subs, programs, bg, tag: name.slice(0, 5) }));
+const c = this.state.c, q = this.state.q.toLowerCase();
+const cats = ['All', 'College & scholarship', 'Qualifying', 'Licensure'].map(label => ({ label, sel: label === c ? 'true' : 'false', pick: () => this.setState({ c: label }),
+style: 'padding: 10px 16px; min-height: 44px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; ' + (label === c ? 'background: #10162F; color: #FFFFFF; border: 1.5px solid #10162F;' : 'background: #FFFFFF; color: #10162F; border: 1.5px solid #C4CAD9;') }));
+const exams = all.filter(e => (c === 'All' || e.cat === c) && (!q || (e.name + ' ' + e.full).toLowerCase().includes(q)));
+return { cats, exams, empty: exams.length === 0, q: this.state.q, onQ: (e) => this.setState({ q: e.target.value }) };
+}
+}
+</script>
+</body>
+</html>

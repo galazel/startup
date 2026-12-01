@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rebyu — Center profile and team</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F7FB}
+a{color:#3B3FD8}a:hover{color:#272AA8}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F">
+<div style="flex: 1 1 248px; max-width: 280px; min-width: 220px"><dc-import name="PortalNav" role="educator" active="profile" hint-size="100%,1000px"></dc-import></div>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 22px; align-content: flex-start">
+<div style="flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between"><div><h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 36px">Center profile &amp; team</h1><p style="margin: 6px 0 0; color: #4A5270">What learners see when they browse, and who can do what.</p></div><a href="EducatorProfile.dc.html" style="padding: 12px 18px; border-radius: 12px; border: 1.5px solid #3B3FD8; color: #3B3FD8; font-weight: 700; text-decoration: none">Preview public page</a></div>
+
+<section style="flex: 1 1 420px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 18px">Public page info</h2>
+<div style="display: flex; gap: 14px; align-items: center"><span style="width: 72px; height: 72px; border-radius: 20px; background: #10162F; color: #FFFFFF; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; display: flex; align-items: center; justify-content: center">BR</span><button type="button" style="padding: 10px 14px; border-radius: 10px; border: 1.5px solid #C4CAD9; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer; color: #10162F">Change logo</button></div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Center name<input type="text" value="Bituin Review Hub" style="height: 46px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 14px; font: inherit; font-weight: 500; color: #10162F"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Bio<textarea rows="3" style="border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 12px 14px; font: inherit; font-weight: 500; color: #10162F">[APPROVED CENTER DESCRIPTION]</textarea></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Branches<input type="text" value="Quezon City · Online" style="height: 46px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 14px; font: inherit; font-weight: 500; color: #10162F"></label>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"><label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Email<input type="email" value="[EMAIL]" style="height: 46px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 14px; font: inherit; font-weight: 500; color: #10162F"></label><label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Phone<input type="tel" value="[PHONE]" style="height: 46px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 14px; font: inherit; font-weight: 500; color: #10162F"></label></div>
+<button type="button" style="align-self: flex-start; padding: 12px 18px; border-radius: 12px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Save changes</button>
+</section>
+
+<section style="flex: 1 1 460px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 18px">Team &amp; permissions</h2><button type="button" style="padding: 10px 14px; border-radius: 10px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">+ Invite instructor</button></div>
+<sc-for list="{{ team }}" as="m" hint-placeholder-count="3">
+<div style="border: 1px solid #EEF0F5; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 12px; align-items: center"><span style="width: 40px; height: 40px; border-radius: 50%; background: {{ m.bg }}; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">{{ m.ini }}</span><div style="flex: 1"><div style="font-weight: 700">{{ m.name }}</div><div style="font-size: 13px; color: #4A5270">{{ m.role }} · {{ m.courses }}</div></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<sc-for list="{{ m.perms }}" as="p" hint-placeholder-count="4"><label style="display: flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600; cursor: pointer"><input type="checkbox" checked="{{ p.on }}" onChange="{{ p.toggle }}" disabled="{{ p.locked }}" style="width: 18px; height: 18px; accent-color: #3B3FD8">{{ p.label }}</label></sc-for>
+</div>
+</div>
+</sc-for>
+<span style="font-size: 13px; color: #4A5270">Only admins can withdraw funds. Instructors use shared AI credits only if you allow it.</span>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { p: { '1-0': true, '1-1': true, '1-2': false, '2-0': true, '2-1': false, '2-2': false } }; }
+renderVals() {
+const L = ['Edit courses', 'See students', 'Use shared AI credits', 'Withdraw funds'];
+const T = [['Admin (you)', 'Owner', 'All programs', '#FFC93C', 'AD'], ['Ana Santos', 'Instructor', 'UPCAT Math, DOST-SEI Science', '#7FD8C4', 'AS'], ['Paolo Cruz', 'Instructor', 'Civil Service Pro', '#8E91FF', 'PC']];
+const team = T.map(([name, role, courses, bg, ini], i) => ({ name, role, courses, bg, ini,
+perms: L.map((label, k) => { const key = i + '-' + k; const admin = i === 0; return { label, locked: admin || k === 3, on: admin ? true : (k === 3 ? false : !!this.state.p[key]), toggle: () => this.setState({ p: { ...this.state.p, [key]: !this.state.p[key] } }) }; }) }));
+return { team };
+}
+}
+</script>
+</body>
+</html>
