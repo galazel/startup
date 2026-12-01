@@ -46,10 +46,9 @@ Open them as a visual and behavioral reference — they are NOT production code
 ### Learner
 
 - `Dashboard.dc.html` — Dashboard (matches the capstone MVP bento: today's plan + this week, daily streak, exam readiness gauge, exam countdown, up next, study this first, study notes, score across retakes, mastery by topic, assessment history; exam selector, Customize layout, Export)
-- `StudyPlan.dc.html` — Study plan (NEW: exam, target date, readiness, study days, study time, technique — spaced repetition / active recall / pomodoro — focus topics, week preview)
 - `AIUsage.dc.html` — Learner AI usage (NEW: credits left, use by feature, cost per action, usage history, Pro upsell)
 - `Rewards.dc.html` — Rewards (NEW: level & XP, coins → AI credits, badges, weekly leaderboard, weekly challenge)
-- `Diagnostic.dc.html` — Diagnostic test (NEW: before/after views; not in the sidebar, linked from Study plan)
+- `Diagnostic.dc.html` — Diagnostic test (NEW: before/after views; not in the sidebar, linked from the plan builder and the dashboard)
 - `CollegePrep.dc.html` — College Prep
 - `Workspace.dc.html` — Workspace
 - `StudyMode.dc.html` — Study Mode
@@ -60,7 +59,7 @@ Open them as a visual and behavioral reference — they are NOT production code
 - `MockExam.dc.html` — Mock exam in progress
 - `MockResults.dc.html` — Mock exam results
 - `MistakeBank.dc.html` — Mistake bank
-- `Calendar.dc.html` — Calendar
+- `Calendar.dc.html` — Study calendar (as in the capstone: the study plan is created and updated here — "Update plan" opens the builder with Course and target, Schedule, Study technique, Priority topics, Anything else and a live Preview; tasks fill the month and are ticked Done; Clear plan asks first)
 - `Educators.dc.html` — Educators
 - `EducatorProfile.dc.html` — Educator profile
 - `Community.dc.html` — Community

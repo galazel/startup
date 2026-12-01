@@ -37,7 +37,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </nav>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["dashboard","plan","prep","workspace","mistakes","educators","community","videos","calendar","library","rewards","ai","profile"],"default":"dashboard"},"$preview":{"width":248,"height":1000}}'>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["dashboard","prep","workspace","mistakes","educators","community","videos","calendar","library","rewards","ai","profile"],"default":"dashboard"},"$preview":{"width":248,"height":1000}}'>
 class Component extends DCLogic {
 renderVals() {
 const active = this.props.active ?? 'dashboard';
@@ -51,7 +51,6 @@ return {
 groups: [
 { label: 'Learning', items: [
 mk('dashboard', 'Dashboard', 'Dashboard.dc.html', 'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z'),
-mk('plan', 'Study plan', 'StudyPlan.dc.html', 'M4 6h16v15H4zM4 10h16M9 3v4M15 3v4M8 14h3M8 17h6'),
 mk('prep', 'College Prep', 'CollegePrep.dc.html', 'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5'),
 mk('workspace', 'Workspace', 'Workspace.dc.html', 'M3 7h6l2 2h10v10H3z'),
 mk('mistakes', 'Mistake bank', 'MistakeBank.dc.html', 'M4 12a8 8 0 1 0 3-6.2M4 4v4h4'),
