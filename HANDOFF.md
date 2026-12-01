@@ -75,7 +75,7 @@ Open them as a visual and behavioral reference — they are NOT production code
 
 - `EducatorPortal.dc.html` — Dashboard
 - `Courses.dc.html` — Courses
-- `CourseEditor.dc.html` — Create / edit course ("Generate with AI" opens `GenerateForm` with role educator in a right-hand drawer)
+- `CourseEditor.dc.html` — Create / edit course, manual or automated like the capstone certification admin: Program details; tabs Curriculum (Course → Module → Lesson with + Lesson / upload video / upload PDF / + Quiz or ✦ Write lessons with AI, AI DRAFT labels, lesson block editor with the capstone block types and version history), Question bank (Add manually with answer key and explanations / Generate with AI / Import from PDF with duplicate skipping), Assessments (lesson quizzes, adaptive unit exams, fixed diagnostic and mock, publish blocked when the bank is too small) and Generation (run steps, Review each step: approve, edit, regenerate with feedback, approve the rest, stop). Generate with AI opens `GenerateForm` in a drawer. No Submit for review: the Status card has a Ready to publish checklist and Publish course
 - `GenerateForm.dc.html` — Component · AI generation form, the capstone Create Certification drawer: Details (name, exam tracks for educators, description), Badge image, Reference documents, Question formats (8 types), How big should it be? (lessons, question bank) with a cost/time/tokens estimate, not-enough-credit warning and breakdown, and How should this run? (Generate everything / Review each step). Props `role` (learner|educator) and `docs` (show|hide)
 - `Students.dc.html` — Enrolled students
 - `Wallet.dc.html` — Wallet & payouts
