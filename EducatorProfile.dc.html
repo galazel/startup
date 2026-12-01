@@ -60,15 +60,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 <div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap"><h2 style="margin: 0; font-size: 20px">Showcase</h2><span style="padding: 3px 10px; border-radius: 999px; background: #ECEDFF; color: #3B3FD8; font-size: 12px; font-weight: 800">{{ showCount }} photos</span></div>
-<div role="tablist" aria-label="Showcase categories" style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{ showCats }}" as="c" hint-placeholder-count="5"><button type="button" role="tab" aria-selected="{{ c.on }}" onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }} · {{ c.count }}</button></sc-for></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px">
-<sc-for list="{{ showItems }}" as="ph" hint-placeholder-count="6">
-<button type="button" onClick="{{ ph.open }}" aria-label="{{ ph.aria }}" style="all: unset; cursor: zoom-in; border-radius: 18px; overflow: hidden; border: 1px solid #E3E7F0; background: #FFFFFF; display: flex; flex-direction: column">
-<div style="height: 150px; background: {{ ph.bg }}; position: relative; display: flex; align-items: center; justify-content: center"><span style="font-size: 44px">{{ ph.icon }}</span><span style="position: absolute; left: 10px; top: 10px; padding: 3px 9px; border-radius: 999px; background: #FFFFFF; font-size: 10px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: {{ ph.ink }}">{{ ph.cat }}</span><span style="position: absolute; right: 10px; bottom: 8px; font-size: 10px; color: #5A6280">[PHOTO]</span></div>
-<div style="padding: 12px 14px; display: flex; flex-direction: column; gap: 3px"><b style="font-size: 14px">{{ ph.t }}</b><span style="font-size: 12px; color: #4A5270">{{ ph.d }}</span></div>
-</button>
-</sc-for>
-</div>
+<dc-import name="ShowcaseCarousel" size="large" hint-size="100%,560px"></dc-import>
 <span style="font-size: 12px; color: #5A6280">Photos are uploaded by the center and checked by Rebyu before they appear. Results shown are the center’s past learners, not a promise of yours.</span>
 </div>
 </sc-if>
@@ -118,17 +110,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </aside>
 </div>
 </main>
-<sc-if value="{{ photoOpen }}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0 0 auto 0; min-height: 100%; background: rgba(16,22,47,0.85); z-index: 11; display: flex; justify-content: center; align-items: flex-start; padding-top: 90px">
-<div role="dialog" aria-label="{{ photo.t }}" style="width: 760px; max-width: calc(100% - 40px); background: #FFFFFF; border-radius: 24px; overflow: hidden">
-<div style="height: 420px; background: {{ photo.bg }}; display: flex; align-items: center; justify-content: center; position: relative"><span style="font-size: 96px">{{ photo.icon }}</span><span style="position: absolute; right: 14px; bottom: 12px; font-size: 12px; color: #5A6280">[FULL-SIZE PHOTO]</span>
-<button type="button" onClick="{{ photoPrev }}" aria-label="Previous photo" style="position: absolute; left: 14px; top: 50%; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #FFFFFF; font-size: 18px; cursor: pointer">←</button>
-<button type="button" onClick="{{ photoNext }}" aria-label="Next photo" style="position: absolute; right: 14px; top: 50%; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #FFFFFF; font-size: 18px; cursor: pointer">→</button>
-<button type="button" onClick="{{ closePhoto }}" aria-label="Close" style="position: absolute; right: 14px; top: 14px; width: 40px; height: 40px; border-radius: 12px; border: 0; background: #FFFFFF; cursor: pointer">✕</button></div>
-<div style="padding: 18px 22px; display: flex; justify-content: space-between; gap: 12px; align-items: flex-start"><div><span style="font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: {{ photo.ink }}">{{ photo.cat }}</span><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">{{ photo.t }}</div><div style="font-size: 14px; color: #4A5270">{{ photo.d }}</div></div><span style="font-size: 13px; color: #5A6280; white-space: nowrap">{{ photoPos }}</span></div>
-</div>
-</div>
-</sc-if>
+
 
 <sc-if value="{{ rateOpen }}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0 0 auto 0; min-height: 100%; background: rgba(16,22,47,0.45); z-index: 10; display: flex; justify-content: center; align-items: flex-start; padding-top: 160px">

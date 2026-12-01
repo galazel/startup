@@ -63,7 +63,7 @@ Open them as a visual and behavioral reference — they are NOT production code
 - `MistakeBank.dc.html` — Mistake bank, as in the capstone: stats (saved, to review, missed twice or more, learned), search / exam / To review·Marked learned·All / sort, questions grouped by lesson with your answer, the correct answer, the explanation and why your answer is wrong, Mark as learned / Put back to review, Lessons to focus on, Build a quiz from mistakes, and a Review mode (recall first, show answer, review again or mark learned, Review complete)
 - `Calendar.dc.html` — Study calendar (as in the capstone: the study plan is created and updated here — "Update plan" opens the builder with Course and target, Schedule, Study technique, Priority topics, Anything else and a live Preview; tasks fill the month and are ticked Done; Clear plan asks first)
 - `Educators.dc.html` — Educators
-- `EducatorProfile.dc.html` — Educator profile (same layout, extra fields: tagline and exam chips; review and recommend counters; Rate and Send a gift; Copy link / Share on Facebook / Save with count; tabs Programs, About with a Showcase gallery (Topnotchers, Achievements, Classes & events, Facilities; photo opens larger with arrows), Reviews with rating breakdown, editor, helpful votes and EDUCATOR replies, Videos; More review centers; sidebar Details, Instructors, upcoming live class and Tags)
+- `EducatorProfile.dc.html` — Educator profile (same layout, extra fields: tagline and exam chips; review and recommend counters; Rate and Send a gift; Copy link / Share on Facebook / Save with count; tabs Programs, About with the Showcase carousel (`ShowcaseCarousel`), Reviews with rating breakdown, editor, helpful votes and EDUCATOR replies, Videos; More review centers; sidebar Details, Instructors, upcoming live class and Tags)
 - `Community.dc.html` — Community
 - `Videos.dc.html` — Videos
 - `VideoWatch.dc.html` — Video watch page (side panel: Assessments and Up next; no AI Tutor)
@@ -77,12 +77,13 @@ Open them as a visual and behavioral reference — they are NOT production code
 - `Courses.dc.html` — Courses
 - `CourseEditor.dc.html` — Create / edit course, manual or automated like the capstone certification admin: Program details; tabs Curriculum (Course → Module → Lesson with + Lesson / upload video / upload PDF / + Quiz or ✦ Write lessons with AI, AI DRAFT labels, each lesson opens `LessonEditor`), Question bank (Add manually with answer key and explanations / Generate with AI / Import from PDF with duplicate skipping), Assessments (lesson quizzes, adaptive unit exams, fixed diagnostic and mock, publish blocked when the bank is too small) and Generation (run steps, Review each step: approve, edit, regenerate with feedback, approve the rest, stop). Generate with AI opens `GenerateForm` in a drawer. No Submit for review: the Status card has a Ready to publish checklist and Publish course
 - `LessonEditor.dc.html` — Lesson editor, as in the capstone: LESSON EDITOR top bar with version history and All changes saved; left panel Elements (search, Adding to: section, Individual tools and Combined tools grids) / Outline (sections, + Add section); page canvas with editable section title, selectable and deletable blocks; status bar Section n of N · blocks and zoom
+- `ShowcaseCarousel.dc.html` — Component · large showcase carousel: category filter, full-width slides with Ken Burns zoom, labels that rise in, slide transition, arrows, counter, autoplay every 4.5 s with a progress bar, pause on hover or with the button, thumbnail strip; respects reduced motion. Prop `size` (large|medium)
 - `GenerateForm.dc.html` — Component · AI generation form, the capstone Create Certification drawer: Details (name, exam tracks for educators, description), Badge image, Reference documents, Question formats (8 types), How big should it be? (lessons, question bank) with a cost/time/tokens estimate, not-enough-credit warning and breakdown, and How should this run? (Generate everything / Review each step). Props `role` (learner|educator) and `docs` (show|hide)
 - `Students.dc.html` — Enrolled students
 - `Wallet.dc.html` — Wallet & payouts
 - `AICredits.dc.html` — AI credits & usage
 - `PayoutKYC.dc.html` — Payout & KYC settings
-- `CenterProfile.dc.html` — Center profile & team (adds Showcase uploads: photo, category, title, caption, learner consent for topnotchers, In review / Live status)
+- `CenterProfile.dc.html` — Center profile & team (adds a live Showcase carousel preview and Showcase uploads: photo, category, title, caption, learner consent for topnotchers, In review / Live status)
 - `PortalNav.dc.html` — Component · Portal nav (educator / instructor)
 
 ### Instructor
