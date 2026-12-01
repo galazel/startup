@@ -14,7 +14,7 @@ body{margin:0;background:#F5F7FB}
 a{color:#3B3FD8}a:hover{color:#272AA8}
 </style>
 </helmet>
-<div style="display: flex; flex-wrap: wrap; width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F">
+<div style="display: flex; flex-wrap: wrap; width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F; position: relative">
 <div style="flex: 1 1 248px; max-width: 280px; min-width: 220px"><dc-import name="Sidebar" active="educators" hint-size="100%,1000px"></dc-import></div>
 <main style="flex: 999 1 560px; min-width: 0; padding: 0 0 48px; box-sizing: border-box; display: flex; flex-direction: column">
 <div style="height: 220px; background: #8E91FF; position: relative">
@@ -26,9 +26,10 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div style="flex: 1 1 320px; padding-bottom: 8px">
 <div style="display: flex; align-items: center; gap: 8px"><h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px">Bituin Review Hub</h1><span style="font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #ECEDFF; color: #3B3FD8">Verified</span></div>
 <div style="color: #4A5270; font-size: 14px; margin-top: 4px">Review Center · Quezon City &amp; Online · 2.4k learners · 6 programs</div>
+<div style="display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 14px"><span style="color: #E0A100; font-size: 16px; letter-spacing: 1px">★★★★★</span><b>{{ avg }}</b><span style="color: #4A5270">· {{ ratingCount }} ratings</span><sc-if value="{{ rated }}" hint-placeholder-val="{{ false }}"><span style="color: #0F6B5A; font-weight: 700">· you rated {{ myStars }}★</span></sc-if></div>
 </div>
 <div style="display: flex; gap: 10px; padding-bottom: 8px">
-<button type="button" onClick="{{ toggleFollow }}" aria-pressed="{{ followPressed }}" style="{{ followStyle }}">{{ followLabel }}</button>
+<button type="button" onClick="{{ openRate }}" style="{{ rateStyle }}">{{ rateLabel }}</button>
 <button type="button" style="padding: 12px 18px; border-radius: 12px; border: 1.5px solid #C4CAD9; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer; color: #10162F">Send a gift</button>
 </div>
 </div>
@@ -59,20 +60,42 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </aside>
 </div>
 </main>
+<sc-if value="{{ rateOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0 0 auto 0; min-height: 100%; background: rgba(16,22,47,0.45); z-index: 10; display: flex; justify-content: center; align-items: flex-start; padding-top: 160px">
+<div role="dialog" aria-label="Rate Bituin Review Hub" style="width: 480px; background: #FFFFFF; border-radius: 24px; padding: 26px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 30px 80px rgba(16,22,47,0.3)">
+<div style="display: flex; justify-content: space-between; align-items: flex-start"><div><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">Rate Bituin Review Hub</h2><p style="margin: 4px 0 0; font-size: 14px; color: #4A5270">Only learners enrolled in one of its programs can rate. Your name shows with your review.</p></div><button type="button" onClick="{{ closeRate }}" aria-label="Close" style="width: 36px; height: 36px; border-radius: 10px; border: 1px solid #E3E7F0; background: #FFFFFF; cursor: pointer">✕</button></div>
+<div role="radiogroup" aria-label="Your rating" style="display: flex; gap: 6px; justify-content: center"><sc-for list="{{ stars }}" as="st" hint-placeholder-count="5"><button type="button" role="radio" aria-checked="{{ st.on }}" aria-label="{{ st.label }}" onClick="{{ st.pick }}" style="{{ st.style }}">★</button></sc-for></div>
+<span style="text-align: center; font-weight: 700; color: #4A5270">{{ starWord }}</span>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Review (optional)<textarea rows="3" value="{{ review }}" onChange="{{ onReview }}" placeholder="What helped you most? How were the lessons, mock exams and live Q&amp;A?" style="border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 10px 12px; font: inherit; font-weight: 500; resize: vertical"></textarea></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Program you took<select style="height: 44px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 10px; font: inherit; font-weight: 600; background: #FFFFFF"><option>UPCAT Full Review 2027</option><option>ACET Math Sprint</option></select></label>
+<button type="button" onClick="{{ submitRate }}" disabled="{{ noStars }}" style="{{ submitStyle }}">{{ submitLabel }}</button>
+</div>
+</div>
+</sc-if>
+
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { tab: 'Programs', follow: false }; }
+constructor(props) { super(props); this.state = { tab: 'Programs', rateOpen: false, stars: 0, myStars: 0, review: '' }; }
 renderVals() {
-const tab = this.state.tab, f = this.state.follow;
+const tab = this.state.tab, rs = this.state;
 const tabs = ['Programs', 'About', 'Videos'].map(label => ({ label, sel: label === tab ? 'true' : 'false', pick: () => this.setState({ tab: label }),
 style: 'padding: 14px 18px; border: 0; background: transparent; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; ' + (label === tab ? 'color: #3B3FD8; box-shadow: inset 0 -3px 0 #3B3FD8;' : 'color: #4A5270;') }));
 return {
 tabs, showPrograms: tab === 'Programs', showAbout: tab === 'About', showVideos: tab === 'Videos',
-followLabel: f ? 'Following' : 'Follow', followPressed: f ? 'true' : 'false',
-followStyle: 'padding: 12px 20px; border-radius: 12px; font: inherit; font-weight: 700; cursor: pointer; ' + (f ? 'background: #ECEDFF; color: #3B3FD8; border: 1.5px solid #3B3FD8;' : 'background: #3B3FD8; color: #FFFFFF; border: 1.5px solid #3B3FD8;'),
-toggleFollow: () => this.setState({ follow: !f }),
+rated: rs.myStars > 0, myStars: rs.myStars,
+avg: rs.myStars ? ((4.7 * 312 + rs.myStars) / 313).toFixed(1) : '4.7', ratingCount: rs.myStars ? 313 : 312,
+rateLabel: rs.myStars ? '★ Rated ' + rs.myStars + '/5' : '★ Rate',
+rateStyle: 'padding: 12px 20px; border-radius: 12px; font: inherit; font-weight: 700; cursor: pointer; ' + (rs.myStars ? 'background: #FFF4D1; color: #6B4A00; border: 1.5px solid #E0A100;' : 'background: #3B3FD8; color: #FFFFFF; border: 1.5px solid #3B3FD8;'),
+openRate: () => this.setState({ rateOpen: true, stars: this.state.myStars }), closeRate: () => this.setState({ rateOpen: false }), rateOpen: rs.rateOpen,
+stars: [1, 2, 3, 4, 5].map(n => ({ label: n + (n === 1 ? ' star' : ' stars'), on: rs.stars === n ? 'true' : 'false', pick: () => this.setState({ stars: n }),
+style: 'width: 52px; height: 52px; border: 0; background: transparent; font-size: 40px; line-height: 1; cursor: pointer; color: ' + (n <= rs.stars ? '#E0A100' : '#D5D9E4') + ';' })),
+starWord: ['Tap a star', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'][rs.stars],
+review: rs.review, onReview: (e) => this.setState({ review: e.target.value }),
+noStars: rs.stars === 0, submitLabel: rs.myStars ? 'Update rating' : 'Submit rating',
+submitStyle: 'padding: 14px; border-radius: 14px; border: 0; font: inherit; font-weight: 800; ' + (rs.stars ? 'background: #3B3FD8; color: #FFFFFF; cursor: pointer;' : 'background: #E3E7F0; color: #5A6280;'),
+submitRate: () => { if (this.state.stars) this.setState({ myStars: this.state.stars, rateOpen: false }); },
 programs: [
 { name: 'UPCAT Full Review 2027', meta: 'Batch 3 · Jan–Jul · 48 lessons · 8 mock exams · live Q&A', price: '₱4,500', tag: 'UPCAT', bg: '#ECEDFF' },
 { name: 'ACET Math Sprint', meta: '6 weeks · 18 lessons · 3 mock exams', price: '₱1,200', tag: 'ACET', bg: '#FFF4D1' },
