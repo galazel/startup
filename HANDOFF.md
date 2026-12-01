@@ -45,7 +45,11 @@ Open them as a visual and behavioral reference — they are NOT production code
 
 ### Learner
 
-- `Dashboard.dc.html` — Dashboard
+- `Dashboard.dc.html` — Dashboard (matches the capstone MVP bento: today's plan + this week, daily streak, exam readiness gauge, exam countdown, up next, study this first, study notes, score across retakes, mastery by topic, assessment history; exam selector, Customize layout, Export)
+- `StudyPlan.dc.html` — Study plan (NEW: exam, target date, readiness, study days, study time, technique — spaced repetition / active recall / pomodoro — focus topics, week preview)
+- `AIUsage.dc.html` — Learner AI usage (NEW: credits left, use by feature, cost per action, usage history, Pro upsell)
+- `Rewards.dc.html` — Rewards (NEW: level & XP, coins → AI credits, badges, weekly leaderboard, weekly challenge)
+- `Diagnostic.dc.html` — Diagnostic test (NEW: before/after views; not in the sidebar, linked from Study plan)
 - `CollegePrep.dc.html` — College Prep
 - `Workspace.dc.html` — Workspace
 - `StudyMode.dc.html` — Study Mode
@@ -86,6 +90,11 @@ Open them as a visual and behavioral reference — they are NOT production code
 - `InstSchedule.dc.html` — Live classes & schedule
 - `InstStudents.dc.html` — Students & Q&A
 - `InstAICredits.dc.html` — Personal AI credits
+
+## Previewing locally
+The screens load `support.js`. Inside Claude Design the canvas provides it; this folder ships a
+small local copy so the screens also open in a browser. Run `python -m http.server 4300` here and
+open http://localhost:4300/Dashboard.dc.html (opening the file directly will not work).
 
 ## Suggested stack mapping
 - Public site + apps: React (Vite) + React Router, one route per screen
