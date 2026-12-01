@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rebyu — Lesson editor</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#EEF0F5}
+a{color:#3B3FD8}a:hover{color:#272AA8}
+</style>
+</helmet>
+<div style="width: 100%; height: 1080px; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; color: #10162F; background: #EEF0F5; position: relative">
+
+<!-- Top bar -->
+<header style="display: flex; align-items: center; gap: 16px; padding: 12px 18px; background: #FFFFFF; border-bottom: 1px solid #E3E7F0">
+<a href="CourseEditor.dc.html" style="padding: 8px 12px; border-radius: 10px; border: 1px solid #E3E7F0; text-decoration: none; color: #10162F; font-weight: 700; font-size: 13px">‹ Course</a>
+<div style="flex: 1"><div style="font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: #4A5270">LESSON EDITOR</div><div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 18px">{{ lessonName }}</div></div>
+<button type="button" style="padding: 8px 12px; border-radius: 10px; border: 1px solid #0F6B5A; background: #DDF5EF; color: #0F6B5A; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer">✦ Draft with AI · 5 credits</button>
+<button type="button" onClick="{{ toggleHistory }}" aria-label="Version history" title="Version history" style="width: 38px; height: 38px; border-radius: 10px; border: 1px solid #E3E7F0; background: #FFFFFF; cursor: pointer; font-size: 16px">⟲</button>
+<span style="font-size: 13px; color: #4A5270">{{ savedLabel }}</span>
+</header>
+
+<div style="flex: 1; display: flex; min-height: 0">
+
+<!-- Left panel -->
+<aside style="width: 290px; flex: none; background: #FFFFFF; border-right: 1px solid #E3E7F0; display: flex; flex-direction: column; min-height: 0">
+<div style="display: flex; gap: 6px; padding: 10px"><sc-for list="{{ panelTabs }}" as="t" hint-placeholder-count="2"><button type="button" onClick="{{ t.go }}" style="{{ t.style }}">{{ t.icon }} {{ t.label }}</button></sc-for></div>
+<sc-if value="{{ isElements }}" hint-placeholder-val="{{ true }}">
+<div style="padding: 0 12px 12px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto">
+<label style="display: flex; gap: 8px; align-items: center; height: 40px; border: 1px solid #E3E7F0; border-radius: 10px; padding: 0 10px"><span aria-hidden="true">🔍</span><input type="search" value="{{ q }}" onChange="{{ onQ }}" placeholder="Search blocks" style="border: 0; outline: 0; font: inherit; flex: 1"></label>
+<span style="font-size: 13px; color: #4A5270">Adding to: <b style="color: #10162F">{{ curTitle }}</b></span>
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="2">
+<span style="font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: #3B3FD8; text-transform: uppercase; margin-top: 4px">{{ g.label }}</span>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px"><sc-for list="{{ g.items }}" as="b" hint-placeholder-count="8"><button type="button" onClick="{{ b.add }}" title="{{ b.d }}" style="height: 82px; border-radius: 12px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #10162F"><span style="width: 32px; height: 32px; border-radius: 9px; background: #F5F7FB; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800">{{ b.icon }}</span>{{ b.name }}</button></sc-for></div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ isOutline }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 0 12px 12px; display: flex; flex-direction: column; gap: 4px; overflow-y: auto">
+<sc-for list="{{ outline }}" as="o" hint-placeholder-count="6"><button type="button" onClick="{{ o.go }}" style="{{ o.style }}"><span style="width: 22px; color: #5A6280">{{ o.n }}</span><span style="flex: 1; text-align: left">{{ o.title }}</span><span style="font-size: 11px; color: #5A6280">{{ o.count }}</span></button></sc-for>
+<button type="button" onClick="{{ addSection }}" style="margin-top: 6px; padding: 10px; border-radius: 10px; border: 1px dashed #B9BEF5; background: #FFFFFF; font: inherit; font-weight: 700; color: #3B3FD8; cursor: pointer">+ Add section</button>
+</div>
+</sc-if>
+</aside>
+
+<!-- Canvas -->
+<main style="flex: 1; overflow-y: auto; padding: 36px 24px; display: flex; justify-content: center">
+<div style="width: {{ pageW }}px; background: #FFFFFF; border-radius: 6px; box-shadow: 0 4px 18px rgba(16,22,47,0.08); padding: 56px 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px; align-self: flex-start; min-height: 900px">
+<div style="display: flex; justify-content: space-between; align-items: center"><input type="text" value="{{ curTitle }}" onChange="{{ onSecTitle }}" aria-label="Section title" style="border: 0; outline: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800; flex: 1; color: #10162F"><button type="button" onClick="{{ deleteSection }}" aria-label="Delete section" style="border: 0; background: transparent; font-size: 18px; cursor: pointer; color: #10162F">🗑</button></div>
+<sc-for list="{{ blocks }}" as="b" hint-placeholder-count="3">
+<div onClick="{{ b.select }}" style="{{ b.wrap }}">
+<div style="flex: 1; min-width: 0">
+<sc-if value="{{ b.isText }}" hint-placeholder-val="{{ true }}"><div style="{{ b.textStyle }}">{{ b.text }}</div></sc-if>
+<sc-if value="{{ b.isList }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 4px; font-size: 16px; line-height: 1.6"><sc-for list="{{ b.items }}" as="it" hint-placeholder-count="3"><span>{{ it }}</span></sc-for></div></sc-if>
+<sc-if value="{{ b.isMedia }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 16px; align-items: stretch; {{ b.flip }}"><div style="flex: 1; min-height: 140px; border-radius: 12px; border: 2px dashed #B9BEF5; background: #ECEDFF; display: flex; align-items: center; justify-content: center; color: #3B3FD8; font-weight: 700">{{ b.mediaLabel }}</div><sc-if value="{{ b.hasText }}" hint-placeholder-val="{{ false }}"><div style="flex: 1; font-size: 15px; line-height: 1.6; color: #4A5270">{{ b.text }}</div></sc-if></div></sc-if>
+<sc-if value="{{ b.isCards }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 8px"><sc-if value="{{ b.text }}" hint-placeholder-val="{{ false }}"><span style="font-weight: 700">{{ b.text }}</span></sc-if><div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px"><sc-for list="{{ b.items }}" as="it" hint-placeholder-count="3"><div style="border-radius: 10px; background: #F5F7FB; padding: 12px; font-size: 13px; font-weight: 600; min-height: 50px">{{ it }}</div></sc-for></div></div></sc-if>
+<sc-if value="{{ b.isTable }}" hint-placeholder-val="{{ false }}"><table style="width: 100%; border-collapse: collapse; font-size: 14px"><tbody><tr><td style="border: 1px solid #E3E7F0; padding: 8px; font-weight: 700">Requirement type</td><td style="border: 1px solid #E3E7F0; padding: 8px; font-weight: 700">Example</td></tr><tr><td style="border: 1px solid #E3E7F0; padding: 8px">Functional</td><td style="border: 1px solid #E3E7F0; padding: 8px">The system lets a learner reset their password.</td></tr><tr><td style="border: 1px solid #E3E7F0; padding: 8px">Non-functional</td><td style="border: 1px solid #E3E7F0; padding: 8px">Pages load in under 2 seconds.</td></tr></tbody></table></sc-if>
+<sc-if value="{{ b.isCode }}" hint-placeholder-val="{{ false }}"><pre style="margin: 0; background: #10162F; color: #E4E5FF; border-radius: 10px; padding: 14px; font-size: 13px">{{ b.text }}</pre></sc-if>
+</div>
+<span style="font-size: 10px; font-weight: 800; color: #5A6280; text-transform: uppercase; white-space: nowrap">{{ b.typeName }}</span>
+<button type="button" onClick="{{ b.remove }}" aria-label="{{ b.removeLabel }}" style="border: 0; background: transparent; cursor: pointer; color: #8990A8; font-size: 16px">🗑</button>
+</div>
+</sc-for>
+<sc-if value="{{ emptySection }}" hint-placeholder-val="{{ false }}"><div style="border: 2px dashed #C4CAD9; border-radius: 14px; padding: 30px; text-align: center; color: #4A5270">Add a block from the left to start this section.</div></sc-if>
+</div>
+</main>
+
+<!-- Version history -->
+<sc-if value="{{ history }}" hint-placeholder-val="{{ false }}">
+<aside aria-label="Version history" style="width: 280px; flex: none; background: #FFFFFF; border-left: 1px solid #E3E7F0; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: center"><b>Version history</b><button type="button" onClick="{{ toggleHistory }}" aria-label="Close" style="border: 0; background: transparent; cursor: pointer">✕</button></div>
+<sc-for list="{{ versions }}" as="v" hint-placeholder-count="4"><div style="padding: 10px; border-radius: 10px; background: {{ v.bg }}; display: flex; flex-direction: column; gap: 2px"><b style="font-size: 13px">{{ v.t }}</b><span style="font-size: 12px; color: #4A5270">{{ v.who }}</span><sc-if value="{{ v.canOpen }}" hint-placeholder-val="{{ true }}"><a href="#" style="font-size: 12px; font-weight: 700">Open this version</a></sc-if></div></sc-for>
+</aside>
+</sc-if>
+</div>
+
+<!-- Status bar -->
+<footer style="display: flex; justify-content: space-between; align-items: center; padding: 8px 18px; background: #FFFFFF; border-top: 1px solid #E3E7F0; font-size: 13px; color: #4A5270">
+<span>Section {{ secPos }} of {{ secCount }} · {{ blockCount }} blocks</span>
+<div style="display: flex; gap: 8px; align-items: center"><button type="button" onClick="{{ zoomOut }}" aria-label="Zoom out" style="border: 0; background: transparent; cursor: pointer; font-size: 16px">−</button><input type="range" min="60" max="140" step="10" value="{{ zoom }}" onChange="{{ onZoom }}" aria-label="Zoom" style="width: 110px; accent-color: #3B3FD8"><button type="button" onClick="{{ zoomIn }}" aria-label="Zoom in" style="border: 0; background: transparent; cursor: pointer; font-size: 16px">+</button><span style="width: 40px; text-align: right">{{ zoom }}%</span></div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+let name = 'Introduction to Requirements Engineering';
+try { const l = new URLSearchParams(location.search).get('l'); if (l) name = l; } catch (e) {}
+const intro = 'In this lesson, you will explore the foundational concepts of requirements engineering — the discipline that bridges what stakeholders need and what software developers build. Poor requirements are among the leading causes of project failure.';
+this.state = { name, panel: 'elements', q: '', cur: 0, sel: null, zoom: 100, history: false, edits: 0,
+sections: [
+{ title: 'Introduction', blocks: [{ type: 'description', text: intro }] },
+{ title: 'What is a requirement?', blocks: [{ type: 'heading', text: 'Functional and non-functional requirements' }, { type: 'table' }, { type: 'bullet', items: ['• Functional: what the system does', '• Non-functional: how well it does it', '• Constraints: limits the solution must respect'] }] },
+{ title: 'Eliciting requirements', blocks: [{ type: 'image-left', text: 'Interviews, workshops and observation uncover what users actually need.' }, { type: 'accordion', text: 'Elicitation techniques', items: ['Interviews', 'Workshops', 'Prototyping'] }] },
+{ title: 'Writing good requirements', blocks: [{ type: 'flip', text: 'Flip to check yourself', items: ['Clear', 'Testable', 'Traceable'] }] },
+{ title: 'Worked example', blocks: [{ type: 'worked', text: 'Rewrite “The app should be fast” as a testable requirement: “Search results appear within 2 seconds for 95% of queries.”' }] },
+{ title: 'Summary', blocks: [{ type: 'numbered', items: ['1. Requirements bridge needs and build', '2. Split functional and non-functional', '3. Make every requirement testable'] }] }
+] };
+}
+renderVals() {
+const st = this.state;
+const IND = [['heading', 'Heading', 'H'], ['subheading', 'Smaller Heading', 'A'], ['description', 'Description', '≡'], ['bullet', 'Bullet List', '•'], ['numbered', 'Numbered List', '1.'], ['image-left', 'Image Left + Text', '◧'], ['text-left', 'Text Left + Image', '◨'], ['tabs', 'Tabs', '⊟'], ['accordion', 'Accordion', '☰'], ['flip', 'Flip Cards', '⇄'], ['image', 'Image', '🖼'], ['video', 'Video', '▶'], ['hotspots', 'Image with Hotspots', '📍'], ['code', 'Code sample', '</>'], ['formula', 'Formula', '∑'], ['worked', 'Worked example', '✎'], ['table', 'Table', '▦']];
+const COMB = [['intro-card', 'Intro Image Card', '▣'], ['hd-grid', 'Header Description Grid', '▤'], ['img-grid', 'Image Feature Grid', '▥'], ['review-grid', 'Review Card Grid', '❏'], ['acc-block', 'Accordion Content Block', '☷'], ['tabs-block', 'Tabs Content Block', '⊞'], ['media-text', 'Media Text Block', '◩']];
+const NAMES = {}; IND.concat(COMB).forEach(([t, n]) => NAMES[t] = n);
+const DEFAULTS = { heading: { text: 'New heading' }, subheading: { text: 'New smaller heading' }, description: { text: 'Add lesson text or explanation' }, bullet: { items: ['• Item one', '• Item two'] }, numbered: { items: ['1. Step one', '2. Step two'] },
+'image-left': { text: 'Write the explanation that sits beside the image.' }, 'text-left': { text: 'Write the explanation that sits beside the image.' }, image: {}, video: {}, hotspots: {}, tabs: { text: 'Tabs', items: ['Tab 1', 'Tab 2', 'Tab 3'] }, accordion: { text: 'Accordion', items: ['Item 1', 'Item 2', 'Item 3'] }, flip: { text: 'Flip cards', items: ['Front 1', 'Front 2', 'Front 3'] },
+code: { text: 'def is_testable(req):\n    return "should" not in req' }, formula: { text: 'Cost of a defect ≈ 10ⁿ  (n = phase found)' }, worked: { text: 'Step 1 … Step 2 …' }, table: {},
+'intro-card': { text: 'Intro card' }, 'hd-grid': { text: 'Small heading and description', items: ['Card', 'Card', 'Card'] }, 'img-grid': { text: 'Image feature grid', items: ['Feature', 'Feature', 'Feature'] }, 'review-grid': { text: 'Review cards', items: ['Q', 'Q', 'Q'] }, 'acc-block': { text: 'Accordion block', items: ['Item', 'Item', 'Item'] }, 'tabs-block': { text: 'Tabs block', items: ['Tab', 'Tab', 'Tab'] }, 'media-text': { text: 'Media with supporting text' } };
+const q = st.q.trim().toLowerCase();
+const mk = list => list.filter(([t, n]) => !q || n.toLowerCase().includes(q)).map(([t, name, icon]) => ({ name, icon, d: 'Add ' + name.toLowerCase(), add: () => {
+const secs = this.state.sections.map((s, i) => i === this.state.cur ? { ...s, blocks: [...s.blocks, { type: t, ...JSON.parse(JSON.stringify(DEFAULTS[t] || {})) }] } : s);
+this.setState({ sections: secs, sel: secs[this.state.cur].blocks.length - 1, edits: this.state.edits + 1 }); } }));
+const groups = [{ label: 'Individual tools', items: mk(IND) }, { label: 'Combined tools', items: mk(COMB) }].filter(g => g.items.length);
+const sec = st.sections[st.cur] || { title: '', blocks: [] };
+const TEXT_STYLE = { heading: "font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800;", subheading: 'font-size: 18px; font-weight: 700;', description: 'font-size: 16px; line-height: 1.75; color: #10162F;', formula: 'font-family: Georgia, serif; font-size: 20px; background: #ECEDFF; padding: 10px 14px; border-radius: 10px; display: inline-block;', worked: 'font-size: 15px; line-height: 1.6; background: #FFF4D1; padding: 12px 14px; border-radius: 10px;', 'intro-card': 'font-size: 18px; font-weight: 700; background: #ECEDFF; padding: 30px; border-radius: 14px;' };
+const blocks = sec.blocks.map((b, i) => {
+const t = b.type; const selected = st.sel === i;
+const isText = ['heading', 'subheading', 'description', 'formula', 'worked', 'intro-card'].includes(t);
+const isMedia = ['image-left', 'text-left', 'image', 'video', 'hotspots', 'media-text'].includes(t);
+const isCards = ['tabs', 'accordion', 'flip', 'hd-grid', 'img-grid', 'review-grid', 'acc-block', 'tabs-block'].includes(t);
+return { isText, isMedia, isCards, isList: t === 'bullet' || t === 'numbered', isTable: t === 'table', isCode: t === 'code',
+text: b.text || '', items: b.items || [], textStyle: TEXT_STYLE[t] || '', typeName: NAMES[t] || t,
+hasText: t === 'image-left' || t === 'text-left' || t === 'media-text', flip: t === 'text-left' ? 'flex-direction: row-reverse;' : '',
+mediaLabel: t === 'video' ? '▶ Upload a video' : t === 'hotspots' ? '📍 Upload an image, then pin labelled points' : '🖼 Upload an image',
+removeLabel: 'Delete ' + (NAMES[t] || t),
+select: () => this.setState({ sel: i }),
+remove: (e) => { e.stopPropagation(); const secs = this.state.sections.map((s, k) => k === this.state.cur ? { ...s, blocks: s.blocks.filter((_, j) => j !== i) } : s); this.setState({ sections: secs, sel: null, edits: this.state.edits + 1 }); },
+wrap: 'display: flex; gap: 10px; align-items: flex-start; padding: 12px; border-radius: 10px; cursor: pointer; ' + (selected ? 'outline: 2px solid #3B3FD8; background: #F9FAFF;' : 'outline: 1px dashed transparent; background: #F9FAFC;') };
+});
+const total = st.sections.reduce((a, s) => a + s.blocks.length, 0);
+const panelTabs = [['elements', 'Elements', '◫'], ['outline', 'Outline', '☰']].map(([id, label, icon]) => ({ label, icon, go: () => this.setState({ panel: id }),
+style: 'flex: 1; padding: 9px; border-radius: 10px; border: 0; font: inherit; font-weight: 700; cursor: pointer; ' + (st.panel === id ? 'background: #ECEDFF; color: #3B3FD8;' : 'background: transparent; color: #4A5270;') }));
+const outline = st.sections.map((s, i) => ({ n: i + 1, title: s.title, count: s.blocks.length + ' blocks', go: () => this.setState({ cur: i, sel: null }),
+style: 'display: flex; gap: 8px; align-items: center; padding: 10px; border-radius: 10px; border: 0; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; ' + (st.cur === i ? 'background: #ECEDFF; color: #3B3FD8;' : 'background: transparent; color: #10162F;') }));
+return {
+lessonName: st.name, savedLabel: st.edits ? 'All changes saved · just now' : 'All changes saved',
+panelTabs, isElements: st.panel === 'elements', isOutline: st.panel === 'outline', q: st.q, onQ: e => this.setState({ q: e.target.value }),
+groups, curTitle: sec.title, outline, blocks, emptySection: sec.blocks.length === 0,
+onSecTitle: e => this.setState({ sections: this.state.sections.map((s, i) => i === this.state.cur ? { ...s, title: e.target.value } : s), edits: this.state.edits + 1 }),
+addSection: () => this.setState({ sections: [...this.state.sections, { title: 'New section', blocks: [] }], cur: this.state.sections.length, sel: null, panel: 'elements' }),
+deleteSection: () => { if (this.state.sections.length > 1) { const secs = this.state.sections.filter((_, i) => i !== this.state.cur); this.setState({ sections: secs, cur: Math.max(0, this.state.cur - 1), sel: null }); } },
+secPos: st.cur + 1, secCount: st.sections.length, blockCount: total,
+zoom: st.zoom, pageW: Math.round(820 * st.zoom / 100), onZoom: e => this.setState({ zoom: Number(e.target.value) }),
+zoomIn: () => this.setState({ zoom: Math.min(140, this.state.zoom + 10) }), zoomOut: () => this.setState({ zoom: Math.max(60, this.state.zoom - 10) }),
+history: st.history, toggleHistory: () => this.setState({ history: !this.state.history }),
+versions: [['Current version', 'Ma’am Bituin · just now', '#ECEDFF', false], ['Before AI draft', 'Ma’am Bituin · Dec 2, 3:58 PM', '#F5F7FB', true], ['AI draft', 'Generated · Dec 2, 3:41 PM', '#F5F7FB', true], ['First save', 'Sir Migs · Nov 28', '#F5F7FB', true]].map(([t, who, bg, canOpen]) => ({ t, who, bg, canOpen }))
+};
+}
+}
+</script>
+</body>
+</html>

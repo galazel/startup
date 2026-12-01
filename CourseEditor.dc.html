@@ -73,22 +73,6 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </sc-for>
 </section>
 
-<!-- Lesson editor -->
-<sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}">
-<section style="{{ card }} border: 2px solid #3B3FD8">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap"><div><span style="font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #3B3FD8">Create lesson content</span><h2 style="margin: 2px 0 0; font-size: 20px">{{ editTitle }}</h2></div>
-<div style="display: flex; gap: 8px; align-items: center"><span style="font-size: 12px; color: #0F6B5A; font-weight: 700">All changes saved</span><button type="button" style="{{ ghost }}">Version history</button><button type="button" style="{{ ghostAi }}">✦ Draft with AI · 5 credits</button><button type="button" onClick="{{ closeEdit }}" aria-label="Close editor" style="{{ ghost }}">✕</button></div></div>
-<div style="display: grid; grid-template-columns: 220px 1fr; gap: 14px">
-<div style="background: #F5F7FB; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 11px; font-weight: 800; color: #5A6280; padding: 4px 6px">ADD A BLOCK</span>
-<sc-for list="{{ palette }}" as="b" hint-placeholder-count="10"><button type="button" onClick="{{ b.add }}" title="{{ b.d }}" style="text-align: left; padding: 8px 10px; border-radius: 10px; border: 0; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{ b.icon }} {{ b.t }}</button></sc-for>
-</div>
-<div style="display: flex; flex-direction: column; gap: 10px">
-<sc-for list="{{ blocks }}" as="b" hint-placeholder-count="4"><div style="border: 1px dashed #C4CAD9; border-radius: 14px; padding: 14px; display: flex; gap: 10px; align-items: flex-start"><span style="font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; background: #ECEDFF; color: #3B3FD8; white-space: nowrap">{{ b.t }}</span><span style="flex: 1; font-size: 14px; color: #4A5270">{{ b.preview }}</span><span style="color: #8990A8; cursor: grab">⋮⋮</span></div></sc-for>
-</div>
-</div>
-</section>
-</sc-if>
 </sc-if>
 
 <!-- QUESTION BANK -->
@@ -210,10 +194,10 @@ const o = !!st.open[i];
 const extraLessons = (st.added[i] || []);
 const all = m.lessons.concat(extraLessons);
 return { title: m.title, ai: !!m.ai || !!st.aiModules[i], open: o, expanded: o ? 'true' : 'false', caret: o ? '▾' : '▸', count: all.length, aiCost: 5 * Math.max(3, all.length),
-lessons: all.map(([t, kind, meta, bg, ai]) => ({ t, kind, meta, bg, ai: !!ai, edit: () => this.setState({ edit: t, blocks: [] }),
+lessons: all.map(([t, kind, meta, bg, ai]) => ({ t, kind, meta, bg, ai: !!ai, edit: () => { location.href = 'LessonEditor.dc.html?l=' + encodeURIComponent(t); },
 style: 'display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; border: 1px solid #EEF0F5; background: ' + (st.edit === t ? '#ECEDFF' : '#FFFFFF') + '; font: inherit; color: #10162F; cursor: pointer;' })),
 toggle: () => this.setState({ open: { ...this.state.open, [i]: !this.state.open[i] } }),
-addLesson: () => this.setState({ added: { ...this.state.added, [i]: (this.state.added[i] || []).concat([['New lesson', 'LESSON', 'empty', T]]) }, edit: 'New lesson', blocks: [] }),
+addLesson: () => this.setState({ added: { ...this.state.added, [i]: (this.state.added[i] || []).concat([['New lesson', 'LESSON', 'empty', T]]) } }),
 addQuiz: () => this.setState({ added: { ...this.state.added, [i]: (this.state.added[i] || []).concat([['New quiz', 'QUIZ', '0 items', Q]]) } }),
 aiLessons: () => this.setState({ aiModules: { ...this.state.aiModules, [i]: true }, tab: 'gen', waiting: true, decision: '' }) };
 });
@@ -251,7 +235,7 @@ importSteps: [['✅', 'Reading pages', '12 of 12'], ['✅', 'Checking against th
 assessments, steps, waiting: st.waiting, decided: !!st.decision, decision: st.decision,
 feedback: st.feedback, onFeedback: e => this.setState({ feedback: e.target.value }),
 approve: () => this.setState({ waiting: false, decision: 'Approved. Writing “Area and perimeter” next.' }),
-editDraft: () => this.setState({ tab: 'curr', edit: 'Circles: arcs and inscribed angles', blocks: [] }),
+editDraft: () => { location.href = 'LessonEditor.dc.html?l=' + encodeURIComponent('Circles: arcs and inscribed angles'); },
 regen: () => this.setState({ decision: 'Regenerating with your feedback.' }),
 approveAll: () => this.setState({ waiting: false, decision: 'Approving the rest of this phase without pausing.' }),
 gen: st.gen, openGen: () => this.setState({ gen: true }), closeGen: () => this.setState({ gen: false }),
