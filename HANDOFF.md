@@ -85,7 +85,7 @@ Open them as a visual and behavioral reference — they are NOT production code
 - `Wallet.dc.html` — Wallet & payouts
 - `AICredits.dc.html` — AI credits & usage
 - `PayoutKYC.dc.html` — Payout & KYC settings
-- `CenterProfile.dc.html` — Center profile & team (adds a live Showcase carousel preview and Showcase uploads: photo, category, title, caption, learner consent for topnotchers, In review / Live status)
+- `CenterProfile.dc.html` — Center profile & team (+ Invite instructor opens a modal: first and last name, email with validation, title; programs to teach, each with a section and curriculum access scope; permission presets Content instructor / Teaching assistant / Co-admin / Custom with grouped permissions for courses and programs, students, live classes, money and AI, an AI credit limit, and an optional message. Sending adds the instructor to the team as Invited · pending with Cancel invite) (adds a live Showcase carousel preview and Showcase uploads: photo, category, title, caption, learner consent for topnotchers, In review / Live status)
 - `PortalNav.dc.html` — Component · Portal nav (educator / instructor)
 
 ### Instructor
