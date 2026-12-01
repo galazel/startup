@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rebyu — Generate course form</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#3B3FD8}a:hover{color:#272AA8}
+</style>
+</helmet>
+<!-- Shared AI generation form. Mirrors the capstone "Create Certification" drawer:
+     Details, Badge image, Reference documents, Question formats, How big should it be?, estimate, How should this run? -->
+<div style="display: flex; flex-direction: column; gap: 22px; font-family: Inter, system-ui, sans-serif; color: #10162F; width: 100%; box-sizing: border-box">
+
+<!-- Details -->
+<section style="{{ sec }}">
+<div><h3 style="{{ h3 }}">Details</h3><p style="{{ sub }}">{{ detailsSub }}</p></div>
+<label style="{{ lbl }}">{{ nameLabel }}<input type="text" value="{{ name }}" onChange="{{ onName }}" placeholder="{{ namePh }}" style="{{ field }}"></label>
+<span style="{{ hint }}">Use at least 3 characters and no more than 150 characters.</span>
+<sc-if value="{{ isEducator }}" hint-placeholder-val="{{ true }}">
+<span style="font-size: 14px; font-weight: 700">Exam tracks</span>
+<div style="border: 1px solid #E3E7F0; border-radius: 16px; padding: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+<sc-for list="{{ tracks }}" as="t" hint-placeholder-count="6"><label style="display: flex; gap: 10px; align-items: center; font-size: 14px; cursor: pointer"><input type="checkbox" checked="{{ t.on }}" onChange="{{ t.toggle }}" style="width: 20px; height: 20px; accent-color: #3B3FD8">{{ t.name }}</label></sc-for>
+</div>
+<span style="{{ hint }}">Pick every exam this course prepares for. The first one you pick is its main track.</span>
+</sc-if>
+<label style="{{ lbl }}">Description<textarea rows="4" value="{{ desc }}" onChange="{{ onDesc }}" placeholder="{{ descPh }}" style="{{ field }} height: auto; padding: 12px 14px; resize: vertical"></textarea></label>
+<div style="display: flex; justify-content: space-between; {{ hint }}"><span>Explain what learners will study in this course. Minimum: 20 characters.</span><span>{{ descCount }}/2000</span></div>
+</section>
+
+<hr style="border: 0; border-top: 1px solid #E3E7F0; margin: 0">
+
+<!-- Badge image -->
+<section style="{{ sec }}">
+<div><h3 style="{{ h3 }}">{{ badgeTitle }} <span style="font-weight: 500; color: #4A5270">(optional)</span></h3><p style="{{ sub }}">{{ badgeSub }}</p></div>
+<div style="{{ drop }}">
+<span style="width: 46px; height: 46px; border-radius: 50%; border: 1px solid #E3E7F0; display: flex; align-items: center; justify-content: center; font-size: 20px">🏅</span>
+<b>Drop your image here</b>
+<span style="font-size: 12px; color: #4A5270">PNG, JPG, WebP or SVG. One image, 2 MB max. Square artwork, 512×512 or larger.</span>
+<button type="button" style="{{ ghostBtn }}">⇪ Select image</button>
+</div>
+</section>
+
+<sc-if value="{{ showDocs }}" hint-placeholder-val="{{ true }}">
+<hr style="border: 0; border-top: 1px solid #E3E7F0; margin: 0">
+<!-- Reference documents -->
+<section style="{{ sec }}">
+<div><h3 style="{{ h3 }}">Reference documents <span style="font-weight: 500; color: #4A5270">(required)</span></h3><p style="{{ sub }}">The syllabus, exam guide, past papers or notes this course should be built from. Everything generated — the curriculum, lessons, questions and exams — is drawn from what you upload here, so add at least one document.</p></div>
+<div style="{{ drop }}">
+<span style="width: 46px; height: 46px; border-radius: 50%; border: 1px solid #E3E7F0; display: flex; align-items: center; justify-content: center; font-size: 20px">📄</span>
+<b>Drop your documents here</b>
+<span style="font-size: 12px; color: #4A5270">PDF, DOC, DOCX, or CSV. Up to 10 files, 50 MB each.</span>
+<button type="button" onClick="{{ addDoc }}" style="{{ ghostBtn }}">⇪ Select documents</button>
+</div>
+<sc-for list="{{ docs }}" as="d" hint-placeholder-count="2"><div style="display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: #F5F7FB; font-size: 14px"><span>📄</span><span style="flex: 1; font-weight: 600">{{ d.n }}</span><span style="font-size: 12px; color: #4A5270">{{ d.s }}</span></div></sc-for>
+</section>
+</sc-if>
+
+<hr style="border: 0; border-top: 1px solid #E3E7F0; margin: 0">
+
+<!-- Question formats -->
+<section style="{{ sec }}">
+<div><h3 style="{{ h3 }}">Question formats <span style="font-weight: 500; color: #4A5270">(optional)</span></h3><p style="{{ sub }}">Tick what the real exam contains. Everything generated — lesson quizzes, unit exams, the diagnostic, the mock and the question bank — uses only these. Leave all unticked and the planner researches the real paper and decides.</p></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+<sc-for list="{{ formats }}" as="f" hint-placeholder-count="8"><label style="{{ f.style }}"><input type="checkbox" checked="{{ f.on }}" onChange="{{ f.toggle }}" style="width: 20px; height: 20px; accent-color: #3B3FD8; flex: none; margin-top: 2px"><span style="display: flex; flex-direction: column; gap: 4px"><b style="font-size: 15px">{{ f.t }}</b><span style="font-size: 13px; color: #4A5270; line-height: 1.45">{{ f.d }}</span></span></label></sc-for>
+</div>
+</section>
+
+<hr style="border: 0; border-top: 1px solid #E3E7F0; margin: 0">
+
+<!-- How big -->
+<section style="{{ sec }}">
+<div><h3 style="{{ h3 }}">How big should it be?</h3><p style="{{ sub }}">Both are required. They decide how long the run takes and what it costs.</p></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px">
+<label style="{{ lbl }}">Lessons<input type="number" min="1" value="{{ lessons }}" onChange="{{ onLessons }}" style="{{ field }}"><span style="{{ hint }} font-weight: 400">Spread across the units by how much material each area holds, not divided evenly.</span></label>
+<label style="{{ lbl }}">Question bank size<input type="number" min="1" value="{{ bank }}" onChange="{{ onBank }}" style="{{ field }}"><span style="{{ hint }} font-weight: 400">The pool every quiz, retake and practice session draws from. Every lesson gets at least one question.</span></label>
+</div>
+<div style="{{ estBox }}">
+<sc-if value="{{ short }}" hint-placeholder-val="{{ true }}"><div style="display: flex; gap: 8px; align-items: flex-start"><span style="color: #B4480C; font-weight: 800">⚠</span><div><div style="font-weight: 700">Not enough credit for this run</div><div style="font-size: 13px; color: #4A5270">{{ balanceLabel }}</div></div></div></sc-if>
+<sc-if value="{{ enough }}" hint-placeholder-val="{{ false }}"><div style="font-weight: 700">Estimate <span style="font-weight: 500; font-size: 13px; color: #4A5270">· {{ balanceLabel }}</span></div></sc-if>
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px">
+<div><div style="font-size: 13px; color: #4A5270">Cost</div><b>~{{ cost }} credits</b></div>
+<div><div style="font-size: 13px; color: #4A5270">Time</div><b>~{{ mins }} min</b></div>
+<div><div style="font-size: 13px; color: #4A5270">Tokens</div><b>~{{ tokens }}M</b></div>
+</div>
+<button type="button" onClick="{{ toggleBreak }}" style="align-self: flex-start; border: 0; background: transparent; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; padding: 0; color: #10162F">{{ breakArrow }} Breakdown</button>
+<sc-if value="{{ breakOpen }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 13px">
+<sc-for list="{{ breakdown }}" as="b" hint-placeholder-count="5"><div style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(16,22,47,0.08)"><span>{{ b.t }}</span><span style="font-weight: 700">{{ b.c }} credits · {{ b.m }} min</span></div></sc-for>
+</div>
+</sc-if>
+<span style="font-size: 13px; color: #4A5270; line-height: 1.5">{{ estNote }}</span>
+</div>
+</section>
+
+<hr style="border: 0; border-top: 1px solid #E3E7F0; margin: 0">
+
+<!-- How should this run -->
+<section style="{{ sec }}">
+<div><h3 style="{{ h3 }}">How should this run?</h3><p style="{{ sub }}">Either way the work happens on the server and keeps going if you close this.</p></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+<sc-for list="{{ modes }}" as="m" hint-placeholder-count="2"><label style="{{ m.style }}"><input type="radio" name="gen-mode" checked="{{ m.on }}" onChange="{{ m.pick }}" style="width: 20px; height: 20px; accent-color: #3B3FD8; flex: none; margin-top: 2px"><span style="display: flex; flex-direction: column; gap: 4px"><b style="font-size: 15px">{{ m.t }}</b><span style="font-size: 13px; color: #4A5270; line-height: 1.45">{{ m.d }}</span></span></label></sc-for>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"role":{"editor":"enum","options":["learner","educator"],"default":"learner"},"docs":{"editor":"enum","options":["show","hide"],"default":"show"},"$preview":{"width":900,"height":2200}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+const edu0 = (props && props.role) === 'educator';
+this.state = { name: '', desc: '', tracks: { 0: true }, formats: { 0: true }, lessons: edu0 ? '40' : '10', bank: edu0 ? '300' : '100', mode: 'all', breakOpen: false, docs: 0 };
+}
+renderVals() {
+const st = this.state;
+const edu = (this.props.role || 'learner') === 'educator';
+const balance = edu ? 1250 : 146;
+const L = Math.max(0, Number(st.lessons) || 0), B = Math.max(0, Number(st.bank) || 0);
+const parts = [
+['Curriculum plan', 20, 2], ['Lessons', Math.round(L * 12), Math.round(L * 0.9)], ['Question bank', Math.round(B * 0.6), Math.round(B * 0.05)],
+['Diagnostic (one question per lesson)', Math.round(L * 1.5), Math.round(L * 0.1)], ['Mock exam', 40, 4]
+];
+const cost = parts.reduce((a, p) => a + p[1], 0);
+const mins = parts.reduce((a, p) => a + p[2], 0);
+const short = cost > balance;
+const card = on => 'display: flex; gap: 12px; align-items: flex-start; padding: 16px; border-radius: 16px; cursor: pointer; ' + (on ? 'background: #ECEDFF; border: 1.5px solid #3B3FD8;' : 'background: #FFFFFF; border: 1px solid #E3E7F0;');
+const F = [
+['Multiple choice', 'Four options, one right answer. Marked automatically.'],
+['Multiple answer', 'Several right options — "Select 2 choices". Marked only when every right one is ticked.'],
+['Short answer', 'One exact term, value or acronym. Marked by exact match.'],
+['Fill in the blanks', 'A passage with its key terms blanked, answered from a candidate list. Marked by exact match.'],
+['Descriptive', 'Explain, compare or justify in writing. Marked on meaning.'],
+['Problem solving', 'Work out a quantity and show the steps. Answers in equations; marked on the mathematics, with method marks.'],
+['Programming', 'The learner writes a program; it runs and its output is checked. Saved as a critical-thinking item.'],
+['Diagram', 'The learner builds a model — ERD, UML class, flowchart and more — marked against a model answer.']
+];
+const formats = F.map(([t, d], i) => { const on = !!st.formats[i]; return { t, d, on, style: card(on), toggle: () => this.setState({ formats: { ...this.state.formats, [i]: !this.state.formats[i] } }) }; });
+const T = ['UPCAT', 'DOST-SEI Scholarship', 'ACET', 'Civil Service Exam', 'LET', 'NMAT'];
+const tracks = T.map((name, i) => ({ name, on: !!st.tracks[i], toggle: () => this.setState({ tracks: { ...this.state.tracks, [i]: !this.state.tracks[i] } }) }));
+const M = [['all', 'Generate everything', 'Builds the whole course without stopping — curriculum, lessons, quizzes, exams, and the question bank. Everything is saved as drafts for you to edit afterwards.'],
+['review', 'Review each step', 'Pauses after each part and waits for you to approve, edit, or regenerate it. The run holds until you come back to it.']];
+const modes = M.map(([id, t, d]) => ({ t, d, on: st.mode === id, style: card(st.mode === id), pick: () => this.setState({ mode: id }) }));
+const docNames = [['CSE Reviewer 2026.pdf', '4.2 MB'], ['Past paper set.docx', '1.1 MB'], ['Syllabus.pdf', '0.6 MB']];
+return {
+isEducator: edu, showDocs: (this.props.docs || 'show') !== 'hide',
+detailsSub: edu ? 'What learners see on the course page when they browse your programs.' : 'What you see on the course page in your Workspace and Library.',
+nameLabel: 'Course name', namePh: edu ? 'Example: UPCAT Full Review 2027' : 'Example: UPCAT Geometry Crash Course',
+descPh: 'Write a short description about this course.',
+badgeTitle: 'Badge image', badgeSub: edu ? 'The emblem learners earn when they complete this course. Square artwork looks best.' : 'Shown on the course card and earned when you finish it. Square artwork looks best.',
+name: st.name, onName: e => this.setState({ name: e.target.value }),
+desc: st.desc, onDesc: e => this.setState({ desc: e.target.value }), descCount: st.desc.length,
+tracks, formats, modes,
+lessons: st.lessons, onLessons: e => this.setState({ lessons: e.target.value }),
+bank: st.bank, onBank: e => this.setState({ bank: e.target.value }),
+cost: cost.toLocaleString(), mins, tokens: (L * 0.3 + B * 0.017).toFixed(1),
+short, enough: !short,
+balanceLabel: edu ? 'Center AI credits: 1,250' : 'Your AI credits: 146 · Pro has 2,000 a month',
+estNote: short ? 'You can still start it: the run pauses when the credits run out, and after a top-up it continues from where it stopped. Measured from your last 2 runs.' : 'Measured from your last 2 runs. Times come from how long earlier runs took, with lessons written side by side.',
+estBox: 'border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; ' + (short ? 'background: #FFF6F2; border: 1px solid #F2B8A0;' : 'background: #F5F7FB; border: 1px solid #E3E7F0;'),
+breakOpen: st.breakOpen, breakArrow: st.breakOpen ? '▴' : '▾', toggleBreak: () => this.setState({ breakOpen: !this.state.breakOpen }),
+breakdown: parts.map(([t, c, m]) => ({ t, c, m })),
+docs: docNames.slice(0, st.docs).map(([n, s]) => ({ n, s })), addDoc: () => this.setState({ docs: Math.min(3, this.state.docs + 1) }),
+sec: 'display: flex; flex-direction: column; gap: 12px;',
+h3: "margin: 0; font-size: 18px; font-weight: 800;",
+sub: 'margin: 4px 0 0; font-size: 14px; color: #4A5270; line-height: 1.5;',
+lbl: 'display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700;',
+field: 'height: 46px; border-radius: 12px; border: 1px solid #C4CAD9; padding: 0 14px; font: inherit; font-size: 15px; font-weight: 500; color: #10162F; background: #FFFFFF; box-sizing: border-box; width: 100%;',
+hint: 'font-size: 13px; color: #4A5270;',
+drop: 'border: 1.5px dashed #C4CAD9; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; font-size: 15px;',
+ghostBtn: 'margin-top: 4px; padding: 10px 16px; border-radius: 12px; border: 1px solid #C4CAD9; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer; color: #10162F;'
+};
+}
+}
+</script>
+</body>
+</html>

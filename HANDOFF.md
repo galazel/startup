@@ -51,7 +51,7 @@ Open them as a visual and behavioral reference — they are NOT production code
 - `CollegePrep.dc.html` — College Prep
 - `Subject.dc.html` — College Prep subject, like the capstone certification pages (NEW). Three states with a preview switcher: Not enrolled (learning process, course content, requirements, enroll card) → Enrolled (diagnostic gate, path locked) → Learning path (units with mastery, lessons, adaptive unit quizzes, up next, assessments). Opened from each College Prep card (`?s=<subject>`)
 - `Lesson.dc.html` — Lesson page (NEW): course outline, lesson content with figure / worked example / quick check / key points, mark complete (+XP), and the AI Tutor panel with practice widgets saved to the Library
-- `Workspace.dc.html` — Workspace (Course tool now follows the capstone Generate Certification form: Details — course name and description; How big should it be? — lessons and practice questions; How should this run? — build it all or review the outline first; credit and time estimate)
+- `Workspace.dc.html` — Workspace (Course tool uses `GenerateForm` with role learner)
 - `StudyMode.dc.html` — Study Mode
 - `Flashcards.dc.html` — Flashcards
 - `Quiz.dc.html` — Quiz
@@ -59,7 +59,7 @@ Open them as a visual and behavioral reference — they are NOT production code
 - `MockSetup.dc.html` — Mock exams
 - `MockExam.dc.html` — Mock exam in progress
 - `MockResults.dc.html` — Mock exam results
-- `MistakeBank.dc.html` — Mistake bank
+- `MistakeBank.dc.html` — Mistake bank, as in the capstone: stats (saved, to review, missed twice or more, learned), search / exam / To review·Marked learned·All / sort, questions grouped by lesson with your answer, the correct answer, the explanation and why your answer is wrong, Mark as learned / Put back to review, Lessons to focus on, Build a quiz from mistakes, and a Review mode (recall first, show answer, review again or mark learned, Review complete)
 - `Calendar.dc.html` — Study calendar (as in the capstone: the study plan is created and updated here — "Update plan" opens the builder with Course and target, Schedule, Study technique, Priority topics, Anything else and a live Preview; tasks fill the month and are ticked Done; Clear plan asks first)
 - `Educators.dc.html` — Educators
 - `EducatorProfile.dc.html` — Educator profile
@@ -74,7 +74,8 @@ Open them as a visual and behavioral reference — they are NOT production code
 
 - `EducatorPortal.dc.html` — Dashboard
 - `Courses.dc.html` — Courses
-- `CourseEditor.dc.html` — Create / edit course
+- `CourseEditor.dc.html` — Create / edit course ("Generate with AI" opens `GenerateForm` with role educator in a right-hand drawer)
+- `GenerateForm.dc.html` — Component · AI generation form, the capstone Create Certification drawer: Details (name, exam tracks for educators, description), Badge image, Reference documents, Question formats (8 types), How big should it be? (lessons, question bank) with a cost/time/tokens estimate, not-enough-credit warning and breakdown, and How should this run? (Generate everything / Review each step). Props `role` (learner|educator) and `docs` (show|hide)
 - `Students.dc.html` — Enrolled students
 - `Wallet.dc.html` — Wallet & payouts
 - `AICredits.dc.html` — AI credits & usage
