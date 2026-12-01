@@ -56,7 +56,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </aside>
 </main>
 <sc-if value="{{ gen }}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; background: rgba(16,22,47,0.45); z-index: 10; display: flex; justify-content: flex-end">
+<div style="position: absolute; inset: 0 0 auto 0; min-height: 100%; background: rgba(16,22,47,0.45); z-index: 10; display: flex; justify-content: flex-end">
 <div role="dialog" aria-label="Generate course with AI" style="width: 960px; max-width: 100%; background: #FFFFFF; display: flex; flex-direction: column; min-height: 100%">
 <div style="display: flex; justify-content: space-between; align-items: center; padding: 18px 26px; border-bottom: 1px solid #E3E7F0; position: sticky; top: 0; background: #FFFFFF; z-index: 1"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">Generate course with AI</h2><button type="button" onClick="{{ closeGen }}" aria-label="Close" style="width: 40px; height: 40px; border-radius: 12px; border: 0; background: transparent; font-size: 20px; cursor: pointer">✕</button></div>
 <div style="padding: 24px 26px; flex: 1"><dc-import name="GenerateForm" role="educator" docs="show" hint-size="100%,2200px"></dc-import></div>

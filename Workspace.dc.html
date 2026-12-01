@@ -52,7 +52,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </main>
 
 <sc-if value="{{ modal }}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; background: rgba(16,22,47,0.55); display: flex; justify-content: center; align-items: flex-start; padding: 48px 24px; box-sizing: border-box; z-index: 10">
+<div style="position: absolute; inset: 0 0 auto 0; min-height: 100%; background: rgba(16,22,47,0.55); display: flex; justify-content: center; align-items: flex-start; padding: 48px 24px; box-sizing: border-box; z-index: 10">
 <div role="dialog" aria-modal="true" aria-labelledby="ws-title" style="width: 100%; max-width: 880px; background: #FFFFFF; border-radius: 28px; box-shadow: 0 32px 64px rgba(16,22,47,0.25); display: flex; flex-wrap: wrap; overflow: hidden">
 <div style="flex: 1 1 220px; background: #F5F7FB; padding: 20px 14px; display: flex; flex-direction: column; gap: 4px">
 <span style="padding: 0 10px 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: #5A6280">CREATE</span>
@@ -72,6 +72,28 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <sc-if value="{{ isCourse }}" hint-placeholder-val="{{ false }}">
 <div style="border-top: 1px solid #E3E7F0; padding-top: 18px"><dc-import name="GenerateForm" role="learner" docs="hide" hint-size="100%,2000px"></dc-import></div>
 </sc-if>
+<sc-if value="{{ isGame }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px; border-top: 1px solid #E3E7F0; padding-top: 18px">
+<div><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">Learning tools</h3><p style="margin: 4px 0 0; font-size: 14px; color: #4A5270; line-height: 1.5">Choose an activity for these files. Generated activities are saved to your Library automatically. Generation uses your AI credits.</p></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid #E3E7F0; border-radius: 16px">
+<div><div style="font-weight: 700">Items per activity</div><div style="font-size: 12px; color: #4A5270">Minimum 10 · maximum 20</div></div>
+<select value="{{ gameItems }}" onChange="{{ onGameItems }}" style="height: 44px; border-radius: 12px; border: 1.5px solid #3B3FD8; padding: 0 10px; font: inherit; font-weight: 600; background: #FFFFFF"><option value="10">10 items</option><option value="15">15 items</option><option value="20">20 items</option></select>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px">
+<sc-for list="{{ activities }}" as="a" hint-placeholder-count="14">
+<div style="{{ a.card }}">
+<button type="button" onClick="{{ a.pick }}" aria-pressed="{{ a.on }}" style="all: unset; cursor: pointer; display: flex; flex-direction: column; gap: 8px; padding: 14px; box-sizing: border-box; width: 100%; height: 100%">
+<span style="display: flex; gap: 8px; align-items: center"><span style="width: 34px; height: 34px; border-radius: 10px; background: {{ a.ink }}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 16px">{{ a.icon }}</span><span style="padding: 3px 8px; border-radius: 999px; background: {{ a.soft }}; color: {{ a.ink }}; font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase">{{ a.cat }}</span></span>
+<span style="font-weight: 800; font-size: 15px">{{ a.t }}</span>
+<span style="font-size: 13px; color: #4A5270; line-height: 1.45">{{ a.text }}</span>
+</button>
+<button type="button" onClick="{{ a.info }}" aria-label="{{ a.infoLabel }}" style="position: absolute; top: 10px; right: 10px; width: 26px; height: 26px; border-radius: 50%; border: 1px solid #E3E7F0; background: #FFFFFF; color: {{ a.ink }}; font: inherit; font-weight: 800; font-size: 12px; cursor: pointer">i</button>
+</div>
+</sc-for>
+</div>
+<div style="background: #F5F7FB; border-radius: 14px; padding: 12px 14px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px"><span><b>{{ gameName }}</b> · {{ gameItems }} items</span><span>About {{ gameCost }} AI credits · you have 146</span></div>
+</div>
+</sc-if>
 <sc-if value="{{ hasSettings }}" hint-placeholder-val="{{ true }}">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px">
 <sc-for list="{{ cur.settings }}" as="s" hint-placeholder-count="3"><label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">{{ s.label }}<select style="height: 44px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 10px; font: inherit; font-weight: 600; color: #10162F; background: #FFFFFF"><sc-for list="{{ s.opts }}" as="o" hint-placeholder-count="3"><option>{{ o }}</option></sc-for></select></label></sc-for>
@@ -81,7 +103,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 <div style="margin-top: auto; padding: 16px 24px; border-top: 1px solid #E3E7F0; background: #F9FAFC; display: flex; gap: 12px; justify-content: flex-end; align-items: center">
 <button type="button" onClick="{{ close }}" style="padding: 13px 18px; border-radius: 14px; border: 1.5px solid #C4CAD9; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer; color: #10162F">Cancel</button>
-<sc-if value="{{ canCreate }}" hint-placeholder-val="{{ true }}"><a href="{{ cur.href }}" style="padding: 13px 22px; border-radius: 14px; background: #3B3FD8; color: #FFFFFF; font-weight: 800; text-decoration: none">{{ cur.cta }}</a></sc-if>
+<sc-if value="{{ canCreate }}" hint-placeholder-val="{{ true }}"><a href="{{ cur.href }}" style="padding: 13px 22px; border-radius: 14px; background: #3B3FD8; color: #FFFFFF; font-weight: 800; text-decoration: none">{{ ctaLabel }}</a></sc-if>
 <sc-if value="{{ cannotCreate }}" hint-placeholder-val="{{ false }}"><span style="padding: 13px 22px; border-radius: 14px; background: #E3E7F0; color: #4A5270; font-weight: 800">Upload or pick a file</span></sc-if>
 </div>
 </div>
@@ -92,14 +114,14 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { tool: null, picked: { 0: true }, uploaded: false, courseName: '', courseDesc: '', lessons: '10', bank: '100', mode: 'auto' }; }
+constructor(props) { super(props); this.state = { gameIdx: 0, gameItems: '10', gameInfo: null, tool: null, picked: { 0: true }, uploaded: false, courseName: '', courseDesc: '', lessons: '10', bank: '100', mode: 'auto' }; }
 renderVals() {
 const T = [
 { id: 'flash', label: 'Flashcards', bg: '#FFC93C', fg: '#10162F', d: 'M7 4h12v14H7zM4 7v13h12', desc: 'Turn key terms in your files into a deck.', href: 'Flashcards.dc.html', cta: 'Create flashcards', settings: [{ label: 'Number of cards', opts: ['20', '40', '60'] }, { label: 'Card style', opts: ['Term → definition', 'Question → answer'] }] },
 { id: 'quiz', label: 'Quiz', bg: '#3B3FD8', fg: '#FFFFFF', d: 'M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15M12 19h.01', desc: 'Practice questions with instant feedback.', href: 'Quiz.dc.html', cta: 'Create quiz', settings: [{ label: 'Items', opts: ['10', '20', '30'] }, { label: 'Question type', opts: ['Multiple choice', 'True or false', 'Mixed'] }, { label: 'Difficulty', opts: ['Mixed', 'Easy', 'Exam-level'] }] },
 { id: 'course', label: 'Course', bg: '#7FD8C4', fg: '#10162F', d: 'M4 6h16M4 12h10M4 18h7', desc: 'Lessons in order, built from your files.', href: 'CollegePrep.dc.html', cta: 'Generate course', settings: [] },
 { id: 'mock', label: 'Mock exam', bg: '#FF8A5B', fg: '#10162F', d: 'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2 2M10 2h4', desc: 'A timed practice test from your files.', href: 'MockSetup.dc.html', cta: 'Create mock exam', settings: [{ label: 'Items', opts: ['30', '50', '100'] }, { label: 'Duration', opts: ['45 min', '1 hour', '2 hours', 'Untimed'] }, { label: 'Difficulty', opts: ['Mixed', 'Easy', 'Exam-level'] }] },
-{ id: 'game', label: 'Games', bg: '#8E91FF', fg: '#10162F', d: 'M6 8h12a3 3 0 0 1 3 3v3a3 3 0 0 1-5 2l-1-1H9l-1 1a3 3 0 0 1-5-2v-3a3 3 0 0 1 3-3zM8 11v3M6.5 12.5h3M16 12h.01M18 13h.01', desc: 'Learn a topic by playing.', href: 'Game.dc.html', cta: 'Create game', settings: [{ label: 'Game', opts: ['Match Rush', 'Speed quiz', 'Word hunt'] }, { label: 'Rounds', opts: ['5', '10', '15'] }] },
+{ id: 'game', label: 'Games', bg: '#8E91FF', fg: '#10162F', d: 'M6 8h12a3 3 0 0 1 3 3v3a3 3 0 0 1-5 2l-1-1H9l-1 1a3 3 0 0 1-5-2v-3a3 3 0 0 1 3-3zM8 11v3M6.5 12.5h3M16 12h.01M18 13h.01', desc: 'Learn a topic by playing.', href: 'Game.dc.html', cta: 'Create game', settings: [] },
 { id: 'study', label: 'Study Mode', bg: '#10162F', fg: '#FFC93C', d: 'M3 5h8v14H3zM13 5h8v9h-5l-3 3z', desc: 'Open one file beside the AI Tutor.', href: 'StudyMode.dc.html', cta: 'Open Study Mode', single: true, settings: [] }
 ];
 const curId = this.state.tool;
@@ -115,9 +137,38 @@ return {  name: f[0], isNew: f[4] === 'new', on,
 toggle: () => this.setState({ picked: single ? { [key]: true } : { ...this.state.picked, [key]: !this.state.picked[key] } }),
 style: 'display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; cursor: pointer; ' + (on ? 'background: #ECEDFF; border: 1.5px solid #3B3FD8;' : 'background: #FFFFFF; border: 1.5px solid #E3E7F0;') }; });
 const pickedCount = fileRows.filter(f => f.on).length;
-const courseVals = { isCourse: this.state.tool === 'course' };
+const ACT = [
+['Multiple-choice quiz', 'recall', '☰', 'Test what you remember with multiple-choice questions.', 'Each item has four options and one right answer. You see the explanation after every answer.'],
+['Myth or fact', 'recall', '✓', 'Spot facts and misconceptions.', 'A statement appears; swipe or tap Myth or Fact. Wrong calls show why.'],
+['Sorting & categorizing', 'organize', '▦', 'Drag items into the right groups.', 'Terms from your files are dropped into two to four labelled buckets.'],
+['Sequencing', 'organize', '⇅', 'Put steps or events in the correct order.', 'Drag the cards into order; correct positions lock in green.'],
+['Fill in the blank', 'recall', '✎', 'Complete missing terms and ideas.', 'Key terms are blanked from a passage; pick from a word list.'],
+['Crossword puzzle', 'words', '#', 'Use lesson clues to fill an interlocking word grid.', 'Clues come from definitions in your files.'],
+['Hangman', 'words', '?', 'Guess a keyword from its definition.', 'Six wrong letters and the round ends. The definition is the hint.'],
+['Unscramble', 'words', '⤨', 'Rearrange letters to reveal a term.', 'Tap letters in order; a hint shows after two tries.'],
+['Matching pairs', 'organize', '⇄', 'Connect lesson terms with their definitions.', 'Draw lines between two columns, or flip cards to find pairs.'],
+['Branching story', 'decision', 'Y', 'Make choices and explore different outcomes.', 'A short scenario; each choice leads to a new step and feedback.'],
+['Simulation / role-play', 'decision', '◎', 'Make decisions within a budget and other constraints.', 'You play a role and spend limited resources; the outcome is scored.'],
+['Two truths and a lie', 'decision', '!', 'Find the false statement in each group of three.', 'Three statements per round; pick the lie and see the explanation.'],
+['Flashcards', 'recall', '❐', 'Review at your own pace.', 'Flip each card, then rate it Again, Hard or Easy.'],
+['Flashcard speed round', 'timed', '⏱', 'Quick recall with a pauseable timer.', 'Answer as many cards as you can in 60 seconds. Pausing is allowed.']
+];
+const CAT = { recall: ['Recall', '#2F5BD8', '#E7EEFF'], organize: ['Organize', '#7C4DDB', '#F1EAFF'], words: ['Word games', '#B07800', '#FFF4D1'], decision: ['Decision & scenario', '#C2185B', '#FFE4EE'], timed: ['Timed recall', '#D9561A', '#FFEDDF'] };
+const gst = this.state;
+const activities = ACT.map(([t, c, icon, d, how], i) => {
+const [cat, ink, soft] = CAT[c]; const on = gst.gameIdx === i; const info = gst.gameInfo === i;
+return { t, cat, ink, soft, icon, on: on ? 'true' : 'false', text: info ? 'How it works: ' + how : d,
+infoLabel: 'About ' + t,
+pick: () => this.setState({ gameIdx: i }),
+info: () => this.setState({ gameInfo: this.state.gameInfo === i ? null : i }),
+card: 'position: relative; border-radius: 16px; background: ' + (on ? soft : '#FFFFFF') + '; border: ' + (on ? '2px solid ' + ink : '1px solid #E3E7F0') + '; box-shadow: 0 3px 0 ' + soft + ';' };
+});
+const gameName = ACT[gst.gameIdx][0];
+const courseVals = { isCourse: this.state.tool === 'course', isGame: this.state.tool === 'game', activities, gameName,
+gameItems: gst.gameItems, onGameItems: (e) => this.setState({ gameItems: e.target.value }),
+gameCost: Math.round(Number(gst.gameItems) * 0.6) };
 return { ...courseVals, 
-tools, toolTabs, cur, modal: curId !== null, close: () => this.setState({ tool: null }),
+ctaLabel: this.state.tool === 'game' ? 'Create ' + gameName : cur.cta, tools, toolTabs, cur, modal: curId !== null, close: () => this.setState({ tool: null }),
 addUpload: () => this.setState({ uploaded: true, picked: single ? { new: true } : { ...this.state.picked, new: true } }),
 fileRows, pickedCount, inputType: single ? 'radio' : 'checkbox', singleNote: single ? ' (one file)' : '',
 hasSettings: cur.settings.length > 0, canCreate: pickedCount > 0, cannotCreate: pickedCount === 0,

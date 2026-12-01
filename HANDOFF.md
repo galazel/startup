@@ -51,7 +51,7 @@ Open them as a visual and behavioral reference — they are NOT production code
 - `CollegePrep.dc.html` — College Prep
 - `Subject.dc.html` — College Prep subject, like the capstone certification pages (NEW). Three states with a preview switcher: Not enrolled (learning process, course content, requirements, enroll card) → Enrolled (diagnostic gate, path locked) → Learning path (units with mastery, lessons, adaptive unit quizzes, up next, assessments). Opened from each College Prep card (`?s=<subject>`)
 - `Lesson.dc.html` — Lesson page (NEW): course outline, lesson content with figure / worked example / quick check / key points, mark complete (+XP), and the AI Tutor panel with practice widgets saved to the Library
-- `Workspace.dc.html` — Workspace (Course tool uses `GenerateForm` with role learner)
+- `Workspace.dc.html` — Workspace (Course tool uses `GenerateForm` with role learner; Games tool shows the capstone "Learning tools" picker — items per activity 10–20 and 14 activities in Recall, Organize, Word games, Decision & scenario and Timed recall groups, each with an info button)
 - `StudyMode.dc.html` — Study Mode
 - `Flashcards.dc.html` — Flashcards
 - `Quiz.dc.html` — Quiz
