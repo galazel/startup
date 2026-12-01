@@ -68,7 +68,7 @@ Open them as a visual and behavioral reference — they are NOT production code
 - `Videos.dc.html` — Videos
 - `VideoWatch.dc.html` — Video watch page
 - `Library.dc.html` — Library
-- `Profile.dc.html` — Profile
+- `Profile.dc.html` — Account settings, as in the capstone: avatar header (choose an avatar or upload, online dot, Learner badge, review rank and XP) and tabs Profile (details, review levels, achievements, exam badges, enrolled programs, gifts sent), Account (email, phone), AI & usage (daily and weekly limits, usage breakdown, included capabilities), Plan & billing (plan, access source, period, manage / see plans / cancel), Notifications (daily reminder with time, streak, achievements, community, sound) and Security (change password, sessions with sign out everywhere, delete-account request reviewed by an administrator)
 - `Sidebar.dc.html` — Component · Learner sidebar
 
 ### Educator

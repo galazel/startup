@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Rebyu — Profile</title>
+<title>Rebyu — Account settings</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -14,54 +14,227 @@ body{margin:0;background:#F5F7FB}
 a{color:#3B3FD8}a:hover{color:#272AA8}
 </style>
 </helmet>
-<div style="display: flex; flex-wrap: wrap; width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F">
+<div style="display: flex; flex-wrap: wrap; width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F; position: relative">
 <div style="flex: 1 1 248px; max-width: 280px; min-width: 220px"><dc-import name="Sidebar" active="profile" hint-size="100%,1000px"></dc-import></div>
-<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
-<section style="background: #3B3FD8; color: #FFFFFF; border-radius: 28px; padding: 28px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center">
-<span style="width: 112px; height: 112px; border-radius: 50%; background: #FFC93C; color: #10162F; font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; font-weight: 800; display: flex; align-items: center; justify-content: center; border: 5px solid rgba(255,255,255,0.35)">JD</span>
-<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px">
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px">Juan Dela Cruz</h1>
-<span style="color: #E4E5FF">Goal: UPCAT 2027 · exam date [EXAM DATE] · joined Nov 2026</span>
-<div style="display: flex; flex-direction: column; gap: 6px; max-width: 420px; margin-top: 6px"><div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700"><span>Level 7</span><span>1,240 / 1,500 XP</span></div><div style="height: 10px; border-radius: 99px; background: rgba(255,255,255,0.2)"><div style="width: 83%; height: 10px; border-radius: 99px; background: #FFC93C"></div></div></div>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; max-width: 1100px">
+
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 36px">Account settings</h1>
+
+<!-- Identity header -->
+<section style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 26px; padding: 24px; display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
+<button type="button" onClick="{{ openAvatars }}" aria-label="Change your profile picture" style="position: relative; width: 96px; height: 96px; border-radius: 50%; border: 1px solid #E3E7F0; background: {{ avatarBg }}; font-size: 46px; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0">{{ avatar }}<span title="Online" aria-label="Online" style="position: absolute; right: 4px; bottom: 6px; width: 16px; height: 16px; border-radius: 50%; background: #1FA971; border: 3px solid #FFFFFF"></span></button>
+<div style="flex: 1; min-width: 240px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800">{{ fullName }}</span>
+<span style="display: flex; gap: 8px; align-items: center; font-size: 14px; color: #4A5270"><span style="padding: 2px 8px; border-radius: 999px; background: #ECEDFF; color: #3B3FD8; font-size: 12px; font-weight: 700">Learner</span>juan.delacruz@[EMAIL]</span>
+<span style="font-size: 13px; color: #4A5270">Goal: UPCAT 2027 · exam date [EXAM DATE] · joined Nov 2026</span>
 </div>
-<button type="button" style="padding: 12px 18px; border-radius: 12px; border: 1.5px solid #FFFFFF; background: transparent; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Edit profile</button>
+<div style="min-width: 240px; background: #10162F; color: #FFFFFF; border-radius: 20px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #FFC93C">Review rank · Level 7</span>
+<span style="font-weight: 800; font-size: 18px">Steady Scholar</span>
+<div style="height: 8px; border-radius: 99px; background: rgba(255,255,255,0.18)"><div style="height: 8px; width: 83%; border-radius: 99px; background: #FFC93C"></div></div>
+<span style="font-size: 12px; color: #C9CEE0">1,240 / 1,500 XP · 🔥 12-day streak</span>
+</div>
 </section>
 
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px">
-<div style="background: #FFC93C; border-radius: 20px; padding: 18px"><div style="font-size: 13px; font-weight: 700">Current streak</div><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 36px; font-weight: 800">12 days</div></div>
-<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: 18px"><div style="font-size: 13px; font-weight: 600; color: #4A5270">Best streak</div><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 36px; font-weight: 800">21 days</div></div>
-<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: 18px"><div style="font-size: 13px; font-weight: 600; color: #4A5270">Mock exams</div><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 36px; font-weight: 800">3</div></div>
-<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: 18px"><div style="font-size: 13px; font-weight: 600; color: #4A5270">Questions answered</div><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 36px; font-weight: 800">1,384</div></div>
+<!-- Tabs -->
+<nav aria-label="Account settings" style="display: flex; gap: 4px; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 16px; padding: 5px; overflow-x: auto">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="6"><button type="button" onClick="{{ t.go }}" aria-current="{{ t.current }}" style="{{ t.style }}">{{ t.icon }} {{ t.label }}</button></sc-for>
+</nav>
+
+<!-- PROFILE -->
+<sc-if value="{{ isProfile }}" hint-placeholder-val="{{ true }}">
+<section style="{{ card }}">
+<div><h2 style="{{ h2 }}">Profile details</h2><p style="{{ sub }}">Update how your learner identity appears across Rebyu.</p></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px">
+<label style="{{ lbl }}">First name<input type="text" value="{{ first }}" onChange="{{ onFirst }}" style="{{ field }}"></label>
+<label style="{{ lbl }}">Last name<input type="text" value="{{ last }}" onChange="{{ onLast }}" style="{{ field }}"></label>
+<label style="{{ lbl }}">Exam goal<select style="{{ field }}"><option>UPCAT</option><option>DOST-SEI Scholarship</option><option>Civil Service Exam</option></select></label>
+<label style="{{ lbl }}">Exam date<input type="text" value="[EXAM DATE]" style="{{ field }}"></label>
+</div>
+<button type="button" onClick="{{ saveProfile }}" style="{{ primary }}">{{ saveProfileLabel }}</button>
+</section>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px">
+<section style="{{ card }}">
+<div><h2 style="{{ h2 }}">Review levels</h2><p style="{{ sub }}">One shared XP rank, shown throughout your review.</p></div>
+<sc-for list="{{ levels }}" as="l" hint-placeholder-count="5"><div style="{{ l.style }}"><span style="font-weight: 800; width: 70px">Lv {{ l.lv }}</span><span style="flex: 1; font-weight: 600">{{ l.name }}</span><span style="font-size: 12px; color: #4A5270">{{ l.xp }}</span></div></sc-for>
+</section>
+<section style="{{ card }}">
+<div><h2 style="{{ h2 }}">Achievements</h2><p style="{{ sub }}">Milestones earned through lessons, assessments, and learning streaks.</p></div>
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px"><sc-for list="{{ achievements }}" as="a" hint-placeholder-count="6"><div style="{{ a.style }}"><span style="font-size: 26px">{{ a.icon }}</span><span style="font-size: 12px; font-weight: 700">{{ a.name }}</span></div></sc-for></div>
+</section>
 </div>
 
-<div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start">
-<section style="flex: 3 1 460px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700">Badges</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px">
-<sc-for list="{{ badges }}" as="b" hint-placeholder-count="8"><div style="{{ b.style }}"><span style="width: 56px; height: 56px; border-radius: 18px; background: {{ b.bg }}; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#10162F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ b.d }}"></path></svg></span><span style="font-size: 13px; font-weight: 700; text-align: center">{{ b.n }}</span><span style="font-size: 11px; color: #4A5270">{{ b.s }}</span></div></sc-for>
+<section style="{{ card }}">
+<div><h2 style="{{ h2 }}">Exam badges</h2><p style="{{ sub }}">Earned by passing an exam track’s mock exam, with a certificate of completion.</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px">
+<div style="border: 1px solid #E3E7F0; border-radius: 18px; padding: 16px; display: flex; gap: 12px; align-items: center"><span style="width: 52px; height: 52px; border-radius: 14px; background: #FFC93C; display: flex; align-items: center; justify-content: center; font-size: 26px">🏅</span><div><div style="font-weight: 800">College Prep · Math</div><a href="#" style="font-size: 12px; font-weight: 700">View certificate</a></div></div>
+<div style="border: 1px dashed #C4CAD9; border-radius: 18px; padding: 16px; display: flex; gap: 12px; align-items: center; color: #5A6280"><span style="width: 52px; height: 52px; border-radius: 14px; background: #F0F2F7; display: flex; align-items: center; justify-content: center; font-size: 26px; filter: grayscale(1)">🏅</span><div><div style="font-weight: 800">UPCAT</div><span style="font-size: 12px">Pass its mock exam to earn it</span></div></div>
 </div>
 </section>
-<div style="flex: 2 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
-<section style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700">Enrolled programs</h2>
-<a href="EducatorProfile.dc.html" style="display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 14px; background: #F5F7FB; text-decoration: none; color: #10162F"><span style="width: 44px; height: 44px; border-radius: 12px; background: #ECEDFF; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px">UPCAT</span><span style="flex: 1; display: flex; flex-direction: column"><b style="font-size: 14px">UPCAT Full Review 2027</b><span style="font-size: 12px; color: #4A5270">Bituin Review Hub · 42% complete</span></span></a>
-<a href="EducatorProfile.dc.html" style="display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 14px; background: #F5F7FB; text-decoration: none; color: #10162F"><span style="width: 44px; height: 44px; border-radius: 12px; background: #FFF4D1; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px">MATH</span><span style="flex: 1; display: flex; flex-direction: column"><b style="font-size: 14px">Linear Equations Mastery</b><span style="font-size: 12px; color: #4A5270">Sir Migs Math · 75% complete</span></span></a>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px">
+<section style="{{ card }}">
+<h2 style="{{ h2 }}">Enrolled programs</h2>
+<sc-for list="{{ programs }}" as="p" hint-placeholder-count="2"><div style="display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: 14px; background: #F5F7FB"><div style="display: flex; justify-content: space-between"><b>{{ p.t }}</b><span style="font-size: 12px; font-weight: 700">{{ p.pct }}%</span></div><span style="font-size: 12px; color: #4A5270">{{ p.by }}</span><div style="height: 6px; border-radius: 99px; background: #E3E7F0"><div style="height: 6px; border-radius: 99px; width: {{ p.pct }}%; background: #3B3FD8"></div></div></div></sc-for>
 </section>
-<section style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700">Gifts sent</h2>
-<div style="display: flex; justify-content: space-between; font-size: 14px"><span>Sir Migs Math · Coffee gift</span><span style="color: #4A5270">Nov 28</span></div>
-<div style="display: flex; justify-content: space-between; font-size: 14px"><span>Ma’am Ria Reads · Star gift</span><span style="color: #4A5270">Nov 20</span></div>
+<section style="{{ card }}">
+<h2 style="{{ h2 }}">Gifts sent</h2>
+<div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #EEF0F5; font-size: 14px"><span>☕ Sir Migs Math · Coffee gift</span><span style="color: #4A5270">Nov 28</span></div>
+<div style="display: flex; justify-content: space-between; padding: 10px 0; font-size: 14px"><span>⭐ Ma’am Ria Reads · Star gift</span><span style="color: #4A5270">Nov 20</span></div>
 </section>
 </div>
+</sc-if>
+
+<!-- ACCOUNT -->
+<sc-if value="{{ isAccount }}" hint-placeholder-val="{{ false }}">
+<section style="{{ card }}">
+<div><h2 style="{{ h2 }}">Account information</h2><p style="{{ sub }}">Contact details connected to your signed-in account.</p></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px">
+<label style="{{ lbl }}">Email address<input type="text" value="juan.delacruz@[EMAIL]" disabled="true" style="{{ field }} background: #F5F7FB; color: #5A6280"><span style="font-size: 12px; font-weight: 500; color: #4A5270">Your sign-in email can’t be changed here.</span></label>
+<label style="{{ lbl }}">Phone number<input type="text" value="+63 [PHONE]" style="{{ field }}"></label>
 </div>
+<button type="button" style="{{ primary }}">Save account</button>
+</section>
+</sc-if>
+
+<!-- AI & USAGE -->
+<sc-if value="{{ isAi }}" hint-placeholder-val="{{ false }}">
+<section style="{{ card }}">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px"><div><h2 style="{{ h2 }}">AI access</h2><p style="{{ sub }}">What your plan includes and how much AI you have used.</p></div><span style="padding: 5px 10px; border-radius: 999px; background: #FFF4D1; font-size: 12px; font-weight: 800">👑 Pro</span></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
+<sc-for list="{{ limits }}" as="l" hint-placeholder-count="2"><div style="background: #F5F7FB; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between"><b>{{ l.t }}</b><span style="font-size: 13px; color: #4A5270">{{ l.pct }}% used</span></div><div style="height: 8px; border-radius: 99px; background: #E3E7F0"><div style="height: 8px; border-radius: 99px; width: {{ l.pct }}%; background: #3B3FD8"></div></div><span style="font-size: 12px; color: #4A5270">{{ l.note }}</span></div></sc-for>
+</div>
+</section>
+<section style="{{ card }}">
+<div><h2 style="{{ h2 }}">Usage breakdown</h2><p style="{{ sub }}">What your AI use went on: messages by type and the tools the tutor used.</p></div>
+<sc-for list="{{ usage }}" as="u" hint-placeholder-count="4"><div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between; font-size: 14px"><span>{{ u.t }}</span><b>{{ u.n }}</b></div><div style="height: 6px; border-radius: 99px; background: #F0F2F7"><div style="height: 6px; border-radius: 99px; width: {{ u.w }}%; background: {{ u.c }}"></div></div></div></sc-for>
+<a href="AIUsage.dc.html" style="font-size: 14px; font-weight: 700">Full usage history →</a>
+</section>
+<section style="{{ card }}">
+<div><h2 style="{{ h2 }}">Included AI capabilities</h2><p style="{{ sub }}">Features your current plan unlocks.</p></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ caps }}" as="c" hint-placeholder-count="6"><span style="padding: 7px 12px; border-radius: 999px; background: #DDF5EF; color: #0F6B5A; font-size: 13px; font-weight: 700">✓ {{ c }}</span></sc-for></div>
+</section>
+</sc-if>
+
+<!-- PLAN & BILLING -->
+<sc-if value="{{ isBilling }}" hint-placeholder-val="{{ false }}">
+<section style="{{ card }}">
+<div><h2 style="{{ h2 }}">Plan and billing</h2><p style="{{ sub }}">Your personal or institution-sponsored learning access.</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+<div style="background: #FFF4D1; border-radius: 16px; padding: 14px"><div style="font-size: 12px; color: #6B4A00; font-weight: 700">Plan</div><div style="font-weight: 800; font-size: 18px">{{ planName }}</div><div style="font-size: 12px; color: #4A5270">{{ planNote }}</div></div>
+<div style="background: #F5F7FB; border-radius: 16px; padding: 14px"><div style="font-size: 12px; color: #4A5270; font-weight: 700">Access source</div><div style="font-weight: 800; font-size: 18px">Personal subscription</div><div style="font-size: 12px; color: #4A5270">Paid with GCash · [PRICE] / month</div></div>
+<div style="background: #F5F7FB; border-radius: 16px; padding: 14px"><div style="font-size: 12px; color: #4A5270; font-weight: 700">{{ periodLabel }}</div><div style="font-weight: 800; font-size: 18px">Jan 2, 2027</div></div>
+</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap"><a href="AIUsage.dc.html" style="{{ primary }} text-decoration: none">Manage plan</a><a href="AIUsage.dc.html" style="padding: 13px 18px; border-radius: 12px; border: 1px solid #C4CAD9; color: #10162F; font-weight: 700; text-decoration: none">See plans</a>
+<sc-if value="{{ active }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ cancelPlan }}" style="padding: 13px 18px; border-radius: 12px; border: 1px solid #F2B8A0; background: #FFFFFF; color: #B4480C; font: inherit; font-weight: 700; cursor: pointer">Cancel subscription</button></sc-if></div>
+<sc-if value="{{ cancelled }}" hint-placeholder-val="{{ false }}"><div role="status" style="background: #FFEDDF; border-radius: 14px; padding: 12px 14px; font-size: 14px">Subscription cancelled. You keep premium access until the end of the paid period.</div></sc-if>
+</section>
+</sc-if>
+
+<!-- NOTIFICATIONS -->
+<sc-if value="{{ isNotif }}" hint-placeholder-val="{{ false }}">
+<section style="{{ card }}">
+<div><h2 style="{{ h2 }}">Notification preferences</h2><p style="{{ sub }}">Choose what Rebyu reminds you about.</p></div>
+<sc-for list="{{ prefs }}" as="p" hint-placeholder-count="5">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid #EEF0F5">
+<div><div style="font-weight: 700">{{ p.t }}</div><div style="font-size: 13px; color: #4A5270">{{ p.d }}</div></div>
+<div style="display: flex; gap: 10px; align-items: center">
+<sc-if value="{{ p.hasTime }}" hint-placeholder-val="{{ false }}"><select aria-label="Reminder time" style="height: 38px; border-radius: 10px; border: 1px solid #C4CAD9; padding: 0 8px; font: inherit; background: #FFFFFF"><option>7:00 PM</option><option>7:00 AM</option><option>2:00 PM</option></select></sc-if>
+<button type="button" role="switch" aria-checked="{{ p.on }}" aria-label="{{ p.t }}" onClick="{{ p.toggle }}" style="{{ p.track }}"><span style="{{ p.knob }}"></span></button>
+</div>
+</div>
+</sc-for>
+</section>
+</sc-if>
+
+<!-- SECURITY -->
+<sc-if value="{{ isSecurity }}" hint-placeholder-val="{{ false }}">
+<section style="{{ card }}">
+<div><h2 style="{{ h2 }}">Change password</h2><p style="{{ sub }}">Your current password is required, so a borrowed session cannot change it.</p></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px">
+<label style="{{ lbl }}">Current password<input type="password" style="{{ field }}"></label>
+<label style="{{ lbl }}">New password<input type="password" style="{{ field }}"><span style="font-size: 12px; font-weight: 500; color: #4A5270">At least 8 characters</span></label>
+<label style="{{ lbl }}">Confirm new password<input type="password" style="{{ field }}"></label>
+</div>
+<button type="button" style="{{ primary }}">Change password</button>
+</section>
+<section style="{{ card }}">
+<div><h2 style="{{ h2 }}">Sessions</h2><p style="{{ sub }}">Where this account is signed in.</p></div>
+<sc-for list="{{ sessions }}" as="s" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #EEF0F5; font-size: 14px"><span>{{ s.icon }} <b>{{ s.device }}</b> · {{ s.where }}</span><span style="font-size: 12px; color: {{ s.ink }}; font-weight: 700">{{ s.when }}</span></div></sc-for>
+<button type="button" onClick="{{ signOutAll }}" style="align-self: flex-start; padding: 12px 16px; border-radius: 12px; border: 1px solid #C4CAD9; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">{{ signOutLabel }}</button>
+</section>
+<section style="{{ card }} border-color: #F2B8A0">
+<div><h2 style="{{ h2 }} color: #B4480C">Delete account</h2><p style="{{ sub }}">Your profile, progress, attempts and results, enrollments, notes, library files and community posts will be permanently deleted, and you will no longer be able to sign in.</p></div>
+<sc-if value="{{ notRequested }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ requestDelete }}" style="align-self: flex-start; padding: 12px 16px; border-radius: 12px; border: 0; background: #B4480C; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Delete account</button></sc-if>
+<sc-if value="{{ requested }}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: #FFEDDF; border-radius: 14px; padding: 12px 14px"><span style="font-size: 14px">Deletion request sent. An administrator will review it.</span><button type="button" onClick="{{ cancelDelete }}" style="padding: 9px 14px; border-radius: 10px; border: 1px solid #C4CAD9; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Cancel deletion request</button></div></sc-if>
+</section>
+</sc-if>
 </main>
+
+<!-- Choose an avatar -->
+<sc-if value="{{ avatarsOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0 0 auto 0; min-height: 100%; background: rgba(16,22,47,0.45); z-index: 10; display: flex; justify-content: center; align-items: flex-start; padding-top: 140px">
+<div role="dialog" aria-label="Choose an avatar" style="width: 480px; background: #FFFFFF; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start"><div><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">Choose an avatar</h2><p style="margin: 4px 0 0; font-size: 14px; color: #4A5270">Pick a character, or upload your own photo.</p></div><button type="button" onClick="{{ closeAvatars }}" aria-label="Close" style="width: 36px; height: 36px; border-radius: 10px; border: 1px solid #E3E7F0; background: #FFFFFF; cursor: pointer">✕</button></div>
+<div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px"><sc-for list="{{ avatars }}" as="a" hint-placeholder-count="8"><button type="button" onClick="{{ a.pick }}" aria-label="{{ a.label }}" style="{{ a.style }}">{{ a.e }}</button></sc-for></div>
+<button type="button" style="padding: 12px; border-radius: 12px; border: 1.5px dashed #C4CAD9; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">⇪ Upload a profile picture</button>
+</div>
+</div>
+</sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
 class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { tab: 'profile', first: 'Juan', last: 'Dela Cruz', saved: false, avatar: 0, avatarsOpen: false, cancelled: false, signedOut: false, requested: false,
+prefs: { 0: true, 1: true, 2: true, 3: false, 4: true } };
+}
 renderVals() {
-const B = [['First Steps', 'Earned', '#FFC93C', 'M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.5-.8z', 1], ['7-Day Streak', 'Earned', '#FFEDDF', 'M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z', 1], ['Steady Climber', 'Earned', '#ECEDFF', 'M3 20l6-8 4 4 8-10M15 6h6v6', 1], ['Mistake Fixer', 'Earned', '#DDF5EF', 'M4 12a8 8 0 1 0 3-6.2M4 4v4h4', 1], ['Mock Marathon', '3 / 5 mocks', '#F0F2F7', 'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2 2', 0], ['Deck Builder', '2 / 5 decks', '#F0F2F7', 'M7 4h12v14H7zM4 7v13h12', 0], ['30-Day Streak', '12 / 30 days', '#F0F2F7', 'M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z', 0], ['Helper', '0 / 10 answers', '#F0F2F7', 'M4 5h16v11H9l-5 4z', 0]];
-return { badges: B.map(([n, s, bg, d, got]) => ({ n, s, bg, d, style: 'display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 8px; border-radius: 18px; border: 1px solid #E3E7F0; ' + (got ? 'background: #FFFFFF;' : 'background: #F9FAFC; opacity: 0.75;') })) };
+const st = this.state;
+const T = [['profile', 'Profile', '👤'], ['account', 'Account', '🪪'], ['ai', 'AI & usage', '✦'], ['billing', 'Plan & billing', '💳'], ['notifications', 'Notifications', '🔔'], ['security', 'Security', '🛡']];
+const tabs = T.map(([id, label, icon]) => ({ label, icon, current: st.tab === id ? 'page' : 'false', go: () => this.setState({ tab: id }),
+style: 'padding: 10px 14px; border-radius: 12px; border: 0; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; ' + (st.tab === id ? 'background: #ECEDFF; color: #3B3FD8;' : 'background: transparent; color: #4A5270;') }));
+const AV = ['🦉', '🐯', '🐢', '🦊', '🐼', '🐬', '🦁', '🐧'];
+const avatars = AV.map((e, i) => ({ e, label: 'Use avatar ' + (i + 1), pick: () => this.setState({ avatar: i, avatarsOpen: false }),
+style: 'height: 70px; border-radius: 16px; font-size: 34px; cursor: pointer; ' + (st.avatar === i ? 'background: #FFF4D1; border: 2px solid #C89A00;' : 'background: #F5F7FB; border: 1px solid #E3E7F0;') }));
+const L = [[5, 'Rising Reviewer', '600 XP'], [6, 'Focused Learner', '900 XP'], [7, 'Steady Scholar', '1,200 XP'], [8, 'Exam Strategist', '1,500 XP'], [9, 'Topnotcher Track', '2,000 XP']];
+const levels = L.map(([lv, name, xp]) => ({ lv, name, xp: lv === 7 ? 'Current' : xp,
+style: 'display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; font-size: 14px; ' + (lv === 7 ? 'background: #FFC93C;' : lv < 7 ? 'background: #F5F7FB;' : 'background: #FFFFFF; border: 1px dashed #C4CAD9; color: #5A6280;') }));
+const A = [['🔥', '12-day streak', 1], ['🎯', 'First mock', 1], ['📈', '+20 points', 1], ['📚', '25 lessons', 1], ['🔁', 'Mistake fixer', 1], ['💯', 'Perfect quiz', 0]];
+const achievements = A.map(([icon, name, on]) => ({ icon, name, style: 'border-radius: 14px; padding: 12px 6px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; ' + (on ? 'background: #FFF4D1;' : 'background: #F5F7FB; opacity: 0.5; filter: grayscale(1);') }));
+const P = [['Daily study reminder', 'A nudge at your study time if today’s plan isn’t done.', true], ['Streak reminder', 'Notify when your streak is about to reset.', false], ['Achievement notifications', 'Badges and levels you earn.', false], ['Community notifications', 'New comments on my posts and replies in study groups.', false], ['Achievement sound', 'Play a sound when you earn something.', false]];
+const prefs = P.map(([t, d, hasTime], i) => { const on = !!st.prefs[i]; return { t, d, hasTime: hasTime && on, on: on ? 'true' : 'false',
+toggle: () => this.setState({ prefs: { ...this.state.prefs, [i]: !this.state.prefs[i] } }),
+track: 'width: 48px; height: 28px; border-radius: 99px; border: 0; padding: 3px; cursor: pointer; display: flex; ' + (on ? 'background: #3B3FD8; justify-content: flex-end;' : 'background: #C4CAD9; justify-content: flex-start;'),
+knob: 'width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; display: block;' }; });
+const sessions = [['💻', 'Chrome on Windows', 'Cebu City', 'This device', '#0F6B5A'], ['📱', 'Rebyu on Android', 'Cebu City', '2 hours ago', '#4A5270'], ['💻', 'Edge on Windows', 'Manila', 'Nov 26', '#4A5270']]
+.filter((_, i) => !st.signedOut || i === 0).map(([icon, device, where, when, ink]) => ({ icon, device, where, when, ink }));
+const lbl = 'display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700;';
+return {
+tabs, isProfile: st.tab === 'profile', isAccount: st.tab === 'account', isAi: st.tab === 'ai', isBilling: st.tab === 'billing', isNotif: st.tab === 'notifications', isSecurity: st.tab === 'security',
+fullName: (st.first + ' ' + st.last).trim(), first: st.first, last: st.last,
+onFirst: e => this.setState({ first: e.target.value, saved: false }), onLast: e => this.setState({ last: e.target.value, saved: false }),
+saveProfile: () => this.setState({ saved: true }), saveProfileLabel: st.saved ? 'Profile updated ✓' : 'Save profile',
+avatar: AV[st.avatar], avatarBg: '#FDF1D6', avatars, avatarsOpen: st.avatarsOpen,
+openAvatars: () => this.setState({ avatarsOpen: true }), closeAvatars: () => this.setState({ avatarsOpen: false }),
+levels, achievements,
+programs: [{ t: 'UPCAT Full Review 2027', by: 'Bituin Review Hub', pct: 42 }, { t: 'Linear Equations Mastery', by: 'Sir Migs Math', pct: 75 }],
+limits: [{ t: 'Daily limit', pct: 12, note: '6 of 50 · resets in 20 hr 15 min' }, { t: 'Weekly', pct: 9, note: '22 of 250 · resets Mon 12:00 AM' }],
+usage: [['Tutor questions', 28, '#3B3FD8'], ['Quizzes and flashcards from files', 18, '#FFC93C'], ['Mind maps and summaries', 6, '#0F6B5A'], ['Tutor tools: practice widgets', 14, '#B4480C']].map(([t, n, c]) => ({ t, n, c, w: Math.round(n / 28 * 100) })),
+caps: ['AI Tutor', 'Explain in Filipino', 'Quiz from files', 'Flashcards from files', 'Course from files', 'Mock exam from files', 'Study games', 'Mind maps'],
+planName: 'Rebyu Pro', planNote: st.cancelled ? 'Cancelled · access continues' : 'Premium learning access',
+periodLabel: st.cancelled ? 'Access ends' : 'Current period ends',
+active: !st.cancelled, cancelled: st.cancelled, cancelPlan: () => this.setState({ cancelled: true }),
+prefs, sessions, signOutAll: () => this.setState({ signedOut: true }), signOutLabel: st.signedOut ? 'Signed out on every other device ✓' : 'Sign out everywhere',
+notRequested: !st.requested, requested: st.requested, requestDelete: () => this.setState({ requested: true }), cancelDelete: () => this.setState({ requested: false }),
+card: 'background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 14px;',
+h2: "margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 21px; font-weight: 800;",
+sub: 'margin: 4px 0 0; font-size: 14px; color: #4A5270; line-height: 1.5;',
+lbl, field: 'height: 46px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 12px; font: inherit; font-weight: 500; color: #10162F; background: #FFFFFF; box-sizing: border-box; width: 100%;',
+primary: 'align-self: flex-start; padding: 13px 20px; border-radius: 12px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer;'
+};
 }
 }
 </script>
