@@ -40,7 +40,6 @@ Open them as a visual and behavioral reference — they are NOT production code
 - `SiteFooter.dc.html` — Component · Site footer
 - `SignIn.dc.html` — Sign in / create account
 - `Onboarding.dc.html` — Learner onboarding
-- `Exams.dc.html` — Explore exams
 - `Contact.dc.html` — Contact
 
 ### Learner

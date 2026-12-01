@@ -39,7 +39,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </header>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","exams","learners","educators","instructors","about"],"default":"home"},"$preview":{"width":1440,"height":80}}'>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","learners","educators","instructors","about"],"default":"home"},"$preview":{"width":1440,"height":80}}'>
 class Component extends DCLogic {
 constructor(props) { super(props); this.state = { open: false }; }
 renderVals() {
@@ -56,7 +56,7 @@ const roles = [
 style: 'display: flex; gap: 12px; align-items: center; padding: 10px; border-radius: 12px; text-decoration: none; color: #10162F; ' + (id === a ? 'background: #ECEDFF;' : 'background: transparent;') }));
 const open = this.state.open;
 return {
-before: [['home', 'Home', 'Main.dc.html'], ['exams', 'Explore Exams', 'Exams.dc.html']].map(mk),
+before: [['home', 'Home', 'Main.dc.html']].map(mk),
 after: [['about', 'About Us', 'About.dc.html'], ['faq', 'FAQ', 'Main.dc.html#faq']].map(mk),
 roles, open, expanded: open ? 'true' : 'false', toggle: () => this.setState({ open: !open }),
 caret: open ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6',

@@ -104,7 +104,7 @@
 
   async function loadComponent(name) {
     if (components.has(name)) return components.get(name);
-    const promise = fetch(name + ".dc.html")
+    const promise = fetch(name + ".dc.html", { cache: "no-store" })
       .then((r) => {
         if (!r.ok) throw new Error(name + ".dc.html " + r.status);
         return r.text();
