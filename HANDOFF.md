@@ -91,8 +91,7 @@ Open them as a visual and behavioral reference — they are NOT production code
 ### Instructor
 
 - `InstDashboard.dc.html` — Dashboard
-- `InstCourses.dc.html` — Assigned courses: board exam programs with section and curriculum access from the invite; Your access chips (allowed vs locked, e.g. delete, publish, pricing); the capstone curriculum hierarchy limited to the instructor's scope (other major categories view only); lessons open `LessonEditor`; + Add lesson / uploads; quiz built or required per lesson; required assessments count; link to `QuestionBank`
-- `InstAssessments.dc.html` — Assessments & mock exams (adds Required in your scope: built and missing quizzes and exams)
+- `InstCourses.dc.html` — Assigned courses, now also the instructor's assessments page. Course cards (section, progress, lessons live, assessments due, open questions, next class, access scope); a You can / locked access row from the invite; tabs Curriculum (search, All / Needs quiz / Drafts filters, capstone hierarchy limited to scope with view-only categories, Published/Draft and last edited per lesson, Build quiz where missing, lessons open `LessonEditor`), Assessments (required quizzes and exams in scope with Build/Edit, the assessment builder with answer key and rationale, pick from the question bank, optional AI exam generator on personal credits) and Results (KPIs, score distribution, most-missed questions); side panel Your to-do and Section. Prop `tab` or `?tab=asmt|results`
 - `InstSchedule.dc.html` — Live classes & schedule
 - `InstStudents.dc.html` — Students & Q&A
 - `InstAICredits.dc.html` — Personal AI credits
