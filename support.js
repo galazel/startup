@@ -123,7 +123,7 @@
       list.forEach((n) => {
         if (n.nodeType !== 1) return;
         if (n.hasAttribute && n.hasAttribute("data-dc-import")) names.add(n.getAttribute("name"));
-        walk(Array.from(n.tagName === "TEMPLATE" ? n.content.childNodes : n.childNodes));
+        walk(Array.from(n.localName === "template" && n.content ? n.content.childNodes : n.childNodes));
       });
     walk(nodes);
     await Promise.all(Array.from(names).map((n) => loadComponent(n).catch((e) => console.error("[dc]", e))));
@@ -172,9 +172,10 @@
         return;
       }
       if (n.nodeType !== 1) return;
-      if (n.tagName === "TEMPLATE") {
+      if (n.localName === "template" && (n.hasAttribute("data-sc") || n.hasAttribute("data-dc-import"))) {
         const kind = n.getAttribute("data-sc");
-        const kids = Array.from(n.content.childNodes);
+        // Inside <svg> the parser keeps template children inline (no .content).
+        const kids = Array.from(n.content ? n.content.childNodes : n.childNodes);
         if (kind === "for") {
           const list = interpolate(n.getAttribute("list") || "", scope);
           const as = n.getAttribute("as") || "item";
