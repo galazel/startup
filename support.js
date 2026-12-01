@@ -168,7 +168,15 @@
       const k = key + "." + i;
       if (n.nodeType === 3) {
         const t = n.nodeValue;
-        out.push({ text: t.indexOf("{{") >= 0 ? String(interpolate(t, scope) ?? "") : t });
+        out.push({
+          text:
+            t.indexOf("{{") >= 0
+              ? t.replace(HOLE, (_, e) => {
+                  const v = evalExpr(e, scope);
+                  return v == null || v === false ? "" : String(v);
+                })
+              : t,
+        });
         return;
       }
       if (n.nodeType !== 1) return;

@@ -46,33 +46,53 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4"><button type="button" onClick="{{ t.go }}" aria-current="{{ t.cur }}" style="{{ t.style }}">{{ t.label }}<sc-if value="{{ t.badge }}" hint-placeholder-val="{{ false }}"> <span style="padding: 1px 7px; border-radius: 999px; background: #FFF4D1; color: #6B4A00; font-size: 11px">{{ t.badge }}</span></sc-if></button></sc-for>
 </nav>
 
-<!-- CURRICULUM -->
+<!-- CURRICULUM: Course → Major category → Middle category → Lesson (capstone hierarchy) -->
 <sc-if value="{{ isCurr }}" hint-placeholder-val="{{ true }}">
-<section style="{{ card }}">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap"><h2 style="margin: 0; font-size: 18px">Curriculum · Course → Module → Lesson</h2>
-<div style="display: flex; gap: 8px"><button type="button" onClick="{{ addModule }}" style="{{ ghost }}">+ Module</button><button type="button" onClick="{{ openGen }}" style="{{ ghostAi }}">✦ Add with AI</button></div></div>
-<sc-for list="{{ modules }}" as="m" hint-placeholder-count="3">
-<div style="border: 1px solid #E3E7F0; border-radius: 16px; overflow: hidden">
-<div style="display: flex; gap: 10px; align-items: center; padding: 12px 14px; background: #F5F7FB">
-<button type="button" onClick="{{ m.toggle }}" aria-expanded="{{ m.expanded }}" style="flex: 1; display: flex; gap: 10px; align-items: center; border: 0; background: transparent; font: inherit; font-weight: 700; color: #10162F; cursor: pointer; text-align: left">{{ m.caret }} {{ m.title }} <span style="font-size: 12px; font-weight: 500; color: #4A5270">· {{ m.count }} lessons</span></button>
-<sc-if value="{{ m.ai }}" hint-placeholder-val="{{ false }}"><span style="padding: 2px 8px; border-radius: 999px; background: #10162F; color: #FFC93C; font-size: 10px; font-weight: 800">✦ AI DRAFT</span></sc-if>
+<section style="{{ card }} gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap">
+<div><h2 style="margin: 0; font-size: 18px">Curriculum</h2><span style="font-size: 13px; color: #4A5270">{{ majorCount }} major categories · {{ middleCount }} modules · {{ lessonCount }} lessons</span></div>
+<div style="display: flex; gap: 8px"><button type="button" onClick="{{ addMajor }}" style="{{ ghost }}">+ Major category</button><button type="button" onClick="{{ openGen }}" style="{{ ghostAi }}">✦ Add with AI</button></div>
 </div>
-<sc-if value="{{ m.open }}" hint-placeholder-val="{{ true }}">
-<div style="padding: 8px 14px 14px; display: flex; flex-direction: column; gap: 6px">
-<sc-for list="{{ m.lessons }}" as="l" hint-placeholder-count="3"><button type="button" onClick="{{ l.edit }}" style="{{ l.style }}"><span style="font-size: 11px; font-weight: 800; padding: 3px 7px; border-radius: 6px; background: {{ l.bg }}">{{ l.kind }}</span><span style="flex: 1; text-align: left; font-weight: 600">{{ l.t }}</span><sc-if value="{{ l.ai }}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; font-weight: 800; color: #6B4A00">✦ AI</span></sc-if><span style="font-size: 12px; color: #4A5270">{{ l.meta }}</span><span style="font-size: 12px; font-weight: 700; color: #3B3FD8">Edit</span></button></sc-for>
-<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px">
-<button type="button" onClick="{{ m.addLesson }}" style="{{ dashed }}">+ Lesson</button>
+<sc-for list="{{ majors }}" as="mj" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 10px">
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 800"><span style="color: #3B3FD8; margin-right: 8px">Major Category {{ mj.n }}:</span><span>{{ mj.title }}</span></h3>
+<sc-if value="{{ mj.ai }}" hint-placeholder-val="{{ false }}"><span style="padding: 2px 8px; border-radius: 999px; background: #10162F; color: #FFC93C; font-size: 10px; font-weight: 800">✦ AI DRAFT</span></sc-if>
+<button type="button" onClick="{{ mj.remove }}" aria-label="{{ mj.removeLabel }}" style="border: 0; background: transparent; cursor: pointer; color: #8990A8">🗑</button>
+</div>
+<sc-for list="{{ mj.middles }}" as="md" hint-placeholder-count="3">
+<div style="border: 1px solid #E3E7F0; border-radius: 18px; background: #FFFFFF; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 12px; padding: 16px 18px">
+<div style="flex: 1; min-width: 0"><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 17px; font-weight: 800">{{ md.title }}</div><div style="font-size: 13px; color: #4A5270">Middle Category · {{ md.countLabel }}</div></div>
+<sc-if value="{{ md.ai }}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; font-weight: 800; color: #6B4A00">✦ AI</span></sc-if>
+<button type="button" onClick="{{ md.remove }}" aria-label="{{ md.removeLabel }}" style="border: 0; background: transparent; cursor: pointer; color: #8990A8">🗑</button>
+<button type="button" onClick="{{ md.toggle }}" aria-expanded="{{ md.expanded }}" aria-label="{{ md.toggleLabel }}" style="{{ md.chevron }}">{{ md.caret }}</button>
+</div>
+<sc-if value="{{ md.open }}" hint-placeholder-val="{{ true }}">
+<div style="border-top: 1px solid #EEF0F5; padding: 14px 18px 16px; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ md.lessons }}" as="l" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 14px; padding: 12px 14px; border: 1px solid #E3E7F0; border-radius: 14px">
+<span style="width: 34px; height: 34px; border-radius: 50%; border: 1px solid #E3E7F0; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; flex: none">{{ l.n }}</span>
+<div style="flex: 1; min-width: 0"><div style="font-weight: 700">{{ l.t }}</div><div style="font-size: 12px; color: #4A5270">Lesson {{ l.n }} · {{ l.meta }}</div></div>
+<sc-if value="{{ l.ai }}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; font-weight: 800; color: #6B4A00">✦ AI</span></sc-if>
+<button type="button" onClick="{{ l.remove }}" aria-label="{{ l.removeLabel }}" style="border: 0; background: transparent; cursor: pointer; color: #8990A8">🗑</button>
+<button type="button" onClick="{{ l.edit }}" aria-label="{{ l.editLabel }}" title="Open lesson editor" style="border: 0; background: transparent; cursor: pointer; color: #3B3FD8; font-size: 18px; font-weight: 800">↗</button>
+</div>
+</sc-for>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px">
+<button type="button" onClick="{{ md.addLesson }}" style="{{ dashed }}">+ Add lesson</button>
 <button type="button" style="{{ dashed }}">⇪ Upload video</button>
 <button type="button" style="{{ dashed }}">⇪ Upload PDF</button>
-<button type="button" onClick="{{ m.addQuiz }}" style="{{ dashed }}">+ Quiz</button>
-<button type="button" onClick="{{ m.aiLessons }}" style="{{ dashed }} border-color: #0F6B5A; color: #0F6B5A">✦ Write lessons with AI · {{ m.aiCost }} credits</button>
+<button type="button" onClick="{{ md.aiLessons }}" style="{{ dashed }} border-color: #0F6B5A; color: #0F6B5A">✦ Write lessons with AI · {{ md.aiCost }} credits</button>
 </div>
 </div>
 </sc-if>
 </div>
 </sc-for>
+<button type="button" onClick="{{ mj.addMiddle }}" style="align-self: flex-start; {{ dashed }}">+ Add module</button>
+</div>
+</sc-for>
 </section>
-
 </sc-if>
 
 <!-- QUESTION BANK -->
@@ -124,7 +144,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <a href="InstAssessments.dc.html" style="font-size: 13px; font-weight: 700">Edit</a>
 </div>
 </sc-for>
-<div style="background: #FFEDDF; border-radius: 14px; padding: 12px 14px; font-size: 13px"><b>Unit 3 exam can’t be published yet:</b> the question bank is too small for an adaptive exam (needs 45, has 28). Add questions or generate them in the Question bank tab.</div>
+<div style="background: #FFEDDF; border-radius: 14px; padding: 12px 14px; font-size: 13px"><b>Specialization exam can’t be published yet:</b> the question bank is too small for an adaptive exam (needs 45, has 28). Add questions or generate them in the Question bank tab.</div>
 </section>
 </sc-if>
 
@@ -182,25 +202,51 @@ this.state = { tab: 'curr', open: { 0: true, 2: true }, extra: 0, added: {}, edi
 renderVals() {
 const st = this.state;
 const V = '#ECEDFF', P = '#FFEDDF', Q = '#FFF4D1', T = '#DDF5EF';
-const base = [
-{ title: 'Module 1 · Numbers & Operations', lessons: [['Fractions & decimals', 'VIDEO', '14 min', V], ['Order of operations handout', 'PDF', '6 pages', P], ['Module 1 check', 'QUIZ', '15 items', Q]] },
-{ title: 'Module 2 · Algebra', lessons: [['Linear equations', 'LESSON', '6 sections', T], ['Word problems set', 'QUIZ', '20 items', Q]] },
-{ title: 'Module 3 · Geometry', lessons: [['Circles: arcs and inscribed angles', 'LESSON', '6 sections', T, 1], ['Area and perimeter', 'LESSON', 'writing…', T, 1]], ai: true },
-{ title: 'Module 4 · Data & Probability', lessons: [] }
+// Capstone hierarchy: Major category → Middle category (module) → Lesson
+const BASE = [
+{ title: 'General Education', middles: [
+{ title: 'English', lessons: [['Reading comprehension strategies', '14 min video'], ['Grammar and usage', '6 sections'], ['Literature: Philippine and world', '5 sections']] },
+{ title: 'Mathematics', lessons: [['Numbers and operations', '6 sections'], ['Algebra essentials', '5 sections']] },
+{ title: 'Science', lessons: [['Earth and life science', '4 sections']] }] },
+{ title: 'Professional Education', middles: [
+{ title: 'Child and Adolescent Development', lessons: [['Theories of development', '6 sections'], ['Learner diversity', '4 sections']] },
+{ title: 'Assessment of Learning', lessons: [['Principles of assessment', '5 sections'], ['Test construction and item analysis', '6 sections'], ['Grading and reporting', '3 sections']] }] },
+{ title: 'Specialization · Mathematics', ai: true, middles: [
+{ title: 'Algebra', lessons: [['Linear equations', '6 sections'], ['Quadratic functions', '5 sections']] },
+{ title: 'Geometry', ai: true, lessons: [['Circles: arcs and inscribed angles', '6 sections', 1], ['Area and perimeter', 'writing…', 1]] },
+{ title: 'Statistics and Probability', lessons: [] }] }
 ];
-for (let i = 0; i < st.extra; i++) base.push({ title: 'Module ' + (5 + i) + ' · New module', lessons: [] });
-const modules = base.map((m, i) => {
-const o = !!st.open[i];
-const extraLessons = (st.added[i] || []);
-const all = m.lessons.concat(extraLessons);
-return { title: m.title, ai: !!m.ai || !!st.aiModules[i], open: o, expanded: o ? 'true' : 'false', caret: o ? '▾' : '▸', count: all.length, aiCost: 5 * Math.max(3, all.length),
-lessons: all.map(([t, kind, meta, bg, ai]) => ({ t, kind, meta, bg, ai: !!ai, edit: () => { location.href = 'LessonEditor.dc.html?l=' + encodeURIComponent(t); },
-style: 'display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; border: 1px solid #EEF0F5; background: ' + (st.edit === t ? '#ECEDFF' : '#FFFFFF') + '; font: inherit; color: #10162F; cursor: pointer;' })),
-toggle: () => this.setState({ open: { ...this.state.open, [i]: !this.state.open[i] } }),
-addLesson: () => this.setState({ added: { ...this.state.added, [i]: (this.state.added[i] || []).concat([['New lesson', 'LESSON', 'empty', T]]) } }),
-addQuiz: () => this.setState({ added: { ...this.state.added, [i]: (this.state.added[i] || []).concat([['New quiz', 'QUIZ', '0 items', Q]]) } }),
-aiLessons: () => this.setState({ aiModules: { ...this.state.aiModules, [i]: true }, tab: 'gen', waiting: true, decision: '' }) };
+const removed = st.removed || {};
+const addedM = st.addedMiddles || {};
+const addedL = st.addedLessons || {};
+const extraMajors = st.extraMajors || 0;
+const tree = BASE.concat(Array.from({ length: extraMajors }, (_, i) => ({ title: 'New major category ' + (i + 1), middles: [] })));
+let lessonCount = 0, middleCount = 0;
+const majors = tree.map((mj, i) => ({ mj, i })).filter(({ i }) => !removed['M' + i]).map(({ mj, i }, mi) => {
+const mids = mj.middles.concat((addedM[i] || []).map(t => ({ title: t, lessons: [] })));
+const middles = mids.map((md, j) => ({ md, j })).filter(({ j }) => !removed['M' + i + '-' + j]).map(({ md, j }) => {
+const key = i + '-' + j;
+const ls = md.lessons.concat((addedL[key] || []).map(t => [t, 'empty']));
+const lessons = ls.map((l, k) => ({ l, k })).filter(({ k }) => !removed['L' + key + '-' + k]).map(({ l, k }, n) => ({ n: n + 1, t: l[0], meta: l[1], ai: !!l[2],
+removeLabel: 'Delete ' + l[0], editLabel: 'Open ' + l[0],
+remove: () => this.setState({ removed: { ...(this.state.removed || {}), ['L' + key + '-' + k]: true } }),
+edit: () => { location.href = 'LessonEditor.dc.html?l=' + encodeURIComponent(l[0]); } }));
+lessonCount += lessons.length; middleCount += 1;
+const o = st.openMid ? !!st.openMid[key] : key === '2-1';
+return { title: md.title, ai: !!md.ai || !!(st.aiModules || {})[key], open: o, expanded: o ? 'true' : 'false', caret: o ? '⌄' : '›',
+countLabel: lessons.length + (lessons.length === 1 ? ' lesson' : ' lessons'), lessons, aiCost: 5 * Math.max(3, lessons.length),
+toggleLabel: (o ? 'Collapse ' : 'Expand ') + md.title, removeLabel: 'Delete ' + md.title,
+chevron: 'width: 38px; height: 38px; border-radius: 50%; border: 0; cursor: pointer; font-size: 18px; font-weight: 800; ' + (o ? 'background: #3B3FD8; color: #FFFFFF;' : 'background: #F0F2F7; color: #10162F;'),
+toggle: () => { const cur = this.state.openMid || { '2-1': true }; this.setState({ openMid: { ...cur, [key]: !cur[key] } }); },
+remove: () => this.setState({ removed: { ...(this.state.removed || {}), ['M' + key]: true } }),
+addLesson: () => this.setState({ addedLessons: { ...(this.state.addedLessons || {}), [key]: ((this.state.addedLessons || {})[key] || []).concat(['New lesson']) } }),
+aiLessons: () => this.setState({ aiModules: { ...(this.state.aiModules || {}), [key]: true }, tab: 'gen', waiting: true, decision: '' }) };
 });
+return { n: mi + 1, title: mj.title, ai: !!mj.ai, middles, removeLabel: 'Delete ' + mj.title,
+remove: () => this.setState({ removed: { ...(this.state.removed || {}), ['M' + i]: true } }),
+addMiddle: () => this.setState({ addedMiddles: { ...(this.state.addedMiddles || {}), [i]: ((this.state.addedMiddles || {})[i] || []).concat(['New module']) } }) };
+});
+const everyModuleHasLesson = majors.every(m => m.middles.every(md => md.lessons.length > 0));
 const tabDefs = [['curr', 'Curriculum', ''], ['bank', 'Question bank', ''], ['asmt', 'Assessments', ''], ['gen', 'Generation', st.waiting ? '1 to review' : '']];
 const tabs = tabDefs.map(([id, label, badge]) => ({ label, badge, cur: st.tab === id ? 'page' : 'false', go: () => this.setState({ tab: id }),
 style: 'flex: 1; padding: 10px 12px; border-radius: 12px; border: 0; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; ' + (st.tab === id ? 'background: #ECEDFF; color: #3B3FD8;' : 'background: transparent; color: #4A5270;') }));
@@ -216,18 +262,18 @@ const SRC = { Manual: ['#F0F2F7', '#4A5270'], 'AI draft': ['#10162F', '#FFC93C']
 const questions = [['Simplify 3/4 + 5/8.', 'Fractions & decimals', 'Manual', 'Multiple choice'], ['Solve 3x − 7 = 11 and show your working.', 'Linear equations', 'Manual', 'Problem solving'], ['An inscribed angle cuts off a 130° arc. What is the angle?', 'Circles & arcs', 'AI draft', 'Multiple choice'], ['LET 2019 Q14 · ratio of boys to girls…', 'Word problems', 'Imported', 'Multiple choice']]
 .map(([t, lesson, src, type]) => ({ t, lesson, src, type, srcStyle: 'font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: ' + SRC[src][0] + '; color: ' + SRC[src][1] + ';' }));
 const stChip = (s) => 'font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; ' + (s === 'Published' ? 'background: #DDF5EF; color: #0F6B5A;' : s === 'Blocked' ? 'background: #FFEDDF; color: #B4480C;' : 'background: #F0F2F7; color: #4A5270;');
-const assessments = [['📝', 'Lesson quizzes', 'One per lesson · fixed 5–10 items', '6 quizzes', 'Published'], ['🧩', 'Unit exams', 'Adaptive · served from the question bank', '3 exams', 'Blocked'], ['🎯', 'Diagnostic', 'Fixed paper · one question per lesson', '11 items · 20 min', 'Draft'], ['⏱', 'Mock exam', 'Fixed paper in the real LET format', '60 items · 90 min', 'Draft']]
+const assessments = [['📝', 'Lesson quizzes', 'One per lesson · fixed 5–10 items', '6 quizzes', 'Published'], ['🧩', 'Major category exams', 'Adaptive · served from the question bank', '3 exams', 'Blocked'], ['🎯', 'Diagnostic', 'Fixed paper · one question per lesson', '11 items · 20 min', 'Draft'], ['⏱', 'Mock exam', 'Fixed paper in the real LET format', '60 items · 90 min', 'Draft']]
 .map(([icon, t, d, meta, status]) => ({ icon, t, d, meta, status, statusStyle: stChip(status) }));
-const S = [['✅', 'Documents & curriculum plan', '2 files read'], ['✅', 'Planning the curriculum', '4 modules · 18 lessons'], ['⏸', 'Writing a lesson', 'waiting for you · 1 of 5'], ['⏳', 'Building the question bank', 'queued'], ['⏳', 'Tagging lessons & difficulty', 'queued'], ['⏳', 'Building the diagnostic exam', 'queued'], ['⏳', 'Building the mock exam', 'queued']];
+const S = [['✅', 'Documents & curriculum plan', '2 files read'], ['✅', 'Planning the curriculum', '3 major categories · 8 modules · 17 lessons'], ['⏸', 'Writing a lesson', 'waiting for you · 1 of 5'], ['⏳', 'Building the question bank', 'queued'], ['⏳', 'Tagging lessons & difficulty', 'queued'], ['⏳', 'Building the diagnostic exam', 'queued'], ['⏳', 'Building the mock exam', 'queued']];
 const steps = S.map(([icon, t, note], i) => { const done = !st.waiting && i === 2; return { icon: done ? '✅' : icon, t, note: done ? 'approved · writing the next lesson' : note, bg: (i === 2 && st.waiting) ? '#FFF4D1' : '#F5F7FB' }; });
 const hasDraft = true;
-const checks = [['Program details filled in', 1], ['Every module has at least one lesson', base.every((m, i) => m.lessons.length + (st.added[i] || []).length > 0) ? 1 : 0], ['Every lesson has a question in the bank', 0], ['Diagnostic and mock exam built', 0], ['Generation finished', st.waiting ? 0 : 1]]
+const checks = [['Program details filled in', 1], ['Every module has at least one lesson', everyModuleHasLesson ? 1 : 0], ['Every lesson has a question in the bank', 0], ['Diagnostic and mock exam built', 0], ['Generation finished', st.waiting ? 0 : 1]]
 .map(([t, ok]) => ({ t, icon: ok ? '✓' : '!', ink: ok ? '#0F6B5A' : '#B4480C', ok }));
 const cantPublish = st.published || checks.some(c => !c.ok);
 const lbl = 'display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700;';
 return {
 tabs, isCurr: st.tab === 'curr', isBank: st.tab === 'bank', isAsmt: st.tab === 'asmt', isGenTab: st.tab === 'gen',
-modules, addModule: () => this.setState({ extra: this.state.extra + 1, open: { ...this.state.open, [base.length]: true } }),
+majors, majorCount: majors.length, middleCount, lessonCount, addMajor: () => this.setState({ extraMajors: (this.state.extraMajors || 0) + 1 }),
 editing: !!st.edit, editTitle: st.edit || '', closeEdit: () => this.setState({ edit: null }), palette, blocks,
 bankModes, bmManual: st.bm === 'manual', bmAi: st.bm === 'ai', bmImport: st.bm === 'import', bankCount: 214, questions,
 choices: ['A', 'B', 'C', 'D'].map((l, i) => ({ l, on: i === 0 })),
