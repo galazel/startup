@@ -43,15 +43,6 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div role="tablist" style="display: flex; gap: 4px; padding: 8px 8px 0; border-bottom: 1px solid #E3E7F0">
 <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
 </div>
-<sc-if value="{{ tabTutor }}" hint-placeholder-val="{{ true }}">
-<div style="flex: 1; padding: 18px; display: flex; flex-direction: column; gap: 12px">
-<div style="align-self: flex-end; max-width: 85%; background: #3B3FD8; color: #FFFFFF; padding: 12px 14px; border-radius: 16px; font-size: 14px">Why is the arc length formula θ/360 × 2πr?</div>
-<div style="max-width: 90%; background: #F5F7FB; padding: 12px 14px; border-radius: 16px; font-size: 14px; line-height: 1.55">The arc is a fraction of the whole circumference. If the angle is 60°, the arc is 60/360 = 1/6 of the circle, so you multiply 2πr by 1/6.</div>
-<button type="button" style="align-self: flex-start; padding: 7px 11px; border-radius: 10px; border: 1px solid #FFC93C; background: #FFF4D1; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; color: #10162F">Jump to 4:12 in the video</button>
-<span style="font-size: 12px; color: #5A6280; margin-top: auto">AI-generated · check against the lesson</span>
-<div style="display: flex; gap: 8px"><label style="flex: 1; display: flex"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Ask the AI Tutor</span><input type="text" placeholder="Ask about this lesson…" style="flex: 1; height: 44px; border-radius: 12px; border: 1px solid #E3E7F0; padding: 0 12px; font: inherit; color: #10162F"></label><button type="button" aria-label="Send" style="width: 44px; height: 44px; border-radius: 12px; border: 0; background: #3B3FD8; color: #FFFFFF; cursor: pointer; font-size: 18px">→</button></div>
-</div>
-</sc-if>
 <sc-if value="{{ tabNotes }}" hint-placeholder-val="{{ false }}">
 <div style="flex: 1; padding: 18px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 700">From Sir Migs Math</span><span style="font-size: 12px; color: #4A5270">{{ doneCount }} of {{ asmtCount }} done</span></div>
@@ -74,14 +65,14 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { tab: 'AI Tutor', liked: false }; }
+constructor(props) { super(props); this.state = { tab: 'Assessments', liked: false }; }
 renderVals() {
 const tab = this.state.tab, l = this.state.liked;
-const tabs = ['AI Tutor', 'Assessments', 'Up next'].map(label => ({ label, sel: label === tab ? 'true' : 'false', pick: () => this.setState({ tab: label }),
+const tabs = ['Assessments', 'Up next'].map(label => ({ label, sel: label === tab ? 'true' : 'false', pick: () => this.setState({ tab: label }),
 style: 'flex: 1; padding: 12px; border: 0; background: transparent; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; ' + (label === tab ? 'color: #3B3FD8; box-shadow: inset 0 -3px 0 #3B3FD8;' : 'color: #4A5270;') }));
 const _x = 0;
 return {
-tabs, doneCount: 2, asmtCount: 5, tabTutor: tab === 'AI Tutor', tabNotes: tab === 'Assessments', tabNext: tab === 'Up next',
+tabs, doneCount: 2, asmtCount: 5, tabNotes: tab === 'Assessments', tabNext: tab === 'Up next',
 likes: 842 + (l ? 1 : 0), likePressed: l ? 'true' : 'false', like: () => this.setState({ liked: !l }),
 likeStyle: 'display: flex; gap: 8px; align-items: center; padding: 11px 16px; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer; ' + (l ? 'background: #3B3FD8; color: #FFFFFF; border: 1.5px solid #3B3FD8;' : 'background: #FFFFFF; color: #10162F; border: 1.5px solid #C4CAD9;'),
 commentCount: 3,
