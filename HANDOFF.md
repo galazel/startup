@@ -63,7 +63,7 @@ Open them as a visual and behavioral reference — they are NOT production code
 - `MistakeBank.dc.html` — Mistake bank, as in the capstone: stats (saved, to review, missed twice or more, learned), search / exam / To review·Marked learned·All / sort, questions grouped by lesson with your answer, the correct answer, the explanation and why your answer is wrong, Mark as learned / Put back to review, Lessons to focus on, Build a quiz from mistakes, and a Review mode (recall first, show answer, review again or mark learned, Review complete)
 - `Calendar.dc.html` — Study calendar (as in the capstone: the study plan is created and updated here — "Update plan" opens the builder with Course and target, Schedule, Study technique, Priority topics, Anything else and a live Preview; tasks fill the month and are ticked Done; Clear plan asks first)
 - `Educators.dc.html` — Educators
-- `EducatorProfile.dc.html` — Educator profile (Rate instead of Follow: star rating dialog with optional review and program taken; header shows the average and rating count)
+- `EducatorProfile.dc.html` — Educator profile (same layout, extra fields: tagline and exam chips; review and recommend counters; Rate and Send a gift; Copy link / Share on Facebook / Save with count; tabs Programs, About with Inside the programs gallery, Reviews with rating breakdown, editor, helpful votes and EDUCATOR replies, Videos; More review centers; sidebar Details, Instructors, upcoming live class and Tags)
 - `Community.dc.html` — Community
 - `Videos.dc.html` — Videos
 - `VideoWatch.dc.html` — Video watch page (side panel: Assessments and Up next; no AI Tutor)

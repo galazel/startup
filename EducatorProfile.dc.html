@@ -25,12 +25,14 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <span style="width: 120px; height: 120px; border-radius: 32px; background: #10162F; color: #FFFFFF; border: 6px solid #F5F7FB; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 42px">BR</span>
 <div style="flex: 1 1 320px; padding-bottom: 8px">
 <div style="display: flex; align-items: center; gap: 8px"><h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px">Bituin Review Hub</h1><span style="font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #ECEDFF; color: #3B3FD8">Verified</span></div>
-<div style="color: #4A5270; font-size: 14px; margin-top: 4px">Review Center · Quezon City &amp; Online · 2.4k learners · 6 programs</div>
+<div style="font-size: 16px; color: #4A5270; margin-top: 2px">UPCAT, DOST-SEI and ACET review since 2019</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; font-size: 13px"><sc-for list="{{ examChips }}" as="c" hint-placeholder-count="3"><span style="padding: 3px 10px; border-radius: 999px; background: #ECEDFF; color: #3B3FD8; font-weight: 700">{{ c }}</span></sc-for><span style="color: #4A5270">· Review Center · Quezon City &amp; Online · 2.4k learners · 6 programs</span></div>
 <div style="display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 14px"><span style="color: #E0A100; font-size: 16px; letter-spacing: 1px">★★★★★</span><b>{{ avg }}</b><span style="color: #4A5270">· {{ ratingCount }} ratings</span><sc-if value="{{ rated }}" hint-placeholder-val="{{ false }}"><span style="color: #0F6B5A; font-weight: 700">· you rated {{ myStars }}★</span></sc-if></div>
 </div>
-<div style="display: flex; gap: 10px; padding-bottom: 8px">
-<button type="button" onClick="{{ openRate }}" style="{{ rateStyle }}">{{ rateLabel }}</button>
-<button type="button" style="padding: 12px 18px; border-radius: 12px; border: 1.5px solid #C4CAD9; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer; color: #10162F">Send a gift</button>
+<div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-end; padding-bottom: 8px">
+<div style="display: flex; gap: 10px"><button type="button" onClick="{{ goReviews }}" aria-label="Reviews" style="width: 58px; border-radius: 12px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; cursor: pointer; padding: 6px 0; display: flex; flex-direction: column; align-items: center"><span style="color: #3B3FD8">💬</span><b style="font-size: 14px">{{ reviewCount }}</b></button><button type="button" onClick="{{ toggleRec }}" aria-pressed="{{ recPressed }}" aria-label="Recommend" style="{{ recStyle }}"><span>▲</span><b style="font-size: 14px">{{ recCount }}</b></button><button type="button" onClick="{{ openRate }}" style="{{ rateStyle }}">{{ rateLabel }}</button>
+<button type="button" style="padding: 12px 18px; border-radius: 12px; border: 1.5px solid #C4CAD9; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer; color: #10162F">Send a gift</button></div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><button type="button" onClick="{{ copyLink }}" style="{{ chipBtn }}">🔗 {{ copyLabel }}</button><button type="button" style="{{ chipBtn }}">↗ Share on Facebook</button><button type="button" onClick="{{ toggleSave }}" aria-pressed="{{ savePressed }}" style="{{ chipBtn }}">🔖 {{ saveLabel }} {{ saveCount }}</button></div>
 </div>
 </div>
 <div role="tablist" style="margin: 20px 32px 0; display: flex; gap: 4px; border-bottom: 1px solid #E3E7F0">
@@ -46,17 +48,65 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px">{{ p.price }}</span><a href="Dashboard.dc.html" style="padding: 11px 18px; border-radius: 12px; background: #3B3FD8; color: #FFFFFF; font-weight: 700; text-decoration: none; font-size: 14px">Enroll</a></div>
 </article>
 </sc-for>
+<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px"><h2 style="margin: 0; font-size: 20px">More review centers</h2><a href="Educators.dc.html" style="font-size: 14px; font-weight: 700">View all →</a></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px"><sc-for list="{{ more }}" as="m" hint-placeholder-count="3"><a href="EducatorProfile.dc.html" style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 18px; padding: 16px; text-decoration: none; color: #10162F; display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; align-items: flex-start"><span style="width: 44px; height: 44px; border-radius: 12px; background: {{ m.bg }}; display: flex; align-items: center; justify-content: center; font-weight: 800">{{ m.ini }}</span><span style="font-size: 12px; color: #4A5270">💬 {{ m.reviews }} · ▲ {{ m.recs }}</span></div><b>{{ m.name }}</b><span style="font-size: 13px; color: #4A5270">{{ m.d }}</span><span style="font-size: 12px"><span style="color: #E0A100">★</span> {{ m.rating }} · {{ m.type }}</span></a></sc-for></div>
 </sc-if>
 <sc-if value="{{ showAbout }}" hint-placeholder-val="{{ false }}">
-<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 12px; line-height: 1.6"><h2 style="margin: 0; font-size: 20px">About</h2><p style="margin: 0; color: #4A5270">[APPROVED CENTER DESCRIPTION — background, teaching approach, approved credentials]</p><p style="margin: 0"><b>Branches:</b> Quezon City · Online</p><p style="margin: 0"><b>Contact:</b> [EMAIL] · [PHONE]</p></div>
+<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 12px; line-height: 1.65">
+<h2 style="margin: 0; font-size: 20px">About Bituin Review Hub</h2>
+<p style="margin: 0; color: #4A5270"><b style="color: #10162F">Bituin Review Hub</b> is a [APPROVED CENTER DESCRIPTION — background, teaching approach, approved credentials]. Programs combine recorded lessons, live Q&amp;A and timed mock exams in the real exam format.</p>
+<p style="margin: 0; color: #4A5270">Teaching approach: diagnostic first, weakest topics next, then weekly mocks. [APPROVED DETAILS]</p>
+<p style="margin: 0; font-size: 14px">Instructors: Ma’am Bituin Santos, Sir Migs Reyes, Ma’am Ria Cruz</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 20px">Inside the programs</h2><span style="display: flex; gap: 6px; align-items: center"><span style="padding: 3px 9px; border-radius: 999px; background: #ECEDFF; color: #3B3FD8; font-size: 12px; font-weight: 800">{{ shotCount }}</span><button type="button" onClick="{{ shotPrev }}" aria-label="Previous" style="width: 34px; height: 34px; border-radius: 10px; border: 1px solid #E3E7F0; background: #FFFFFF; cursor: pointer">←</button><button type="button" onClick="{{ shotNext }}" aria-label="Next" style="width: 34px; height: 34px; border-radius: 10px; border: 1px solid #E3E7F0; background: #FFFFFF; cursor: pointer">→</button></span></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px"><sc-for list="{{ shots }}" as="sh" hint-placeholder-count="2"><div style="height: 170px; border-radius: 16px; background: {{ sh.bg }}; display: flex; flex-direction: column; justify-content: flex-end; padding: 14px; box-sizing: border-box"><span style="font-weight: 800">{{ sh.t }}</span><span style="font-size: 12px; color: #4A5270">{{ sh.d }}</span></div></sc-for></div>
+<span style="font-size: 12px; color: #5A6280">[SCREENSHOTS OF THE CENTER’S LESSONS, MOCK EXAMS AND LIVE CLASSES]</span>
+</div>
+</sc-if>
+<sc-if value="{{ showReviews }}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 20px">Reviews</h2><span style="padding: 3px 10px; border-radius: 999px; background: #ECEDFF; color: #3B3FD8; font-size: 12px; font-weight: 800">{{ reviewCount }}</span></div>
+<div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: center">
+<div style="text-align: center"><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; font-weight: 800; line-height: 1">{{ avg }}</div><div style="color: #E0A100">★★★★★</div><div style="font-size: 12px; color: #4A5270">{{ ratingCount }} ratings</div></div>
+<div style="flex: 1; min-width: 240px; display: flex; flex-direction: column; gap: 4px"><sc-for list="{{ dist }}" as="d" hint-placeholder-count="5"><div style="display: flex; gap: 8px; align-items: center; font-size: 12px"><span style="width: 22px">{{ d.n }}★</span><div style="flex: 1; height: 8px; border-radius: 99px; background: #F0F2F7"><div style="height: 8px; border-radius: 99px; width: {{ d.w }}%; background: #E0A100"></div></div><span style="width: 30px; text-align: right; color: #4A5270">{{ d.c }}</span></div></sc-for></div>
+</div>
+<div style="border: 1px solid #E3E7F0; border-radius: 16px; overflow: hidden">
+<div style="display: flex; gap: 4px; padding: 8px 10px; background: #F9FAFC; border-bottom: 1px solid #EEF0F5; font-size: 14px"><b style="padding: 4px 8px">B</b><i style="padding: 4px 8px">I</i><span style="padding: 4px 8px">•≡</span><span style="padding: 4px 8px">1≡</span><span style="padding: 4px 8px">🔗</span></div>
+<textarea rows="3" value="{{ draft }}" onChange="{{ onDraft }}" placeholder="Share feedback for Bituin Review Hub" style="width: 100%; box-sizing: border-box; border: 0; padding: 12px 14px; font: inherit; resize: vertical; outline: 0"></textarea>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap"><span style="font-size: 12px; color: #4A5270">Be specific, kind, and useful to other learners. Only enrolled learners can review.</span><button type="button" onClick="{{ post }}" style="padding: 11px 18px; border-radius: 12px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Post review</button></div>
+<div style="display: flex; justify-content: flex-end"><select aria-label="Sort reviews" style="height: 36px; border-radius: 10px; border: 1px solid #E3E7F0; padding: 0 8px; font: inherit; font-size: 13px; background: #FFFFFF"><option>Most helpful</option><option>Newest</option><option>Lowest rating</option></select></div>
+<sc-for list="{{ reviews }}" as="r" hint-placeholder-count="3">
+<div style="border-top: 1px solid #EEF0F5; padding-top: 14px; display: flex; gap: 12px">
+<span style="width: 38px; height: 38px; border-radius: 50%; background: {{ r.bg }}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; flex: none">{{ r.ini }}</span>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; gap: 10px"><div><b>{{ r.name }}</b> <span style="color: #E0A100; font-size: 13px">{{ r.stars }}</span><div style="font-size: 12px; color: #4A5270">{{ r.role }}</div></div><span style="font-size: 12px; color: #5A6280">{{ r.date }}</span></div>
+<span style="font-size: 14px; line-height: 1.55">{{ r.text }}</span>
+<div style="display: flex; gap: 6px; align-items: center"><button type="button" onClick="{{ r.up }}" style="{{ r.upStyle }}">▲ {{ r.ups }}</button><button type="button" style="padding: 4px 10px; border-radius: 8px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; font-size: 12px; cursor: pointer">▼ 0</button><span style="flex: 1"></span><button type="button" style="border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 700; color: #3B3FD8; cursor: pointer">💬 Reply</button></div>
+<sc-if value="{{ r.reply }}" hint-placeholder-val="{{ false }}"><div style="border-left: 3px solid #E3E7F0; padding-left: 12px; margin-top: 4px; display: flex; flex-direction: column; gap: 4px"><div style="display: flex; gap: 8px; align-items: center"><b>Bituin Review Hub</b><span style="padding: 2px 8px; border-radius: 999px; background: #DDF5EF; color: #0F6B5A; font-size: 10px; font-weight: 800">EDUCATOR</span><span style="font-size: 12px; color: #5A6280">{{ r.replyDate }}</span></div><span style="font-size: 14px">{{ r.reply }}</span></div></sc-if>
+</div>
+</div>
+</sc-for>
+</div>
 </sc-if>
 <sc-if value="{{ showVideos }}" hint-placeholder-val="{{ false }}">
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px"><sc-for list="{{ vids }}" as="v" hint-placeholder-count="4"><a href="VideoWatch.dc.html" style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 18px; overflow: hidden; text-decoration: none; color: #10162F"><div style="height: 120px; background: {{ v.bg }}"></div><div style="padding: 12px; font-weight: 600; font-size: 14px">{{ v.t }}</div></a></sc-for></div>
 </sc-if>
 </div>
 <aside style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-weight: 800; font-size: 18px">Details</span>
+<sc-for list="{{ details }}" as="d" hint-placeholder-count="7"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px"><span style="color: #4A5270">{{ d.k }}</span><b style="text-align: right">{{ d.v }}</b></div></sc-for>
+<a href="Community.dc.html" style="margin-top: 4px; text-align: center; padding: 12px; border-radius: 12px; background: #F0F2F7; color: #10162F; font-weight: 700; text-decoration: none">✉ Message the center</a>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-weight: 800; font-size: 18px">Instructors</span>
+<sc-for list="{{ team }}" as="t" hint-placeholder-count="3"><div style="display: flex; gap: 10px; align-items: center"><span style="width: 40px; height: 40px; border-radius: 50%; background: {{ t.bg }}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px">{{ t.ini }}</span><div><div style="font-weight: 700">{{ t.name }}</div><div style="font-size: 12px; color: #4A5270">{{ t.role }}</div></div></div></sc-for>
+</div>
 <div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 10px"><span style="font-weight: 700">Upcoming live class</span><span style="font-size: 14px; color: #4A5270">UPCAT Math Q&amp;A · Thu, Dec 4 · 7:00 PM</span><a href="Calendar.dc.html" style="font-weight: 700; font-size: 14px">Add to calendar</a></div>
 <div style="background: #FFF4D1; border-radius: 22px; padding: 20px; font-size: 14px; line-height: 1.5">Identity verified by Rebyu. Check each program’s details before enrolling; Rebyu never guarantees a passing result.</div>
+<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 12px"><span style="font-weight: 800; font-size: 18px">Tags</span><div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ tags }}" as="t" hint-placeholder-count="8"><span style="padding: 6px 11px; border-radius: 999px; background: #F0F2F7; font-size: 13px; font-weight: 600">{{ t }}</span></sc-for></div></div>
 </aside>
 </div>
 </main>
@@ -77,13 +127,38 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { tab: 'Programs', rateOpen: false, stars: 0, myStars: 0, review: '' }; }
+constructor(props) { super(props); this.state = { tab: 'Programs', rateOpen: false, stars: 0, myStars: 0, review: '', rec: false, saved: false, copied: false, shot: 0, draft: '', helpful: {}, posted: [] }; }
 renderVals() {
 const tab = this.state.tab, rs = this.state;
-const tabs = ['Programs', 'About', 'Videos'].map(label => ({ label, sel: label === tab ? 'true' : 'false', pick: () => this.setState({ tab: label }),
+const tabs = ['Programs', 'About', 'Reviews', 'Videos'].map(label => ({ label, sel: label === tab ? 'true' : 'false', pick: () => this.setState({ tab: label }),
 style: 'padding: 14px 18px; border: 0; background: transparent; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; ' + (label === tab ? 'color: #3B3FD8; box-shadow: inset 0 -3px 0 #3B3FD8;' : 'color: #4A5270;') }));
 return {
 tabs, showPrograms: tab === 'Programs', showAbout: tab === 'About', showVideos: tab === 'Videos',
+showReviews: tab === 'Reviews', goReviews: () => this.setState({ tab: 'Reviews' }),
+examChips: ['UPCAT', 'DOST-SEI', 'ACET'],
+reviewCount: 312 + rs.posted.length,
+recCount: (rs.rec ? '1,249' : '1,248'), recPressed: rs.rec ? 'true' : 'false', toggleRec: () => this.setState({ rec: !this.state.rec }),
+recStyle: 'width: 58px; border-radius: 12px; font: inherit; cursor: pointer; padding: 6px 0; display: flex; flex-direction: column; align-items: center; ' + (rs.rec ? 'background: #ECEDFF; border: 1.5px solid #3B3FD8; color: #3B3FD8;' : 'background: #FFFFFF; border: 1px solid #E3E7F0; color: #10162F;'),
+chipBtn: 'padding: 7px 11px; border-radius: 10px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; color: #10162F;',
+copyLink: () => this.setState({ copied: true }), copyLabel: rs.copied ? 'Link copied ✓' : 'Copy link',
+toggleSave: () => this.setState({ saved: !this.state.saved }), savePressed: rs.saved ? 'true' : 'false', saveLabel: rs.saved ? 'Saved' : 'Save', saveCount: rs.saved ? 87 : 86,
+shots: [['Lesson player', 'Recorded lesson with notes', '#ECEDFF'], ['Mock exam', 'Timed UPCAT-format paper', '#FFF4D1'], ['Live Q&A', 'Thursday evening class', '#DDF5EF'], ['Results', 'Section breakdown after a mock', '#FFEDDF']].slice(rs.shot, rs.shot + 2).map(([t, d, bg]) => ({ t, d, bg })),
+shotCount: 4, shotPrev: () => this.setState({ shot: Math.max(0, this.state.shot - 1) }), shotNext: () => this.setState({ shot: Math.min(2, this.state.shot + 1) }),
+dist: [[5, 241], [4, 52], [3, 12], [2, 4], [1, 3]].map(([n, c]) => ({ n, c, w: Math.round(c / 241 * 100) })),
+draft: rs.draft, onDraft: (e) => this.setState({ draft: e.target.value }),
+post: () => { const t = this.state.draft.trim(); if (t) this.setState({ posted: [t, ...this.state.posted], draft: '' }); },
+reviews: rs.posted.map(t => ['You', 'JD', '#FFC93C', 'UPCAT Full Review 2027 · enrolled', 'Just now', rs.myStars || 5, t, 0, '', '']).concat([
+['Bea Ramos', 'BR', '#ECEDFF', 'Passed UPCAT 2026 · UPCAT Full Review', 'Nov 14', 5, 'The weekly mocks felt exactly like the real thing. Ma’am Bituin’s Thursday Q&A cleared up circles and arcs for me. Salamat po!', 24, 'Congratulations, Bea! Proud of you. See you as a mentor next batch?', 'Nov 16'],
+['Paolo Reyes', 'PR', '#DDF5EF', 'ACET Math Sprint', 'Oct 5', 4, 'Great math drills. I wish the reading section had more practice sets, but the explanations after every mock are really clear.', 11, 'Thanks, Paolo. Two more reading sets are coming in January.', 'Oct 7'],
+['Kim Santos', 'KS', '#FFEDDF', 'DOST-SEI Science Intensive', 'Sep 21', 5, 'Affordable and organized. The study plan kept me on track even with school.', 6, '', '']
+]).map(([name, ini, bg, role, date, n, text, ups, reply, replyDate], i) => { const on = !!rs.helpful[i]; return { name, ini, bg, role, date, stars: '★'.repeat(n) + '☆'.repeat(5 - n), text, ups: ups + (on ? 1 : 0), reply, replyDate,
+up: () => this.setState({ helpful: { ...this.state.helpful, [i]: !this.state.helpful[i] } }),
+upStyle: 'padding: 4px 10px; border-radius: 8px; font: inherit; font-size: 12px; cursor: pointer; ' + (on ? 'background: #ECEDFF; border: 1px solid #3B3FD8; color: #3B3FD8;' : 'background: #FFFFFF; border: 1px solid #E3E7F0;') }; }),
+more: [['Topnotch Prep PH', 'TP', '#FFF4D1', 'UPCAT and NMAT review', 4.8, 'Review center', 204, '980'], ['Sir Migs Math', 'SM', '#DDF5EF', 'Math for entrance exams', 4.9, 'Independent creator', 96, '612'], ['Ma’am Ria Reads', 'RR', '#FFEDDF', 'Reading comprehension', 4.7, 'Independent creator', 58, '340']].map(([name, ini, bg, d, rating, type, reviews, recs]) => ({ name, ini, bg, d, rating, type, reviews, recs })),
+details: [['Type', 'Review center'], ['Exams', 'UPCAT, DOST-SEI, ACET'], ['Price range', '₱950 – ₱4,500'], ['Formats', 'Online · In-person · Live'], ['Branches', 'Quezon City, Cebu'], ['Founded', '2019'], ['Learners', '2.4k'], ['Recommends', rs.rec ? '1,249' : '1,248']].map(([k, v]) => ({ k, v })),
+team: [['Ma’am Bituin Santos', 'Founder · Math & Science', 'BS', '#ECEDFF'], ['Sir Migs Reyes', 'Instructor · Mathematics', 'MR', '#DDF5EF'], ['Ma’am Ria Cruz', 'Instructor · Reading & Filipino', 'RC', '#FFEDDF']].map(([name, role, ini, bg]) => ({ name, role, ini, bg })),
+tags: ['UPCAT', 'DOST-SEI', 'ACET', 'Mock exams', 'Live classes', 'Math', 'Science', 'Scholarship', 'Quezon City'],
+
 rated: rs.myStars > 0, myStars: rs.myStars,
 avg: rs.myStars ? ((4.7 * 312 + rs.myStars) / 313).toFixed(1) : '4.7', ratingCount: rs.myStars ? 313 : 312,
 rateLabel: rs.myStars ? '★ Rated ' + rs.myStars + '/5' : '★ Rate',
