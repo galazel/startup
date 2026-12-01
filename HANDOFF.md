@@ -46,9 +46,10 @@ Open them as a visual and behavioral reference — they are NOT production code
 
 - `Dashboard.dc.html` — Dashboard (matches the capstone MVP bento: today's plan + this week, daily streak, exam readiness gauge, exam countdown, up next, study this first, study notes, score across retakes, mastery by topic, assessment history; exam selector with "+ Add an exam to monitor" (exam picker, target date, start with diagnostic), Customize layout, Export)
 - `AIUsage.dc.html` — Learner AI usage (NEW: credits left, use by feature, cost per action, usage history, Pro upsell)
-- `Rewards.dc.html` — Rewards (NEW: level & XP, coins → AI credits, badges, weekly leaderboard, weekly challenge)
+- `Rewards.dc.html` — Rewards (not in the sidebar; reached from the dashboard level chip and Challenges. level & XP, coins → AI credits, badges, weekly leaderboard, weekly challenge)
 - `Diagnostic.dc.html` — Diagnostic test (NEW: before/after views; not in the sidebar, linked from the plan builder and the dashboard)
 - `CollegePrep.dc.html` — College Prep
+- `Challenges.dc.html` — Challenges (NEW, opened from the College Prep "Challenges" button): College Prep Cup, subject challenges, leaderboard
 - `Subject.dc.html` — College Prep subject, like the capstone certification pages (NEW). Three states with a preview switcher: Not enrolled (learning process, course content, requirements, enroll card) → Enrolled (diagnostic gate, path locked) → Learning path (the capstone winding path: UNIT headers with lesson counts, topic book nodes zig-zagging along a dashed line, done tick / red review flag / progress bar / "start" bubble on the current topic, a locked unit-exam clipboard at the end of each unit, topic popover with its lessons, floating study-group, calendar and progress buttons). Opened from each College Prep card (`?s=<subject>`)
 - `Lesson.dc.html` — Lesson page (NEW): course outline, lesson content with figure / worked example / quick check / key points, mark complete (+XP), and the AI Tutor panel with practice widgets saved to the Library
 - `Workspace.dc.html` — Workspace (Course tool uses `GenerateForm` with role learner; Games tool shows the capstone "Learning tools" picker — items per activity 10–20 and 14 activities in Recall, Organize, Word games, Decision & scenario and Timed recall groups, each with an info button)
@@ -57,8 +58,8 @@ Open them as a visual and behavioral reference — they are NOT production code
 - `Quiz.dc.html` — Quiz
 - `Game.dc.html` — Study game
 - `MockSetup.dc.html` — Mock exams
-- `MockExam.dc.html` — Mock exam in progress
-- `MockResults.dc.html` — Mock exam results
+- `MockExam.dc.html` — Mock exam in progress, as in the capstone attempt page: exit, section, attempt progress, time remaining with a 5-minute warning, integrity chip (copy/paste off, exits 0 of 3), question types (multiple choice, multiple answer, short answer, problem solving with an equation keypad), Flag for review, Skip, Item Navigation by section (answered / flagged / unanswered), XP on completion, submit confirm ("Unanswered items may receive no score" / Keep Taking Assessment), pause on leaving the tab (Resume assessment) and forfeit on the third exit. A Preview strip simulates leaving the tab and the time warning
+- `MockResults.dc.html` — Mock exam results, as in the capstone result page: score ring, proficiency tiers, accuracy / time / speed / rank, grading-in-progress notice for written answers, by-section bars against the passing line, Answer review (Wrong / Correct / Grading / All) with Why the correct answer is right, Why your answer is wrong and feedback, next steps, rewards. Preview state switches to a forfeited attempt (score 0, every answer Invalid, no XP)
 - `MistakeBank.dc.html` — Mistake bank, as in the capstone: stats (saved, to review, missed twice or more, learned), search / exam / To review·Marked learned·All / sort, questions grouped by lesson with your answer, the correct answer, the explanation and why your answer is wrong, Mark as learned / Put back to review, Lessons to focus on, Build a quiz from mistakes, and a Review mode (recall first, show answer, review again or mark learned, Review complete)
 - `Calendar.dc.html` — Study calendar (as in the capstone: the study plan is created and updated here — "Update plan" opens the builder with Course and target, Schedule, Study technique, Priority topics, Anything else and a live Preview; tasks fill the month and are ticked Done; Clear plan asks first)
 - `Educators.dc.html` — Educators
