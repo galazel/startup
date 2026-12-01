@@ -24,11 +24,11 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <label style="{{ lbl }}">{{ nameLabel }}<input type="text" value="{{ name }}" onChange="{{ onName }}" placeholder="{{ namePh }}" style="{{ field }}"></label>
 <span style="{{ hint }}">Use at least 3 characters and no more than 150 characters.</span>
 <sc-if value="{{ isEducator }}" hint-placeholder-val="{{ true }}">
-<span style="font-size: 14px; font-weight: 700">Exam tracks</span>
+<span style="font-size: 14px; font-weight: 700">Board exams</span>
 <div style="border: 1px solid #E3E7F0; border-radius: 16px; padding: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
 <sc-for list="{{ tracks }}" as="t" hint-placeholder-count="6"><label style="display: flex; gap: 10px; align-items: center; font-size: 14px; cursor: pointer"><input type="checkbox" checked="{{ t.on }}" onChange="{{ t.toggle }}" style="width: 20px; height: 20px; accent-color: #3B3FD8">{{ t.name }}</label></sc-for>
 </div>
-<span style="{{ hint }}">Pick every exam this course prepares for. The first one you pick is its main track.</span>
+<span style="{{ hint }}">Pick every PRC board exam this course prepares for. The first one you pick is its main exam.</span>
 </sc-if>
 <label style="{{ lbl }}">Description<textarea rows="4" value="{{ desc }}" onChange="{{ onDesc }}" placeholder="{{ descPh }}" style="{{ field }} height: auto; padding: 12px 14px; resize: vertical"></textarea></label>
 <div style="display: flex; justify-content: space-between; {{ hint }}"><span>Explain what learners will study in this course. Minimum: 20 characters.</span><span>{{ descCount }}/2000</span></div>
@@ -141,7 +141,7 @@ const F = [
 ['Diagram', 'The learner builds a model — ERD, UML class, flowchart and more — marked against a model answer.']
 ];
 const formats = F.map(([t, d], i) => { const on = !!st.formats[i]; return { t, d, on, style: card(on), toggle: () => this.setState({ formats: { ...this.state.formats, [i]: !this.state.formats[i] } }) }; });
-const T = ['UPCAT', 'DOST-SEI Scholarship', 'ACET', 'Civil Service Exam', 'LET', 'NMAT'];
+const T = edu ? ['LET · Teachers', 'NLE · Nursing', 'CLE · Criminology', 'CPALE · Accountancy', 'Civil Engineering', 'Psychometrician'] : ['UPCAT', 'DOST-SEI Scholarship', 'ACET', 'Civil Service Exam', 'LET', 'NMAT'];
 const tracks = T.map((name, i) => ({ name, on: !!st.tracks[i], toggle: () => this.setState({ tracks: { ...this.state.tracks, [i]: !this.state.tracks[i] } }) }));
 const M = [['all', 'Generate everything', 'Builds the whole course without stopping — curriculum, lessons, quizzes, exams, and the question bank. Everything is saved as drafts for you to edit afterwards.'],
 ['review', 'Review each step', 'Pauses after each part and waits for you to approve, edit, or regenerate it. The run holds until you come back to it.']];
@@ -150,7 +150,7 @@ const docNames = [['CSE Reviewer 2026.pdf', '4.2 MB'], ['Past paper set.docx', '
 return {
 isEducator: edu, showDocs: (this.props.docs || 'show') !== 'hide',
 detailsSub: edu ? 'What learners see on the course page when they browse your programs.' : 'What you see on the course page in your Workspace and Library.',
-nameLabel: 'Course name', namePh: edu ? 'Example: UPCAT Full Review 2027' : 'Example: UPCAT Geometry Crash Course',
+nameLabel: 'Course name', namePh: edu ? 'Example: LET Full Review 2027' : 'Example: UPCAT Geometry Crash Course',
 descPh: 'Write a short description about this course.',
 badgeTitle: 'Badge image', badgeSub: edu ? 'The emblem learners earn when they complete this course. Square artwork looks best.' : 'Shown on the course card and earned when you finish it. Square artwork looks best.',
 name: st.name, onName: e => this.setState({ name: e.target.value }),

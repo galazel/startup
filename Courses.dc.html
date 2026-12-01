@@ -55,11 +55,11 @@ constructor(props) { super(props); this.state = { tab: 'All', view: 'grid' }; }
 renderVals() {
 const pill = 'display: inline-block; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; ';
 const all = [
-['UPCAT Full Review 2027', 'College entrance', 'Batch 3 · Jan–Jul', '₱4,500', 812, 'Published', '#ECEDFF'],
-['DOST-SEI Science Intensive', 'Scholarship', 'Feb–May', '₱3,200', 426, 'Published', '#DDF5EF'],
-['Civil Service Pro Review', 'Qualifying', 'Rolling', '₱1,800', 655, 'Published', '#FFF4D1'],
-['ACET Math Sprint', 'College entrance', '6 weeks', '₱1,200', 0, 'Draft', '#FFEDDF'],
-['Reading Comprehension Bootcamp', 'General', '4 weeks', '₱950', 0, 'Draft', '#ECEDFF']
+['LET Full Review 2027', 'Board exam · Teachers', 'Batch 3 · Jan–Sep', '₱6,500', 812, 'Published', '#ECEDFF'],
+['Nursing Licensure (NLE) Review', 'Board exam · Nursing', 'May–Nov', '₱12,000', 426, 'Published', '#DDF5EF'],
+['Criminologist Licensure (CLE) Review', 'Board exam · Criminology', 'Rolling', '₱8,000', 655, 'Published', '#FFF4D1'],
+['LET Secondary Math Major', 'Board exam · Teachers', '8 weeks', '₱3,500', 0, 'Draft', '#FFEDDF'],
+['Psychometrician Board Review', 'Board exam · Psychology', '10 weeks', '₱7,500', 0, 'Draft', '#ECEDFF']
 ].map(([name, cat, batch, price, enrolled, status, bg]) => ({ name, cat, batch, price, enrolled, status, bg, statusStyle: pill + (status === 'Published' ? 'background: #3B3FD8; color: #FFFFFF;' : 'background: #FFFFFF; color: #4A5270;') }));
 const tab = this.state.tab, v = this.state.view;
 const seg = (on) => 'padding: 8px 14px; min-height: 36px; border: 0; border-radius: 9px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; ' + (on ? 'background: #10162F; color: #FFFFFF;' : 'background: transparent; color: #4A5270;');

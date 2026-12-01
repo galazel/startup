@@ -73,17 +73,17 @@ constructor(props) { super(props); this.state = { alert: true }; }
 renderVals() {
 const pill = 'display: inline-block; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; ';
 const courses = [
-{ name: 'UPCAT Full Review 2027', batch: 'Batch 3 · Jan–Jul', price: '₱4,500', enrolled: 812, status: 'Published' },
-{ name: 'DOST-SEI Science Intensive', batch: 'Batch 1 · Feb–May', price: '₱3,200', enrolled: 426, status: 'Published' },
-{ name: 'Civil Service Pro Review', batch: 'Rolling', price: '₱1,800', enrolled: 655, status: 'Published' },
-{ name: 'ACET Math Sprint', batch: '6 weeks', price: '₱1,200', enrolled: 0, status: 'Draft' },
-{ name: 'Reading Comprehension Bootcamp', batch: '4 weeks', price: '₱950', enrolled: 0, status: 'Draft' }
+{ name: 'LET Full Review 2027', batch: 'Batch 3 · Jan–Jul', price: '₱4,500', enrolled: 812, status: 'Published' },
+{ name: 'Nursing Licensure (NLE) Review', batch: 'Batch 1 · Feb–May', price: '₱3,200', enrolled: 426, status: 'Published' },
+{ name: 'Criminologist Licensure (CLE) Review', batch: 'Rolling', price: '₱1,800', enrolled: 655, status: 'Published' },
+{ name: 'LET Secondary Math Major', batch: '6 weeks', price: '₱1,200', enrolled: 0, status: 'Draft' },
+{ name: 'Psychometrician Board Review', batch: '4 weeks', price: '₱950', enrolled: 0, status: 'Draft' }
 ].map(c => ({ ...c, statusStyle: pill + (c.status === 'Published' ? 'background: #ECEDFF; color: #3B3FD8;' : 'background: #F0F2F7; color: #4A5270;') }));
 const activity = [
-{ text: '14 new enrollments in UPCAT Full Review 2027', when: '12 min ago', tint: '#ECEDFF', d: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c1-4 4-6 7-6s6 2 7 6' },
+{ text: '14 new enrollments in LET Full Review 2027', when: '12 min ago', tint: '#ECEDFF', d: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c1-4 4-6 7-6s6 2 7 6' },
 { text: 'Instructor Ana generated a 50-item Science mock exam · 60 credits', when: '1 hr ago', tint: '#FFF4D1', d: 'M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.5-.8z' },
 { text: 'Payout of ₱20,000 to BDO •••• 4821 completed', when: 'Yesterday', tint: '#DDF5EF', d: 'M5 12l5 5 9-10' },
-{ text: 'Draft “ACET Math Sprint” saved', when: '2 days ago', tint: '#F0F2F7', d: 'M4 6h16M4 12h10M4 18h7' }
+{ text: 'Draft “LET Secondary Math Major” saved', when: '2 days ago', tint: '#F0F2F7', d: 'M4 6h16M4 12h10M4 18h7' }
 ];
 return { courses, activity, showAlert: this.state.alert, dismiss: () => this.setState({ alert: false }) };
 }
