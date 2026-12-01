@@ -28,6 +28,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </div>
 
+<sc-if value="{{ generating }}" hint-placeholder-val="{{ false }}"><div role="status" style="flex: 1 1 100%; background: #DDF5EF; border-radius: 16px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap"><span style="font-size: 14px"><b>✨ AI is building this course.</b> New categories, lessons and questions appear here as drafts as they are written. You can keep editing.</span><button type="button" onClick="{{ stopGen }}" style="padding: 9px 14px; border-radius: 10px; border: 1px solid #0F6B5A; background: #FFFFFF; color: #0F6B5A; font: inherit; font-weight: 700; cursor: pointer">Stop</button></div></sc-if>
 <div style="flex: 3 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 
 <!-- Program details -->
@@ -51,20 +52,18 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <section style="{{ card }} gap: 18px">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap">
 <div><h2 style="margin: 0; font-size: 18px">Curriculum</h2><span style="font-size: 13px; color: #4A5270">{{ majorCount }} major categories · {{ middleCount }} modules · {{ lessonCount }} lessons</span></div>
-<div style="display: flex; gap: 8px"><button type="button" onClick="{{ addMajor }}" style="{{ ghost }}">+ Major category</button><button type="button" onClick="{{ openGen }}" style="{{ ghostAi }}">✦ Add with AI</button></div>
+<div style="display: flex; gap: 8px"><button type="button" onClick="{{ addMajor }}" style="{{ ghost }}">+ Major category</button></div>
 </div>
 <sc-for list="{{ majors }}" as="mj" hint-placeholder-count="2">
 <div style="display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; align-items: center; gap: 10px">
 <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 800"><span style="color: #3B3FD8; margin-right: 8px">Major Category {{ mj.n }}:</span><span>{{ mj.title }}</span></h3>
-<sc-if value="{{ mj.ai }}" hint-placeholder-val="{{ false }}"><span style="padding: 2px 8px; border-radius: 999px; background: #10162F; color: #FFC93C; font-size: 10px; font-weight: 800">✦ AI DRAFT</span></sc-if>
 <button type="button" onClick="{{ mj.remove }}" aria-label="{{ mj.removeLabel }}" style="border: 0; background: transparent; cursor: pointer; color: #8990A8">🗑</button>
 </div>
 <sc-for list="{{ mj.middles }}" as="md" hint-placeholder-count="3">
 <div style="border: 1px solid #E3E7F0; border-radius: 18px; background: #FFFFFF; overflow: hidden">
 <div style="display: flex; align-items: center; gap: 12px; padding: 16px 18px">
 <div style="flex: 1; min-width: 0"><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 17px; font-weight: 800">{{ md.title }}</div><div style="font-size: 13px; color: #4A5270">Middle Category · {{ md.countLabel }}</div></div>
-<sc-if value="{{ md.ai }}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; font-weight: 800; color: #6B4A00">✦ AI</span></sc-if>
 <button type="button" onClick="{{ md.remove }}" aria-label="{{ md.removeLabel }}" style="border: 0; background: transparent; cursor: pointer; color: #8990A8">🗑</button>
 <button type="button" onClick="{{ md.toggle }}" aria-expanded="{{ md.expanded }}" aria-label="{{ md.toggleLabel }}" style="{{ md.chevron }}">{{ md.caret }}</button>
 </div>
@@ -74,7 +73,6 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div style="display: flex; align-items: center; gap: 14px; padding: 12px 14px; border: 1px solid #E3E7F0; border-radius: 14px">
 <span style="width: 34px; height: 34px; border-radius: 50%; border: 1px solid #E3E7F0; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; flex: none">{{ l.n }}</span>
 <div style="flex: 1; min-width: 0"><div style="font-weight: 700">{{ l.t }}</div><div style="font-size: 12px; color: #4A5270">Lesson {{ l.n }} · {{ l.meta }}</div></div>
-<sc-if value="{{ l.ai }}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; font-weight: 800; color: #6B4A00">✦ AI</span></sc-if>
 <button type="button" onClick="{{ l.remove }}" aria-label="{{ l.removeLabel }}" style="border: 0; background: transparent; cursor: pointer; color: #8990A8">🗑</button>
 <button type="button" onClick="{{ l.edit }}" aria-label="{{ l.editLabel }}" title="Open lesson editor" style="border: 0; background: transparent; cursor: pointer; color: #3B3FD8; font-size: 18px; font-weight: 800">↗</button>
 </div>
@@ -83,7 +81,6 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <button type="button" onClick="{{ md.addLesson }}" style="{{ dashed }}">+ Add lesson</button>
 <button type="button" style="{{ dashed }}">⇪ Upload video</button>
 <button type="button" style="{{ dashed }}">⇪ Upload PDF</button>
-<button type="button" onClick="{{ md.aiLessons }}" style="{{ dashed }} border-color: #0F6B5A; color: #0F6B5A">✦ Write lessons with AI · {{ md.aiCost }} credits</button>
 </div>
 </div>
 </sc-if>
@@ -99,7 +96,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <sc-if value="{{ isBank }}" hint-placeholder-val="{{ false }}">
 <section style="{{ card }}">
 <div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 18px">Question bank · {{ bankCount }} questions</h2><span style="font-size: 13px; color: #4A5270">Every lesson needs at least one question</span></div>
-<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px">
+<div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px">
 <sc-for list="{{ bankModes }}" as="b" hint-placeholder-count="3"><button type="button" onClick="{{ b.pick }}" style="{{ b.style }}"><span style="font-size: 22px">{{ b.icon }}</span><b>{{ b.t }}</b><span style="font-size: 12px; color: #4A5270; line-height: 1.4">{{ b.d }}</span></button></sc-for>
 </div>
 <sc-if value="{{ bmManual }}" hint-placeholder-val="{{ true }}">
@@ -112,21 +109,14 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <button type="button" style="align-self: flex-start; {{ primary }}">Add to bank</button>
 </div>
 </sc-if>
-<sc-if value="{{ bmAi }}" hint-placeholder-val="{{ false }}">
-<div style="background: #DDF5EF; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
-<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px"><label style="{{ lbl }}">Lessons<select style="{{ field }}"><option>All lessons without enough questions (4)</option><option>Circles &amp; arcs</option></select></label><label style="{{ lbl }}">Questions<select style="{{ field }}"><option>20</option><option>50</option><option>100</option></select></label><label style="{{ lbl }}">Formats<select style="{{ field }}"><option>As set on the course</option><option>Multiple choice only</option></select></label></div>
-<span style="font-size: 13px">Estimate: <b>~12 credits</b> · about 2 min · new questions are saved as drafts with explanations for you to check.</span>
-<button type="button" style="align-self: flex-start; padding: 12px 18px; border-radius: 12px; border: 0; background: #0F6B5A; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">✦ Generate and add</button>
-</div>
-</sc-if>
 <sc-if value="{{ bmImport }}" hint-placeholder-val="{{ false }}">
 <div style="background: #FFF4D1; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
-<div style="border: 1.5px dashed #C89A00; border-radius: 14px; padding: 18px; text-align: center; background: #FFFFFF"><b>Drop past papers or reviewers (PDF, DOCX)</b><div style="font-size: 12px; color: #4A5270">Rebyu reads each page, checks it against the text layer, tags the lesson and difficulty, and skips questions already in the bank.</div></div>
+<div style="border: 1.5px dashed #C89A00; border-radius: 14px; padding: 18px; text-align: center; background: #FFFFFF"><b>Drop past papers or reviewers (PDF, DOCX)</b><div style="font-size: 12px; color: #4A5270">You match each question to a lesson and set its difficulty. Questions already in the bank are skipped.</div></div>
 <div style="display: flex; flex-direction: column; gap: 6px; font-size: 13px"><sc-for list="{{ importSteps }}" as="s" hint-placeholder-count="4"><div style="display: flex; gap: 8px"><span>{{ s.icon }}</span><span style="flex: 1">{{ s.t }}</span><span style="color: #4A5270">{{ s.n }}</span></div></sc-for></div>
 <button type="button" style="align-self: flex-start; {{ primary }}">Review imported questions · 38</button>
 </div>
 </sc-if>
-<div style="display: flex; gap: 8px; flex-wrap: wrap"><input type="search" placeholder="Search questions" style="{{ field }} flex: 1; min-width: 200px"><select style="{{ field }} width: auto"><option>All lessons</option></select><select style="{{ field }} width: auto"><option>All sources</option><option>Manual</option><option>AI draft</option><option>Imported</option></select></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><input type="search" placeholder="Search questions" style="{{ field }} flex: 1; min-width: 200px"><select style="{{ field }} width: auto"><option>All lessons</option></select><select style="{{ field }} width: auto"><option>All sources</option><option>Manual</option><option>Imported</option></select></div>
 <sc-for list="{{ questions }}" as="q" hint-placeholder-count="4"><div style="display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 12px; border: 1px solid #EEF0F5"><span style="flex: 1; font-size: 14px; font-weight: 600">{{ q.t }}</span><span style="font-size: 11px; color: #4A5270">{{ q.lesson }}</span><span style="{{ q.srcStyle }}">{{ q.src }}</span><span style="font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #F0F2F7">{{ q.type }}</span><a href="#" style="font-size: 12px; font-weight: 700">Edit</a></div></sc-for>
 </section>
 </sc-if>
@@ -134,7 +124,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <!-- ASSESSMENTS -->
 <sc-if value="{{ isAsmt }}" hint-placeholder-val="{{ false }}">
 <section style="{{ card }}">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap"><h2 style="margin: 0; font-size: 18px">Assessments</h2><div style="display: flex; gap: 8px"><button type="button" style="{{ ghost }}">+ Build manually</button><button type="button" style="{{ ghostAi }}">✦ Build from the bank</button></div></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap"><h2 style="margin: 0; font-size: 18px">Assessments</h2><div style="display: flex; gap: 8px"><button type="button" style="{{ ghost }}">+ Build manually</button><button type="button" style="{{ ghost }}">Pick from the question bank</button></div></div>
 <sc-for list="{{ assessments }}" as="a" hint-placeholder-count="4">
 <div style="display: flex; gap: 14px; align-items: center; padding: 14px; border-radius: 14px; border: 1px solid #E3E7F0; flex-wrap: wrap">
 <span style="font-size: 22px">{{ a.icon }}</span>
@@ -144,27 +134,10 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <a href="InstAssessments.dc.html" style="font-size: 13px; font-weight: 700">Edit</a>
 </div>
 </sc-for>
-<div style="background: #FFEDDF; border-radius: 14px; padding: 12px 14px; font-size: 13px"><b>Specialization exam can’t be published yet:</b> the question bank is too small for an adaptive exam (needs 45, has 28). Add questions or generate them in the Question bank tab.</div>
+<div style="background: #FFEDDF; border-radius: 14px; padding: 12px 14px; font-size: 13px"><b>Specialization exam can’t be published yet:</b> the question bank is too small for an adaptive exam (needs 45, has 28). Add questions in the Question bank tab.</div>
 </section>
 </sc-if>
 
-<!-- GENERATION -->
-<sc-if value="{{ isGenTab }}" hint-placeholder-val="{{ false }}">
-<section style="{{ card }}">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap"><div><h2 style="margin: 0; font-size: 18px">Generation progress</h2><span style="font-size: 13px; color: #4A5270">Run started Dec 2, 3:40 PM · Review each step · 412 of ~780 credits used</span></div><button type="button" style="padding: 10px 14px; border-radius: 12px; border: 1px solid #F2B8A0; background: #FFFFFF; color: #B4480C; font: inherit; font-weight: 700; cursor: pointer">Stop this generation</button></div>
-<sc-for list="{{ steps }}" as="s" hint-placeholder-count="7"><div style="display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 12px; background: {{ s.bg }}"><span style="width: 26px; text-align: center">{{ s.icon }}</span><span style="flex: 1; font-weight: 600; font-size: 14px">{{ s.t }}</span><span style="font-size: 12px; color: #4A5270">{{ s.note }}</span></div></sc-for>
-<sc-if value="{{ waiting }}" hint-placeholder-val="{{ true }}">
-<div style="border: 2px solid #C89A00; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
-<span style="font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #6B4A00">Waiting for you · Module 3 lessons</span>
-<b>“Circles: arcs and inscribed angles” is ready to check</b>
-<span style="font-size: 14px; color: #4A5270">6 sections · 1 diagram · 2 worked examples · 1 quick check. Saved as a draft.</span>
-<textarea rows="2" value="{{ feedback }}" onChange="{{ onFeedback }}" placeholder="Feedback for a regenerate, e.g. add a semicircle example" style="{{ field }} height: auto; padding: 10px 12px"></textarea>
-<div style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" onClick="{{ approve }}" style="{{ primary }} background: #0F6B5A">Approve</button><button type="button" onClick="{{ editDraft }}" style="{{ ghost }}">Edit it myself</button><button type="button" onClick="{{ regen }}" style="{{ ghost }}">Regenerate with feedback</button><button type="button" onClick="{{ approveAll }}" style="{{ ghost }}">Approve the rest of this phase</button></div>
-</div>
-</sc-if>
-<sc-if value="{{ decided }}" hint-placeholder-val="{{ false }}"><div role="status" style="background: #DDF5EF; border-radius: 12px; padding: 10px 14px; font-size: 14px">{{ decision }}</div></sc-if>
-</section>
-</sc-if>
 </div>
 
 <!-- Side -->
@@ -175,9 +148,8 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <span style="font-size: 13px; font-weight: 700">Ready to publish?</span>
 <sc-for list="{{ checks }}" as="c" hint-placeholder-count="5"><div style="display: flex; gap: 8px; font-size: 13px; align-items: flex-start"><span style="color: {{ c.ink }}; font-weight: 800">{{ c.icon }}</span><span>{{ c.t }}</span></div></sc-for>
 <button type="button" onClick="{{ publish }}" disabled="{{ cantPublish }}" style="{{ publishStyle }}">{{ publishLabel }}</button>
-<span style="font-size: 12px; color: #4A5270">AI drafts are labeled and stay editable after publishing.</span>
+<span style="font-size: 12px; color: #4A5270">Learners see the course once it is published.</span>
 </section>
-<section style="background: #10162F; color: #FFFFFF; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 10px"><h2 style="margin: 0; font-size: 16px">AI credits</h2><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800">{{ credits }} left</span><span style="font-size: 13px; color: #C9CEE0">Costs are shown before anything runs. AI drafts are labeled and editable before learners see them.</span><a href="AICredits.dc.html" style="color: #FFC93C; font-weight: 700">Buy credits</a></section>
 </aside>
 </main>
 
@@ -211,9 +183,9 @@ const BASE = [
 { title: 'Professional Education', middles: [
 { title: 'Child and Adolescent Development', lessons: [['Theories of development', '6 sections'], ['Learner diversity', '4 sections']] },
 { title: 'Assessment of Learning', lessons: [['Principles of assessment', '5 sections'], ['Test construction and item analysis', '6 sections'], ['Grading and reporting', '3 sections']] }] },
-{ title: 'Specialization · Mathematics', ai: true, middles: [
+{ title: 'Specialization · Mathematics', middles: [
 { title: 'Algebra', lessons: [['Linear equations', '6 sections'], ['Quadratic functions', '5 sections']] },
-{ title: 'Geometry', ai: true, lessons: [['Circles: arcs and inscribed angles', '6 sections', 1], ['Area and perimeter', 'writing…', 1]] },
+{ title: 'Geometry', lessons: [['Circles: arcs and inscribed angles', '6 sections'], ['Area and perimeter', '4 sections']] },
 { title: 'Statistics and Probability', lessons: [] }] }
 ];
 const removed = st.removed || {};
@@ -247,7 +219,7 @@ remove: () => this.setState({ removed: { ...(this.state.removed || {}), ['M' + i
 addMiddle: () => this.setState({ addedMiddles: { ...(this.state.addedMiddles || {}), [i]: ((this.state.addedMiddles || {})[i] || []).concat(['New module']) } }) };
 });
 const everyModuleHasLesson = majors.every(m => m.middles.every(md => md.lessons.length > 0));
-const tabDefs = [['curr', 'Curriculum', ''], ['bank', 'Question bank', ''], ['asmt', 'Assessments', ''], ['gen', 'Generation', st.waiting ? '1 to review' : '']];
+const tabDefs = [['curr', 'Curriculum', ''], ['bank', 'Question bank', ''], ['asmt', 'Assessments', '']];
 const tabs = tabDefs.map(([id, label, badge]) => ({ label, badge, cur: st.tab === id ? 'page' : 'false', go: () => this.setState({ tab: id }),
 style: 'flex: 1; padding: 10px 12px; border-radius: 12px; border: 0; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; ' + (st.tab === id ? 'background: #ECEDFF; color: #3B3FD8;' : 'background: transparent; color: #4A5270;') }));
 const PAL = [['H', 'Heading', 'Add a main lesson heading'], ['¶', 'Text', 'Add lesson text or explanation'], ['•', 'List', 'Ordered or unordered list items'], ['🖼', 'Image', 'Upload an image for your lesson'], ['▶', 'Video', 'Upload a video lesson or explanation'], ['▦', 'Table', 'Rows and columns of real text'], ['∑', 'Formula', 'Math and chemistry notation'], ['≡', 'Accordion', 'Expandable content items'], ['⊟', 'Tabs', 'Organize content into tabs'], ['❏', 'Review cards', 'Interactive review cards'], ['📍', 'Image with hotspots', 'Pin labelled points on an image'], ['✔', 'Quick check', 'One question inside the lesson']];
@@ -255,11 +227,11 @@ const PREVIEW = { Heading: 'Circles: arcs and inscribed angles', Text: 'An inscr
 const startBlocks = st.edit && st.edit.startsWith('Circles') ? ['Heading', 'Text', 'Image', 'Formula', 'Quick check'] : [];
 const blocks = startBlocks.concat(st.blocks).map(t => ({ t, preview: PREVIEW[t] || 'Empty ' + t.toLowerCase() + ' block — click to write' }));
 const palette = PAL.map(([icon, t, d]) => ({ icon, t, d, add: () => this.setState({ blocks: [...this.state.blocks, t] }) }));
-const BM = [['manual', '✍', 'Add manually', 'Write a question with its answer key and explanations.'], ['ai', '✦', 'Generate with AI', 'Fill lessons that need more questions. Shows the cost first.'], ['import', '⇪', 'Import from PDF', 'Bring in past papers or reviewers; duplicates are skipped.']];
+const BM = [['manual', '✍', 'Add manually', 'Write a question with its answer key and explanations.'], ['import', '⇪', 'Import from file', 'Bring in past papers or reviewers you already have; duplicates are skipped.']];
 const bankModes = BM.map(([id, icon, t, d]) => ({ icon, t, d, pick: () => this.setState({ bm: id }),
 style: 'text-align: left; display: flex; flex-direction: column; gap: 4px; padding: 14px; border-radius: 14px; font: inherit; color: #10162F; cursor: pointer; ' + (st.bm === id ? 'background: #ECEDFF; border: 2px solid #3B3FD8;' : 'background: #FFFFFF; border: 2px solid #E3E7F0;') }));
 const SRC = { Manual: ['#F0F2F7', '#4A5270'], 'AI draft': ['#10162F', '#FFC93C'], Imported: ['#FFF4D1', '#6B4A00'] };
-const questions = [['Simplify 3/4 + 5/8.', 'Fractions & decimals', 'Manual', 'Multiple choice'], ['Solve 3x − 7 = 11 and show your working.', 'Linear equations', 'Manual', 'Problem solving'], ['An inscribed angle cuts off a 130° arc. What is the angle?', 'Circles & arcs', 'AI draft', 'Multiple choice'], ['LET 2019 Q14 · ratio of boys to girls…', 'Word problems', 'Imported', 'Multiple choice']]
+const questions = [['Simplify 3/4 + 5/8.', 'Fractions & decimals', 'Manual', 'Multiple choice'], ['Solve 3x − 7 = 11 and show your working.', 'Linear equations', 'Manual', 'Problem solving'], ['An inscribed angle cuts off a 130° arc. What is the angle?', 'Circles & arcs', 'Manual', 'Multiple choice'], ['LET 2019 Q14 · ratio of boys to girls…', 'Word problems', 'Imported', 'Multiple choice']]
 .map(([t, lesson, src, type]) => ({ t, lesson, src, type, srcStyle: 'font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: ' + SRC[src][0] + '; color: ' + SRC[src][1] + ';' }));
 const stChip = (s) => 'font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; ' + (s === 'Published' ? 'background: #DDF5EF; color: #0F6B5A;' : s === 'Blocked' ? 'background: #FFEDDF; color: #B4480C;' : 'background: #F0F2F7; color: #4A5270;');
 const assessments = [['📝', 'Lesson quizzes', 'One per lesson · fixed 5–10 items', '6 quizzes', 'Published'], ['🧩', 'Major category exams', 'Adaptive · served from the question bank', '3 exams', 'Blocked'], ['🎯', 'Diagnostic', 'Fixed paper · one question per lesson', '11 items · 20 min', 'Draft'], ['⏱', 'Mock exam', 'Fixed paper in the real LET format', '60 items · 90 min', 'Draft']]
@@ -267,7 +239,7 @@ const assessments = [['📝', 'Lesson quizzes', 'One per lesson · fixed 5–10 
 const S = [['✅', 'Documents & curriculum plan', '2 files read'], ['✅', 'Planning the curriculum', '3 major categories · 8 modules · 17 lessons'], ['⏸', 'Writing a lesson', 'waiting for you · 1 of 5'], ['⏳', 'Building the question bank', 'queued'], ['⏳', 'Tagging lessons & difficulty', 'queued'], ['⏳', 'Building the diagnostic exam', 'queued'], ['⏳', 'Building the mock exam', 'queued']];
 const steps = S.map(([icon, t, note], i) => { const done = !st.waiting && i === 2; return { icon: done ? '✅' : icon, t, note: done ? 'approved · writing the next lesson' : note, bg: (i === 2 && st.waiting) ? '#FFF4D1' : '#F5F7FB' }; });
 const hasDraft = true;
-const checks = [['Program details filled in', 1], ['Every module has at least one lesson', everyModuleHasLesson ? 1 : 0], ['Every lesson has a question in the bank', 0], ['Diagnostic and mock exam built', 0], ['Generation finished', st.waiting ? 0 : 1]]
+const checks = [['Program details filled in', 1], ['Every module has at least one lesson', everyModuleHasLesson ? 1 : 0], ['Every lesson has a question in the bank', 0], ['Diagnostic and mock exam built', 0]]
 .map(([t, ok]) => ({ t, icon: ok ? '✓' : '!', ink: ok ? '#0F6B5A' : '#B4480C', ok }));
 const cantPublish = st.published || checks.some(c => !c.ok);
 const lbl = 'display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700;';
@@ -285,7 +257,7 @@ editDraft: () => { location.href = 'LessonEditor.dc.html?l=' + encodeURIComponen
 regen: () => this.setState({ decision: 'Regenerating with your feedback.' }),
 approveAll: () => this.setState({ waiting: false, decision: 'Approving the rest of this phase without pausing.' }),
 gen: st.gen, openGen: () => this.setState({ gen: true }), closeGen: () => this.setState({ gen: false }),
-startGen: () => this.setState({ gen: false, tab: 'gen', waiting: true, decision: '' }),
+startGen: () => this.setState({ gen: false, generating: true }), generating: !!st.generating, stopGen: () => this.setState({ generating: false }),
 saveDraft: () => this.setState({ saved: true }), savedNote: st.saved ? 'Draft saved ✓' : '',
 checks, cantPublish, publish: () => { if (!cantPublish) this.setState({ published: true }); },
 publishLabel: st.published ? 'Published ✓' : 'Publish course',
