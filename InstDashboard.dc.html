@@ -60,11 +60,11 @@ constructor(props) { super(props); this.state = { alert: true }; }
 renderVals() {
 return {
 showAlert: this.state.alert, dismiss: () => this.setState({ alert: false }),
-courses: [{ name: 'LET Math Major · Batch 3', meta: 'LET Full Review 2027 · 212 students · 14 lessons', tag: 'MATH', bg: '#FFF4D1', pct: 46 }, { name: 'NLE Medical-Surgical Nursing', meta: 'Nursing Licensure (NLE) Review · 148 students · 18 lessons', tag: 'SCI', bg: '#DDF5EF', pct: 31 }],
+courses: [{ name: 'LET Full Review 2027 · Section A', meta: 'Whole program · 212 students · 15 lessons', tag: 'LET', bg: '#FFF4D1', pct: 46 }, { name: 'LET Secondary Math Major · Section A', meta: 'Specialization only · 64 students · 4 lessons', tag: 'MATH', bg: '#DDF5EF', pct: 31 }],
 activity: [
 { t: '38 students submitted Module 2 check', w: '20 min ago', bg: '#ECEDFF', d: 'M5 12l5 5 9-10' },
 { t: 'New question on “Circles & arcs” from bea_r', w: '1 hr ago', bg: '#FFF4D1', d: 'M4 5h16v11H9l-5 4z' },
-{ t: 'Generated a 50-item Science mock exam · 60 credits', w: 'Yesterday', bg: '#DDF5EF', d: 'M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.5-.8z' },
+{ t: 'Generated a 50-item LET Professional Education mock exam · 60 credits', w: 'Yesterday', bg: '#DDF5EF', d: 'M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.5-.8z' },
 { t: 'Uploaded replay for Nov 27 live class', w: '3 days ago', bg: '#FFEDDF', d: 'M4 5h16v14H4zM10 9l5 3-5 3z' }
 ]
 };

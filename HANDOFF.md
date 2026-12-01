@@ -91,8 +91,8 @@ Open them as a visual and behavioral reference — they are NOT production code
 ### Instructor
 
 - `InstDashboard.dc.html` — Dashboard
-- `InstCourses.dc.html` — Assigned courses & lesson builder
-- `InstAssessments.dc.html` — Assessments & mock exams
+- `InstCourses.dc.html` — Assigned courses: board exam programs with section and curriculum access from the invite; Your access chips (allowed vs locked, e.g. delete, publish, pricing); the capstone curriculum hierarchy limited to the instructor's scope (other major categories view only); lessons open `LessonEditor`; + Add lesson / uploads; quiz built or required per lesson; required assessments count; link to `QuestionBank`
+- `InstAssessments.dc.html` — Assessments & mock exams (adds Required in your scope: built and missing quizzes and exams)
 - `InstSchedule.dc.html` — Live classes & schedule
 - `InstStudents.dc.html` — Students & Q&A
 - `InstAICredits.dc.html` — Personal AI credits

@@ -24,7 +24,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <sc-if value="{{ showForm }}" hint-placeholder-val="{{ false }}">
 <section style="background: #FFFFFF; border: 1.5px solid #0F6B5A; border-radius: 22px; padding: 20px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: end">
 <label style="grid-column: span 2; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Session title<input type="text" value="Sector area re-explanation" style="height: 44px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 12px; font: inherit; color: #10162F"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Course<select style="height: 44px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 10px; font: inherit; color: #10162F; background: #FFFFFF"><option>UPCAT Math · Batch 3</option><option>DOST-SEI Science</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Course<select style="height: 44px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 10px; font: inherit; color: #10162F; background: #FFFFFF"><option>LET Full Review 2027 · Section A</option><option>LET Secondary Math Major · Section A</option></select></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Date &amp; time<input type="datetime-local" value="2026-12-06T19:00" style="height: 44px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 10px; font: inherit; color: #10162F"></label>
 <label style="grid-column: span 3; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Zoom or Google Meet link<input type="url" placeholder="https://" style="height: 44px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 12px; font: inherit; color: #10162F"></label>
 <button type="button" onClick="{{ toggleForm }}" style="height: 44px; border-radius: 12px; border: 0; background: #0F6B5A; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Schedule</button>
@@ -56,12 +56,12 @@ class Component extends DCLogic {
 constructor(props) { super(props); this.state = { form: false, up: {} }; }
 renderVals() {
 const M = '#DDF5EF', S = '#ECEDFF';
-const ev = { 4: [{ t: '7 PM · UPCAT Math Q&A', bg: M }], 6: [{ t: '9 AM · DOST-SEI Science', bg: S }], 7: [{ t: '7 PM · Math drills', bg: M }] };
+const ev = { 4: [{ t: '7 PM · LET Math Q&A', bg: M }], 6: [{ t: '9 AM · LET Secondary Math Major · Section A', bg: S }], 7: [{ t: '7 PM · Math drills', bg: M }] };
 const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 return {
 showForm: this.state.form, formBtn: this.state.form ? 'Close' : '+ Schedule session', toggleForm: () => this.setState({ form: !this.state.form }),
 week: days.map((day, i) => ({ day, n: i + 1, ev: ev[i + 1] || [] })),
-upcoming: [['UPCAT Math Q&A', 'UPCAT Math · Batch 3', 'Thu, Dec 4 · 7:00 PM', 'Zoom'], ['DOST-SEI Science live review', 'DOST-SEI Science', 'Sat, Dec 6 · 9:00 AM', 'Google Meet'], ['Math speed drills', 'UPCAT Math · Batch 3', 'Sun, Dec 7 · 7:00 PM', 'Zoom']].map(([t, c, when, tool]) => ({ t, c, when, tool })),
+upcoming: [['LET Math Q&A', 'LET Full Review 2027 · Section A', 'Thu, Dec 4 · 7:00 PM', 'Zoom'], ['LET Math Major live review', 'LET Secondary Math Major · Section A', 'Sat, Dec 6 · 9:00 AM', 'Google Meet'], ['Math speed drills', 'LET Full Review 2027 · Section A', 'Sun, Dec 7 · 7:00 PM', 'Zoom']].map(([t, c, when, tool]) => ({ t, c, when, tool })),
 past: [['Linear equations clinic', 'Nov 27', 141, true], ['Stoichiometry walkthrough', 'Nov 25', 96, false], ['Fractions warm-up', 'Nov 20', 158, true]].map(([t, when, att, has], i) => { const h = has || !!this.state.up[i]; return { t, when, att, has: h, missing: !h, upload: () => this.setState({ up: { ...this.state.up, [i]: true } }) }; })
 };
 }

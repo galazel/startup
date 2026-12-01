@@ -58,7 +58,7 @@ const P = [['Starter', '500', '₱299'], ['Pro', '2,500', '₱1,199'], ['Center 
 const packs = P.map(([name, credits, price], i) => { const on = i === this.state.pack; return { name, credits, price, pressed: on ? 'true' : 'false', pick: () => this.setState({ pack: i }),
 style: 'display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 18px; border-radius: 20px; font: inherit; color: #10162F; cursor: pointer; text-align: left; ' + (on ? 'background: #FFF4D1; border: 2px solid #FFC93C;' : 'background: #FFFFFF; border: 2px solid #E3E7F0;') }; });
 const me = 'Ana Santos';
-const usage = [['Dec 1', me, 'Generated 50-item Science mock exam', 'DOST-SEI Intensive', 60], ['Nov 30', 'Admin', 'Summarized PDF reviewer', 'UPCAT Full Review', 10], ['Nov 29', me, 'Generated lesson outline', 'UPCAT Math', 5], ['Nov 28', 'Paolo Cruz', 'Drafted AI explanation', 'Civil Service Pro', 2], ['Nov 27', 'Admin', 'Generated 50-item LET mock exam', 'Civil Service Pro', 60]]
+const usage = [['Dec 1', me, 'Generated 50-item LET Professional Education mock exam', 'DOST-SEI Intensive', 60], ['Nov 30', 'Admin', 'Summarized PDF reviewer', 'UPCAT Full Review', 10], ['Nov 29', me, 'Generated lesson outline', 'UPCAT Math', 5], ['Nov 28', 'Paolo Cruz', 'Drafted AI explanation', 'Civil Service Pro', 2], ['Nov 27', 'Admin', 'Generated 50-item LET mock exam', 'Civil Service Pro', 60]]
 .filter(u => isEdu || u[1] === me).map(([d, who, a, c, n]) => ({ d, who, a, c, n }));
 return { role, isEdu, packs, usage, reload: this.state.reload, toggleReload: () => this.setState({ reload: !this.state.reload }),
 selName: P[this.state.pack][0], selPrice: P[this.state.pack][2],
