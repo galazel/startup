@@ -59,9 +59,17 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <p style="margin: 0; font-size: 14px">Instructors: Ma’am Bituin Santos, Sir Migs Reyes, Ma’am Ria Cruz</p>
 </div>
 <div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 20px">Inside the programs</h2><span style="display: flex; gap: 6px; align-items: center"><span style="padding: 3px 9px; border-radius: 999px; background: #ECEDFF; color: #3B3FD8; font-size: 12px; font-weight: 800">{{ shotCount }}</span><button type="button" onClick="{{ shotPrev }}" aria-label="Previous" style="width: 34px; height: 34px; border-radius: 10px; border: 1px solid #E3E7F0; background: #FFFFFF; cursor: pointer">←</button><button type="button" onClick="{{ shotNext }}" aria-label="Next" style="width: 34px; height: 34px; border-radius: 10px; border: 1px solid #E3E7F0; background: #FFFFFF; cursor: pointer">→</button></span></div>
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px"><sc-for list="{{ shots }}" as="sh" hint-placeholder-count="2"><div style="height: 170px; border-radius: 16px; background: {{ sh.bg }}; display: flex; flex-direction: column; justify-content: flex-end; padding: 14px; box-sizing: border-box"><span style="font-weight: 800">{{ sh.t }}</span><span style="font-size: 12px; color: #4A5270">{{ sh.d }}</span></div></sc-for></div>
-<span style="font-size: 12px; color: #5A6280">[SCREENSHOTS OF THE CENTER’S LESSONS, MOCK EXAMS AND LIVE CLASSES]</span>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap"><h2 style="margin: 0; font-size: 20px">Showcase</h2><span style="padding: 3px 10px; border-radius: 999px; background: #ECEDFF; color: #3B3FD8; font-size: 12px; font-weight: 800">{{ showCount }} photos</span></div>
+<div role="tablist" aria-label="Showcase categories" style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{ showCats }}" as="c" hint-placeholder-count="5"><button type="button" role="tab" aria-selected="{{ c.on }}" onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }} · {{ c.count }}</button></sc-for></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px">
+<sc-for list="{{ showItems }}" as="ph" hint-placeholder-count="6">
+<button type="button" onClick="{{ ph.open }}" aria-label="{{ ph.aria }}" style="all: unset; cursor: zoom-in; border-radius: 18px; overflow: hidden; border: 1px solid #E3E7F0; background: #FFFFFF; display: flex; flex-direction: column">
+<div style="height: 150px; background: {{ ph.bg }}; position: relative; display: flex; align-items: center; justify-content: center"><span style="font-size: 44px">{{ ph.icon }}</span><span style="position: absolute; left: 10px; top: 10px; padding: 3px 9px; border-radius: 999px; background: #FFFFFF; font-size: 10px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: {{ ph.ink }}">{{ ph.cat }}</span><span style="position: absolute; right: 10px; bottom: 8px; font-size: 10px; color: #5A6280">[PHOTO]</span></div>
+<div style="padding: 12px 14px; display: flex; flex-direction: column; gap: 3px"><b style="font-size: 14px">{{ ph.t }}</b><span style="font-size: 12px; color: #4A5270">{{ ph.d }}</span></div>
+</button>
+</sc-for>
+</div>
+<span style="font-size: 12px; color: #5A6280">Photos are uploaded by the center and checked by Rebyu before they appear. Results shown are the center’s past learners, not a promise of yours.</span>
 </div>
 </sc-if>
 <sc-if value="{{ showReviews }}" hint-placeholder-val="{{ false }}">
@@ -110,6 +118,18 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </aside>
 </div>
 </main>
+<sc-if value="{{ photoOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0 0 auto 0; min-height: 100%; background: rgba(16,22,47,0.85); z-index: 11; display: flex; justify-content: center; align-items: flex-start; padding-top: 90px">
+<div role="dialog" aria-label="{{ photo.t }}" style="width: 760px; max-width: calc(100% - 40px); background: #FFFFFF; border-radius: 24px; overflow: hidden">
+<div style="height: 420px; background: {{ photo.bg }}; display: flex; align-items: center; justify-content: center; position: relative"><span style="font-size: 96px">{{ photo.icon }}</span><span style="position: absolute; right: 14px; bottom: 12px; font-size: 12px; color: #5A6280">[FULL-SIZE PHOTO]</span>
+<button type="button" onClick="{{ photoPrev }}" aria-label="Previous photo" style="position: absolute; left: 14px; top: 50%; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #FFFFFF; font-size: 18px; cursor: pointer">←</button>
+<button type="button" onClick="{{ photoNext }}" aria-label="Next photo" style="position: absolute; right: 14px; top: 50%; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #FFFFFF; font-size: 18px; cursor: pointer">→</button>
+<button type="button" onClick="{{ closePhoto }}" aria-label="Close" style="position: absolute; right: 14px; top: 14px; width: 40px; height: 40px; border-radius: 12px; border: 0; background: #FFFFFF; cursor: pointer">✕</button></div>
+<div style="padding: 18px 22px; display: flex; justify-content: space-between; gap: 12px; align-items: flex-start"><div><span style="font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: {{ photo.ink }}">{{ photo.cat }}</span><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">{{ photo.t }}</div><div style="font-size: 14px; color: #4A5270">{{ photo.d }}</div></div><span style="font-size: 13px; color: #5A6280; white-space: nowrap">{{ photoPos }}</span></div>
+</div>
+</div>
+</sc-if>
+
 <sc-if value="{{ rateOpen }}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0 0 auto 0; min-height: 100%; background: rgba(16,22,47,0.45); z-index: 10; display: flex; justify-content: center; align-items: flex-start; padding-top: 160px">
 <div role="dialog" aria-label="Rate Bituin Review Hub" style="width: 480px; background: #FFFFFF; border-radius: 24px; padding: 26px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 30px 80px rgba(16,22,47,0.3)">
@@ -127,13 +147,34 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { tab: 'Programs', rateOpen: false, stars: 0, myStars: 0, review: '', rec: false, saved: false, copied: false, shot: 0, draft: '', helpful: {}, posted: [] }; }
+constructor(props) { super(props); this.state = { tab: 'Programs', rateOpen: false, stars: 0, myStars: 0, review: '', rec: false, saved: false, copied: false, shot: 0, showCat: 'all', photo: null, draft: '', helpful: {}, posted: [] }; }
 renderVals() {
 const tab = this.state.tab, rs = this.state;
+const SHOW_CATS = [['all', 'All'], ['top', 'Topnotchers'], ['ach', 'Achievements'], ['class', 'Classes & events'], ['place', 'Facilities']];
+const CAT_META = { top: ['Topnotcher', '#B07800', '#FFF4D1'], ach: ['Achievement', '#0F6B5A', '#DDF5EF'], class: ['Class & event', '#3B3FD8', '#ECEDFF'], place: ['Facility', '#B4480C', '#FFEDDF'] };
+const SHOWCASE = [
+{ c: 'top', icon: '🏆', t: 'Bea Ramos · UPCAT 2026', d: 'Qualified for UP Diliman, BS Biology. UPCAT Full Review batch 2.' },
+{ c: 'top', icon: '🥇', t: 'Carlo Mendoza · DOST-SEI 2026', d: 'DOST-SEI merit scholar. DOST-SEI Science Intensive.' },
+{ c: 'top', icon: '🎓', t: 'Batch 2 qualifiers', d: '37 of 52 learners passed their target college exam.' },
+{ c: 'ach', icon: '📜', t: 'Rebyu verified center', d: 'Identity and business documents checked, 2026.' },
+{ c: 'ach', icon: '⭐', t: 'Top-rated in Quezon City', d: 'Highest learner rating among QC review centers, Nov 2026.' },
+{ c: 'class', icon: '📝', t: 'Saturday mock exam day', d: 'Full UPCAT simulation in real exam conditions.' },
+{ c: 'class', icon: '🎉', t: 'Batch 3 orientation', d: 'Welcome day with parents and instructors, Jan 2026.' },
+{ c: 'place', icon: '🏫', t: 'Quezon City study hall', d: 'Air-conditioned room for 40, open 8 AM – 8 PM.' }
+];
 const tabs = ['Programs', 'About', 'Reviews', 'Videos'].map(label => ({ label, sel: label === tab ? 'true' : 'false', pick: () => this.setState({ tab: label }),
 style: 'padding: 14px 18px; border: 0; background: transparent; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; ' + (label === tab ? 'color: #3B3FD8; box-shadow: inset 0 -3px 0 #3B3FD8;' : 'color: #4A5270;') }));
 return {
 tabs, showPrograms: tab === 'Programs', showAbout: tab === 'About', showVideos: tab === 'Videos',
+showCats: SHOW_CATS.map(([id, label]) => { const on = rs.showCat === id; return { label, count: id === 'all' ? SHOWCASE.length : SHOWCASE.filter(x => x.c === id).length, on: on ? 'true' : 'false', pick: () => this.setState({ showCat: id }),
+style: 'padding: 7px 12px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; ' + (on ? 'background: #3B3FD8; color: #FFFFFF; border: 1px solid #3B3FD8;' : 'background: #FFFFFF; color: #10162F; border: 1px solid #E3E7F0;') }; }),
+showItems: SHOWCASE.filter(x => rs.showCat === 'all' || x.c === rs.showCat).map(x => ({ ...x, cat: CAT_META[x.c][0], ink: CAT_META[x.c][1], bg: CAT_META[x.c][2], aria: 'Open photo: ' + x.t, open: () => this.setState({ photo: SHOWCASE.indexOf(x) }) })),
+showCount: SHOWCASE.length,
+photoOpen: rs.photo !== null, photo: rs.photo !== null ? { ...SHOWCASE[rs.photo], cat: CAT_META[SHOWCASE[rs.photo].c][0], ink: CAT_META[SHOWCASE[rs.photo].c][1], bg: CAT_META[SHOWCASE[rs.photo].c][2] } : { t: '', d: '', icon: '', cat: '', ink: '', bg: '' },
+photoPos: rs.photo !== null ? (rs.photo + 1) + ' of ' + SHOWCASE.length : '',
+photoPrev: () => this.setState({ photo: (this.state.photo + SHOWCASE.length - 1) % SHOWCASE.length }),
+photoNext: () => this.setState({ photo: (this.state.photo + 1) % SHOWCASE.length }),
+closePhoto: () => this.setState({ photo: null }),
 showReviews: tab === 'Reviews', goReviews: () => this.setState({ tab: 'Reviews' }),
 examChips: ['UPCAT', 'DOST-SEI', 'ACET'],
 reviewCount: 312 + rs.posted.length,

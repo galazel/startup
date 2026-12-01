@@ -41,18 +41,53 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </sc-for>
 <span style="font-size: 13px; color: #4A5270">Only admins can withdraw funds. Instructors use shared AI credits only if you allow it.</span>
 </section>
+<section style="flex: 1 1 100%; min-width: 0; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap"><div><h2 style="margin: 0; font-size: 18px">Showcase</h2><p style="margin: 4px 0 0; font-size: 14px; color: #4A5270">Photos on your public page: topnotchers, achievements, classes and your facilities. Rebyu checks each one before it appears.</p></div><a href="EducatorProfile.dc.html" style="font-size: 14px; font-weight: 700">View public page →</a></div>
+<div style="display: grid; grid-template-columns: minmax(260px, 1fr) 2fr; gap: 16px; align-items: start">
+<div style="border: 1.5px dashed #C4CAD9; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<b>Add a photo</b>
+<button type="button" style="height: 110px; border-radius: 12px; border: 1px dashed #B9BEF5; background: #ECEDFF; font: inherit; font-weight: 700; color: #3B3FD8; cursor: pointer">⇪ Drop a photo or browse<br><span style="font-size: 12px; font-weight: 500; color: #4A5270">JPG, PNG or WebP · up to 5 MB</span></button>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Category<select value="{{ upCat }}" onChange="{{ onUpCat }}" style="height: 42px; border-radius: 10px; border: 1.5px solid #C4CAD9; padding: 0 8px; font: inherit; font-weight: 600; background: #FFFFFF"><option value="top">Topnotcher</option><option value="ach">Achievement</option><option value="class">Class &amp; event</option><option value="place">Facility</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Title<input type="text" value="{{ upTitle }}" onChange="{{ onUpTitle }}" placeholder="e.g. Bea Ramos · UPCAT 2026" style="height: 42px; border-radius: 10px; border: 1.5px solid #C4CAD9; padding: 0 10px; font: inherit"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Caption<textarea rows="2" value="{{ upCaption }}" onChange="{{ onUpCaption }}" placeholder="e.g. Qualified for UP Diliman, BS Biology" style="border-radius: 10px; border: 1.5px solid #C4CAD9; padding: 8px 10px; font: inherit; resize: vertical"></textarea></label>
+<sc-if value="{{ isTop }}" hint-placeholder-val="{{ true }}"><label style="display: flex; gap: 8px; align-items: flex-start; font-size: 13px; cursor: pointer"><input type="checkbox" checked="{{ consent }}" onChange="{{ toggleConsent }}" style="width: 18px; height: 18px; accent-color: #3B3FD8; margin-top: 1px">The learner (or a parent, if under 18) agreed to have their name, photo and result shown.</label></sc-if>
+<button type="button" onClick="{{ addPhoto }}" disabled="{{ cantAdd }}" style="{{ addStyle }}">Submit for review</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px">
+<sc-for list="{{ photos }}" as="ph" hint-placeholder-count="6">
+<div style="border: 1px solid #E3E7F0; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column">
+<div style="height: 96px; background: {{ ph.bg }}; display: flex; align-items: center; justify-content: center; position: relative; font-size: 30px">{{ ph.icon }}<span style="{{ ph.statusStyle }}">{{ ph.status }}</span></div>
+<div style="padding: 10px; display: flex; flex-direction: column; gap: 2px"><b style="font-size: 13px">{{ ph.t }}</b><span style="font-size: 11px; color: #4A5270">{{ ph.cat }}</span><button type="button" onClick="{{ ph.remove }}" style="align-self: flex-start; margin-top: 4px; border: 0; background: transparent; padding: 0; font: inherit; font-size: 12px; font-weight: 700; color: #B4480C; cursor: pointer">Remove</button></div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
 </main>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { p: { '1-0': true, '1-1': true, '1-2': false, '2-0': true, '2-1': false, '2-2': false } }; }
+constructor(props) { super(props); this.state = { p: { '1-0': true, '1-1': true, '1-2': false, '2-0': true, '2-1': false, '2-2': false }, upCat: 'top', upTitle: '', upCaption: '', consent: false, added: [], gone: {} }; }
 renderVals() {
 const L = ['Edit courses', 'See students', 'Use shared AI credits', 'Withdraw funds'];
 const T = [['Admin (you)', 'Owner', 'All programs', '#FFC93C', 'AD'], ['Ana Santos', 'Instructor', 'UPCAT Math, DOST-SEI Science', '#7FD8C4', 'AS'], ['Paolo Cruz', 'Instructor', 'Civil Service Pro', '#8E91FF', 'PC']];
 const team = T.map(([name, role, courses, bg, ini], i) => ({ name, role, courses, bg, ini,
 perms: L.map((label, k) => { const key = i + '-' + k; const admin = i === 0; return { label, locked: admin || k === 3, on: admin ? true : (k === 3 ? false : !!this.state.p[key]), toggle: () => this.setState({ p: { ...this.state.p, [key]: !this.state.p[key] } }) }; }) }));
-return { team };
+const META = { top: ['Topnotcher', '#FFF4D1', '🏆'], ach: ['Achievement', '#DDF5EF', '⭐'], class: ['Class & event', '#ECEDFF', '📝'], place: ['Facility', '#FFEDDF', '🏫'] };
+const base = [['top', 'Bea Ramos · UPCAT 2026', 'Live'], ['top', 'Carlo Mendoza · DOST-SEI 2026', 'Live'], ['ach', 'Rebyu verified center', 'Live'], ['class', 'Saturday mock exam day', 'Live'], ['place', 'Quezon City study hall', 'Live']];
+const all = this.state.added.map(x => [x.c, x.t, 'In review']).concat(base);
+const photos = all.map(([c, t, status], i) => ({ c, t, status, i })).filter(x => !this.state.gone[x.t]).map(x => ({ t: x.t, cat: META[x.c][0], bg: META[x.c][1], icon: META[x.c][2], status: x.status,
+statusStyle: 'position: absolute; left: 8px; top: 8px; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 800; ' + (x.status === 'Live' ? 'background: #DDF5EF; color: #0F6B5A;' : 'background: #FFF4D1; color: #6B4A00;'),
+remove: () => this.setState({ gone: { ...this.state.gone, [x.t]: true } }) }));
+const st = this.state;
+const cantAdd = !st.upTitle.trim() || (st.upCat === 'top' && !st.consent);
+const showcaseVals = { photos, upCat: st.upCat, onUpCat: e => this.setState({ upCat: e.target.value }),
+upTitle: st.upTitle, onUpTitle: e => this.setState({ upTitle: e.target.value }), upCaption: st.upCaption, onUpCaption: e => this.setState({ upCaption: e.target.value }),
+isTop: st.upCat === 'top', consent: st.consent, toggleConsent: () => this.setState({ consent: !this.state.consent }),
+cantAdd, addStyle: 'padding: 12px; border-radius: 12px; border: 0; font: inherit; font-weight: 700; ' + (cantAdd ? 'background: #E3E7F0; color: #5A6280;' : 'background: #3B3FD8; color: #FFFFFF; cursor: pointer;'),
+addPhoto: () => { if (!cantAdd) this.setState({ added: [{ c: this.state.upCat, t: this.state.upTitle.trim() }, ...this.state.added], upTitle: '', upCaption: '', consent: false }); } };
+return { ...showcaseVals, team };
 }
 }
 </script>
