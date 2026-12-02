@@ -110,11 +110,14 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </sc-for>
 </div>
+<sc-if value="{{ aiOn }}" hint-placeholder-val="{{ true }}">
 <div style="padding: 12px 18px; border-top: 1px solid #EEF0F5; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{ prompts }}" as="p" hint-placeholder-count="3"><button type="button" onClick="{{ p.ask }}" style="padding: 7px 10px; border-radius: 999px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer">{{ p.t }}</button></sc-for></div>
 <div style="display: flex; gap: 8px"><input type="text" value="{{ draft }}" onChange="{{ onDraft }}" placeholder="Ask about this lesson…" style="flex: 1; height: 44px; border-radius: 12px; border: 1px solid #E3E7F0; padding: 0 12px; font: inherit; font-size: 14px"><button type="button" onClick="{{ send }}" style="height: 44px; padding: 0 14px; border-radius: 12px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Send</button></div>
 <span style="font-size: 11px; color: #5A6280">2 credits per question · AI answers can be wrong; check the lesson.</span>
 </div>
+</sc-if>
+<sc-if value="{{ aiLocked }}" hint-placeholder-val="{{ false }}"><div style="padding: 16px 18px; border-top: 1px solid #EEF0F5; display: flex; flex-direction: column; gap: 8px; background: #FFF8E1"><b style="font-size: 14px">🔒 The AI Tutor needs AI credits</b><span style="font-size: 13px; color: #4A5270">You can still read the lesson and take its quiz. Buy a Plus or Pro plan to ask the tutor.</span><a href="AIUsage.dc.html?plans=1" style="align-self: flex-start; padding: 9px 14px; border-radius: 10px; background: #3B3FD8; color: #FFFFFF; font-size: 13px; font-weight: 700; text-decoration: none">See plans · from ₱59 a week</a></div></sc-if>
 </aside>
 </sc-if>
 </div>
@@ -124,7 +127,8 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { tutor: true, pick: null, done: false, draft: '', msgs: [
+let c0 = 146; try { const cq = new URLSearchParams(location.search).get('credits'); if (cq !== null) c0 = Number(cq) || 0; } catch (e) {}
+this.state = { credits: c0, tutor: true, pick: null, done: false, draft: '', msgs: [
 { me: true, text: 'Why is the inscribed angle half the central angle?' },
 { me: false, text: 'Draw the diameter through C. It splits the figure into two isosceles triangles, and each outside angle is twice its base angle — so the angle at C is half the angle at O. Your mastery here is 38%, so let’s practise:', widget: true }
 ] };
@@ -154,7 +158,7 @@ const correct = st.pick === 0;
 const messages = st.msgs.map(m => ({ text: m.text, widget: !!m.widget,
 wrap: 'display: flex; flex-direction: column; gap: 8px; ' + (m.me ? 'align-items: flex-end;' : 'align-items: stretch;'),
 bubble: 'font-size: 14px; line-height: 1.55; ' + (m.me ? 'background: #3B3FD8; color: #FFFFFF; padding: 10px 14px; border-radius: 16px 16px 4px 16px; max-width: 85%;' : 'color: #10162F;') }));
-return { outline, choices, messages, tutorOpen: st.tutor,
+return { aiOn: st.credits > 0, aiLocked: st.credits <= 0, outline, choices, messages, tutorOpen: st.tutor,
 tutorBtn: st.tutor ? 'Hide AI Tutor' : 'Open AI Tutor', tutorBtnBg: st.tutor ? '#ECEDFF' : '#3B3FD8', tutorBtnInk: st.tutor ? '#3B3FD8' : '#FFFFFF',
 toggleTutor: () => this.setState({ tutor: !this.state.tutor }),
 answered: st.pick !== null,
