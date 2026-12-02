@@ -48,22 +48,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 
 </section>
 
-<section style="display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 700">{{ recentTitle }}</h2><a href="Library.dc.html" style="font-size: 14px; font-weight: 700">My uploads &amp; more in Library</a></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px">
-<sc-for list="{{ recent }}" as="r" hint-placeholder-count="6">
-<a href="{{ r.href }}" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #10162F">
-<div style="aspect-ratio: 4 / 3; border-radius: 18px; background: {{ r.bg }}; border: 1px solid #E3E7F0; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden">
-<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800; padding: 0 16px; text-align: center; line-height: 1.15">{{ r.thumb }}</span>
-<span style="position: absolute; left: 10px; top: 10px; font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 8px; background: #FFFFFF">{{ r.kind }}</span>
-</div>
-<span style="font-weight: 700; font-size: 14px">{{ r.t }}</span>
-<span style="font-size: 12px; color: #4A5270">{{ r.meta }}</span>
-<span style="align-self: flex-start; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: {{ r.wsSoft }}; color: {{ r.wsColor }}">📁 {{ r.ws }}</span>
-</a>
-</sc-for>
-</div>
-</section>
+
 
 
 
