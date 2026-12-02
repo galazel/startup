@@ -22,7 +22,7 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 <sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap">
 <div><h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px">My assigned courses</h1><p style="margin: 6px 0 0; color: #4A5270">{{ courseCount }} programs from Bituin Review Hub. Open one to teach, build assessments and see results.</p></div>
-<div style="display: flex; gap: 8px"><a href="InstPermissions.dc.html" style="padding: 11px 16px; border-radius: 12px; border: 1.5px solid #C4CAD9; background: #FFFFFF; color: #10162F; font-weight: 700; text-decoration: none">🛡 My permissions</a><a href="QuestionBank.dc.html" style="padding: 11px 16px; border-radius: 12px; border: 1.5px solid #C4CAD9; background: #FFFFFF; color: #10162F; font-weight: 700; text-decoration: none">❓ Question bank</a></div>
+
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px">
 <sc-for list="{{ courses }}" as="c" hint-placeholder-count="2">
@@ -50,39 +50,41 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 </div>
 </sc-if>
 
-<!-- COURSE VIEW header -->
+<!-- COURSE VIEW: like the capstone admin certification page -->
 <sc-if value="{{ isCourse }}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap">
-<div><button type="button" onClick="{{ backToList }}" style="border: 0; background: transparent; padding: 0; font: inherit; font-size: 14px; font-weight: 700; color: #0F6B5A; cursor: pointer">‹ All assigned courses</button>
-<h1 style="margin: 4px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 32px">{{ curName }}</h1>
-<p style="margin: 4px 0 0; color: #4A5270; font-size: 14px">{{ curSection }} · {{ curStudents }} students · access: {{ curScope }} · <a href="InstPermissions.dc.html" style="color: #0F6B5A; font-weight: 700">My permissions</a></p></div>
-<a href="QuestionBank.dc.html" style="padding: 11px 16px; border-radius: 12px; border: 1.5px solid #C4CAD9; background: #FFFFFF; color: #10162F; font-weight: 700; text-decoration: none">❓ Question bank</a>
+<section style="background: #0F6B5A; color: #FFFFFF; border-radius: 26px; padding: 26px 30px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: flex-end; position: relative; overflow: hidden">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 720px; flex: 1 1 380px">
+<button type="button" onClick="{{ backToList }}" style="align-self: flex-start; border: 0; background: transparent; padding: 0; font: inherit; font-size: 13px; font-weight: 700; color: #BFEDE2; cursor: pointer">‹ All assigned courses</button>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><span style="padding: 5px 12px; border-radius: 999px; background: #FFFFFF; color: #0F6B5A; font-size: 12px; font-weight: 800">{{ curSection }}</span><span style="font-size: 13px; color: #DDF5EF">{{ majorCount }} categories · {{ middleCount }} modules · {{ lessonCount }} lessons</span></div>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1.05">{{ curName }}</h1>
+<p style="margin: 0; font-size: 15px; color: #DDF5EF; line-height: 1.55">{{ curDesc }}</p>
+<span style="font-size: 12px; color: #BFEDE2">{{ curStudents }} students · your access: {{ curScope }}</span>
 </div>
+<div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-end; margin-left: auto">
+<div style="display: flex; flex-direction: column; gap: 8px"><a href="QuestionBank.dc.html" title="Question bank" aria-label="Question bank" style="{{ heroIcon }}">❓</a><button type="button" onClick="{{ goCurr }}" title="Curriculum" aria-label="Curriculum" style="{{ heroIcon }} border: 0; cursor: pointer">☰</button><button type="button" onClick="{{ goResults }}" title="Results" aria-label="Results" style="{{ heroIcon }} border: 0; cursor: pointer">📊</button></div>
+<button type="button" onClick="{{ goAsmt }}" style="display: flex; gap: 8px; align-items: center; padding: 12px 20px; border-radius: 14px; border: 0; background: #FFFFFF; color: #0F6B5A; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer">📋 Assessments<sc-if value="{{ dueBadge }}" hint-placeholder-val="{{ true }}"><span style="padding: 2px 8px; border-radius: 999px; background: #FFEDDF; color: #B4480C; font-size: 11px">{{ dueBadge }}</span></sc-if></button>
+</div>
+</section>
+<sc-if value="{{ notCurr }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ goCurr }}" style="align-self: flex-start; border: 0; background: transparent; padding: 0; font: inherit; font-size: 14px; font-weight: 700; color: #0F6B5A; cursor: pointer">‹ Back to curriculum</button></sc-if>
 <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
-<div style="flex: 3 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="flex: 1 1 100%; min-width: 0; max-width: 1100px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; gap: 14px">
 
-<!-- Tabs -->
-<nav aria-label="Course workspace" style="display: flex; gap: 4px; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 14px; padding: 5px"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3"><button type="button" onClick="{{ t.go }}" aria-current="{{ t.cur }}" style="{{ t.style }}">{{ t.label }}<sc-if value="{{ t.badge }}" hint-placeholder-val="{{ false }}"> <span style="padding: 1px 7px; border-radius: 999px; background: #FFEDDF; color: #B4480C; font-size: 11px">{{ t.badge }}</span></sc-if></button></sc-for></nav>
 
 <!-- ===== CURRICULUM ===== -->
 <sc-if value="{{ isCurr }}" hint-placeholder-val="{{ true }}">
-<section style="{{ card }}">
-<div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
-<label style="flex: 1; min-width: 200px; display: flex; gap: 8px; align-items: center; height: 40px; border: 1px solid #E3E7F0; border-radius: 10px; padding: 0 10px"><span aria-hidden="true">🔍</span><input type="search" value="{{ q }}" onChange="{{ onQ }}" placeholder="Search lessons" style="border: 0; outline: 0; font: inherit; flex: 1"></label>
-<div style="display: flex; gap: 4px; background: #F5F7FB; border-radius: 10px; padding: 3px"><sc-for list="{{ filters }}" as="f" hint-placeholder-count="3"><button type="button" onClick="{{ f.pick }}" style="{{ f.style }}">{{ f.label }}</button></sc-for></div>
-</div>
+<section style="display: flex; flex-direction: column; gap: 22px">
 <span style="font-size: 13px; color: #4A5270">{{ scopeNote }}</span>
 <sc-for list="{{ majors }}" as="mj" hint-placeholder-count="2">
 <div style="display: flex; flex-direction: column; gap: 10px; {{ mj.dim }}">
 <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
-<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; font-weight: 800"><span style="color: #0F6B5A; margin-right: 8px">Major Category {{ mj.n }}:</span><span>{{ mj.title }}</span></h3>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800"><span style="color: #0F6B5A; margin-right: 8px">Major Category {{ mj.n }}:</span><span>{{ mj.title }}</span></h3>
 <sc-if value="{{ mj.locked }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; color: #5A6280; padding: 2px 8px; border-radius: 999px; background: #F0F2F7">🔒 view only</span></sc-if>
 <span style="margin-left: auto; font-size: 12px; color: #4A5270">{{ mj.done }}/{{ mj.total }} quizzes built</span>
 </div>
 <sc-for list="{{ mj.middles }}" as="md" hint-placeholder-count="2">
-<div style="border: 1px solid #E3E7F0; border-radius: 16px; overflow: hidden; background: #FFFFFF">
-<button type="button" onClick="{{ md.toggle }}" aria-expanded="{{ md.expanded }}" style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 0; background: transparent; font: inherit; color: #10162F; cursor: pointer; text-align: left">
-<div style="flex: 1"><div style="font-weight: 800">{{ md.title }}</div><div style="font-size: 12px; color: #4A5270">Middle Category · {{ md.countLabel }} · exam {{ md.examLabel }}</div></div>
+<div style="border: 1px solid #E3E7F0; border-radius: 20px; overflow: hidden; background: #FFFFFF; box-shadow: 0 2px 6px rgba(16,22,47,0.04)">
+<button type="button" onClick="{{ md.toggle }}" aria-expanded="{{ md.expanded }}" style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 20px 22px; border: 0; background: transparent; font: inherit; color: #10162F; cursor: pointer; text-align: left">
+<div style="flex: 1"><div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 18px">{{ md.title }}</div><div style="font-size: 13px; color: #4A5270">Middle Category · {{ md.countLabel }} · exam {{ md.examLabel }}</div></div>
 <span style="{{ md.chevron }}">{{ md.caret }}</span>
 </button>
 <sc-if value="{{ md.open }}" hint-placeholder-val="{{ false }}">
@@ -158,18 +160,6 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 </sc-if>
 </div>
 
-<!-- Side: to-do + section -->
-<aside style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<section style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
-<b>Your to-do</b>
-<sc-for list="{{ todo }}" as="t" hint-placeholder-count="4"><a href="{{ t.href }}" style="display: flex; gap: 10px; align-items: flex-start; padding: 10px; border-radius: 12px; background: {{ t.bg }}; text-decoration: none; color: #10162F; font-size: 13px"><span>{{ t.icon }}</span><span style="flex: 1"><b>{{ t.t }}</b><br><span style="color: #4A5270">{{ t.d }}</span></span></a></sc-for>
-</section>
-<section style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
-<b>Section</b>
-<sc-for list="{{ facts }}" as="f" hint-placeholder-count="4"><div style="display: flex; justify-content: space-between; gap: 10px; font-size: 14px"><span style="color: #4A5270">{{ f.k }}</span><b style="text-align: right">{{ f.v }}</b></div></sc-for>
-<a href="InstSchedule.dc.html" style="margin-top: 4px; font-size: 13px; font-weight: 700">Live classes →</a>
-</section>
-</aside>
 </div>
 </sc-if>
 </main>
@@ -205,6 +195,8 @@ const TREE = [
 ];
 const builtKey = (k) => !!st.built[k];
 const cur = COURSES[st.c];
+const DESC = ['Full review for the Licensure Examination for Teachers: General Education, Professional Education and your specialization, with weekly mock board exams and live Q&A.', 'Eight weeks of focused review for the Mathematics major of the LET, from algebra to statistics, with Saturday mock exams.'];
+
 const q = st.q.trim().toLowerCase();
 const required = [];
 let reqTotal = 0, reqBuilt = 0;
@@ -254,7 +246,7 @@ const ed = st.editing || (firstMissing ? { title: firstMissing.t + (firstMissing
 const choices = ['π', '2π', '6π', '12π'].map((t, i) => { const on = i === st.ans; return { t, l: 'ABCD'[i], on, pick: () => this.setState({ ans: i }),
 style: 'display: flex; gap: 8px; align-items: center; padding: 9px 11px; border-radius: 10px; cursor: pointer; font-size: 14px; ' + (on ? 'background: #DDF5EF; border: 1.5px solid #0F6B5A;' : 'background: #FFFFFF; border: 1.5px solid #E3E7F0;') }; });
 return {
-isList: st.view !== 'course', isCourse: st.view === 'course', backToList: () => this.setState({ view: 'list' }), courseCount: COURSES.length, curName: cur.name, curSection: cur.section, curStudents: cur.students, curScope: cur.scope,
+isList: st.view !== 'course', isCourse: st.view === 'course', curDesc: DESC[st.c], notCurr: st.tab !== 'curr', goCurr: () => this.setState({ tab: 'curr' }), goAsmt: () => this.setState({ tab: 'asmt' }), goResults: () => this.setState({ tab: 'results' }), dueBadge: missing ? missing + ' due' : '', majorCount: majors.length, middleCount: majors.reduce((a, m) => a + m.middles.length, 0), lessonCount: majors.reduce((a, m) => a + m.middles.reduce((b, md) => b + md.lessons.length, 0), 0), heroIcon: 'width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,0.15); color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 18px;', backToList: () => this.setState({ view: 'list' }), courseCount: COURSES.length, curName: cur.name, curSection: cur.section, curStudents: cur.students, curScope: cur.scope,
 courses, tabs, filters, majors, required: reqList, reqTotal, reqBuilt,
 isCurr: st.tab === 'curr', isAsmt: st.tab === 'asmt', isResults: st.tab === 'results',
 allowed: ['View', 'Add lessons', 'Edit lessons', 'Question bank', 'Build assessments', 'See students'], lockedLine: 'Delete lessons, publish changes and pricing are admin-only',
