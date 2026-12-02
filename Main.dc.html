@@ -58,49 +58,36 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </section>
 
-<!-- ===== ABOUT ===== -->
-<section id="about" style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; justify-content: space-between">
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px"><span style="font-size: 13px; font-weight: 800; letter-spacing: 0.1em; color: #3B3FD8">ABOUT REBYU</span><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 52px; line-height: 1.04; letter-spacing: -0.01em">One Place for Exam Review in the Philippines.</h2></div>
-<a href="About.dc.html" style="padding: 15px 24px; border-radius: 14px; background: #10162F; color: #FFFFFF; font-weight: 700; text-decoration: none">Meet the Team</a>
+<!-- ===== ABOUT (short preview; full story, mission and vision live on About Us) ===== -->
+<section id="about" style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 13px; font-weight: 800; letter-spacing: 0.1em; color: #3B3FD8">ABOUT REBYU</span>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 48px; line-height: 1.05; letter-spacing: -0.01em">One Place for Exam Review in the Philippines.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #4A5270">Reviewers, videos, practice questions and review programs are usually spread across different places. Rebyu brings them together for learners, review centers and their instructors.</p>
+<a href="About.dc.html" style="align-self: flex-start; padding: 15px 24px; border-radius: 14px; background: #10162F; color: #FFFFFF; font-weight: 700; text-decoration: none">Meet the Team</a>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
-<div style="flex: 2 1 480px; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 28px; padding: 36px; display: flex; flex-direction: column; gap: 16px">
-<p style="margin: 0; font-size: 19px; line-height: 1.7; color: #10162F">Rebyu is an AI-powered, adaptive exam preparation and review center platform. It helps Filipino learners study smarter and lets review centers deliver, manage and improve their programs in one place.</p>
-<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #4A5270">Reviewers, videos, practice questions and review programs are usually spread across different places. Rebyu brings them together, so learners spend less time searching and more time studying.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px"><sc-for list="{{ aboutStats }}" as="s" hint-placeholder-count="3"><div style="flex: 1 1 140px; background: #F5F7FB; border-radius: 18px; padding: 16px"><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800; color: #3B3FD8">{{ s.v }}</div><div style="font-size: 13px; font-weight: 600; color: #4A5270">{{ s.l }}</div></div></sc-for></div>
-</div>
-<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 24px">
-<div style="background: #3B3FD8; color: #FFFFFF; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 10px; flex: 1"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #E4E5FF">OUR MISSION</span><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px">Make Exam Preparation Easier to Access.</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #E4E5FF">Help Filipino learners prepare with organized resources and useful tools, while giving educators better ways to share their knowledge.</p></div>
-<div style="background: #FFC93C; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 10px; flex: 1"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em">OUR VISION</span><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px">More Opportunities Through Education.</h3><p style="margin: 0; font-size: 15px; line-height: 1.6">A trusted learning community where Filipino students pursue their goals and educators reach more people.</p></div>
-</div>
-</div>
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 12px"><sc-for list="{{ aboutStats }}" as="s" hint-placeholder-count="3"><div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: 18px 20px; display: flex; gap: 14px; align-items: center"><span style="width: 12px; height: 44px; border-radius: 6px; background: {{ s.c }}; flex: none"></span><div><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 800">{{ s.v }}</div><div style="font-size: 14px; color: #4A5270">{{ s.l }}</div></div></div></sc-for></div>
 </section>
 
-<!-- ===== ROADMAP ===== -->
-<section id="roadmap" style="background: #10162F; color: #FFFFFF; position: relative; overflow: hidden">
-<svg width="100%" height="100%" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; inset: 0"><circle cx="1340" cy="90" r="180" fill="#3B3FD8" opacity="0.35"></circle><circle cx="60" cy="600" r="140" fill="#FFC93C" opacity="0.18"></circle></svg>
-<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px"><span style="font-size: 13px; font-weight: 800; letter-spacing: 0.1em; color: #FFC93C">ROADMAP</span><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 52px; line-height: 1.04">Where Rebyu Is Headed.</h2><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C9CEE0">We are building Rebyu in stages: first one complete learner journey and one working review center workflow, then the features that set us apart.</p></div>
-
-<div role="list" aria-label="Project progress" style="display: flex; flex-wrap: wrap; gap: 0; align-items: flex-start">
-<sc-for list="{{ journey }}" as="j" hint-placeholder-count="6"><div role="listitem" style="flex: 1 1 140px; display: flex; flex-direction: column; gap: 10px; min-width: 120px">
-<div style="display: flex; align-items: center"><span style="{{ j.dot }}">{{ j.mark }}</span><span style="{{ j.line }}"></span></div>
-<b style="font-size: 16px">{{ j.t }}</b><span style="{{ j.chip }}">{{ j.s }}</span>
-</div></sc-for>
+<section id="how" style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 12px"><span style="font-size: 13px; font-weight: 800; letter-spacing: 0.1em; color: #3B3FD8">HOW IT WORKS</span><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 52px">Three Ways to Get Started.</h2></div>
+<div role="tablist" aria-label="Role" style="display: flex; gap: 4px; background: #FFFFFF; border: 1px solid #E3E7F0; padding: 5px; border-radius: 16px">
+<sc-for list="{{ howTabs }}" as="t" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
 </div>
-
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px">
-<sc-for list="{{ phases }}" as="ph" hint-placeholder-count="3"><article style="{{ ph.card }}">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; font-weight: 800; line-height: 1; color: {{ ph.ink }}">{{ ph.n }}</span><span style="{{ ph.chip }}">{{ ph.status }}</span></div>
-<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">{{ ph.t }}</h3>
-<p style="margin: 0; font-size: 14px; color: {{ ph.sub }}">{{ ph.focus }}</p>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px"><sc-for list="{{ ph.items }}" as="it" hint-placeholder-count="4"><li style="display: flex; gap: 8px; font-size: 14px; line-height: 1.45"><span style="color: {{ ph.ink }}; font-weight: 800">✓</span>{{ it }}</li></sc-for></ul>
-</article></sc-for>
 </div>
-<p style="margin: 0; font-size: 13px; color: #8E95B3">Plans can change as we test with learners and partner review centers.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+<sc-for list="{{ howSteps }}" as="s" hint-placeholder-count="3">
+<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 14px; position: relative">
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 72px; font-weight: 800; line-height: 0.9; color: {{ s.c }}">{{ s.n }}</span>
+<h3 style="margin: 0; font-size: 22px">{{ s.t }}</h3>
+<p style="margin: 0; color: #4A5270; line-height: 1.55">{{ s.x }}</p>
 </div>
+</sc-for>
+</div>
+<a href="{{ howHref }}" style="align-self: flex-start; padding: 15px 24px; border-radius: 14px; background: #10162F; color: #FFFFFF; font-weight: 700; text-decoration: none">{{ howCta }}</a>
 </section>
+
 
 <section id="exams" style="background: #FFFFFF; border-top: 1px solid #E3E7F0; border-bottom: 1px solid #E3E7F0">
 <div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 28px">
@@ -222,26 +209,6 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </section>
 
-<section id="how" style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end; justify-content: space-between">
-<div style="display: flex; flex-direction: column; gap: 12px"><span style="font-size: 13px; font-weight: 800; letter-spacing: 0.1em; color: #3B3FD8">HOW IT WORKS</span><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 52px">Three Ways to Get Started.</h2></div>
-<div role="tablist" aria-label="Role" style="display: flex; gap: 4px; background: #FFFFFF; border: 1px solid #E3E7F0; padding: 5px; border-radius: 16px">
-<sc-for list="{{ howTabs }}" as="t" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
-</div>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
-<sc-for list="{{ howSteps }}" as="s" hint-placeholder-count="3">
-<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 14px; position: relative">
-<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 72px; font-weight: 800; line-height: 0.9; color: {{ s.c }}">{{ s.n }}</span>
-<h3 style="margin: 0; font-size: 22px">{{ s.t }}</h3>
-<p style="margin: 0; color: #4A5270; line-height: 1.55">{{ s.x }}</p>
-</div>
-</sc-for>
-</div>
-<a href="{{ howHref }}" style="align-self: flex-start; padding: 15px 24px; border-radius: 14px; background: #10162F; color: #FFFFFF; font-weight: 700; text-decoration: none">{{ howCta }}</a>
-</section>
-
-
 <section id="faq" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 96px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
 <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 14px"><span style="font-size: 13px; font-weight: 800; letter-spacing: 0.1em; color: #3B3FD8">FAQ</span><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 48px; line-height: 1.05">Questions? We’ve got answers.</h2><p style="margin: 0; color: #4A5270; font-size: 17px">Still curious? <a href="Contact.dc.html" style="font-weight: 700">Contact us</a>.</p></div>
 <div style="flex: 2 1 520px; display: flex; flex-direction: column; gap: 12px">
@@ -309,20 +276,7 @@ const howData = [
 ];
 const hd = howData[this.state.how];
 const howVals = {
-aboutStats: [{ v: 'Learners', l: 'Study plans, mock exams, a mistake bank and an AI tutor' }, { v: 'Educators', l: 'Review programs, videos and a question bank' }, { v: 'Instructors', l: 'Classes, sections and learner results' }],
-journey: [['Idea', 'Done'], ['Research', 'Done'], ['Prototype', 'Now'], ['Testing', 'Next'], ['Launch', 'Planned'], ['Future plans', 'Later']].map(([t, s], i, arr) => ({ t, s,
-  mark: s === 'Done' ? '✓' : String(i + 1),
-  dot: 'width: 40px; height: 40px; box-sizing: border-box; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; flex: none; ' + (s === 'Done' ? 'background: #7FD8C4; color: #10162F;' : s === 'Now' ? 'background: #FFC93C; color: #10162F; box-shadow: 0 0 0 6px rgba(255,201,60,0.25);' : 'background: transparent; color: #C9CEE0; border: 2px solid #3A4266;'),
-  line: 'flex: 1; height: 3px; margin: 0 8px; border-radius: 2px; ' + (i === arr.length - 1 ? 'opacity: 0;' : s === 'Done' ? 'background: #7FD8C4;' : 'background: #3A4266;'),
-  chip: 'align-self: flex-start; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; ' + (s === 'Done' ? 'background: rgba(127,216,196,0.15); color: #7FD8C4;' : s === 'Now' ? 'background: #FFC93C; color: #10162F;' : 'background: rgba(255,255,255,0.08); color: #C9CEE0;') })),
-phases: [
-  { n: '01', t: 'Foundational MVP', status: 'In progress', focus: 'The core learner journey and one partner review center workflow', items: ['Sign-in and roles, unified exam tracks', 'Reviewer library, diagnostics and weak-topic recommendations', 'Question bank and timed mock exams', 'Learner dashboard, partner programs and sections'] },
-  { n: '02', t: 'Differentiation', status: 'Next', focus: 'What sets Rebyu apart', items: ['AI content generation with review controls', 'Adaptive practice and institution analytics', 'Video watch pages and Study Together', 'Scholarship posting and moderation'] },
-  { n: '03', t: 'Expansion', status: 'Later', focus: 'Scale and depth', items: ['Advanced adaptive models', 'Creator monetization', 'Richer gamification and real-time collaboration', 'Mobile, offline use and deeper integrations'] }
-].map((ph, i) => ({ ...ph,
-  card: 'border-radius: 26px; padding: 26px; display: flex; flex-direction: column; gap: 12px; ' + (i === 0 ? 'background: #FFFFFF; color: #10162F;' : 'background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: #FFFFFF;'),
-  ink: i === 0 ? '#3B3FD8' : '#FFC93C', sub: i === 0 ? '#4A5270' : '#C9CEE0',
-  chip: 'padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; ' + (i === 0 ? 'background: #FFC93C; color: #10162F;' : 'background: rgba(255,255,255,0.1); color: #FFFFFF;') })),
+aboutStats: [{ v: 'Learners', l: 'Study plans, mock exams, a mistake bank and an AI tutor', c: '#FFC93C' }, { v: 'Review centers and creators', l: 'Review programs, videos and a question bank', c: '#8E91FF' }, { v: 'Instructors', l: 'Classes, sections and learner results', c: '#7FD8C4' }],
 
 howTabs: howData.map((h, i) => ({ label: h.label, sel: i === this.state.how ? 'true' : 'false', pick: () => this.setState({ how: i }),
 style: 'padding: 10px 18px; min-height: 42px; border: 0; border-radius: 12px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; ' + (i === this.state.how ? 'background: #10162F; color: #FFFFFF;' : 'background: transparent; color: #4A5270;') })),
