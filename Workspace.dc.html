@@ -35,20 +35,19 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 
 <!-- My workspaces: folders that group files and everything made from them -->
 <section style="display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap"><div><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 700">My workspaces</h2><p style="margin: 4px 0 0; font-size: 14px; color: #4A5270">A folder for each exam or subject. Everything you make goes into one, so your Dashboard can show your weak spots per workspace.</p></div>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap"><div><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 700">My workspaces</h2><p style="margin: 4px 0 0; font-size: 14px; color: #4A5270">A folder for each exam or subject. Open one to see its files and everything you made in it.</p></div>
 <button type="button" onClick="{{ openNewWs }}" style="padding: 11px 16px; border-radius: 12px; border: 0; background: #10162F; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">+ New workspace</button></div>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px">
-<sc-for list="{{ wsCards }}" as="w" hint-placeholder-count="4"><button type="button" onClick="{{ w.pick }}" aria-pressed="{{ w.pressed }}" style="{{ w.style }}">
+<sc-for list="{{ wsCards }}" as="w" hint-placeholder-count="3"><a href="{{ w.href }}" style="{{ w.style }} text-decoration: none;">
 <span style="display: flex; justify-content: space-between; align-items: center; width: 100%"><span style="width: 40px; height: 32px; border-radius: 8px 8px 8px 8px; background: {{ w.color }}; position: relative; display: inline-block"><span style="position: absolute; left: 0; top: -6px; width: 18px; height: 10px; border-radius: 4px 4px 0 0; background: {{ w.color }}"></span></span><span style="font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: {{ w.soft }}; color: {{ w.color }}">{{ w.forLabel }}</span></span>
 <b style="font-size: 16px; text-align: left">{{ w.name }}</b>
 <span style="font-size: 12px; color: #4A5270; text-align: left">{{ w.meta }}</span>
 <sc-if value="{{ w.hasWeak }}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; font-weight: 700; color: #B4480C; text-align: left">Weakest: {{ w.weak }}</span></sc-if>
-</button></sc-for>
+</a></sc-for>
 </div>
 
 </section>
 
-<sc-if value="{{ wsAll }}" hint-placeholder-val="{{ true }}">
 <section style="display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 700">{{ recentTitle }}</h2><a href="Library.dc.html" style="font-size: 14px; font-weight: 700">My uploads &amp; more in Library</a></div>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px">
@@ -65,41 +64,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </sc-for>
 </div>
 </section>
-</sc-if>
 
-<!-- ===== One workspace: its files and everything made in it ===== -->
-<sc-if value="{{ wsChosen }}" hint-placeholder-val="{{ false }}">
-<section style="display: flex; flex-direction: column; gap: 22px; background: #FFFFFF; border: 1px solid #E3E7F0; border-top: 6px solid {{ wsColor }}; border-radius: 24px; padding: 24px">
-<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap">
-<div><span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: {{ wsColor }}">📁 WORKSPACE · {{ wsFor }}</span><h2 style="margin: 2px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800">{{ wsName }}</h2><span style="font-size: 14px; color: #4A5270">{{ wsSummary }}</span></div>
-<div style="display: flex; gap: 8px; flex-wrap: wrap"><a href="{{ wsDashHref }}" style="padding: 11px 16px; border-radius: 12px; background: #F5F7FB; color: #10162F; font-weight: 700; text-decoration: none">📊 See weak spots</a><button type="button" onClick="{{ backAll }}" style="padding: 11px 16px; border-radius: 12px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">‹ All workspaces</button></div>
-</div>
-
-<div style="display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; justify-content: space-between; align-items: center"><h3 style="margin: 0; font-size: 18px; font-weight: 800">Files · {{ wsFileCount }}</h3><button type="button" onClick="{{ addUpload }}" style="padding: 8px 12px; border-radius: 10px; border: 1.5px dashed #B9BEF5; background: #ECEDFF; color: #3B3FD8; font: inherit; font-weight: 700; cursor: pointer">⇪ Add files</button></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px"><sc-for list="{{ wsFileList }}" as="f" hint-placeholder-count="3"><div style="display: flex; gap: 10px; align-items: center; padding: 12px; border: 1px solid #E3E7F0; border-radius: 14px"><span style="width: 40px; height: 40px; border-radius: 10px; background: {{ f.tint }}; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800">{{ f.ext }}</span><span style="display: flex; flex-direction: column; min-width: 0"><b style="font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ f.name }}</b><span style="font-size: 12px; color: #4A5270">{{ f.meta }}</span></span></div></sc-for></div>
-<sc-if value="{{ wsNoFiles }}" hint-placeholder-val="{{ false }}"><div style="padding: 18px; border: 1.5px dashed #E3E7F0; border-radius: 14px; text-align: center; color: #4A5270; font-size: 14px">No files yet. Add the reviewers or notes for this workspace.</div></sc-if>
-</div>
-
-<div style="display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap"><h3 style="margin: 0; font-size: 18px; font-weight: 800">Made in this workspace · {{ wsItemCount }}</h3>
-<div role="tablist" aria-label="Type" style="display: flex; gap: 4px; background: #F5F7FB; border-radius: 10px; padding: 3px; flex-wrap: wrap"><sc-for list="{{ wsTypeTabs }}" as="t" hint-placeholder-count="6"><button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.go }}" style="{{ t.style }}">{{ t.label }} · {{ t.n }}</button></sc-for></div></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px">
-<sc-for list="{{ wsItems }}" as="r" hint-placeholder-count="4">
-<a href="{{ r.href }}" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #10162F">
-<div style="aspect-ratio: 4 / 3; border-radius: 18px; background: {{ r.bg }}; border: 1px solid #E3E7F0; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden">
-<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800; padding: 0 16px; text-align: center; line-height: 1.15">{{ r.thumb }}</span>
-<span style="position: absolute; left: 10px; top: 10px; font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 8px; background: #FFFFFF">{{ r.kind }}</span>
-</div>
-<span style="font-weight: 700; font-size: 14px">{{ r.t }}</span>
-<span style="font-size: 12px; color: #4A5270">{{ r.meta }}</span>
-</a>
-</sc-for>
-</div>
-<sc-if value="{{ wsNoItems }}" hint-placeholder-val="{{ false }}"><div style="padding: 24px; border: 1.5px dashed #E3E7F0; border-radius: 16px; text-align: center; color: #4A5270; font-size: 14px">Nothing made here yet. Pick a tool above. It will be saved in {{ wsName }}.</div></sc-if>
-</div>
-</section>
-</sc-if>
 
 
 </main>
@@ -192,7 +157,8 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { ws: 'all', wsAdded: [], toolWs: '', newWs: false, nwName: '', nwFor: 'Entrance exam', nwColor: 0, nwTried: false, toolTried: false, gameIdx: 0, gameItems: '10', gameInfo: null, tool: null, picked: { 0: true }, uploaded: false, courseName: '', courseDesc: '', lessons: '10', bank: '100', mode: 'auto' }; }
+constructor(props) { super(props); let t0 = null, w0 = ''; try { const sp = new URLSearchParams(location.search); t0 = sp.get('tool'); w0 = sp.get('ws') || ''; } catch (e) {}
+this.state = { ws: 'all', wsAdded: [], toolWs: w0, newWs: false, nwName: '', nwFor: 'Entrance exam', nwColor: 0, nwTried: false, toolTried: false, gameIdx: 0, gameItems: '10', gameInfo: null, tool: t0, picked: { 0: true }, uploaded: false, courseName: '', courseDesc: '', lessons: '10', bank: '100', mode: 'auto' }; }
 renderVals() {
 const st0 = this.state;
 const WS = [
@@ -215,8 +181,8 @@ const ALL_ITEMS = [
 ['Earth Science course', 'COURSE', '6 lessons', '3 of 6 done', '#DDF5EF', 'CollegePrep.dc.html', 'Chemistry finals']
 ].map(([t, kind, thumb, meta, bg, href, ws]) => ({ t, kind, thumb, meta, bg, href, ws, wsColor: (wsByName[ws] || {}).color || '#10162F', wsSoft: (wsByName[ws] || {}).soft || '#F0F2F7' }));
 const cardStyle = (on, c) => 'display: flex; flex-direction: column; gap: 8px; align-items: flex-start; padding: 16px; border-radius: 18px; font: inherit; color: #10162F; cursor: pointer; text-align: left; background: #FFFFFF; ' + (on ? 'border: 2px solid ' + c + '; box-shadow: 0 6px 16px rgba(16,22,47,0.10);' : 'border: 1px solid #E3E7F0;');
-const wsCards = [{ name: 'All workspaces', for: 'Everything', color: '#10162F', soft: '#F0F2F7', files: WS.reduce((a, w) => a + w.files, 0), made: WS.reduce((a, w) => a + w.made, 0), weak: '', key: 'all' }].concat(WS.map(w => ({ ...w, key: w.name })))
-  .map(w => ({ ...w, forLabel: w.for, meta: ((n) => n + (n === 1 ? ' file · ' : ' files · '))(w.key === 'all' ? WS.reduce((a, x) => a + x.fileNames.length, 0) : w.fileNames.length) + (w.key === 'all' ? ALL_ITEMS.length : ALL_ITEMS.filter(r => r.ws === w.name).length) + ' made', hasWeak: !!w.weak, pressed: st0.ws === w.key ? 'true' : 'false', style: cardStyle(st0.ws === w.key, w.color), pick: () => this.setState({ ws: w.key, wsKind: 'all', toolWs: w.key === 'all' ? this.state.toolWs : w.key }) }));
+const wsCards = WS.map(w => ({ ...w, key: w.name }))
+  .map(w => ({ ...w, forLabel: w.for, meta: ((n) => n + (n === 1 ? ' file · ' : ' files · '))(w.key === 'all' ? WS.reduce((a, x) => a + x.fileNames.length, 0) : w.fileNames.length) + (w.key === 'all' ? ALL_ITEMS.length : ALL_ITEMS.filter(r => r.ws === w.name).length) + ' made', hasWeak: !!w.weak, pressed: st0.ws === w.key ? 'true' : 'false', style: cardStyle(false, w.color), href: 'WorkspaceFolder.dc.html?ws=' + encodeURIComponent(w.name), pick: null }));
 const wsVals = {
   wsCards, wsChosen: st0.ws !== 'all', wsName: st0.ws, wsFiles: st0.ws !== 'all' && wsByName[st0.ws] ? wsByName[st0.ws].files + ' files · weakest ' + (wsByName[st0.ws].weak || 'not enough answers yet') : '',
   wsDashHref: 'Dashboard.dc.html?ws=' + encodeURIComponent(st0.ws),
@@ -228,7 +194,7 @@ const wsVals = {
   nwNameErr: st0.nwTried ? (!st0.nwName.trim() ? 'Give the workspace a name.' : (wsByName[st0.nwName.trim()] ? 'You already have a workspace with that name.' : '')) : '',
   nwColors: COLORS.map(([c, soft, label], i) => ({ label, pressed: st0.nwColor === i ? 'true' : 'false', pick: () => this.setState({ nwColor: i }), style: 'width: 34px; height: 34px; border-radius: 50%; cursor: pointer; background: ' + c + '; border: ' + (st0.nwColor === i ? '3px solid #10162F' : '3px solid #FFFFFF') + '; box-shadow: 0 0 0 1px #E3E7F0;' })),
   createWs: () => { const n = this.state.nwName.trim(); if (!n || wsByName[n]) return this.setState({ nwTried: true }); const [c, soft] = COLORS[this.state.nwColor];
-    this.setState({ wsAdded: [...this.state.wsAdded, { name: n, for: this.state.nwFor, color: c, soft, fileNames: [], files: 0, made: 0, weak: '' }], ws: n, toolWs: n, newWs: false, nwName: '', nwTried: false }); }
+    this.setState({ wsAdded: [...this.state.wsAdded, { name: n, for: this.state.nwFor, color: c, soft, fileNames: [], files: 0, made: 0, weak: '' }], toolWs: n, newWs: false, nwName: '', nwTried: false }); if (!this.state.tool) { try { location.href = 'WorkspaceFolder.dc.html?ws=' + encodeURIComponent(n) + '&new=1'; } catch (e) {} } }
 };
 const curWs = wsByName[st0.ws];
 const KINDS = [['all', 'All'], ['FLASHCARDS', 'Flashcards'], ['QUIZ', 'Quizzes'], ['MOCK EXAM', 'Mock exams'], ['MIND MAP', 'Mind maps'], ['GAME', 'Games'], ['COURSE', 'Courses']];
