@@ -54,12 +54,6 @@ body{margin:0;background:#F5F7FB}
 </div>
 
 <aside style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<section style="background: #10162F; color: #FFFFFF; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
-<b>AI credits</b>
-<div style="font-size: 13px; color: #C9CEE0">Center credits: <b style="color: #FFFFFF">{{ cur.centerCredits }}</b></div>
-<div style="font-size: 13px; color: #C9CEE0">Personal balance: <b style="color: #FFFFFF">420 credits</b></div>
-<a href="InstAICredits.dc.html" style="color: #7FD8C4; font-weight: 700; font-size: 13px">Manage personal credits →</a>
-</section>
 <section style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
 <b>Access history</b>
 <sc-for list="{{ history }}" as="h" hint-placeholder-count="3"><div style="font-size: 13px; border-left: 3px solid #E3E7F0; padding-left: 10px"><b>{{ h.t }}</b><div style="color: #5A6280">{{ h.d }}</div></div></sc-for>
@@ -88,14 +82,14 @@ constructor(props) { super(props); this.state = { p: 0, req: false, want: {}, re
 renderVals() {
 const st = this.state;
 const PROGS = [
-{ name: 'LET Full Review 2027', section: 'Section A · Weekday', scope: 'Whole program', preset: 'Content instructor', centerCredits: 'not allowed', allow: ['view', 'addLesson', 'editLesson', 'bank', 'asmt', 'seeStudents', 'qa', 'grade', 'schedule', 'replays'] },
-{ name: 'LET Secondary Math Major', section: 'Section A', scope: 'Major category: Specialization', preset: 'Custom', centerCredits: 'up to 200 a month', allow: ['view', 'addLesson', 'editLesson', 'delLesson', 'bank', 'asmt', 'seeStudents', 'qa', 'grade', 'msg', 'schedule', 'replays', 'credits'] }
+{ name: 'LET Full Review 2027', section: 'Section A · Weekday', scope: 'Whole program', preset: 'Content instructor', allow: ['view', 'addLesson', 'editLesson', 'bank', 'asmt', 'seeStudents', 'qa', 'grade', 'schedule', 'replays'] },
+{ name: 'LET Secondary Math Major', section: 'Section A', scope: 'Major category: Specialization', preset: 'Custom', allow: ['view', 'addLesson', 'editLesson', 'delLesson', 'bank', 'asmt', 'seeStudents', 'qa', 'grade', 'msg', 'schedule', 'replays'] }
 ];
 const G = [
 ['📚', 'Courses and programs', [['view', 'View curriculum'], ['addLesson', 'Add lessons and modules'], ['editLesson', 'Edit lessons'], ['delLesson', 'Delete lessons'], ['bank', 'Add and edit question bank'], ['asmt', 'Build and edit assessments'], ['publish', 'Publish program changes', 'Learners see changes right away']]],
 ['👥', 'Students', [['seeStudents', 'See enrolled students and progress'], ['qa', 'Answer Q&A and discussions'], ['grade', 'Grade written answers'], ['msg', 'Message students']]],
 ['📅', 'Live classes', [['schedule', 'Schedule live classes'], ['replays', 'Upload replays']]],
-['₱', 'Money and AI', [['credits', 'Use shared AI credits'], ['earnings', 'See earnings'], ['pricing', 'Change pricing', 'Owner only', true], ['withdraw', 'Withdraw funds', 'Admins only', true]]]
+['₱', 'Money', [['earnings', 'See earnings'], ['pricing', 'Change pricing', 'Owner only', true], ['withdraw', 'Withdraw funds', 'Admins only', true]]]
 ];
 const cur = PROGS[st.p];
 const allowed = new Set(cur.allow);
@@ -110,7 +104,7 @@ style: 'display: flex; flex-direction: column; align-items: flex-start; gap: 2px
 const total = G.reduce((a, [, , items]) => a + items.length, 0);
 return { progs, cur, groups, lockedList,
 stats: [{ l: 'Programs', v: PROGS.length }, { l: 'Allowed here', v: allowed.size + ' of ' + total }, { l: 'Pending requests', v: st.sent ? 1 : 0 }],
-history: [{ t: 'Invited as Content instructor', d: 'LET Full Review 2027 · Nov 12, 2026' }, { t: 'Added to LET Secondary Math Major', d: 'Specialization only · Nov 20, 2026' }, { t: 'Delete lessons and shared AI credits added', d: 'LET Secondary Math Major · Nov 28, 2026' }],
+history: [{ t: 'Invited as Content instructor', d: 'LET Full Review 2027 · Nov 12, 2026' }, { t: 'Added to LET Secondary Math Major', d: 'Specialization only · Nov 20, 2026' }, { t: 'Delete lessons and messaging added', d: 'LET Secondary Math Major · Nov 28, 2026' }],
 reqOpen: st.req, openReq: () => this.setState({ req: true }), closeReq: () => this.setState({ req: false }),
 reason: st.reason, onReason: e => this.setState({ reason: e.target.value }),
 cantSend, sendStyle: 'padding: 12px; border-radius: 12px; border: 0; font: inherit; font-weight: 800; ' + (cantSend ? 'background: #E3E7F0; color: #5A6280;' : 'background: #0F6B5A; color: #FFFFFF; cursor: pointer;'),

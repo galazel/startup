@@ -90,12 +90,11 @@ Open them as a visual and behavioral reference — they are NOT production code
 
 ### Instructor
 
-- `InstDashboard.dc.html` — Dashboard
-- `InstPermissions.dc.html` — My permissions (instructor): per assigned program the section, curriculum access and role preset; every permission from the invite grouped as Courses and programs, Students, Live classes, Money and AI, each allowed (✓) or locked (🔒); AI credit access; access history; Request more access modal (pick locked permissions, give a reason)
+- `InstDashboard.dc.html` — Instructor dashboard: next live class banner, KPI cards (students, class progress, assessments due, unanswered questions), course cards, students who need attention, topics to reteach, to-do checklist, this week, recent activity
+- `InstPermissions.dc.html` — My permissions (instructor): per assigned program the section, curriculum access and role preset; every permission from the invite grouped as Courses and programs, Students, Live classes, Money and AI, each allowed (✓) or locked (🔒); access history; Request more access modal (pick locked permissions, give a reason)
 - `InstCourses.dc.html` — Assigned courses, now also the instructor's assessments page. Opens on a clean grid of course cards (banner with exam and section, students and access, progress, lessons live / assessments due / open questions, next class, Open course →). Opening a card shows the course view with ‹ All assigned courses, the course header and; tabs Curriculum (search, All / Needs quiz / Drafts filters, capstone hierarchy limited to scope with view-only categories, Published/Draft and last edited per lesson, Build quiz where missing, lessons open `LessonEditor`), Assessments (required quizzes and exams in scope with Build/Edit, the assessment builder with answer key and rationale, pick from the question bank, optional AI exam generator on personal credits) and Results (KPIs, score distribution, most-missed questions); side panel Your to-do and Section. Props `view` (list|course) and `tab`, or `?tab=asmt|results` to open straight into a course
-- `InstSchedule.dc.html` — Live classes & schedule
-- `InstStudents.dc.html` — Students & Q&A
-- `InstAICredits.dc.html` — Personal AI credits
+- `InstSchedule.dc.html` — Live classes: week strip, upcoming sessions (linked lesson, RSVPs, missing-link warning, Add link / Start class), past sessions with attendance and replay upload, Schedule a class modal (course and section, linked lesson, date and time, platform, repeat, meeting link)
+- `InstStudents.dc.html` — Students & Q&A: Roster (status counts, search, section filter, table with progress, last mock, last active, weakest topic, status; learner panel with mastery by major category, recent attempts, integrity log, locked Message per permissions) and Q&A (Unanswered / Answered / All, thread view, answer, mark resolved, optional AI draft)
 
 ## Previewing locally
 The screens load `support.js`. Inside Claude Design the canvas provides it; this folder ships a

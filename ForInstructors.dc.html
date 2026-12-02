@@ -51,7 +51,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 28px; padding: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
 <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 800; color: #0F6B5A">Instructor can</span><span style="color: #4A5270; line-height: 1.6">Work on assigned courses, prepare lessons, assess students and support their class.</span></div>
 <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 800; color: #3B3FD8">Educator can</span><span style="color: #4A5270; line-height: 1.6">Own and price programs, manage enrollments and team roles, and handle authorized payouts.</span></div>
-<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 800; color: #B4480C">Instructor cannot</span><span style="color: #4A5270; line-height: 1.6">Withdraw review center funds by default. Shared credits only when the center allows.</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 800; color: #B4480C">Instructor cannot</span><span style="color: #4A5270; line-height: 1.6">Withdraw review center funds by default. Shared center-only settings.</span></div>
 </div>
 </section>
 
@@ -80,13 +80,13 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3100}}'>
 class Component extends DCLogic {
 renderVals() {
-const F = [['Dashboard', 'Assigned courses, students, upcoming sessions and recent activity.', 'InstDashboard.dc.html'], ['Assigned Courses', 'Programs and subjects given to you.', 'InstCourses.dc.html'], ['Lesson Management', 'Upload PDFs, videos, slides and handouts.', 'InstCourses.dc.html'], ['Assessment Builder', 'Quizzes and timed mock exams with keys and explanations.', 'InstCourses.dc.html?tab=asmt'], ['AI Teaching Assistant', 'Draft outlines, summaries, questions and explanations.', 'InstCourses.dc.html?tab=asmt'], ['Student Analytics', 'Scores, lesson completion and commonly missed topics.', 'InstStudents.dc.html'], ['Live Classes', 'Schedule sessions and share links or recordings.', 'InstSchedule.dc.html'], ['Students & Q&A', 'Class rosters and learner questions.', 'InstStudents.dc.html'], ['Personal AI Credits', 'Balance, purchases and usage.', 'InstAICredits.dc.html']];
+const F = [['Dashboard', 'Assigned courses, students, upcoming sessions and recent activity.', 'InstDashboard.dc.html'], ['Assigned Courses', 'Programs and subjects given to you.', 'InstCourses.dc.html'], ['Lesson Management', 'Upload PDFs, videos, slides and handouts.', 'InstCourses.dc.html'], ['Assessment Builder', 'Quizzes and timed mock exams with keys and explanations.', 'InstCourses.dc.html?tab=asmt'], ['AI Teaching Assistant', 'Draft outlines, summaries, questions and explanations.', 'InstCourses.dc.html?tab=asmt'], ['Student Analytics', 'Scores, lesson completion and commonly missed topics.', 'InstStudents.dc.html'], ['Live Classes', 'Schedule sessions and share links or recordings.', 'InstSchedule.dc.html'], ['Students & Q&A', 'Class rosters and learner questions.', 'InstStudents.dc.html'], ['My Permissions', 'What the center lets you do in each program, and requests for more access.', 'InstPermissions.dc.html']];
 return {
 features: F.map(([t, d, href]) => ({ t, d, href })),
 tools: [
 { title: 'Everything You Teach, Organized.', text: 'Open your assigned courses and find the lessons, files and assessments you need.', href: 'InstCourses.dc.html', bg: '#DDF5EF' },
 { title: 'See What Students Understand.', text: 'Create practice tests, review class results and spot topics that need another explanation.', href: 'InstCourses.dc.html?tab=asmt', bg: '#ECEDFF' },
-{ title: 'Spend Less Time on Repetitive Preparation.', text: 'Generate drafts, then check accuracy and edit everything before sharing.', href: 'InstAICredits.dc.html', bg: '#FFF4D1' },
+{ title: 'Spend Less Time on Repetitive Preparation.', text: 'Generate drafts, then check accuracy and edit everything before sharing.', href: 'InstCourses.dc.html?tab=asmt', bg: '#FFF4D1' },
 { title: 'Keep Classes and Questions Together.', text: 'Plan sessions, share Zoom or Google Meet links, upload replays and answer questions.', href: 'InstSchedule.dc.html', bg: '#FFEDDF' }
 ],
 steps: ['Receive an invitation from a review center.', 'Open your instructor workspace.', 'Review assigned courses.', 'Prepare lessons and assessments.', 'Teach and support learners.', 'Review performance and improve.'].map((t, i) => ({ t, n: i + 1 })),
@@ -94,7 +94,7 @@ faq: [
 { q: 'How do I become an instructor?', a: 'A review center assigns or invites you, according to its onboarding process.' },
 { q: 'Can I publish my own paid program?', a: 'That belongs to an educator account.' },
 { q: 'Can I view all students?', a: 'Only students within granted access.' },
-{ q: 'Can I use AI?', a: 'Yes, if the feature and required credits are available.' },
+{ q: 'Can I use AI?', a: 'Yes, if your center turns it on. Every AI draft is labeled and you review it before learners see it.' },
 { q: 'Can I host live classes?', a: 'Where the center has enabled supported session tools.' }
 ]
 };

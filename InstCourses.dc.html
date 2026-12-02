@@ -135,13 +135,13 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 </section>
 
 <details style="background: #10162F; color: #FFFFFF; border-radius: 20px; padding: 16px 18px">
-<summary style="cursor: pointer; font-weight: 800">✨ AI exam generator · optional, uses your personal credits</summary>
+<summary style="cursor: pointer; font-weight: 800">✨ AI exam generator · optional</summary>
 <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; margin-top: 12px; align-items: end">
 <label style="{{ lbl }} color: #FFFFFF">Topic or file<input type="text" value="Circles, arcs and sectors" style="{{ field }}"></label>
 <label style="{{ lbl }} color: #FFFFFF">Items<select value="{{ items }}" onChange="{{ onItems }}" style="{{ field }}"><option value="10">10</option><option value="25">25</option><option value="50">50</option></select></label>
-<button type="button" style="height: 42px; border-radius: 10px; border: 0; background: #FFC93C; color: #10162F; font: inherit; font-weight: 800; cursor: pointer">Generate · {{ cost }} credits</button>
+<button type="button" style="height: 42px; border-radius: 10px; border: 0; background: #FFC93C; color: #10162F; font: inherit; font-weight: 800; cursor: pointer">Generate draft</button>
 </div>
-<span style="display: block; margin-top: 8px; font-size: 12px; color: #C9CEE0">From your balance (420). Drafts are labeled AI-generated; review every item before publishing.</span>
+<span style="display: block; margin-top: 8px; font-size: 12px; color: #C9CEE0">Drafts are labeled AI-generated; review every item before publishing.</span>
 </details>
 </sc-if>
 
@@ -183,7 +183,8 @@ let tab = props.tab || 'curr';
 try { const t = new URLSearchParams(location.search).get('tab'); if (t) tab = t; } catch (e) {}
 let view = props.view || 'list';
 try { const sp = new URLSearchParams(location.search); if (sp.get('tab') || sp.get('course')) view = 'course'; } catch (e) {}
-this.state = { view, c: 0, tab, filter: 'all', q: '', open: { '0-0-0': true, '1-2-1': true }, added: {}, built: {}, editing: null, ans: 1, qn: 1, items: '25', published: false };
+let c0 = 0; try { const cq = new URLSearchParams(location.search).get('course'); if (cq) c0 = Number(cq) || 0; } catch (e) {}
+this.state = { view, c: c0, tab, filter: 'all', q: '', open: { '0-0-0': true, '1-2-1': true }, added: {}, built: {}, editing: null, ans: 1, qn: 1, items: '25', published: false };
 }
 renderVals() {
 const st = this.state;

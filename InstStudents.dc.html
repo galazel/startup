@@ -11,77 +11,146 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
 <style>
 body{margin:0;background:#F5F7FB}
-a{color:#3B3FD8}a:hover{color:#272AA8}
 </style>
 </helmet>
 <div style="display: flex; flex-wrap: wrap; width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F">
 <div style="flex: 1 1 248px; max-width: 280px; min-width: 220px"><dc-import name="PortalNav" role="instructor" active="students" hint-size="100%,1000px"></dc-import></div>
-<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
-<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between">
-<div><h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 36px">Students &amp; Q&amp;A</h1><p style="margin: 6px 0 0; color: #4A5270">LET Full Review 2027 · Section A · only students in your assigned courses</p></div>
-<div role="tablist" style="display: flex; gap: 4px; background: #FFFFFF; border: 1px solid #E3E7F0; padding: 4px; border-radius: 12px">
-<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2"><button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
-</div>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap">
+<div><h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px">Students &amp; Q&amp;A</h1><p style="margin: 6px 0 0; color: #4A5270">Only learners in your sections. Progress, mock results and integrity flags in one place.</p></div>
+<nav style="display: flex; gap: 4px; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 14px; padding: 4px"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2"><button type="button" onClick="{{ t.go }}" aria-current="{{ t.cur }}" style="{{ t.style }}">{{ t.label }}<sc-if value="{{ t.badge }}" hint-placeholder-val="{{ false }}"> <span style="padding: 1px 7px; border-radius: 999px; background: #ECEDFF; color: #3B3FD8; font-size: 11px">{{ t.badge }}</span></sc-if></button></sc-for></nav>
 </div>
 
-<sc-if value="{{ tabQA }}" hint-placeholder-val="{{ true }}">
-<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
-<section style="flex: 2 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
-<sc-for list="{{ questions }}" as="q" hint-placeholder-count="4"><button type="button" onClick="{{ q.pick }}" aria-pressed="{{ q.pressed }}" style="{{ q.style }}"><div style="display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: #4A5270"><span><b style="color: #10162F">{{ q.who }}</b> · {{ q.lesson }}</span><span>{{ q.when }}</span></div><span style="font-weight: 700; font-size: 15px; text-align: left">{{ q.t }}</span><span style="{{ q.pill }}">{{ q.status }}</span></button></sc-for>
-</section>
-<section style="flex: 3 1 440px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
-<div style="font-size: 13px; color: #4A5270"><b style="color: #10162F">{{ sel.who }}</b> asked on <b style="color: #10162F">{{ sel.lesson }}</b></div>
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px">{{ sel.t }}</h2>
-<p style="margin: 0; color: #4A5270; line-height: 1.6">{{ sel.body }}</p>
-<sc-if value="{{ sel.answered }}" hint-placeholder-val="{{ false }}"><div style="background: #DDF5EF; border-radius: 14px; padding: 14px; font-size: 14px; line-height: 1.55"><b>Your answer:</b> {{ sel.answer }}</div></sc-if>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Reply<textarea rows="5" value="{{ draft }}" onChange="{{ onDraft }}" placeholder="Write an explanation…" style="border-radius: 14px; border: 1.5px solid #C4CAD9; padding: 12px 14px; font: inherit; font-weight: 400; color: #10162F; resize: vertical"></textarea></label>
-<div style="display: flex; flex-wrap: wrap; gap: 10px">
-<button type="button" onClick="{{ aiDraft }}" style="padding: 11px 16px; border-radius: 12px; border: 0; background: #FFF4D1; font: inherit; font-weight: 700; cursor: pointer; color: #10162F">Draft AI explanation · 2 credits</button>
-<button type="button" onClick="{{ send }}" style="margin-left: auto; padding: 11px 18px; border-radius: 12px; border: 0; background: #0F6B5A; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Post answer</button>
+<!-- ===== ROSTER ===== -->
+<sc-if value="{{ isRoster }}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px"><sc-for list="{{ stats }}" as="s" hint-placeholder-count="4"><button type="button" onClick="{{ s.pick }}" style="{{ s.style }}"><span style="font-size: 12px; color: #4A5270; font-weight: 600">{{ s.l }}</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800; color: {{ s.ink }}">{{ s.n }}</span></button></sc-for></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><input type="search" value="{{ q }}" onChange="{{ onQ }}" placeholder="Search a learner" style="{{ field }} flex: 1; min-width: 220px"><select value="{{ course }}" onChange="{{ onCourse }}" style="{{ field }} width: auto"><option value="all">Both sections</option><option value="LET">LET Full Review · Section A</option><option value="MATH">LET Math Major · Section A</option></select></div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
+<div style="flex: 3 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; overflow: hidden">
+<div style="display: grid; grid-template-columns: 2fr 1.2fr 1fr 1fr 1.4fr 1fr; gap: 8px; padding: 12px 16px; font-size: 11px; font-weight: 800; letter-spacing: 0.05em; color: #5A6280; text-transform: uppercase; background: #F9FAFC"><span>Learner</span><span>Progress</span><span>Last mock</span><span>Last active</span><span>Weakest topic</span><span>Status</span></div>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+<button type="button" onClick="{{ r.pick }}" style="{{ r.style }}">
+<span style="display: flex; gap: 10px; align-items: center"><span style="width: 32px; height: 32px; border-radius: 50%; background: {{ r.bg }}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11px; flex: none">{{ r.ini }}</span><span style="text-align: left"><b style="font-size: 14px">{{ r.name }}</b><br><span style="font-size: 11px; color: #4A5270">{{ r.sec }}</span></span></span>
+<span style="display: flex; gap: 6px; align-items: center"><span style="flex: 1; height: 6px; border-radius: 99px; background: #EEF0F5"><span style="display: block; height: 6px; border-radius: 99px; width: {{ r.prog }}%; background: #0F6B5A"></span></span><span style="font-size: 12px; font-weight: 700">{{ r.prog }}%</span></span>
+<span style="font-weight: 700; color: {{ r.mockInk }}">{{ r.mock }}</span>
+<span style="font-size: 13px; color: #4A5270">{{ r.active }}</span>
+<span style="font-size: 12px; color: #4A5270; text-align: left">{{ r.weak }}</span>
+<span><span style="{{ r.chip }}">{{ r.status }}</span></span>
+</button>
+</sc-for>
+<sc-if value="{{ noRows }}" hint-placeholder-val="{{ false }}"><div style="padding: 20px; text-align: center; color: #4A5270">No learners match.</div></sc-if>
 </div>
-<span style="font-size: 12px; color: #5A6280">AI drafts are labeled and must be reviewed before posting.</span>
-</section>
+
+<!-- Learner detail -->
+<aside style="flex: 2 1 320px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 12px; align-items: center"><span style="width: 48px; height: 48px; border-radius: 50%; background: {{ sel.bg }}; display: flex; align-items: center; justify-content: center; font-weight: 800">{{ sel.ini }}</span><div style="flex: 1"><b style="font-size: 18px">{{ sel.name }}</b><div style="font-size: 12px; color: #4A5270">{{ sel.sec }} · enrolled {{ sel.since }}</div></div><span style="{{ sel.chip }}">{{ sel.status }}</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px"><div style="{{ mini }}"><span style="font-size: 11px; color: #4A5270">Progress</span><b>{{ sel.prog }}%</b></div><div style="{{ mini }}"><span style="font-size: 11px; color: #4A5270">Last mock</span><b>{{ sel.mock }}</b></div><div style="{{ mini }}"><span style="font-size: 11px; color: #4A5270">Attendance</span><b>{{ sel.att }}%</b></div></div>
+<b style="font-size: 14px">Mastery by major category</b>
+<sc-for list="{{ sel.mastery }}" as="m" hint-placeholder-count="3"><div style="display: flex; flex-direction: column; gap: 3px"><div style="display: flex; justify-content: space-between; font-size: 13px"><span>{{ m.t }}</span><b style="color: {{ m.ink }}">{{ m.p }}%</b></div><div style="height: 6px; border-radius: 99px; background: #F0F2F7"><div style="height: 6px; border-radius: 99px; width: {{ m.p }}%; background: {{ m.ink }}"></div></div></div></sc-for>
+<b style="font-size: 14px">Recent attempts</b>
+<sc-for list="{{ sel.attempts }}" as="a" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; gap: 10px; font-size: 13px"><span>{{ a.t }}</span><span style="{{ a.style }}">{{ a.s }}</span></div></sc-for>
+<sc-if value="{{ sel.hasIntegrity }}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFEDDF; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 13px">
+<b style="color: #B4480C">Integrity log · high risk</b>
+<sc-for list="{{ sel.integrity }}" as="e" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; gap: 8px"><span>{{ e.t }}</span><span style="color: #5A6280">{{ e.when }}</span></div></sc-for>
+<span style="font-size: 12px; color: #8A3608">A forfeited attempt scores 0% and gives no XP or mastery.</span>
+</div>
+</sc-if>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" disabled="true" title="Messaging isn’t in your permissions for this section" style="padding: 10px 14px; border-radius: 10px; border: 1px solid #E3E7F0; background: #F5F7FB; color: #8990A8; font: inherit; font-weight: 700">🔒 Message</button><a href="InstPermissions.dc.html" style="padding: 10px 0; font-size: 12px; font-weight: 700; color: #0F6B5A">Why is this locked?</a></div>
+</aside>
 </div>
 </sc-if>
 
-<sc-if value="{{ tabRoster }}" hint-placeholder-val="{{ false }}">
-<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 8px 20px; overflow-x: auto">
-<table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 720px"><thead><tr style="text-align: left; color: #4A5270; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em"><th style="padding: 12px 8px">Student</th><th style="padding: 12px 8px">Attendance</th><th style="padding: 12px 8px; width: 200px">Lesson completion</th><th style="padding: 12px 8px">Latest mock</th><th style="padding: 12px 8px">Weakest topic</th></tr></thead>
-<tbody><sc-for list="{{ roster }}" as="r" hint-placeholder-count="6"><tr style="border-top: 1px solid #EEF0F5"><td style="padding: 12px 8px; font-weight: 600">{{ r.name }}</td><td style="padding: 12px 8px">{{ r.att }}</td><td style="padding: 12px 8px"><div style="display: flex; gap: 8px; align-items: center"><div style="flex: 1; height: 8px; border-radius: 99px; background: #F0F2F7"><div style="height: 8px; border-radius: 99px; background: #0F6B5A; width: {{ r.pct }}%"></div></div><span style="font-size: 12px; font-weight: 700; width: 34px">{{ r.pct }}%</span></div></td><td style="padding: 12px 8px; font-weight: 700; color: {{ r.mc }}">{{ r.mock }}</td><td style="padding: 12px 8px; color: #4A5270">{{ r.weak }}</td></tr></sc-for></tbody></table>
+<!-- ===== Q&A ===== -->
+<sc-if value="{{ isQa }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ qaFilters }}" as="f" hint-placeholder-count="3"><button type="button" onClick="{{ f.pick }}" style="{{ f.style }}">{{ f.label }}</button></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
+<div style="flex: 2 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ threads }}" as="t" hint-placeholder-count="5"><button type="button" onClick="{{ t.pick }}" style="{{ t.style }}"><div style="display: flex; justify-content: space-between; gap: 8px"><b style="font-size: 14px; text-align: left">{{ t.title }}</b><span style="{{ t.chip }}">{{ t.state }}</span></div><span style="font-size: 12px; color: #4A5270; text-align: left">{{ t.who }} · {{ t.lesson }} · {{ t.when }}</span></button></sc-for>
+</div>
+<section style="flex: 3 1 460px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 12px; font-weight: 700; color: #0F6B5A">{{ cur.lesson }} · {{ cur.section }}</span>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">{{ cur.title }}</h2>
+<div style="display: flex; gap: 10px"><span style="width: 34px; height: 34px; border-radius: 50%; background: #ECEDFF; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11px; flex: none">{{ cur.ini }}</span><div style="background: #F5F7FB; border-radius: 14px; padding: 12px 14px; font-size: 14px; line-height: 1.55; flex: 1"><b>{{ cur.who }}</b> <span style="font-size: 12px; color: #5A6280">{{ cur.when }}</span><br>{{ cur.body }}</div></div>
+<sc-for list="{{ cur.replies }}" as="r" hint-placeholder-count="1"><div style="display: flex; gap: 10px; flex-direction: row-reverse"><span style="width: 34px; height: 34px; border-radius: 50%; background: #7FD8C4; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11px; flex: none">AS</span><div style="background: #DDF5EF; border-radius: 14px; padding: 12px 14px; font-size: 14px; line-height: 1.55; flex: 1"><b>Ana Santos</b> <span style="font-size: 11px; font-weight: 800; color: #0F6B5A">INSTRUCTOR</span><br>{{ r }}</div></div></sc-for>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Your answer<textarea rows="4" value="{{ draft }}" onChange="{{ onDraft }}" placeholder="Explain step by step. Link the lesson section if it helps." style="border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 10px 12px; font: inherit; font-weight: 500; resize: vertical"></textarea></label>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+<button type="button" onClick="{{ post }}" style="padding: 11px 16px; border-radius: 12px; border: 0; background: #0F6B5A; color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer">Post answer</button>
+<button type="button" onClick="{{ resolve }}" style="padding: 11px 16px; border-radius: 12px; border: 1.5px solid #C4CAD9; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Mark resolved</button>
+<button type="button" onClick="{{ aiDraft }}" style="margin-left: auto; padding: 9px 12px; border-radius: 10px; border: 1px dashed #7FD8C4; background: #FFFFFF; color: #0F6B5A; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer">✨ Draft with AI</button>
+</div>
+<span style="font-size: 11px; color: #5A6280">AI drafts are labeled and must be reviewed before posting.</span>
+</section>
 </div>
 </sc-if>
 </main>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+<script type="text/x-dc" data-dc-script data-props='{"tab":{"editor":"enum","options":["roster","qa"],"default":"roster"},"$preview":{"width":1440,"height":1100}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { tab: 'Q&A', sel: 0, draft: '', answered: {} }; }
+constructor(props) {
+super(props);
+let tab = props.tab || 'roster'; try { const t = new URLSearchParams(location.search).get('tab'); if (t) tab = t; } catch (e) {}
+this.state = { tab, sel: 2, q: '', course: 'all', status: 'all', thread: 0, qaFilter: 'open', draft: '', replies: {}, resolved: {} };
+}
 renderVals() {
-const tab = this.state.tab;
-const tabs = ['Q&A', 'Class roster'].map(label => ({ label, sel: label === tab ? 'true' : 'false', pick: () => this.setState({ tab: label }),
-style: 'padding: 8px 14px; min-height: 36px; border: 0; border-radius: 9px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; ' + (label === tab ? 'background: #0F6B5A; color: #FFFFFF;' : 'background: transparent; color: #4A5270;') }));
-const Q = [
-['bea_r', 'Circles & arcs', '1 hr ago', 'Why do we divide the angle by 360?', 'In the arc length formula, I don’t get why it’s θ/360 and not θ/180.'],
-['juan.dc', 'Linear equations', '3 hr ago', 'When do I move terms vs. divide first?', 'I keep getting the sign wrong when I move terms across the equals sign.'],
-['kim_s', 'Word problems', 'Yesterday', 'How do I set up age problems?', 'Example: Ana is twice as old as Ben was 3 years ago…'],
-['paolo.r', 'Fractions & decimals', '2 days ago', 'Is 0.333 the same as 1/3?', 'My answer was marked wrong when I wrote 0.33.']
+const st = this.state;
+const S = [
+['Bea Ramos', 'BR', '#ECEDFF', 'LET', 78, '82%', 'today', 'Item analysis', 'On track', 96, 'Nov 12'],
+['Paolo Reyes', 'PR', '#FFEDDF', 'LET', 41, '49%', 'yesterday', 'Test construction and item analysis', 'At risk', 70, 'Nov 12'],
+['Liza Mendoza', 'LM', '#FFF4D1', 'LET', 55, '0% · forfeited', '2 days ago', 'Literature: Philippine and world', 'Integrity', 81, 'Nov 14'],
+['Kim Santos', 'KS', '#F0F2F7', 'MATH', 22, '—', '9 days ago', 'Quadratic functions', 'Inactive', 40, 'Nov 20'],
+['Jon Dela Paz', 'JD', '#FFEDDF', 'LET', 36, '52%', 'today', 'Assessment of Learning', 'At risk', 88, 'Nov 12'],
+['Mara Villanueva', 'MV', '#DDF5EF', 'MATH', 64, '71%', 'today', 'Circles: arcs and inscribed angles', 'On track', 92, 'Nov 20']
 ];
-const pill = 'align-self: flex-start; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; ';
-const isAns = (i) => i === 3 || !!this.state.answered[i];
-const questions = Q.map(([who, lesson, when, t], i) => { const on = i === this.state.sel; const a = isAns(i); return { who, lesson, when, t, status: a ? 'Answered' : 'Unanswered', pressed: on ? 'true' : 'false',
-pill: pill + (a ? 'background: #DDF5EF; color: #0F6B5A;' : 'background: #FFEDDF; color: #B4480C;'),
-pick: () => this.setState({ sel: i, draft: '' }),
-style: 'display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: 16px; font: inherit; color: #10162F; cursor: pointer; ' + (on ? 'background: #FFFFFF; border: 2px solid #0F6B5A;' : 'background: #FFFFFF; border: 2px solid #E3E7F0;') }; });
-const s = Q[this.state.sel];
-const ans = this.state.answered[this.state.sel] || (this.state.sel === 3 ? 'Not exactly — 1/3 repeats forever. Write it as a fraction when the choices use fractions.' : '');
-return {
-tabs, tabQA: tab === 'Q&A', tabRoster: tab === 'Class roster', questions,
-sel: { who: s[0], lesson: s[1], t: s[3], body: s[4], answered: !!ans, answer: ans },
-draft: this.state.draft, onDraft: (e) => this.setState({ draft: e.target.value }),
-aiDraft: () => this.setState({ draft: '[AI draft] A full circle is 360°, so an arc of θ degrees is θ/360 of the whole circumference (2πr). Using 180 would only work for half a circle.' }),
-send: () => { if (this.state.draft.trim()) this.setState({ answered: { ...this.state.answered, [this.state.sel]: this.state.draft.replace('[AI draft] ', '') }, draft: '' }); },
-roster: [['Juan Dela Cruz', '9 / 10', 42, '72%', 'Circles & arcs'], ['Bea Ramos', '10 / 10', 67, '84%', 'Word problems'], ['Rico Bautista', '6 / 10', 12, '48%', 'Linear equations'], ['Kim Santos', '8 / 10', 54, '66%', 'Fractions'], ['Paolo Reyes', '4 / 10', 5, '—', '—'], ['Lia Mendoza', '9 / 10', 71, '79%', 'Circles & arcs']]
-.map(([name, att, pct, mock, weak]) => ({ name, att, pct, mock, weak, mc: mock === '—' ? '#5A6280' : (parseInt(mock) < 60 ? '#B4480C' : '#0F6B5A') }))
+const chip = (s) => 'font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; white-space: nowrap; ' + (s === 'On track' ? 'background: #DDF5EF; color: #0F6B5A;' : s === 'At risk' ? 'background: #FFEDDF; color: #B4480C;' : s === 'Integrity' ? 'background: #FFF4D1; color: #6B4A00;' : 'background: #F0F2F7; color: #4A5270;');
+const q = st.q.trim().toLowerCase();
+const rowsAll = S.map((r, i) => ({ r, i }));
+const rows = rowsAll.filter(({ r }) => (!q || r[0].toLowerCase().includes(q)) && (st.course === 'all' || r[3] === st.course) && (st.status === 'all' || r[8] === st.status)).map(({ r, i }) => {
+const [name, ini, bg, c, prog, mock, active, weak, status] = r; const on = st.sel === i;
+return { name, ini, bg, sec: c === 'LET' ? 'LET Full Review · Section A' : 'LET Math Major · Section A', prog, mock, active, weak, status, chip: chip(status),
+mockInk: mock.startsWith('0') ? '#B4480C' : parseInt(mock) < 60 ? '#B4480C' : '#0F6B5A', pick: () => this.setState({ sel: i }),
+style: 'width: 100%; display: grid; grid-template-columns: 2fr 1.2fr 1fr 1fr 1.4fr 1fr; gap: 8px; align-items: center; padding: 12px 16px; border: 0; border-top: 1px solid #EEF0F5; font: inherit; color: #10162F; cursor: pointer; text-align: left; ' + (on ? 'background: #F2FBF8;' : 'background: #FFFFFF;') };
+});
+const counts = { all: S.length, 'On track': 0, 'At risk': 0, Inactive: 0, Integrity: 0 }; S.forEach(r => counts[r[8]]++);
+const stats = [['all', 'All learners', '276', '#10162F'], ['On track', 'On track', '198', '#0F6B5A'], ['At risk', 'At risk', '41', '#B4480C'], ['Inactive', 'Inactive 7+ days', '37', '#4A5270']].map(([id, l, n, ink]) => ({ l, n, ink, pick: () => this.setState({ status: id }),
+style: 'text-align: left; display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 16px; font: inherit; cursor: pointer; background: #FFFFFF; ' + (st.status === id ? 'border: 2px solid #0F6B5A;' : 'border: 2px solid #E3E7F0;') }));
+const r = S[st.sel];
+const mk = (t, p) => ({ t, p, ink: p < 50 ? '#B4480C' : p < 70 ? '#3B3FD8' : '#0F6B5A' });
+const sel = { name: r[0], ini: r[1], bg: r[2], sec: r[3] === 'LET' ? 'LET Full Review · Section A' : 'LET Math Major · Section A', since: r[10], prog: r[4], mock: r[5], att: r[9], status: r[8], chip: chip(r[8]),
+mastery: [mk('General Education', Math.min(95, r[4] + 14)), mk('Professional Education', Math.max(20, r[4] - 8)), mk('Specialization · Mathematics', Math.max(15, r[4] - 3))],
+attempts: [['Module 2 mock board', r[5]], ['Module 1 check', r[4] > 40 ? '80%' : '53%'], ['Diagnostic', '41%']].map(([t, s]) => ({ t, s, style: 'font-weight: 700; color: ' + (String(s).startsWith('0') || parseInt(s) < 60 ? '#B4480C' : '#0F6B5A') + ';' })),
+hasIntegrity: r[8] === 'Integrity', integrity: [['Left the exam tab (1 of 3)', '7:42 PM'], ['Tried to paste text', '7:44 PM'], ['Left the exam tab (2 of 3)', '7:51 PM'], ['Left the exam tab (3 of 3) · forfeited', '7:58 PM']].map(([t, when]) => ({ t, when })) };
+// Q&A
+const T = [
+['How do I find the inscribed angle if only the arc is given?', 'bea_r', 'BR', 'Circles: arcs and inscribed angles', 'LET Math Major · Section A', '1 hr ago', 'In the practice set, Q4 gives a 130° arc. Is the inscribed angle 130° or 65°? The lesson example only shows the central angle.'],
+['Difference between item difficulty and discrimination?', 'paolo.r', 'PR', 'Test construction and item analysis', 'LET Full Review · Section A', '5 hrs ago', 'I keep mixing up p-value and D-index. Which one tells me if a question is too easy?'],
+['Is the vertex form required in the LET?', 'mara.v', 'MV', 'Quadratic functions', 'LET Math Major · Section A', 'yesterday', 'Will they ask us to convert standard form to vertex form, or just find the vertex?'],
+['Where is the Literature reviewer PDF?', 'liza.m', 'LM', 'Literature: Philippine and world', 'LET Full Review · Section A', '2 days ago', 'The lesson says download the reviewer, but I can’t find the file.']
+];
+const isOpen = (i) => !st.resolved[i] && !(st.replies[i] || []).length;
+const threadsAll = T.map((t, i) => ({ t, i }));
+const shown = threadsAll.filter(({ i }) => st.qaFilter === 'all' || (st.qaFilter === 'open' ? isOpen(i) : !isOpen(i)));
+const threads = shown.map(({ t, i }) => { const on = st.thread === i; const state = st.resolved[i] ? 'Resolved' : (st.replies[i] || []).length ? 'Answered' : 'Open';
+return { title: t[0], who: t[1], lesson: t[3], when: t[5], state, chip: chip(state === 'Open' ? 'At risk' : 'On track').replace('#B4480C', '#3B3FD8').replace('#FFEDDF', '#ECEDFF'), pick: () => this.setState({ thread: i, draft: '' }),
+style: 'display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 14px; font: inherit; color: #10162F; cursor: pointer; background: #FFFFFF; ' + (on ? 'border: 2px solid #0F6B5A;' : 'border: 2px solid #E3E7F0;') }; });
+const c = T[st.thread];
+const openCount = T.filter((_, i) => isOpen(i)).length;
+const qaFilters = [['open', 'Unanswered'], ['done', 'Answered'], ['all', 'All']].map(([id, label]) => ({ label, pick: () => this.setState({ qaFilter: id }),
+style: 'padding: 7px 14px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; ' + (st.qaFilter === id ? 'background: #0F6B5A; color: #FFFFFF; border: 1px solid #0F6B5A;' : 'background: #FFFFFF; color: #10162F; border: 1px solid #E3E7F0;') }));
+const tabs = [['roster', 'Roster', ''], ['qa', 'Q&A', openCount ? openCount + ' open' : '']].map(([id, label, badge]) => ({ label, badge, cur: st.tab === id ? 'page' : 'false', go: () => this.setState({ tab: id }),
+style: 'padding: 9px 16px; border-radius: 10px; border: 0; font: inherit; font-weight: 700; cursor: pointer; ' + (st.tab === id ? 'background: #DDF5EF; color: #0F6B5A;' : 'background: transparent; color: #4A5270;') }));
+return { tabs, isRoster: st.tab === 'roster', isQa: st.tab === 'qa', stats, rows, noRows: rows.length === 0, sel,
+q: st.q, onQ: e => this.setState({ q: e.target.value }), course: st.course, onCourse: e => this.setState({ course: e.target.value }),
+qaFilters, threads, cur: { title: c[0], who: c[1], ini: c[2], lesson: c[3], section: c[4], when: c[5], body: c[6], replies: st.replies[st.thread] || [] },
+draft: st.draft, onDraft: e => this.setState({ draft: e.target.value }),
+post: () => { const d = this.state.draft.trim(); if (d) this.setState({ replies: { ...this.state.replies, [this.state.thread]: [...(this.state.replies[this.state.thread] || []), d] }, draft: '' }); },
+resolve: () => this.setState({ resolved: { ...this.state.resolved, [this.state.thread]: true } }),
+aiDraft: () => this.setState({ draft: '[AI draft — review before posting] An inscribed angle is half the arc it intercepts, so a 130° arc gives a 65° inscribed angle. The central angle on the same arc would be 130°.' }),
+mini: 'background: #F5F7FB; border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px;',
+field: 'height: 42px; border-radius: 10px; border: 1.5px solid #C4CAD9; padding: 0 10px; font: inherit; font-weight: 500; color: #10162F; background: #FFFFFF; box-sizing: border-box; width: 100%;'
 };
 }
 }
