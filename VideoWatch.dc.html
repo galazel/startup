@@ -81,7 +81,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </sc-if>
 
 <sc-if value="{{ giftPacks }}" hint-placeholder-val="{{ false }}">
-<div><button type="button" onClick="{{ backToGifts }}" style="border: 0; background: transparent; padding: 0; font: inherit; font-size: 13px; font-weight: 700; color: #3B3FD8; cursor: pointer">‹ Back to gifts</button><h2 style="margin: 4px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">Get Rebyu coins</h2><p style="margin: 2px 0 0; font-size: 13px; color: #4A5270">Coins are only for gifts. They never expire.</p></div>
+<div><button type="button" onClick="{{ backToGifts }}" style="border: 0; background: transparent; padding: 0; font: inherit; font-size: 13px; font-weight: 700; color: #3B3FD8; cursor: pointer">‹ Back to gifts</button><h2 style="margin: 4px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">Get Rebyu coins</h2><p style="margin: 2px 0 0; font-size: 13px; color: #4A5270">Coins are for gifts and the Store. They never expire.</p></div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px"><sc-for list="{{ packs }}" as="k" hint-placeholder-count="4"><button type="button" onClick="{{ k.buy }}" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 10px; border-radius: 16px; border: 1.5px solid #E3E7F0; background: #FFFFFF; font: inherit; cursor: pointer; color: #10162F"><span aria-hidden="true" style="display: inline-block; width: 30px; height: 30px; border-radius: 50%; background: #FFC93C; border: 3px solid #B07800; box-sizing: border-box"></span><b style="font-size: 18px">{{ k.coins }} coins</b><sc-if value="{{ k.bonus }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 800; color: #0F6B5A">{{ k.bonus }}</span></sc-if><span style="margin-top: 4px; padding: 6px 12px; border-radius: 999px; background: #10162F; color: #FFFFFF; font-size: 13px; font-weight: 800">{{ k.price }}</span></button></sc-for></div>
 </sc-if>
 
@@ -214,7 +214,7 @@ const giftVals = {
   sentIcon: GIFTS[gst.sentGift || 0][0], sentTitle: GIFTS[gst.sentGift || 0][1] + ' sent to ' + GIFT_TO + '!',
   sentNote: (gst.anon ? 'Sent anonymously. ' : 'They will see it came from you. ') + (GIFTS[gst.sentGift || 0][2] ? 'You have ' + coins + ' coins left.' : 'Free gifts left today: 2.'),
   showPacks: () => this.setState({ giftView: 'packs' }), backToGifts: () => this.setState({ giftView: 'pick' }),
-  packs: PACKS.map(([c, price, bonus]) => ({ coins: c, price: '₱' + price, bonus, buy: () => { this.setState({ gift: false, giftView: 'pick' }); openCo({ title: c + ' Rebyu coins', who: 'For sending gifts to educators', price, recurring: false, unlocks: c + ' coins added to your balance right away. Coins never expire.', doneHref: '#', doneLabel: 'Back to gifts' }); } }))
+  packs: PACKS.map(([c, price, bonus]) => ({ coins: c, price: '₱' + price, bonus, buy: () => { this.setState({ gift: false, giftView: 'pick' }); openCo({ title: c + ' Rebyu coins', who: 'For gifts and the Store', price, recurring: false, unlocks: c + ' coins added to your balance right away. Coins never expire.', doneHref: '#', doneLabel: 'Back to gifts' }); } }))
 };
 return { ...coVals, ...giftVals, 
 tabs, doneCount: 2, asmtCount: 5, tabNotes: tab === 'Assessments', tabNext: tab === 'Up next',

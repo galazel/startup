@@ -37,7 +37,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </nav>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["dashboard","programs","prep","workspace","mistakes","educators","community","videos","calendar","library","ai","profile"],"default":"dashboard"},"$preview":{"width":248,"height":1000}}'>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["dashboard","programs","prep","workspace","mistakes","educators","store","community","videos","calendar","library","ai","profile"],"default":"dashboard"},"$preview":{"width":248,"height":1000}}'>
 class Component extends DCLogic {
 renderVals() {
 const active = this.props.active ?? 'dashboard';
@@ -59,6 +59,7 @@ mk('calendar', 'Calendar', 'Calendar.dc.html', 'M4 6h16v15H4zM4 10h16M9 3v4M15 3
 ]},
 { label: 'Explore', items: [
 mk('educators', 'Educators', 'Educators.dc.html', 'M4 21V9l8-5 8 5v12M9 21v-6h6v6'),
+mk('store', 'Store', 'Store.dc.html', 'M4 7h16l-1 4H5zM5 11v9h14v-9M9 20v-5h6v5M4 7l2-4h12l2 4'),
 mk('community', 'Community', 'Community.dc.html', 'M4 5h16v11H9l-5 4z', true),
 mk('videos', 'Videos', 'Videos.dc.html', 'M4 5h16v14H4zM10 9l5 3-5 3z', true)
 ]},
