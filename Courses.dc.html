@@ -33,7 +33,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <sc-if value="{{ isGrid }}" hint-placeholder-val="{{ true }}">
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px">
 <sc-for list="{{ courses }}" as="c" hint-placeholder-count="5">
-<a href="CourseEditor.dc.html" style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; overflow: hidden; text-decoration: none; color: #10162F; display: flex; flex-direction: column">
+<a href="{{ c.href }}" style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; overflow: hidden; text-decoration: none; color: #10162F; display: flex; flex-direction: column">
 <div style="height: 120px; background: {{ c.bg }}; display: flex; align-items: flex-end; padding: 14px; box-sizing: border-box"><span style="{{ c.statusStyle }}">{{ c.status }}</span></div>
 <div style="padding: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 700; font-size: 17px">{{ c.name }}</span><span style="font-size: 13px; color: #4A5270">{{ c.cat }} · {{ c.batch }}</span><div style="display: flex; justify-content: space-between; font-size: 14px; padding-top: 8px; border-top: 1px solid #EEF0F5"><b>{{ c.price }}</b><span style="color: #4A5270">{{ c.enrolled }} enrolled</span></div></div>
 </a>
@@ -43,7 +43,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <sc-if value="{{ isTable }}" hint-placeholder-val="{{ false }}">
 <div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 8px 20px; overflow-x: auto">
 <table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 640px"><thead><tr style="text-align: left; color: #4A5270; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em"><th style="padding: 12px 8px">Program</th><th style="padding: 12px 8px">Category</th><th style="padding: 12px 8px">Price</th><th style="padding: 12px 8px">Enrolled</th><th style="padding: 12px 8px">Status</th><th style="padding: 12px 8px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Actions</span></th></tr></thead>
-<tbody><sc-for list="{{ courses }}" as="c" hint-placeholder-count="5"><tr style="border-top: 1px solid #EEF0F5"><td style="padding: 14px 8px; font-weight: 600">{{ c.name }}</td><td style="padding: 14px 8px">{{ c.cat }}</td><td style="padding: 14px 8px">{{ c.price }}</td><td style="padding: 14px 8px">{{ c.enrolled }}</td><td style="padding: 14px 8px"><span style="{{ c.statusStyle }}">{{ c.status }}</span></td><td style="padding: 14px 8px"><a href="CourseEditor.dc.html" style="font-weight: 700">Edit</a></td></tr></sc-for></tbody></table>
+<tbody><sc-for list="{{ courses }}" as="c" hint-placeholder-count="5"><tr style="border-top: 1px solid #EEF0F5"><td style="padding: 14px 8px; font-weight: 600">{{ c.name }}</td><td style="padding: 14px 8px">{{ c.cat }}</td><td style="padding: 14px 8px">{{ c.price }}</td><td style="padding: 14px 8px">{{ c.enrolled }}</td><td style="padding: 14px 8px"><span style="{{ c.statusStyle }}">{{ c.status }}</span></td><td style="padding: 14px 8px"><a href="{{ c.href }}" style="font-weight: 700">Open</a></td></tr></sc-for></tbody></table>
 </div>
 </sc-if>
 </main>
@@ -60,7 +60,7 @@ const all = [
 ['Criminologist Licensure (CLE) Review', 'Board exam · Criminology', 'Rolling', '₱8,000', 655, 'Published', '#FFF4D1'],
 ['LET Secondary Math Major', 'Board exam · Teachers', '8 weeks', '₱3,500', 0, 'Draft', '#FFEDDF'],
 ['Psychometrician Board Review', 'Board exam · Psychology', '10 weeks', '₱7,500', 0, 'Draft', '#ECEDFF']
-].map(([name, cat, batch, price, enrolled, status, bg]) => ({ name, cat, batch, price, enrolled, status, bg, statusStyle: pill + (status === 'Published' ? 'background: #3B3FD8; color: #FFFFFF;' : 'background: #FFFFFF; color: #4A5270;') }));
+].map(([name, cat, batch, price, enrolled, status, bg], i) => ({ href: 'CourseView.dc.html?c=' + i, name, cat, batch, price, enrolled, status, bg, statusStyle: pill + (status === 'Published' ? 'background: #3B3FD8; color: #FFFFFF;' : 'background: #FFFFFF; color: #4A5270;') }));
 const tab = this.state.tab, v = this.state.view;
 const seg = (on) => 'padding: 8px 14px; min-height: 36px; border: 0; border-radius: 9px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; ' + (on ? 'background: #10162F; color: #FFFFFF;' : 'background: transparent; color: #4A5270;');
 const tabs = ['All', 'Published', 'Draft'].map(label => ({ label, sel: label === tab ? 'true' : 'false', pick: () => this.setState({ tab: label }), style: seg(label === tab) }));
