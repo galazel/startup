@@ -45,7 +45,7 @@ Open them as a visual and behavioral reference — they are NOT production code
 ### Learner
 
 - `Dashboard.dc.html` — Dashboard (matches the capstone MVP bento: today's plan + this week, daily streak, exam readiness gauge, exam countdown, up next, study this first, study notes, score across retakes, mastery by topic, assessment history; exam selector with "+ Add an exam to monitor" (exam picker, target date, start with diagnostic), Customize layout, Export)
-- `AIUsage.dc.html` — Learner AI usage (NEW: credits left, use by feature, cost per action, usage history, Pro upsell)
+- `AIUsage.dc.html` — Learner AI usage (NEW: credits left, use by feature, cost per action, usage history, Pro upsell) Upgrade opens Choose a plan: Weekly / Monthly / Yearly (2 months free) switch; Free (200 credits a month), Plus (800 a month, Popular), Pro (2,000 a month); credits scale with the period (week = ¼ month, year = 12 months); prices are [PRICE] placeholders. How credits are counted: credits = ceil((input tokens × 1 + output tokens × 4) / 1000) with a worked example and a Try it calculator; each action cost shows its typical token counts.
 - `Rewards.dc.html` — Rewards (not in the sidebar; reached from the dashboard level chip and Challenges. level & XP, coins → AI credits, badges, weekly leaderboard, weekly challenge)
 - `Diagnostic.dc.html` — Diagnostic test (NEW: before/after views; not in the sidebar, linked from the plan builder and the dashboard)
 - `CollegePrep.dc.html` — College Prep

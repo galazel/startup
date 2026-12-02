@@ -37,17 +37,33 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </sc-for>
 </section>
 <section style="background: #FFC93C; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
-<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #6B4A00">Rebyu Pro</span>
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">2,000 credits a month</h2>
-<span style="font-size: 14px; font-weight: 600">Unlimited mock exam retakes, priority tutor and full lesson access. [PRICE] / month.</span>
-<a href="#" style="margin-top: auto; align-self: flex-start; padding: 12px 18px; border-radius: 12px; background: #10162F; color: #FFFFFF; font-weight: 700; text-decoration: none">Upgrade to Pro</a>
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #6B4A00">Need more credits?</span>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">Plus and Pro plans</h2>
+<span style="font-size: 14px; font-weight: 600">More credits every week, month or year, plus unlimited mock exam retakes and full lesson access.</span>
+<button type="button" onClick="{{ openPlans }}" style="margin-top: auto; align-self: flex-start; padding: 12px 18px; border-radius: 12px; border: 0; background: #10162F; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Upgrade</button>
 </section>
 </div>
 
 <section style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
 <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700">What each action costs</h2>
+<p style="margin: -6px 0 0; font-size: 13px; color: #4A5270">Typical costs. The exact number depends on how much text goes in and comes out; you always see it before an action runs.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px">
-<sc-for list="{{ costs }}" as="c" hint-placeholder-count="6"><div style="background: #F5F7FB; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 700; font-size: 14px">{{ c.a }}</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800; color: #3B3FD8">{{ c.n }}</span><span style="font-size: 12px; color: #4A5270">{{ c.note }}</span></div></sc-for>
+<sc-for list="{{ costs }}" as="c" hint-placeholder-count="6"><div style="background: #F5F7FB; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 700; font-size: 14px">{{ c.a }}</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800; color: #3B3FD8">{{ c.n }}</span><span style="font-size: 12px; color: #4A5270">{{ c.note }}</span><span style="font-size: 11px; color: #8990A8; margin-top: 2px">{{ c.tok }} tokens</span></div></sc-for>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 2 1 420px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700">How credits are counted</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #4A5270">AI reads text in (your files, your question) and writes text out (the answer, the quiz). Both are measured in tokens, about ¾ of a word each. Writing costs more than reading, so output tokens count 4 times.</p>
+<code style="display: block; background: #10162F; color: #FFC93C; border-radius: 14px; padding: 14px 16px; font-size: 15px; font-weight: 700">credits = ⌈ (input tokens × 1 + output tokens × 4) ÷ 1,000 ⌉</code>
+<p style="margin: 0; font-size: 13px; color: #4A5270">Example: a quiz from a file reads about 6,000 tokens and writes about 1,000 → (6,000 + 4,000) ÷ 1,000 = <b style="color: #10162F">10 credits</b>. Always rounded up to a whole credit.</p>
+</div>
+<div style="flex: 1 1 260px; background: #F5F7FB; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<b style="font-size: 14px">Try it</b>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700">Input tokens<input type="number" value="{{ inTok }}" onChange="{{ onIn }}" min="0" step="500" style="height: 40px; border-radius: 10px; border: 1.5px solid #C4CAD9; padding: 0 10px; font: inherit"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700">Output tokens<input type="number" value="{{ outTok }}" onChange="{{ onOut }}" min="0" step="100" style="height: 40px; border-radius: 10px; border: 1.5px solid #C4CAD9; padding: 0 10px; font: inherit"></label>
+<div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid #E3E7F0; padding-top: 10px"><span style="font-size: 13px; color: #4A5270">{{ calcWork }}</span><b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; color: #3B3FD8">{{ calcCredits }}</b></div>
 </div>
 </section>
 
@@ -59,20 +75,66 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </table>
 </section>
 </main>
+
+<sc-if value="{{ plansOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; background: rgba(16,22,47,0.55); z-index: 20; display: flex; justify-content: center; align-items: flex-start; padding: 50px 20px; overflow: auto">
+<div role="dialog" aria-modal="true" aria-label="Choose a plan" style="width: 100%; max-width: 980px; background: #FFFFFF; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 32px 64px rgba(16,22,47,0.25)">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px"><div><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800">Choose a plan</h2><p style="margin: 4px 0 0; font-size: 14px; color: #4A5270">Credits refill at the start of each billing period. Unused credits do not carry over.</p></div><button type="button" onClick="{{ closePlans }}" aria-label="Close" style="width: 38px; height: 38px; border-radius: 10px; border: 1px solid #E3E7F0; background: #FFFFFF; cursor: pointer">✕</button></div>
+<div role="tablist" aria-label="Billing period" style="align-self: center; display: flex; gap: 4px; background: #F5F7FB; border-radius: 14px; padding: 4px"><sc-for list="{{ periods }}" as="p" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{ p.sel }}" onClick="{{ p.go }}" style="{{ p.style }}">{{ p.label }}<sc-if value="{{ p.badge }}" hint-placeholder-val="{{ false }}"><span style="margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: #DDF5EF; color: #0B5446; font-size: 11px; font-weight: 800">{{ p.badge }}</span></sc-if></button></sc-for></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
+<sc-for list="{{ plans }}" as="pl" hint-placeholder-count="3"><article style="{{ pl.card }}">
+<div style="display: flex; justify-content: space-between; align-items: center"><b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px">{{ pl.name }}</b><sc-if value="{{ pl.tag }}" hint-placeholder-val="{{ false }}"><span style="padding: 3px 10px; border-radius: 999px; background: #FFC93C; color: #10162F; font-size: 11px; font-weight: 800">{{ pl.tag }}</span></sc-if></div>
+<div><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 36px; font-weight: 800">{{ pl.price }}</span><span style="font-size: 14px; color: {{ pl.sub }}"> {{ pl.per }}</span></div>
+<div style="background: {{ pl.creditBg }}; border-radius: 14px; padding: 12px 14px"><b style="font-size: 20px">{{ pl.credits }}</b><span style="font-size: 13px; color: {{ pl.sub }}"> credits {{ pl.cPer }}</span><div style="font-size: 12px; color: {{ pl.sub }}; margin-top: 2px">{{ pl.roughly }}</div></div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px"><sc-for list="{{ pl.features }}" as="f" hint-placeholder-count="4"><li style="display: flex; gap: 8px; font-size: 14px"><span style="color: {{ pl.check }}; font-weight: 800">✓</span>{{ f }}</li></sc-for></ul>
+<button type="button" onClick="{{ pl.pick }}" disabled="{{ pl.current }}" style="{{ pl.btn }}">{{ pl.cta }}</button>
+</article></sc-for>
+</div>
+<p style="margin: 0; font-size: 12px; color: #5A6280; text-align: center">Prices in PHP. [PRICE] values are placeholders until pricing is final. Cancel any time; your plan stays active until the end of the period you paid for.</p>
+</div>
+</div>
+</sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
 class Component extends DCLogic {
+constructor(props) { super(props); this.state = { plans: false, period: 'month', inTok: 6000, outTok: 1000, picked: '' }; }
 renderVals() {
+const st = this.state;
+const PER = { week: ['Weekly', 'a week', 0.25, ''], month: ['Monthly', 'a month', 1, ''], year: ['Yearly', 'a year', 12, '2 months free'] };
+const per = PER[st.period];
+const PLANS = [
+  { id: 'free', name: 'Free', monthly: 200, price: { week: '₱0', month: '₱0', year: '₱0' }, features: ['AI Tutor with sources from your files', 'Flashcards, quizzes, mind maps and games', 'Up to 3 workspaces', '1 mock exam a month'] },
+  { id: 'plus', name: 'Plus', monthly: 800, price: { week: '[PRICE]', month: '[PRICE]', year: '[PRICE]' }, tag: 'Popular', features: ['Everything in Free', 'Unlimited workspaces', 'Unlimited mock exam retakes', 'Weak-topic analytics per workspace'] },
+  { id: 'pro', name: 'Pro', monthly: 2000, price: { week: '[PRICE]', month: '[PRICE]', year: '[PRICE]' }, features: ['Everything in Plus', 'Full lesson access in College Prep', 'Priority AI Tutor', 'Structured courses from your files'] }
+];
+const fmt = n => n.toLocaleString('en-US');
+const plans = PLANS.map(pl => { const hi = pl.id === 'plus'; const cur = pl.id === 'free'; const credits = Math.round(pl.monthly * per[2]); const chosen = st.picked === pl.id;
+  return { ...pl, price: pl.price[st.period], per: pl.id === 'free' ? 'forever' : per[1], cPer: per[1], credits: fmt(credits), roughly: 'about ' + fmt(Math.floor(credits / 2)) + ' tutor questions or ' + fmt(Math.floor(credits / 10)) + ' quizzes',
+    tag: pl.tag || '', current: cur,
+    card: 'border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 14px; ' + (hi ? 'background: #3B3FD8; color: #FFFFFF; box-shadow: 0 16px 36px rgba(59,63,216,0.3);' : 'background: #FFFFFF; border: 1px solid #E3E7F0; color: #10162F;'),
+    sub: hi ? '#E4E5FF' : '#4A5270', creditBg: hi ? 'rgba(255,255,255,0.14)' : '#F5F7FB', check: hi ? '#FFC93C' : '#0F6B5A',
+    cta: cur ? 'Your current plan' : chosen ? 'Selected · continue to payment' : 'Choose ' + pl.name + ' · ' + per[0].toLowerCase(),
+    btn: 'margin-top: auto; padding: 13px; border-radius: 12px; font: inherit; font-weight: 800; ' + (cur ? 'background: #F0F2F7; color: #5A6280; border: 0;' : hi ? 'background: #FFC93C; color: #10162F; border: 0; cursor: pointer;' : 'background: #10162F; color: #FFFFFF; border: 0; cursor: pointer;'),
+    pick: () => this.setState({ picked: pl.id }) }; });
+const inT = Math.max(0, Number(st.inTok) || 0), outT = Math.max(0, Number(st.outTok) || 0);
+const planVals = {
+  plansOpen: st.plans, openPlans: () => this.setState({ plans: true, picked: '' }), closePlans: () => this.setState({ plans: false }),
+  periods: Object.entries(PER).map(([k, [label, , , badge]]) => ({ label, badge, sel: st.period === k ? 'true' : 'false', go: () => this.setState({ period: k, picked: '' }),
+    style: 'display: flex; align-items: center; padding: 10px 18px; border: 0; border-radius: 10px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; ' + (st.period === k ? 'background: #FFFFFF; color: #10162F; box-shadow: 0 1px 3px rgba(16,22,47,0.12);' : 'background: transparent; color: #4A5270;') })),
+  plans,
+  inTok: st.inTok, outTok: st.outTok, onIn: e => this.setState({ inTok: e.target.value }), onOut: e => this.setState({ outTok: e.target.value }),
+  calcWork: '(' + fmt(inT) + ' + ' + fmt(outT) + ' × 4) ÷ 1,000', calcCredits: Math.ceil((inT + outT * 4) / 1000) + ' credits'
+};
 const split = [['AI Tutor questions', 28, '#3B3FD8'], ['Quizzes from files', 10, '#FFC93C'], ['Flashcard decks', 8, '#0F6B5A'], ['Mind maps & summaries', 6, '#B4480C'], ['Study games', 2, '#8990A8']]
 .map(([label, n, c]) => ({ label, n: n + ' credits', w: Math.round(n / 28 * 100), c }));
 const costs = [
-{ a: 'Ask the AI Tutor', n: '2', note: 'per question, with sources from your file' },
-{ a: 'Quiz from a file', n: '10', note: '10 questions with explanations' },
-{ a: 'Flashcard deck', n: '8', note: 'up to 30 cards' },
-{ a: 'Structured course', n: '40', note: 'ordered lessons from your files' },
-{ a: 'Mock exam from files', n: '25', note: '50 items, timed' },
-{ a: 'Study game', n: '6', note: 'from one topic' }
+{ a: 'Ask the AI Tutor', n: '2', note: 'per question, with sources from your file', tok: '≈1,200 in · 200 out' },
+{ a: 'Quiz from a file', n: '10', note: '10 questions with explanations', tok: '≈6,000 in · 1,000 out' },
+{ a: 'Flashcard deck', n: '8', note: 'up to 30 cards', tok: '≈4,000 in · 1,000 out' },
+{ a: 'Structured course', n: '40', note: 'ordered lessons from your files', tok: '≈20,000 in · 5,000 out' },
+{ a: 'Mock exam from files', n: '25', note: '50 items, timed', tok: '≈13,000 in · 3,000 out' },
+{ a: 'Study game', n: '6', note: 'from one topic', tok: '≈2,000 in · 1,000 out' }
 ];
 const log = [
 ['Dec 2', 'AI Tutor · 4 questions on Stoichiometry.pdf', 'Study Mode', 'Chat history', 8],
@@ -82,7 +144,7 @@ const log = [
 ['Nov 28', 'AI Tutor · 6 questions on Reading 4', 'Video lesson', 'Chat history', 12],
 ['Nov 27', 'Study game · Ratios match-up', 'Math Reviewer.pdf', 'Library · Games', 2]
 ].map(([d, a, s, lib, n]) => ({ d, a, s, lib, n }));
-return { split, costs, log };
+return { ...planVals, split, costs, log };
 }
 }
 </script>
