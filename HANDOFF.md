@@ -31,7 +31,7 @@ Open them as a visual and behavioral reference — they are NOT production code
 
 ### Website
 
-- `Main.dc.html` — Home
+- `Main.dc.html` — Home. Section order: hero, About (what Rebyu is, mission and vision, what each role gets, Meet the Team), Roadmap (Idea → Research → Prototype (now) → Testing → Launch → Future plans, then the three delivery phases from the spec: Foundational MVP in progress, Differentiation next, Expansion later), Exams we cover, Why Rebyu, Who it is for, How it works, FAQ, final call to action
 - `ForLearners.dc.html` — For Learners
 - `ForEducators.dc.html` — For Educators
 - `ForInstructors.dc.html` — For Instructors
