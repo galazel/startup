@@ -74,7 +74,10 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <label style="{{ lbl }}">Link to a program (optional)<select style="{{ field }}"><option>Not linked</option><option>LET Full Review 2027</option><option>LET Secondary Math Major</option></select></label>
 <label style="{{ lbl }}">Lesson (optional)<select style="{{ field }}"><option>Not linked</option><option>Linear Equations</option><option>Circles and Arcs</option></select></label>
 </div>
-<div style="{{ lbl }}">Attach assessments<div style="display: flex; gap: 8px; flex-wrap: wrap; font-weight: 600"><sc-for list="{{ attach }}" as="a" hint-placeholder-count="4"><button type="button" onClick="{{ a.toggle }}" aria-pressed="{{ a.pressed }}" style="{{ a.style }}">{{ a.label }}</button></sc-for></div><span style="font-size: 12px; font-weight: 500; color: #4A5270">Learners see these beside the video. Pick from your question bank.</span></div>
+<div style="{{ lbl }}"><span>Assessments <span style="color: #B4480C">*</span> <span style="font-weight: 500; color: #4A5270">required, at least one</span></span><div style="display: flex; gap: 8px; flex-wrap: wrap; font-weight: 600"><sc-for list="{{ attach }}" as="a" hint-placeholder-count="4"><button type="button" onClick="{{ a.toggle }}" aria-pressed="{{ a.pressed }}" style="{{ a.style }}">{{ a.mark }} {{ a.label }}</button></sc-for></div>
+<sc-for list="{{ chosen }}" as="a" hint-placeholder-count="1"><div style="display: grid; grid-template-columns: 130px 1fr auto; gap: 8px; align-items: center; font-weight: 500"><span style="font-size: 13px; font-weight: 700">{{ a.label }}</span><select aria-label="{{ a.pickLabel }}" style="height: 38px; border-radius: 10px; border: 1px solid #C4CAD9; padding: 0 10px; font: inherit; font-size: 13px; background: #FFFFFF"><sc-for list="{{ a.opts }}" as="o" hint-placeholder-count="2"><option>{{ o }}</option></sc-for></select><a href="QuestionBank.dc.html" style="font-size: 12px; font-weight: 700; text-decoration: none">+ Build new</a></div></sc-for>
+<sc-if value="{{ attErr }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #B4480C; font-weight: 600">Add at least one assessment. Learners practice with it beside the video, and wrong answers go to their Mistake bank.</span></sc-if>
+<span style="font-size: 12px; font-weight: 500; color: #4A5270">Learners see these beside the video. Pick from your question bank or build a new one.</span></div>
 <div style="{{ lbl }}">Visibility<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ visOpts }}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.pressed }}" style="{{ o.style }}"><b>{{ o.label }}</b><br><span style="font-size: 12px; font-weight: 500">{{ o.hint }}</span></button></sc-for></div></div>
 <div style="display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid #EEF0F5; padding-top: 12px"><button type="button" onClick="{{ saveDraft }}" style="padding: 11px 18px; border-radius: 12px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Save draft</button><button type="button" onClick="{{ publish }}" style="{{ pubStyle }}">Publish</button></div>
 </div>
@@ -84,14 +87,14 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { tab: 'pub', q: '', added: [], deleted: [], up: false, file: false, title: '', tried: false, att: { 0: true }, vis: 'Public', toast: '' }; }
+constructor(props) { super(props); this.state = { tab: 'pub', q: '', added: [], deleted: [], up: false, file: false, title: '', tried: false, att: {}, vis: 'Public', toast: '' }; }
 renderVals() {
 const st = this.state;
 const BASE = [
 { t: 'Circles & arcs: full walkthrough', short: 'Circles & arcs', bg: '#FFF4D1', len: '18:40', date: 'Nov 24', link: 'LET Secondary Math Major', views: '8.4k', likes: 842, comments: 3, vis: 'Public', asmt: '5 assessments', status: 'pub' },
-{ t: 'UPCAT test-day checklist', short: 'Test day', bg: '#FFEDDF', len: '9:30', date: 'Nov 2', link: 'Not linked', views: '21k', likes: '1.9k', comments: 48, vis: 'Public', asmt: 'No assessments', status: 'pub' },
+{ t: 'UPCAT test-day checklist', short: 'Test day', bg: '#FFEDDF', len: '9:30', date: 'Nov 2', link: 'Not linked', views: '21k', likes: '1.9k', comments: 48, vis: 'Public', asmt: '1 quiz', status: 'pub' },
 { t: 'Child and Adolescent Development recap', short: 'Child dev', bg: '#DDF5EF', len: '32:05', date: 'Nov 20', link: 'LET Full Review 2027', views: '1.2k', likes: 210, comments: 12, vis: 'Enrolled only', asmt: '1 quiz', status: 'pub' },
-{ t: 'Mock exam #3 answer walkthrough', short: 'Mock #3', bg: '#ECEDFF', len: '41:10', date: 'Draft', link: 'LET Full Review 2027', views: '—', likes: '—', comments: '—', vis: 'Enrolled only', asmt: 'No assessments', status: 'draft' }
+{ t: 'Mock exam #3 answer walkthrough', short: 'Mock #3', bg: '#ECEDFF', len: '41:10', date: 'Draft', link: 'LET Full Review 2027', views: '—', likes: '—', comments: '—', vis: 'Enrolled only', asmt: 'Needs an assessment to publish', status: 'draft' }
 ];
 const all = [...st.added, ...BASE].map((v, i) => ({ ...v, i })).filter(v => !st.deleted.includes(v.i));
 const pub = all.filter(v => v.status === 'pub'), drafts = all.filter(v => v.status === 'draft');
@@ -103,21 +106,23 @@ const rows = (st.tab === 'pub' ? pub : drafts).filter(v => !q || v.t.toLowerCase
   viewLabel: 'Open ' + v.t, delLabel: 'Delete ' + v.t, del: () => this.setState({ deleted: [...st.deleted, v.i], toast: 'Video deleted.' }) }));
 const ATT = ['Quiz', 'Practice set', 'Problem solving', 'Timed mock', 'Flashcards'];
 const chip = on => 'padding: 8px 12px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; ' + (on ? 'border: 1.5px solid #3B3FD8; background: #ECEDFF; color: #3B3FD8;' : 'border: 1px solid #E3E7F0; background: #FFFFFF; color: #4A5270;');
-const attach = ATT.map((label, k) => ({ label, pressed: st.att[k] ? 'true' : 'false', style: chip(st.att[k]), toggle: () => this.setState({ att: { ...st.att, [k]: !st.att[k] } }) }));
+const attach = ATT.map((label, k) => ({ label, mark: st.att[k] ? '✓' : '+', pressed: st.att[k] ? 'true' : 'false', style: chip(st.att[k]), toggle: () => this.setState({ att: { ...st.att, [k]: !st.att[k] } }) }));
+const BANK = { 'Quiz': ['Linear equations check · 10 items', 'Circles & arcs check · 10 items'], 'Practice set': ['Linear equations drills · 15 items', 'Arc length problems · 15 items'], 'Problem solving': ['Show-your-solution: systems · 3 problems'], 'Timed mock': ['Algebra mini mock · 25 items · 30 min'], 'Flashcards': ['Algebra formulas deck · 12 cards'] };
+const chosen = ATT.filter((_, k) => st.att[k]).map(label => ({ label, opts: BANK[label], pickLabel: 'Choose a ' + label.toLowerCase() }));
 const VIS = [['Public', 'Everyone on Rebyu'], ['Enrolled only', 'Learners in the linked program'], ['Unlisted', 'Only people with the link']];
 const visOpts = VIS.map(([label, hint]) => ({ label, hint, pressed: st.vis === label ? 'true' : 'false', pick: () => this.setState({ vis: label }), style: 'flex: 1; min-width: 150px; text-align: left; padding: 10px 12px; border-radius: 12px; font: inherit; font-size: 13px; cursor: pointer; ' + (st.vis === label ? 'border: 1.5px solid #3B3FD8; background: #ECEDFF; color: #10162F;' : 'border: 1px solid #E3E7F0; background: #FFFFFF; color: #10162F;') }));
 const nAtt = Object.values(st.att).filter(Boolean).length;
-const make = status => ({ t: st.title.trim(), short: st.title.trim().split(' ').slice(0, 2).join(' '), bg: '#FFF4D1', len: '14:18', date: status === 'pub' ? 'Dec 2' : 'Draft', link: 'Not linked', views: status === 'pub' ? '0' : '—', likes: status === 'pub' ? 0 : '—', comments: status === 'pub' ? 0 : '—', vis: st.vis, asmt: nAtt ? nAtt + (nAtt === 1 ? ' assessment' : ' assessments') : 'No assessments', status });
-const canPub = st.file && st.title.trim();
-const finish = status => { if (!st.title.trim()) return this.setState({ tried: true }); this.setState({ added: [make(status), ...st.added], up: false, file: false, title: '', tried: false, tab: status, toast: status === 'pub' ? 'Video published to your channel.' : 'Saved as a draft.' }); };
+const make = status => ({ t: st.title.trim(), short: st.title.trim().split(' ').slice(0, 2).join(' '), bg: '#FFF4D1', len: '14:18', date: status === 'pub' ? 'Dec 2' : 'Draft', link: 'Not linked', views: status === 'pub' ? '0' : '—', likes: status === 'pub' ? 0 : '—', comments: status === 'pub' ? 0 : '—', vis: st.vis, asmt: nAtt ? nAtt + (nAtt === 1 ? ' assessment' : ' assessments') : 'Needs an assessment to publish', status });
+const canPub = st.file && st.title.trim() && nAtt > 0;
+const finish = status => { if (!st.title.trim() || (status === 'pub' && !nAtt)) return this.setState({ tried: true }); this.setState({ added: [make(status), ...st.added], up: false, file: false, title: '', tried: false, tab: status, toast: status === 'pub' ? 'Video published to your channel.' : 'Saved as a draft.' }); };
 return {
   vidCount: pub.length, toast: st.toast, tabs, rows, empty: !rows.length, q: st.q, onQ: e => this.setState({ q: e.target.value }),
   kpis: [{ l: 'Views · 28 days', v: '64.5k', d: '+12% vs last period' }, { l: 'Watch time', v: '3,940 h', d: '+8%' }, { l: 'New followers', v: '1,204', d: '+19%' }, { l: 'Enrolled from videos', v: '86', d: '+23 this month' }],
   up: st.up, openUpload: () => this.setState({ up: true, toast: '' }), closeUpload: () => this.setState({ up: false }),
   noFile: !st.file, hasFile: st.file, pickFile: () => this.setState({ file: true }),
-  title: st.title, onTitle: e => this.setState({ title: e.target.value }), titleErr: st.tried && !st.title.trim(),
+  title: st.title, onTitle: e => this.setState({ title: e.target.value }), titleErr: st.tried && !st.title.trim(), 
   attach, visOpts,
-  saveDraft: () => finish('draft'), publish: () => { if (!st.file) return; finish('pub'); },
+  saveDraft: () => finish('draft'), publish: () => { if (!st.file) return; finish('pub'); }, chosen, attErr: st.tried && !nAtt,
   pubStyle: 'padding: 11px 20px; border-radius: 12px; border: 0; font: inherit; font-weight: 800; ' + (canPub ? 'background: #3B3FD8; color: #FFFFFF; cursor: pointer;' : 'background: #E3E7F0; color: #5A6280;'),
   lbl: 'display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700;',
   field: 'height: 42px; border-radius: 10px; border: 1px solid #C4CAD9; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 500; background: #FFFFFF; color: #10162F; box-sizing: border-box; width: 100%;'
