@@ -24,7 +24,7 @@ Open them as a visual and behavioral reference — they are NOT production code
 ## Shared components
 - `SiteHeader.dc.html` — public nav with "Who It's For" dropdown
 - `SiteFooter.dc.html` — public footer
-- `Sidebar.dc.html` — learner app sidebar (prop `active`)
+- `Sidebar.dc.html` — learner app sidebar (prop `active`) The name card at the bottom shows two quick balances: coins (620, links to the Store) and AI credits (146, links to AI usage); the name links to Profile.
 - `PortalNav.dc.html` — educator / instructor sidebar (props `role`, `active`)
 
 ## Screens
