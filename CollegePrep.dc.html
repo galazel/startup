@@ -122,6 +122,56 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </div>
 </sc-if>
+
+<!-- ===== Checkout (shared) ===== -->
+<sc-if value="{{ coOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; background: rgba(16,22,47,0.6); z-index: 40; display: flex; justify-content: center; align-items: flex-start; padding: 40px 20px; overflow: auto">
+<div role="dialog" aria-modal="true" aria-label="Checkout" style="width: 100%; max-width: 860px; background: #FFFFFF; border-radius: 28px; overflow: hidden; display: flex; flex-wrap: wrap; box-shadow: 0 32px 64px rgba(16,22,47,0.3)">
+
+<sc-if value="{{ coForm }}" hint-placeholder-val="{{ true }}">
+<!-- order summary -->
+<div style="flex: 1 1 280px; background: #F5F7FB; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: #5A6280">ORDER SUMMARY</span>
+<div style="display: flex; flex-direction: column; gap: 4px"><b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; line-height: 1.15">{{ coTitle }}</b><span style="font-size: 13px; color: #4A5270">{{ coWho }}</span></div>
+<div style="background: #FFFFFF; border-radius: 14px; padding: 12px 14px; font-size: 13px; line-height: 1.5; color: #4A5270"><b style="color: #10162F">What you get:</b> {{ coUnlocks }}</div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; border-top: 1px solid #E3E7F0; padding-top: 12px">
+<div style="display: flex; justify-content: space-between"><span>Price</span><b>{{ coPrice }}</b></div>
+<sc-if value="{{ coHasPromo }}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: space-between; color: #0F6B5A"><span>Promo REBYU10</span><b>−{{ coDiscount }}</b></div></sc-if>
+<div style="display: flex; justify-content: space-between; color: #4A5270; font-size: 13px"><span>VAT (12%, included)</span><span>{{ coVat }}</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid #E3E7F0; padding-top: 10px"><b>Total</b><b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px">{{ coTotal }}</b></div>
+<span style="font-size: 12px; color: #4A5270">{{ coBilling }}</span>
+</div>
+<div style="display: flex; gap: 8px"><input type="text" value="{{ coPromoText }}" onChange="{{ onPromo }}" placeholder="Promo code" aria-label="Promo code" style="flex: 1; height: 40px; border-radius: 10px; border: 1.5px solid #C4CAD9; padding: 0 10px; font: inherit; font-size: 14px; background: #FFFFFF"><button type="button" onClick="{{ applyPromo }}" style="padding: 0 14px; border-radius: 10px; border: 1px solid #10162F; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Apply</button></div>
+<sc-if value="{{ coPromoErr }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #B4480C; font-weight: 600">That code is not valid. Try REBYU10.</span></sc-if>
+</div>
+<!-- payment -->
+<div style="flex: 2 1 420px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">Pay with</h2><button type="button" onClick="{{ closeCo }}" aria-label="Close" style="width: 36px; height: 36px; border-radius: 10px; border: 1px solid #E3E7F0; background: #FFFFFF; cursor: pointer">✕</button></div>
+<div role="radiogroup" aria-label="Payment method" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px"><sc-for list="{{ coMethods }}" as="m" hint-placeholder-count="5"><button type="button" role="radio" aria-checked="{{ m.on }}" onClick="{{ m.pick }}" style="{{ m.style }}"><span style="width: 34px; height: 34px; border-radius: 10px; background: {{ m.bg }}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; flex: none">{{ m.icon }}</span><span style="display: flex; flex-direction: column; text-align: left"><b style="font-size: 14px">{{ m.label }}</b><span style="font-size: 11px; color: #4A5270">{{ m.note }}</span></span></button></sc-for></div>
+<sc-if value="{{ coIsCard }}" hint-placeholder-val="{{ false }}"><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px"><label style="{{ coLbl }} grid-column: span 2">Card number<input type="text" inputmode="numeric" placeholder="1234 5678 9012 3456" style="{{ coField }}"></label><label style="{{ coLbl }}">Expiry<input type="text" placeholder="MM / YY" style="{{ coField }}"></label><label style="{{ coLbl }}">CVC<input type="text" placeholder="123" style="{{ coField }}"></label><label style="{{ coLbl }} grid-column: span 2">Name on card<input type="text" placeholder="Juan Dela Cruz" style="{{ coField }}"></label></div></sc-if>
+<sc-if value="{{ coIsWallet }}" hint-placeholder-val="{{ true }}"><div style="background: #F5F7FB; border-radius: 14px; padding: 12px 14px; font-size: 13px; color: #4A5270; line-height: 1.5">{{ coWalletNote }}</div></sc-if>
+<label style="{{ coLbl }}">Email for the receipt<input type="email" value="juan.delacruz@example.com" style="{{ coField }}"></label>
+<sc-if value="{{ coRecurring }}" hint-placeholder-val="{{ false }}"><label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; cursor: pointer"><input type="checkbox" checked="{{ coRenew }}" onChange="{{ toggleRenew }}" style="width: 18px; height: 18px; accent-color: #3B3FD8; margin-top: 1px"><span><b>Renew automatically</b><br><span style="color: #4A5270">{{ coRenewNote }}</span></span></label></sc-if>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; cursor: pointer"><input type="checkbox" checked="{{ coAgree }}" onChange="{{ toggleAgree }}" style="width: 18px; height: 18px; accent-color: #3B3FD8; margin-top: 1px"><span>I agree to the <a href="#">Terms</a> and <a href="#">Refund policy</a>.</span></label>
+<button type="button" onClick="{{ payNow }}" disabled="{{ coCantPay }}" style="{{ coPayStyle }}">{{ coPayLabel }}</button>
+<span style="font-size: 11px; color: #8990A8; text-align: center">🔒 Secure checkout. Rebyu never sees or stores your card or wallet details.</span>
+</div>
+</sc-if>
+
+<sc-if value="{{ coDone }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1 1 100%; padding: 40px 32px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px">
+<span style="width: 72px; height: 72px; border-radius: 50%; background: #DDF5EF; color: #0F6B5A; display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 800">✓</span>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800">Payment successful</h2>
+<span style="font-size: 15px; color: #4A5270">{{ coTotal }} paid with {{ coMethodLabel }} · Reference RBY-2026-48213</span>
+<div style="background: #F5F7FB; border-radius: 16px; padding: 14px 18px; font-size: 14px; max-width: 520px; line-height: 1.5"><b>{{ coTitle }}</b><br>{{ coUnlocks }}</div>
+<span style="font-size: 13px; color: #4A5270">A receipt was sent to juan.delacruz@example.com.</span>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center"><button type="button" onClick="{{ closeCo }}" style="padding: 13px 18px; border-radius: 12px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Close</button><a href="{{ coDoneHref }}" style="padding: 13px 20px; border-radius: 12px; background: #3B3FD8; color: #FFFFFF; font-weight: 800; text-decoration: none">{{ coDoneLabel }}</a></div>
+</div>
+</sc-if>
+
+</div>
+</div>
+</sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
@@ -159,6 +209,43 @@ canCreate: subCount > 0, cannotCreate: subCount === 0,
 createHref: st.when === 'now' ? 'MockExam.dc.html' : 'Calendar.dc.html',
 createLabel: st.when === 'now' ? 'Create & start' : 'Create & schedule'
 };
+const co = this.state.co || null;
+const coStep = this.state.coStep || 'form';
+const coMethod = this.state.coMethod || 'gcash';
+const peso = n => '₱' + Math.round(n).toLocaleString('en-US');
+const METHODS = [['gcash', 'GCash', 'Pay in the app', 'G', '#0B5BD3'], ['maya', 'Maya', 'Pay in the app', 'M', '#0F6B5A'], ['card', 'Card', 'Visa · Mastercard · JCB', '▭', '#10162F'], ['qrph', 'QR Ph', 'Any bank app', '▦', '#7C4DDB'], ['otc', 'Over the counter', '7-Eleven · Cebuana', '₱', '#B07800']];
+const promo = !!this.state.coPromo;
+const coBase = co ? co.price : 0;
+const coDisc = promo ? Math.round(coBase * 0.1) : 0;
+const coTot = coBase - coDisc;
+const renew = this.state.coRenew === undefined ? !!(co && co.renewDefault) : this.state.coRenew;
+const agree = !!this.state.coAgree;
+const paying = coStep === 'paying';
+const mLabel = (METHODS.find(m => m[0] === coMethod) || METHODS[0])[1];
+const coVals = {
+  coOpen: !!co, coForm: !!co && coStep !== 'done', coDone: !!co && coStep === 'done',
+  coTitle: co ? co.title : '', coWho: co ? co.who : '', coUnlocks: co ? co.unlocks : '',
+  coPrice: peso(coBase), coHasPromo: promo, coDiscount: peso(coDisc), coVat: peso(coTot * 12 / 112), coTotal: peso(coTot),
+  coBilling: co ? (co.recurring ? (renew ? 'Renews ' + co.period + ' until you cancel.' : 'One ' + co.period.replace('every ', '') + ' of access. Does not renew.') : 'One-time payment.') : '',
+  coPromoText: this.state.coPromoText || '', onPromo: e => this.setState({ coPromoText: e.target.value, coPromoErr: false }),
+  applyPromo: () => { const ok = (this.state.coPromoText || '').trim().toUpperCase() === 'REBYU10'; this.setState({ coPromo: ok, coPromoErr: !ok }); }, coPromoErr: !!this.state.coPromoErr,
+  coMethods: METHODS.map(([id, label, note, icon, bg]) => ({ label, note, icon, bg, on: coMethod === id ? 'true' : 'false', pick: () => this.setState({ coMethod: id }),
+    style: 'display: flex; gap: 10px; align-items: center; padding: 10px; border-radius: 14px; font: inherit; color: #10162F; cursor: pointer; ' + (coMethod === id ? 'background: #ECEDFF; border: 2px solid #3B3FD8;' : 'background: #FFFFFF; border: 1.5px solid #E3E7F0;') })),
+  coIsCard: coMethod === 'card', coIsWallet: coMethod !== 'card', coMethodLabel: mLabel,
+  coWalletNote: coMethod === 'qrph' ? 'A QR code appears after you tap Pay. Scan it with any bank or e-wallet app within 15 minutes.' : coMethod === 'otc' ? 'You get a payment code to show at the counter. Access starts once the store confirms payment, usually within an hour.' : 'You will be sent to ' + mLabel + ' to approve the payment, then brought back here.',
+  coRecurring: !!(co && co.recurring), coRenew: renew, toggleRenew: () => this.setState({ coRenew: !renew }),
+  coRenewNote: co && co.recurring ? 'We remind you 3 days before each renewal. Cancel any time in Account settings.' : '',
+  coAgree: agree, toggleAgree: () => this.setState({ coAgree: !agree }),
+  coCantPay: !agree || paying,
+  coPayLabel: paying ? 'Processing payment…' : !agree ? 'Agree to the terms to pay' : 'Pay ' + peso(coTot) + ' with ' + mLabel,
+  coPayStyle: 'padding: 15px; border-radius: 14px; border: 0; font: inherit; font-weight: 800; font-size: 16px; ' + (agree && !paying ? 'background: #3B3FD8; color: #FFFFFF; cursor: pointer;' : 'background: #E3E7F0; color: #5A6280;'),
+  payNow: () => { if (!agree || paying) return; this.setState({ coStep: 'paying' }); setTimeout(() => this.setState({ coStep: 'done' }), 1400); },
+  closeCo: () => this.setState({ co: null, coStep: 'form', coPromo: false, coPromoText: '', coPromoErr: false, coAgree: false, coRenew: undefined }),
+  coDoneHref: co ? co.doneHref : '#', coDoneLabel: co ? co.doneLabel : '',
+  coLbl: 'display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700;',
+  coField: 'height: 42px; border-radius: 10px; border: 1.5px solid #C4CAD9; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 500;'
+};
+const openCo = (o) => this.setState({ co: o, coStep: 'form', coAgree: false, coPromo: false, coPromoText: '', coRenew: undefined });
 const ACCESS = [['week', 'Weekly access', '₱199', 'for 7 days', 'Good for a final push before your exam.', ''], ['month', 'Monthly access', '₱299', 'for 30 days', 'About ₱10 a day. Best for steady review over several weeks.', 'Better value']];
 const accSel = this.state.access || 'month';
 const accessVals = {
@@ -168,9 +255,9 @@ const accessVals = {
   accessPerks: ['All lessons in every subject (128 lessons)', 'Unlimited attempts on quizzes and practice sets', 'Unlimited mock exam retakes', 'Retake the diagnostic to track progress', 'Full explanations for every answer, right or wrong', 'Unit and major exams on each learning path', 'Mistake bank and weak-topic plan for each subject', 'Completion certificate per subject'],
   accessSummary: (accSel === 'week' ? 'Weekly access · 7 days' : 'Monthly access · 30 days') + ' · all 6 subjects',
   accessCta: 'Continue · ' + (accSel === 'week' ? '₱199 for 7 days' : '₱299 for 30 days'),
-  accessDone: !!this.state.accessDone, payUnlock: () => this.setState({ accessDone: true })
+  accessDone: false, payUnlock: () => { openCo({ title: 'College Prep · ' + (accSel === 'week' ? 'weekly access' : 'monthly access'), who: 'All 6 subjects · ' + (accSel === 'week' ? '7 days' : '30 days'), price: accSel === 'week' ? 199 : 299, recurring: true, renewDefault: false, period: accSel === 'week' ? 'every week' : 'every month', unlocks: 'All 128 lessons, unlimited quiz and mock exam attempts, diagnostic retakes and full explanations in every subject.', doneHref: 'Subject.dc.html', doneLabel: 'Start learning' }); this.setState({ unlock: false }); }
 };
-return { subjects, ...modalVals, ...accessVals };
+return { subjects, ...modalVals, ...accessVals, ...coVals };
 }
 }
 </script>
