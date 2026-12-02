@@ -351,7 +351,7 @@ const coVals = {
 const openCo = (o) => this.setState({ co: o, coStep: 'form', coAgree: false, coPromo: false, coPromoText: '', coRenew: undefined });
 const PACKS = [[50, 50, ''], [120, 110, '+10 bonus'], [300, 260, '+40 bonus'], [700, 560, '+140 bonus']];
 const coinVals = {
-  coins: 120, packsOpen: !!this.state.packs, openPacks: () => this.setState({ packs: true }), closePacks: () => this.setState({ packs: false }),
+  coins: 620, packsOpen: !!this.state.packs, openPacks: () => this.setState({ packs: true }), closePacks: () => this.setState({ packs: false }),
   packs: PACKS.map(([c, price, bonus]) => ({ coins: c, price: '₱' + price, bonus, buy: () => { this.setState({ packs: false }); openCo({ title: c + ' Rebyu coins', who: 'For gifts and the Store', price, recurring: false, unlocks: c + ' coins added to your balance right away. Coins never expire.', doneHref: 'Profile.dc.html', doneLabel: 'Back to my profile' }); } })),
   coinLog: [['Bought 120 coins', 'Nov 30', '+120', true], ['☕ Kape to Sir Migs Math', 'Nov 28', '−15', false], ['⭐ Gold star to Ma’am Ria Reads', 'Nov 20', '−50', false], ['Bought 50 coins', 'Nov 18', '+50', true]].map(([what, date, n, plus]) => ({ what, date, n, style: 'color: ' + (plus ? '#0F6B5A' : '#10162F') + ';' }))
 };
