@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rebyu — Mind map</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F7FB}
+a{color:#3B3FD8}a:hover{color:#272AA8}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F; display: flex; flex-direction: column">
+<header style="background: #FFFFFF; border-bottom: 1px solid #E3E7F0; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
+<a href="Workspace.dc.html" style="padding: 10px 14px; border-radius: 12px; background: #F5F7FB; color: #10162F; text-decoration: none; font-weight: 600; font-size: 14px">‹ Workspace</a>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: #C2185B">MIND MAP</span><b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px">Circle theorems</b><span style="font-size: 13px; color: #4A5270">From Geometry Practice Set.pdf · {{ nodeCount }} ideas in {{ branchCount }} branches</span></div>
+<div style="display: flex; gap: 6px; align-items: center; background: #F5F7FB; border-radius: 12px; padding: 4px"><button type="button" onClick="{{ zoomOut }}" aria-label="Zoom out" style="{{ iconBtn }}">−</button><span style="min-width: 48px; text-align: center; font-size: 13px; font-weight: 700">{{ zoomLabel }}</span><button type="button" onClick="{{ zoomIn }}" aria-label="Zoom in" style="{{ iconBtn }}">+</button></div>
+<button type="button" onClick="{{ toggleAll }}" style="{{ ghost }}">{{ toggleLabel }}</button>
+<button type="button" onClick="{{ save }}" style="padding: 10px 16px; border-radius: 12px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">{{ saveLabel }}</button>
+</header>
+
+<div style="flex: 1; display: flex; flex-wrap: wrap; gap: 20px; padding: 20px 24px 32px; align-items: flex-start">
+<section style="flex: 3 1 640px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; overflow: hidden; position: relative">
+<div style="position: absolute; left: 16px; top: 14px; display: flex; gap: 8px; flex-wrap: wrap; z-index: 1"><sc-for list="{{ legend }}" as="g" hint-placeholder-count="5"><button type="button" onClick="{{ g.focus }}" style="{{ g.style }}"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{ g.c }}"></span>{{ g.t }}</button></sc-for></div>
+<svg viewBox="0 0 1200 820" width="100%" role="img" aria-label="Mind map of circle theorems" style="display: block; background-image: radial-gradient(#E3E7F0 1px, transparent 1px); background-size: 22px 22px">
+<g transform="{{ viewTransform }}">
+<sc-for list="{{ links }}" as="l" hint-placeholder-count="12"><path d="{{ l.d }}" fill="none" stroke="{{ l.c }}" stroke-width="{{ l.w }}" stroke-linecap="round" opacity="{{ l.o }}"></path></sc-for>
+<sc-for list="{{ nodes }}" as="n" hint-placeholder-count="12"><g onClick="{{ n.pick }}" style="cursor: pointer" opacity="{{ n.o }}">
+<rect x="{{ n.x0 }}" y="{{ n.y0 }}" width="{{ n.w }}" height="{{ n.h }}" rx="{{ n.r }}" fill="{{ n.fill }}" stroke="{{ n.stroke }}" stroke-width="{{ n.sw }}"></rect>
+<text x="{{ n.x }}" y="{{ n.ty }}" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="{{ n.fs }}" font-weight="{{ n.fw }}" fill="{{ n.ink }}">{{ n.t }}</text>
+</g></sc-for>
+</g>
+</svg>
+<p style="position: absolute; left: 16px; bottom: 12px; margin: 0; font-size: 12px; color: #5A6280">Click an idea to see its note and source. Click a branch name above to focus it.</p>
+</section>
+
+<aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<span style="align-self: flex-start; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; background: {{ sel.soft }}; color: {{ sel.c }}">{{ sel.branch }}</span>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">{{ sel.t }}</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4A5270">{{ sel.note }}</p>
+<span style="font-size: 12px; color: #5A6280">📄 {{ sel.src }}</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: #5A6280; padding: 0 4px">STUDY THIS BRANCH</span>
+<a href="Flashcards.dc.html" style="{{ action }}">🗂 Make flashcards from “{{ sel.branchName }}”</a>
+<a href="Quiz.dc.html" style="{{ action }}">❓ Quiz me on “{{ sel.branchName }}”</a>
+<a href="StudyMode.dc.html" style="{{ action }}">✨ Ask the AI Tutor about “{{ sel.t }}”</a>
+</div>
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div role="status" style="background: #DDF5EF; border-radius: 14px; padding: 12px 14px; font-size: 14px">{{ toast }}</div></sc-if>
+</aside>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { sel: 'root', zoom: 1, collapsed: {}, focus: null, saved: false, toast: '' }; }
+renderVals() {
+const st = this.state;
+const SRC = 'Geometry Practice Set.pdf';
+const ROOT = { id: 'root', t: 'Circles', note: 'A circle is every point the same distance from a centre. This map groups what the file covers about its parts, angles, arcs, areas and theorems.', src: SRC + ' · pages 1–14' };
+const B = [
+  { t: 'Parts of a circle', c: '#3B3FD8', soft: '#ECEDFF', kids: [['Radius', 'The distance from the centre to any point on the circle.', 2], ['Diameter', 'A chord through the centre; twice the radius.', 2], ['Chord', 'A segment joining two points on the circle.', 3], ['Tangent', 'A line that touches the circle at exactly one point.', 3]] },
+  { t: 'Angles', c: '#C2185B', soft: '#FFE4EE', kids: [['Central angle', 'Its vertex is the centre; it equals its intercepted arc.', 5], ['Inscribed angle', 'Its vertex is on the circle; it is half its intercepted arc.', 6], ['Angle in a semicircle', 'An inscribed angle that intercepts a diameter is always 90°.', 6]] },
+  { t: 'Arcs', c: '#B07800', soft: '#FFF4D1', kids: [['Minor arc', 'An arc smaller than a semicircle, under 180°.', 7], ['Major arc', 'An arc larger than a semicircle, over 180°.', 7], ['Arc length', 'Arc length = (θ ÷ 360) × 2πr.', 8]] },
+  { t: 'Area & sectors', c: '#0F6B5A', soft: '#DDF5EF', kids: [['Area', 'A = πr².', 9], ['Sector area', 'Sector area = (θ ÷ 360) × πr².', 10]] },
+  { t: 'Theorems', c: '#7C4DDB', soft: '#F1EAFF', kids: [['Tangent ⟂ radius', 'A tangent is perpendicular to the radius at the point of contact.', 12], ['Equal chords', 'Equal chords are the same distance from the centre.', 13]] }
+];
+const CX = 600, CY = 440, R1 = 215, R2 = 175;
+const width = (t, fs) => Math.round(t.length * fs * 0.56 + 30);
+const nodes = [], links = [];
+const sel = { root: ROOT };
+const dimOf = bi => st.focus !== null && st.focus !== bi;
+nodes.push({ id: 'root', t: ROOT.t, x: CX, y: CY, fs: 22, fw: 800, fill: '#10162F', ink: '#FFFFFF', stroke: '#10162F', sw: 0, h: 56, r: 28, o: 1 });
+B.forEach((b, bi) => {
+  const a = -Math.PI / 2 + bi * (2 * Math.PI / B.length);
+  const bx = CX + Math.cos(a) * R1 * 1.25, by = CY + Math.sin(a) * R1;
+  const bid = 'b' + bi; const dim = dimOf(bi);
+  sel[bid] = { t: b.t, note: b.kids.length + ' ideas: ' + b.kids.map(k => k[0]).join(', ') + '.', src: SRC + ' · pages ' + b.kids[0][2] + '–' + b.kids[b.kids.length - 1][2], branch: b.t, c: b.c, soft: b.soft, bi };
+  links.push({ d: 'M' + CX + ' ' + CY + ' Q ' + ((CX + bx) / 2) + ' ' + (CY) + ' ' + bx + ' ' + by, c: b.c, w: 6, o: dim ? 0.2 : 0.9 });
+  nodes.push({ id: bid, t: b.t, x: bx, y: by, fs: 16, fw: 800, fill: b.c, ink: '#FFFFFF', stroke: b.c, sw: 0, h: 44, r: 22, o: dim ? 0.25 : 1 });
+  if (st.collapsed[bi]) return;
+  const n = b.kids.length;
+  b.kids.forEach(([t, note, page], ki) => {
+    const spread = 0.9; const ka = a + (n === 1 ? 0 : (ki - (n - 1) / 2) * (spread / Math.max(1, n - 1)) * 1.6);
+    const kx = bx + Math.cos(ka) * R2 * 1.15, ky = by + Math.sin(ka) * R2 * 0.75;
+    const kid = 'k' + bi + '-' + ki;
+    sel[kid] = { t, note, src: SRC + ' · page ' + page, branch: b.t, c: b.c, soft: b.soft, bi };
+    links.push({ d: 'M' + bx + ' ' + by + ' L ' + kx + ' ' + ky, c: b.c, w: 2.5, o: dim ? 0.15 : 0.7 });
+    nodes.push({ id: kid, t, x: kx, y: ky, fs: 14, fw: 600, fill: b.soft, ink: '#10162F', stroke: b.c, sw: 1.5, h: 36, r: 12, o: dim ? 0.2 : 1 });
+  });
+});
+const outNodes = nodes.map(nd => { const w = width(nd.t, nd.fs); const on = st.sel === nd.id;
+  return { ...nd, w, x0: nd.x - w / 2, y0: nd.y - nd.h / 2, ty: nd.y + nd.fs * 0.36, stroke: on ? '#FFC93C' : nd.stroke, sw: on ? 4 : nd.sw, pick: () => this.setState({ sel: nd.id, toast: '' }) }; });
+const s0 = sel[st.sel] || sel.root;
+const z = st.zoom;
+const anyCollapsed = Object.values(st.collapsed).some(Boolean);
+return {
+  nodes: outNodes, links,
+  nodeCount: B.reduce((a, b) => a + b.kids.length, 0), branchCount: B.length,
+  viewTransform: 'translate(' + (600 - 600 * z) + ' ' + (440 - 440 * z) + ') scale(' + z + ')',
+  zoomLabel: Math.round(z * 100) + '%',
+  zoomIn: () => this.setState({ zoom: Math.min(1.6, +(st.zoom + 0.1).toFixed(1)) }), zoomOut: () => this.setState({ zoom: Math.max(0.6, +(st.zoom - 0.1).toFixed(1)) }),
+  toggleLabel: anyCollapsed ? 'Expand all' : 'Collapse all',
+  toggleAll: () => this.setState({ collapsed: anyCollapsed ? {} : Object.fromEntries(B.map((_, i) => [i, true])) }),
+  legend: [{ t: 'All branches', c: '#10162F', bi: null }].concat(B.map((b, i) => ({ t: b.t, c: b.c, bi: i }))).map(g => ({ ...g, focus: () => this.setState({ focus: g.bi, sel: g.bi === null ? 'root' : 'b' + g.bi }),
+    style: 'display: flex; gap: 6px; align-items: center; padding: 6px 10px; border-radius: 999px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; ' + (st.focus === g.bi ? 'background: #10162F; color: #FFFFFF; border: 1px solid #10162F;' : 'background: #FFFFFF; color: #10162F; border: 1px solid #E3E7F0;') })),
+  sel: { t: s0.t, note: s0.note, src: s0.src, branch: s0.branch || 'Main topic', branchName: s0.branch || 'Circles', c: s0.c || '#10162F', soft: s0.soft || '#F0F2F7' },
+  saveLabel: st.saved ? 'Saved ✓' : 'Save to Library', save: () => this.setState({ saved: true, toast: 'Saved to your Library under Mind maps.' }), toast: st.toast,
+  iconBtn: 'width: 34px; height: 34px; border-radius: 9px; border: 0; background: #FFFFFF; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer;',
+  ghost: 'padding: 10px 14px; border-radius: 12px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer;',
+  action: 'display: block; padding: 11px 12px; border-radius: 12px; background: #F5F7FB; color: #10162F; text-decoration: none; font-size: 14px; font-weight: 600;'
+};
+}
+}
+</script>
+</body>
+</html>
