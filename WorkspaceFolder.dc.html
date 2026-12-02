@@ -43,6 +43,15 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </section>
 
+
+<!-- Topics: what every item here is tagged to -->
+<section style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; flex-wrap: wrap"><div><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">Topics · {{ topicCount }}</h2><p style="margin: 4px 0 0; font-size: 13px; color: #4A5270">Rebyu found these in your files. Every flashcard, question and game item made here is tagged to one of them.</p></div>
+<sc-if value="{{ hasUntagged }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ reviewUntagged }}" style="padding: 9px 12px; border-radius: 10px; border: 1px solid #F2B8A0; background: #FFF3EE; color: #B4480C; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">{{ untaggedLabel }}</button></sc-if></div>
+<div style="display: grid; grid-template-columns: 2fr 2fr 0.8fr 1fr; gap: 8px; padding: 0 4px; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: #5A6280"><span>TOPIC</span><span>FROM</span><span>ITEMS</span><span>MASTERY</span></div>
+<sc-for list="{{ topics }}" as="t" hint-placeholder-count="4"><div style="display: grid; grid-template-columns: 2fr 2fr 0.8fr 1fr; gap: 8px; align-items: center; padding: 10px 4px; border-top: 1px solid #EEF0F5; font-size: 13px"><b>{{ t.name }}</b><span style="color: #4A5270">📄 {{ t.src }}</span><span>{{ t.items }}</span><span style="{{ t.chip }}">{{ t.mastery }}</span></div></sc-for>
+<sc-if value="{{ showUntagged }}" hint-placeholder-val="{{ false }}"><div style="background: #FFF3EE; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; font-size: 13px"><b>Rebyu was not sure where these go. Pick a topic so they count:</b><sc-for list="{{ untagged }}" as="u" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap"><span>“{{ u.q }}” <span style="color: #4A5270">· {{ u.from }}</span></span><select aria-label="Topic for this item" style="height: 34px; border-radius: 8px; border: 1px solid #C4CAD9; font: inherit; font-size: 12px; background: #FFFFFF"><option>Choose a topic…</option><sc-for list="{{ topicNames }}" as="n" hint-placeholder-count="3"><option>{{ n }}</option></sc-for></select></div></sc-for></div></sc-if>
+</section>
 <div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start">
 <!-- Made in this workspace -->
 <section style="flex: 3 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
@@ -78,7 +87,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); let ws = 'Chemistry finals'; try { ws = new URLSearchParams(location.search).get('ws') || ws; } catch (e) {} this.state = { ws, kind: 'all', menu: false, added: 0 }; }
+constructor(props) { super(props); let ws = 'Chemistry finals'; try { ws = new URLSearchParams(location.search).get('ws') || ws; } catch (e) {} this.state = { ws, kind: 'all', menu: false, added: 0, showUntagged: false }; }
 renderVals() {
 const st = this.state;
 const WS = {
@@ -99,13 +108,29 @@ const ITEMS = [
 ['Circle theorems', 'MIND MAP', '12 ideas', 'Edited 3 days ago · 5 branches', '#FFE3EC', 'MindMap.dc.html', 'Geometry']
 ].map(([t, kind, thumb, meta, bg, href, ws]) => ({ t, kind, thumb, meta, bg, href, ws }));
 const META = { 'UPCAT Reading Reviewer.pdf': ['PDF', '42 pages', '#FFEDDF'], 'Algebra Formulas.pdf': ['PDF', '18 pages', '#FFEDDF'], 'Philippine Literature Timeline.pptx': ['PPT', '24 slides', '#FFF4D1'], 'Stoichiometry Drills.pdf': ['PDF', '9 pages', '#FFEDDF'], 'Earth Science Notes.docx': ['DOC', '11 pages', '#ECEDFF'], 'Geometry Practice Set.pdf': ['PDF', '14 pages', '#FFEDDF'] };
-const w = WS[st.ws] || { for: 'New workspace', color: '#7C4DDB', files: [], weak: null };
+const TOPICS = {
+  'UPCAT Prep': { t: [['Reading: main idea', 'UPCAT Reading Reviewer.pdf · p.1–12', 18, 58], ['Vocabulary in context', 'UPCAT Reading Reviewer.pdf · p.13–20', 22, 77], ['Algebra word problems', 'Algebra Formulas.pdf · p.4–12', 14, 41], ['Philippine literature', 'Philippine Literature Timeline.pptx · slides 1–24', 9, 63]], u: [['Which sentence states the author’s purpose?', 'Reading key terms'], ['Simplify 3(x − 2) + 4', 'Algebra recall quiz']] },
+  'Chemistry finals': { t: [['Mole ratios', 'Stoichiometry Drills.pdf · p.1–3', 12, 36], ['Limiting reagents', 'Stoichiometry Drills.pdf · p.4–5', 8, 47], ['Rocks and minerals', 'Earth Science Notes.docx · p.1–6', 10, 70], ['Weathering and erosion', 'Earth Science Notes.docx · p.7–11', 0, null]], u: [['Name two products of combustion', 'Stoichiometry check']] },
+  'Geometry': { t: [['Inscribed angles', 'Geometry Practice Set.pdf · p.4–6', 6, 44], ['Arc length', 'Geometry Practice Set.pdf · p.7–8', 5, 52], ['Sector area', 'Geometry Practice Set.pdf · p.9–10', 4, 66], ['Tangents', 'Geometry Practice Set.pdf · p.11–14', 0, null]], u: [] }
+};
+let saved = null; try { saved = JSON.parse(localStorage.getItem('rebyu_ws_' + st.ws) || 'null'); } catch (e) {}
+const tp = TOPICS[st.ws] || { t: saved ? saved.topics.map(([name, src]) => [name, src, 0, null]) : [], u: [] };
+const topicVals = {
+  topicCount: tp.t.length, topicNames: tp.t.map(t => t[0]),
+  topics: tp.t.map(([name, src, items, m]) => ({ name, src, items: items || '—', mastery: m === null ? 'Not studied yet' : m + '%',
+    chip: 'justify-self: start; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; ' + (m === null ? 'background: #F0F2F7; color: #5A6280;' : m < 50 ? 'background: #FFE1D6; color: #8A3608;' : m < 70 ? 'background: #E4E5FF; color: #272AA8;' : 'background: #DDF5EF; color: #0B5446;') })),
+  hasUntagged: tp.u.length > 0, untaggedLabel: tp.u.length + (tp.u.length === 1 ? ' untagged item · review' : ' untagged items · review'),
+  showUntagged: st.showUntagged && tp.u.length > 0, reviewUntagged: () => this.setState({ showUntagged: !st.showUntagged }),
+  untagged: tp.u.map(([q, from]) => ({ q, from }))
+};
+const w = WS[st.ws] || { for: saved ? saved.for : 'New workspace', color: saved ? saved.color : '#7C4DDB', files: saved ? saved.files.map(f => f[0]) : [], weak: null };
 const fileNames = w.files.concat(st.added ? ['Geometry Practice Set 2.pdf'] : []);
-const files = fileNames.map(n => { const m = META[n] || ['PDF', 'just uploaded', '#FFEDDF']; return { name: n, ext: m[0], meta: m[1], tint: m[2] }; });
+const savedMeta = saved ? Object.fromEntries(saved.files.map(([n, size]) => [n, [n.split('.').pop().slice(0, 3).toUpperCase(), size, '#FFEDDF']])) : {};
+const files = fileNames.map(n => { const m = META[n] || savedMeta[n] || ['PDF', 'just uploaded', '#FFEDDF']; return { name: n, ext: m[0], meta: m[1], tint: m[2] }; });
 const mine = ITEMS.filter(r => r.ws === st.ws);
 const KINDS = [['all', 'All'], ['FLASHCARDS', 'Flashcards'], ['QUIZ', 'Quizzes'], ['MOCK EXAM', 'Mock exams'], ['MIND MAP', 'Mind maps'], ['GAME', 'Games'], ['COURSE', 'Courses']];
 const TOOLS = [['flash', 'Flashcards', '🗂', '#FFC93C'], ['quiz', 'Quiz', '❓', '#E4E5FF'], ['course', 'Course', '☰', '#7FD8C4'], ['mindmap', 'Mind map', '🧠', '#FFB3C7'], ['mock', 'Mock exam', '⏱', '#FF8A5B'], ['game', 'Games', '🎮', '#8E91FF'], ['study', 'Study Mode', '📖', '#FFF4D1']];
-return {
+return { ...topicVals,
   name: st.ws, color: w.color, forLabel: w.for.toUpperCase(),
   summary: files.length + (files.length === 1 ? ' file · ' : ' files · ') + mine.length + ' made' + (w.weak ? ' · weakest ' + w.weak[0] : ''),
   dashHref: 'Dashboard.dc.html?ws=' + encodeURIComponent(st.ws),
