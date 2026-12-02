@@ -28,7 +28,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
 <label style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #4A5270"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Exam</span>
-<select value="{{ goal }}" onChange="{{ onGoal }}" style="height: 46px; min-width: 220px; border-radius: 14px; border: 1px solid #E3E7F0; padding: 0 12px; font: inherit; font-weight: 700; color: #10162F; background: #FFFFFF"><sc-for list="{{ goals }}" as="g" hint-placeholder-count="3"><option value="{{ g }}">{{ g }}</option></sc-for><option value="__add">+ Add an exam to monitor</option></select></label>
+<select value="{{ goal }}" onChange="{{ onGoal }}" style="height: 46px; min-width: 220px; border-radius: 14px; border: 1px solid #E3E7F0; padding: 0 12px; font: inherit; font-weight: 700; color: #10162F; background: #FFFFFF"><optgroup label="Exams"><sc-for list="{{ goals }}" as="g" hint-placeholder-count="3"><option value="{{ g }}">{{ g }}</option></sc-for></optgroup><optgroup label="My workspaces"><sc-for list="{{ wsGoals }}" as="w" hint-placeholder-count="3"><option value="{{ w.v }}">📁 {{ w.name }}</option></sc-for></optgroup><option value="__add">+ Add an exam to monitor</option></select></label>
 <button type="button" onClick="{{ toggleEdit }}" style="{{ editStyle }}">{{ editLabel }}</button>
 <button type="button" style="height: 46px; padding: 0 16px; border-radius: 14px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; font-weight: 700; color: #10162F; cursor: pointer">Export</button>
 <button type="button" aria-label="Notifications" style="width: 46px; height: 46px; border-radius: 14px; border: 1px solid #E3E7F0; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10162F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4zM10 21h4"></path></svg></button>
@@ -37,6 +37,14 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 
 <sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}">
 <div style="background: #FFF4D1; border-radius: 16px; padding: 12px 16px; font-size: 14px; font-weight: 600">Drag tiles to move them and pull a corner to resize. Your layout is saved to your account.</div>
+</sc-if>
+
+<sc-if value="{{ isWs }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap; background: #FFFFFF; border: 1px solid #E3E7F0; border-left: 6px solid {{ wsColor }}; border-radius: 18px; padding: 14px 18px">
+<span style="font-size: 26px">📁</span>
+<div style="flex: 1; min-width: 240px"><b style="font-size: 16px">Workspace: {{ wsName }}</b><div style="font-size: 13px; color: #4A5270">Built from what you made and answered in this workspace: {{ wsMade }}.</div></div>
+<a href="Workspace.dc.html" style="padding: 10px 14px; border-radius: 12px; background: #F5F7FB; font-weight: 700; text-decoration: none">Open workspace →</a>
+</div>
 </sc-if>
 
 <!-- Bento grid: 6 columns -->
@@ -123,8 +131,8 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <!-- Focus topic (col 3) -->
 <section style="{{ tile }} grid-column: span 3; background: #FFEDDF; border-color: #FFEDDF; gap: 8px">
 <div style="display: flex; justify-content: space-between; align-items: flex-start"><span style="{{ kicker }} color: #B4480C">Study this first</span><span style="padding: 6px 10px; border-radius: 999px; background: #FFFFFF; color: #B4480C; font-size: 11px; font-weight: 800">HIGH PRIORITY</span></div>
-<span style="margin-top: auto; font-family: 'Bricolage Grotesque', sans-serif; font-size: 64px; font-weight: 800; line-height: 1; color: #B4480C">38%</span>
-<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">Geometry: circles &amp; arcs</span>
+<span style="margin-top: auto; font-family: 'Bricolage Grotesque', sans-serif; font-size: 64px; font-weight: 800; line-height: 1; color: #B4480C">{{ focusPct }}%</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">{{ focusTopic }}</span>
 <span style="font-size: 14px; font-weight: 600; color: #8A3A0C">Your weakest topic. Start here.</span>
 <a href="MistakeBank.dc.html" style="align-self: flex-start; margin-top: 6px; padding: 11px 18px; border-radius: 12px; background: #B4480C; color: #FFFFFF; font-weight: 700; text-decoration: none">study now →</a>
 </section>
@@ -204,7 +212,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1800}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { done: { 0: true }, goal: 'UPCAT', editing: false, goals: ['UPCAT', 'DOST-SEI Scholarship', 'Civil Service Exam'], adding: false, pick: null }; }
+constructor(props) { super(props); let g0 = 'UPCAT'; try { const w = new URLSearchParams(location.search).get('ws'); if (w && w !== 'all') g0 = 'ws:' + w; } catch (e) {} this.state = { done: { 0: true }, goal: g0, editing: false, goals: ['UPCAT', 'DOST-SEI Scholarship', 'Civil Service Exam'], adding: false, pick: null }; }
 renderVals() {
 const st = this.state;
 const raw = [
@@ -228,10 +236,19 @@ const kept = i !== 2;
 return { d, kept, style: 'width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; ' + (kept ? 'background: #10162F; color: #FFC93C;' : 'background: rgba(16,22,47,0.12); color: transparent;') };
 });
 const band = p => p < 50 ? 'Study this first' : p < 70 ? 'Needs practice' : 'Almost there';
-const mastery = [
+const MASTERY_ALL = [
 ['Geometry: circles & arcs', 'Math', 38, 24], ['Philippine literature', 'Language', 45, 18], ['Chemistry: stoichiometry', 'Science', 52, 30],
 ['Data interpretation', 'Math', 61, 22], ['Reading comprehension', 'Language', 74, 40], ['Earth science', 'Science', 81, 27]
-].map(([topic, subject, pct, answers]) => ({ topic, subject, pct, answers, band: band(pct), color: pct < 50 ? '#B4480C' : pct < 70 ? '#3B3FD8' : '#0F6B5A' }));
+];
+const WS = {
+  'UPCAT Prep': { color: '#3B3FD8', made: '3 files, 1 flashcard deck, 1 quiz, 1 mock exam', m: [['Algebra word problems', 'Math', 41, 26], ['Reading: main idea', 'Language', 58, 40], ['Philippine literature', 'Language', 63, 18], ['Vocabulary in context', 'Language', 77, 32]] },
+  'Chemistry finals': { color: '#0F6B5A', made: '2 files, 1 game, 1 course', m: [['Mole ratios', 'Stoichiometry', 36, 22], ['Limiting reagents', 'Stoichiometry', 47, 15], ['Rocks and minerals', 'Earth science', 70, 20]] },
+  'Geometry': { color: '#C2185B', made: '1 file, 1 mind map', m: [['Inscribed angles', 'Circles', 44, 12], ['Arc length', 'Circles', 52, 10], ['Sector area', 'Area', 66, 9]] }
+};
+const wsKey = st.goal.startsWith('ws:') ? st.goal.slice(3) : null; const wsData = wsKey ? (WS[wsKey] || { color: '#3B3FD8', made: 'nothing yet', m: [] }) : null;
+const mRows = (wsData ? wsData.m : MASTERY_ALL);
+const mastery = mRows.map(([topic, subject, pct, answers]) => ({ topic, subject, pct, answers, band: band(pct), color: pct < 50 ? '#B4480C' : pct < 70 ? '#3B3FD8' : '#0F6B5A' }));
+const weakest = mastery.slice().sort((a, b) => a.pct - b.pct)[0];
 const pass = 'padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #DDF5EF; color: #0F6B5A';
 const fail = 'padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #FFEDDF; color: #B4480C';
 const history = [
@@ -245,7 +262,7 @@ h2: "margin: 2px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size:
 chip: 'padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;',
 tasks, weekBars, streakDays, mastery, history,
 notes: ['Inscribed angle = half the central angle on the same arc.', 'Mole ratio comes from the balanced equation, not the masses.', 'Ask the tutor about Balagtas vs. Rizal themes.'],
-goals: st.goals, goal: st.goal,
+goals: st.goals, goal: st.goal, wsGoals: Object.keys(WS).map(name => ({ name, v: 'ws:' + name })), isWs: !!wsData, wsName: wsKey, wsColor: wsData ? wsData.color : '#3B3FD8', wsMade: wsData ? wsData.made : '', focusPct: weakest ? weakest.pct : '—', focusTopic: weakest ? weakest.topic : 'Answer a few questions first',
 onGoal: (e) => { if (e.target.value === '__add') { e.target.value = this.state.goal; this.setState({ adding: true, pick: null }); } else this.setState({ goal: e.target.value }); },
 adding: st.adding, closeAdd: () => this.setState({ adding: false }),
 catalog: [['UPCAT', 'UP College Admission Test'], ['DOST-SEI Scholarship', 'Science scholarship exam'], ['ACET', 'Ateneo College Entrance Test'], ['DCAT', 'De La Salle College Admission Test'], ['NMAT', 'Medical school admission'], ['Civil Service Exam', 'Professional & sub-professional'], ['PhilSAT', 'Law school admission'], ['LET', 'Licensure exam for teachers']].map(([name, note]) => {

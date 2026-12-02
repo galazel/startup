@@ -33,8 +33,23 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </sc-for>
 </section>
 
+<!-- My workspaces: folders that group files and everything made from them -->
 <section style="display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 700">Recent</h2><a href="Library.dc.html" style="font-size: 14px; font-weight: 700">My uploads &amp; more in Library</a></div>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap"><div><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 700">My workspaces</h2><p style="margin: 4px 0 0; font-size: 14px; color: #4A5270">A folder for each exam or subject. Everything you make goes into one, so your Dashboard can show your weak spots per workspace.</p></div>
+<button type="button" onClick="{{ openNewWs }}" style="padding: 11px 16px; border-radius: 12px; border: 0; background: #10162F; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">+ New workspace</button></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px">
+<sc-for list="{{ wsCards }}" as="w" hint-placeholder-count="4"><button type="button" onClick="{{ w.pick }}" aria-pressed="{{ w.pressed }}" style="{{ w.style }}">
+<span style="display: flex; justify-content: space-between; align-items: center; width: 100%"><span style="width: 40px; height: 32px; border-radius: 8px 8px 8px 8px; background: {{ w.color }}; position: relative; display: inline-block"><span style="position: absolute; left: 0; top: -6px; width: 18px; height: 10px; border-radius: 4px 4px 0 0; background: {{ w.color }}"></span></span><span style="font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: {{ w.soft }}; color: {{ w.color }}">{{ w.forLabel }}</span></span>
+<b style="font-size: 16px; text-align: left">{{ w.name }}</b>
+<span style="font-size: 12px; color: #4A5270; text-align: left">{{ w.meta }}</span>
+<sc-if value="{{ w.hasWeak }}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; font-weight: 700; color: #B4480C; text-align: left">Weakest: {{ w.weak }}</span></sc-if>
+</button></sc-for>
+</div>
+<sc-if value="{{ wsChosen }}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 16px; padding: 12px 16px; font-size: 14px"><span>Showing <b>{{ wsName }}</b> only · {{ wsFiles }}</span><a href="{{ wsDashHref }}" style="font-weight: 700">See {{ wsName }} on your Dashboard →</a></div></sc-if>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 700">{{ recentTitle }}</h2><a href="Library.dc.html" style="font-size: 14px; font-weight: 700">My uploads &amp; more in Library</a></div>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px">
 <sc-for list="{{ recent }}" as="r" hint-placeholder-count="6">
 <a href="{{ r.href }}" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #10162F">
@@ -44,6 +59,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 <span style="font-weight: 700; font-size: 14px">{{ r.t }}</span>
 <span style="font-size: 12px; color: #4A5270">{{ r.meta }}</span>
+<span style="align-self: flex-start; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: {{ r.wsSoft }}; color: {{ r.wsColor }}">📁 {{ r.ws }}</span>
 </a>
 </sc-for>
 </div>
@@ -61,6 +77,14 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div style="flex: 3 1 480px; min-width: 0; display: flex; flex-direction: column">
 <div style="padding: 20px 24px; border-bottom: 1px solid #E3E7F0; display: flex; justify-content: space-between; align-items: center; gap: 12px"><div><h2 id="ws-title" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 800">{{ cur.label }}</h2><p style="margin: 4px 0 0; font-size: 14px; color: #4A5270">{{ cur.desc }}</p></div><button type="button" onClick="{{ close }}" aria-label="Close" style="width: 44px; height: 44px; border-radius: 12px; border: 0; background: #F5F7FB; cursor: pointer; font-size: 22px; color: #10162F">×</button></div>
 <div style="padding: 20px 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px; background: #F5F7FB; border-radius: 16px; padding: 14px">
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: #5A6280">STEP 1 · WORKSPACE</span>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Which workspace is this for? <span style="font-weight: 500; font-size: 12px; color: #4A5270">Required. What you make and your results count toward this workspace on the Dashboard.</span>
+<select value="{{ toolWs }}" onChange="{{ onToolWs }}" style="height: 44px; border-radius: 12px; border: 1.5px solid {{ toolWsBorder }}; padding: 0 10px; font: inherit; font-weight: 600; background: #FFFFFF"><option value="">Pick a workspace…</option><sc-for list="{{ wsOptions }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for><option value="__new">+ New workspace</option></select></label>
+<sc-if value="{{ noToolWs }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 600; color: #B4480C">Pick a workspace to save this in.</span></sc-if>
+</div>
+<sc-if value="{{ hasToolWs }}" hint-placeholder-val="{{ true }}">
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: #5A6280">STEP 2 · FILES AND SETTINGS</span>
 <button type="button" onClick="{{ addUpload }}" style="border: 2px dashed #B9BEF5; background: #ECEDFF; border-radius: 18px; padding: 20px; display: flex; gap: 14px; align-items: center; font: inherit; color: #10162F; cursor: pointer; text-align: left">
 <span style="width: 48px; height: 48px; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3B3FD8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"></path></svg></span>
 <span style="display: flex; flex-direction: column; gap: 2px"><b>Upload files</b><span style="font-size: 13px; color: #4A5270">Drop PDFs, Word files or slides · [SIZE LIMIT]</span></span>
@@ -99,14 +123,31 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <sc-for list="{{ cur.settings }}" as="s" hint-placeholder-count="3"><label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">{{ s.label }}<select style="height: 44px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 10px; font: inherit; font-weight: 600; color: #10162F; background: #FFFFFF"><sc-for list="{{ s.opts }}" as="o" hint-placeholder-count="3"><option>{{ o }}</option></sc-for></select></label></sc-for>
 </div>
 </sc-if>
+</sc-if>
+<sc-if value="{{ noToolWsYet }}" hint-placeholder-val="{{ false }}">
+<div style="border: 2px dashed #E3E7F0; border-radius: 18px; padding: 28px; text-align: center; color: #4A5270; display: flex; flex-direction: column; gap: 6px; align-items: center"><span style="font-size: 26px">📁</span><b style="color: #10162F">Pick a workspace first</b><span style="font-size: 13px">Then choose your files and settings. Everything you make here is saved in that workspace.</span></div>
+</sc-if>
 <span style="font-size: 12px; color: #5A6280">AI-generated content is labeled. Check it against your files.</span>
 </div>
 <div style="margin-top: auto; padding: 16px 24px; border-top: 1px solid #E3E7F0; background: #F9FAFC; display: flex; gap: 12px; justify-content: flex-end; align-items: center">
 <button type="button" onClick="{{ close }}" style="padding: 13px 18px; border-radius: 14px; border: 1.5px solid #C4CAD9; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer; color: #10162F">Cancel</button>
 <sc-if value="{{ canCreate }}" hint-placeholder-val="{{ true }}"><a href="{{ cur.href }}" style="padding: 13px 22px; border-radius: 14px; background: #3B3FD8; color: #FFFFFF; font-weight: 800; text-decoration: none">{{ ctaLabel }}</a></sc-if>
-<sc-if value="{{ cannotCreate }}" hint-placeholder-val="{{ false }}"><span style="padding: 13px 22px; border-radius: 14px; background: #E3E7F0; color: #4A5270; font-weight: 800">Upload or pick a file</span></sc-if>
+<sc-if value="{{ cannotCreate }}" hint-placeholder-val="{{ false }}"><span style="padding: 13px 22px; border-radius: 14px; background: #E3E7F0; color: #4A5270; font-weight: 800">{{ blockLabel }}</span></sc-if>
 </div>
 </div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ newWs }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0 0 auto 0; min-height: 100%; background: rgba(16,22,47,0.55); display: flex; justify-content: center; align-items: flex-start; padding: 120px 24px; box-sizing: border-box; z-index: 20">
+<div role="dialog" aria-modal="true" aria-label="New workspace" style="width: 100%; max-width: 520px; background: #FFFFFF; border-radius: 26px; padding: 24px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 32px 64px rgba(16,22,47,0.25)">
+<div style="display: flex; justify-content: space-between; align-items: flex-start"><div><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">New workspace</h2><p style="margin: 4px 0 0; font-size: 14px; color: #4A5270">A folder for one exam or subject.</p></div><button type="button" onClick="{{ closeNewWs }}" aria-label="Close" style="width: 36px; height: 36px; border-radius: 10px; border: 1px solid #E3E7F0; background: #FFFFFF; cursor: pointer">✕</button></div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Name<input type="text" value="{{ nwName }}" onChange="{{ onNwName }}" placeholder="e.g. Chemistry finals" style="height: 44px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 12px; font: inherit; font-weight: 500"><sc-if value="{{ nwNameErr }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #B4480C; font-weight: 600">{{ nwNameErr }}</span></sc-if></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">What is it for?<select value="{{ nwFor }}" onChange="{{ onNwFor }}" style="height: 44px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 10px; font: inherit; font-weight: 600; background: #FFFFFF"><option>Entrance exam</option><option>Scholarship exam</option><option>Board exam</option><option>School subject</option><option>Other</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Exam date (optional)<input type="date" style="height: 44px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 12px; font: inherit; font-weight: 500"></label>
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Colour<div style="display: flex; gap: 8px"><sc-for list="{{ nwColors }}" as="c" hint-placeholder-count="6"><button type="button" onClick="{{ c.pick }}" aria-label="{{ c.label }}" aria-pressed="{{ c.pressed }}" style="{{ c.style }}"></button></sc-for></div></div>
+<button type="button" onClick="{{ createWs }}" style="padding: 14px; border-radius: 14px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer">Create workspace</button>
 </div>
 </div>
 </sc-if>
@@ -114,8 +155,32 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { gameIdx: 0, gameItems: '10', gameInfo: null, tool: null, picked: { 0: true }, uploaded: false, courseName: '', courseDesc: '', lessons: '10', bank: '100', mode: 'auto' }; }
+constructor(props) { super(props); this.state = { ws: 'all', wsAdded: [], toolWs: '', newWs: false, nwName: '', nwFor: 'Entrance exam', nwColor: 0, nwTried: false, toolTried: false, gameIdx: 0, gameItems: '10', gameInfo: null, tool: null, picked: { 0: true }, uploaded: false, courseName: '', courseDesc: '', lessons: '10', bank: '100', mode: 'auto' }; }
 renderVals() {
+const st0 = this.state;
+const WS = [
+  { name: 'UPCAT Prep', for: 'Entrance exam', color: '#3B3FD8', soft: '#ECEDFF', files: 3, made: 4, weak: 'Algebra word problems · 41%' },
+  { name: 'Chemistry finals', for: 'School subject', color: '#0F6B5A', soft: '#DDF5EF', files: 2, made: 2, weak: 'Mole ratios · 36%' },
+  { name: 'Geometry', for: 'School subject', color: '#C2185B', soft: '#FFE4EE', files: 1, made: 1, weak: 'Inscribed angles · 44%' }
+].concat(st0.wsAdded);
+const COLORS = [['#3B3FD8', '#ECEDFF', 'Indigo'], ['#0F6B5A', '#DDF5EF', 'Green'], ['#C2185B', '#FFE4EE', 'Pink'], ['#B07800', '#FFF4D1', 'Yellow'], ['#7C4DDB', '#F1EAFF', 'Purple'], ['#D9561A', '#FFEDDF', 'Orange']];
+const wsByName = Object.fromEntries(WS.map(w => [w.name, w]));
+const cardStyle = (on, c) => 'display: flex; flex-direction: column; gap: 8px; align-items: flex-start; padding: 16px; border-radius: 18px; font: inherit; color: #10162F; cursor: pointer; text-align: left; background: #FFFFFF; ' + (on ? 'border: 2px solid ' + c + '; box-shadow: 0 6px 16px rgba(16,22,47,0.10);' : 'border: 1px solid #E3E7F0;');
+const wsCards = [{ name: 'All workspaces', for: 'Everything', color: '#10162F', soft: '#F0F2F7', files: WS.reduce((a, w) => a + w.files, 0), made: WS.reduce((a, w) => a + w.made, 0), weak: '', key: 'all' }].concat(WS.map(w => ({ ...w, key: w.name })))
+  .map(w => ({ ...w, forLabel: w.for, meta: w.files + (w.files === 1 ? ' file' : ' files') + ' · ' + w.made + ' made', hasWeak: !!w.weak, pressed: st0.ws === w.key ? 'true' : 'false', style: cardStyle(st0.ws === w.key, w.color), pick: () => this.setState({ ws: w.key, toolWs: w.key === 'all' ? this.state.toolWs : w.key }) }));
+const wsVals = {
+  wsCards, wsChosen: st0.ws !== 'all', wsName: st0.ws, wsFiles: st0.ws !== 'all' && wsByName[st0.ws] ? wsByName[st0.ws].files + ' files · weakest ' + (wsByName[st0.ws].weak || 'not enough answers yet') : '',
+  wsDashHref: 'Dashboard.dc.html?ws=' + encodeURIComponent(st0.ws),
+  recentTitle: st0.ws === 'all' ? 'Recent' : 'Recent in ' + st0.ws,
+  wsOptions: WS.map(w => w.name), toolWs: st0.toolWs, hasToolWs: !!st0.toolWs, noToolWsYet: !st0.toolWs, noToolWs: false, toolWsBorder: st0.toolTried && !st0.toolWs ? '#B4480C' : '#C4CAD9',
+  onToolWs: (e) => { if (e.target.value === '__new') { e.target.value = this.state.toolWs; this.setState({ newWs: true, nwTried: false }); } else this.setState({ toolWs: e.target.value }); },
+  newWs: st0.newWs, openNewWs: () => this.setState({ newWs: true, nwTried: false, nwName: '' }), closeNewWs: () => this.setState({ newWs: false }),
+  nwName: st0.nwName, onNwName: (e) => this.setState({ nwName: e.target.value }), nwFor: st0.nwFor, onNwFor: (e) => this.setState({ nwFor: e.target.value }),
+  nwNameErr: st0.nwTried ? (!st0.nwName.trim() ? 'Give the workspace a name.' : (wsByName[st0.nwName.trim()] ? 'You already have a workspace with that name.' : '')) : '',
+  nwColors: COLORS.map(([c, soft, label], i) => ({ label, pressed: st0.nwColor === i ? 'true' : 'false', pick: () => this.setState({ nwColor: i }), style: 'width: 34px; height: 34px; border-radius: 50%; cursor: pointer; background: ' + c + '; border: ' + (st0.nwColor === i ? '3px solid #10162F' : '3px solid #FFFFFF') + '; box-shadow: 0 0 0 1px #E3E7F0;' })),
+  createWs: () => { const n = this.state.nwName.trim(); if (!n || wsByName[n]) return this.setState({ nwTried: true }); const [c, soft] = COLORS[this.state.nwColor];
+    this.setState({ wsAdded: [...this.state.wsAdded, { name: n, for: this.state.nwFor, color: c, soft, files: 0, made: 0, weak: '' }], ws: n, toolWs: n, newWs: false, nwName: '', nwTried: false }); }
+};
 const T = [
 { id: 'flash', label: 'Flashcards', bg: '#FFC93C', fg: '#10162F', d: 'M7 4h12v14H7zM4 7v13h12', desc: 'Turn key terms in your files into a deck.', href: 'Flashcards.dc.html', cta: 'Create flashcards', settings: [{ label: 'Number of cards', opts: ['20', '40', '60'] }, { label: 'Card style', opts: ['Term → definition', 'Question → answer'] }] },
 { id: 'quiz', label: 'Quiz', bg: '#3B3FD8', fg: '#FFFFFF', d: 'M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15M12 19h.01', desc: 'Practice questions with instant feedback.', href: 'Quiz.dc.html', cta: 'Create quiz', settings: [{ label: 'Items', opts: ['10', '20', '30'] }, { label: 'Question type', opts: ['Multiple choice', 'True or false', 'Mixed'] }, { label: 'Difficulty', opts: ['Mixed', 'Easy', 'Exam-level'] }] },
@@ -165,19 +230,19 @@ const gameName = ACT[gst.gameIdx][0];
 const courseVals = { isCourse: this.state.tool === 'course', isGame: this.state.tool === 'game', activities, gameName,
 gameItems: gst.gameItems, onGameItems: (e) => this.setState({ gameItems: e.target.value }),
 gameCost: Math.round(Number(gst.gameItems) * 0.6) };
-return { ...courseVals, 
+return { ...courseVals, ...wsVals, 
 ctaLabel: this.state.tool === 'game' ? 'Create ' + gameName : cur.cta, tools, toolTabs, cur, modal: curId !== null, close: () => this.setState({ tool: null }),
 addUpload: () => this.setState({ uploaded: true, picked: single ? { new: true } : { ...this.state.picked, new: true } }),
 fileRows, pickedCount, inputType: single ? 'radio' : 'checkbox', singleNote: single ? ' (one file)' : '',
-hasSettings: cur.settings.length > 0, canCreate: pickedCount > 0, cannotCreate: pickedCount === 0,
+hasSettings: cur.settings.length > 0, canCreate: pickedCount > 0 && !!st0.toolWs, cannotCreate: !(pickedCount > 0 && !!st0.toolWs), blockLabel: !st0.toolWs ? 'Pick a workspace' : 'Upload or pick a file',
 recent: [
-['Reading key terms', 'FLASHCARDS', 'Main idea', 'Edited 2h ago · 40 cards', '#FFF4D1', 'Flashcards.dc.html'],
-['Algebra recall quiz', 'QUIZ', 'x + 6 = 14', 'Edited yesterday · 10 items', '#ECEDFF', 'Quiz.dc.html'],
-['Reading Comprehension Mock 1', 'MOCK EXAM', '50 items · 60 min', 'Best score 86%', '#FFEDDF', 'MockSetup.dc.html'],
-['Circle theorems', 'MIND MAP', '12 ideas', 'Edited 3 days ago · 5 branches', '#FFE3EC', 'MindMap.dc.html'],
-['Stoichiometry Match Rush', 'GAME', 'Match Rush', 'Best time 0:48', '#E4E5FF', 'Game.dc.html'],
-['Earth Science course', 'COURSE', '6 lessons', '3 of 6 done', '#DDF5EF', 'CollegePrep.dc.html']
-].map(([t, kind, thumb, meta, bg, href]) => ({ t, kind, thumb, meta, bg, href })),
+['Reading key terms', 'FLASHCARDS', 'Main idea', 'Edited 2h ago · 40 cards', '#FFF4D1', 'Flashcards.dc.html', 'UPCAT Prep'],
+['Algebra recall quiz', 'QUIZ', 'x + 6 = 14', 'Edited yesterday · 10 items', '#ECEDFF', 'Quiz.dc.html', 'UPCAT Prep'],
+['Reading Comprehension Mock 1', 'MOCK EXAM', '50 items · 60 min', 'Best score 86%', '#FFEDDF', 'MockSetup.dc.html', 'UPCAT Prep'],
+['Circle theorems', 'MIND MAP', '12 ideas', 'Edited 3 days ago · 5 branches', '#FFE3EC', 'MindMap.dc.html', 'Geometry'],
+['Stoichiometry Match Rush', 'GAME', 'Match Rush', 'Best time 0:48', '#E4E5FF', 'Game.dc.html', 'Chemistry finals'],
+['Earth Science course', 'COURSE', '6 lessons', '3 of 6 done', '#DDF5EF', 'CollegePrep.dc.html', 'Chemistry finals']
+].map(([t, kind, thumb, meta, bg, href, ws]) => ({ t, kind, thumb, meta, bg, href, ws, wsColor: (wsByName[ws] || {}).color || '#10162F', wsSoft: (wsByName[ws] || {}).soft || '#F0F2F7' })).filter(r => st0.ws === 'all' || r.ws === st0.ws),
 uploads: files.map(([name, ext, meta, tint]) => ({ name, ext, meta, tint }))
 };
 }
