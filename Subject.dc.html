@@ -77,7 +77,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800">Free to study</span>
 <span style="font-size: 14px; color: #4A5270; margin-top: -8px">First unit free · all units with College Prep · [PRICE]</span>
 <button type="button" onClick="{{ enroll }}" style="padding: 15px; border-radius: 14px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer">Enroll</button>
-<button type="button" onClick="{{ openUnlock }}" style="text-align: center; padding: 13px; border-radius: 14px; border: 0; background: #FFC93C; color: #10162F; font: inherit; font-weight: 700; cursor: pointer">Unlock all lessons · from [PRICE] a week</button>
+<button type="button" onClick="{{ openUnlock }}" style="text-align: center; padding: 13px; border-radius: 14px; border: 0; background: #FFC93C; color: #10162F; font: inherit; font-weight: 700; cursor: pointer">Unlock all lessons · from ₱199 a week</button>
 <div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #EEF0F5; padding-top: 14px; font-size: 14px">
 <div style="display: flex; justify-content: space-between"><span style="color: #4A5270">Course content</span><b>{{ lessonCount }} lessons</b></div>
 <div style="display: flex; justify-content: space-between"><span style="color: #4A5270">Total length</span><b>~22 hours</b></div>
@@ -187,7 +187,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-top: 1px solid #EEF0F5; padding-top: 14px"><span style="font-size: 13px; color: #4A5270">{{ accessSummary }}</span><button type="button" onClick="{{ payUnlock }}" style="padding: 14px 22px; border-radius: 14px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 800; font-size: 15px; cursor: pointer">{{ accessCta }}</button></div>
 <sc-if value="{{ accessDone }}" hint-placeholder-val="{{ false }}"><div role="status" style="background: #DDF5EF; border-radius: 12px; padding: 10px 14px; font-size: 14px">Prototype: this is where payment opens. After paying, every subject unlocks right away.</div></sc-if>
-<p style="margin: 0; font-size: 12px; color: #5A6280">Prices in PHP. [PRICE] values are placeholders until pricing is final. Access does not renew on its own unless you turn on auto-renew at checkout. AI Tutor questions still use your AI credits.</p>
+<p style="margin: 0; font-size: 12px; color: #5A6280">Prices in PHP. Access does not renew on its own unless you turn on auto-renew at checkout. AI Tutor questions still use your AI credits.</p>
 </div>
 </div>
 </sc-if>
@@ -283,7 +283,7 @@ h: 130 + (items.length - 1) * STEP + 110, path, nodes };
 });
 const tab = on => 'padding: 8px 12px; border-radius: 10px; border: 0; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; ' + (on ? 'background: #3B3FD8; color: #FFFFFF;' : 'background: transparent; color: #4A5270;');
 const stages = [['details', 'Not enrolled'], ['diag', 'Enrolled · diagnostic'], ['path', 'Learning path']].map(([id, label]) => ({ label, style: tab(st.stage === id), go: () => this.setState({ stage: id }) }));
-const ACCESS = [['week', 'Weekly access', '[PRICE]', 'for 7 days', 'Good for a final push before your exam.', ''], ['month', 'Monthly access', '[PRICE]', 'for 30 days', 'Best for steady review over several weeks.', 'Better value']];
+const ACCESS = [['week', 'Weekly access', '₱199', 'for 7 days', 'Good for a final push before your exam.', ''], ['month', 'Monthly access', '₱299', 'for 30 days', 'About ₱10 a day. Best for steady review over several weeks.', 'Better value']];
 const accSel = this.state.access || 'month';
 const accessVals = {
   unlockOpen: !!this.state.unlock, openUnlock: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ unlock: true, accessDone: false }); }, closeUnlock: () => this.setState({ unlock: false }),
@@ -291,7 +291,7 @@ const accessVals = {
     style: 'display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 18px; border-radius: 20px; font: inherit; color: #10162F; cursor: pointer; text-align: left; ' + (accSel === id ? 'background: #FFF8E1; border: 2px solid #FFC93C; box-shadow: 0 8px 20px rgba(255,201,60,0.25);' : 'background: #FFFFFF; border: 1.5px solid #E3E7F0;') })),
   accessPerks: ['All lessons in every subject (128 lessons)', 'Unlimited attempts on quizzes and practice sets', 'Unlimited mock exam retakes', 'Retake the diagnostic to track progress', 'Full explanations for every answer, right or wrong', 'Unit and major exams on each learning path', 'Mistake bank and weak-topic plan for each subject', 'Completion certificate per subject'],
   accessSummary: (accSel === 'week' ? 'Weekly access · 7 days' : 'Monthly access · 30 days') + ' · all 6 subjects',
-  accessCta: 'Continue · ' + (accSel === 'week' ? 'weekly' : 'monthly') + ' [PRICE]',
+  accessCta: 'Continue · ' + (accSel === 'week' ? '₱199 for 7 days' : '₱299 for 30 days'),
   accessDone: !!this.state.accessDone, payUnlock: () => this.setState({ accessDone: true })
 };
 return { ...accessVals,  sections, subject, blurb: d.blurb, hero: d.hero, units, stages,
