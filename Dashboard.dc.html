@@ -47,6 +47,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </sc-if>
 
+<sc-if value="{{ notWs }}" hint-placeholder-val="{{ true }}">
 <!-- Bento grid: 6 columns -->
 <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px">
 
@@ -189,6 +190,75 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </section>
 
 </div>
+</sc-if>
+
+<!-- ===== Workspace analytics: shown when a workspace is picked ===== -->
+<sc-if value="{{ isWs }}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px">
+
+<!-- Weakest topics -->
+<section style="{{ tile }} grid-column: span 4; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; flex-wrap: wrap"><div><span style="{{ kicker }} color: #B4480C">Your weak spots</span><h2 style="{{ h2 }}">weakest topics in {{ wsName }}</h2></div><span style="font-size: 12px; color: #4A5270">Weakest first · from {{ wsAnswers }} answers</span></div>
+<sc-for list="{{ wsWeak }}" as="t" hint-placeholder-count="3">
+<div style="display: grid; grid-template-columns: 74px 1fr auto; gap: 14px; align-items: center; padding: 14px; border-radius: 16px; background: {{ t.bg }}">
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 34px; font-weight: 800; color: {{ t.color }}; line-height: 1">{{ t.pct }}%</span>
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><b style="font-size: 16px">{{ t.topic }}</b><span style="{{ t.bandStyle }}">{{ t.band }}</span><span style="{{ t.trendStyle }}">{{ t.trend }}</span></div>
+<span style="font-size: 13px; color: #4A5270">{{ t.why }}</span>
+<span style="font-size: 12px; color: #5A6280">📄 {{ t.src }} · {{ t.conf }}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><a href="Quiz.dc.html" style="padding: 8px 12px; border-radius: 10px; background: {{ t.color }}; color: #FFFFFF; font-size: 13px; font-weight: 700; text-decoration: none; text-align: center">Practice this</a><a href="StudyMode.dc.html" style="padding: 8px 12px; border-radius: 10px; background: #FFFFFF; color: #10162F; border: 1px solid #E3E7F0; font-size: 13px; font-weight: 700; text-decoration: none; text-align: center">Reread p.{{ t.page }}</a></div>
+</div>
+</sc-for>
+</section>
+
+<!-- How weakness is decided -->
+<section style="{{ tile }} grid-column: span 2; gap: 12px; background: #10162F; border-color: #10162F; color: #FFFFFF">
+<span style="{{ kicker }} color: #FFC93C">How we decide</span>
+<h2 style="{{ h2 }} color: #FFFFFF">what counts as weak</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #C9CEE0">Every answer you give in this workspace is tagged to a topic from your files. Mastery is your accuracy on that topic, with recent answers counting more.</p>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+<span style="display: flex; gap: 8px; align-items: center"><span style="width: 12px; height: 12px; border-radius: 4px; background: #E8704A"></span><b>Below 50%</b> · weak, study first</span>
+<span style="display: flex; gap: 8px; align-items: center"><span style="width: 12px; height: 12px; border-radius: 4px; background: #8E91FF"></span><b>50–69%</b> · needs practice</span>
+<span style="display: flex; gap: 8px; align-items: center"><span style="width: 12px; height: 12px; border-radius: 4px; background: #7FD8C4"></span><b>70% and up</b> · strong</span>
+</div>
+<p style="margin: 0; font-size: 12px; color: #8E95B3">A topic needs at least 5 answers before we call it weak or strong. Fewer than 15 answers is marked low confidence.</p>
+</section>
+
+<!-- Topic x activity grid -->
+<section style="{{ tile }} grid-column: span 6; gap: 12px">
+<div><span style="{{ kicker }}">Where it breaks down</span><h2 style="{{ h2 }}">topics by activity</h2><p style="margin: 4px 0 0; font-size: 13px; color: #4A5270">Weak everywhere means you have not learned it yet. Weak only in mock exams usually means time pressure.</p></div>
+<div style="overflow-x: auto"><table style="width: 100%; border-collapse: separate; border-spacing: 6px; font-size: 13px; min-width: 620px">
+<thead><tr><th style="text-align: left; color: #5A6280; font-size: 11px; letter-spacing: 0.06em">TOPIC</th><sc-for list="{{ wsCols }}" as="h" hint-placeholder-count="5"><th style="color: #5A6280; font-size: 11px; letter-spacing: 0.06em">{{ h }}</th></sc-for></tr></thead>
+<tbody><sc-for list="{{ wsGrid }}" as="r" hint-placeholder-count="4"><tr><td style="font-weight: 700; padding: 4px 0">{{ r.topic }}</td><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="5"><td style="{{ c.style }}">{{ c.v }}</td></sc-for></tr></sc-for></tbody>
+</table></div>
+</section>
+
+<!-- Most-missed questions -->
+<section style="{{ tile }} grid-column: span 3; gap: 10px">
+<div><span style="{{ kicker }}">Mistake patterns</span><h2 style="{{ h2 }}">most-missed questions</h2></div>
+<sc-for list="{{ wsMissed }}" as="q" hint-placeholder-count="3"><div style="border: 1px solid #EEF0F5; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; gap: 8px"><b style="font-size: 14px">{{ q.q }}</b><span style="font-size: 12px; font-weight: 800; color: #B4480C; white-space: nowrap">missed {{ q.n }}×</span></div>
+<span style="font-size: 13px"><span style="color: #B4480C; font-weight: 700">You picked:</span> {{ q.wrong }}</span>
+<span style="font-size: 13px"><span style="color: #0F6B5A; font-weight: 700">Right answer:</span> {{ q.right }}</span>
+</div></sc-for>
+<a href="MistakeBank.dc.html" style="align-self: flex-start; font-size: 13px; font-weight: 700">Retry them in the Mistake bank →</a>
+</section>
+
+<!-- Score trend + coverage -->
+<section style="{{ tile }} grid-column: span 3; gap: 12px">
+<div><span style="{{ kicker }}">Progress</span><h2 style="{{ h2 }}">score across attempts</h2></div>
+<svg viewBox="0 0 320 120" width="100%" role="img" aria-label="{{ wsTrendLabel }}"><line x1="0" y1="60" x2="320" y2="60" stroke="#EEF0F5" stroke-dasharray="4 4"></line><polyline points="{{ wsTrendPts }}" fill="none" stroke="{{ wsColor }}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></polyline><sc-for list="{{ wsTrendDots }}" as="d" hint-placeholder-count="6"><circle cx="{{ d.x }}" cy="{{ d.y }}" r="4.5" fill="{{ wsColor }}"></circle></sc-for></svg>
+<span style="font-size: 13px; color: #4A5270">{{ wsTrendLabel }}</span>
+<div style="border-top: 1px solid #EEF0F5; padding-top: 12px; display: flex; flex-direction: column; gap: 10px">
+<span style="{{ kicker }}">File coverage · what you have not studied yet</span>
+<sc-for list="{{ wsFiles }}" as="f" hint-placeholder-count="3"><div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between; font-size: 13px"><b>{{ f.name }}</b><span style="color: #4A5270">{{ f.done }}/{{ f.total }} pages</span></div><div style="height: 8px; border-radius: 999px; background: #EEF0F5"><div style="height: 8px; border-radius: 999px; background: {{ wsColor }}; width: {{ f.pct }}%"></div></div><sc-if value="{{ f.gap }}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; color: #B4480C">Not studied: {{ f.gap }}</span></sc-if></div></sc-for>
+</div>
+</section>
+
+</div>
+</sc-if>
+
 </main>
 
 </div>
@@ -225,10 +295,46 @@ const MASTERY_ALL = [
 ];
 const WS = {
   'UPCAT Prep': { color: '#3B3FD8', made: '3 files, 1 flashcard deck, 1 quiz, 1 mock exam', m: [['Algebra word problems', 'Math', 41, 26], ['Reading: main idea', 'Language', 58, 40], ['Philippine literature', 'Language', 63, 18], ['Vocabulary in context', 'Language', 77, 32]] },
-  'Chemistry finals': { color: '#0F6B5A', made: '2 files, 1 game, 1 course', m: [['Mole ratios', 'Stoichiometry', 36, 22], ['Limiting reagents', 'Stoichiometry', 47, 15], ['Rocks and minerals', 'Earth science', 70, 20]] },
-  'Geometry': { color: '#C2185B', made: '1 file, 1 mind map', m: [['Inscribed angles', 'Circles', 44, 12], ['Arc length', 'Circles', 52, 10], ['Sector area', 'Area', 66, 9]] }
+  'Chemistry finals': { color: '#0F6B5A', made: '2 files, 1 flashcard deck, 1 quiz, 1 game, 1 course', m: [['Mole ratios', 'Stoichiometry', 36, 22], ['Limiting reagents', 'Stoichiometry', 47, 15], ['Rocks and minerals', 'Earth science', 70, 20]] },
+  'Geometry': { color: '#C2185B', made: '1 file, 1 mind map, 1 quiz', m: [['Inscribed angles', 'Circles', 44, 12], ['Arc length', 'Circles', 52, 10], ['Sector area', 'Area', 66, 9]] }
 };
 const wsKey = st.goal.startsWith('ws:') ? st.goal.slice(3) : null; const wsData = wsKey ? (WS[wsKey] || { color: '#3B3FD8', made: 'nothing yet', m: [] }) : null;
+const WSA = {
+  'UPCAT Prep': { answers: 182, files: [['UPCAT Reading Reviewer.pdf', 30, 42, 'pages 31–42'], ['Algebra Formulas.pdf', 18, 18, ''], ['Philippine Literature Timeline.pptx', 9, 24, 'slides 10–24']],
+    trend: [48, 52, 50, 58, 61, 64],
+    topics: [['Algebra word problems', 41, 26, '+3', 'Algebra Formulas.pdf', 12, [38, 45, 33, null]], ['Reading: main idea', 58, 40, '+6', 'UPCAT Reading Reviewer.pdf', 8, [70, 55, 49, null]], ['Philippine literature', 63, 18, '−2', 'Philippine Literature Timeline.pptx', 6, [72, 60, null, 55]], ['Vocabulary in context', 77, 32, '+4', 'UPCAT Reading Reviewer.pdf', 21, [85, 74, 70, null]]],
+    missed: [['If 3x + 5 = 2x + 12, what is x?', '17', '7', 4], ['What is the main idea of passage 3?', 'A supporting detail', 'Rice farming adapts to climate', 3], ['Who wrote Florante at Laura?', 'José Rizal', 'Francisco Balagtas', 3]] },
+  'Chemistry finals': { answers: 96, files: [['Stoichiometry Drills.pdf', 5, 9, 'pages 6–9'], ['Earth Science Notes.docx', 11, 11, '']],
+    trend: [55, 49, 44, 51, 47, 53],
+    topics: [['Mole ratios', 36, 22, '−4', 'Stoichiometry Drills.pdf', 3, [42, 30, null, 35]], ['Limiting reagents', 47, 15, '+2', 'Stoichiometry Drills.pdf', 5, [50, 44, null, null]], ['Rocks and minerals', 70, 20, '+5', 'Earth Science Notes.docx', 4, [78, 66, null, 68]]],
+    missed: [['Moles of O₂ needed for 2 mol of C₃H₈?', '2 mol', '10 mol', 5], ['Which reactant runs out first?', 'The one with less mass', 'The one with fewer moles per its coefficient', 4]] },
+  'Geometry': { answers: 31, files: [['Geometry Practice Set.pdf', 8, 14, 'pages 9–14']],
+    trend: [40, 46, 52],
+    topics: [['Inscribed angles', 44, 12, '+4', 'Geometry Practice Set.pdf', 6, [null, 44, null, null]], ['Arc length', 52, 10, '+8', 'Geometry Practice Set.pdf', 8, [null, 52, null, null]], ['Sector area', 66, 9, '0', 'Geometry Practice Set.pdf', 10, [null, 66, null, null]]],
+    missed: [['An inscribed angle on a 100° arc is…', '100°', '50°', 3], ['Arc length when r = 6 and θ = 60°', '6π', '2π', 2]] }
+};
+const wa = wsKey ? (WSA[wsKey] || { answers: 0, files: [], trend: [], topics: [], missed: [] }) : null;
+const tone = p => p === null ? ['—', 'background: #F5F7FB; color: #8E95B3;'] : [p + '%', p < 50 ? 'background: #FFE1D6; color: #8A3608;' : p < 70 ? 'background: #E4E5FF; color: #272AA8;' : 'background: #DDF5EF; color: #0B5446;'];
+const cellStyle = 'text-align: center; padding: 10px 6px; border-radius: 10px; font-weight: 800; ';
+const wsVals = !wa ? { notWs: true } : {
+  notWs: false, wsAnswers: wa.answers,
+  wsWeak: wa.topics.filter(t => t[1] < 70).sort((x, y) => x[1] - y[1]).slice(0, 3).map(([topic, pct, n, trend, src, page, by]) => {
+    const tools = ['flashcards', 'quizzes', 'mock exams', 'games']; const worst = by.map((v, i) => [v, tools[i]]).filter(x => x[0] !== null).sort((a, b) => a[0] - b[0])[0];
+    const color = pct < 50 ? '#B4480C' : pct < 70 ? '#3B3FD8' : '#0F6B5A';
+    return { topic, pct, page, src: src + ' · p.' + page, color, bg: pct < 50 ? '#FFF3EE' : pct < 70 ? '#F3F3FF' : '#F0FBF7',
+      band: pct < 50 ? 'Weak' : pct < 70 ? 'Needs practice' : 'Strong', bandStyle: 'padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; background: #FFFFFF; color: ' + color + ';',
+      trend: (trend.startsWith('−') ? '▼ ' : trend === '0' ? '■ ' : '▲ ') + trend + ' this week', trendStyle: 'font-size: 11px; font-weight: 700; color: ' + (trend.startsWith('−') ? '#B4480C' : '#0F6B5A') + ';',
+      why: 'Missed ' + Math.round(n * (100 - pct) / 100) + ' of ' + n + (worst ? ' · weakest in ' + worst[1] + ' (' + worst[0] + '%)' : ''),
+      conf: n >= 15 ? 'enough answers to trust' : 'low confidence · answer a few more' };
+  }),
+  wsCols: ['FLASHCARDS', 'QUIZ', 'MOCK EXAM', 'GAMES', 'OVERALL'],
+  wsGrid: wa.topics.map(([topic, pct, n, t, s2, pg, by]) => ({ topic, cells: by.concat([pct]).map((v, i) => { const [txt, st2] = tone(v); return { v: txt, style: cellStyle + st2 + (i === 4 ? ' outline: 2px solid #10162F; outline-offset: -2px;' : '') }; }) })),
+  wsMissed: wa.missed.map(([q, wrong, right, n]) => ({ q, wrong, right, n })),
+  wsFiles: wa.files.map(([name, done, total, gap]) => ({ name, done, total, gap, pct: Math.round(done / total * 100) })),
+  wsTrendPts: wa.trend.map((v, i) => (10 + i * (300 / Math.max(1, wa.trend.length - 1))) + ',' + (110 - v)).join(' '),
+  wsTrendDots: wa.trend.map((v, i) => ({ x: 10 + i * (300 / Math.max(1, wa.trend.length - 1)), y: 110 - v })),
+  wsTrendLabel: wa.trend.length ? 'Last ' + wa.trend.length + ' attempts: ' + wa.trend[0] + '% → ' + wa.trend[wa.trend.length - 1] + '%' : 'No attempts yet'
+};
 const mRows = (wsData ? wsData.m : MASTERY_ALL);
 const mastery = mRows.map(([topic, subject, pct, answers]) => ({ topic, subject, pct, answers, band: band(pct), color: pct < 50 ? '#B4480C' : pct < 70 ? '#3B3FD8' : '#0F6B5A' }));
 const weakest = mastery.slice().sort((a, b) => a.pct - b.pct)[0];
@@ -245,7 +351,7 @@ h2: "margin: 2px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size:
 chip: 'padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;',
 tasks, weekBars, streakDays, mastery, history,
 notes: ['Inscribed angle = half the central angle on the same arc.', 'Mole ratio comes from the balanced equation, not the masses.', 'Ask the tutor about Balagtas vs. Rizal themes.'],
-goals: st.goals, goal: st.goal, wsGoals: Object.keys(WS).map(name => ({ name, v: 'ws:' + name })), isWs: !!wsData, wsName: wsKey, wsColor: wsData ? wsData.color : '#3B3FD8', wsMade: wsData ? wsData.made : '', focusPct: weakest ? weakest.pct : '—', focusTopic: weakest ? weakest.topic : 'Answer a few questions first',
+...wsVals, goals: st.goals, goal: st.goal, wsGoals: Object.keys(WS).map(name => ({ name, v: 'ws:' + name })), isWs: !!wsData, wsName: wsKey, wsColor: wsData ? wsData.color : '#3B3FD8', wsMade: wsData ? wsData.made : '', focusPct: weakest ? weakest.pct : '—', focusTopic: weakest ? weakest.topic : 'Answer a few questions first',
 onGoal: (e) => this.setState({ goal: e.target.value }),
 adding: st.adding, closeAdd: () => this.setState({ adding: false }),
 catalog: [['UPCAT', 'UP College Admission Test'], ['DOST-SEI Scholarship', 'Science scholarship exam'], ['ACET', 'Ateneo College Entrance Test'], ['DCAT', 'De La Salle College Admission Test'], ['NMAT', 'Medical school admission'], ['Civil Service Exam', 'Professional & sub-professional'], ['PhilSAT', 'Law school admission'], ['LET', 'Licensure exam for teachers']].map(([name, note]) => {
