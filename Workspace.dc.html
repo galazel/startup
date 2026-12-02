@@ -45,9 +45,10 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <sc-if value="{{ w.hasWeak }}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; font-weight: 700; color: #B4480C; text-align: left">Weakest: {{ w.weak }}</span></sc-if>
 </button></sc-for>
 </div>
-<sc-if value="{{ wsChosen }}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 16px; padding: 12px 16px; font-size: 14px"><span>Showing <b>{{ wsName }}</b> only · {{ wsFiles }}</span><a href="{{ wsDashHref }}" style="font-weight: 700">See {{ wsName }} on your Dashboard →</a></div></sc-if>
+
 </section>
 
+<sc-if value="{{ wsAll }}" hint-placeholder-val="{{ true }}">
 <section style="display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 700">{{ recentTitle }}</h2><a href="Library.dc.html" style="font-size: 14px; font-weight: 700">My uploads &amp; more in Library</a></div>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px">
@@ -64,6 +65,42 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </sc-for>
 </div>
 </section>
+</sc-if>
+
+<!-- ===== One workspace: its files and everything made in it ===== -->
+<sc-if value="{{ wsChosen }}" hint-placeholder-val="{{ false }}">
+<section style="display: flex; flex-direction: column; gap: 22px; background: #FFFFFF; border: 1px solid #E3E7F0; border-top: 6px solid {{ wsColor }}; border-radius: 24px; padding: 24px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap">
+<div><span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: {{ wsColor }}">📁 WORKSPACE · {{ wsFor }}</span><h2 style="margin: 2px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800">{{ wsName }}</h2><span style="font-size: 14px; color: #4A5270">{{ wsSummary }}</span></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><a href="{{ wsDashHref }}" style="padding: 11px 16px; border-radius: 12px; background: #F5F7FB; color: #10162F; font-weight: 700; text-decoration: none">📊 See weak spots</a><button type="button" onClick="{{ backAll }}" style="padding: 11px 16px; border-radius: 12px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">‹ All workspaces</button></div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h3 style="margin: 0; font-size: 18px; font-weight: 800">Files · {{ wsFileCount }}</h3><button type="button" onClick="{{ addUpload }}" style="padding: 8px 12px; border-radius: 10px; border: 1.5px dashed #B9BEF5; background: #ECEDFF; color: #3B3FD8; font: inherit; font-weight: 700; cursor: pointer">⇪ Add files</button></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px"><sc-for list="{{ wsFileList }}" as="f" hint-placeholder-count="3"><div style="display: flex; gap: 10px; align-items: center; padding: 12px; border: 1px solid #E3E7F0; border-radius: 14px"><span style="width: 40px; height: 40px; border-radius: 10px; background: {{ f.tint }}; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800">{{ f.ext }}</span><span style="display: flex; flex-direction: column; min-width: 0"><b style="font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ f.name }}</b><span style="font-size: 12px; color: #4A5270">{{ f.meta }}</span></span></div></sc-for></div>
+<sc-if value="{{ wsNoFiles }}" hint-placeholder-val="{{ false }}"><div style="padding: 18px; border: 1.5px dashed #E3E7F0; border-radius: 14px; text-align: center; color: #4A5270; font-size: 14px">No files yet. Add the reviewers or notes for this workspace.</div></sc-if>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap"><h3 style="margin: 0; font-size: 18px; font-weight: 800">Made in this workspace · {{ wsItemCount }}</h3>
+<div role="tablist" aria-label="Type" style="display: flex; gap: 4px; background: #F5F7FB; border-radius: 10px; padding: 3px; flex-wrap: wrap"><sc-for list="{{ wsTypeTabs }}" as="t" hint-placeholder-count="6"><button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.go }}" style="{{ t.style }}">{{ t.label }} · {{ t.n }}</button></sc-for></div></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px">
+<sc-for list="{{ wsItems }}" as="r" hint-placeholder-count="4">
+<a href="{{ r.href }}" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #10162F">
+<div style="aspect-ratio: 4 / 3; border-radius: 18px; background: {{ r.bg }}; border: 1px solid #E3E7F0; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden">
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800; padding: 0 16px; text-align: center; line-height: 1.15">{{ r.thumb }}</span>
+<span style="position: absolute; left: 10px; top: 10px; font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 8px; background: #FFFFFF">{{ r.kind }}</span>
+</div>
+<span style="font-weight: 700; font-size: 14px">{{ r.t }}</span>
+<span style="font-size: 12px; color: #4A5270">{{ r.meta }}</span>
+</a>
+</sc-for>
+</div>
+<sc-if value="{{ wsNoItems }}" hint-placeholder-val="{{ false }}"><div style="padding: 24px; border: 1.5px dashed #E3E7F0; border-radius: 16px; text-align: center; color: #4A5270; font-size: 14px">Nothing made here yet. Pick a tool above. It will be saved in {{ wsName }}.</div></sc-if>
+</div>
+</section>
+</sc-if>
+
 
 </main>
 
@@ -159,15 +196,27 @@ constructor(props) { super(props); this.state = { ws: 'all', wsAdded: [], toolWs
 renderVals() {
 const st0 = this.state;
 const WS = [
-  { name: 'UPCAT Prep', for: 'Entrance exam', color: '#3B3FD8', soft: '#ECEDFF', files: 3, made: 4, weak: 'Algebra word problems · 41%' },
-  { name: 'Chemistry finals', for: 'School subject', color: '#0F6B5A', soft: '#DDF5EF', files: 2, made: 4, weak: 'Mole ratios · 36%' },
-  { name: 'Geometry', for: 'School subject', color: '#C2185B', soft: '#FFE4EE', files: 1, made: 2, weak: 'Inscribed angles · 44%' }
+  { name: 'UPCAT Prep', for: 'Entrance exam', color: '#3B3FD8', soft: '#ECEDFF', fileNames: ['UPCAT Reading Reviewer.pdf', 'Algebra Formulas.pdf', 'Philippine Literature Timeline.pptx'], files: 3, made: 4, weak: 'Algebra word problems · 41%' },
+  { name: 'Chemistry finals', for: 'School subject', color: '#0F6B5A', soft: '#DDF5EF', fileNames: ['Stoichiometry Drills.pdf', 'Earth Science Notes.docx'], files: 2, made: 4, weak: 'Mole ratios · 36%' },
+  { name: 'Geometry', for: 'School subject', color: '#C2185B', soft: '#FFE4EE', fileNames: ['Geometry Practice Set.pdf'], files: 1, made: 2, weak: 'Inscribed angles · 44%' }
 ].concat(st0.wsAdded);
 const COLORS = [['#3B3FD8', '#ECEDFF', 'Indigo'], ['#0F6B5A', '#DDF5EF', 'Green'], ['#C2185B', '#FFE4EE', 'Pink'], ['#B07800', '#FFF4D1', 'Yellow'], ['#7C4DDB', '#F1EAFF', 'Purple'], ['#D9561A', '#FFEDDF', 'Orange']];
 const wsByName = Object.fromEntries(WS.map(w => [w.name, w]));
+const ALL_ITEMS = [
+['Reading key terms', 'FLASHCARDS', 'Main idea', 'Edited 2h ago · 40 cards', '#FFF4D1', 'Flashcards.dc.html', 'UPCAT Prep'],
+['Algebra recall quiz', 'QUIZ', 'x + 6 = 14', 'Edited yesterday · 10 items', '#ECEDFF', 'Quiz.dc.html', 'UPCAT Prep'],
+['Reading Comprehension Mock 1', 'MOCK EXAM', '50 items · 60 min', 'Best score 86%', '#FFEDDF', 'MockSetup.dc.html', 'UPCAT Prep'],
+['UPCAT vocabulary deck', 'FLASHCARDS', 'Context clues', 'Edited 4 days ago · 60 cards', '#FFF4D1', 'Flashcards.dc.html', 'UPCAT Prep'],
+['Mole ratio cards', 'FLASHCARDS', '2 C₃H₈ : 10 O₂', 'Edited 2 days ago · 30 cards', '#FFF4D1', 'Flashcards.dc.html', 'Chemistry finals'],
+['Stoichiometry check', 'QUIZ', 'Limiting reagent?', 'Best score 47%', '#ECEDFF', 'Quiz.dc.html', 'Chemistry finals'],
+['Circles quiz', 'QUIZ', 'Inscribed angle = ?', 'Best score 44%', '#ECEDFF', 'Quiz.dc.html', 'Geometry'],
+['Circle theorems', 'MIND MAP', '12 ideas', 'Edited 3 days ago · 5 branches', '#FFE3EC', 'MindMap.dc.html', 'Geometry'],
+['Stoichiometry Match Rush', 'GAME', 'Match Rush', 'Best time 0:48', '#E4E5FF', 'Game.dc.html', 'Chemistry finals'],
+['Earth Science course', 'COURSE', '6 lessons', '3 of 6 done', '#DDF5EF', 'CollegePrep.dc.html', 'Chemistry finals']
+].map(([t, kind, thumb, meta, bg, href, ws]) => ({ t, kind, thumb, meta, bg, href, ws, wsColor: (wsByName[ws] || {}).color || '#10162F', wsSoft: (wsByName[ws] || {}).soft || '#F0F2F7' }));
 const cardStyle = (on, c) => 'display: flex; flex-direction: column; gap: 8px; align-items: flex-start; padding: 16px; border-radius: 18px; font: inherit; color: #10162F; cursor: pointer; text-align: left; background: #FFFFFF; ' + (on ? 'border: 2px solid ' + c + '; box-shadow: 0 6px 16px rgba(16,22,47,0.10);' : 'border: 1px solid #E3E7F0;');
 const wsCards = [{ name: 'All workspaces', for: 'Everything', color: '#10162F', soft: '#F0F2F7', files: WS.reduce((a, w) => a + w.files, 0), made: WS.reduce((a, w) => a + w.made, 0), weak: '', key: 'all' }].concat(WS.map(w => ({ ...w, key: w.name })))
-  .map(w => ({ ...w, forLabel: w.for, meta: w.files + (w.files === 1 ? ' file' : ' files') + ' · ' + w.made + ' made', hasWeak: !!w.weak, pressed: st0.ws === w.key ? 'true' : 'false', style: cardStyle(st0.ws === w.key, w.color), pick: () => this.setState({ ws: w.key, toolWs: w.key === 'all' ? this.state.toolWs : w.key }) }));
+  .map(w => ({ ...w, forLabel: w.for, meta: ((n) => n + (n === 1 ? ' file · ' : ' files · '))(w.key === 'all' ? WS.reduce((a, x) => a + x.fileNames.length, 0) : w.fileNames.length) + (w.key === 'all' ? ALL_ITEMS.length : ALL_ITEMS.filter(r => r.ws === w.name).length) + ' made', hasWeak: !!w.weak, pressed: st0.ws === w.key ? 'true' : 'false', style: cardStyle(st0.ws === w.key, w.color), pick: () => this.setState({ ws: w.key, wsKind: 'all', toolWs: w.key === 'all' ? this.state.toolWs : w.key }) }));
 const wsVals = {
   wsCards, wsChosen: st0.ws !== 'all', wsName: st0.ws, wsFiles: st0.ws !== 'all' && wsByName[st0.ws] ? wsByName[st0.ws].files + ' files · weakest ' + (wsByName[st0.ws].weak || 'not enough answers yet') : '',
   wsDashHref: 'Dashboard.dc.html?ws=' + encodeURIComponent(st0.ws),
@@ -179,7 +228,23 @@ const wsVals = {
   nwNameErr: st0.nwTried ? (!st0.nwName.trim() ? 'Give the workspace a name.' : (wsByName[st0.nwName.trim()] ? 'You already have a workspace with that name.' : '')) : '',
   nwColors: COLORS.map(([c, soft, label], i) => ({ label, pressed: st0.nwColor === i ? 'true' : 'false', pick: () => this.setState({ nwColor: i }), style: 'width: 34px; height: 34px; border-radius: 50%; cursor: pointer; background: ' + c + '; border: ' + (st0.nwColor === i ? '3px solid #10162F' : '3px solid #FFFFFF') + '; box-shadow: 0 0 0 1px #E3E7F0;' })),
   createWs: () => { const n = this.state.nwName.trim(); if (!n || wsByName[n]) return this.setState({ nwTried: true }); const [c, soft] = COLORS[this.state.nwColor];
-    this.setState({ wsAdded: [...this.state.wsAdded, { name: n, for: this.state.nwFor, color: c, soft, files: 0, made: 0, weak: '' }], ws: n, toolWs: n, newWs: false, nwName: '', nwTried: false }); }
+    this.setState({ wsAdded: [...this.state.wsAdded, { name: n, for: this.state.nwFor, color: c, soft, fileNames: [], files: 0, made: 0, weak: '' }], ws: n, toolWs: n, newWs: false, nwName: '', nwTried: false }); }
+};
+const curWs = wsByName[st0.ws];
+const KINDS = [['all', 'All'], ['FLASHCARDS', 'Flashcards'], ['QUIZ', 'Quizzes'], ['MOCK EXAM', 'Mock exams'], ['MIND MAP', 'Mind maps'], ['GAME', 'Games'], ['COURSE', 'Courses']];
+const inWs = ALL_ITEMS.filter(r => curWs && r.ws === curWs.name);
+const kind = st0.wsKind || 'all';
+const FILE_META = { 'UPCAT Reading Reviewer.pdf': ['PDF', '42 pages', '#FFEDDF'], 'Algebra Formulas.pdf': ['PDF', '18 pages', '#FFEDDF'], 'Philippine Literature Timeline.pptx': ['PPT', '24 slides', '#FFF4D1'], 'Stoichiometry Drills.pdf': ['PDF', '9 pages', '#FFEDDF'], 'Earth Science Notes.docx': ['DOC', '11 pages', '#ECEDFF'], 'Geometry Practice Set.pdf': ['PDF', '14 pages', '#FFEDDF'] };
+const wsFileList = curWs ? curWs.fileNames.map(n => ({ name: n, ext: (FILE_META[n] || ['FILE'])[0], meta: (FILE_META[n] || ['', ''])[1], tint: (FILE_META[n] || ['', '', '#F0F2F7'])[2] })) : [];
+const contentVals = {
+  wsAll: st0.ws === 'all', wsColor: curWs ? curWs.color : '#3B3FD8', wsFor: curWs ? curWs.for.toUpperCase() : '',
+  wsSummary: curWs ? wsFileList.length + (wsFileList.length === 1 ? ' file · ' : ' files · ') + inWs.length + ' made' + (curWs.weak ? ' · weakest ' + curWs.weak : '') : '',
+  backAll: () => this.setState({ ws: 'all', wsKind: 'all' }),
+  wsFileList, wsFileCount: wsFileList.length, wsNoFiles: wsFileList.length === 0,
+  wsItemCount: inWs.length,
+  wsTypeTabs: KINDS.map(([k, label]) => ({ label, n: k === 'all' ? inWs.length : inWs.filter(r => r.kind === k).length, k })).filter(t => t.k === 'all' || t.n > 0).map(t => ({ ...t, sel: kind === t.k ? 'true' : 'false', go: () => this.setState({ wsKind: t.k }),
+    style: 'padding: 7px 12px; border: 0; border-radius: 8px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; ' + (kind === t.k ? 'background: #FFFFFF; color: #10162F; box-shadow: 0 1px 2px rgba(16,22,47,0.1);' : 'background: transparent; color: #4A5270;') })),
+  wsItems: inWs.filter(r => kind === 'all' || r.kind === kind), wsNoItems: inWs.length === 0
 };
 const T = [
 { id: 'flash', label: 'Flashcards', bg: '#FFC93C', fg: '#10162F', d: 'M7 4h12v14H7zM4 7v13h12', desc: 'Turn key terms in your files into a deck.', href: 'Flashcards.dc.html', cta: 'Create flashcards', settings: [{ label: 'Number of cards', opts: ['20', '40', '60'] }, { label: 'Card style', opts: ['Term → definition', 'Question → answer'] }] },
@@ -230,19 +295,13 @@ const gameName = ACT[gst.gameIdx][0];
 const courseVals = { isCourse: this.state.tool === 'course', isGame: this.state.tool === 'game', activities, gameName,
 gameItems: gst.gameItems, onGameItems: (e) => this.setState({ gameItems: e.target.value }),
 gameCost: Math.round(Number(gst.gameItems) * 0.6) };
-return { ...courseVals, ...wsVals, 
+return { ...courseVals, ...wsVals, ...contentVals, 
 ctaLabel: this.state.tool === 'game' ? 'Create ' + gameName : cur.cta, tools, toolTabs, cur, modal: curId !== null, close: () => this.setState({ tool: null }),
 addUpload: () => this.setState({ uploaded: true, picked: single ? { new: true } : { ...this.state.picked, new: true } }),
 fileRows, pickedCount, inputType: single ? 'radio' : 'checkbox', singleNote: single ? ' (one file)' : '',
 hasSettings: cur.settings.length > 0, canCreate: pickedCount > 0 && !!st0.toolWs, cannotCreate: !(pickedCount > 0 && !!st0.toolWs), blockLabel: !st0.toolWs ? 'Pick a workspace' : 'Upload or pick a file',
-recent: [
-['Reading key terms', 'FLASHCARDS', 'Main idea', 'Edited 2h ago · 40 cards', '#FFF4D1', 'Flashcards.dc.html', 'UPCAT Prep'],
-['Algebra recall quiz', 'QUIZ', 'x + 6 = 14', 'Edited yesterday · 10 items', '#ECEDFF', 'Quiz.dc.html', 'UPCAT Prep'],
-['Reading Comprehension Mock 1', 'MOCK EXAM', '50 items · 60 min', 'Best score 86%', '#FFEDDF', 'MockSetup.dc.html', 'UPCAT Prep'],
-['Circle theorems', 'MIND MAP', '12 ideas', 'Edited 3 days ago · 5 branches', '#FFE3EC', 'MindMap.dc.html', 'Geometry'],
-['Stoichiometry Match Rush', 'GAME', 'Match Rush', 'Best time 0:48', '#E4E5FF', 'Game.dc.html', 'Chemistry finals'],
-['Earth Science course', 'COURSE', '6 lessons', '3 of 6 done', '#DDF5EF', 'CollegePrep.dc.html', 'Chemistry finals']
-].map(([t, kind, thumb, meta, bg, href, ws]) => ({ t, kind, thumb, meta, bg, href, ws, wsColor: (wsByName[ws] || {}).color || '#10162F', wsSoft: (wsByName[ws] || {}).soft || '#F0F2F7' })).filter(r => st0.ws === 'all' || r.ws === st0.ws),
+recent: ALL_ITEMS.slice(0, 6),
+
 uploads: files.map(([name, ext, meta, tint]) => ({ name, ext, meta, tint }))
 };
 }
