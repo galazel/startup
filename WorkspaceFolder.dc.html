@@ -20,6 +20,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 
 <nav aria-label="Breadcrumb" style="font-size: 14px; font-weight: 600; color: #4A5270"><a href="Workspace.dc.html" style="text-decoration: none">Workspace</a> <span aria-hidden="true">›</span> <span>My workspaces</span> <span aria-hidden="true">›</span> <b style="color: #10162F">{{ name }}</b></nav>
 
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div role="status" style="background: #DDF5EF; border-radius: 12px; padding: 10px 14px; font-size: 14px">✓ {{ toast }}</div></sc-if>
 <!-- Header -->
 <section style="position: relative; overflow: hidden; background: {{ color }}; color: #FFFFFF; border-radius: 26px; padding: 26px 30px; display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap">
 <svg width="100%" height="100%" viewBox="0 0 1000 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; inset: 0"><circle cx="940" cy="20" r="120" fill="#FFFFFF" opacity="0.12"></circle><circle cx="80" cy="210" r="90" fill="#FFFFFF" opacity="0.08"></circle></svg>
@@ -75,7 +76,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <!-- Files -->
 <aside style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
 <section style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 18px; font-weight: 800">Files · {{ fileCount }}</h2><button type="button" onClick="{{ addFile }}" style="padding: 7px 10px; border-radius: 10px; border: 1.5px dashed #B9BEF5; background: #ECEDFF; color: #3B3FD8; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">⇪ Add files</button></div>
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 18px; font-weight: 800">Files · {{ fileCount }}</h2><button type="button" onClick="{{ openAdd }}" style="padding: 7px 10px; border-radius: 10px; border: 1.5px dashed #B9BEF5; background: #ECEDFF; color: #3B3FD8; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">⇪ Add files</button></div>
 <sc-for list="{{ files }}" as="f" hint-placeholder-count="3"><div style="display: flex; gap: 10px; align-items: center; padding: 10px; border: 1px solid #EEF0F5; border-radius: 12px"><span style="width: 38px; height: 38px; border-radius: 10px; background: {{ f.tint }}; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; flex: none">{{ f.ext }}</span><span style="display: flex; flex-direction: column; min-width: 0"><b style="font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ f.name }}</b><span style="font-size: 12px; color: #4A5270">{{ f.meta }}</span></span></div></sc-for>
 <sc-if value="{{ noFiles }}" hint-placeholder-val="{{ false }}"><div style="padding: 16px; border: 1.5px dashed #E3E7F0; border-radius: 12px; text-align: center; color: #4A5270; font-size: 13px">No files yet. Add the reviewers or notes for this workspace.</div></sc-if>
 </section>
@@ -83,11 +84,32 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </aside>
 </div>
 </main>
+
+<sc-if value="{{ addOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; background: rgba(16,22,47,0.55); z-index: 20; display: flex; justify-content: center; align-items: flex-start; padding: 70px 20px; overflow: auto">
+<div role="dialog" aria-modal="true" aria-label="Add files" style="width: 100%; max-width: 620px; background: #FFFFFF; border-radius: 26px; padding: 24px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 32px 64px rgba(16,22,47,0.25)">
+<div style="display: flex; justify-content: space-between; align-items: flex-start"><div><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">Add files to {{ name }}</h2><p style="margin: 4px 0 0; font-size: 14px; color: #4A5270">New files are read and matched to this workspace's topics. Anything new becomes a new topic.</p></div><button type="button" onClick="{{ closeAdd }}" aria-label="Close" style="width: 36px; height: 36px; border-radius: 10px; border: 1px solid #E3E7F0; background: #FFFFFF; cursor: pointer">✕</button></div>
+<button type="button" onClick="{{ pickFiles }}" style="border: 2px dashed #B9BEF5; background: #ECEDFF; border-radius: 18px; padding: 18px; display: flex; gap: 14px; align-items: center; font: inherit; color: #10162F; cursor: pointer; text-align: left"><span style="width: 44px; height: 44px; border-radius: 12px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 20px">⇪</span><span style="display: flex; flex-direction: column; gap: 2px"><b>Drop files or choose several at once</b><span style="font-size: 13px; color: #4A5270">PDF, Word, slides or images · [SIZE LIMIT] each</span></span></button>
+<sc-for list="{{ upRows }}" as="f" hint-placeholder-count="2"><div style="display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border: 1px solid #E3E7F0; border-radius: 12px">
+<div style="display: flex; justify-content: space-between; gap: 10px; font-size: 13px"><b>{{ f.name }}</b><span style="{{ f.statusStyle }}">{{ f.status }}</span></div>
+<div style="height: 6px; border-radius: 999px; background: #EEF0F5"><div style="height: 6px; border-radius: 999px; background: {{ f.bar }}; width: {{ f.pct }}%; transition: width 0.5s"></div></div>
+</div></sc-for>
+<sc-if value="{{ upReady }}" hint-placeholder-val="{{ false }}">
+<div style="border: 1px solid #E3E7F0; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; background: #F9FAFC">
+<b style="font-size: 15px">What Rebyu found</b>
+<sc-for list="{{ upMatches }}" as="m" hint-placeholder-count="3"><div style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px"><span style="{{ m.chip }}">{{ m.kind }}</span><span><b>{{ m.topic }}</b><br><span style="color: #4A5270">{{ m.src }}</span></span></div></sc-for>
+<span style="font-size: 12px; color: #5A6280">New pages on existing topics give the tools more to draw from. New topics show as Not studied yet until you practise them.</span>
+</div>
+</sc-if>
+<div style="display: flex; justify-content: flex-end; gap: 10px"><button type="button" onClick="{{ closeAdd }}" style="padding: 12px 16px; border-radius: 12px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Cancel</button><button type="button" onClick="{{ confirmAdd }}" disabled="{{ upNotReady }}" style="{{ upBtnStyle }}">{{ upBtnLabel }}</button></div>
+</div>
+</div>
+</sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); let ws = 'Chemistry finals'; try { ws = new URLSearchParams(location.search).get('ws') || ws; } catch (e) {} this.state = { ws, kind: 'all', menu: false, added: 0, showUntagged: false }; }
+constructor(props) { super(props); let ws = 'Chemistry finals'; try { ws = new URLSearchParams(location.search).get('ws') || ws; } catch (e) {} this.state = { ws, kind: 'all', menu: false, added: 0, showUntagged: false, addOpen: false, up: [], toast: '' }; }
 renderVals() {
 const st = this.state;
 const WS = {
@@ -108,13 +130,35 @@ const ITEMS = [
 ['Circle theorems', 'MIND MAP', '12 ideas', 'Edited 3 days ago · 5 branches', '#FFE3EC', 'MindMap.dc.html', 'Geometry']
 ].map(([t, kind, thumb, meta, bg, href, ws]) => ({ t, kind, thumb, meta, bg, href, ws }));
 const META = { 'UPCAT Reading Reviewer.pdf': ['PDF', '42 pages', '#FFEDDF'], 'Algebra Formulas.pdf': ['PDF', '18 pages', '#FFEDDF'], 'Philippine Literature Timeline.pptx': ['PPT', '24 slides', '#FFF4D1'], 'Stoichiometry Drills.pdf': ['PDF', '9 pages', '#FFEDDF'], 'Earth Science Notes.docx': ['DOC', '11 pages', '#ECEDFF'], 'Geometry Practice Set.pdf': ['PDF', '14 pages', '#FFEDDF'] };
+const UP = {
+  'UPCAT Prep': { files: [['UPCAT Math Reviewer 2.pdf', 36, 'pages'], ['Reading drills set B.docx', 14, 'pages']], m: [['Matched', 'Algebra word problems', 'UPCAT Math Reviewer 2.pdf · p.1–20'], ['Matched', 'Reading: main idea', 'Reading drills set B.docx · p.1–14'], ['New topic', 'Geometry basics', 'UPCAT Math Reviewer 2.pdf · p.21–36']] },
+  'Chemistry finals': { files: [['Gas Laws Notes.pdf', 16, 'pages'], ['Stoichiometry Drills set 2.pdf', 10, 'pages']], m: [['Matched', 'Mole ratios', 'Stoichiometry Drills set 2.pdf · p.1–6'], ['Matched', 'Limiting reagents', 'Stoichiometry Drills set 2.pdf · p.7–10'], ['New topic', 'Gas laws', 'Gas Laws Notes.pdf · p.1–16']] },
+  'Geometry': { files: [['Triangles and Polygons.pdf', 22, 'pages']], m: [['Matched', 'Sector area', 'Triangles and Polygons.pdf · p.18–22'], ['New topic', 'Triangle congruence', 'Triangles and Polygons.pdf · p.1–17']] }
+};
+const up = UP[st.ws] || { files: [['More notes.pdf', 12, 'pages']], m: [['New topic', 'More from your notes', 'More notes.pdf · p.1–12']] };
+const STG = ['Uploading…', 'Reading pages…', 'Matching to topics…', 'Ready ✓'];
+const upReady = st.up.length > 0 && st.up.every(f => f.stage === 3);
+const upBusy = st.up.length > 0 && !upReady;
+const addVals = {
+  addOpen: st.addOpen, openAdd: () => this.setState({ addOpen: true, up: [] }), closeAdd: () => this.setState({ addOpen: false, up: [] }),
+  pickFiles: () => { if (this.state.up.length) return; this.setState({ up: up.files.map(([name, size, unit]) => ({ name, size, unit, stage: 0 })) });
+    [0, 1, 2].forEach(k => up.files.forEach((_, i) => setTimeout(() => this.setState({ up: this.state.up.map((f, j) => j === i ? { ...f, stage: Math.max(f.stage, k + 1) } : f) }), 500 + k * 800 + i * 250))); },
+  upRows: st.up.map(f => ({ name: f.name + ' · ' + f.size + ' ' + f.unit, status: STG[f.stage], pct: [20, 55, 85, 100][f.stage], bar: f.stage === 3 ? '#0F6B5A' : '#3B3FD8', statusStyle: 'font-weight: 700; color: ' + (f.stage === 3 ? '#0F6B5A' : '#3B3FD8') + ';' })),
+  upReady, upNotReady: !upReady,
+  upMatches: up.m.map(([kind, topic, src]) => ({ kind, topic, src, chip: 'flex: none; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; ' + (kind === 'Matched' ? 'background: #DDF5EF; color: #0B5446;' : 'background: #FFF4D1; color: #6B4A00;') })),
+  upBtnLabel: upBusy ? 'Reading your files…' : upReady ? 'Add ' + st.up.length + (st.up.length === 1 ? ' file' : ' files') + ' to ' + st.ws : 'Choose files first',
+  upBtnStyle: 'padding: 12px 18px; border-radius: 12px; border: 0; font: inherit; font-weight: 800; ' + (upReady ? 'background: #3B3FD8; color: #FFFFFF; cursor: pointer;' : 'background: #E3E7F0; color: #5A6280;'),
+  confirmAdd: () => { if (!upReady) return; this.setState({ addOpen: false, added: 1, up: [], toast: up.files.length + (up.files.length === 1 ? ' file' : ' files') + ' added to ' + st.ws + '. ' + up.m.filter(m => m[0] === 'New topic').length + ' new topic found.' }); },
+  toast: st.toast
+};
 const TOPICS = {
   'UPCAT Prep': { t: [['Reading: main idea', 'UPCAT Reading Reviewer.pdf · p.1–12', 18, 58], ['Vocabulary in context', 'UPCAT Reading Reviewer.pdf · p.13–20', 22, 77], ['Algebra word problems', 'Algebra Formulas.pdf · p.4–12', 14, 41], ['Philippine literature', 'Philippine Literature Timeline.pptx · slides 1–24', 9, 63]], u: [['Which sentence states the author’s purpose?', 'Reading key terms'], ['Simplify 3(x − 2) + 4', 'Algebra recall quiz']] },
   'Chemistry finals': { t: [['Mole ratios', 'Stoichiometry Drills.pdf · p.1–3', 12, 36], ['Limiting reagents', 'Stoichiometry Drills.pdf · p.4–5', 8, 47], ['Rocks and minerals', 'Earth Science Notes.docx · p.1–6', 10, 70], ['Weathering and erosion', 'Earth Science Notes.docx · p.7–11', 0, null]], u: [['Name two products of combustion', 'Stoichiometry check']] },
   'Geometry': { t: [['Inscribed angles', 'Geometry Practice Set.pdf · p.4–6', 6, 44], ['Arc length', 'Geometry Practice Set.pdf · p.7–8', 5, 52], ['Sector area', 'Geometry Practice Set.pdf · p.9–10', 4, 66], ['Tangents', 'Geometry Practice Set.pdf · p.11–14', 0, null]], u: [] }
 };
 let saved = null; try { saved = JSON.parse(localStorage.getItem('rebyu_ws_' + st.ws) || 'null'); } catch (e) {}
-const tp = TOPICS[st.ws] || { t: saved ? saved.topics.map(([name, src]) => [name, src, 0, null]) : [], u: [] };
+const tp0 = TOPICS[st.ws] || { t: saved ? saved.topics.map(([name, src]) => [name, src, 0, null]) : [], u: [] };
+const tp = st.added ? { ...tp0, t: tp0.t.concat(up.m.filter(m => m[0] === 'New topic').map(m => [m[1], m[2], 0, null])) } : tp0;
 const topicVals = {
   topicCount: tp.t.length, topicNames: tp.t.map(t => t[0]),
   topics: tp.t.map(([name, src, items, m]) => ({ name, src, items: items || '—', mastery: m === null ? 'Not studied yet' : m + '%',
@@ -124,13 +168,14 @@ const topicVals = {
   untagged: tp.u.map(([q, from]) => ({ q, from }))
 };
 const w = WS[st.ws] || { for: saved ? saved.for : 'New workspace', color: saved ? saved.color : '#7C4DDB', files: saved ? saved.files.map(f => f[0]) : [], weak: null };
-const fileNames = w.files.concat(st.added ? ['Geometry Practice Set 2.pdf'] : []);
+const fileNames = w.files.concat(st.added ? up.files.map(f => f[0]) : []);
 const savedMeta = saved ? Object.fromEntries(saved.files.map(([n, size]) => [n, [n.split('.').pop().slice(0, 3).toUpperCase(), size, '#FFEDDF']])) : {};
-const files = fileNames.map(n => { const m = META[n] || savedMeta[n] || ['PDF', 'just uploaded', '#FFEDDF']; return { name: n, ext: m[0], meta: m[1], tint: m[2] }; });
+const upMeta = Object.fromEntries(up.files.map(([n, size, unit]) => [n, [n.split('.').pop().slice(0, 3).toUpperCase(), size + ' ' + unit + ' · new', '#DDF5EF']]));
+const files = fileNames.map(n => { const m = META[n] || savedMeta[n] || upMeta[n] || ['PDF', 'just uploaded', '#FFEDDF']; return { name: n, ext: m[0], meta: m[1], tint: m[2] }; });
 const mine = ITEMS.filter(r => r.ws === st.ws);
 const KINDS = [['all', 'All'], ['FLASHCARDS', 'Flashcards'], ['QUIZ', 'Quizzes'], ['MOCK EXAM', 'Mock exams'], ['MIND MAP', 'Mind maps'], ['GAME', 'Games'], ['COURSE', 'Courses']];
 const TOOLS = [['flash', 'Flashcards', '🗂', '#FFC93C'], ['quiz', 'Quiz', '❓', '#E4E5FF'], ['course', 'Course', '☰', '#7FD8C4'], ['mindmap', 'Mind map', '🧠', '#FFB3C7'], ['mock', 'Mock exam', '⏱', '#FF8A5B'], ['game', 'Games', '🎮', '#8E91FF'], ['study', 'Study Mode', '📖', '#FFF4D1']];
-return { ...topicVals,
+return { ...topicVals, ...addVals,
   name: st.ws, color: w.color, forLabel: w.for.toUpperCase(),
   summary: files.length + (files.length === 1 ? ' file · ' : ' files · ') + mine.length + ' made' + (w.weak ? ' · weakest ' + w.weak[0] : ''),
   dashHref: 'Dashboard.dc.html?ws=' + encodeURIComponent(st.ws),
