@@ -82,12 +82,12 @@ constructor(props) { super(props); this.state = { p: 0, req: false, want: {}, re
 renderVals() {
 const st = this.state;
 const PROGS = [
-{ name: 'LET Full Review 2027', section: 'Section A · Weekday', scope: 'Whole program', preset: 'Content instructor', allow: ['view', 'addLesson', 'editLesson', 'bank', 'asmt', 'seeStudents', 'qa', 'grade', 'schedule', 'replays'] },
-{ name: 'LET Secondary Math Major', section: 'Section A', scope: 'Major category: Specialization', preset: 'Custom', allow: ['view', 'addLesson', 'editLesson', 'delLesson', 'bank', 'asmt', 'seeStudents', 'qa', 'grade', 'msg', 'schedule', 'replays'] }
+{ name: 'LET Full Review 2027', section: 'Section A · Weekday', scope: 'Whole program', preset: 'Content instructor', allow: ['view', 'addLesson', 'editLesson', 'bank', 'asmt', 'seeStudents', 'sections', 'qa', 'grade', 'schedule', 'replays'] },
+{ name: 'LET Secondary Math Major', section: 'Section A', scope: 'Major category: Specialization', preset: 'Custom', allow: ['view', 'addLesson', 'editLesson', 'delLesson', 'bank', 'asmt', 'seeStudents', 'sections', 'qa', 'grade', 'msg', 'schedule', 'replays'] }
 ];
 const G = [
 ['📚', 'Courses and programs', [['view', 'View curriculum'], ['addLesson', 'Add lessons and modules'], ['editLesson', 'Edit lessons'], ['delLesson', 'Delete lessons'], ['bank', 'Add and edit question bank'], ['asmt', 'Build and edit assessments'], ['publish', 'Publish program changes', 'Learners see changes right away']]],
-['👥', 'Students', [['seeStudents', 'See enrolled students and progress'], ['qa', 'Answer Q&A and discussions'], ['grade', 'Grade written answers'], ['msg', 'Message students']]],
+['👥', 'Students', [['seeStudents', 'See enrolled students and progress'], ['sections', 'Manage sections and invite learners'], ['qa', 'Answer Q&A and discussions'], ['grade', 'Grade written answers'], ['msg', 'Message students']]],
 ['📅', 'Live classes', [['schedule', 'Schedule live classes'], ['replays', 'Upload replays']]],
 ['₱', 'Money', [['earnings', 'See earnings'], ['pricing', 'Change pricing', 'Owner only', true], ['withdraw', 'Withdraw funds', 'Admins only', true]]]
 ];

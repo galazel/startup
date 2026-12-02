@@ -14,7 +14,7 @@ body{margin:0;background:#F5F7FB}
 a{color:#0F6B5A}a:hover{color:#0B4F43}
 </style>
 </helmet>
-<div style="display: flex; flex-wrap: wrap; width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F">
+<div style="display: flex; flex-wrap: wrap; width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F; position: relative">
 <div style="flex: 1 1 248px; max-width: 280px; min-width: 220px"><dc-import name="PortalNav" role="instructor" active="courses" hint-size="100%,1000px"></dc-import></div>
 <main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
 
@@ -61,7 +61,7 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 <span style="font-size: 12px; color: #BFEDE2">{{ curStudents }} students · your access: {{ curScope }}</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-end; margin-left: auto">
-<div style="display: flex; flex-direction: column; gap: 8px"><a href="QuestionBank.dc.html" title="Question bank" aria-label="Question bank" style="{{ heroIcon }}">❓</a><button type="button" onClick="{{ goCurr }}" title="Curriculum" aria-label="Curriculum" style="{{ heroIcon }} border: 0; cursor: pointer">☰</button><button type="button" onClick="{{ goResults }}" title="Results" aria-label="Results" style="{{ heroIcon }} border: 0; cursor: pointer">📊</button></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><button type="button" onClick="{{ goPeople }}" title="Sections &amp; learners" aria-label="Sections and learners" style="{{ heroIcon }} border: 0; cursor: pointer">👥</button><a href="QuestionBank.dc.html" title="Question bank" aria-label="Question bank" style="{{ heroIcon }}">❓</a><button type="button" onClick="{{ goCurr }}" title="Curriculum" aria-label="Curriculum" style="{{ heroIcon }} border: 0; cursor: pointer">☰</button><button type="button" onClick="{{ goResults }}" title="Results" aria-label="Results" style="{{ heroIcon }} border: 0; cursor: pointer">📊</button></div>
 <button type="button" onClick="{{ goAsmt }}" style="display: flex; gap: 8px; align-items: center; padding: 12px 20px; border-radius: 14px; border: 0; background: #FFFFFF; color: #0F6B5A; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer">📋 Assessments<sc-if value="{{ dueBadge }}" hint-placeholder-val="{{ true }}"><span style="padding: 2px 8px; border-radius: 999px; background: #FFEDDF; color: #B4480C; font-size: 11px">{{ dueBadge }}</span></sc-if></button>
 </div>
 </section>
@@ -147,6 +147,53 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 </details>
 </sc-if>
 
+<!-- ===== SECTIONS & LEARNERS (capstone sections tab) ===== -->
+<sc-if value="{{ isPeople }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">Sections &amp; learners</h2>
+<div style="display: flex; gap: 8px"><button type="button" onClick="{{ openSection }}" style="{{ ghost }}">+ New section</button><button type="button" onClick="{{ openInvite }}" style="{{ primary }}">+ Invite learners</button></div>
+</div>
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div role="status" style="background: #DDF5EF; border-radius: 12px; padding: 10px 14px; font-size: 14px">{{ toast }}</div></sc-if>
+
+<div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px"><sc-for list="{{ seats }}" as="s" hint-placeholder-count="4"><div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 16px; padding: 14px"><div style="font-size: 12px; color: #4A5270; font-weight: 600">{{ s.l }}</div><b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; color: {{ s.ink }}">{{ s.v }}</b></div></sc-for></div>
+
+<div style="display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap">
+<!-- Sections -->
+<aside style="flex: 1 1 240px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 18px; padding: 12px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: #5A6280; padding: 4px 6px">SECTIONS</span>
+<sc-for list="{{ sectionList }}" as="x" hint-placeholder-count="4"><div style="{{ x.style }}"><button type="button" onClick="{{ x.pick }}" style="all: unset; cursor: pointer; flex: 1; display: flex; flex-direction: column; gap: 2px"><b style="font-size: 14px">{{ x.name }}</b><span style="font-size: 12px; color: #4A5270">{{ x.meta }}</span></button><sc-if value="{{ x.canEdit }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ x.rename }}" aria-label="{{ x.renameLabel }}" style="border: 0; background: transparent; cursor: pointer; color: #8990A8">✎</button><button type="button" onClick="{{ x.remove }}" aria-label="{{ x.removeLabel }}" style="border: 0; background: transparent; cursor: pointer; color: #8990A8">🗑</button></sc-if></div></sc-for>
+</aside>
+
+<!-- Learners -->
+<section style="flex: 3 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 18px; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 14px 16px; border-bottom: 1px solid #EEF0F5">
+<div style="display: flex; gap: 4px; background: #F5F7FB; border-radius: 10px; padding: 3px"><sc-for list="{{ peopleTabs }}" as="t" hint-placeholder-count="3"><button type="button" onClick="{{ t.go }}" style="{{ t.style }}">{{ t.label }} · {{ t.n }}</button></sc-for></div>
+<input type="search" value="{{ pq }}" onChange="{{ onPq }}" placeholder="Search student, email, section..." style="height: 38px; border-radius: 10px; border: 1px solid #E3E7F0; padding: 0 10px; font: inherit; min-width: 240px">
+</div>
+
+<sc-if value="{{ showCurrent }}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr 1.4fr 40px; gap: 8px; padding: 10px 16px; font-size: 11px; font-weight: 800; letter-spacing: 0.05em; color: #5A6280; text-transform: uppercase; background: #F9FAFC"><span>Learner</span><span>Joined on</span><span>Last active</span><span>Lessons</span><span>Mock</span><span>Move to</span><span></span></div>
+<sc-for list="{{ learners }}" as="l" hint-placeholder-count="5"><div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr 1.4fr 40px; gap: 8px; padding: 11px 16px; border-top: 1px solid #EEF0F5; align-items: center; font-size: 13px">
+<span style="display: flex; gap: 10px; align-items: center"><span style="width: 32px; height: 32px; border-radius: 50%; background: {{ l.bg }}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11px; flex: none">{{ l.ini }}</span><span><b style="font-size: 14px">{{ l.name }}</b><br><span style="font-size: 11px; color: #4A5270">{{ l.email }}</span></span></span>
+<span style="color: #4A5270">{{ l.joined }}</span><span style="color: #4A5270">{{ l.active }}</span><span><b>{{ l.lessons }}</b>/15</span><span style="{{ l.mockStyle }}">{{ l.mock }}</span>
+<select value="{{ l.section }}" onChange="{{ l.move }}" aria-label="{{ l.moveLabel }}" style="height: 34px; border-radius: 8px; border: 1px solid #C4CAD9; font: inherit; font-size: 12px; background: #FFFFFF"><sc-for list="{{ sectionOptions }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for></select>
+<button type="button" onClick="{{ l.askRemove }}" aria-label="{{ l.removeLabel }}" style="border: 0; background: transparent; cursor: pointer; color: #8990A8">✕</button>
+</div></sc-for>
+<sc-if value="{{ noLearners }}" hint-placeholder-val="{{ false }}"><div style="padding: 24px; text-align: center; color: #4A5270">No learners here yet.</div></sc-if>
+</sc-if>
+
+<sc-if value="{{ showFormer }}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{ former }}" as="f" hint-placeholder-count="2"><div style="display: grid; grid-template-columns: 2fr 1fr 2fr; gap: 8px; padding: 12px 16px; border-top: 1px solid #EEF0F5; font-size: 13px; align-items: center"><b>{{ f.name }}</b><span style="color: #4A5270">Left on {{ f.left }}</span><span style="color: #4A5270">{{ f.why }}</span></div></sc-for>
+</sc-if>
+
+<sc-if value="{{ showPending }}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{ pending }}" as="p" hint-placeholder-count="2"><div style="display: grid; grid-template-columns: 2fr 1.2fr 1fr auto; gap: 8px; padding: 12px 16px; border-top: 1px solid #EEF0F5; font-size: 13px; align-items: center"><span><b>{{ p.name }}</b><br><span style="font-size: 11px; color: #4A5270">{{ p.email }}</span></span><span style="color: #4A5270">{{ p.section }}</span><span style="color: #4A5270">Sent {{ p.sent }}</span><button type="button" onClick="{{ p.cancel }}" style="padding: 6px 10px; border-radius: 8px; border: 1px solid #F2B8A0; background: #FFFFFF; color: #B4480C; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer">Cancel invitation</button></div></sc-for>
+<sc-if value="{{ noPending }}" hint-placeholder-val="{{ false }}"><div style="padding: 24px; text-align: center; color: #4A5270">No one has accepted yet.</div></sc-if>
+</sc-if>
+</section>
+</div>
+</sc-if>
+
 <!-- ===== RESULTS ===== -->
 <sc-if value="{{ isResults }}" hint-placeholder-val="{{ false }}">
 <section style="{{ card }}">
@@ -163,6 +210,59 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 </div>
 </sc-if>
 </main>
+<!-- Create / rename section -->
+<sc-if value="{{ sectionModal }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0 0 auto 0; min-height: 100%; background: rgba(16,22,47,0.5); z-index: 10; display: flex; justify-content: center; align-items: flex-start; padding-top: 140px">
+<div role="dialog" aria-label="{{ sectionModalTitle }}" style="width: 460px; max-width: calc(100% - 40px); background: #FFFFFF; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">{{ sectionModalTitle }}</h2><button type="button" onClick="{{ closeSection }}" aria-label="Close" style="width: 34px; height: 34px; border-radius: 10px; border: 1px solid #E3E7F0; background: #FFFFFF; cursor: pointer">✕</button></div>
+<label style="{{ lbl }}">Section name<input type="text" value="{{ secName }}" onChange="{{ onSecName }}" placeholder="e.g. Section C · Weekend" style="{{ field }}"><sc-if value="{{ secNameErr }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #B4480C; font-weight: 600">Enter a section name.</span></sc-if></label>
+<label style="{{ lbl }}">Description (optional)<input type="text" placeholder="e.g. Saturday and Sunday mornings" style="{{ field }}"></label>
+<label style="{{ lbl }}">Program<select style="{{ field }}"><option>{{ curName }}</option></select><span style="font-size: 12px; font-weight: 500; color: #4A5270">Choose the program this section belongs to.</span></label>
+<button type="button" onClick="{{ saveSection }}" style="{{ primary }} padding: 13px">{{ sectionModalCta }}</button>
+</div>
+</div>
+</sc-if>
+
+<!-- Remove learner confirm -->
+<sc-if value="{{ removing }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0 0 auto 0; min-height: 100%; background: rgba(16,22,47,0.5); z-index: 10; display: flex; justify-content: center; align-items: flex-start; padding-top: 180px">
+<div role="alertdialog" aria-label="Remove this learner from the program?" style="width: 440px; background: #FFFFFF; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">Remove {{ removingName }}?</h2>
+<p style="margin: 0; color: #4A5270; font-size: 14px">They leave this program and section. Their account and progress are unchanged.</p>
+<label style="{{ lbl }}">Why they left<select style="{{ field }}"><option>Transferred to another review center</option><option>Stopped attending</option><option>Finished early</option><option>Other</option></select></label>
+<div style="display: flex; gap: 10px; justify-content: flex-end"><button type="button" onClick="{{ keepLearner }}" style="{{ ghost }}">Keep</button><button type="button" onClick="{{ confirmRemove }}" style="padding: 10px 16px; border-radius: 10px; border: 0; background: #B4480C; color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer">Remove</button></div>
+</div>
+</div>
+</sc-if>
+
+<!-- Invite learners -->
+<sc-if value="{{ inviteModal }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0 0 auto 0; min-height: 100%; background: rgba(16,22,47,0.5); z-index: 10; display: flex; justify-content: center; align-items: flex-start; padding: 80px 20px">
+<div role="dialog" aria-label="Invite learners" style="width: 680px; max-width: 100%; background: #FFFFFF; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start"><div><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">Invite learners</h2><p style="margin: 4px 0 0; font-size: 14px; color: #4A5270">Add learners by typing them in or uploading a class list.</p></div><button type="button" onClick="{{ closeInvite }}" aria-label="Close" style="width: 36px; height: 36px; border-radius: 10px; border: 1px solid #E3E7F0; background: #FFFFFF; cursor: pointer">✕</button></div>
+<div style="display: flex; gap: 4px; background: #F5F7FB; border-radius: 10px; padding: 3px; align-self: flex-start"><sc-for list="{{ inviteModes }}" as="m" hint-placeholder-count="2"><button type="button" onClick="{{ m.go }}" style="{{ m.style }}">{{ m.label }}</button></sc-for></div>
+
+<sc-if value="{{ typeMode }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ inviteRows }}" as="r" hint-placeholder-count="2"><div style="display: grid; grid-template-columns: 1fr 1fr 1.6fr 30px; gap: 8px"><input type="text" aria-label="First name" placeholder="first name" value="{{ r.fn }}" onChange="{{ r.onFn }}" style="{{ field }}"><input type="text" aria-label="Last name" placeholder="last name" value="{{ r.ln }}" onChange="{{ r.onLn }}" style="{{ field }}"><input type="email" aria-label="Email" placeholder="email" value="{{ r.em }}" onChange="{{ r.onEm }}" style="{{ field }}"><button type="button" onClick="{{ r.remove }}" aria-label="Remove row" style="border: 0; background: transparent; cursor: pointer; color: #8990A8">✕</button></div><sc-if value="{{ r.err }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #B4480C; font-weight: 600">{{ r.err }}</span></sc-if></sc-for>
+<button type="button" onClick="{{ addRow }}" style="align-self: flex-start; {{ dashed }}">+ Add another</button>
+</div>
+</sc-if>
+<sc-if value="{{ fileMode }}" hint-placeholder-val="{{ false }}">
+<div style="border: 1.5px dashed #C4CAD9; border-radius: 16px; padding: 26px; text-align: center; display: flex; flex-direction: column; gap: 6px; align-items: center"><span style="font-size: 26px">📄</span><b>Drop an Excel or CSV file here</b><span style="font-size: 12px; color: #4A5270">Columns: first name, last name, email</span><button type="button" onClick="{{ useFile }}" style="{{ ghost }} margin-top: 4px">⇪ Upload a file</button></div>
+<sc-if value="{{ fileLoaded }}" hint-placeholder-val="{{ false }}"><div style="background: #DDF5EF; border-radius: 12px; padding: 10px 14px; font-size: 13px"><b>LET-SectionC-classlist.xlsx</b> · 24 learners found · 1 email already in the list was skipped</div></sc-if>
+</sc-if>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
+<label style="{{ lbl }}">Section<select value="{{ inviteSection }}" onChange="{{ onInviteSection }}" style="{{ field }}"><sc-for list="{{ sectionOptions }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for></select></label>
+<div style="{{ lbl }}">Programs to enroll in<div style="display: flex; flex-direction: column; gap: 6px; font-weight: 500"><sc-for list="{{ enrollIn }}" as="e" hint-placeholder-count="2"><label style="display: flex; gap: 8px; align-items: center; font-size: 13px; cursor: pointer"><input type="checkbox" checked="{{ e.on }}" onChange="{{ e.toggle }}" style="accent-color: #0F6B5A">{{ e.name }}</label></sc-for></div></div>
+</div>
+<sc-if value="{{ noProgram }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #B4480C; font-weight: 600">Pick at least one program to send the invitations.</span></sc-if>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid #EEF0F5; padding-top: 12px"><span style="font-size: 13px; color: #4A5270">{{ inviteSummary }}</span><button type="button" onClick="{{ sendInvites }}" disabled="{{ cantInvite }}" style="{{ sendStyle }}">Send invitations</button></div>
+</div>
+</div>
+</sc-if>
+
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"view":{"editor":"enum","options":["list","course"],"default":"list"},"tab":{"editor":"enum","options":["curr","asmt","results"],"default":"curr"},"$preview":{"width":1440,"height":1300}}'>
@@ -245,7 +345,88 @@ const firstMissing = reqList.find(r => !r.ok);
 const ed = st.editing || (firstMissing ? { title: firstMissing.t + (firstMissing.kind === 'lesson quiz' ? ' · quiz' : ''), type: firstMissing.kind === 'lesson quiz' ? 'Lesson quiz' : firstMissing.kind === 'module exam' ? 'Module exam' : 'Major category exam', key: firstMissing.key } : { title: 'Practice set', type: 'Practice set', key: null });
 const choices = ['π', '2π', '6π', '12π'].map((t, i) => { const on = i === st.ans; return { t, l: 'ABCD'[i], on, pick: () => this.setState({ ans: i }),
 style: 'display: flex; gap: 8px; align-items: center; padding: 9px 11px; border-radius: 10px; cursor: pointer; font-size: 14px; ' + (on ? 'background: #DDF5EF; border: 1.5px solid #0F6B5A;' : 'background: #FFFFFF; border: 1.5px solid #E3E7F0;') }; });
-return {
+
+// ---- Sections & learners (capstone sections tab) ----
+const pe = st.people || null;
+const BASE_SECTIONS = st.c === 0 ? ['Section A · Weekday', 'Section B · Weekend'] : ['Section A'];
+const sections = (st.sections && st.sections[st.c]) || BASE_SECTIONS;
+const BASE_LEARNERS = st.c === 0 ? [
+['Bea Ramos', 'BR', '#ECEDFF', 'bea.ramos@[EMAIL]', 'Section A · Weekday', 'Nov 12', 'today', 12, '82%'],
+['Paolo Reyes', 'PR', '#FFEDDF', 'paolo.reyes@[EMAIL]', 'Section A · Weekday', 'Nov 12', 'yesterday', 6, '49%'],
+['Liza Mendoza', 'LM', '#FFF4D1', 'liza.m@[EMAIL]', 'Section A · Weekday', 'Nov 14', '2 days ago', 8, 'Forfeited'],
+['Jon Dela Paz', 'JD', '#FFEDDF', 'jon.dp@[EMAIL]', 'Section B · Weekend', 'Nov 15', 'today', 5, '52%'],
+['Carla Uy', 'CU', '#DDF5EF', 'carla.uy@[EMAIL]', 'Section B · Weekend', 'Nov 15', '3 days ago', 9, '—']] : [
+['Mara Villanueva', 'MV', '#DDF5EF', 'mara.v@[EMAIL]', 'Section A', 'Nov 20', 'today', 3, '71%'],
+['Kim Santos', 'KS', '#F0F2F7', 'kim.s@[EMAIL]', 'Section A', 'Nov 20', '9 days ago', 1, '—']];
+const moved = st.moved || {}; const removedL = st.removedL || {};
+const allLearners = BASE_LEARNERS.map((l, i) => ({ l, i })).filter(({ i }) => !removedL[st.c + '-' + i]).map(({ l, i }) => ({ l, i, sec: moved[st.c + '-' + i] || l[4] }));
+const selSec = st.selSec && sections.concat(['All learners', 'Not in a section']).includes(st.selSec) ? st.selSec : 'All learners';
+const pq = (st.pq || '').trim().toLowerCase();
+const inSel = allLearners.filter(x => selSec === 'All learners' || (selSec === 'Not in a section' ? !sections.includes(x.sec) : x.sec === selSec)).filter(x => !pq || (x.l[0] + x.l[3] + x.sec).toLowerCase().includes(pq));
+const learners = inSel.map(({ l, i, sec }) => ({ name: l[0], ini: l[1], bg: l[2], email: l[3], joined: l[5], active: l[6], lessons: l[7], mock: l[8], section: sec,
+mockStyle: 'font-weight: 700; color: ' + (l[8] === 'Forfeited' || parseInt(l[8]) < 60 ? '#B4480C' : l[8] === '—' ? '#8990A8' : '#0F6B5A') + ';',
+moveLabel: 'Move ' + l[0] + ' to section', removeLabel: 'Remove ' + l[0],
+move: (e) => this.setState({ moved: { ...(this.state.moved || {}), [this.state.c + '-' + i]: e.target.value }, toast: l[0] + ' moved to ' + e.target.value + '.' }),
+askRemove: () => this.setState({ removing: { key: this.state.c + '-' + i, name: l[0] } }) }));
+const pendingBase = (st.pending && st.pending[st.c]) || (st.c === 0 ? [{ name: 'Ria Gomez', email: 'ria.g@[EMAIL]', section: 'Section B · Weekend', sent: 'Nov 30' }] : []);
+const formerList = st.c === 0 ? [{ name: 'Nico Bautista', left: 'Nov 25', why: 'Transferred to another review center' }].concat(st.formerAdded || []) : (st.formerAdded || []);
+const ptab = st.ptab || 'current';
+const tabStyle = (on) => 'padding: 6px 12px; border-radius: 8px; border: 0; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; ' + (on ? 'background: #FFFFFF; color: #0F6B5A; box-shadow: 0 1px 3px rgba(16,22,47,0.1);' : 'background: transparent; color: #4A5270;');
+const counts = {}; allLearners.forEach(x => { counts[x.sec] = (counts[x.sec] || 0) + 1; });
+const notIn = allLearners.filter(x => !sections.includes(x.sec)).length;
+const sectionList = ['All learners'].concat(sections).concat(['Not in a section']).map(name => { const on = selSec === name; const editable = sections.includes(name);
+return { name, canEdit: editable, renameLabel: 'Rename ' + name, removeLabel: 'Delete ' + name,
+meta: name === 'All learners' ? allLearners.length + ' learners' : name === 'Not in a section' ? notIn + ' learners' : (counts[name] || 0) + ' learners',
+pick: () => this.setState({ selSec: name, ptab: 'current' }),
+rename: () => this.setState({ secModal: { mode: 'rename', from: name, name } }),
+remove: () => { const next = sections.filter(x => x !== name); this.setState({ sections: { ...(this.state.sections || {}), [this.state.c]: next }, selSec: 'All learners', toast: 'Section deleted. Its learners stay in the program.' }); },
+style: 'display: flex; gap: 6px; align-items: center; padding: 10px 12px; border-radius: 12px; ' + (on ? 'background: #DDF5EF;' : 'background: transparent;') }; });
+const seatTotal = st.c === 0 ? 240 : 80; const used = st.c === 0 ? 212 : 64;
+// invite modal
+const iv = st.iv || { open: false, mode: 'type', rows: [{ fn: '', ln: '', em: '' }], section: sections[0], progs: { 0: true }, file: false };
+const setIv = (patch) => this.setState({ iv: { ...iv, ...patch } });
+const emails = iv.rows.map(r => r.em.trim().toLowerCase());
+const inviteRows = iv.rows.map((r, k) => { const em = r.em.trim().toLowerCase(); const dup = em && emails.indexOf(em) !== k; const bad = em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em);
+return { ...r, err: dup ? 'That email is already in the list.' : bad ? 'Enter the learner’s email.' : '',
+onFn: e => setIv({ rows: iv.rows.map((x, j) => j === k ? { ...x, fn: e.target.value } : x) }), onLn: e => setIv({ rows: iv.rows.map((x, j) => j === k ? { ...x, ln: e.target.value } : x) }), onEm: e => setIv({ rows: iv.rows.map((x, j) => j === k ? { ...x, em: e.target.value } : x) }),
+remove: () => setIv({ rows: iv.rows.length > 1 ? iv.rows.filter((_, j) => j !== k) : [{ fn: '', ln: '', em: '' }] }) }; });
+const validRows = iv.rows.filter((r, k) => r.fn.trim() && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(r.em.trim()) && emails.indexOf(r.em.trim().toLowerCase()) === k);
+const PROGS = [COURSES[st.c].name].concat(st.c === 0 ? ['LET Secondary Math Major'] : []);
+const progOn = PROGS.filter((_, k) => iv.progs[k]);
+const nInvite = iv.mode === 'file' ? (iv.file ? 24 : 0) : validRows.length;
+const cantInvite = nInvite === 0 || progOn.length === 0;
+const peopleVals = {
+isPeople: st.tab === 'people', goPeople: () => this.setState({ tab: 'people' }), toast: st.toast || '',
+seats: [{ l: 'Seats total', v: seatTotal, ink: '#10162F' }, { l: 'Seats used', v: used, ink: '#0F6B5A' }, { l: 'Seats free', v: seatTotal - used, ink: '#3B3FD8' }, { l: 'Pending invitations', v: pendingBase.length, ink: '#B4480C' }],
+sectionList, sectionOptions: sections, learners, noLearners: learners.length === 0,
+peopleTabs: [['current', 'Current learners', allLearners.length], ['former', 'Former learners', formerList.length], ['pending', 'Pending invitations', pendingBase.length]].map(([id, label, n]) => ({ label, n, go: () => this.setState({ ptab: id }), style: tabStyle(ptab === id) })),
+showCurrent: ptab === 'current', showFormer: ptab === 'former', showPending: ptab === 'pending',
+former: formerList, pending: pendingBase.map((x, k) => ({ ...x, cancel: () => this.setState({ pending: { ...(this.state.pending || {}), [this.state.c]: pendingBase.filter((_, j) => j !== k) }, toast: 'Invitation cancelled.' }) })), noPending: pendingBase.length === 0,
+pq: st.pq || '', onPq: e => this.setState({ pq: e.target.value }),
+openSection: () => this.setState({ secModal: { mode: 'create', name: '' } }), sectionModal: !!st.secModal,
+sectionModalTitle: st.secModal && st.secModal.mode === 'rename' ? 'Rename section' : 'New section', sectionModalCta: st.secModal && st.secModal.mode === 'rename' ? 'Save' : 'Create section',
+secName: st.secModal ? st.secModal.name : '', onSecName: e => this.setState({ secModal: { ...this.state.secModal, name: e.target.value, tried: false } }), secNameErr: !!(st.secModal && st.secModal.tried && !st.secModal.name.trim()),
+closeSection: () => this.setState({ secModal: null }),
+saveSection: () => { const m = this.state.secModal; const name = (m.name || '').trim(); if (!name) { this.setState({ secModal: { ...m, tried: true } }); return; }
+const next = m.mode === 'rename' ? sections.map(x => x === m.from ? name : x) : sections.concat([name]);
+this.setState({ sections: { ...(this.state.sections || {}), [this.state.c]: next }, secModal: null, selSec: name, toast: m.mode === 'rename' ? 'Section updated.' : 'Section created.' }); },
+removing: !!st.removing, removingName: st.removing ? st.removing.name : '', keepLearner: () => this.setState({ removing: null }),
+confirmRemove: () => { const r = this.state.removing; this.setState({ removedL: { ...(this.state.removedL || {}), [r.key]: true }, removing: null, formerAdded: [...(this.state.formerAdded || []), { name: r.name, left: 'Dec 2', why: 'Removed by the instructor' }], toast: r.name + ' removed. Their account and progress are unchanged.' }); },
+openInvite: () => this.setState({ iv: { open: true, mode: 'type', rows: [{ fn: '', ln: '', em: '' }], section: sections[0], progs: { 0: true }, file: false } }),
+inviteModal: !!iv.open, closeInvite: () => setIv({ open: false }),
+inviteModes: [['type', 'Type them in'], ['file', 'Upload a file']].map(([id, label]) => ({ label, go: () => setIv({ mode: id }), style: tabStyle(iv.mode === id) })),
+typeMode: iv.mode === 'type', fileMode: iv.mode === 'file', fileLoaded: !!iv.file, useFile: () => setIv({ file: true }),
+inviteRows, addRow: () => setIv({ rows: iv.rows.concat([{ fn: '', ln: '', em: '' }]) }),
+inviteSection: iv.section, onInviteSection: e => setIv({ section: e.target.value }),
+enrollIn: PROGS.map((name, k) => ({ name, on: !!iv.progs[k], toggle: () => setIv({ progs: { ...iv.progs, [k]: !iv.progs[k] } }) })), noProgram: progOn.length === 0,
+inviteSummary: nInvite + (nInvite === 1 ? ' learner' : ' learners') + ' · ' + iv.section, cantInvite,
+sendStyle: 'padding: 11px 18px; border-radius: 12px; border: 0; font: inherit; font-weight: 800; ' + (cantInvite ? 'background: #E3E7F0; color: #5A6280;' : 'background: #0F6B5A; color: #FFFFFF; cursor: pointer;'),
+sendInvites: () => { if (cantInvite) return; const added = iv.mode === 'file' ? [{ name: '24 learners from class list', email: 'LET-SectionC-classlist.xlsx', section: iv.section, sent: 'Dec 2' }] : validRows.map(r => ({ name: (r.fn + ' ' + r.ln).trim(), email: r.em.trim(), section: iv.section, sent: 'Dec 2' }));
+this.setState({ iv: { ...iv, open: false }, pending: { ...(this.state.pending || {}), [this.state.c]: pendingBase.concat(added) }, ptab: 'pending', toast: 'Invitations sent. They appear under Pending invitations until accepted.' }); },
+lbl: 'display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700;',
+field: 'height: 40px; border-radius: 10px; border: 1.5px solid #C4CAD9; padding: 0 10px; font: inherit; font-weight: 500; color: #10162F; background: #FFFFFF; box-sizing: border-box; width: 100%;'
+};
+return { ...peopleVals, 
 isList: st.view !== 'course', isCourse: st.view === 'course', curDesc: DESC[st.c], notCurr: st.tab !== 'curr', goCurr: () => this.setState({ tab: 'curr' }), goAsmt: () => this.setState({ tab: 'asmt' }), goResults: () => this.setState({ tab: 'results' }), dueBadge: missing ? missing + ' due' : '', majorCount: majors.length, middleCount: majors.reduce((a, m) => a + m.middles.length, 0), lessonCount: majors.reduce((a, m) => a + m.middles.reduce((b, md) => b + md.lessons.length, 0), 0), heroIcon: 'width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,0.15); color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 18px;', backToList: () => this.setState({ view: 'list' }), courseCount: COURSES.length, curName: cur.name, curSection: cur.section, curStudents: cur.students, curScope: cur.scope,
 courses, tabs, filters, majors, required: reqList, reqTotal, reqBuilt,
 isCurr: st.tab === 'curr', isAsmt: st.tab === 'asmt', isResults: st.tab === 'results',
