@@ -77,7 +77,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800">Free to study</span>
 <span style="font-size: 14px; color: #4A5270; margin-top: -8px">First unit free · all units with College Prep · [PRICE]</span>
 <button type="button" onClick="{{ enroll }}" style="padding: 15px; border-radius: 14px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer">Enroll</button>
-<button type="button" onClick="{{ openUnlock }}" style="text-align: center; padding: 13px; border-radius: 14px; border: 0; background: #FFC93C; color: #10162F; font: inherit; font-weight: 700; cursor: pointer">Unlock all lessons · from ₱199 a week</button>
+<button type="button" onClick="{{ openUnlock }}" style="text-align: center; padding: 13px; border-radius: 14px; border: 0; background: #FFC93C; color: #10162F; font: inherit; font-weight: 700; cursor: pointer">Unlock all lessons · from ₱100 a week</button>
 <div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #EEF0F5; padding-top: 14px; font-size: 14px">
 <div style="display: flex; justify-content: space-between"><span style="color: #4A5270">Course content</span><b>{{ lessonCount }} lessons</b></div>
 <div style="display: flex; justify-content: space-between"><span style="color: #4A5270">Total length</span><b>~22 hours</b></div>
@@ -370,7 +370,7 @@ const coVals = {
   coField: 'height: 42px; border-radius: 10px; border: 1.5px solid #C4CAD9; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 500;'
 };
 const openCo = (o) => this.setState({ co: o, coStep: 'form', coAgree: false, coPromo: false, coPromoText: '', coRenew: undefined });
-const ACCESS = [['week', 'Weekly access', '₱199', 'for 7 days', 'Good for a final push before your exam.', ''], ['month', 'Monthly access', '₱299', 'for 30 days', 'About ₱10 a day. Best for steady review over several weeks.', 'Better value']];
+const ACCESS = [['week', 'Weekly access', '₱100', 'for 7 days', 'Good for a final push before your exam.', ''], ['month', 'Monthly access', '₱299', 'for 30 days', 'About ₱10 a day. Best for steady review over several weeks.', 'Better value']];
 const accSel = this.state.access || 'month';
 const accessVals = {
   unlockOpen: !!this.state.unlock, openUnlock: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ unlock: true, accessDone: false }); }, closeUnlock: () => this.setState({ unlock: false }),
@@ -378,8 +378,8 @@ const accessVals = {
     style: 'display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 18px; border-radius: 20px; font: inherit; color: #10162F; cursor: pointer; text-align: left; ' + (accSel === id ? 'background: #FFF8E1; border: 2px solid #FFC93C; box-shadow: 0 8px 20px rgba(255,201,60,0.25);' : 'background: #FFFFFF; border: 1.5px solid #E3E7F0;') })),
   accessPerks: ['All lessons in every subject (128 lessons)', 'Unlimited attempts on quizzes and practice sets', 'Unlimited mock exam retakes', 'Retake the diagnostic to track progress', 'Full explanations for every answer, right or wrong', 'Unit and major exams on each learning path', 'Mistake bank and weak-topic plan for each subject', 'Completion certificate per subject'],
   accessSummary: (accSel === 'week' ? 'Weekly access · 7 days' : 'Monthly access · 30 days') + ' · all 6 subjects',
-  accessCta: 'Continue · ' + (accSel === 'week' ? '₱199 for 7 days' : '₱299 for 30 days'),
-  accessDone: false, payUnlock: () => { openCo({ title: 'College Prep · ' + (accSel === 'week' ? 'weekly access' : 'monthly access'), who: 'All 6 subjects · ' + (accSel === 'week' ? '7 days' : '30 days'), price: accSel === 'week' ? 199 : 299, recurring: true, renewDefault: false, period: accSel === 'week' ? 'every week' : 'every month', unlocks: 'All 128 lessons, unlimited quiz and mock exam attempts, diagnostic retakes and full explanations in every subject.', doneHref: 'Subject.dc.html', doneLabel: 'Start learning' }); this.setState({ unlock: false }); }
+  accessCta: 'Continue · ' + (accSel === 'week' ? '₱100 for 7 days' : '₱299 for 30 days'),
+  accessDone: false, payUnlock: () => { openCo({ title: 'College Prep · ' + (accSel === 'week' ? 'weekly access' : 'monthly access'), who: 'All 6 subjects · ' + (accSel === 'week' ? '7 days' : '30 days'), price: accSel === 'week' ? 100 : 299, recurring: true, renewDefault: false, period: accSel === 'week' ? 'every week' : 'every month', unlocks: 'All 128 lessons, unlimited quiz and mock exam attempts, diagnostic retakes and full explanations in every subject.', doneHref: 'Subject.dc.html', doneLabel: 'Start learning' }); this.setState({ unlock: false }); }
 };
 return { ...accessVals, ...coVals,  sections, subject, blurb: d.blurb, hero: d.hero, units, stages,
 doneLessons: units.reduce((a, u) => a + u.done, 0), progress: Math.round(units.reduce((a, u) => a + u.done, 0) / units.reduce((a, u) => a + u.count, 0) * 100),
