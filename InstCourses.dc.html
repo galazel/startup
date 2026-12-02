@@ -155,7 +155,6 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 </div>
 <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div role="status" style="background: #DDF5EF; border-radius: 12px; padding: 10px 14px; font-size: 14px">{{ toast }}</div></sc-if>
 
-<div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px"><sc-for list="{{ seats }}" as="s" hint-placeholder-count="4"><div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 16px; padding: 14px"><div style="font-size: 12px; color: #4A5270; font-weight: 600">{{ s.l }}</div><b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; color: {{ s.ink }}">{{ s.v }}</b></div></sc-for></div>
 
 <div style="display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap">
 <!-- Sections -->
@@ -217,7 +216,6 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 <div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">{{ sectionModalTitle }}</h2><button type="button" onClick="{{ closeSection }}" aria-label="Close" style="width: 34px; height: 34px; border-radius: 10px; border: 1px solid #E3E7F0; background: #FFFFFF; cursor: pointer">✕</button></div>
 <label style="{{ lbl }}">Section name<input type="text" value="{{ secName }}" onChange="{{ onSecName }}" placeholder="e.g. Section C · Weekend" style="{{ field }}"><sc-if value="{{ secNameErr }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #B4480C; font-weight: 600">Enter a section name.</span></sc-if></label>
 <label style="{{ lbl }}">Description (optional)<input type="text" placeholder="e.g. Saturday and Sunday mornings" style="{{ field }}"></label>
-<label style="{{ lbl }}">Program<select style="{{ field }}"><option>{{ curName }}</option></select><span style="font-size: 12px; font-weight: 500; color: #4A5270">Choose the program this section belongs to.</span></label>
 <button type="button" onClick="{{ saveSection }}" style="{{ primary }} padding: 13px">{{ sectionModalCta }}</button>
 </div>
 </div>
@@ -253,11 +251,10 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 <sc-if value="{{ fileLoaded }}" hint-placeholder-val="{{ false }}"><div style="background: #DDF5EF; border-radius: 12px; padding: 10px 14px; font-size: 13px"><b>LET-SectionC-classlist.xlsx</b> · 24 learners found · 1 email already in the list was skipped</div></sc-if>
 </sc-if>
 
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
+<div style="display: grid; grid-template-columns: 1fr; gap: 12px">
 <label style="{{ lbl }}">Section<select value="{{ inviteSection }}" onChange="{{ onInviteSection }}" style="{{ field }}"><sc-for list="{{ sectionOptions }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for></select></label>
-<div style="{{ lbl }}">Programs to enroll in<div style="display: flex; flex-direction: column; gap: 6px; font-weight: 500"><sc-for list="{{ enrollIn }}" as="e" hint-placeholder-count="2"><label style="display: flex; gap: 8px; align-items: center; font-size: 13px; cursor: pointer"><input type="checkbox" checked="{{ e.on }}" onChange="{{ e.toggle }}" style="accent-color: #0F6B5A">{{ e.name }}</label></sc-for></div></div>
+
 </div>
-<sc-if value="{{ noProgram }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #B4480C; font-weight: 600">Pick at least one program to send the invitations.</span></sc-if>
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid #EEF0F5; padding-top: 12px"><span style="font-size: 13px; color: #4A5270">{{ inviteSummary }}</span><button type="button" onClick="{{ sendInvites }}" disabled="{{ cantInvite }}" style="{{ sendStyle }}">Send invitations</button></div>
 </div>
 </div>
@@ -381,7 +378,6 @@ pick: () => this.setState({ selSec: name, ptab: 'current' }),
 rename: () => this.setState({ secModal: { mode: 'rename', from: name, name } }),
 remove: () => { const next = sections.filter(x => x !== name); this.setState({ sections: { ...(this.state.sections || {}), [this.state.c]: next }, selSec: 'All learners', toast: 'Section deleted. Its learners stay in the program.' }); },
 style: 'display: flex; gap: 6px; align-items: center; padding: 10px 12px; border-radius: 12px; ' + (on ? 'background: #DDF5EF;' : 'background: transparent;') }; });
-const seatTotal = st.c === 0 ? 240 : 80; const used = st.c === 0 ? 212 : 64;
 // invite modal
 const iv = st.iv || { open: false, mode: 'type', rows: [{ fn: '', ln: '', em: '' }], section: sections[0], progs: { 0: true }, file: false };
 const setIv = (patch) => this.setState({ iv: { ...iv, ...patch } });
@@ -391,13 +387,10 @@ return { ...r, err: dup ? 'That email is already in the list.' : bad ? 'Enter th
 onFn: e => setIv({ rows: iv.rows.map((x, j) => j === k ? { ...x, fn: e.target.value } : x) }), onLn: e => setIv({ rows: iv.rows.map((x, j) => j === k ? { ...x, ln: e.target.value } : x) }), onEm: e => setIv({ rows: iv.rows.map((x, j) => j === k ? { ...x, em: e.target.value } : x) }),
 remove: () => setIv({ rows: iv.rows.length > 1 ? iv.rows.filter((_, j) => j !== k) : [{ fn: '', ln: '', em: '' }] }) }; });
 const validRows = iv.rows.filter((r, k) => r.fn.trim() && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(r.em.trim()) && emails.indexOf(r.em.trim().toLowerCase()) === k);
-const PROGS = [COURSES[st.c].name].concat(st.c === 0 ? ['LET Secondary Math Major'] : []);
-const progOn = PROGS.filter((_, k) => iv.progs[k]);
 const nInvite = iv.mode === 'file' ? (iv.file ? 24 : 0) : validRows.length;
-const cantInvite = nInvite === 0 || progOn.length === 0;
+const cantInvite = nInvite === 0;
 const peopleVals = {
 isPeople: st.tab === 'people', goPeople: () => this.setState({ tab: 'people' }), toast: st.toast || '',
-seats: [{ l: 'Seats total', v: seatTotal, ink: '#10162F' }, { l: 'Seats used', v: used, ink: '#0F6B5A' }, { l: 'Seats free', v: seatTotal - used, ink: '#3B3FD8' }, { l: 'Pending invitations', v: pendingBase.length, ink: '#B4480C' }],
 sectionList, sectionOptions: sections, learners, noLearners: learners.length === 0,
 peopleTabs: [['current', 'Current learners', allLearners.length], ['former', 'Former learners', formerList.length], ['pending', 'Pending invitations', pendingBase.length]].map(([id, label, n]) => ({ label, n, go: () => this.setState({ ptab: id }), style: tabStyle(ptab === id) })),
 showCurrent: ptab === 'current', showFormer: ptab === 'former', showPending: ptab === 'pending',
@@ -418,7 +411,6 @@ inviteModes: [['type', 'Type them in'], ['file', 'Upload a file']].map(([id, lab
 typeMode: iv.mode === 'type', fileMode: iv.mode === 'file', fileLoaded: !!iv.file, useFile: () => setIv({ file: true }),
 inviteRows, addRow: () => setIv({ rows: iv.rows.concat([{ fn: '', ln: '', em: '' }]) }),
 inviteSection: iv.section, onInviteSection: e => setIv({ section: e.target.value }),
-enrollIn: PROGS.map((name, k) => ({ name, on: !!iv.progs[k], toggle: () => setIv({ progs: { ...iv.progs, [k]: !iv.progs[k] } }) })), noProgram: progOn.length === 0,
 inviteSummary: nInvite + (nInvite === 1 ? ' learner' : ' learners') + ' · ' + iv.section, cantInvite,
 sendStyle: 'padding: 11px 18px; border-radius: 12px; border: 0; font: inherit; font-weight: 800; ' + (cantInvite ? 'background: #E3E7F0; color: #5A6280;' : 'background: #0F6B5A; color: #FFFFFF; cursor: pointer;'),
 sendInvites: () => { if (cantInvite) return; const added = iv.mode === 'file' ? [{ name: '24 learners from class list', email: 'LET-SectionC-classlist.xlsx', section: iv.section, sent: 'Dec 2' }] : validRows.map(r => ({ name: (r.fn + ' ' + r.ln).trim(), email: r.em.trim(), section: iv.section, sent: 'Dec 2' }));

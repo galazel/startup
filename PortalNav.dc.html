@@ -51,9 +51,9 @@ dash: 'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z', courses: 'M4 6h16M4 
 students: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c1-4 4-6 7-6s6 2 7 6M17 4a4 4 0 0 1 0 7M22 21c-.5-2.5-2-4.3-4-5',
 wallet: 'M3 7h18v12H3zM3 7l3-3h12l3 3M16 13h2', ai: 'M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.5-.8z',
 kyc: 'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4', profile: 'M4 21V9l8-5 8 5v12M9 21v-6h6v6',
-exam: 'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2 2M10 2h4', cal: 'M4 6h16v15H4zM4 10h16M9 3v4M15 3v4'
+exam: 'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2 2M10 2h4', cal: 'M4 6h16v15H4zM4 10h16M9 3v4M15 3v4', video: 'M4 5h16v14H4zM10 9l5 3-5 3z'
 };
-const edu = [['dashboard', 'Dashboard', 'EducatorPortal.dc.html', I.dash], ['courses', 'Courses', 'Courses.dc.html', I.courses], ['students', 'Students', 'Students.dc.html', I.students], ['wallet', 'Wallet & Payouts', 'Wallet.dc.html', I.wallet], ['ai', 'AI Credits', 'AICredits.dc.html', I.ai], ['kyc', 'Payout & KYC', 'PayoutKYC.dc.html', I.kyc], ['profile', 'Profile & Team', 'CenterProfile.dc.html', I.profile]];
+const edu = [['dashboard', 'Dashboard', 'EducatorPortal.dc.html', I.dash], ['courses', 'Courses', 'Courses.dc.html', I.courses], ['videos', 'Videos', 'EduVideos.dc.html', I.video], ['students', 'Students', 'Students.dc.html', I.students], ['wallet', 'Wallet & Payouts', 'Wallet.dc.html', I.wallet], ['ai', 'AI Credits', 'AICredits.dc.html', I.ai], ['kyc', 'Payout & KYC', 'PayoutKYC.dc.html', I.kyc], ['profile', 'Profile & Team', 'CenterProfile.dc.html', I.profile]];
 const inst = [['dashboard', 'Dashboard', 'InstDashboard.dc.html', I.dash], ['courses', 'My Assigned Courses', 'InstCourses.dc.html', I.courses], ['schedule', 'Live Classes', 'InstSchedule.dc.html', I.cal], ['students', 'Students & Q&A', 'InstStudents.dc.html', I.students], ['permissions', 'My Permissions', 'InstPermissions.dc.html', I.kyc]];
 const isEdu = role !== 'instructor';
 const base = 'display: flex; align-items: center; gap: 12px; padding: 11px 12px; min-height: 44px; box-sizing: border-box; border-radius: 12px; font-size: 15px; font-weight: 600; text-decoration: none;';
