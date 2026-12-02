@@ -34,17 +34,11 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 <span style="{{ c.missStyle }}"><b style="font-size: 15px">{{ c.missing }}</b><br>assessments due</span>
 <span style="background: #F5F7FB; border-radius: 10px; padding: 7px 8px"><b style="font-size: 15px">{{ c.qa }}</b><br>open questions</span>
 </div>
-<span style="font-size: 12px; color: #4A5270">📅 Next class: <b style="color: #10162F">{{ c.next }}</b> · Access: <b style="color: #0F6B5A">{{ c.scope }}</b></span>
+<span style="font-size: 12px; color: #4A5270">📅 Next class: <b style="color: #10162F">{{ c.next }}</b> · Access: <b style="color: #0F6B5A">{{ c.scope }}</b> · <a href="InstPermissions.dc.html" style="color: #0F6B5A; font-weight: 700">My permissions →</a></span>
 </button>
 </sc-for>
 </div>
 
-<!-- Access -->
-<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 14px; padding: 10px 14px; font-size: 13px">
-<b>You can:</b><sc-for list="{{ allowed }}" as="a" hint-placeholder-count="6"><span style="padding: 4px 9px; border-radius: 999px; background: #DDF5EF; color: #0F6B5A; font-weight: 700; font-size: 12px">{{ a }}</span></sc-for>
-<span style="color: #8990A8; font-size: 12px">· 🔒 {{ lockedLine }}</span>
-<span style="margin-left: auto; font-size: 12px; color: #4A5270">Set by the center admin</span>
-</div>
 
 <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
 <div style="flex: 3 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
