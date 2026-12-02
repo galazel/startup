@@ -44,14 +44,6 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </section>
 </div>
 
-<section style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700">What each action costs</h2>
-<p style="margin: -6px 0 0; font-size: 13px; color: #4A5270">Typical costs. The exact number depends on how much text goes in and comes out; you always see it before an action runs.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px">
-<sc-for list="{{ costs }}" as="c" hint-placeholder-count="6"><div style="background: #F5F7FB; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 700; font-size: 14px">{{ c.a }}</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800; color: #3B3FD8">{{ c.n }}</span><span style="font-size: 12px; color: #4A5270">{{ c.note }}</span><span style="font-size: 11px; color: #8990A8; margin-top: 2px">{{ c.tok }} tokens</span></div></sc-for>
-</div>
-</section>
-
 <section style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
 <div style="flex: 2 1 420px; display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700">How credits are counted</h2>
