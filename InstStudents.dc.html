@@ -13,12 +13,12 @@
 body{margin:0;background:#F5F7FB}
 </style>
 </helmet>
-<div style="display: flex; flex-wrap: wrap; width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F">
+<div style="position: relative; display: flex; flex-wrap: wrap; width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F">
 <div style="flex: 1 1 248px; max-width: 280px; min-width: 220px"><dc-import name="PortalNav" role="instructor" active="students" hint-size="100%,1000px"></dc-import></div>
 <main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
 
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap">
-<div><h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px">Students &amp; Q&amp;A</h1><p style="margin: 6px 0 0; color: #4A5270">Only learners in your sections. Progress, mock results and integrity flags in one place.</p></div>
+<div><h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px">Students &amp; Q&amp;A</h1><p style="margin: 6px 0 0; color: #4A5270">Only learners in your sections. Progress, grading, questions and announcements in one place.</p></div>
 <nav style="display: flex; gap: 4px; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 14px; padding: 4px"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2"><button type="button" onClick="{{ t.go }}" aria-current="{{ t.cur }}" style="{{ t.style }}">{{ t.label }}<sc-if value="{{ t.badge }}" hint-placeholder-val="{{ false }}"> <span style="padding: 1px 7px; border-radius: 999px; background: #ECEDFF; color: #3B3FD8; font-size: 11px">{{ t.badge }}</span></sc-if></button></sc-for></nav>
 </div>
 
@@ -85,15 +85,62 @@ body{margin:0;background:#F5F7FB}
 </section>
 </div>
 </sc-if>
+
+<!-- ===== TO GRADE ===== -->
+<sc-if value="{{ isGrade }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ gFilters }}" as="f" hint-placeholder-count="2"><button type="button" onClick="{{ f.pick }}" style="{{ f.style }}">{{ f.label }}</button></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
+<div style="flex: 2 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<sc-if value="{{ gEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding: 20px; text-align: center; color: #4A5270; background: #FFFFFF; border-radius: 16px; border: 1px solid #E3E7F0">Nothing here. Nice work.</div></sc-if>
+<sc-for list="{{ subs }}" as="g" hint-placeholder-count="5"><button type="button" onClick="{{ g.pick }}" style="{{ g.style }}"><div style="display: flex; justify-content: space-between; gap: 8px"><b style="font-size: 14px; text-align: left">{{ g.who }}</b><span style="{{ g.chip }}">{{ g.state }}</span></div><span style="font-size: 12px; color: #4A5270; text-align: left">{{ g.asmt }} · {{ g.kind }}</span><span style="font-size: 12px; color: #5A6280; text-align: left">{{ g.section }} · {{ g.when }}</span></button></sc-for>
+</div>
+<section style="flex: 3 1 460px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 12px; font-weight: 700; color: #0F6B5A">{{ gs.asmt }} · {{ gs.kind }} · {{ gs.section }}</span>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">{{ gs.who }}</h2>
+<div style="background: #F5F7FB; border-radius: 14px; padding: 12px 14px; font-size: 14px"><b>Question</b><div style="margin-top: 4px; color: #4A5270">{{ gs.q }}</div></div>
+<div style="border: 1.5px solid #E3E7F0; border-radius: 14px; padding: 12px 14px; font-size: 14px; line-height: 1.55"><b>Their answer</b><div style="margin-top: 4px">{{ gs.a }}</div></div>
+<b style="font-size: 14px">Rubric</b>
+<sc-for list="{{ rubric }}" as="r" hint-placeholder-count="3"><label style="display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; border: 1px solid #E3E7F0; font-size: 14px; cursor: pointer"><input type="checkbox" checked="{{ r.on }}" onChange="{{ r.toggle }}" disabled="{{ gs.done }}" style="width: 18px; height: 18px; accent-color: #0F6B5A"><span style="flex: 1">{{ r.label }}</span><b>{{ r.pts }} pt</b></label></sc-for>
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 15px"><span>Score</span><b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px">{{ score }} / {{ maxScore }}</b></div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Feedback to the learner<textarea rows="3" value="{{ fb }}" onChange="{{ onFb }}" disabled="{{ gs.done }}" placeholder="What they did well, and one thing to fix next time." style="border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 10px; font: inherit; font-weight: 500; resize: vertical"></textarea></label>
+<sc-if value="{{ gs.notDone }}" hint-placeholder-val="{{ true }}"><div style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" onClick="{{ returnGrade }}" style="padding: 11px 16px; border-radius: 12px; border: 0; background: #0F6B5A; color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer">Return grade</button><button type="button" onClick="{{ nextSub }}" style="padding: 11px 16px; border-radius: 12px; border: 1.5px solid #C4CAD9; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Skip for now</button></div></sc-if>
+<sc-if value="{{ gs.done }}" hint-placeholder-val="{{ false }}"><div role="status" style="background: #DDF5EF; border-radius: 12px; padding: 10px 14px; font-size: 14px">✓ Graded. {{ gs.first }} can see the score and your feedback now.</div></sc-if>
+</section>
+</div>
+</sc-if>
+
+<!-- ===== ANNOUNCEMENTS ===== -->
+<sc-if value="{{ isAnn }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
+<section style="flex: 2 1 360px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">New announcement</h2>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Send to<select onChange="{{ onAnnTo }}" style="{{ field }}"><sc-for list="{{ annTargets }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Title<input type="text" value="{{ annTitle }}" onChange="{{ onAnnTitle }}" placeholder="e.g. Mock exam moved to Saturday" style="{{ field }}"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Message<textarea rows="5" value="{{ annBody }}" onChange="{{ onAnnBody }}" placeholder="Keep it short. Learners see this on their course page." style="border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 10px; font: inherit; font-weight: 500; resize: vertical"></textarea></label>
+<label style="display: flex; gap: 8px; align-items: center; font-size: 14px; cursor: pointer"><input type="checkbox" checked="{{ annEmail }}" onChange="{{ toggleAnnEmail }}" style="width: 18px; height: 18px; accent-color: #0F6B5A">Also send by email</label>
+<label style="display: flex; gap: 8px; align-items: center; font-size: 14px; cursor: pointer"><input type="checkbox" checked="{{ annPin }}" onChange="{{ toggleAnnPin }}" style="width: 18px; height: 18px; accent-color: #0F6B5A">Pin to the top of the course page</label>
+<button type="button" onClick="{{ postAnn }}" disabled="{{ cantAnn }}" style="{{ annBtn }}">Post announcement</button>
+</section>
+<section style="flex: 3 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">Posted</h2>
+<sc-for list="{{ anns }}" as="a" hint-placeholder-count="3"><article style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; gap: 10px; align-items: flex-start"><b style="font-size: 16px">{{ a.pin }}{{ a.t }}</b><span style="font-size: 12px; color: #5A6280; flex: none">{{ a.when }}</span></div>
+<span style="font-size: 12px; font-weight: 700; color: #0F6B5A">{{ a.to }}</span>
+<p style="margin: 0; font-size: 14px; color: #4A5270; line-height: 1.5">{{ a.body }}</p>
+<span style="font-size: 12px; color: #5A6280">Seen by {{ a.seen }}{{ a.mail }}</span>
+</article></sc-for>
+</section>
+</div>
+</sc-if>
 </main>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"tab":{"editor":"enum","options":["roster","qa"],"default":"roster"},"$preview":{"width":1440,"height":1100}}'>
+<script type="text/x-dc" data-dc-script data-props='{"tab":{"editor":"enum","options":["roster","grade","qa","ann"],"default":"roster"},"$preview":{"width":1440,"height":1100}}'>
 class Component extends DCLogic {
 constructor(props) {
 super(props);
 let tab = props.tab || 'roster'; try { const t = new URLSearchParams(location.search).get('tab'); if (t) tab = t; } catch (e) {}
-this.state = { tab, sel: 2, q: '', course: 'all', status: 'all', thread: 0, qaFilter: 'open', draft: '', replies: {}, resolved: {} };
+this.state = { tab, sel: 2, q: '', course: 'all', status: 'all', thread: 0, qaFilter: 'open', draft: '', replies: {}, resolved: {}, g: 0, gFilter: 'wait', graded: {}, rub: {}, fbs: {}, annTo: 'LET Full Review 2027 · Section A', annTitle: '', annBody: '', annEmail: true, annPin: false, posted: [] };
 }
 renderVals() {
 const st = this.state;
@@ -140,9 +187,41 @@ const c = T[st.thread];
 const openCount = T.filter((_, i) => isOpen(i)).length;
 const qaFilters = [['open', 'Unanswered'], ['done', 'Answered'], ['all', 'All']].map(([id, label]) => ({ label, pick: () => this.setState({ qaFilter: id }),
 style: 'padding: 7px 14px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; ' + (st.qaFilter === id ? 'background: #0F6B5A; color: #FFFFFF; border: 1px solid #0F6B5A;' : 'background: #FFFFFF; color: #10162F; border: 1px solid #E3E7F0;') }));
-const tabs = [['roster', 'Roster', ''], ['qa', 'Q&A', openCount ? openCount + ' open' : '']].map(([id, label, badge]) => ({ label, badge, cur: st.tab === id ? 'page' : 'false', go: () => this.setState({ tab: id }),
+const SUBS = [
+['Paolo Reyes', 'Module 2 mock', 'Written answer', 'LET Full Review · Section A', '2 hours ago', 'Explain why a table of specifications improves the validity of a teacher-made test.', 'A table of specifications makes sure the test covers what was taught. It lists the topics and how many items each gets, so the test is not just about one topic.'],
+['Bea Ramos', 'Module 2 mock', 'Written answer', 'LET Full Review · Section A', '3 hours ago', 'Explain why a table of specifications improves the validity of a teacher-made test.', 'It improves content validity because items are distributed according to the time spent on each objective and the cognitive level, from remembering to evaluating. Without it, easy recall items crowd out higher-order ones.'],
+['Kim Santos', 'Geometry exam', 'Problem solving', 'LET Secondary Math Major · Section A', 'Yesterday', 'Find the length of a 60° arc in a circle with radius 6. Show your solution.', 'Arc = θ/360 × 2πr = 60/360 × 2π(6) = 1/6 × 12π = 2π. So the arc is 2π units, about 6.28.'],
+['Jon Dela Paz', 'Assessment of Learning quiz', 'Written answer', 'LET Full Review · Section A', 'Yesterday', 'Give one difference between norm-referenced and criterion-referenced grading.', 'Norm referenced compares you to classmates, criterion referenced compares you to a standard.'],
+['Liza Mendoza', 'Geometry exam', 'Problem solving', 'LET Secondary Math Major · Section A', '2 days ago', 'Find the length of a 60° arc in a circle with radius 6. Show your solution.', '60 × 6 = 360, so the arc is 360.']];
+const RUB = [['States the main idea correctly', 2], ['Explains why, with a reason or solution steps', 2], ['Uses correct terms or units', 1]];
+const vis = SUBS.map((x, i) => ({ x, i })).filter(({ i }) => st.gFilter === 'all' || (st.gFilter === 'wait' ? !st.graded[i] : !!st.graded[i]));
+const gi = st.g, gx = SUBS[gi], gDone = !!st.graded[gi];
+const rOn = st.rub[gi] || {};
+const score = RUB.reduce((a, [, p], k) => a + (rOn[k] ? p : 0), 0), maxScore = RUB.reduce((a, [, p]) => a + p, 0);
+const waitN = SUBS.filter((_, i) => !st.graded[i]).length;
+const gradeVals = { isGrade: st.tab === 'grade', isAnn: st.tab === 'ann',
+gFilters: [['wait', 'Waiting (' + waitN + ')'], ['done', 'Graded'], ['all', 'All']].map(([id, label]) => ({ label, pick: () => this.setState({ gFilter: id }),
+style: 'padding: 7px 14px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; ' + (st.gFilter === id ? 'background: #0F6B5A; color: #FFFFFF; border: 1px solid #0F6B5A;' : 'background: #FFFFFF; color: #10162F; border: 1px solid #E3E7F0;') })),
+gEmpty: !vis.length,
+subs: vis.map(({ x, i }) => { const on = i === gi, done = !!st.graded[i]; return { who: x[0], asmt: x[1], kind: x[2], section: x[3], when: x[4], state: done ? 'Graded' : 'Waiting', pick: () => this.setState({ g: i }),
+chip: 'font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; flex: none; ' + (done ? 'background: #DDF5EF; color: #0F6B5A;' : 'background: #FFEDDF; color: #B4480C;'),
+style: 'display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border-radius: 16px; font: inherit; color: #10162F; cursor: pointer; text-align: left; ' + (on ? 'background: #F2FBF8; border: 2px solid #0F6B5A;' : 'background: #FFFFFF; border: 1px solid #E3E7F0;') }; }),
+gs: { who: gx[0], first: gx[0].split(' ')[0], asmt: gx[1], kind: gx[2], section: gx[3], q: gx[5], a: gx[6], done: gDone, notDone: !gDone },
+rubric: RUB.map(([label, pts], k) => ({ label, pts, on: !!rOn[k], toggle: () => { if (!gDone) this.setState({ rub: { ...this.state.rub, [gi]: { ...rOn, [k]: !rOn[k] } } }); } })),
+score, maxScore, fb: st.fbs[gi] || '', onFb: e => this.setState({ fbs: { ...this.state.fbs, [gi]: e.target.value } }),
+returnGrade: () => { const graded = { ...this.state.graded, [gi]: true }; this.setState({ graded }); },
+nextSub: () => { const nx = SUBS.findIndex((_, i) => i > gi && !this.state.graded[i]); this.setState({ g: nx >= 0 ? nx : gi }); } };
+const ANN0 = [['📌 ', 'Mock board exam moved to Saturday', 'LET Full Review 2027 · Section A', 'Dec 1', 'The Module 2 mock board is now Saturday, Dec 6 at 8 AM. Same link, same 3-hour limit. Review Assessment of Learning first.', '186 of 212', ' · emailed'], ['', 'New replay: Linear equations', 'LET Secondary Math Major · Section A', 'Nov 29', 'Missed Saturday’s class? The replay is up under Algebra. Try the 10 practice items after watching.', '51 of 64', '']];
+const cantAnn = !st.annTitle.trim() || !st.annBody.trim();
+const annVals = { annTargets: ['LET Full Review 2027 · Section A', 'LET Secondary Math Major · Section A', 'All my sections'], onAnnTo: e => this.setState({ annTo: e.target.value }),
+annTitle: st.annTitle, annBody: st.annBody, onAnnTitle: e => this.setState({ annTitle: e.target.value }), onAnnBody: e => this.setState({ annBody: e.target.value }),
+annEmail: st.annEmail, annPin: st.annPin, toggleAnnEmail: () => this.setState({ annEmail: !this.state.annEmail }), toggleAnnPin: () => this.setState({ annPin: !this.state.annPin }),
+cantAnn, annBtn: 'align-self: flex-start; padding: 12px 18px; border-radius: 12px; border: 0; font: inherit; font-weight: 800; ' + (cantAnn ? 'background: #E3E7F0; color: #5A6280;' : 'background: #0F6B5A; color: #FFFFFF; cursor: pointer;'),
+postAnn: () => { if (cantAnn) return; this.setState({ posted: [[this.state.annPin ? '📌 ' : '', this.state.annTitle.trim(), this.state.annTo, 'Just now', this.state.annBody.trim(), '0', this.state.annEmail ? ' · emailed' : ''], ...this.state.posted], annTitle: '', annBody: '', annPin: false }); },
+anns: st.posted.concat(ANN0).map(([pin, t, to, when, body, seen, mail]) => ({ pin, t, to, when, body, seen, mail })) };
+const tabs = [['roster', 'Roster', ''], ['grade', 'To grade', waitN ? String(waitN) : ''], ['qa', 'Q&A', openCount ? openCount + ' open' : ''], ['ann', 'Announcements', '']].map(([id, label, badge]) => ({ label, badge, cur: st.tab === id ? 'page' : 'false', go: () => this.setState({ tab: id }),
 style: 'padding: 9px 16px; border-radius: 10px; border: 0; font: inherit; font-weight: 700; cursor: pointer; ' + (st.tab === id ? 'background: #DDF5EF; color: #0F6B5A;' : 'background: transparent; color: #4A5270;') }));
-return { tabs, isRoster: st.tab === 'roster', isQa: st.tab === 'qa', stats, rows, noRows: rows.length === 0, sel,
+return { ...gradeVals, ...annVals, tabs, isRoster: st.tab === 'roster', isQa: st.tab === 'qa', stats, rows, noRows: rows.length === 0, sel,
 q: st.q, onQ: e => this.setState({ q: e.target.value }), course: st.course, onCourse: e => this.setState({ course: e.target.value }),
 qaFilters, threads, cur: { title: c[0], who: c[1], ini: c[2], lesson: c[3], section: c[4], when: c[5], body: c[6], replies: st.replies[st.thread] || [] },
 draft: st.draft, onDraft: e => this.setState({ draft: e.target.value }),

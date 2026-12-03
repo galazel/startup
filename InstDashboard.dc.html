@@ -56,8 +56,9 @@ body{margin:0;background:#F5F7FB}
 
 <!-- Students needing attention -->
 <section style="{{ card }}">
-<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="{{ h2 }}">Students who need you</h2><a href="InstStudents.dc.html" style="font-size: 14px; font-weight: 700; color: #0F6B5A">Roster →</a></div>
-<sc-for list="{{ atRisk }}" as="s" hint-placeholder-count="4"><a href="InstStudents.dc.html" style="display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 14px; border: 1px solid #EEF0F5; text-decoration: none; color: #10162F"><span style="width: 36px; height: 36px; border-radius: 50%; background: {{ s.bg }}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px">{{ s.ini }}</span><div style="flex: 1"><b style="font-size: 14px">{{ s.name }}</b><div style="font-size: 12px; color: #4A5270">{{ s.why }}</div></div><span style="{{ s.chip }}">{{ s.status }}</span></a></sc-for>
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="{{ h2 }}">At-risk learners</h2><a href="InstStudents.dc.html" style="font-size: 14px; font-weight: 700; color: #0F6B5A">Roster →</a></div>
+<span style="font-size: 13px; color: #4A5270; margin-top: -4px">Missed assessments, falling scores or no study in 7+ days. Nudge sends them a reminder with their weakest topic.</span>
+<sc-for list="{{ atRisk }}" as="s" hint-placeholder-count="4"><div style="display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 14px; border: 1px solid #EEF0F5; flex-wrap: wrap"><span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: {{ s.bg }}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px">{{ s.ini }}</span><div style="flex: 1; min-width: 180px"><div style="display: flex; gap: 8px; align-items: center"><b style="font-size: 14px">{{ s.name }}</b><span style="{{ s.chip }}">{{ s.status }}</span></div><div style="font-size: 12px; color: #4A5270">{{ s.why }}</div><div style="display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px"><span style="font-size: 11px; color: #5A6280">Weakest:</span><sc-for list="{{ s.weak }}" as="w" hint-placeholder-count="2"><span style="font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: #FFEDDF; color: #B4480C">{{ w }}</span></sc-for></div></div><button type="button" onClick="{{ s.nudge }}" disabled="{{ s.nudged }}" style="{{ s.btn }}">{{ s.btnLabel }}</button></div></sc-for>
 </section>
 
 <!-- Topics to reteach -->
@@ -88,20 +89,22 @@ body{margin:0;background:#F5F7FB}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { done: { 3: true } }; }
+constructor(props) { super(props); this.state = { done: { 3: true }, nudged: {} }; }
 renderVals() {
 const st = this.state;
 const chip = (s) => 'font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; ' + (s === 'At risk' ? 'background: #FFEDDF; color: #B4480C;' : s === 'Inactive' ? 'background: #F0F2F7; color: #4A5270;' : 'background: #FFF4D1; color: #6B4A00;');
-const TODO = [['Build 19 required assessments', 'Literature quiz and English exam first'], ['Answer 8 student questions', 'Oldest is 2 days old'], ['Add the Zoom link for Thursday', 'LET Math Q&A · Section A'], ['Grade 12 written answers', 'Module 2 mock · descriptive items'], ['Finish 3 draft lessons', 'Then ask the admin to publish']];
+const TODO = [['3 items waiting for admin review', 'Literature quiz, English exam, 1 lesson'], ['Answer 8 student questions', 'Oldest is 2 days old'], ['Add the Zoom link for Thursday', 'LET Math Q&A · Section A'], ['Grade 5 written answers', 'Module 2 mock and Geometry exam'], ['Finish 3 draft lessons', 'Then submit them for review']];
 return {
 kpis: [
 { l: 'My students', v: 276, d: '2 sections · 18 joined this week', ink: '#10162F', bg: '#FFFFFF', bd: '#E3E7F0', href: 'InstStudents.dc.html' },
 { l: 'Average class progress', v: '42%', d: '+5 points this week', ink: '#0F6B5A', bg: '#FFFFFF', bd: '#E3E7F0', href: 'InstCourses.dc.html' },
-{ l: 'Assessments due', v: 19, d: 'Required before publishing', ink: '#B4480C', bg: '#FFEDDF', bd: '#FFEDDF', href: 'InstCourses.dc.html?tab=asmt' },
+{ l: 'Answers to grade', v: 5, d: 'Oldest: 2 days ago', ink: '#B4480C', bg: '#FFEDDF', bd: '#FFEDDF', href: 'InstStudents.dc.html?tab=grade' },
 { l: 'Unanswered questions', v: 8, d: 'Oldest: 2 days ago', ink: '#3B3FD8', bg: '#ECEDFF', bd: '#ECEDFF', href: 'InstStudents.dc.html?tab=qa' }],
 courses: [{ href: 'InstCourses.dc.html?course=0', name: 'LET Full Review 2027', section: 'Section A · Weekday', tag: 'LET', students: 212, pct: 46, due: 13, banner: 'linear-gradient(135deg, #DDF5EF, #7FD8C4)' }, { href: 'InstCourses.dc.html?course=1', name: 'LET Secondary Math Major', section: 'Section A', tag: 'MATH', students: 64, pct: 31, due: 6, banner: 'linear-gradient(135deg, #FFF4D1, #FFC93C)' }],
-atRisk: [['Paolo Reyes', 'PR', '#FFEDDF', 'Mock scores falling: 58% → 49%', 'At risk'], ['Kim Santos', 'KS', '#F0F2F7', 'No study in 9 days', 'Inactive'], ['Liza Mendoza', 'LM', '#FFF4D1', 'Left the Module 2 mock 3 times · forfeited', 'Integrity'], ['Jon Dela Paz', 'JD', '#FFEDDF', 'Below 40% in Assessment of Learning', 'At risk']]
-.map(([name, ini, bg, why, status]) => ({ name, ini, bg, why, status, chip: chip(status) })),
+atRisk: [['Paolo Reyes', 'PR', '#FFEDDF', 'Mock scores falling: 58% → 49% · Section A', 'At risk', ['Test construction', 'Grading']], ['Kim Santos', 'KS', '#F0F2F7', 'No study in 9 days · missed 2 quizzes', 'Inactive', ['Quadratic functions']], ['Liza Mendoza', 'LM', '#FFF4D1', 'Left the Module 2 mock 3 times · forfeited', 'Integrity', ['Circles and arcs']], ['Jon Dela Paz', 'JD', '#FFEDDF', 'Below 40% in Assessment of Learning', 'At risk', ['Item analysis', 'Norm vs criterion']]]
+.map(([name, ini, bg, why, status, weak]) => { const nd = !!st.nudged[name]; return { name, ini, bg, why, status, weak, chip: chip(status), nudged: nd, btnLabel: nd ? '✓ Nudged' : 'Nudge',
+nudge: () => this.setState({ nudged: { ...this.state.nudged, [name]: true } }),
+btn: 'flex: none; padding: 8px 14px; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 800; ' + (nd ? 'background: #DDF5EF; color: #0F6B5A; border: 1px solid #DDF5EF;' : 'background: #0F6B5A; color: #FFFFFF; border: 1px solid #0F6B5A; cursor: pointer;') }; }),
 topics: [['Test construction and item analysis', 'Prof Ed', 38], ['Circles: arcs and inscribed angles', 'Math Major', 44], ['Literature: Philippine and world', 'Gen Ed', 51], ['Quadratic functions', 'Math Major', 57]]
 .map(([t, where, p]) => ({ t, where, p, ink: p < 50 ? '#B4480C' : '#3B3FD8' })),
 todo: TODO.map(([t, d], i) => { const on = !!st.done[i]; return { t, d, on, toggle: () => this.setState({ done: { ...this.state.done, [i]: !this.state.done[i] } }), style: on ? 'text-decoration: line-through; color: #8990A8;' : 'font-weight: 600;' }; }),

@@ -43,11 +43,18 @@ body{margin:0;background:#F5F7FB}
 
 <h2 style="{{ h2 }} margin-top: 6px">Past sessions and replays</h2>
 <div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; overflow: hidden">
-<sc-for list="{{ past }}" as="p" hint-placeholder-count="3"><div style="display: flex; gap: 14px; align-items: center; padding: 14px 18px; border-top: 1px solid #EEF0F5; flex-wrap: wrap"><div style="flex: 1; min-width: 220px"><b style="font-size: 14px">{{ p.t }}</b><div style="font-size: 12px; color: #4A5270">{{ p.when }} · {{ p.course }}</div></div><div style="width: 160px"><div style="display: flex; justify-content: space-between; font-size: 12px; color: #4A5270"><span>Attendance</span><b style="color: #10162F">{{ p.att }}%</b></div><div style="height: 6px; border-radius: 99px; background: #EEF0F5"><div style="height: 6px; border-radius: 99px; width: {{ p.att }}%; background: #0F6B5A"></div></div></div><span style="{{ p.chip }}">{{ p.status }}</span><button type="button" onClick="{{ p.upload }}" style="{{ p.btnStyle }}">{{ p.btn }}</button></div></sc-for>
+<sc-for list="{{ past }}" as="p" hint-placeholder-count="3"><div style="border-top: 1px solid #EEF0F5"><div style="display: flex; gap: 14px; align-items: center; padding: 14px 18px; flex-wrap: wrap"><div style="flex: 1; min-width: 220px"><b style="font-size: 14px">{{ p.t }}</b><div style="font-size: 12px; color: #4A5270">{{ p.when }} · {{ p.course }}</div></div><button type="button" onClick="{{ p.toggleAtt }}" aria-expanded="{{ p.exp }}" style="width: 180px; border: 0; background: transparent; padding: 0; font: inherit; cursor: pointer; text-align: left"><div style="display: flex; justify-content: space-between; font-size: 12px; color: #4A5270"><span>Attendance {{ p.caret }}</span><b style="color: #10162F">{{ p.att }}%</b></div><div style="height: 6px; border-radius: 99px; background: #EEF0F5"><div style="height: 6px; border-radius: 99px; width: {{ p.att }}%; background: #0F6B5A"></div></div><div style="font-size: 11px; color: #5A6280; margin-top: 3px">{{ p.views }}</div></button><span style="{{ p.chip }}">{{ p.status }}</span><button type="button" onClick="{{ p.upload }}" style="{{ p.btnStyle }}">{{ p.btn }}</button></div>
+<sc-if value="{{ p.open }}" hint-placeholder-val="{{ false }}"><div style="padding: 0 18px 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px"><sc-for list="{{ p.people }}" as="x" hint-placeholder-count="4"><div style="display: flex; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 10px; background: {{ x.bg }}; font-size: 13px"><span>{{ x.name }}</span><b style="color: {{ x.ink }}">{{ x.mins }}</b></div></sc-for></div></sc-if>
+</div></sc-for>
 </div>
 </div>
 
 <aside style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<section style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<b>Assessment deadlines</b>
+<sc-for list="{{ deadlines }}" as="d" hint-placeholder-count="3"><div style="display: flex; gap: 10px; align-items: center; font-size: 13px"><span style="flex: none; width: 44px; text-align: center; padding: 4px 0; border-radius: 10px; background: #FFEDDF; color: #B4480C; font-weight: 800; font-size: 11px">{{ d.day }}</span><div style="flex: 1"><b>{{ d.t }}</b><div style="color: #4A5270">{{ d.meta }}</div></div><span style="font-size: 12px; font-weight: 700; color: #0F6B5A">{{ d.done }}</span></div></sc-for>
+<a href="InstCourses.dc.html" style="font-size: 13px; font-weight: 700; color: #0F6B5A">Set dates in the assessment builder →</a>
+</section>
 <section style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
 <b>{{ selTitle }}</b>
 <sc-for list="{{ selItems }}" as="s" hint-placeholder-count="2"><div style="padding: 10px 12px; border-radius: 12px; background: #F5F7FB; font-size: 13px"><b>{{ s.t }}</b><div style="color: #4A5270">{{ s.time }}</div></div></sc-for>
@@ -84,7 +91,7 @@ class Component extends DCLogic {
 constructor(props) {
 super(props);
 let open = false; try { open = !!new URLSearchParams(location.search).get('new'); } catch (e) {}
-this.state = { sel: 4, form: open, title: '', links: {}, replays: {}, added: [] };
+this.state = { sel: 4, form: open, title: '', links: {}, replays: {}, added: [], attOpen: { 0: true } };
 }
 renderVals() {
 const st = this.state;
@@ -100,12 +107,18 @@ return { dow, n, ink: on ? '#FFFFFF' : '#0F6B5A', dots: items.map(s => ({ t: s.t
 style: 'display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px; min-height: 90px; border-radius: 14px; font: inherit; cursor: pointer; ' + (on ? 'background: #0F6B5A; color: #FFFFFF; border: 1px solid #0F6B5A;' : n === 2 ? 'background: #F5F7FB; color: #10162F; border: 2px solid #0F6B5A;' : 'background: #F5F7FB; color: #10162F; border: 1px solid #EEF0F5;') }; });
 const selItems = SESS.filter(s => s.d === st.sel).map(s => ({ t: s.t, time: s.time + ' · ' + s.platform }));
 const PAST = [['LET Math Q&A · Ratios and proportions', 'Thu, Nov 27 · 7 PM', 'LET Full Review 2027 · Section A', 71, true], ['Math Major review · Linear equations', 'Sat, Nov 29 · 9 AM', 'LET Secondary Math Major · Section A', 83, false], ['Prof Ed drills · Principles of assessment', 'Mon, Dec 1 · 6 PM', 'LET Full Review 2027 · Section A', 64, false]];
-const past = PAST.map(([t, when, course, att, has], i) => { const up = has || !!st.replays[i]; return { t, when, course, att, status: up ? 'Replay live' : 'No replay', btn: up ? 'View replay' : 'Upload replay',
+const NAMES = ['Bea Ramos', 'Paolo Reyes', 'Kim Santos', 'Jon Dela Paz', 'Liza Mendoza', 'Carla Uy', 'Rico Tan', 'Mae Lopez'];
+const MINS = [[88, 90, 0, 41, 90, 75, 12, 90], [180, 0, 165, 180, 120, 180, 0, 150], [90, 62, 0, 90, 0, 85, 90, 30]];
+const VIEWS = [['38 replay views'], ['No replay yet'], ['No replay yet']];
+const past = PAST.map(([t, when, course, att, has], i) => { const up = has || !!st.replays[i]; const o = !!st.attOpen[i]; return { t, when, course, att, open: o, exp: o ? 'true' : 'false', caret: o ? '▾' : '▸',
+views: up ? (has ? VIEWS[i][0] : '0 replay views · just uploaded') : 'Tap for who came',
+toggleAtt: () => this.setState({ attOpen: { ...this.state.attOpen, [i]: !this.state.attOpen[i] } }),
+people: NAMES.map((name, k) => { const m = MINS[i][k]; return { name, mins: m ? m + ' min' : 'Absent', bg: m ? '#F5F7FB' : '#FFEDDF', ink: m ? '#10162F' : '#B4480C' }; }), status: up ? 'Replay live' : 'No replay', btn: up ? 'View replay' : 'Upload replay',
 chip: 'font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; ' + (up ? 'background: #DDF5EF; color: #0F6B5A;' : 'background: #FFEDDF; color: #B4480C;'),
 btnStyle: 'padding: 8px 12px; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; ' + (up ? 'background: #FFFFFF; border: 1px solid #C4CAD9; color: #10162F;' : 'background: #0F6B5A; border: 1px solid #0F6B5A; color: #FFFFFF;'),
 upload: () => this.setState({ replays: { ...this.state.replays, [i]: true } }) }; });
 const cantSave = !st.title.trim();
-return { days, upcoming, past, selItems, selEmpty: selItems.length === 0, selTitle: DOW[st.sel - 1].charAt(0) + DOW[st.sel - 1].slice(1).toLowerCase() + ', Dec ' + st.sel,
+return { deadlines: [{ day: 'SAT 6', t: 'Module 2 mock board', meta: 'LET Full Review · Section A · 8 AM–11 AM', done: 'Not open' }, { day: 'SUN 7', t: 'Grammar and usage quiz', meta: 'LET Full Review · Section A · 11:59 PM', done: '154/212 done' }, { day: 'SUN 14', t: 'Geometry exam', meta: 'Math Major · Section A · 11:59 PM', done: '12/64 done' }], days, upcoming, past, selItems, selEmpty: selItems.length === 0, selTitle: DOW[st.sel - 1].charAt(0) + DOW[st.sel - 1].slice(1).toLowerCase() + ', Dec ' + st.sel,
 formOpen: st.form, openNew: () => this.setState({ form: true, title: '' }), closeNew: () => this.setState({ form: false }),
 title: st.title, onTitle: e => this.setState({ title: e.target.value }), cantSave,
 save: () => { if (!cantSave) this.setState({ form: false, added: [...this.state.added, { d: 8, dow: 'MON', t: this.state.title, time: '6:00–7:30 PM', course: 'LET Full Review 2027 · Section A', lesson: 'Test construction and item analysis', rsvp: 0, platform: 'Zoom', link: false }] }); },

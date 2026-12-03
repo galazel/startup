@@ -54,7 +54,7 @@ kyc: 'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4', profile: 'M4 21V9l8-
 exam: 'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2 2M10 2h4', cal: 'M4 6h16v15H4zM4 10h16M9 3v4M15 3v4', video: 'M4 5h16v14H4zM10 9l5 3-5 3z'
 };
 const edu = [['dashboard', 'Dashboard', 'EducatorPortal.dc.html', I.dash], ['courses', 'Courses', 'Courses.dc.html', I.courses], ['videos', 'Channel', 'EduVideos.dc.html', I.video], ['students', 'Students', 'Students.dc.html', I.students], ['wallet', 'Wallet & Payouts', 'Wallet.dc.html', I.wallet], ['ai', 'AI Tools', 'AICredits.dc.html', I.ai], ['kyc', 'Payout & KYC', 'PayoutKYC.dc.html', I.kyc], ['profile', 'Profile & Team', 'CenterProfile.dc.html', I.profile]];
-const inst = [['dashboard', 'Dashboard', 'InstDashboard.dc.html', I.dash], ['courses', 'My Assigned Courses', 'InstCourses.dc.html', I.courses], ['schedule', 'Live Classes', 'InstSchedule.dc.html', I.cal], ['students', 'Students & Q&A', 'InstStudents.dc.html', I.students]];
+const inst = [['dashboard', 'Dashboard', 'InstDashboard.dc.html', I.dash], ['courses', 'My Assigned Courses', 'InstCourses.dc.html', I.courses], ['schedule', 'Live Classes', 'InstSchedule.dc.html', I.cal], ['students', 'Students & Q&A', 'InstStudents.dc.html', I.students], ['profile', 'My Profile', 'InstProfile.dc.html', I.profile]];
 const isEdu = role !== 'instructor';
 const base = 'display: flex; align-items: center; gap: 12px; padding: 11px 12px; min-height: 44px; box-sizing: border-box; border-radius: 12px; font-size: 15px; font-weight: 600; text-decoration: none;';
 const items = (isEdu ? edu : inst).map(([id, label, href, d]) => ({ label, href, d, current: id === active ? 'page' : 'false', style: base + (id === active ? ' background: #FFFFFF; color: #10162F;' : ' color: #C9CEE0;') }));
