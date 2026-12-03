@@ -89,8 +89,8 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3300}}'>
 class Component extends DCLogic {
 renderVals() {
-const B = [['Reach Learners', 'Help students discover your programs.'], ['Organize Courses', 'Keep modules, lessons and assessments in one place.'], ['Manage Enrollments', 'View students and their course access.'], ['Save Preparation Time', 'Draft content with AI tools.'], ['Work as a Team', 'Assign instructors and permissions.'], ['Track Your Business', 'Review sales, balances and payouts.']];
-const F = [['Dashboard', 'Students, active programs, recent activity and program performance.'], ['Course Management', 'Descriptions, pricing, schedules, modules, lessons and assessments.'], ['Student Management', 'Enrollment, payment status and progress.'], ['AI Content Creation', 'Draft lesson outlines, quizzes, reviewers and mock exams.'], ['Wallet & Earnings', 'Gross sales, fees, pending and available balances.', 1], ['Payouts', 'Withdrawals and transaction history, subject to provider and compliance requirements.', 1], ['AI Credits', 'Purchases, credit costs and usage tracking.', 1], ['Verification', 'Identity, business and payout information.'], ['Public Profile', 'Approved background, programs and contact information.'], ['Team Management', 'Assign instructors and limit permissions.']];
+const B = [['Reach Learners', 'A public center page and channel so students can find your programs.'], ['Organize Courses', 'Modules, lessons, assessments and a question bank in one place.'], ['Manage Enrollments', 'See students, sections and their progress.'], ['Save Preparation Time', 'AI tools build lessons, import past papers and draft exams.'], ['Work as a Team', 'A super admin, co-admins with chosen areas, and instructors per course.'], ['Track Your Business', 'Sales, wallet, payouts and AI credit use.']];
+const F = [['Dashboard', 'Students, active programs, approvals waiting and recent activity.'], ['Course Management', 'Descriptions, pricing, schedules, modules, lessons and a completion badge.'], ['Instructors per Course', 'Invite instructors by name and email; they teach, grade and build assessments for that course only.'], ['Approvals Queue', 'Assessments your instructors submit wait for you to preview, return with a note, or publish.'], ['Admins & Access', 'One super admin plus co-admins limited to the areas you choose, like content or finance.'], ['Question Bank & Import', 'Write questions, or import past papers from a PDF and check them before use.'], ['AI Tools', 'Build a whole course, add lessons, generate exams and summaries. Every tool shows its credit cost first.'], ['AI Credit Packs', 'Buy credits with GCash, Maya, QR Ph, card or your wallet earnings. Credits never expire.'], ['Channel & Videos', 'Upload lessons and promos to your public channel.'], ['Student Management', 'Enrollment, payment status, sections and progress.'], ['Wallet & Earnings', 'Gross sales, fees, pending and available balances.', 1], ['Payouts & Verification', 'Identity and payout checks, then withdrawals, subject to provider rules.', 1]];
 return {
 benefits: B.map(([t, d], i) => ({ t, d, n: i + 1 })),
 features: F.map(([t, d, s]) => ({ t, d, soon: !!s })),
@@ -100,14 +100,15 @@ tools: [
 { title: 'Prepare Learning Materials Faster.', text: 'Use AI to draft reviewers, quizzes, outlines and practice exams. Review and edit before sharing.', chips: ['File upload', 'Generation type', 'Credit cost', 'Edit & publish'], href: 'CourseEditor.dc.html', bg: '#DDF5EF' },
 { title: 'Manage Revenue and AI Usage Clearly.', text: 'Earnings, payouts and AI credits in one view. Xendit is a proposed provider; methods and fees must be verified before launch.', chips: ['Gross sales', 'Platform fees', 'Withdrawals', 'Credit packages'], href: 'Wallet.dc.html', bg: '#FFEDDF' }
 ],
-steps: ['Create an educator account.', 'Complete profile and verification.', 'Create a review program.', 'Add lessons and assessments.', 'Publish when approved.', 'Manage students and instructors.', 'Monitor results, earnings and payouts.'].map((t, i) => ({ t, n: i + 1 })),
+steps: ['Create an educator account.', 'Complete profile and verification.', 'Create a review program.', 'Add lessons and assessments.', 'Publish when approved.', 'Invite co-admins and course instructors.', 'Monitor results, earnings and payouts.'].map((t, i) => ({ t, n: i + 1 })),
 faq: [
 { q: 'Can independent educators join?', a: '[ELIGIBILITY AND VERIFICATION RULES]' },
 { q: 'Can I set my course price?', a: '[SUPPORTED PRICING CONTROLS]' },
-{ q: 'Can I add instructors?', a: 'Yes, with role-based permissions where enabled.' },
+{ q: 'Can I add instructors?', a: 'Yes. Invite them on each course with their name and email. They can view the curriculum, build assessments and grade, but cannot edit lessons.' },
+{ q: 'Can someone else help run the center?', a: 'Yes. The super admin invites co-admins and picks which areas each one can open. Withdrawing funds stays with the super admin.' },
 { q: 'How are payments handled?', a: '[LINK TO PAYMENT AND FEE POLICY]' },
 { q: 'When can I withdraw earnings?', a: '[VERIFIED PAYOUT RULES AND TIMELINES]' },
-{ q: 'What are AI credits?', a: 'Credits used for eligible AI generation tools.' }
+{ q: 'What are AI credits?', a: 'The center’s balance for AI tools. Each tool shows its cost before it runs, and instructors draw from the same balance.' }
 ]
 };
 }

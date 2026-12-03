@@ -34,7 +34,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 
 <section style="background: #FFFFFF; border-top: 1px solid #E3E7F0; border-bottom: 1px solid #E3E7F0">
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 28px">
-<div style="max-width: 760px; display: flex; flex-direction: column; gap: 12px"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px">Your Teaching Workspace.</h2><p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A5270">Instructors support learners in courses assigned by a review center, within the permissions given to them.</p></div>
+<div style="max-width: 760px; display: flex; flex-direction: column; gap: 12px"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px">Your Teaching Workspace.</h2><p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A5270">Instructors support learners in courses assigned by a review center, who build assessments, run class games and grade. The center keeps the curriculum.</p></div>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px">
 <sc-for list="{{ features }}" as="f" hint-placeholder-count="9"><a href="{{ f.href }}" style="border: 1px solid #E3E7F0; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #10162F"><span style="font-weight: 700">{{ f.t }}</span><span style="font-size: 14px; color: #4A5270; line-height: 1.5">{{ f.d }}</span></a></sc-for>
 </div>
@@ -80,21 +80,22 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3100}}'>
 class Component extends DCLogic {
 renderVals() {
-const F = [['Dashboard', 'Assigned courses, students, upcoming sessions and recent activity.', 'InstDashboard.dc.html'], ['Assigned Courses', 'Programs and subjects given to you.', 'InstCourses.dc.html'], ['Curriculum View', 'See every lesson your center built, ready to teach from.', 'InstCourses.dc.html'], ['Assessment Builder', 'Eight question types, deadlines, automatic or manual checking, and competitive games.', 'InstCourses.dc.html'], ['Grading & Feedback', 'A grading inbox with rubrics for written and problem-solving answers.', 'InstStudents.dc.html?tab=grade'], ['Student Analytics', 'Scores, lesson completion and commonly missed topics.', 'InstStudents.dc.html'], ['Live Classes', 'Schedule sessions and share links or recordings.', 'InstSchedule.dc.html'], ['Students & Q&A', 'Class rosters and learner questions.', 'InstStudents.dc.html']];
+const F = [['Dashboard', 'Assigned courses, answers to grade, at-risk learners and upcoming sessions.', 'InstDashboard.dc.html'], ['Assigned Courses', 'The courses a center invited you to teach.', 'InstCourses.dc.html'], ['Curriculum View', 'Every lesson your center built, view only, with a learner preview.', 'InstCourses.dc.html'], ['Assessment Builder', 'Eight question types, deadlines, sections and automatic or manual checking.', 'InstCourses.dc.html'], ['Class Games', 'Live Race, Quiz Show and a daily Question of the Day, with points for speed and streaks.', 'InstCourses.dc.html'], ['At-risk Recommendations', 'The weakest lessons are suggested first, so a reteach quiz is one click away.', 'InstCourses.dc.html'], ['Grading & Feedback', 'A grading inbox with rubrics for written and problem-solving answers.', 'InstStudents.dc.html?tab=grade'], ['Announcements & Q&A', 'Post to a section, pin notices and answer learner questions.', 'InstStudents.dc.html'], ['Live Classes', 'Schedule sessions, share links, see attendance and replays.', 'InstSchedule.dc.html'], ['My Profile', 'Credentials, subjects and office hours shown on the center page.', 'InstProfile.dc.html']];
 return {
 features: F.map(([t, d, href]) => ({ t, d, href })),
 tools: [
 { title: 'Everything You Teach, Organized.', text: 'Open your assigned courses to see the lessons and build the assessments you need.', href: 'InstCourses.dc.html', bg: '#DDF5EF' },
-{ title: 'See What Students Understand.', text: 'Create practice tests, review class results and spot topics that need another explanation.', href: 'InstCourses.dc.html?tab=asmt', bg: '#ECEDFF' },
-{ title: 'Spend Less Time on Repetitive Preparation.', text: 'Generate drafts, then check accuracy and edit everything before sharing.', href: 'InstCourses.dc.html?tab=asmt', bg: '#FFF4D1' },
+{ title: 'See What Students Understand.', text: 'Grade written answers with a rubric, nudge at-risk learners and build reteach quizzes for the topics they miss.', href: 'InstStudents.dc.html?tab=grade', bg: '#ECEDFF' },
+{ title: 'Turn Review Into a Game.', text: 'Run a Live Race or a Quiz Show in class, or send a Question of the Day. Points reward correct, fast and steady answers.', href: 'InstCourses.dc.html', bg: '#FFF4D1' },
 { title: 'Keep Classes and Questions Together.', text: 'Plan sessions, share Zoom or Google Meet links, upload replays and answer questions.', href: 'InstSchedule.dc.html', bg: '#FFEDDF' }
 ],
-steps: ['Receive an invitation from a review center.', 'Open your instructor workspace.', 'Review assigned courses.', 'Build assessments for your lessons.', 'Teach and support learners.', 'Review performance and improve.'].map((t, i) => ({ t, n: i + 1 })),
+steps: ['Receive an invitation from a review center.', 'Open your instructor workspace.', 'Preview the curriculum as a learner.', 'Build assessments and games; the center approves them.', 'Teach and support learners.', 'Review performance and improve.'].map((t, i) => ({ t, n: i + 1 })),
 faq: [
 { q: 'How do I become an instructor?', a: 'A review center assigns or invites you, according to its onboarding process.' },
 { q: 'Can I publish my own paid program?', a: 'That belongs to an educator account.' },
 { q: 'Can I view all students?', a: 'Only students within granted access.' },
-{ q: 'Can I use AI?', a: 'Yes, if your center turns it on. Every AI draft is labeled and you review it before learners see it.' },
+{ q: 'Can I edit lessons?', a: 'No. The curriculum is view only; the center admin adds and edits lessons.' },
+{ q: 'Can I use AI?', a: 'Yes, if your center turns it on. AI drafts questions from the center’s credits, and you review them before learners see them.' },
 { q: 'Can I host live classes?', a: 'Where the center has enabled supported session tools.' }
 ]
 };

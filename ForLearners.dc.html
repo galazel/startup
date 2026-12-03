@@ -86,18 +86,18 @@ renderVals() {
 const F = (t, d, soon) => ({ t, d, soon: !!soon });
 return {
 features: [
-F('Dashboard & Analytics', 'Exam countdown, study plan, streaks, topic performance and estimated readiness.'),
-F('College Prep', 'Exam-specific subjects, lessons and practice sets.'),
-F('Workspace', 'Upload reviewers and generate flashcards, quizzes, courses, mock exams and games.'),
-F('AI Study Mode', 'Read a document beside an AI Tutor and check source references.'),
-F('Mock Exams', 'Timed practice tests with results you can review.'),
-F('Mistake Bank', 'Save incorrect answers and practice them again.'),
-F('Review Program Discovery', 'Browse courses from educators and review centers.'),
-F('Library', 'Find saved and generated resources.'),
-F('Calendar', 'Plan study sessions and important exam dates.'),
-F('Profile & Achievements', 'Manage goals, badges and streaks.'),
-F('Community & Study Together', 'Ask questions, discuss and study in rooms.', true),
-F('Video Learning', 'Watch educator lessons with study aids alongside.', true)
+F('Dashboard & Study Plan', 'Exam countdown, daily tasks, streaks, weak topics and a readiness estimate.'),
+F('College Prep', 'Exam-specific subjects, lessons and practice sets. Unlock a full exam track when you are ready.'),
+F('Workspace', 'Upload your reviewers, organize them in folders and turn them into flashcards, quizzes, mind maps and games.'),
+F('AI Study Mode', 'Read a document beside an AI Tutor that cites the page it used.'),
+F('Mock Exams & Diagnostic', 'A starting diagnostic, then timed practice tests with a full result breakdown.'),
+F('Mistake Bank', 'Every wrong answer saved by topic, ready to retry.'),
+F('My Programs', 'Courses you joined from review centers: lessons, live classes, quizzes and class games.'),
+F('Class Games', 'Live Race, Quiz Show and a daily Question of the Day set by your instructor.'),
+F('Coins, Rewards & Store', 'Earn coins for streaks and challenges, then spend them on themes and gifts.'),
+F('Videos', 'Watch educator channels with notes and study aids alongside.'),
+F('Library & Calendar', 'Saved resources in one place, and a planner for study sessions and exam dates.'),
+F('Community & Study Together', 'Ask questions, share study sets and study in rooms.')
 ],
 tools: [
 { title: 'Turn Your Reviewers Into Study Tools.', text: 'Upload a PDF or document, then create practice resources from it.', note: 'AI responses can be inaccurate; check the original material.', href: 'Workspace.dc.html', bg: '#ECEDFF', steps: ['Upload a file', '→', 'Generate flashcards or quizzes', '→', 'Open beside the AI Tutor', '→', 'Ask for explanations'] },
@@ -110,7 +110,8 @@ faq: [
 { q: 'Can I study without a review center?', a: 'Yes, independent study is a planned learner pathway.' },
 { q: 'Are mock exams official?', a: 'No. Practice materials are clearly labeled with their source.' },
 { q: 'Can the AI Tutor make mistakes?', a: 'Yes. Verify important answers against your materials.' },
-{ q: 'Is everything free?', a: '[PLAN LIMITS — add when pricing is final]' }
+{ q: 'Is everything free?', a: 'The core study tools are free. AI tools use credits, and some exam tracks and review programs are paid. [FINAL PRICES TBD]' },
+{ q: 'What are coins for?', a: 'You earn them by studying. They buy themes and gifts in the Store and never cost real money.' }
 ]
 };
 }

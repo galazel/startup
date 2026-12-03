@@ -31,10 +31,10 @@ Open them as a visual and behavioral reference — they are NOT production code
 
 ### Website
 
-- `Main.dc.html` — Home. Section order: hero, About (short preview: one paragraph, the three roles, Meet the Team; the full story, mission, vision and journey stay on About Us), How it works (three steps per role), Exams we cover, Why Rebyu, Who it is for, FAQ, final call to action
-- `ForLearners.dc.html` — For Learners
-- `ForEducators.dc.html` — For Educators
-- `ForInstructors.dc.html` — For Instructors
+- `Main.dc.html` — Home (hero has one CTA, Get Started Free; Explore Exams was removed; Who it's for cards list four features per role). Section order: hero, About (short preview: one paragraph, the three roles, Meet the Team; the full story, mission, vision and journey stay on About Us), How it works (three steps per role), Exams we cover, Why Rebyu, Who it is for, FAQ, final call to action
+- `ForLearners.dc.html` — For Learners: 12 feature cards matching the learner app (study plan, College Prep unlock, Workspace and mind maps, AI Study Mode, diagnostic and mocks, Mistake Bank, My Programs, class games, coins/rewards/store, videos, library and calendar, community); FAQ covers pricing and coins.
+- `ForEducators.dc.html` — For Educators: features cover instructors per course, approvals queue, admins & access (super admin + co-admins), question bank and import, AI tools and credit packs, channel, wallet, payouts; FAQ explains instructors vs co-admins and AI credits.
+- `ForInstructors.dc.html` — For Instructors: 10 feature cards (view-only curriculum with learner preview, assessment builder, class games, at-risk recommendations, grading inbox, announcements & Q&A, live classes, my profile); a "Turn Review Into a Game" card; FAQ says lessons are not editable.
 - `About.dc.html` — About Us
 - `SiteHeader.dc.html` — Component · Site header
 - `SiteFooter.dc.html` — Component · Site footer
