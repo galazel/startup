@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Rebyu — Mock exam in progress</title>
-<script src="./support.js"></script>
+<script src="./support.js?v=3"></script>
 </head>
 <body>
 <x-dc>
@@ -18,8 +18,8 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 
 <!-- Header -->
 <header style="display: flex; align-items: center; gap: 18px; padding: 14px 24px; background: #FFFFFF; border-bottom: 1px solid #E3E7F0; flex-wrap: wrap">
-<a href="MockSetup.dc.html" aria-label="Exit attempt" style="width: 40px; height: 40px; border-radius: 12px; border: 1px solid #E3E7F0; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #10162F; font-size: 18px">✕</a>
-<div style="display: flex; flex-direction: column; gap: 2px; min-width: 220px"><span style="font-weight: 800">UPCAT Mock Exam 3</span><span style="font-size: 12px; color: #4A5270">{{ sectionLabel }}</span></div>
+<a href="{{ backHref }}" aria-label="Exit attempt" style="width: 40px; height: 40px; border-radius: 12px; border: 1px solid #E3E7F0; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #10162F; font-size: 18px">✕</a>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 220px"><span style="font-weight: 800">{{ examTitle }}</span><span style="font-size: 12px; color: #4A5270">{{ sectionLabel }}</span></div>
 <div aria-label="Attempt progress" style="flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #4A5270"><span>Progress</span><span>{{ answeredCount }} of {{ total }} answered</span></div><div style="height: 8px; border-radius: 99px; background: #F0F2F7"><div style="height: 8px; border-radius: 99px; width: {{ progressPct }}%; background: #3B3FD8"></div></div></div>
 <span title="Copy, paste and shortcuts are off. Leaving the tab pauses the exam." style="padding: 7px 12px; border-radius: 999px; background: {{ integrityBg }}; color: {{ integrityInk }}; font-size: 12px; font-weight: 800">🔒 {{ exitsLabel }}</span>
 <div style="display: flex; flex-direction: column; align-items: flex-end"><span style="font-size: 11px; font-weight: 700; color: #4A5270; text-transform: uppercase; letter-spacing: 0.06em">Time remaining</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 800; color: {{ timeInk }}">{{ clock }}</span></div>
@@ -95,7 +95,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div role="alertdialog" aria-label="Submit the exam?" style="width: 460px; background: #FFFFFF; border-radius: 24px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
 <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">Submit the exam?</h2>
 <p style="margin: 0; color: #4A5270">{{ unansweredCount }} unanswered and {{ flaggedCount }} flagged. Unanswered items may receive no score.</p>
-<div style="display: flex; gap: 10px; justify-content: flex-end"><button type="button" onClick="{{ cancelSubmit }}" style="padding: 12px 16px; border-radius: 12px; border: 1px solid #C4CAD9; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Keep Taking Assessment</button><a href="MockResults.dc.html" style="padding: 12px 18px; border-radius: 12px; background: #3B3FD8; color: #FFFFFF; font-weight: 800; text-decoration: none">Submit</a></div>
+<div style="display: flex; gap: 10px; justify-content: flex-end"><button type="button" onClick="{{ cancelSubmit }}" style="padding: 12px 16px; border-radius: 12px; border: 1px solid #C4CAD9; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Keep Taking Assessment</button><sc-if value="{{ defaultAttempt }}" hint-placeholder-val="{{ true }}"><a href="MockResults.dc.html" style="padding: 12px 18px; border-radius: 12px; background: #3B3FD8; color: #FFFFFF; font-weight: 800; text-decoration: none">Submit</a></sc-if><sc-if value="{{ sharedAttempt }}" hint-placeholder-val="{{ false }}"><button onClick="{{ submitShared }}" type="button" style="padding: 12px 18px; border: 0; border-radius: 12px; background: #3B3FD8; color: #FFFFFF; font-weight: 800; cursor: pointer">Submit</button></sc-if></div>
 </div>
 </div>
 </sc-if>
@@ -121,24 +121,35 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <span style="font-size: 40px">⛔</span>
 <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 800">This attempt has ended</h2>
 <p style="margin: 0; color: #4A5270">You left the exam three times. This assessment ended with a score of 0, and it earns no XP or mastery.</p>
-<a href="MockResults.dc.html?state=forfeited" style="margin-top: 6px; padding: 14px 22px; border-radius: 14px; background: #10162F; color: #FFFFFF; font-weight: 800; text-decoration: none">See the result</a>
+<a href="{{ forfeitHref }}" style="margin-top: 6px; padding: 14px 22px; border-radius: 14px; background: #10162F; color: #FFFFFF; font-weight: 800; text-decoration: none">See the result</a>
 </div>
 </div>
 </sc-if>
+<sc-if value="{{ completed }}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="Exam complete" style="position: fixed; inset: 0; z-index: 12; display: grid; place-items: center; padding: 16px; background: rgba(16,22,47,0.5)">
+<div style="background: #FFFFFF; border-radius: 18px; padding: 24px">
+<h2 style="margin-top: 0">Exam complete</h2>
+<p>{{ sharedScore }} of {{ total }} correct</p>
+<a href="{{ backHref }}">Back to resources</a>
+</div>
+</div>
+</sc-if>
+
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
 class Component extends DCLogic {
 constructor(props) {
 super(props);
+this.resource = sharedResources.requested();
 this.state = { idx: 10, secs: 47 * 60 + 12, answers: { 0: 1, 1: 1, 2: 2, 3: 1, 4: 0, 5: 2, 6: 1, 7: 0, 8: 1 }, texts: {}, multi: {}, flags: { 2: true, 9: true }, exits: 0, paused: false, confirm: false };
+if (this.resource) Object.assign(this.state, { idx: 0, secs: 6 * 60, answers: {}, flags: {} });
 }
-componentDidMount() { this.timer = setInterval(() => { if (!this.state.paused && !this.state.forfeited) this.setState({ secs: Math.max(0, this.state.secs - 1) }); }, 1000); }
+componentDidMount() { this.timer = setInterval(() => { if (!this.state.paused && !this.state.forfeited && !this.state.completed) this.setState({ secs: Math.max(0, this.state.secs - 1) }); }, 1000); }
 componentWillUnmount() { clearInterval(this.timer); }
 renderVals() {
 const st = this.state;
-const SECTIONS = [['Language Proficiency', 10], ['Mathematics', 10], ['Science', 10], ['Reading Comprehension', 10]];
-const total = 40;
+const FULL_SECTIONS = [['Language Proficiency', 10], ['Mathematics', 10], ['Science', 10], ['Reading Comprehension', 10]];
 const POOLS = [
 [{ type: 'Multiple choice', stem: 'Choose the word closest in meaning to “meticulous”.', choices: ['Careless', 'Very careful about detail', 'Quick-tempered', 'Generous'] },
 { type: 'Multiple choice', stem: 'Which sentence is grammatically correct?', choices: ['Neither of the boys were late.', 'Neither of the boys was late.', 'Neither of the boy was late.', 'Neither boys was late.'] },
@@ -151,7 +162,24 @@ const POOLS = [
 { type: 'Multiple choice', stem: 'Which organelle makes most of a cell’s ATP?', choices: ['Nucleus', 'Ribosome', 'Mitochondrion', 'Golgi body'] }],
 [{ type: 'Multiple choice', stem: 'Read the passage on the left. What is the main idea of paragraph 2?', choices: ['Rivers flood every year.', 'Cities grew around rivers for trade.', 'Trade replaced farming.', 'Bridges made rivers safe.'] }]
 ];
-const qAt = i => { const pool = POOLS[Math.floor(i / 10)]; return pool[(i % 10) % pool.length]; };
+const geometry = [
+  { stem: 'What is the area of a circle with radius 5 cm?', choices: ['10π cm²', '25π cm²', '5π cm²', '50π cm²'], answer: 1 },
+  { stem: 'An inscribed angle intercepts an arc of 100°. What is the angle?', choices: ['50°', '100°', '200°', '25°'], answer: 0 },
+  { stem: 'A radius of 12 cm and a central angle of 60° form a sector. What is its area?', choices: ['12π cm²', '36π cm²', '24π cm²', '72π cm²'], answer: 2 }
+];
+const reading = [
+  { stem: 'Read this excerpt: “Libraries lent books, offered internet access and hosted classes.” What is its main idea?', choices: ['Libraries only lent books.', 'Classes replaced books.', 'Libraries offered several community services.', 'Internet access was unavailable.'], answer: 2 },
+  { stem: '“Although the weather was harsh, the team continued.” What does “although” signal?', choices: ['Contrast', 'A cause', 'A sequence', 'A definition'], answer: 0 },
+  { stem: '“The last bus had left, so Lina called her brother for a ride.” Why did Lina call?', choices: ['She missed her stop.', 'She needed another way home.', 'She wanted directions.', 'She was driving the bus.'], answer: 1 }
+];
+const sharedQuestions = this.resource && (this.resource.id === 'geometry-mock' ? geometry : reading);
+const total = sharedQuestions ? sharedQuestions.length : 40;
+const SECTIONS = sharedQuestions ? [[this.resource.type, total]] : FULL_SECTIONS;
+const qAt = i => {
+  if (sharedQuestions) return { type: 'Multiple choice', ...sharedQuestions[i] };
+  const pool = POOLS[Math.floor(i / 10)];
+  return pool[(i % 10) % pool.length];
+};
 const secOf = i => SECTIONS[Math.floor(i / 10)][0];
 const q = { ...qAt(st.idx), section: secOf(st.idx) };
 const isAnswered = i => st.answers[i] !== undefined || (st.texts[i] || '').trim() !== '' || Object.values(st.multi[i] || {}).some(Boolean);
@@ -173,7 +201,12 @@ const m = Math.floor(st.secs / 60), s = st.secs % 60;
 const flaggedNow = !!st.flags[st.idx];
 const exitDots = [0, 1, 2].map(i => 'width: 14px; height: 14px; border-radius: 50%; ' + (i < st.exits ? 'background: #B4480C;' : 'background: #E3E7F0;'));
 return {
-q, num: st.idx + 1, total, sectionLabel: 'Section ' + (Math.floor(st.idx / 10) + 1) + ' of 4 · ' + secOf(st.idx),
+backHref: this.resource?.source || 'MockSetup.dc.html', examTitle: this.resource?.title || 'UPCAT Mock Exam 3',
+sharedAttempt: !!sharedQuestions, defaultAttempt: !sharedQuestions, completed: st.completed,
+forfeitHref: this.resource?.source || 'MockResults.dc.html?state=forfeited',
+sharedScore: sharedQuestions?.filter((question, index) => st.answers[index] === question.answer).length,
+submitShared: () => this.setState({ completed: true, confirm: false }),
+q, num: st.idx + 1, total, sectionLabel: 'Section ' + (Math.floor(st.idx / 10) + 1) + ' of ' + SECTIONS.length + ' · ' + secOf(st.idx),
 isChoice: !!q.choices, isShort: !!q.short, isSolve: !!q.solve, choices,
 text: st.texts[st.idx] || '', onText: e => this.setState({ texts: { ...this.state.texts, [this.state.idx]: e.target.value } }),
 symbols: ['×', '÷', '√', 'x²', 'π', '≤', '≥', '='],

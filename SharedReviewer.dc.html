@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rebyu — Circle geometry reviewer</title>
+<script src="./support.js?v=3"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&amp;family=Inter:wght@400;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F7FB;color:#10162F;font-family:Inter,system-ui,sans-serif}
+.study-access{width:min(640px,100%);margin:0 auto;padding:clamp(24px,8vw,72px) 20px;box-sizing:border-box}
+.study-panel{display:grid;gap:16px;background:#FFF;border:1px solid #E3E7F0;border-radius:22px;padding:clamp(18px,5vw,28px)}
+.study-panel h1{font:800 clamp(26px,5vw,36px)/1.16 'Bricolage Grotesque',Inter,sans-serif;margin:0}
+.study-panel p{margin:0;line-height:1.55;color:#4A5270}
+.study-back{color:#3B3FD8;font-size:14px;font-weight:700;display:inline-block;margin-bottom:16px}
+.study-panel dl{display:grid;gap:10px;margin:0;padding:14px;border-radius:12px;background:#F5F7FB}
+.study-panel dl div{display:flex;justify-content:space-between;gap:16px}
+.study-panel dd{margin:0;font-weight:700}
+.study-action{min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;align-self:start;justify-self:start;padding:9px 16px;background:#3B3FD8;color:#FFF;border:0;border-radius:10px;font:700 15px Inter,sans-serif;text-decoration:none;cursor:pointer}
+</style>
+</helmet>
+<main class="study-access">
+<a href="VideoWatch.dc.html" class="study-back">‹ Back to video</a>
+<article class="study-panel">
+<h1>Circle geometry reviewer</h1>
+<section><h2>Arc length</h2><p>For radius <var>r</var> and central angle <var>θ</var> in degrees, arc length is <var>(θ/360) × 2πr</var>. A 90° arc of a circle with radius 8 cm is 4π cm long.</p></section>
+<section><h2>Sector area</h2><p>Multiply the fraction of the circle by its area: <var>(θ/360) × πr²</var>. A 60° sector of radius 6 cm has an area of 6π cm².</p></section>
+<section><h2>Inscribed angles</h2><p>An inscribed angle measures half its intercepted arc. When the arc is 130°, the inscribed angle is 65°.</p></section>
+</article>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {}
+</script>
+</body>
+</html>

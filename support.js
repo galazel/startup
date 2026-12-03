@@ -13,6 +13,9 @@
 (function () {
   "use strict";
 
+  // Keep the runtime and its modules on one revision when page templates are fetched fresh.
+  const runtimeRevision = new URL(document.currentScript.src).searchParams.get("v") || "3";
+
   // Hide the raw template until the first render replaces it.
   document.write("<style>x-dc{display:none!important}</style>");
 
@@ -345,7 +348,12 @@
         "<code>http://localhost:4300/</code>.</p>";
       return;
     }
-    const text = await fetch(location.href, { cache: "no-store" }).then((r) => r.text());
+    const [,, text] = await Promise.all([
+      import("./learner-packages.js?v=" + runtimeRevision),
+      import("./shared-resources.js?v=" + runtimeRevision),
+      fetch(location.href, { cache: "no-store" }).then((r) => r.text()),
+    ]);
+    if (await sharedResources.redirectIfLocked()) return;
     const comp = parseSource(text);
     comp.styles.forEach((s) => document.head.insertAdjacentHTML("beforeend", s));
     await preloadImports(comp.template);
@@ -367,7 +375,13 @@
     inst.__name = "page";
     page = { comp, inst, mount };
     renderPage();
+    if (location.hash.startsWith("#study-resource-")) {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: "center" });
+    }
     if (typeof inst.componentDidMount === "function") inst.componentDidMount();
+    window.addEventListener("pageshow", async (event) => {
+      if (event.persisted && !(await sharedResources.redirectIfLocked())) renderPage();
+    });
     window.addEventListener("pagehide", () => {
       const stop = (i) => {
         if (typeof i.componentWillUnmount === "function") i.componentWillUnmount();

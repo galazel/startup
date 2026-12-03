@@ -120,7 +120,7 @@ this.state = { name: '', desc: '', tracks: { 0: true }, formats: { 0: true }, le
 renderVals() {
 const st = this.state;
 const edu = (this.props.role || 'learner') === 'educator';
-const balance = edu ? 1250 : 146;
+const balance = edu ? 1250 : learnerPackages.balance().credits;
 const L = Math.max(0, Number(st.lessons) || 0), B = Math.max(0, Number(st.bank) || 0);
 const parts = [
 ['Curriculum plan', 20, 2], ['Lessons', Math.round(L * 12), Math.round(L * 0.9)], ['Question bank', Math.round(B * 0.6), Math.round(B * 0.05)],
@@ -160,7 +160,7 @@ lessons: st.lessons, onLessons: e => this.setState({ lessons: e.target.value }),
 bank: st.bank, onBank: e => this.setState({ bank: e.target.value }),
 cost: cost.toLocaleString(), mins, tokens: (L * 0.3 + B * 0.017).toFixed(1),
 short, enough: !short,
-balanceLabel: edu ? 'Center AI credits: 1,250' : 'Your AI credits: 146 · Pro has 2,000 a month',
+balanceLabel: edu ? 'Center AI credits: 1,250' : 'Your AI credits: ' + balance.toLocaleString(),
 estNote: short ? 'You can still start it: the run pauses when the credits run out, and after a top-up it continues from where it stopped. Measured from your last 2 runs.' : 'Measured from your last 2 runs. Times come from how long earlier runs took, with lessons written side by side.',
 estBox: 'border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; ' + (short ? 'background: #FFF6F2; border: 1px solid #F2B8A0;' : 'background: #F5F7FB; border: 1px solid #E3E7F0;'),
 breakOpen: st.breakOpen, breakArrow: st.breakOpen ? '▴' : '▾', toggleBreak: () => this.setState({ breakOpen: !this.state.breakOpen }),

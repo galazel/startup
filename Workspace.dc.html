@@ -22,7 +22,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <svg width="100%" height="100%" viewBox="0 0 1000 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; inset: 0"><circle cx="70" cy="40" r="90" fill="#FFC93C" opacity="0.35"></circle><circle cx="940" cy="230" r="120" fill="#8E91FF" opacity="0.5"></circle><circle cx="820" cy="30" r="40" fill="#7FD8C4" opacity="0.5"></circle><rect x="180" y="190" width="70" height="70" rx="18" fill="#FFFFFF" opacity="0.12" transform="rotate(18 215 225)"></rect></svg>
 <h1 style="position: relative; margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; line-height: 1.1">What will you study today?</h1>
 <label style="position: relative; display: flex; align-items: center; gap: 10px; background: #FFFFFF; border-radius: 16px; padding: 0 18px; height: 56px; width: 100%; max-width: 620px; box-sizing: border-box; box-shadow: 0 12px 28px rgba(16,22,47,0.18)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A5270" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"></path></svg><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search your workspace</span><input type="search" placeholder="Search your files, decks, quizzes and mock exams" style="border: 0; outline: 0; font: inherit; font-size: 16px; flex: 1; background: transparent; color: #10162F"></label>
-<a href="AIUsage.dc.html" style="{{ creditChip }}">{{ creditLabel }}</a>
+<a href="{{ creditHref }}" style="{{ creditChip }}">{{ creditLabel }}</a>
 </section>
 
 <section style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px">
@@ -70,7 +70,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <span style="width: 52px; height: 52px; border-radius: 16px; background: #10162F; color: #FFC93C; display: flex; align-items: center; justify-content: center; font-size: 24px">🔒</span>
 <b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px">AI features need credits</b>
 <span style="font-size: 14px; color: #4A5270; max-width: 420px; line-height: 1.5">{{ lockText }}</span>
-<a href="AIUsage.dc.html?plans=1" style="padding: 12px 18px; border-radius: 12px; background: #3B3FD8; color: #FFFFFF; font-weight: 800; text-decoration: none">Buy credits · from ₱49</a>
+<a href="Upgrade.dc.html?product=credits" style="padding: 12px 18px; border-radius: 12px; background: #3B3FD8; color: #FFFFFF; font-weight: 800; text-decoration: none">Buy AI credits</a>
 </div>
 </sc-if>
 <sc-if value="{{ aiOn }}" hint-placeholder-val="{{ true }}">
@@ -112,7 +112,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </sc-for>
 </div>
-<div style="background: #F5F7FB; border-radius: 14px; padding: 12px 14px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px"><span><b>{{ gameName }}</b> · {{ gameItems }} items</span><span>About {{ gameCost }} AI credits · you have 146</span></div>
+<div style="background: #F5F7FB; border-radius: 14px; padding: 12px 14px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px"><span><b>{{ gameName }}</b> · {{ gameItems }} items</span><span>About {{ gameCost }} AI credits · you have {{ availableCredits }}</span></div>
 </div>
 </sc-if>
 <sc-if value="{{ hasSettings }}" hint-placeholder-val="{{ true }}">
@@ -175,7 +175,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); let t0 = null, w0 = '', c0 = 146; try { const cq = new URLSearchParams(location.search).get('credits'); if (cq !== null) c0 = Number(cq) || 0; } catch (e) {}
+constructor(props) { super(props); let t0 = null, w0 = '', c0 = learnerPackages.balance().credits; try { const cq = new URLSearchParams(location.search).get('credits'); if (cq !== null) c0 = Number(cq) || 0; } catch (e) {}
 let _x = 0; try { const sp = new URLSearchParams(location.search); t0 = sp.get('tool'); w0 = sp.get('ws') || ''; } catch (e) {}
 this.state = { credits: c0, nwStep: 1, nwFiles: [], nwOff: {}, ws: 'all', wsAdded: [], toolWs: w0, newWs: false, nwName: '', nwFor: 'Entrance exam', nwColor: 0, nwTried: false, toolTried: false, gameIdx: 0, gameItems: '10', gameInfo: null, tool: t0, picked: { 0: true }, uploaded: false, courseName: '', courseDesc: '', lessons: '10', bank: '100', mode: 'auto' }; }
 renderVals() {
@@ -311,7 +311,9 @@ ctaLabel: this.state.tool === 'game' ? 'Create ' + gameName : cur.cta, tools, to
 addUpload: () => this.setState({ uploaded: true, picked: single ? { new: true } : { ...this.state.picked, new: true } }),
 uploadTitle: st0.toolWs ? 'Upload files to ' + st0.toolWs : 'Upload files', uploadNote: this.state.uploaded && st0.toolWs ? 'Saved to ' + st0.toolWs + ' and matched to its topics' : 'Drop PDFs, Word files or slides · [SIZE LIMIT]', fileRows, pickedCount, filesLabel: st0.toolWs ? 'Files in ' + st0.toolWs : 'Or pick from your uploads', inputType: single ? 'radio' : 'checkbox', singleNote: single ? ' (one file)' : '',
 hasSettings: cur.settings.length > 0, canCreate: st0.credits > 0 && pickedCount > 0 && !!st0.toolWs, cannotCreate: !(st0.credits > 0 && pickedCount > 0 && !!st0.toolWs), blockLabel: st0.credits <= 0 ? 'Locked · no AI credits' : !st0.toolWs ? 'Pick a workspace' : 'Upload or pick a file',
-  aiOn: st0.credits > 0, aiLocked: st0.credits <= 0, lockText: cur.label + ' uses AI, so it needs AI credits. Buy a credit pack once and every AI tool unlocks right away.',
+  availableCredits: st0.credits.toLocaleString(),
+  aiOn: st0.credits > 0, aiLocked: st0.credits <= 0, lockText: cur.label + ' uses AI, so it needs AI credits. Top up your AI credits to use the AI tools.',
+  creditHref: st0.credits > 0 ? 'AIUsage.dc.html' : learnerPackages.packagesHref(null, 'credits'),
   creditLabel: st0.credits > 0 ? '✨ ' + st0.credits + ' AI credits left' : '🔒 AI tools are locked · get AI credits',
   creditChip: 'position: relative; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; text-decoration: none; ' + (st0.credits > 0 ? 'background: rgba(255,255,255,0.16); color: #FFFFFF;' : 'background: #FFC93C; color: #10162F;'),
 recent: ALL_ITEMS.slice(0, 6),

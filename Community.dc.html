@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Rebyu — Community</title>
-<script src="./support.js"></script>
+<script src="./support.js?v=3"></script>
 </head>
 <body>
 <x-dc>
@@ -48,10 +48,10 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <h2 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35">{{ p.title }}</h2>
 <p style="margin: 0; font-size: 14px; color: #4A5270; line-height: 1.55">{{ p.body }}</p>
 <sc-if value="{{ p.hasShare }}" hint-placeholder-val="{{ false }}">
-<a href="{{ p.share.href }}" style="display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 14px; border: 1.5px solid #E3E7F0; text-decoration: none; color: #10162F; max-width: 460px">
+<a id="{{ p.share.anchorId }}" aria-label="{{ p.share.actionLabel }}" href="{{ p.share.href }}" style="display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 14px; border: 1.5px solid #E3E7F0; text-decoration: none; color: #10162F; max-width: 460px">
 <span style="width: 52px; height: 52px; flex: 0 0 52px; border-radius: 12px; background: {{ p.share.bg }}; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10162F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ p.share.d }}"></path></svg></span>
-<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: #4A5270">SHARED FROM LIBRARY · {{ p.share.kind }}</span><b style="font-size: 15px">{{ p.share.t }}</b><span style="font-size: 12px; color: #4A5270">{{ p.share.meta }}</span></span>
-<span style="font-size: 13px; font-weight: 700; color: #3B3FD8; white-space: nowrap">Save copy</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: #4A5270">SHARED FROM LIBRARY · {{ p.share.kind }}</span><b style="font-size: 15px">{{ p.share.t }}</b><span style="font-size: 12px; color: #4A5270">{{ p.share.meta }}</span><sc-if value="{{ p.share.price }}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; color: #4A5270">{{ p.share.price }}</span></sc-if><sc-if value="{{ p.share.missing }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #8A3608">Need {{ p.share.missing }} more coins</span></sc-if></span>
+<span style="font-size: 13px; font-weight: 700; color: #3B3FD8; white-space: nowrap">{{ p.share.cta }}</span>
 </a>
 </sc-if>
 <sc-if value="{{ p.hasGifts }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ p.giftList }}" as="g" hint-placeholder-count="2"><span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: {{ g.bg }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#10162F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ g.d }}"></path></svg>{{ g.label }} × {{ g.n }}</span></sc-for></div></sc-if>
@@ -99,6 +99,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 <div style="background: #10162F; color: #FFFFFF; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 8px"><b>Your gifts</b><span style="font-size: 13px; color: #C9CEE0">Gifts you’ve received help creators keep sharing. 3 received this week.</span></div>
 <div style="background: #3B3FD8; color: #FFFFFF; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 10px"><b>Study Together room</b><span style="font-size: 13px; color: #E4E5FF">12 learners in “UPCAT Math grind” right now</span><button type="button" style="padding: 11px; border-radius: 12px; border: 0; background: #FFC93C; color: #10162F; font: inherit; font-weight: 700; cursor: pointer">Join room</button></div>
+<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: 16px; font-size: 13px; color: #4A5270; line-height: 1.5"><b style="color: #10162F">Shared resources</b><br>{{ freeResources }}</div>
 <div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: 16px; font-size: 13px; color: #4A5270; line-height: 1.5"><b style="color: #10162F">Community rules</b><br>Be kind. Share only materials you have rights to. No exam leaks. Cite sources.</div>
 </aside>
 </main>
@@ -151,9 +152,9 @@ const GROUPS = [['All', 'All communities', 'Your feed', '#F5F7FB', 'ALL'], ['UPC
 const gMap = {}; GROUPS.forEach(g => { gMap[g[0]] = g; });
 const base = [
 { id: 0, g: 'UPCAT', by: 'ana.studies', when: '2h', title: 'How do you manage time on the reading section?', body: 'I keep running out of time on the long passages. Any strategies that worked for you?', score: 128, flair: 'Question', gifts: { coffee: 2 }, comments: [['bea_r', '1h', 'Skim the questions first, then read the passage looking for answers.', 34], ['ana.studies', '50m', 'Trying this tonight, thanks!', 6, true]] },
-{ id: 1, g: 'DOST', by: 'kuya_jun', when: '5h', title: 'My 40-card stoichiometry deck — free to copy', body: 'Covers moles, molar mass and limiting reactants. Feedback welcome!', score: 96, flair: 'Shared deck', share: { t: 'Stoichiometry Drills deck', kind: 'FLASHCARDS', meta: '40 cards · made from my notes', d: D.deck, bg: '#DDF5EF', href: 'Flashcards.dc.html' }, gifts: { star: 5, trophy: 1 }, comments: [['lia_m', '3h', 'The limiting reactant cards are so clear. Saved!', 21], ['kuya_jun', '2h', 'Glad it helps! Adding a mole-ratio set next.', 9, true]] },
+{ id: 1, g: 'DOST', by: 'kuya_jun', when: '5h', title: 'My stoichiometry flashcard deck', body: 'Covers moles, molar mass and limiting reactants. Feedback welcome!', score: 96, flair: 'Shared deck', share: { t: 'Stoichiometry Drills deck', kind: 'FLASHCARDS', meta: '5 cards · made from my notes', d: D.deck, bg: '#DDF5EF', resource: 'stoichiometry-drills' }, gifts: { star: 5, trophy: 1 }, comments: [['lia_m', '3h', 'The limiting reactant cards are so clear. Saved!', 21], ['kuya_jun', '2h', 'Glad it helps! Adding a mole-ratio set next.', 9, true]] },
 { id: 2, g: 'CSE', by: 'marco.ph', when: '1d', title: 'Is the numerical section harder than the verbal one?', body: 'Taking the Professional level next month. Which should I prioritize?', score: 54, flair: 'Discussion', gifts: {}, comments: [['kim_s', '20h', 'Numerical for me — practice speed drills daily.', 12]] },
-{ id: 3, g: 'UPCAT', by: 'bea_r', when: '1d', title: 'Sharing my Reading Comprehension mock — try to beat 86%', body: 'Made it from three reviewers. Explanations included.', score: 41, flair: 'Shared mock', share: { t: 'Reading Comprehension Mock 1', kind: 'MOCK EXAM', meta: '50 items · 60 min', d: 'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2 2', bg: '#FFF4D1', href: 'MockSetup.dc.html' }, gifts: { star: 1 }, comments: [] }
+{ id: 3, g: 'UPCAT', by: 'bea_r', when: '1d', title: 'Sharing my Reading Comprehension mock — try to beat 86%', body: 'Made it from three reviewers. Explanations included.', score: 41, flair: 'Shared mock', share: { t: 'Reading Comprehension Mock 1', kind: 'MOCK EXAM', meta: '3 questions · 6 min', d: 'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2 2', bg: '#FFF4D1', resource: 'reading-comprehension-mock' }, gifts: { star: 1 }, comments: [] }
 ];
 const mine = st.mine.map((m, i) => ({ id: 100 + i, g: 'UPCAT', by: 'juan.dc', when: 'just now', title: m.title, body: 'Shared from my Library.', score: 1, flair: 'Shared', share: { t: m.lib.t, kind: m.lib.kind.toUpperCase(), meta: 'From my Library', d: m.lib.d, bg: m.lib.bg, href: m.lib.href }, gifts: {}, comments: [] }));
 let list = mine.concat(base).filter(p => st.group === 'All' || p.g === st.group);
@@ -171,7 +172,9 @@ wrap: 'padding-left: ' + (op ? 28 : 0) + 'px; border-left: ' + (op ? '2px solid 
 upPressed: cv === 1 ? 'true' : 'false', downPressed: cv === -1 ? 'true' : 'false', upFill: cv === 1 ? 'currentColor' : 'none', downFill: cv === -1 ? 'currentColor' : 'none',
 upStyle: vbtn(cv === 1, UP, 28), downStyle: vbtn(cv === -1, DN, 28), up: () => this.vote('cvotes', key, 1), down: () => this.vote('cvotes', key, -1) }; });
 const grp = gMap[p.g];
-return { ...p, group: grp[1], gi: grp[4], gbg: grp[3], score: p.score + v, hasFlair: !!p.flair, hasShare: !!p.share, share: p.share || {},
+return { ...p, group: grp[1], gi: grp[4], gbg: grp[3], score: p.score + v, hasFlair: !!p.flair, hasShare: !!p.share, share: p.share?.resource
+  ? { ...p.share, ...sharedResources.link(p.share.resource) }
+  : { ...p.share, cta: 'Open', price: 'Your copy', actionLabel: p.share ? 'Open ' + p.share.t : '', anchorId: p.hasShare ? 'personal-share-' + p.id : '', missing: 0 },
 upPressed: v === 1 ? 'true' : 'false', downPressed: v === -1 ? 'true' : 'false', upFill: v === 1 ? 'currentColor' : 'none', downFill: v === -1 ? 'currentColor' : 'none',
 upStyle: vbtn(v === 1, UP, 34), downStyle: vbtn(v === -1, DN, 34),
 scoreStyle: 'font-size: 14px; font-weight: 800; color: ' + (v === 1 ? UP : v === -1 ? DN : '#10162F') + ';',
@@ -189,7 +192,7 @@ style: 'display: flex; gap: 10px; align-items: center; padding: 8px; border-radi
 const libItems = LIB.map((l, i) => ({ ...l, sel: i === st.lib ? 'true' : 'false', pick: () => this.setState({ lib: i }),
 style: 'display: flex; gap: 10px; align-items: center; padding: 10px; border-radius: 12px; font: inherit; color: #10162F; cursor: pointer; ' + (i === st.lib ? 'background: #ECEDFF; border: 2px solid #3B3FD8;' : 'background: #FFFFFF; border: 2px solid #E3E7F0;') }));
 return {
-posts, sorts, groups, groupName: gMap[st.group][1], libItems,
+posts, freeResources: sharedResources.allowanceText('Community.dc.html'), sorts, groups, groupName: gMap[st.group][1], libItems,
 compose: st.compose, openCompose: () => this.setState({ compose: true }), closeCompose: () => this.setState({ compose: false }),
 draftTitle: st.title, onTitle: (e) => this.setState({ title: e.target.value }),
 publish: () => { const lib = LIB[this.state.lib]; const title = this.state.title.trim() || ('Sharing my ' + lib.t); this.setState({ compose: false, title: '', mine: [{ title, lib }].concat(this.state.mine), sort: 'New', group: 'All' }); }

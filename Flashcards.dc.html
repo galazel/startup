@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Rebyu — Flashcards</title>
-<script src="./support.js"></script>
+<script src="./support.js?v=3"></script>
 </head>
 <body>
 <x-dc>
@@ -16,8 +16,8 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </helmet>
 <div style="width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F; display: flex; flex-direction: column">
 <header style="background: #FFFFFF; border-bottom: 1px solid #E3E7F0; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
-<a href="Workspace.dc.html" style="padding: 10px 14px; border-radius: 12px; background: #F5F7FB; color: #10162F; text-decoration: none; font-weight: 600; font-size: 14px">‹ Workspace</a>
-<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px"><div style="display: flex; justify-content: space-between; font-size: 14px"><span style="font-weight: 700">Reading Comprehension · Key terms</span><span style="color: #4A5270; font-weight: 600">Card {{ num }} of {{ total }}</span></div><div style="height: 8px; border-radius: 99px; background: #ECEDFF"><div style="height: 8px; border-radius: 99px; background: #3B3FD8; width: {{ pct }}%"></div></div></div>
+<a href="{{ backHref }}" style="padding: 10px 14px; border-radius: 12px; background: #F5F7FB; color: #10162F; text-decoration: none; font-weight: 600; font-size: 14px">{{ backLabel }}</a>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px"><div style="display: flex; justify-content: space-between; font-size: 14px"><span style="font-weight: 700">{{ deckTitle }}</span><span style="color: #4A5270; font-weight: 600">Card {{ num }} of {{ total }}</span></div><div style="height: 8px; border-radius: 99px; background: #ECEDFF"><div style="height: 8px; border-radius: 99px; background: #3B3FD8; width: {{ pct }}%"></div></div></div>
 <span style="padding: 8px 12px; border-radius: 999px; background: #FFF4D1; font-weight: 700; font-size: 13px">{{ known }} mastered</span>
 </header>
 <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 40px 24px">
@@ -40,9 +40,26 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { i: 0, flipped: false, known: 3 }; }
+constructor(props) { super(props); this.state = { i: 0, flipped: false, known: sharedResources.requested() ? 0 : 3 }; }
 renderVals() {
-const cards = [
+const resource = sharedResources.requested();
+const sharedDecks = {
+  'circle-formulas': [
+    ['Circumference', '2πr, where r is the radius.'],
+    ['Area of a circle', 'πr², where r is the radius.'],
+    ['Arc length', '(θ/360) × 2πr, when θ is measured in degrees.'],
+    ['Sector area', '(θ/360) × πr², when θ is measured in degrees.'],
+    ['Inscribed angle', 'Half the measure of its intercepted arc.']
+  ],
+  'stoichiometry-drills': [
+    ['Mole ratio', 'The ratio of coefficients in a balanced chemical equation.'],
+    ['Mass to moles', 'Divide mass in grams by molar mass in grams per mole.'],
+    ['Limiting reactant', 'The reactant used up first. It determines the maximum product yield.'],
+    ['Theoretical yield', 'The maximum amount of product predicted from the limiting reactant.'],
+    ['Percent yield', 'Actual yield ÷ theoretical yield × 100%.']
+  ]
+};
+const cards = sharedDecks[resource?.id] || [
 ['Main idea', 'The single point the author wants the reader to understand.'],
 ['Supporting detail', 'Evidence that explains how, why or what kind — the main idea still stands without it.'],
 ['Inference', 'A conclusion drawn from clues in the text that is not stated directly.'],
@@ -53,6 +70,9 @@ const { i, flipped } = this.state;
 const c = cards[i % cards.length];
 const go = (k) => () => this.setState({ i: (i + 1) % cards.length, flipped: false, known: this.state.known + k });
 return {
+deckTitle: resource?.title || 'Reading Comprehension · Key terms',
+backHref: resource?.source || 'Workspace.dc.html',
+backLabel: resource ? '‹ Back to resources' : '‹ Workspace',
 num: i + 1, total: cards.length, pct: Math.round((i + 1) / cards.length * 100), known: this.state.known,
 flipped, notFlipped: !flipped,
 side: flipped ? 'ANSWER' : 'TERM', text: flipped ? c[1] : c[0], size: flipped ? '30px' : '52px',

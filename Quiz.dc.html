@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Rebyu — Quiz</title>
-<script src="./support.js"></script>
+<script src="./support.js?v=3"></script>
 </head>
 <body>
 <x-dc>
@@ -16,12 +16,12 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </helmet>
 <div style="width: 100%; min-height: 1080px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; color: #10162F; display: flex; flex-direction: column">
 <header style="max-width: 960px; width: 100%; margin: 0 auto; padding: 24px; box-sizing: border-box; display: flex; gap: 16px; align-items: center">
-<a href="Workspace.dc.html" aria-label="Close quiz" style="width: 44px; height: 44px; border-radius: 12px; background: #F5F7FB; display: flex; align-items: center; justify-content: center; color: #10162F; text-decoration: none; font-size: 22px">×</a>
+<a href="{{ backHref }}" aria-label="Close quiz" style="width: 44px; height: 44px; border-radius: 12px; background: #F5F7FB; display: flex; align-items: center; justify-content: center; color: #10162F; text-decoration: none; font-size: 22px">×</a>
 <div style="flex: 1; height: 14px; border-radius: 99px; background: #ECEDFF"><div style="height: 14px; border-radius: 99px; background: #3B3FD8; width: {{ pct }}%"></div></div>
 <span style="display: flex; gap: 6px; align-items: center; font-weight: 800; color: #10162F"><svg width="20" height="20" viewBox="0 0 24 24" fill="#FFC93C" stroke="#10162F" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.5-.8z"></path></svg>{{ xp }} XP</span>
 </header>
 <main style="flex: 1; max-width: 760px; width: 100%; margin: 0 auto; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
-<span style="font-size: 13px; font-weight: 700; color: #3B3FD8; letter-spacing: 0.06em">ALGEBRA RECALL QUIZ · QUESTION {{ num }} OF 3</span>
+<span style="font-size: 13px; font-weight: 700; color: #3B3FD8; letter-spacing: 0.06em">{{ quizTitle }} · Question {{ num }} of {{ total }}</span>
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 34px; font-weight: 800; line-height: 1.25">{{ q.text }}</h1>
 <div role="radiogroup" aria-label="Answers" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
 <sc-for list="{{ choices }}" as="c" hint-placeholder-count="4"><button type="button" role="radio" aria-checked="{{ c.checked }}" onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.text }}</button></sc-for>
@@ -42,7 +42,25 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 class Component extends DCLogic {
 constructor(props) { super(props); this.state = { i: 0, pick: null, checked: false, xp: 20 }; }
 renderVals() {
-const Q = [
+const resource = sharedResources.requested();
+const sharedQuestions = {
+  'circles-quiz': [
+    { text: 'An inscribed angle intercepts an arc of 130°. What is the angle?', choices: ['130°', '65°', '260°', '50°'], a: 1, why: 'An inscribed angle is half its intercepted arc.' },
+    { text: 'What angle does a semicircle subtend at the center?', choices: ['45°', '90°', '180°', '360°'], a: 2, why: 'A semicircle is half of the full 360° turn.' },
+    { text: 'A circle has a radius of 7 cm. What is its diameter?', choices: ['14 cm', '7 cm', '21 cm', '49 cm'], a: 0, why: 'The diameter is twice the radius.' }
+  ],
+  'arc-length': [
+    { text: 'Find the length of a 90° arc on a circle with radius 8 cm.', choices: ['2π cm', '4π cm', '8π cm', '16π cm'], a: 1, why: 'The arc is one-quarter of the circumference, or 16π ÷ 4.' },
+    { text: 'What is the arc length for a 60° central angle and a radius of 9 cm?', choices: ['π cm', '2π cm', '3π cm', '6π cm'], a: 2, why: 'Multiply the 18π cm circumference by 60/360.' },
+    { text: 'A circle has circumference 24π cm. How long is its 180° arc?', choices: ['12π cm', '24π cm', '6π cm', '48π cm'], a: 0, why: '180° is half of the full circle.' }
+  ],
+  'sector-area': [
+    { text: 'Find the area of a 60° sector of radius 6 cm.', choices: ['3π cm²', '6π cm²', '12π cm²', '36π cm²'], a: 1, why: 'The sector is one-sixth of the full area, 36π cm².' },
+    { text: 'A quarter circle has radius 10 cm. What is its area?', choices: ['10π cm²', '20π cm²', '25π cm²', '100π cm²'], a: 2, why: 'Divide the full area of 100π cm² by four.' },
+    { text: 'A 90° sector has area 16π cm². What is its radius?', choices: ['8 cm', '4 cm', '16 cm', '64 cm'], a: 0, why: 'The full circle has area 64π cm², so the radius is √64 cm.' }
+  ]
+};
+const Q = sharedQuestions[resource?.id] || [
 { text: 'Solve for x: 2x + 6 = 14', choices: ['x = 3', 'x = 4', 'x = 10', 'x = 7'], a: 1, why: 'Subtract 6 from both sides (2x = 8), then divide by 2.' },
 { text: 'What is the slope of y = −3x + 5?', choices: ['5', '3', '−3', '−5'], a: 2, why: 'In y = mx + b, the slope is m, the number multiplying x.' },
 { text: 'Simplify: (x²)(x³)', choices: ['x⁵', 'x⁶', '2x⁵', 'x¹'], a: 0, why: 'When multiplying powers with the same base, add the exponents.' }
@@ -67,6 +85,7 @@ verdict = right ? 'Correct! +10 XP' : 'Not quite — saved to your Mistake bank'
 explain = q.why;
 }
 return {
+quizTitle: resource?.title || 'Algebra recall quiz', backHref: resource?.source || 'Workspace.dc.html', total: Q.length,
 q, choices, num: i % Q.length + 1, pct: Math.round(((i % Q.length) + (checked ? 1 : 0)) / Q.length * 100), xp: this.state.xp,
 footStyle, verdict, explain,
 btnLabel: checked ? 'Continue' : 'Check',

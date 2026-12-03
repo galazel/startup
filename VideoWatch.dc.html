@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Rebyu — Video lesson</title>
-<script src="./support.js"></script>
+<script src="./support.js?v=3"></script>
 </head>
 <body>
 <x-dc>
@@ -45,12 +45,13 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 <sc-if value="{{ tabNotes }}" hint-placeholder-val="{{ false }}">
 <div style="flex: 1; padding: 18px; display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 700">From Sir Migs Math</span><span style="font-size: 12px; color: #4A5270">{{ doneCount }} of {{ asmtCount }} done</span></div>
-<sc-for list="{{ assessments }}" as="a" hint-placeholder-count="5">
-<div style="border: 1px solid #E3E7F0; border-radius: 16px; padding: 14px; display: flex; gap: 12px; align-items: center">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 700">Study resources from Sir Migs Math</span><span style="font-size: 12px; color: #4A5270">{{ doneCount }} of {{ asmtCount }} assessments done</span></div>
+<p style="margin: 0; color: #4A5270; font-size: 13px">3 free resources · other resources use coins</p>
+<sc-for list="{{ assessments }}" as="a" hint-placeholder-count="6">
+<div id="{{ a.anchorId }}" style="border: 1px solid #E3E7F0; border-radius: 16px; padding: 14px; display: flex; gap: 12px; align-items: center">
 <span style="width: 42px; height: 42px; flex: 0 0 42px; border-radius: 12px; background: {{ a.bg }}; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10162F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ a.d }}"></path></svg></span>
-<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: #4A5270">{{ a.type }}</span><span style="font-weight: 700; font-size: 14px">{{ a.t }}</span><span style="font-size: 12px; color: #4A5270">{{ a.meta }}</span></div>
-<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px"><sc-if value="{{ a.done }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #ECEDFF; color: #3B3FD8">{{ a.score }}</span></sc-if><a href="{{ a.href }}" style="padding: 8px 12px; border-radius: 10px; background: #3B3FD8; color: #FFFFFF; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap">{{ a.cta }}</a></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: #4A5270">{{ a.type }}</span><span style="font-weight: 700; font-size: 14px">{{ a.t }}</span><span style="font-size: 12px; color: #4A5270">{{ a.meta }}</span><sc-if value="{{ a.price }}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; color: #4A5270">{{ a.price }}</span></sc-if><sc-if value="{{ a.missing }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #8A3608">Need {{ a.missing }} more coins</span></sc-if></div>
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px"><sc-if value="{{ a.done }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #ECEDFF; color: #3B3FD8">{{ a.score }}</span></sc-if><a href="{{ a.href }}" aria-label="{{ a.actionLabel }}" style="padding: 8px 12px; border-radius: 10px; background: #3B3FD8; color: #FFFFFF; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap">{{ a.cta }}</a></div>
 </div>
 </sc-for>
 <span style="font-size: 12px; color: #5A6280">Wrong answers go to your Mistake bank.</span>
@@ -66,7 +67,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <sc-if value="{{ giftOpen }}" hint-placeholder-val="{{ false }}">
 <div style="position: fixed; inset: 0; background: rgba(16,22,47,0.55); z-index: 35; display: flex; justify-content: center; align-items: flex-start; padding: 50px 20px; overflow: auto">
 <div role="dialog" aria-modal="true" aria-label="Send a gift" style="width: 100%; max-width: 680px; background: #FFFFFF; border-radius: 26px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 32px 64px rgba(16,22,47,0.25)">
-<div style="display: flex; justify-content: space-between; align-items: center"><div style="display: flex; gap: 8px; align-items: center"><span style="display: flex; gap: 6px; align-items: center; padding: 6px 12px; border-radius: 999px; border: 1px solid #E3E7F0; font-weight: 800; font-size: 14px"><span aria-hidden="true" style="display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #FFC93C; border: 2px solid #B07800; box-sizing: border-box; vertical-align: -1px; margin-right: 4px"></span>{{ coins }}</span><button type="button" onClick="{{ showPacks }}" style="padding: 6px 12px; border-radius: 999px; border: 0; background: #FFF4D1; color: #6B4A00; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer">+ Get coins</button></div><button type="button" onClick="{{ closeGift }}" aria-label="Close" style="width: 36px; height: 36px; border-radius: 50%; border: 0; background: #F0F2F7; cursor: pointer">✕</button></div>
+<div style="display: flex; justify-content: space-between; align-items: center"><div style="display: flex; gap: 8px; align-items: center"><span style="display: flex; gap: 6px; align-items: center; padding: 6px 12px; border-radius: 999px; border: 1px solid #E3E7F0; font-weight: 800; font-size: 14px"><span aria-hidden="true" style="display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #FFC93C; border: 2px solid #B07800; box-sizing: border-box; vertical-align: -1px; margin-right: 4px"></span>{{ coins }}</span><a href="Upgrade.dc.html?product=coins" style="padding: 6px 12px; border-radius: 999px; border: 0; background: #FFF4D1; color: #6B4A00; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; text-decoration: none">Buy coins</a></div><button type="button" onClick="{{ closeGift }}" aria-label="Close" style="width: 36px; height: 36px; border-radius: 50%; border: 0; background: #F0F2F7; cursor: pointer">✕</button></div>
 
 <sc-if value="{{ giftPicking }}" hint-placeholder-val="{{ true }}">
 <div><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">Send a gift to {{ giftTo }}</h2><p style="margin: 2px 0 0; font-size: 13px; color: #4A5270">Say thanks for a lesson that helped. Educators earn from paid gifts.</p></div>
@@ -76,13 +77,8 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <span style="font-size: 12px; color: #4A5270">Free gifts: up to 3 a day. {{ giftTo }} keeps 70% of what paid gifts are worth.</span>
 <label style="display: flex; gap: 8px; align-items: center; font-size: 14px; cursor: pointer"><input type="checkbox" checked="{{ anon }}" onChange="{{ toggleAnon }}" style="width: 18px; height: 18px; accent-color: #3B3FD8">Give anonymously</label>
 <div style="display: flex; flex-direction: column; gap: 4px"><textarea rows="2" maxlength="100" value="{{ giftMsg }}" onChange="{{ onGiftMsg }}" placeholder="Add a message (optional)" aria-label="Message" style="border-radius: 14px; border: 0; background: #F5F7FB; padding: 12px 14px; font: inherit; font-size: 14px; resize: none"></textarea><div style="display: flex; justify-content: space-between; font-size: 12px; color: #5A6280"><span>Your message shows with the gift.</span><span>{{ giftMsgCount }}/100</span></div></div>
-<sc-if value="{{ giftShort }}" hint-placeholder-val="{{ false }}"><div style="background: #FFF4D1; border-radius: 12px; padding: 10px 12px; font-size: 13px">You need {{ giftNeed }} more coins for this gift. <button type="button" onClick="{{ showPacks }}" style="border: 0; background: transparent; padding: 0; font: inherit; font-weight: 800; color: #3B3FD8; cursor: pointer">Get coins</button></div></sc-if>
+<sc-if value="{{ giftShort }}" hint-placeholder-val="{{ false }}"><div style="background: #FFF4D1; border-radius: 12px; padding: 10px 12px; font-size: 13px">You need {{ giftNeed }} more coins for this gift. <a href="Upgrade.dc.html?product=coins" style="border: 0; background: transparent; padding: 0; font: inherit; font-weight: 800; color: #3B3FD8; cursor: pointer; text-decoration: none">Buy coins</a></div></sc-if>
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid #EEF0F5; padding-top: 12px"><span style="font-size: 12px; color: #5A6280">By sending you agree to the <a href="#">Gift terms</a>.</span><button type="button" onClick="{{ sendGift }}" disabled="{{ giftCantSend }}" style="{{ giftBtnStyle }}">{{ giftBtn }}</button></div>
-</sc-if>
-
-<sc-if value="{{ giftPacks }}" hint-placeholder-val="{{ false }}">
-<div><button type="button" onClick="{{ backToGifts }}" style="border: 0; background: transparent; padding: 0; font: inherit; font-size: 13px; font-weight: 700; color: #3B3FD8; cursor: pointer">‹ Back to gifts</button><h2 style="margin: 4px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">Get Rebyu coins</h2><p style="margin: 2px 0 0; font-size: 13px; color: #4A5270">Coins are for gifts and the Store. They never expire.</p></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px"><sc-for list="{{ packs }}" as="k" hint-placeholder-count="4"><button type="button" onClick="{{ k.buy }}" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 10px; border-radius: 16px; border: 1.5px solid #E3E7F0; background: #FFFFFF; font: inherit; cursor: pointer; color: #10162F"><span aria-hidden="true" style="display: inline-block; width: 30px; height: 30px; border-radius: 50%; background: #FFC93C; border: 3px solid #B07800; box-sizing: border-box"></span><b style="font-size: 18px">{{ k.coins }} coins</b><sc-if value="{{ k.bonus }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 800; color: #0F6B5A">{{ k.bonus }}</span></sc-if><span style="margin-top: 4px; padding: 6px 12px; border-radius: 999px; background: #10162F; color: #FFFFFF; font-size: 13px; font-weight: 800">{{ k.price }}</span></button></sc-for></div>
 </sc-if>
 
 <sc-if value="{{ giftSent }}" hint-placeholder-val="{{ false }}">
@@ -93,54 +89,6 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </sc-if>
 
 <!-- ===== Checkout (shared) ===== -->
-<sc-if value="{{ coOpen }}" hint-placeholder-val="{{ false }}">
-<div style="position: fixed; inset: 0; background: rgba(16,22,47,0.6); z-index: 40; display: flex; justify-content: center; align-items: flex-start; padding: 40px 20px; overflow: auto">
-<div role="dialog" aria-modal="true" aria-label="Checkout" style="width: 100%; max-width: 860px; background: #FFFFFF; border-radius: 28px; overflow: hidden; display: flex; flex-wrap: wrap; box-shadow: 0 32px 64px rgba(16,22,47,0.3)">
-
-<sc-if value="{{ coForm }}" hint-placeholder-val="{{ true }}">
-<!-- order summary -->
-<div style="flex: 1 1 280px; background: #F5F7FB; padding: 24px; display: flex; flex-direction: column; gap: 14px">
-<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: #5A6280">ORDER SUMMARY</span>
-<div style="display: flex; flex-direction: column; gap: 4px"><b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; line-height: 1.15">{{ coTitle }}</b><span style="font-size: 13px; color: #4A5270">{{ coWho }}</span></div>
-<div style="background: #FFFFFF; border-radius: 14px; padding: 12px 14px; font-size: 13px; line-height: 1.5; color: #4A5270"><b style="color: #10162F">What you get:</b> {{ coUnlocks }}</div>
-<div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; border-top: 1px solid #E3E7F0; padding-top: 12px">
-<div style="display: flex; justify-content: space-between"><span>Price</span><b>{{ coPrice }}</b></div>
-<sc-if value="{{ coHasPromo }}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: space-between; color: #0F6B5A"><span>Promo REBYU10</span><b>−{{ coDiscount }}</b></div></sc-if>
-<div style="display: flex; justify-content: space-between; color: #4A5270; font-size: 13px"><span>VAT (12%, included)</span><span>{{ coVat }}</span></div>
-<div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid #E3E7F0; padding-top: 10px"><b>Total</b><b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px">{{ coTotal }}</b></div>
-<span style="font-size: 12px; color: #4A5270">{{ coBilling }}</span>
-</div>
-<div style="display: flex; gap: 8px"><input type="text" value="{{ coPromoText }}" onChange="{{ onPromo }}" placeholder="Promo code" aria-label="Promo code" style="flex: 1; height: 40px; border-radius: 10px; border: 1.5px solid #C4CAD9; padding: 0 10px; font: inherit; font-size: 14px; background: #FFFFFF"><button type="button" onClick="{{ applyPromo }}" style="padding: 0 14px; border-radius: 10px; border: 1px solid #10162F; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Apply</button></div>
-<sc-if value="{{ coPromoErr }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #B4480C; font-weight: 600">That code is not valid. Try REBYU10.</span></sc-if>
-</div>
-<!-- payment -->
-<div style="flex: 2 1 420px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">Pay with</h2><button type="button" onClick="{{ closeCo }}" aria-label="Close" style="width: 36px; height: 36px; border-radius: 10px; border: 1px solid #E3E7F0; background: #FFFFFF; cursor: pointer">✕</button></div>
-<div role="radiogroup" aria-label="Payment method" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px"><sc-for list="{{ coMethods }}" as="m" hint-placeholder-count="5"><button type="button" role="radio" aria-checked="{{ m.on }}" onClick="{{ m.pick }}" style="{{ m.style }}"><span style="width: 34px; height: 34px; border-radius: 10px; background: {{ m.bg }}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; flex: none">{{ m.icon }}</span><span style="display: flex; flex-direction: column; text-align: left"><b style="font-size: 14px">{{ m.label }}</b><span style="font-size: 11px; color: #4A5270">{{ m.note }}</span></span></button></sc-for></div>
-<sc-if value="{{ coIsCard }}" hint-placeholder-val="{{ false }}"><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px"><label style="{{ coLbl }} grid-column: span 2">Card number<input type="text" inputmode="numeric" placeholder="1234 5678 9012 3456" style="{{ coField }}"></label><label style="{{ coLbl }}">Expiry<input type="text" placeholder="MM / YY" style="{{ coField }}"></label><label style="{{ coLbl }}">CVC<input type="text" placeholder="123" style="{{ coField }}"></label><label style="{{ coLbl }} grid-column: span 2">Name on card<input type="text" placeholder="Juan Dela Cruz" style="{{ coField }}"></label></div></sc-if>
-<sc-if value="{{ coIsWallet }}" hint-placeholder-val="{{ true }}"><div style="background: #F5F7FB; border-radius: 14px; padding: 12px 14px; font-size: 13px; color: #4A5270; line-height: 1.5">{{ coWalletNote }}</div></sc-if>
-<label style="{{ coLbl }}">Email for the receipt<input type="email" value="juan.delacruz@example.com" style="{{ coField }}"></label>
-<sc-if value="{{ coRecurring }}" hint-placeholder-val="{{ false }}"><label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; cursor: pointer"><input type="checkbox" checked="{{ coRenew }}" onChange="{{ toggleRenew }}" style="width: 18px; height: 18px; accent-color: #3B3FD8; margin-top: 1px"><span><b>Renew automatically</b><br><span style="color: #4A5270">{{ coRenewNote }}</span></span></label></sc-if>
-<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; cursor: pointer"><input type="checkbox" checked="{{ coAgree }}" onChange="{{ toggleAgree }}" style="width: 18px; height: 18px; accent-color: #3B3FD8; margin-top: 1px"><span>I agree to the <a href="#">Terms</a> and <a href="#">Refund policy</a>.</span></label>
-<button type="button" onClick="{{ payNow }}" disabled="{{ coCantPay }}" style="{{ coPayStyle }}">{{ coPayLabel }}</button>
-<span style="font-size: 11px; color: #8990A8; text-align: center">🔒 Secure checkout. Rebyu never sees or stores your card or wallet details.</span>
-</div>
-</sc-if>
-
-<sc-if value="{{ coDone }}" hint-placeholder-val="{{ false }}">
-<div style="flex: 1 1 100%; padding: 40px 32px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px">
-<span style="width: 72px; height: 72px; border-radius: 50%; background: #DDF5EF; color: #0F6B5A; display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 800">✓</span>
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800">Payment successful</h2>
-<span style="font-size: 15px; color: #4A5270">{{ coTotal }} paid with {{ coMethodLabel }} · Reference RBY-2026-48213</span>
-<div style="background: #F5F7FB; border-radius: 16px; padding: 14px 18px; font-size: 14px; max-width: 520px; line-height: 1.5"><b>{{ coTitle }}</b><br>{{ coUnlocks }}</div>
-<span style="font-size: 13px; color: #4A5270">A receipt was sent to juan.delacruz@example.com.</span>
-<div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center"><button type="button" onClick="{{ closeCo }}" style="padding: 13px 18px; border-radius: 12px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Close</button><a href="{{ coDoneHref }}" style="padding: 13px 20px; border-radius: 12px; background: #3B3FD8; color: #FFFFFF; font-weight: 800; text-decoration: none">{{ coDoneLabel }}</a></div>
-</div>
-</sc-if>
-
-</div>
-</div>
-</sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
@@ -151,57 +99,19 @@ const tab = this.state.tab, l = this.state.liked;
 const tabs = ['Assessments', 'Up next'].map(label => ({ label, sel: label === tab ? 'true' : 'false', pick: () => this.setState({ tab: label }),
 style: 'flex: 1; padding: 12px; border: 0; background: transparent; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; ' + (label === tab ? 'color: #3B3FD8; box-shadow: inset 0 -3px 0 #3B3FD8;' : 'color: #4A5270;') }));
 const _x = 0;
-const co = this.state.co || null;
-const coStep = this.state.coStep || 'form';
-const coMethod = this.state.coMethod || 'gcash';
-const peso = n => '₱' + Math.round(n).toLocaleString('en-US');
-const METHODS = [['gcash', 'GCash', 'Pay in the app', 'G', '#0B5BD3'], ['maya', 'Maya', 'Pay in the app', 'M', '#0F6B5A'], ['card', 'Card', 'Visa · Mastercard · JCB', '▭', '#10162F'], ['qrph', 'QR Ph', 'Any bank app', '▦', '#7C4DDB'], ['otc', 'Over the counter', '7-Eleven · Cebuana', '₱', '#B07800']];
-const promo = !!this.state.coPromo;
-const coBase = co ? co.price : 0;
-const coDisc = promo ? Math.round(coBase * 0.1) : 0;
-const coTot = coBase - coDisc;
-const renew = this.state.coRenew === undefined ? !!(co && co.renewDefault) : this.state.coRenew;
-const agree = !!this.state.coAgree;
-const paying = coStep === 'paying';
-const mLabel = (METHODS.find(m => m[0] === coMethod) || METHODS[0])[1];
-const coVals = {
-  coOpen: !!co, coForm: !!co && coStep !== 'done', coDone: !!co && coStep === 'done',
-  coTitle: co ? co.title : '', coWho: co ? co.who : '', coUnlocks: co ? co.unlocks : '',
-  coPrice: peso(coBase), coHasPromo: promo, coDiscount: peso(coDisc), coVat: peso(coTot * 12 / 112), coTotal: peso(coTot),
-  coBilling: co ? (co.recurring ? (renew ? 'Renews ' + co.period + ' until you cancel.' : 'One ' + co.period.replace('every ', '') + ' of access. Does not renew.') : 'One-time payment.') : '',
-  coPromoText: this.state.coPromoText || '', onPromo: e => this.setState({ coPromoText: e.target.value, coPromoErr: false }),
-  applyPromo: () => { const ok = (this.state.coPromoText || '').trim().toUpperCase() === 'REBYU10'; this.setState({ coPromo: ok, coPromoErr: !ok }); }, coPromoErr: !!this.state.coPromoErr,
-  coMethods: METHODS.map(([id, label, note, icon, bg]) => ({ label, note, icon, bg, on: coMethod === id ? 'true' : 'false', pick: () => this.setState({ coMethod: id }),
-    style: 'display: flex; gap: 10px; align-items: center; padding: 10px; border-radius: 14px; font: inherit; color: #10162F; cursor: pointer; ' + (coMethod === id ? 'background: #ECEDFF; border: 2px solid #3B3FD8;' : 'background: #FFFFFF; border: 1.5px solid #E3E7F0;') })),
-  coIsCard: coMethod === 'card', coIsWallet: coMethod !== 'card', coMethodLabel: mLabel,
-  coWalletNote: coMethod === 'qrph' ? 'A QR code appears after you tap Pay. Scan it with any bank or e-wallet app within 15 minutes.' : coMethod === 'otc' ? 'You get a payment code to show at the counter. Access starts once the store confirms payment, usually within an hour.' : 'You will be sent to ' + mLabel + ' to approve the payment, then brought back here.',
-  coRecurring: !!(co && co.recurring), coRenew: renew, toggleRenew: () => this.setState({ coRenew: !renew }),
-  coRenewNote: co && co.recurring ? 'We remind you 3 days before each renewal. Cancel any time in Account settings.' : '',
-  coAgree: agree, toggleAgree: () => this.setState({ coAgree: !agree }),
-  coCantPay: !agree || paying,
-  coPayLabel: paying ? 'Processing payment…' : !agree ? 'Agree to the terms to pay' : 'Pay ' + peso(coTot) + ' with ' + mLabel,
-  coPayStyle: 'padding: 15px; border-radius: 14px; border: 0; font: inherit; font-weight: 800; font-size: 16px; ' + (agree && !paying ? 'background: #3B3FD8; color: #FFFFFF; cursor: pointer;' : 'background: #E3E7F0; color: #5A6280;'),
-  payNow: () => { if (!agree || paying) return; this.setState({ coStep: 'paying' }); setTimeout(() => this.setState({ coStep: 'done' }), 1400); },
-  closeCo: () => this.setState({ co: null, coStep: 'form', coPromo: false, coPromoText: '', coPromoErr: false, coAgree: false, coRenew: undefined }),
-  coDoneHref: co ? co.doneHref : '#', coDoneLabel: co ? co.doneLabel : '',
-  coLbl: 'display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700;',
-  coField: 'height: 42px; border-radius: 10px; border: 1.5px solid #C4CAD9; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 500;'
-};
-const openCo = (o) => this.setState({ co: o, coStep: 'form', coAgree: false, coPromo: false, coPromoText: '', coRenew: undefined });
 const GIFT_TO = 'Sir Migs Math';
 const GIFTS = [['👏', 'Clap', 0], ['💡', 'Helpful', 0], ['🙏', 'Salamat', 0], ['❤️', 'Love this', 0], ['✏️', 'Pencil', 10], ['☕', 'Kape', 15], ['🍞', 'Pandesal', 15], ['📒', 'Notebook', 20], ['🧃', 'Merienda', 25], ['📚', 'Reviewer', 30], ['⭐', 'Gold star', 50], ['🎓', 'Topnotcher', 100], ['🏆', 'Passer', 150], ['💎', 'Diamond', 300]];
 const gst = this.state;
-const coins = gst.coins === undefined ? 620 : gst.coins;
+const { coins } = learnerPackages.balance();
 const gIdx = gst.giftIdx === undefined ? 5 : gst.giftIdx;
 const gSel = GIFTS[gIdx];
 const gView = gst.giftView || 'pick';
 const short = gSel[2] > coins;
 const msg = gst.giftMsg || '';
-const PACKS = [[50, 50, ''], [120, 110, '+10 bonus'], [300, 260, '+40 bonus'], [700, 560, '+140 bonus']];
 const giftVals = {
   giftOpen: !!gst.gift, openGift: () => this.setState({ gift: true, giftView: 'pick', giftMsg: '' }), closeGift: () => this.setState({ gift: false, giftView: 'pick' }),
   giftTo: GIFT_TO, coins,
-  giftPicking: gView === 'pick', giftPacks: gView === 'packs', giftSent: gView === 'sent',
+  giftPicking: gView === 'pick', giftSent: gView === 'sent',
   gifts: GIFTS.map(([icon, name, cost], i) => ({ icon, name, cost: cost ? String(cost) : 'Free', paid: !!cost, aria: name + (cost ? ', ' + cost + ' coins' : ', free'), on: gIdx === i ? 'true' : 'false', pick: () => this.setState({ giftIdx: i }),
     costStyle: 'font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; ' + (cost ? 'color: #6B4A00; background: #FFF4D1;' : 'color: #0B5446; background: #DDF5EF;'),
     style: 'display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 12px 6px; border-radius: 16px; font: inherit; color: #10162F; cursor: pointer; ' + (gIdx === i ? 'background: #ECEDFF; border: 2px solid #3B3FD8;' : 'background: #FFFFFF; border: 1.5px solid #EEF0F5;') })),
@@ -210,25 +120,29 @@ const giftVals = {
   giftShort: short, giftNeed: gSel[2] - coins, giftCantSend: short,
   giftBtn: short ? 'Not enough coins' : 'Send ' + gSel[1] + (gSel[2] ? ' · ' + gSel[2] + ' coins' : ' · free'),
   giftBtnStyle: 'padding: 12px 18px; border-radius: 999px; border: 0; font: inherit; font-weight: 800; ' + (short ? 'background: #E3E7F0; color: #5A6280;' : 'background: #10162F; color: #FFFFFF; cursor: pointer;'),
-  sendGift: () => { if (short) return; this.setState({ coins: coins - gSel[2], giftView: 'sent', sentGift: gIdx }); },
+  sendGift: () => { if (!learnerPackages.spendCoins(gSel[2])) return; this.setState({ giftView: 'sent', sentGift: gIdx }); },
   sentIcon: GIFTS[gst.sentGift || 0][0], sentTitle: GIFTS[gst.sentGift || 0][1] + ' sent to ' + GIFT_TO + '!',
   sentNote: (gst.anon ? 'Sent anonymously. ' : 'They will see it came from you. ') + (GIFTS[gst.sentGift || 0][2] ? 'You have ' + coins + ' coins left.' : 'Free gifts left today: 2.'),
-  showPacks: () => this.setState({ giftView: 'packs' }), backToGifts: () => this.setState({ giftView: 'pick' }),
-  packs: PACKS.map(([c, price, bonus]) => ({ coins: c, price: '₱' + price, bonus, buy: () => { this.setState({ gift: false, giftView: 'pick' }); openCo({ title: c + ' Rebyu coins', who: 'For gifts and the Store', price, recurring: false, unlocks: c + ' coins added to your balance right away. Coins never expire.', doneHref: '#', doneLabel: 'Back to gifts' }); } }))
 };
-return { ...coVals, ...giftVals, 
+return { ...giftVals,
 tabs, doneCount: 2, asmtCount: 5, tabNotes: tab === 'Assessments', tabNext: tab === 'Up next',
 likes: 842 + (l ? 1 : 0), likePressed: l ? 'true' : 'false', like: () => this.setState({ liked: !l }),
 likeStyle: 'display: flex; gap: 8px; align-items: center; padding: 11px 16px; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer; ' + (l ? 'background: #3B3FD8; color: #FFFFFF; border: 1.5px solid #3B3FD8;' : 'background: #FFFFFF; color: #10162F; border: 1.5px solid #C4CAD9;'),
 commentCount: 3,
 comments: [{ n: 'bea_r', w: '2d', t: 'The 4:12 part finally made arc length click for me. Salamat po!', ini: 'BR', bg: '#ECEDFF' }, { n: 'marco.ph', w: '3d', t: 'Can you do one on sector area next?', ini: 'MP', bg: '#FFF4D1' }, { n: 'ana.studies', w: '1w', t: 'Saved to my library for review week.', ini: 'AS', bg: '#DDF5EF' }],
 assessments: [
-['QUIZ', 'Circles & arcs check', '10 items · 10 min', '#ECEDFF', 'M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15M12 19h.01', 'Quiz.dc.html', '8/10'],
-['PRACTICE SET', 'Arc length problems', '15 items · untimed', '#FFF4D1', 'M4 6h16M4 12h10M4 18h7', 'Quiz.dc.html', ''],
-['PROBLEM SOLVING', 'Show-your-solution: sector area', '3 problems · upload or type', '#DDF5EF', 'M4 20l4-1 11-11-3-3L5 16zM14 6l3 3', 'Quiz.dc.html', ''],
-['TIMED MOCK', 'Geometry mini mock', '25 items · 30 min', '#FFEDDF', 'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2 2M10 2h4', 'MockExam.dc.html', ''],
-['FLASHCARDS', 'Circle formulas deck', '12 cards', '#ECEDFF', 'M7 4h12v14H7zM4 7v13h12', 'Flashcards.dc.html', 'Reviewed']
-].map(([type, t, meta, bg, d, href, score]) => ({ type, t, meta, bg, d, href, score, done: !!score, cta: score ? 'Retake' : (type === 'FLASHCARDS' ? 'Study' : 'Start') })),
+['circles-quiz', '3 questions', '#ECEDFF', 'M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15M12 19h.01', '8/10'],
+['arc-length', '3 problems', '#FFF4D1', 'M4 6h16M4 12h10M4 18h7', ''],
+['sector-area', '3 problems', '#DDF5EF', 'M4 20l4-1 11-11-3-3L5 16zM14 6l3 3', ''],
+['geometry-mock', '3 questions · 6 min', '#FFEDDF', 'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2 2M10 2h4', ''],
+['circle-formulas', '5 cards', '#ECEDFF', 'M7 4h12v14H7zM4 7v13h12', 'Reviewed'],
+['geometry-reviewer', '3 topics with worked examples', '#FFF4D1', 'M5 3h14v18H5zM8 8h8M8 12h8M8 16h6', '']
+].map(([id, meta, bg, d, score]) => {
+  const { title, type } = sharedResources.get(id);
+  const action = score ? 'Retake' : type === 'Reviewer' ? 'Read' : 'Start';
+  const link = sharedResources.link(id, action);
+  return { type: type.toUpperCase(), t: title, meta, bg, d, score, done: !!score, ...link };
+}),
 next: [{ t: 'Sector area made easy', by: 'Sir Migs Math', bg: '#FFF4D1' }, { t: 'Linear equations speed drills', by: 'Sir Migs Math', bg: '#ECEDFF' }, { t: 'UPCAT test-day checklist', by: 'Bituin Review Hub', bg: '#FFEDDF' }]
 };
 }

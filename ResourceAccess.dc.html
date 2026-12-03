@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rebyu — Resource access</title>
+<script src="./support.js?v=3"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&amp;family=Inter:wght@400;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F7FB;color:#10162F;font-family:Inter,system-ui,sans-serif}
+.study-access{width:min(640px,100%);margin:0 auto;padding:clamp(24px,8vw,72px) 20px;box-sizing:border-box}
+.study-panel{display:grid;gap:16px;background:#FFF;border:1px solid #E3E7F0;border-radius:22px;padding:clamp(18px,5vw,28px)}
+.study-panel h1{font:800 clamp(26px,5vw,36px)/1.16 'Bricolage Grotesque',Inter,sans-serif;margin:0}
+.study-panel p{margin:0;line-height:1.55;color:#4A5270}
+.study-back{color:#3B3FD8;font-size:14px;font-weight:700;display:inline-block;margin-bottom:16px}
+.study-panel dd{margin:0;font-weight:700}
+</style>
+</helmet>
+<main class="study-access">
+<a href="Community.dc.html" class="study-back">‹ Back to Community</a>
+<section class="study-panel">
+<h1>Resource unavailable</h1>
+<p>Open the resource from its video or Community post.</p>
+</section>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {}
+</script>
+</body>
+</html>

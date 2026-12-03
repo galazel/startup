@@ -63,10 +63,14 @@ const roles = [['learner', 'Learner', '#FFC93C', 'M12 11a3.5 3.5 0 1 0 0-7 3.5 3
 style: 'display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 6px; border-radius: 14px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; color: #10162F; ' + (id === role ? 'background: #ECEDFF; border: 2px solid #3B3FD8;' : 'background: #FFFFFF; border: 2px solid #E3E7F0;') }));
 const dest = { learner: 'Onboarding.dc.html', educator: 'EducatorPortal.dc.html', instructor: 'InstDashboard.dc.html' };
 const isSignup = mode === 'signup';
+const tier = learnerPackages.requestedTier();
+const product = learnerPackages.requestedProduct();
+const hasPurchase = tier || product !== 'bundle';
+const learnerDestination = hasPurchase ? learnerPackages.packagesHref(tier, product) : 'Dashboard.dc.html';
 return { modes, roles, isSignup, isSignin: !isSignup, isInstructor: isSignup && role === 'instructor',
 heading: isSignup ? 'Create your account' : 'Welcome back',
 cta: isSignup ? 'Create account' : 'Sign in',
-nextHref: isSignup ? dest[role] : 'Dashboard.dc.html' };
+nextHref: isSignup && (role !== 'learner' || !hasPurchase) ? dest[role] : learnerDestination };
 }
 }
 </script>
