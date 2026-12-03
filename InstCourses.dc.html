@@ -118,6 +118,19 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 
 <section style="{{ card }} border: 2px solid #0F6B5A">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap"><div><span style="font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: #0F6B5A">ASSESSMENT BUILDER</span><h2 style="margin: 2px 0 0; font-size: 20px">{{ builderHeading }}</h2></div><div style="display: flex; gap: 8px"><button type="button" style="{{ ghost }}">Save draft</button><button type="button" onClick="{{ publish }}" style="{{ primary }}">{{ publishLabel }}</button></div></div>
+<div style="display: flex; gap: 6px; padding: 4px; background: #F5F7FB; border-radius: 14px; align-self: flex-start"><sc-for list="{{ fmts }}" as="f" hint-placeholder-count="2"><button type="button" onClick="{{ f.pick }}" aria-pressed="{{ f.pressed }}" style="{{ f.style }}">{{ f.label }}</button></sc-for></div>
+<sc-if value="{{ isGame }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 12px; background: #10162F; color: #FFFFFF; border-radius: 18px; padding: 16px 18px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap"><b style="font-size: 16px">🎮 Game type</b><span style="font-size: 12px; color: #C9CEE0">Competitive modes use only auto-marked questions, so scores appear instantly.</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px"><sc-for list="{{ games }}" as="g" hint-placeholder-count="5"><button type="button" onClick="{{ g.pick }}" aria-pressed="{{ g.pressed }}" style="{{ g.style }}"><span style="font-size: 26px">{{ g.icon }}</span><b style="font-size: 14px">{{ g.name }}</b><span style="font-size: 12px; line-height: 1.4; opacity: 0.85">{{ g.desc }}</span><span style="font-size: 11px; font-weight: 800; color: #FFC93C">{{ g.how }}</span></button></sc-for></div>
+<div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px">
+<label style="{{ lbl }} color: #FFFFFF">Time per question<select style="{{ field }}"><option>10 seconds</option><option selected>20 seconds</option><option>30 seconds</option><option>60 seconds</option></select></label>
+<label style="{{ lbl }} color: #FFFFFF">Scoring<select style="{{ field }}"><option>Accuracy + speed bonus</option><option>Accuracy only</option><option>Streak multiplier</option></select></label>
+<label style="{{ lbl }} color: #FFFFFF">{{ gameExtraLabel }}<select style="{{ field }}"><sc-for list="{{ gameExtraOpts }}" as="o" hint-placeholder-count="3"><option>{{ o }}</option></sc-for></select></label>
+<label style="{{ lbl }} color: #FFFFFF">Rewards<select style="{{ field }}"><option>Top 3 · 50 / 30 / 20 coins</option><option>Badge for the winner</option><option>Coins + badge</option><option>No rewards</option></select></label>
+</div>
+<div style="display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px"><label style="display: flex; gap: 8px; align-items: center; cursor: pointer"><input type="checkbox" checked style="width: 16px; height: 16px; accent-color: #FFC93C">Show live leaderboard</label><label style="display: flex; gap: 8px; align-items: center; cursor: pointer"><input type="checkbox" style="width: 16px; height: 16px; accent-color: #FFC93C">Nicknames instead of real names</label><label style="display: flex; gap: 8px; align-items: center; cursor: pointer"><input type="checkbox" checked style="width: 16px; height: 16px; accent-color: #FFC93C">Counts toward mastery</label></div>
+<sc-if value="{{ gameLive }}" hint-placeholder-val="{{ true }}"><div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: rgba(255,255,255,0.08); border-radius: 12px; padding: 10px 12px"><span style="font-size: 13px">Live game: you host it from a live class or here. Learners join with a 6-digit code.</span><button type="button" onClick="{{ hostGame }}" style="padding: 9px 14px; border-radius: 10px; border: 0; background: #FFC93C; color: #10162F; font: inherit; font-weight: 800; cursor: pointer">{{ hostLabel }}</button></div></sc-if>
+</div></sc-if>
 <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 10px">
 <label style="{{ lbl }}">Title<input type="text" value="{{ builderTitle }}" onChange="{{ onBuilderTitle }}" placeholder="e.g. English module exam" style="{{ field }}"></label>
 <label style="{{ lbl }}">Type<select style="{{ field }}"><option>{{ builderType }}</option><option>Lesson quiz</option><option>Module exam</option><option>Timed mock exam</option><option>Practice set</option></select></label>
@@ -131,13 +144,39 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 <label style="{{ lbl }}">Attempts<select style="{{ field }}"><option>1</option><option>2</option><option>3</option><option>Unlimited</option></select></label>
 </div>
 <span style="font-size: 12px; color: #4A5270; margin-top: -4px">The deadline shows on learners’ calendars and in your Live Classes schedule.</span>
-<div style="border: 1.5px solid #0F6B5A; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #4A5270"><span>Question 1 of {{ qCount }}</span><span>Multiple choice · 1 point</span></div>
-<b>What is the length of a 60° arc in a circle with radius 6?</b>
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px"><sc-for list="{{ choices }}" as="c" hint-placeholder-count="4"><label style="{{ c.style }}"><input type="radio" name="key" checked="{{ c.on }}" onChange="{{ c.pick }}" style="accent-color: #0F6B5A"><b>{{ c.l }}</b> {{ c.t }}<sc-if value="{{ c.on }}" hint-placeholder-val="{{ false }}"><span style="margin-left: auto; font-size: 10px; font-weight: 800; color: #0F6B5A">ANSWER KEY</span></sc-if></label></sc-for></div>
-<label style="{{ lbl }}">Rationale / explanation<textarea rows="2" style="{{ field }} height: auto; padding: 8px 10px">Arc length = θ/360 × 2πr = 60/360 × 12π = 2π.</textarea></label>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap"><b style="font-size: 16px">Questions ({{ qTotal }}) · {{ ptsTotal }} points</b><span style="font-size: 12px; color: #4A5270">{{ qMix }}</span></div>
+<div style="display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap">
+<div style="flex: 1 1 210px; max-width: 260px; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{ qList }}" as="q" hint-placeholder-count="4"><button type="button" onClick="{{ q.pick }}" style="{{ q.style }}"><b style="font-size: 13px">{{ q.n }}. {{ q.short }}</b><span style="font-size: 11px; color: #4A5270">{{ q.icon }} {{ q.label }} · {{ q.pts }} pt</span></button></sc-for>
+<button type="button" onClick="{{ openPicker }}" style="{{ dashed }}">+ Add question</button>
 </div>
-<div style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" onClick="{{ addQ }}" style="{{ dashed }}">+ Write a question</button></div>
+<div style="flex: 3 1 420px; min-width: 0; border: 1.5px solid #0F6B5A; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<sc-if value="{{ picker }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; justify-content: space-between; align-items: center"><b>Pick a question type</b><button type="button" onClick="{{ closePicker }}" style="border: 0; background: transparent; font: inherit; font-weight: 700; color: #4A5270; cursor: pointer">Cancel</button></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px"><sc-for list="{{ typeTiles }}" as="t" hint-placeholder-count="8"><button type="button" onClick="{{ t.add }}" disabled="{{ t.off }}" style="{{ t.style }}"><span style="font-size: 20px">{{ t.icon }}</span><span style="display: flex; flex-direction: column; gap: 2px; text-align: left"><b style="font-size: 14px">{{ t.label }}</b><span style="font-size: 12px; color: #4A5270">{{ t.desc }}</span></span></button></sc-for></div></div></sc-if>
+<sc-if value="{{ editing2 }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap"><span style="padding: 4px 10px; border-radius: 999px; background: #DDF5EF; color: #0F6B5A; font-size: 12px; font-weight: 800">{{ cq.icon }} Question {{ cq.n }} · {{ cq.label }}</span><div style="display: flex; gap: 8px; align-items: center"><label style="display: flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 700">Points<select style="height: 32px; border-radius: 8px; border: 1.5px solid #C4CAD9; font: inherit"><option>{{ cq.pts }}</option><option>1</option><option>2</option><option>5</option><option>10</option></select></label><button type="button" onClick="{{ delQ }}" style="border: 0; background: transparent; font: inherit; font-size: 12px; font-weight: 800; color: #B4480C; cursor: pointer">Delete</button></div></div>
+<label style="{{ lbl }}">Question<textarea rows="2" style="{{ field }} height: auto; padding: 8px 10px">{{ cq.stem }}</textarea></label>
+
+<sc-if value="{{ cq.isMcq }}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; font-weight: 700; color: #4A5270">Choices · pick the answer key</span><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px"><sc-for list="{{ cq.opts }}" as="c" hint-placeholder-count="4"><label style="{{ c.style }}"><input type="radio" name="key" checked="{{ c.on }}" onChange="{{ c.pick }}" style="accent-color: #0F6B5A"><b>{{ c.l }}</b> {{ c.t }}</label></sc-for></div></sc-if>
+
+<sc-if value="{{ cq.isMulti }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 700; color: #4A5270">Choices · tick every right one (learners see “Select {{ cq.need }}”)</span><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px"><sc-for list="{{ cq.opts }}" as="c" hint-placeholder-count="5"><label style="{{ c.style }}"><input type="checkbox" checked="{{ c.on }}" onChange="{{ c.pick }}" style="accent-color: #0F6B5A"><b>{{ c.l }}</b> {{ c.t }}</label></sc-for></div><span style="font-size: 12px; color: #4A5270">Marked right only when every correct choice is ticked and no wrong one.</span></sc-if>
+
+<sc-if value="{{ cq.isShort }}" hint-placeholder-val="{{ false }}"><label style="{{ lbl }}">Correct answer<input type="text" value="{{ cq.answer }}" style="{{ field }}"></label><span style="font-size: 12px; font-weight: 700; color: #4A5270">Also accept</span><div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><sc-for list="{{ cq.vars }}" as="v" hint-placeholder-count="2"><span style="padding: 4px 10px; border-radius: 999px; background: #F5F7FB; border: 1px solid #E3E7F0; font-size: 13px">{{ v }}</span></sc-for><button type="button" onClick="{{ addVar }}" style="padding: 4px 10px; border-radius: 999px; border: 1px dashed #0F6B5A; background: #FFFFFF; color: #0F6B5A; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer">+ Add a variation</button></div><span style="font-size: 12px; color: #4A5270">Exact match, ignoring capital letters and extra spaces.</span></sc-if>
+
+<sc-if value="{{ cq.isFill }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 700; color: #4A5270">Passage · wrap each blank in [brackets]</span><div style="background: #F5F7FB; border-radius: 12px; padding: 12px; font-size: 14px; line-height: 1.7">{{ cq.passage }}</div><span style="font-size: 12px; font-weight: 700; color: #4A5270">Word bank (answers plus distractors)</span><div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{ cq.bank }}" as="w" hint-placeholder-count="5"><span style="{{ w.style }}">{{ w.t }}</span></sc-for></div></sc-if>
+
+<sc-if value="{{ cq.isDesc }}" hint-placeholder-val="{{ false }}"><label style="{{ lbl }}">Model answer<textarea rows="3" style="{{ field }} height: auto; padding: 8px 10px">{{ cq.model }}</textarea></label><span style="font-size: 12px; font-weight: 700; color: #4A5270">Rubric · you grade it in To grade</span><sc-for list="{{ cq.rubric }}" as="r" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; gap: 10px; padding: 8px 10px; border-radius: 10px; border: 1px solid #E3E7F0; font-size: 13px"><span>{{ r.t }}</span><b>{{ r.p }} pt</b></div></sc-for></sc-if>
+
+<sc-if value="{{ cq.isProb }}" hint-placeholder-val="{{ false }}"><div style="display: grid; grid-template-columns: 2fr 1fr; gap: 10px"><label style="{{ lbl }}">Final answer<input type="text" value="{{ cq.final }}" style="{{ field }}"></label><label style="{{ lbl }}">Unit<input type="text" value="{{ cq.unit }}" style="{{ field }}"></label></div><span style="font-size: 12px; font-weight: 700; color: #4A5270">Method marks · learners answer with the equation editor</span><sc-for list="{{ cq.steps }}" as="r" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; gap: 10px; padding: 8px 10px; border-radius: 10px; border: 1px solid #E3E7F0; font-size: 13px; font-family: ui-monospace, monospace"><span>{{ r.t }}</span><b>{{ r.p }} pt</b></div></sc-for></sc-if>
+
+<sc-if value="{{ cq.isCode }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{ cq.langs }}" as="l" hint-placeholder-count="7"><button type="button" onClick="{{ l.pick }}" style="{{ l.style }}">{{ l.t }}</button></sc-for></div><label style="{{ lbl }}">{{ cq.starterLabel }}<textarea rows="4" style="{{ field }} height: auto; padding: 8px 10px; font-family: ui-monospace, monospace; font-size: 13px; background: #10162F; color: #DDF5EF">{{ cq.starter }}</textarea></label><label style="{{ lbl }}">{{ cq.expectLabel }}<textarea rows="2" style="{{ field }} height: auto; padding: 8px 10px; font-family: ui-monospace, monospace; font-size: 13px">{{ cq.expect }}</textarea></label><span style="font-size: 12px; color: #4A5270">{{ cq.codeNote }}</span></sc-if>
+
+<sc-if value="{{ cq.isDiagram }}" hint-placeholder-val="{{ false }}"><label style="{{ lbl }}">Diagram kind<select style="{{ field }}"><option>Flowchart</option><option>ERD</option><option>UML class</option><option>Use case</option><option>Concept map</option></select></label><div style="height: 130px; border-radius: 12px; border: 1.5px dashed #0F6B5A; background: repeating-linear-gradient(0deg, #F5F7FB 0 19px, #EEF0F5 19px 20px), repeating-linear-gradient(90deg, transparent 0 19px, #EEF0F5 19px 20px); display: flex; align-items: center; justify-content: center; gap: 10px"><span style="padding: 8px 12px; border-radius: 999px; background: #FFFFFF; border: 1.5px solid #10162F; font-size: 12px; font-weight: 700">Start</span><span>→</span><span style="padding: 8px 12px; background: #FFFFFF; border: 1.5px solid #10162F; font-size: 12px; font-weight: 700">Read score</span><span>→</span><span style="padding: 8px 12px; background: #FFF4D1; border: 1.5px solid #10162F; transform: rotate(0deg); font-size: 12px; font-weight: 700">score ≥ 75?</span></div><button type="button" style="{{ dashed }} align-self: flex-start">✏️ Draw the model answer</button><span style="font-size: 12px; color: #4A5270">Marked against your model: names, shapes, connections and direction.</span></sc-if>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px"><label style="{{ lbl }}">Why the answer is right<textarea rows="2" style="{{ field }} height: auto; padding: 8px 10px">{{ cq.why }}</textarea></label><label style="{{ lbl }}">Common mistake<textarea rows="2" style="{{ field }} height: auto; padding: 8px 10px">{{ cq.mistake }}</textarea></label></div>
+</sc-if>
+</div>
+</div>
 </section>
 
 <details style="background: #10162F; color: #FFFFFF; border-radius: 20px; padding: 16px 18px">
@@ -346,6 +385,78 @@ const filters = [['all', 'All'], ['quiz', 'Needs quiz'], ['draft', 'Drafts']].ma
 style: 'padding: 6px 12px; border-radius: 8px; border: 0; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; ' + (st.filter === id ? 'background: #FFFFFF; color: #0F6B5A; box-shadow: 0 1px 3px rgba(16,22,47,0.1);' : 'background: transparent; color: #4A5270;') }));
 const firstMissing = reqList.find(r => !r.ok);
 const ed = st.editing || (firstMissing ? { title: firstMissing.t + (firstMissing.kind === 'lesson quiz' ? ' · quiz' : ''), type: firstMissing.kind === 'lesson quiz' ? 'Lesson quiz' : firstMissing.kind === 'module exam' ? 'Module exam' : 'Major category exam', key: firstMissing.key } : { title: 'Practice set', type: 'Practice set', key: null });
+
+// ---- Builder: format, games, question types ----
+const QT = [
+['mcq', '🔘', 'Multiple choice', 'Four options, one right answer. Marked automatically.', true],
+['multi', '☑️', 'Multiple answer', 'Several right options. Marked when every right one is ticked.', true],
+['short', '✏️', 'Short answer', 'One exact term or value, with accepted variations.', true],
+['fill', '🧩', 'Fill in the blanks', 'A passage with blanks, answered from a word bank.', true],
+['desc', '📝', 'Descriptive', 'Explain or justify in writing. You grade it with a rubric.', false],
+['prob', '🧮', 'Problem solving', 'Work out a value and show steps. Method marks.', false],
+['code', '💻', 'Programming', 'Learners write code; it runs and the output is checked.', false],
+['diagram', '🔷', 'Diagram', 'Learners build a flowchart, ERD or UML, marked against your model.', false]];
+const QTM = Object.fromEntries(QT.map(x => [x[0], x]));
+const SAMPLE = {
+mcq: { stem: 'Which level of Bloom’s taxonomy does “design a lesson plan” target?', pts: 1, opts: ['Remembering', 'Applying', 'Evaluating', 'Creating'], why: 'Designing something new is Creating, the highest level.', mistake: 'Picking Applying: using a plan is applying, making one is creating.' },
+multi: { stem: 'Which are examples of formative assessment? Select 2.', pts: 2, opts: ['Exit ticket', 'Final exam', 'Think-pair-share check', 'Board exam', 'Quarterly test'], why: 'Exit tickets and quick checks guide teaching while learning is still happening.', mistake: 'Ticking the quarterly test: it measures learning at the end, so it is summative.' },
+short: { stem: 'What do you call a test that compares a learner to a fixed standard?', pts: 1, answer: 'Criterion-referenced test', vars: ['criterion referenced', 'CRT'], why: 'It measures mastery of set criteria, not rank in the class.', mistake: 'Writing norm-referenced, which compares learners to each other.' },
+fill: { stem: 'Complete the passage about validity.', pts: 3, passage: 'A test is [valid] when it measures what it claims to measure. A table of [specifications] spreads items across the [objectives] taught.', bank: [['valid', 1], ['specifications', 1], ['objectives', 1], ['reliable', 0], ['norms', 0]], why: 'Validity is about measuring the right thing; the TOS links items to objectives.', mistake: 'Using “reliable”: reliability is consistency, not accuracy of what is measured.' },
+desc: { stem: 'Explain why a table of specifications improves the validity of a teacher-made test.', pts: 5, model: 'It distributes items by the time spent on each objective and by cognitive level, so the test samples the whole content fairly and does not over-test one topic.', rubric: [['States the main idea correctly', 2], ['Explains why with a reason', 2], ['Uses correct terms', 1]], why: 'Content validity depends on fair sampling of what was taught.', mistake: 'Only defining a TOS without saying how it improves validity.' },
+prob: { stem: 'Find the length of a 60° arc in a circle with radius 6.', pts: 4, final: '2π', unit: 'units', steps: [['s = (θ / 360) × 2πr', 1], ['s = (60 / 360) × 2π(6)', 2], ['s = 2π', 1]], why: 'A 60° arc is one sixth of the circumference, 12π.', mistake: 'Multiplying 60 × 6 and forgetting the 2π.' },
+code: { stem: 'Print the average of the scores 80, 92 and 75, rounded to 2 decimal places.', pts: 5, why: 'Sum is 247; 247 / 3 = 82.333…, which rounds to 82.33.', mistake: 'Integer division, which prints 82.' },
+diagram: { stem: 'Draw a flowchart that reads a score and prints “Passed” if it is 75 or higher, otherwise “Failed”.', pts: 5, why: 'One decision with two labelled branches that both end.', mistake: 'A decision with only one outgoing arrow.' } };
+const CODE = { Python: ['scores = [80, 92, 75]\n# print the average, 2 decimal places', '82.33'], JavaScript: ['const scores = [80, 92, 75];\n// print the average, 2 decimal places', '82.33'], Java: ['public class Main {\n  public static void main(String[] a) {\n    int[] s = {80, 92, 75};\n  }\n}', '82.33'], 'C#': ['int[] s = { 80, 92, 75 };\n// print the average', '82.33'], C: ['#include <stdio.h>\nint main() { int s[] = {80, 92, 75}; }', '82.33'], 'C++': ['#include <iostream>\nint main() { int s[] = {80, 92, 75}; }', '82.33'], SQL: ['CREATE TABLE scores (learner TEXT, score INT);\n-- rows: Ana 80, Ben 92, Cy 75', 'SELECT ROUND(AVG(score), 2) FROM scores;'] };
+const isGame = st.fmt === 'game';
+const GAMES = [
+['race', '🏁', 'Live Race', 'Everyone answers the same question at once. Fast and right climbs the board.', 'Live · hosted'],
+['survival', '🛡️', 'Survival', 'One wrong answer and you are out. Last learner standing wins.', 'Live · hosted'],
+['teams', '⚔️', 'Team Battle', 'The section splits into teams. Every right answer scores for your team.', 'Live · hosted'],
+['streak', '🔥', 'Streak Climb', 'Self-paced. Answer streaks multiply points. Weekly leaderboard.', 'Self-paced · until deadline'],
+['boss', '🐉', 'Boss Raid', 'The whole class works together to drain a boss’s HP before time runs out.', 'Live · co-op']];
+const gm = st.game || 'race';
+const EXTRA = { race: ['Leaderboard', ['Top 10', 'Top 5', 'Everyone']], survival: ['Lives', ['1 life', '2 lives', '3 lives']], teams: ['Teams', ['2 teams', '3 teams', '4 teams', 'By section']], streak: ['Leaderboard resets', ['Weekly', 'Daily', 'Never']], boss: ['Boss HP', ['500 HP', '1,000 HP', '2,000 HP']] }[gm];
+const qs = st.qs || ['mcq', 'multi', 'short', 'desc'];
+const qsel = Math.min(st.qsel || 0, qs.length - 1);
+const qType = qs[qsel], smp = SAMPLE[qType] || SAMPLE.mcq, meta = QTM[qType] || QTM.mcq;
+const keySel = (st.keys || {})[qsel] || { mcq: { 3: true }, multi: { 0: true, 2: true } }[qType] || {};
+const optStyle = on => 'display: flex; gap: 8px; align-items: center; padding: 9px 11px; border-radius: 10px; cursor: pointer; font-size: 14px; ' + (on ? 'background: #DDF5EF; border: 1.5px solid #0F6B5A;' : 'background: #FFFFFF; border: 1.5px solid #E3E7F0;');
+const lang = (st.langs || {})[qsel] || 'Python';
+const setKey = (k, single) => this.setState({ keys: { ...(this.state.keys || {}), [qsel]: single ? { [k]: true } : { ...keySel, [k]: !keySel[k] } } });
+const pts = qs.reduce((a, t) => a + (SAMPLE[t] ? SAMPLE[t].pts : 1), 0);
+const qCounts = {}; qs.forEach(t => { qCounts[t] = (qCounts[t] || 0) + 1; });
+const qb = {
+isGame, gameLive: isGame && gm !== 'streak', hostLabel: st.hosted ? 'Code 482 913 · waiting for players' : '▶ Host now',
+hostGame: () => this.setState({ hosted: true }),
+fmts: [['standard', '📋 Standard assessment'], ['game', '🎮 Game']].map(([id, label]) => { const on = (st.fmt || 'standard') === id; return { label, pressed: on ? 'true' : 'false',
+pick: () => this.setState({ fmt: id, qs: id === 'game' ? qs.filter(t => QTM[t][4]) : qs, qsel: 0, picker: false }),
+style: 'padding: 9px 16px; border-radius: 10px; border: 0; font: inherit; font-weight: 800; cursor: pointer; ' + (on ? 'background: #0F6B5A; color: #FFFFFF;' : 'background: transparent; color: #4A5270;') }; }),
+games: GAMES.map(([id, icon, name, desc, how]) => { const on = gm === id; return { icon, name, desc, how, pressed: on ? 'true' : 'false', pick: () => this.setState({ game: id, hosted: false }),
+style: 'display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px; border-radius: 14px; font: inherit; color: #FFFFFF; cursor: pointer; text-align: left; ' + (on ? 'background: rgba(255,201,60,0.18); border: 2px solid #FFC93C;' : 'background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.18);') }; }),
+gameExtraLabel: EXTRA[0], gameExtraOpts: EXTRA[1],
+qTotal: qs.length, ptsTotal: pts, qMix: Object.keys(qCounts).map(t => qCounts[t] + ' ' + QTM[t][2].toLowerCase()).join(' · '),
+qList: qs.map((t, i) => { const on = i === qsel; const sm = SAMPLE[t]; return { n: i + 1, icon: QTM[t][1], label: QTM[t][2], pts: sm.pts, short: sm.stem.length > 34 ? sm.stem.slice(0, 34) + '…' : sm.stem,
+pick: () => this.setState({ qsel: i, picker: false }),
+style: 'display: flex; flex-direction: column; gap: 2px; padding: 9px 11px; border-radius: 12px; font: inherit; color: #10162F; cursor: pointer; text-align: left; ' + (on && !st.picker ? 'background: #F2FBF8; border: 2px solid #0F6B5A;' : 'background: #FFFFFF; border: 1px solid #E3E7F0;') }; }),
+picker: !!st.picker, editing2: !st.picker && qs.length > 0, openPicker: () => this.setState({ picker: true }), closePicker: () => this.setState({ picker: false }),
+typeTiles: QT.map(([id, icon, label, desc, auto]) => { const off = isGame && !auto; return { icon, label, desc: off ? 'Not in games: needs grading or takes too long' : desc, off,
+add: () => { if (!off) this.setState({ qs: [...qs, id], qsel: qs.length, picker: false }); },
+style: 'display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; font: inherit; color: #10162F; ' + (off ? 'background: #F5F7FB; border: 1px solid #E3E7F0; opacity: 0.5;' : 'background: #FFFFFF; border: 1px solid #C4CAD9; cursor: pointer;') }; }),
+delQ: () => { const n = qs.filter((_, i) => i !== qsel); this.setState({ qs: n, qsel: Math.max(0, qsel - 1), picker: n.length === 0 }); },
+addVar: () => this.setState({ vars: { ...(this.state.vars || {}), [qsel]: [...((this.state.vars || {})[qsel] || []), 'new variation'] } }),
+cq: { n: qsel + 1, icon: meta[1], label: meta[2], pts: smp.pts, stem: qType === 'code' && lang === 'SQL' ? 'Write a query that returns the average score, rounded to 2 decimal places.' : smp.stem, why: qType === 'code' && lang === 'SQL' ? 'AVG over the three rows is 82.333…; ROUND(…, 2) gives 82.33.' : smp.why, mistake: qType === 'code' && lang === 'SQL' ? 'Forgetting ROUND, or using SUM instead of AVG.' : smp.mistake,
+isMcq: qType === 'mcq', isMulti: qType === 'multi', isShort: qType === 'short', isFill: qType === 'fill', isDesc: qType === 'desc', isProb: qType === 'prob', isCode: qType === 'code', isDiagram: qType === 'diagram',
+need: Object.values(keySel).filter(Boolean).length || 2,
+opts: (smp.opts || []).map((t, k) => ({ t, l: 'ABCDE'[k], on: !!keySel[k], style: optStyle(!!keySel[k]), pick: () => setKey(k, qType === 'mcq') })),
+answer: smp.answer || '', vars: (smp.vars || []).concat((st.vars || {})[qsel] || []),
+passage: smp.passage || '', bank: (smp.bank || []).map(([t, ok]) => ({ t, style: 'padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; ' + (ok ? 'background: #DDF5EF; color: #0F6B5A; border: 1px solid #7FD8C4;' : 'background: #F5F7FB; color: #4A5270; border: 1px dashed #C4CAD9;') })),
+model: smp.model || '', rubric: (smp.rubric || []).map(([t, p]) => ({ t, p })),
+final: smp.final || '', unit: smp.unit || '', steps: (smp.steps || []).map(([t, p]) => ({ t, p })),
+langs: Object.keys(CODE).map(t => ({ t, pick: () => this.setState({ langs: { ...(this.state.langs || {}), [qsel]: t } }),
+style: 'padding: 5px 11px; border-radius: 999px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; ' + (lang === t ? 'background: #10162F; color: #FFFFFF; border: 1px solid #10162F;' : 'background: #FFFFFF; color: #10162F; border: 1px solid #E3E7F0;') })),
+starterLabel: lang === 'SQL' ? 'Tables (shown to learners)' : 'Starter code', expectLabel: lang === 'SQL' ? 'Correct statement' : 'Expected output',
+starter: CODE[lang][0], expect: CODE[lang][1],
+codeNote: lang === 'SQL' ? 'SQL never runs: the learner’s statement is compared to yours, then checked for equivalence.' : 'Runs once with no input; the output must match exactly.' } };
 const choices = ['π', '2π', '6π', '12π'].map((t, i) => { const on = i === st.ans; return { t, l: 'ABCD'[i], on, pick: () => this.setState({ ans: i }),
 style: 'display: flex; gap: 8px; align-items: center; padding: 9px 11px; border-radius: 10px; cursor: pointer; font-size: 14px; ' + (on ? 'background: #DDF5EF; border: 1.5px solid #0F6B5A;' : 'background: #FFFFFF; border: 1.5px solid #E3E7F0;') }; });
 
@@ -431,13 +542,13 @@ isCurr: st.tab === 'curr', isAsmt: st.tab === 'asmt', isResults: st.tab === 'res
 allowed: ['View', 'Add lessons', 'Edit lessons', 'Build assessments', 'See students'], lockedLine: 'Your lessons and assessments go to the center admin for review before learners see them',
 scopeNote: cur.scopeIdx === null ? 'You can work on the whole program.' : 'You can edit ' + TREE[cur.scopeIdx].title + '. Other major categories are view only.',
 q: st.q, onQ: e => this.setState({ q: e.target.value }),
-builderTitle: ed.title, builderHeading: (ed.title || '').trim() || 'New assessment', builderType: ed.type, choices, qCount: st.qn, addQ: () => this.setState({ qn: this.state.qn + 1 }),
+...qb, builderTitle: ed.title, builderHeading: (ed.title || '').trim() || 'New assessment', builderType: ed.type, choices, qCount: st.qn, addQ: () => this.setState({ qn: this.state.qn + 1 }),
 publish: () => { const t = (ed.title || '').trim() || 'New assessment'; this.setState({ built: ed.key ? { ...this.state.built, [ed.key]: true } : this.state.built, editing: null, tab: 'curr', justPublished: t }); },
 createAsmt: () => this.setState({ tab: 'asmt', editing: { title: '', type: 'Lesson quiz', key: null }, justPublished: '' }),
 onBuilderTitle: e => this.setState({ editing: { ...ed, title: e.target.value } }),
 publishLabel: 'Submit for review', justPublished: st.justPublished || '',
 items: st.items, onItems: e => this.setState({ items: e.target.value }), aiCost: Number(st.items) * 4,
-genAi: () => this.setState({ qn: this.state.qn + Number(this.state.items), aiDone: true }), aiNote: st.aiDone ? '✓ Added AI drafts to the builder. Each is labeled AI-generated; review every item before you submit.' : 'Drafts are labeled AI-generated; review every item before you submit.', cost: { '10': 15, '25': 30, '50': 60 }[st.items],
+genAi: () => this.setState({ qs: [...(this.state.qs || ['mcq', 'multi', 'short', 'desc']), 'mcq', 'mcq', 'multi', 'short'], aiDone: true, picker: false }), aiNote: st.aiDone ? '✓ Added AI drafts to the builder. Each is labeled AI-generated; review every item before you submit.' : 'Drafts are labeled AI-generated; review every item before you submit.', cost: { '10': 15, '25': 30, '50': 60 }[st.items],
 kpis: [{ l: 'Class average', v: '68%' }, { l: 'Passing rate', v: '74%' }, { l: 'Submitted', v: '164 / 212' }, { l: 'Median time', v: '48 min' }],
 dist: [['0–20', 4], ['20–40', 11], ['40–60', 21], ['60–80', 78], ['80–100', 50]].map(([r, n]) => ({ r: r + '%', n, h: Math.round(n / 78 * 100), c: ['0–20', '20–40', '40–60'].includes(r) ? '#FFB48A' : '#0F6B5A' })),
 missed: [['Q14 · Sector area of a 120° sector', 58], ['Q22 · Inscribed angle theorem', 47], ['Q31 · Solving systems by elimination', 39]].map(([q, p]) => ({ q, p })),
