@@ -159,10 +159,16 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 <label style="{{ lbl }}">Attempts<select style="{{ field }}"><option>1</option><option>2</option><option>3</option><option>Unlimited</option></select></label>
 </div>
 <span style="font-size: 12px; color: #4A5270; margin-top: -4px">The deadline shows on learners’ calendars and in your Live Classes schedule.</span>
+<div style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; align-items: start; background: #F5F7FB; border-radius: 14px; padding: 12px 14px">
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 700">Checking</span>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{ chkModes }}" as="m" hint-placeholder-count="3"><button type="button" onClick="{{ m.pick }}" disabled="{{ m.off }}" aria-pressed="{{ m.pressed }}" style="{{ m.style }}">{{ m.label }}</button></sc-for></div>
+<span style="font-size: 12px; color: #4A5270">{{ chkNote }}</span></div>
+<label style="{{ lbl }}">Show correct answers to learners<select style="{{ field }}"><option>Right after they submit</option><option selected>After the deadline</option><option>After I finish grading</option><option>Never</option></select></label>
+</div>
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap"><b style="font-size: 16px">Questions ({{ qTotal }}) · {{ ptsTotal }} points</b><span style="font-size: 12px; color: #4A5270">{{ qMix }}</span></div>
 <div style="display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap">
 <div style="flex: 1 1 210px; max-width: 260px; display: flex; flex-direction: column; gap: 6px">
-<sc-for list="{{ qList }}" as="q" hint-placeholder-count="4"><button type="button" onClick="{{ q.pick }}" style="{{ q.style }}"><b style="font-size: 13px">{{ q.n }}. {{ q.short }}</b><span style="font-size: 11px; color: #4A5270">{{ q.icon }} {{ q.label }} · {{ q.pts }} pt</span></button></sc-for>
+<sc-for list="{{ qList }}" as="q" hint-placeholder-count="4"><button type="button" onClick="{{ q.pick }}" style="{{ q.style }}"><b style="font-size: 13px">{{ q.n }}. {{ q.short }}</b><span style="font-size: 11px; color: #4A5270">{{ q.icon }} {{ q.label }} · {{ q.pts }} pt</span><span style="{{ q.chkStyle }}">{{ q.chk }}</span></button></sc-for>
 <button type="button" onClick="{{ openPicker }}" style="{{ dashed }}">+ Add question</button>
 </div>
 <div style="flex: 3 1 420px; min-width: 0; border: 1.5px solid #0F6B5A; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
@@ -170,6 +176,7 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px"><sc-for list="{{ typeTiles }}" as="t" hint-placeholder-count="8"><button type="button" onClick="{{ t.add }}" disabled="{{ t.off }}" style="{{ t.style }}"><span style="font-size: 20px">{{ t.icon }}</span><span style="display: flex; flex-direction: column; gap: 2px; text-align: left"><b style="font-size: 14px">{{ t.label }}</b><span style="font-size: 12px; color: #4A5270">{{ t.desc }}</span></span></button></sc-for></div></div></sc-if>
 <sc-if value="{{ editing2 }}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap"><span style="padding: 4px 10px; border-radius: 999px; background: #DDF5EF; color: #0F6B5A; font-size: 12px; font-weight: 800">{{ cq.icon }} Question {{ cq.n }} · {{ cq.label }}</span><div style="display: flex; gap: 8px; align-items: center"><label style="display: flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 700">Points<select style="height: 32px; border-radius: 8px; border: 1.5px solid #C4CAD9; font: inherit"><option>{{ cq.pts }}</option><option>1</option><option>2</option><option>5</option><option>10</option></select></label><button type="button" onClick="{{ delQ }}" style="border: 0; background: transparent; font: inherit; font-size: 12px; font-weight: 800; color: #B4480C; cursor: pointer">Delete</button></div></div>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 8px 10px; border-radius: 12px; background: #F5F7FB"><span style="font-size: 12px; font-weight: 800; color: #4A5270">Check this question</span><div style="display: flex; gap: 4px; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 10px; padding: 3px"><sc-for list="{{ cq.chkOpts }}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{ o.pick }}" disabled="{{ o.off }}" aria-pressed="{{ o.pressed }}" style="{{ o.style }}">{{ o.label }}</button></sc-for></div><span style="font-size: 12px; color: #4A5270; flex: 1; min-width: 200px">{{ cq.chkNote }}</span></div>
 <label style="{{ lbl }}">Question<textarea rows="2" style="{{ field }} height: auto; padding: 8px 10px">{{ cq.stem }}</textarea></label>
 
 <sc-if value="{{ cq.isMcq }}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; font-weight: 700; color: #4A5270">Choices · pick the answer key</span><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px"><sc-for list="{{ cq.opts }}" as="c" hint-placeholder-count="4"><label style="{{ c.style }}"><input type="radio" name="key" checked="{{ c.on }}" onChange="{{ c.pick }}" style="accent-color: #0F6B5A"><b>{{ c.l }}</b> {{ c.t }}</label></sc-for></div></sc-if>
@@ -473,8 +480,26 @@ const lang = (st.langs || {})[qsel] || 'Python';
 const setKey = (k, single) => this.setState({ keys: { ...(this.state.keys || {}), [qsel]: single ? { [k]: true } : { ...keySel, [k]: !keySel[k] } } });
 const pts = qs.reduce((a, t) => a + (SAMPLE[t] ? SAMPLE[t].pts : 1), 0);
 const qCounts = {}; qs.forEach(t => { qCounts[t] = (qCounts[t] || 0) + 1; });
+
+const AUTO_HOW = { mcq: 'Marked right away with the answer key you pick below.', multi: 'Marked right away: every right choice ticked and no wrong one.', short: 'Marked right away against the answer and the variations you accept.', fill: 'Marked right away, blank by blank, against the passage answers.', desc: 'AI marks it on meaning against your model answer and rubric. You can still override it.', prob: 'Marked right away on the final answer, with method marks from the steps.', code: 'The code runs and its output is compared to your expected output.', diagram: 'Marked against your model: names, shapes, connections and direction.' };
+const DEF_MANUAL = { desc: true };
+const chkOf = (t, i) => isGame ? 'auto' : ((st.chk || {})[i] || (DEF_MANUAL[t] ? 'manual' : 'auto'));
+const chkList = qs.map((t, i) => chkOf(t, i));
+const nManual = chkList.filter(x => x === 'manual').length;
+const mode = isGame ? 'auto' : nManual === 0 ? 'auto' : nManual === qs.length ? 'manual' : 'mixed';
+const setAll = v => this.setState({ chk: Object.fromEntries(qs.map((_, i) => [i, v])) });
+const segStyle = on => 'padding: 7px 12px; border-radius: 8px; border: 0; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; ' + (on ? 'background: #0F6B5A; color: #FFFFFF;' : 'background: transparent; color: #4A5270;');
+const curChk = chkOf(qType, qsel);
+const chkVals = {
+chkModes: [['auto', '⚙️ Automatic'], ['manual', '✋ Manual'], ['mixed', '🔀 Per question']].map(([id, label]) => { const on = mode === id; const off = isGame && id !== 'auto'; return { label, pressed: on ? 'true' : 'false', off,
+pick: () => { if (off) return; if (id === 'mixed') this.setState({ chk: Object.fromEntries(qs.map((t, i) => [i, DEF_MANUAL[t] ? 'manual' : 'auto'])) }); else setAll(id); },
+style: 'padding: 8px 12px; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; ' + (on ? 'background: #0F6B5A; color: #FFFFFF; border: 1px solid #0F6B5A;' : 'background: #FFFFFF; color: #10162F; border: 1px solid #E3E7F0;') + (off ? ' opacity: 0.45; cursor: default;' : '') }; }),
+chkNote: isGame ? 'Games are always checked automatically, so the leaderboard updates live.' : mode === 'auto' ? 'Every question is marked with the correct answer you provide. Learners get their score right away.' : mode === 'manual' ? 'Every answer goes to your To grade inbox. Your correct answers are shown to you as a guide.' : nManual + ' of ' + qs.length + ' questions go to your To grade inbox; the rest are marked automatically.',
+cqChk: { chkOpts: [['auto', '⚙️ Automatic'], ['manual', '✋ Manual']].map(([id, label]) => { const off = isGame && id === 'manual'; return { label, off, pressed: curChk === id ? 'true' : 'false',
+pick: () => { if (!off) this.setState({ chk: { ...Object.fromEntries(qs.map((t, i) => [i, chkOf(t, i)])), [qsel]: id } }); }, style: segStyle(curChk === id) + (off ? ' opacity: 0.45; cursor: default;' : '') }; }),
+chkNote: curChk === 'auto' ? AUTO_HOW[qType] : 'You grade it in To grade. The correct answer below is your guide, not shown to the learner until you release it.' } };
 const qb = {
-...ruleVals, isGame, gameLive: isGame && gm !== 'streak', hostLabel: st.hosted ? 'Code 482 913 · waiting for players' : '▶ Host now',
+...ruleVals, ...chkVals, isGame, gameLive: isGame && gm !== 'streak', hostLabel: st.hosted ? 'Code 482 913 · waiting for players' : '▶ Host now',
 hostGame: () => this.setState({ hosted: true }),
 fmts: [['standard', '📋 Standard assessment'], ['game', '🎮 Game']].map(([id, label]) => { const on = (st.fmt || 'standard') === id; return { label, pressed: on ? 'true' : 'false',
 pick: () => this.setState({ fmt: id, qs: id === 'game' ? qs.filter(t => QTM[t][4]) : qs, qsel: 0, picker: false }),
@@ -483,16 +508,16 @@ games: GAMES.map(([id, icon, name, desc, how]) => { const on = gm === id; return
 style: 'display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px; border-radius: 14px; font: inherit; color: #FFFFFF; cursor: pointer; text-align: left; ' + (on ? 'background: rgba(255,201,60,0.18); border: 2px solid #FFC93C;' : 'background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.18);') }; }),
 gameExtraLabel: EXTRA[0], gameExtraOpts: EXTRA[1],
 qTotal: qs.length, ptsTotal: pts, qMix: Object.keys(qCounts).map(t => qCounts[t] + ' ' + QTM[t][2].toLowerCase()).join(' · '),
-qList: qs.map((t, i) => { const on = i === qsel; const sm = SAMPLE[t]; return { n: i + 1, icon: QTM[t][1], label: QTM[t][2], pts: sm.pts, short: sm.stem.length > 34 ? sm.stem.slice(0, 34) + '…' : sm.stem,
+qList: qs.map((t, i) => { const on = i === qsel; const sm = SAMPLE[t]; const ck = chkOf(t, i); return { n: i + 1, icon: QTM[t][1], label: QTM[t][2], pts: sm.pts, chk: ck === 'auto' ? '⚙️ Auto' : '✋ Manual', chkStyle: 'align-self: flex-start; margin-top: 2px; font-size: 10px; font-weight: 800; padding: 1px 7px; border-radius: 999px; ' + (ck === 'auto' ? 'background: #DDF5EF; color: #0F6B5A;' : 'background: #FFF4D1; color: #6B4A00;'), short: sm.stem.length > 34 ? sm.stem.slice(0, 34) + '…' : sm.stem,
 pick: () => this.setState({ qsel: i, picker: false }),
 style: 'display: flex; flex-direction: column; gap: 2px; padding: 9px 11px; border-radius: 12px; font: inherit; color: #10162F; cursor: pointer; text-align: left; ' + (on && !st.picker ? 'background: #F2FBF8; border: 2px solid #0F6B5A;' : 'background: #FFFFFF; border: 1px solid #E3E7F0;') }; }),
 picker: !!st.picker, editing2: !st.picker && qs.length > 0, openPicker: () => this.setState({ picker: true }), closePicker: () => this.setState({ picker: false }),
 typeTiles: QT.map(([id, icon, label, desc, auto]) => { const off = isGame && !auto; return { icon, label, desc: off ? 'Not in games: needs grading or takes too long' : desc, off,
 add: () => { if (!off) this.setState({ qs: [...qs, id], qsel: qs.length, picker: false }); },
 style: 'display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; font: inherit; color: #10162F; ' + (off ? 'background: #F5F7FB; border: 1px solid #E3E7F0; opacity: 0.5;' : 'background: #FFFFFF; border: 1px solid #C4CAD9; cursor: pointer;') }; }),
-delQ: () => { const n = qs.filter((_, i) => i !== qsel); this.setState({ qs: n, qsel: Math.max(0, qsel - 1), picker: n.length === 0 }); },
+delQ: () => { const keep = qs.map((t, i) => i).filter(i => i !== qsel); this.setState({ qs: keep.map(i => qs[i]), chk: Object.fromEntries(keep.map((i, j) => [j, chkOf(qs[i], i)])), qsel: Math.max(0, qsel - 1), picker: keep.length === 0 }); },
 addVar: () => this.setState({ vars: { ...(this.state.vars || {}), [qsel]: [...((this.state.vars || {})[qsel] || []), 'new variation'] } }),
-cq: { n: qsel + 1, icon: meta[1], label: meta[2], pts: smp.pts, stem: qType === 'code' && lang === 'SQL' ? 'Write a query that returns the average score, rounded to 2 decimal places.' : smp.stem, why: qType === 'code' && lang === 'SQL' ? 'AVG over the three rows is 82.333…; ROUND(…, 2) gives 82.33.' : smp.why, mistake: qType === 'code' && lang === 'SQL' ? 'Forgetting ROUND, or using SUM instead of AVG.' : smp.mistake,
+cq: { ...chkVals.cqChk, n: qsel + 1, icon: meta[1], label: meta[2], pts: smp.pts, stem: qType === 'code' && lang === 'SQL' ? 'Write a query that returns the average score, rounded to 2 decimal places.' : smp.stem, why: qType === 'code' && lang === 'SQL' ? 'AVG over the three rows is 82.333…; ROUND(…, 2) gives 82.33.' : smp.why, mistake: qType === 'code' && lang === 'SQL' ? 'Forgetting ROUND, or using SUM instead of AVG.' : smp.mistake,
 isMcq: qType === 'mcq', isMulti: qType === 'multi', isShort: qType === 'short', isFill: qType === 'fill', isDesc: qType === 'desc', isProb: qType === 'prob', isCode: qType === 'code', isDiagram: qType === 'diagram',
 need: Object.values(keySel).filter(Boolean).length || 2,
 opts: (smp.opts || []).map((t, k) => ({ t, l: 'ABCDE'[k], on: !!keySel[k], style: optStyle(!!keySel[k]), pick: () => setKey(k, qType === 'mcq') })),
