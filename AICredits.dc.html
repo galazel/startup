@@ -22,44 +22,33 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 
 <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div role="status" style="background: #DDF5EF; color: #0B3B32; border-radius: 12px; padding: 10px 14px; font-size: 14px">✓ {{ toast }}</div></sc-if>
 
-<div style="display: flex; gap: 22px; align-items: flex-start; flex-wrap: wrap">
-
-<!-- Tools, grouped -->
-<div style="flex: 3 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
-<sc-for list="{{ groups }}" as="g" hint-placeholder-count="3"><section style="display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">{{ g.title }}</h2><span style="font-size: 14px; color: #4A5270">{{ g.sub }}</span></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px">
-<sc-for list="{{ g.tools }}" as="t" hint-placeholder-count="3"><article style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; gap: 12px; align-items: flex-start"><span style="flex: none; width: 46px; height: 46px; border-radius: 14px; background: {{ t.bg }}; display: flex; align-items: center; justify-content: center; font-size: 22px">{{ t.icon }}</span><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><b style="font-size: 17px; line-height: 1.2">{{ t.name }}</b><span style="align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: #F5F7FB; border: 1px solid #E3E7F0; font-size: 12px; font-weight: 700">{{ t.rate }}</span></div></div>
-<p style="margin: 0; font-size: 14px; color: #4A5270; line-height: 1.5; flex: 1">{{ t.desc }}</p>
-<div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #4A5270; border-top: 1px solid #EEF0F5; padding-top: 10px"><span>e.g. {{ t.example }}</span></div>
-<div style="display: flex; gap: 8px; align-items: center"><button type="button" onClick="{{ t.details }}" style="flex: 1; padding: 11px; border-radius: 12px; border: 0; background: #10162F; color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer">Details &amp; cost</button><a href="{{ t.href }}" style="padding: 11px 12px; border-radius: 12px; font-weight: 800; text-decoration: none; color: #3B3FD8">Open →</a></div>
-</article></sc-for>
-</div>
-</section></sc-for>
-</div>
-
-<!-- Credits panel -->
-<aside id="buy" style="flex: 1 1 300px; max-width: 380px; min-width: 280px; position: sticky; top: 20px; display: flex; flex-direction: column; gap: 14px">
-<div style="background: #10162F; color: #FFFFFF; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+<!-- Credits band -->
+<section style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+<div style="flex: 1 1 280px; background: #10162F; color: #FFFFFF; border-radius: 22px; padding: 20px 22px; display: flex; flex-direction: column; gap: 8px; justify-content: center">
 <span style="font-size: 13px; color: #C9CEE0; font-weight: 600">Center balance</span>
-<span style="display: flex; align-items: baseline; gap: 8px"><b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1">{{ balanceLabel }}</b><span style="color: #C9CEE0">credits</span></span>
+<span style="display: flex; align-items: baseline; gap: 8px"><b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 46px; line-height: 1">{{ balanceLabel }}</b><span style="color: #C9CEE0">credits</span></span>
 <span style="font-size: 13px; color: #FFE08A">≈ 10 imported papers, or 7 new lessons with their questions</span>
 <label style="display: flex; gap: 10px; align-items: center; margin-top: 4px; font-size: 13px; cursor: pointer"><input type="checkbox" checked="{{ reload }}" onChange="{{ toggleReload }}" style="width: 18px; height: 18px; accent-color: #FFC93C">Auto-reload when below 10%</label>
 </div>
-<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
-<b style="font-size: 16px">Buy credits</b>
-<sc-for list="{{ packs }}" as="p" hint-placeholder-count="3"><button type="button" onClick="{{ p.pick }}" aria-pressed="{{ p.pressed }}" style="{{ p.style }}"><span style="display: flex; flex-direction: column; align-items: flex-start; gap: 2px"><b style="font-size: 15px">{{ p.name }} · {{ p.credits }}</b><span style="font-size: 12px; color: #4A5270">{{ p.per }} · {{ p.fits }}</span></span><b style="font-size: 17px">{{ p.price }}</b></button></sc-for>
-<button type="button" onClick="{{ payCheckout }}" style="padding: 13px; border-radius: 12px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer">Pay {{ selPrice }} via checkout</button>
-<button type="button" onClick="{{ payWallet }}" style="padding: 11px; border-radius: 12px; border: 1px solid #C4CAD9; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Use wallet earnings instead</button>
-<span style="font-size: 12px; color: #5A6280; text-align: center">GCash · Maya · QR Ph · Card. Credits never expire.</span>
+<div style="flex: 3 1 560px; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap"><b style="font-size: 17px">Buy credits</b><span style="font-size: 12px; color: #5A6280">GCash · Maya · QR Ph · Card · or wallet earnings. Credits never expire.</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px"><sc-for list="{{ packs }}" as="p" hint-placeholder-count="3"><button type="button" onClick="{{ p.pick }}" aria-pressed="{{ p.pressed }}" style="{{ p.style }}"><span style="font-size: 13px; font-weight: 700; color: #4A5270">{{ p.name }}</span><b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px">{{ p.credits }}</b><span style="font-size: 12px; color: #4A5270">{{ p.per }} · {{ p.fits }}</span><b style="font-size: 18px; margin-top: 4px">{{ p.price }}</b></button></sc-for></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end"><button type="button" onClick="{{ payWallet }}" style="padding: 12px 16px; border-radius: 12px; border: 1px solid #C4CAD9; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Use wallet earnings</button><button type="button" onClick="{{ payCheckout }}" style="padding: 12px 20px; border-radius: 12px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer">Pay {{ selPrice }} via checkout</button></div>
 </div>
-<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 4px">
-<div style="display: flex; justify-content: space-between; align-items: center"><b style="font-size: 16px">Recent use</b><a href="#usage" style="font-size: 13px; font-weight: 700; color: #3B3FD8">See all</a></div>
-<sc-for list="{{ recent }}" as="r" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-top: 1px solid #EEF0F5; font-size: 13px"><span><b>{{ r.tool }}</b><br><span style="color: #4A5270">{{ r.d }} · {{ r.who }}</span></span><b style="color: #B4480C">−{{ r.n }}</b></div></sc-for>
+</section>
+
+<!-- Tools -->
+<section style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">Tools</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{ tools }}" as="t" hint-placeholder-count="7"><article style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 12px; align-items: flex-start"><span style="flex: none; width: 46px; height: 46px; border-radius: 14px; background: {{ t.bg }}; display: flex; align-items: center; justify-content: center; font-size: 22px">{{ t.icon }}</span><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><b style="font-size: 17px; line-height: 1.2">{{ t.name }}</b><span style="align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: #F5F7FB; border: 1px solid #E3E7F0; font-size: 12px; font-weight: 700">{{ t.rate }}</span></div></div>
+<p style="margin: 0; font-size: 14px; color: #4A5270; line-height: 1.5; flex: 1">{{ t.desc }}</p>
+<span style="font-size: 13px; color: #4A5270; border-top: 1px solid #EEF0F5; padding-top: 10px">e.g. {{ t.example }}</span>
+<div style="display: flex; gap: 8px; align-items: center"><button type="button" onClick="{{ t.details }}" style="flex: 1; padding: 11px; border-radius: 12px; border: 0; background: #10162F; color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer">Details &amp; cost</button><a href="{{ t.href }}" style="padding: 11px 12px; border-radius: 12px; font-weight: 800; text-decoration: none; color: #3B3FD8">Open →</a></div>
+</article></sc-for>
 </div>
-</aside>
-</div>
+</section>
 
 <!-- Usage -->
 <section id="usage" style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 10px; overflow-x: auto">
@@ -233,7 +222,7 @@ const cost = costOf(cur[0], vals);
 const short = cost > BAL;
 const P = [['Starter', 500, 299], ['Pro', 2500, 1199], ['Center Pack', 10000, 3999]];
 const packs = P.map(([name, credits, price], i) => { const on = i === st.pack; return { name, credits: fmt(credits), price: '₱' + fmt(price), per: '₱' + (price / credits).toFixed(2) + ' each', fits: '≈ ' + fmt(credits / 160) + ' lessons', pressed: on ? 'true' : 'false', pick: () => this.setState({ pack: i }),
-  style: 'display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; font: inherit; color: #10162F; cursor: pointer; text-align: left; ' + (on ? 'background: #FFF8E1; border: 2px solid #FFC93C;' : 'background: #FFFFFF; border: 1px solid #E3E7F0;') }; });
+  style: 'display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 14px 16px; border-radius: 16px; font: inherit; color: #10162F; cursor: pointer; text-align: left; ' + (on ? 'background: #FFF8E1; border: 2px solid #FFC93C;' : 'background: #FFFFFF; border: 1px solid #E3E7F0;') }; });
 const dId = st.detail;
 const dTool = TOOLS.find(t => t[0] === dId);
 const dx = dId ? DETAILS[dId] : null;
@@ -256,7 +245,7 @@ return { ...coVals, ...detailVals, role, toast: st.toast,
   groups: [['Build courses', 'Make whole programs or grow the ones you have.', ['course', 'append', 'lesson']], ['Question bank', 'Fill the bank your quizzes and exams draw from.', ['import', 'bank']], ['Exams and study aids', 'Ready-to-use papers and summaries for learners.', ['exam', 'summary']]]
     .map(([title, sub, ids]) => ({ title, sub, tools: ids.map(id => TOOLS.find(t => t[0] === id)).map(([id, icon, bg, name, desc, rate, example, href]) => ({ icon, bg, name, desc, rate, example, href, details: () => this.setState({ detail: id, estTool: id }) })) })),
   recent: usage.slice(0, 3),
-  tools: TOOLS.map(([id, icon, bg, name, desc, rate, example, href]) => ({ icon, bg, name, desc, rate, example, href, details: () => this.setState({ detail: id, estTool: id }), estimate: () => { this.setState({ estTool: id }); try { document.getElementById('estimate').scrollIntoView({ behavior: 'smooth' }); } catch (e) {} } })),
+  tools: ['course', 'append', 'lesson', 'import', 'bank', 'exam', 'summary'].map(x => TOOLS.find(t => t[0] === x)).map(([id, icon, bg, name, desc, rate, example, href]) => ({ icon, bg, name, desc, rate, example, href, details: () => this.setState({ detail: id, estTool: id }), estimate: () => { this.setState({ estTool: id }); try { document.getElementById('estimate').scrollIntoView({ behavior: 'smooth' }); } catch (e) {} } })),
   toolOpts: TOOLS.map(t => ({ id: t[0], name: t[3] })), estTool: st.estTool, onEstTool: e => this.setState({ estTool: e.target.value }),
   estInputs: cur[8].map(k => ({ label: INPUTS[k][0], help: INPUTS[k][1], value: st[k], change: e => this.setState({ [k]: e.target.value }) })),
   estStats: [{ l: 'Cost', v: fmt(cost) + ' credits' }, { l: 'About', v: '₱' + fmt(cost * PESO_PER_CREDIT) }, { l: 'Time', v: '~' + timeOf(cur[0], vals) + ' min' }, { l: 'Left after', v: short ? 'short ' + fmt(cost - BAL) : fmt(BAL - cost) }],
