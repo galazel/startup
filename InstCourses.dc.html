@@ -142,7 +142,7 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 <div style="font-size: 12px; color: #FFE08A; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 8px">Example: {{ ruleExample }}</div>
 </div>
 <div style="display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px"><label style="display: flex; gap: 8px; align-items: center; cursor: pointer"><input type="checkbox" checked style="width: 16px; height: 16px; accent-color: #FFC93C">Show live leaderboard</label><label style="display: flex; gap: 8px; align-items: center; cursor: pointer"><input type="checkbox" style="width: 16px; height: 16px; accent-color: #FFC93C">Nicknames instead of real names</label><label style="display: flex; gap: 8px; align-items: center; cursor: pointer"><input type="checkbox" checked style="width: 16px; height: 16px; accent-color: #FFC93C">Counts toward mastery</label></div>
-<sc-if value="{{ gameLive }}" hint-placeholder-val="{{ true }}"><div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: rgba(255,255,255,0.08); border-radius: 12px; padding: 10px 12px"><span style="font-size: 13px">Live game: you host it from a live class or here. Learners join with a 6-digit code.</span><button type="button" onClick="{{ hostGame }}" style="padding: 9px 14px; border-radius: 10px; border: 0; background: #FFC93C; color: #10162F; font: inherit; font-weight: 800; cursor: pointer">{{ hostLabel }}</button></div></sc-if>
+<sc-if value="{{ gameLive }}" hint-placeholder-val="{{ true }}"><div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: rgba(255,255,255,0.08); border-radius: 12px; padding: 10px 12px"><span style="font-size: 13px">{{ hostNote }}</span><button type="button" onClick="{{ hostGame }}" style="padding: 9px 14px; border-radius: 10px; border: 0; background: #FFC93C; color: #10162F; font: inherit; font-weight: 800; cursor: pointer">{{ hostLabel }}</button></div></sc-if>
 </div></sc-if>
 <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 10px">
 <label style="{{ lbl }}">Title<input type="text" value="{{ builderTitle }}" onChange="{{ onBuilderTitle }}" placeholder="e.g. English module exam" style="{{ field }}"></label>
@@ -437,13 +437,10 @@ diagram: { stem: 'Draw a flowchart that reads a score and prints “Passed” if
 const CODE = { Python: ['scores = [80, 92, 75]\n# print the average, 2 decimal places', '82.33'], JavaScript: ['const scores = [80, 92, 75];\n// print the average, 2 decimal places', '82.33'], Java: ['public class Main {\n  public static void main(String[] a) {\n    int[] s = {80, 92, 75};\n  }\n}', '82.33'], 'C#': ['int[] s = { 80, 92, 75 };\n// print the average', '82.33'], C: ['#include <stdio.h>\nint main() { int s[] = {80, 92, 75}; }', '82.33'], 'C++': ['#include <iostream>\nint main() { int s[] = {80, 92, 75}; }', '82.33'], SQL: ['CREATE TABLE scores (learner TEXT, score INT);\n-- rows: Ana 80, Ben 92, Cy 75', 'SELECT ROUND(AVG(score), 2) FROM scores;'] };
 const isGame = st.fmt === 'game';
 const GAMES = [
-['race', '🏁', 'Live Race', 'Everyone answers the same question at once. Fast and right climbs the board.', 'Live · hosted'],
-['survival', '🛡️', 'Survival', 'One wrong answer and you are out. Last learner standing wins.', 'Live · hosted'],
-['teams', '⚔️', 'Team Battle', 'The section splits into teams. Every right answer scores for your team.', 'Live · hosted'],
-['streak', '🔥', 'Streak Climb', 'Self-paced. Answer streaks multiply points. Weekly leaderboard.', 'Self-paced · until deadline'],
-['boss', '🐉', 'Boss Raid', 'The whole class works together to drain a boss’s HP before time runs out.', 'Live · co-op']];
-const gm = st.game || 'race';
-const EXTRA = { race: ['Leaderboard', ['Top 10', 'Top 5', 'Everyone']], survival: ['Lives', ['1 life', '2 lives', '3 lives']], teams: ['Teams', ['2 teams', '3 teams', '4 teams', 'By section']], streak: ['Leaderboard resets', ['Weekly', 'Daily', 'Never']], boss: ['Boss HP', ['500 HP', '1,000 HP', '2,000 HP']] }[gm];
+['race', '🏁', 'Live Race', 'Everyone starts together and answers at their own pace. Race lanes show who is ahead; first to finish with the most points wins.', 'Live · self-paced race'],
+['show', '📺', 'Quiz Show', 'You show one question at a time on the projector. Learners tap a coloured answer on their phones; the leaderboard shows after each question and a podium at the end.', 'Live · you control the pace']];
+const gm = ['race', 'show'].includes(st.game) ? st.game : 'race';
+const EXTRA = { race: ['Race track', ['Show everyone’s lane', 'Top 10 lanes', 'Only my own lane']], show: ['Pace', ['I move to the next question', 'Auto-advance when time is up', 'Auto-advance when everyone answers']] }[gm];
 
 const RULES = [
 ['base', '✅', 'Correct answer', 'Points for every right answer.', [50, 100, 200], 100, true],
@@ -452,9 +449,7 @@ const RULES = [
 ['finish', '🏁', 'First to finish', 'Bonus for the first learner to complete the whole assessment with a passing score.', [50, 100, 200], 100],
 ['streak', '🔥', 'Answer streak', 'Per answer after 3 right in a row.', [10, 25, 50], 25],
 ['perfect', '💯', 'Perfect score', 'Every question right.', [100, 200, 500], 200],
-['comeback', '📈', 'Comeback', 'Right after two wrong answers, to keep slower learners in the game.', [10, 20, 40], 20, false, ['race', 'streak']],
-['team', '🤝', 'Whole team correct', 'Every member of a team gets the question right.', [25, 50, 100], 50, false, ['teams']],
-['crit', '💥', 'Critical hit', 'A fast right answer deals double damage to the boss.', [2, 3], 2, false, ['boss']]].filter(r => !r[7] || r[7].includes(gm));
+['comeback', '📈', 'Comeback', 'Right after two wrong answers, to keep slower learners in the game.', [10, 20, 40], 20, false, ['race', 'show']]].filter(r => !r[7] || r[7].includes(gm));
 const ruleOff = st.ruleOff || { comeback: true }, rulePts = st.rulePts || {};
 const rp = id => { const r = RULES.find(x => x[0] === id); return r ? Number(rulePts[id] || r[5]) : 0; };
 const ron = id => RULES.some(x => x[0] === id) && !ruleOff[id];
@@ -466,7 +461,7 @@ if (ron('streak')) { ex.push(rp('streak') + ' streak'); exTotal += rp('streak');
 const ruleVals = { rules: RULES.map(([id, icon, name, desc, opts, def, locked]) => { const on = locked || !ruleOff[id]; const cur = Number(rulePts[id] || def); return { icon, name, desc, on, locked: !!locked, off: !on, ptsLabel: name + ' points',
 toggle: () => { if (!locked) this.setState({ ruleOff: { ...ruleOff, [id]: on } }); },
 setPts: e => this.setState({ rulePts: { ...rulePts, [id]: e.target.value } }),
-opts: opts.map(v => ({ v, sel: v === cur, label: id === 'crit' ? '×' + v + ' damage' : '+' + v + ' pts' })),
+opts: opts.map(v => ({ v, sel: v === cur, label: '+' + v + ' pts' })),
 row: 'display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 8px 10px; border-radius: 10px; ' + (on ? 'background: rgba(255,201,60,0.10);' : 'background: transparent; opacity: 0.6;') }; }),
 ruleExample: 'a right answer in 4 seconds, first in the room, on a 3-answer streak = ' + ex.join(' + ') + ' = ' + exTotal + ' points' };
 const qs = st.qs || ['mcq', 'multi', 'short', 'desc'];
@@ -497,7 +492,7 @@ cqChk: { chkOpts: [['auto', '⚙️ Automatic'], ['manual', '✋ Manual']].map((
 pick: () => { if (!off) this.setState({ chk: { ...Object.fromEntries(qs.map((t, i) => [i, chkOf(t, i)])), [qsel]: id } }); }, style: segStyle(curChk === id) + (off ? ' opacity: 0.45; cursor: default;' : '') }; }),
 chkNote: curChk === 'auto' ? AUTO_HOW[qType] : 'You grade it in To grade. The correct answer below is your guide, not shown to the learner until you release it.' } };
 const qb = {
-...ruleVals, ...chkVals, isGame, gameLive: isGame && gm !== 'streak', hostLabel: st.hosted ? 'Code 482 913 · waiting for players' : '▶ Host now',
+...ruleVals, ...chkVals, isGame, gameLive: isGame, hostNote: gm === 'show' ? 'Put your screen on the projector. Learners join on their phones with a 6-digit code and answer with coloured tiles.' : 'Start the race from a live class or here. Learners join with a 6-digit code and race through the questions.', hostLabel: st.hosted ? 'Code 482 913 · waiting for players' : '▶ Host now',
 hostGame: () => this.setState({ hosted: true }),
 fmts: [['standard', '📋 Standard assessment'], ['game', '🎮 Game']].map(([id, label]) => { const on = (st.fmt || 'standard') === id; return { label, pressed: on ? 'true' : 'false',
 pick: () => this.setState({ fmt: id, qs: id === 'game' ? qs.filter(t => QTM[t][4]) : qs, qsel: 0, picker: false }),
