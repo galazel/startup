@@ -20,15 +20,15 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 
 <div style="display: flex; flex-direction: column; gap: 4px">
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 36px">AI usage</h1>
-<p style="margin: 0; color: #4A5270; font-size: 15px">AI features run on credits from a Plus or Pro plan. Every AI action shows its cost before it runs.</p>
+<p style="margin: 0; color: #4A5270; font-size: 15px">AI features run on credits you buy once. No subscription, and credits never expire. Every AI action shows its cost before it runs.</p>
 </div>
 
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
 <section style="background: #3B3FD8; color: #FFFFFF; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
-<span style="font-size: 14px; font-weight: 600; color: #E4E5FF">Credits left this month · Plus</span>
-<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 56px; font-weight: 800; line-height: 1">146</span><span style="font-size: 16px; font-weight: 600; color: #E4E5FF">of 800</span></div>
-<div style="height: 10px; border-radius: 99px; background: rgba(255,255,255,0.2)"><div style="height: 10px; width: 18%; border-radius: 99px; background: #FFC93C"></div></div>
-<span style="font-size: 13px; color: #E4E5FF">Plus monthly · ₱199 · refills Jan 1 · about 70 tutor questions or 7 quizzes left</span>
+<span style="font-size: 14px; font-weight: 600; color: #E4E5FF">Credits left</span>
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 56px; font-weight: 800; line-height: 1">146</span><span style="font-size: 16px; font-weight: 600; color: #E4E5FF">of 420</span></div>
+<div style="height: 10px; border-radius: 99px; background: rgba(255,255,255,0.2)"><div style="height: 10px; width: 35%; border-radius: 99px; background: #FFC93C"></div></div>
+<span style="font-size: 13px; color: #E4E5FF">Study pack (400) + 20 sign-up credits · never expire · about 73 tutor questions or 14 quizzes left</span>
 </section>
 <section style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
 <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 700">Used this month</h2>
@@ -38,9 +38,9 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </section>
 <section style="background: #FFC93C; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
 <span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #6B4A00">Need more credits?</span>
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">From ₱59 a week</h2>
-<span style="font-size: 14px; font-weight: 600">AI features need credits. Plus starts at ₱59 a week; Pro gives the best price per credit.</span>
-<button type="button" onClick="{{ openPlans }}" style="margin-top: auto; align-self: flex-start; padding: 12px 18px; border-radius: 12px; border: 0; background: #10162F; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Upgrade</button>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">Packs from ₱49</h2>
+<span style="font-size: 14px; font-weight: 600">Pay once and the credits add to your balance. Bigger packs cost less per credit.</span>
+<button type="button" onClick="{{ openPlans }}" style="margin-top: auto; align-self: flex-start; padding: 12px 18px; border-radius: 12px; border: 0; background: #10162F; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Buy credits</button>
 </section>
 </div>
 
@@ -70,19 +70,19 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 
 <sc-if value="{{ plansOpen }}" hint-placeholder-val="{{ false }}">
 <div style="position: fixed; inset: 0; background: rgba(16,22,47,0.55); z-index: 20; display: flex; justify-content: center; align-items: flex-start; padding: 50px 20px; overflow: auto">
-<div role="dialog" aria-modal="true" aria-label="Choose a plan" style="width: 100%; max-width: 980px; background: #FFFFFF; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 32px 64px rgba(16,22,47,0.25)">
-<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px"><div><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800">Choose a plan</h2><p style="margin: 4px 0 0; font-size: 14px; color: #4A5270">Credits refill at the start of each billing period. Unused credits do not carry over.</p></div><button type="button" onClick="{{ closePlans }}" aria-label="Close" style="width: 38px; height: 38px; border-radius: 10px; border: 1px solid #E3E7F0; background: #FFFFFF; cursor: pointer">✕</button></div>
-<div role="tablist" aria-label="Billing period" style="align-self: center; display: flex; gap: 4px; background: #F5F7FB; border-radius: 14px; padding: 4px"><sc-for list="{{ periods }}" as="p" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{ p.sel }}" onClick="{{ p.go }}" style="{{ p.style }}">{{ p.label }}<sc-if value="{{ p.badge }}" hint-placeholder-val="{{ false }}"><span style="margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: #DDF5EF; color: #0B5446; font-size: 11px; font-weight: 800">{{ p.badge }}</span></sc-if></button></sc-for></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
-<sc-for list="{{ plans }}" as="pl" hint-placeholder-count="3"><article style="{{ pl.card }}">
-<div style="display: flex; justify-content: space-between; align-items: center"><b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px">{{ pl.name }}</b><sc-if value="{{ pl.tag }}" hint-placeholder-val="{{ false }}"><span style="padding: 3px 10px; border-radius: 999px; background: #FFC93C; color: #10162F; font-size: 11px; font-weight: 800">{{ pl.tag }}</span></sc-if></div>
-<div><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 36px; font-weight: 800">{{ pl.price }}</span><span style="font-size: 14px; color: {{ pl.sub }}"> {{ pl.per }}</span></div>
-<div style="background: {{ pl.creditBg }}; border-radius: 14px; padding: 12px 14px"><b style="font-size: 20px">{{ pl.credits }}</b><span style="font-size: 13px; color: {{ pl.sub }}"> credits {{ pl.cPer }}</span><div style="font-size: 12px; color: {{ pl.sub }}; margin-top: 2px">{{ pl.roughly }}</div></div>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px"><sc-for list="{{ pl.features }}" as="f" hint-placeholder-count="4"><li style="display: flex; gap: 8px; font-size: 14px"><span style="color: {{ pl.check }}; font-weight: 800">✓</span>{{ f }}</li></sc-for></ul>
-<button type="button" onClick="{{ pl.pick }}" disabled="{{ pl.current }}" style="{{ pl.btn }}">{{ pl.cta }}</button>
-</article></sc-for>
+<div role="dialog" aria-modal="true" aria-label="Buy AI credits" style="width: 100%; max-width: 980px; background: #FFFFFF; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 32px 64px rgba(16,22,47,0.25)">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px"><div><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800">Buy AI credits</h2><p style="margin: 4px 0 0; font-size: 14px; color: #4A5270">One-time payment. Credits add to your balance of 146 and never expire.</p></div><button type="button" onClick="{{ closePlans }}" aria-label="Close" style="width: 38px; height: 38px; border-radius: 10px; border: 1px solid #E3E7F0; background: #FFFFFF; cursor: pointer">✕</button></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px">
+<sc-for list="{{ packs }}" as="pl" hint-placeholder-count="4"><button type="button" onClick="{{ pl.pick }}" aria-pressed="{{ pl.on }}" style="{{ pl.card }}">
+<div style="display: flex; justify-content: space-between; align-items: center; width: 100%"><b style="font-size: 16px">{{ pl.name }}</b><sc-if value="{{ pl.tag }}" hint-placeholder-val="{{ false }}"><span style="padding: 3px 10px; border-radius: 999px; background: #FFC93C; color: #10162F; font-size: 11px; font-weight: 800">{{ pl.tag }}</span></sc-if></div>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 34px; font-weight: 800; line-height: 1.1">{{ pl.price }}</span>
+<span style="font-size: 15px; font-weight: 700">{{ pl.credits }} credits</span>
+<span style="font-size: 12px; color: #4A5270">{{ pl.per }}</span>
+<span style="font-size: 12px; color: #4A5270; border-top: 1px solid #E3E7F0; padding-top: 8px; width: 100%">{{ pl.roughly }}</span>
+</button></sc-for>
 </div>
-<p style="margin: 0; font-size: 12px; color: #5A6280; text-align: center">Prices in PHP, VAT included. AI features need credits: without a paid plan they stay locked. Cancel any time; your plan stays active until the end of the period you paid for.</p>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: #F5F7FB; border-radius: 16px; padding: 14px 16px"><span style="font-size: 14px">New balance after buying: <b>{{ newBal }} credits</b></span><button type="button" onClick="{{ buyPack }}" style="padding: 13px 20px; border-radius: 12px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer">{{ buyLabel }}</button></div>
+<p style="margin: 0; font-size: 12px; color: #5A6280; text-align: center">Prices in PHP, VAT included. GCash, Maya, QR Ph or card. No subscription and nothing renews. Studying without AI never uses credits.</p>
 </div>
 </div>
 </sc-if>
@@ -140,7 +140,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); let p0 = false; try { p0 = new URLSearchParams(location.search).get('plans') === '1'; } catch (e) {} this.state = { plans: p0, period: 'month', inTok: 6000, outTok: 1000, picked: '' }; }
+constructor(props) { super(props); let p0 = false; try { p0 = new URLSearchParams(location.search).get('plans') === '1'; } catch (e) {} this.state = { plans: p0, pk: 1, inTok: 6000, outTok: 1000 }; }
 renderVals() {
 const st = this.state;
 const co = this.state.co || null;
@@ -180,28 +180,19 @@ const coVals = {
   coField: 'height: 42px; border-radius: 10px; border: 1.5px solid #C4CAD9; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 500;'
 };
 const openCo = (o) => this.setState({ co: o, coStep: 'form', coAgree: false, coPromo: false, coPromoText: '', coRenew: undefined });
-const PER = { week: ['Weekly', 'a week', 0.25, ''], month: ['Monthly', 'a month', 1, ''], year: ['Yearly', 'a year', 12, '2 months free'] };
-const per = PER[st.period];
-const PLANS = [
-  { id: 'free', name: 'Free', monthly: 0, price: { week: '₱0', month: '₱0', year: '₱0' }, features: ['College Prep lesson previews and diagnostic', 'Mock exams from the question bank', 'Mistake bank, calendar and study plan', 'AI Tutor and AI generators are locked'] },
-  { id: 'plus', name: 'Plus', monthly: 800, price: { week: '₱59', month: '₱199', year: '₱1,990' }, tag: 'Popular', features: ['AI Tutor with sources from your files', 'Flashcards, quizzes, mind maps and games from your files', 'Unlimited workspaces', 'Weak-topic analytics per workspace'] },
-  { id: 'pro', name: 'Pro', monthly: 2000, price: { week: '₱119', month: '₱399', year: '₱3,990' }, features: ['Everything in Plus', 'Mock exams and structured courses from your files', 'Priority AI Tutor', 'Best price per credit'] }
-];
 const fmt = n => n.toLocaleString('en-US');
-const plans = PLANS.map(pl => { const hi = pl.id === 'plus'; const cur = pl.id === 'plus' && st.period === 'month'; const credits = st.period === 'week' ? ({ free: 0, plus: 200, pro: 500 })[pl.id] : Math.round(pl.monthly * per[2]); const chosen = st.picked === pl.id;
-  return { ...pl, price: pl.price[st.period], per: pl.id === 'free' ? 'forever' : per[1], cPer: per[1], credits: fmt(credits), roughly: credits ? 'about ' + fmt(Math.floor(credits / 2)) + ' tutor questions or ' + fmt(Math.floor(credits / 10)) + ' quizzes' : 'No AI credits. Buy a plan to use AI features.',
-    tag: pl.tag || '', current: cur || pl.id === 'free',
-    card: 'border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 14px; ' + (hi ? 'background: #3B3FD8; color: #FFFFFF; box-shadow: 0 16px 36px rgba(59,63,216,0.3);' : 'background: #FFFFFF; border: 1px solid #E3E7F0; color: #10162F;'),
-    sub: hi ? '#E4E5FF' : '#4A5270', creditBg: hi ? 'rgba(255,255,255,0.14)' : '#F5F7FB', check: hi ? '#FFC93C' : '#0F6B5A',
-    cta: cur ? 'Your current plan' : pl.id === 'free' ? 'Free · no AI' : 'Choose ' + pl.name + ' · ' + per[0].toLowerCase() + ' ' + pl.price[st.period],
-    btn: 'margin-top: auto; padding: 13px; border-radius: 12px; font: inherit; font-weight: 800; ' + (cur || pl.id === 'free' ? 'background: #F0F2F7; color: #5A6280; border: 0;' : hi ? 'background: #FFC93C; color: #10162F; border: 0; cursor: pointer;' : 'background: #10162F; color: #FFFFFF; border: 0; cursor: pointer;'),
-    pick: () => { if (cur || pl.id === 'free') return; openCo({ title: 'Rebyu ' + pl.name + ' · ' + per[0].toLowerCase(), who: 'AI credits plan', price: Number(pl.price[st.period].replace(/[^0-9]/g, '')), recurring: true, renewDefault: true, period: st.period === 'week' ? 'every week' : st.period === 'month' ? 'every month' : 'every year', unlocks: fmt(credits) + ' AI credits ' + per[1] + ': the AI Tutor and every AI generator unlock right away.', doneHref: 'Workspace.dc.html', doneLabel: 'Use AI in Workspace' }); this.setState({ plans: false }); } }; });
+const LP = [['Try it', 100, 49, ''], ['Study', 400, 149, 'Most picked'], ['Review', 1200, 349, ''], ['Exam season', 3000, 749, 'Best value']];
+const BAL = 146;
+const pk = LP[st.pk] ? st.pk : 1;
+const packs = LP.map(([name, credits, price, tag], i) => { const on = i === pk; return { name, tag, price: '₱' + fmt(price), credits: fmt(credits), per: '₱' + (price / credits).toFixed(2) + ' per credit',
+  roughly: 'about ' + fmt(credits / 2) + ' tutor questions or ' + fmt(credits / 10) + ' quizzes', on: on ? 'true' : 'false', pick: () => this.setState({ pk: i }),
+  card: 'display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 18px; border-radius: 20px; font: inherit; color: #10162F; cursor: pointer; text-align: left; ' + (on ? 'background: #FFF8E1; border: 2px solid #FFC93C; box-shadow: 0 8px 20px rgba(255,201,60,0.25);' : 'background: #FFFFFF; border: 1.5px solid #E3E7F0;') }; });
+const sel = LP[pk];
 const inT = Math.max(0, Number(st.inTok) || 0), outT = Math.max(0, Number(st.outTok) || 0);
 const planVals = {
   plansOpen: st.plans, openPlans: () => this.setState({ plans: true, picked: '' }), closePlans: () => this.setState({ plans: false }),
-  periods: Object.entries(PER).map(([k, [label, , , badge]]) => ({ label, badge, sel: st.period === k ? 'true' : 'false', go: () => this.setState({ period: k, picked: '' }),
-    style: 'display: flex; align-items: center; padding: 10px 18px; border: 0; border-radius: 10px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; ' + (st.period === k ? 'background: #FFFFFF; color: #10162F; box-shadow: 0 1px 3px rgba(16,22,47,0.12);' : 'background: transparent; color: #4A5270;') })),
-  plans,
+  packs, newBal: fmt(BAL + sel[1]), buyLabel: 'Buy ' + sel[0] + ' · ₱' + fmt(sel[2]),
+  buyPack: () => { openCo({ title: sel[0] + ' pack · ' + fmt(sel[1]) + ' AI credits', who: 'One-time purchase', price: sel[2], recurring: false, unlocks: fmt(sel[1]) + ' AI credits added to your balance (' + fmt(BAL + sel[1]) + ' total). They never expire.', doneHref: 'Workspace.dc.html', doneLabel: 'Use AI in Workspace' }); this.setState({ plans: false }); },
   inTok: st.inTok, outTok: st.outTok, onIn: e => this.setState({ inTok: e.target.value }), onOut: e => this.setState({ outTok: e.target.value }),
   calcWork: '(' + fmt(inT) + ' + ' + fmt(outT) + ' × 4) ÷ 1,000', calcCredits: Math.ceil((inT + outT * 4) / 1000) + ' credits'
 };

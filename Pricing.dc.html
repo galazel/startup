@@ -143,7 +143,7 @@ const st = this.state;
 const fmt = n => '₱' + n.toLocaleString('en-US');
 const tab = (on, big) => 'padding: ' + (big ? '10px 20px' : '8px 16px') + '; border: 0; border-radius: ' + (big ? '12px' : '9px') + '; font: inherit; font-size: ' + (big ? '15px' : '14px') + '; font-weight: 700; cursor: pointer; ' + (on ? 'background: #10162F; color: #FFFFFF;' : 'background: transparent; color: #4A5270;');
 const LP = [['Try it', 100, 49, ''], ['Study', 400, 149, 'Most picked'], ['Review', 1200, 349, ''], ['Exam season', 3000, 749, 'Best value']];
-const COST = [['💬', 'AI Tutor question', 2], ['🧠', 'Mind map from a file', 6], ['🃏', 'Flashcards from a file', 8], ['📝', 'Quiz from a file', 10], ['🎮', 'Study game', 10], ['⏱', 'Mock exam from a file', 40]];
+const COST = [['💬', 'AI Tutor question', 2], ['🧠', 'Mind map from a file', 6], ['🃏', 'Flashcards from a file', 8], ['📝', 'Quiz from a file', 10], ['🎮', 'Study game', 6], ['⏱', 'Mock exam from a file', 25]];
 const lp = LP[st.lpack] || LP[1];
 const n = v => Math.floor(v).toLocaleString('en-US');
 const P = [['Starter', 500, 299], ['Pro', 2500, 1199], ['Center Pack', 10000, 3999]];
@@ -157,7 +157,7 @@ return {
   lpacks: LP.map(([name, credits, price, tag], i) => { const on = i === (st.lpack ?? 1); return { name, tag, credits: credits.toLocaleString('en-US'), price: fmt(price), on: on ? 'true' : 'false', pick: () => this.setState({ lpack: i }),
     style: 'display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px; border-radius: 16px; font: inherit; cursor: pointer; text-align: left; ' + (on ? 'background: #FFFFFF; color: #10162F; border: 2px solid #FFC93C;' : 'background: rgba(255,255,255,0.1); color: #FFFFFF; border: 1.5px solid rgba(255,255,255,0.35);') }; }),
   lpackName: lp[0], lpackPrice: fmt(lp[2]), lpackPer: '₱' + (lp[2] / lp[1]).toFixed(2) + ' per credit.',
-  covers: [[lp[1] / 2, 'tutor questions'], [lp[1] / 10, 'quizzes from your files'], [lp[1] / 8, 'flashcard decks'], [lp[1] / 40, 'mock exams from your files']].map(([v, l]) => ({ n: n(v), l })),
+  covers: [[lp[1] / 2, 'tutor questions'], [lp[1] / 10, 'quizzes from your files'], [lp[1] / 8, 'flashcard decks'], [lp[1] / 25, 'mock exams from your files']].map(([v, l]) => ({ n: n(v), l })),
   costs: COST.map(([icon, l, c]) => ({ icon, l, n: c + ' credits' })),
   freeList: ['Public center page and channel', 'Unlimited courses and lessons', 'Question bank and past-paper import', 'Sections, live classes and class games', 'Wallet and payouts after verification'].map(t => ({ t })),
   priceOpts: [950, 3500, 4500, 12000].map(v => ({ v: String(v), label: fmt(v), sel: v === st.price })),

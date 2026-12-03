@@ -70,7 +70,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <span style="width: 52px; height: 52px; border-radius: 16px; background: #10162F; color: #FFC93C; display: flex; align-items: center; justify-content: center; font-size: 24px">🔒</span>
 <b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px">AI features need credits</b>
 <span style="font-size: 14px; color: #4A5270; max-width: 420px; line-height: 1.5">{{ lockText }}</span>
-<a href="AIUsage.dc.html?plans=1" style="padding: 12px 18px; border-radius: 12px; background: #3B3FD8; color: #FFFFFF; font-weight: 800; text-decoration: none">See plans · from ₱59 a week</a>
+<a href="AIUsage.dc.html?plans=1" style="padding: 12px 18px; border-radius: 12px; background: #3B3FD8; color: #FFFFFF; font-weight: 800; text-decoration: none">Buy credits · from ₱49</a>
 </div>
 </sc-if>
 <sc-if value="{{ aiOn }}" hint-placeholder-val="{{ true }}">
@@ -311,8 +311,8 @@ ctaLabel: this.state.tool === 'game' ? 'Create ' + gameName : cur.cta, tools, to
 addUpload: () => this.setState({ uploaded: true, picked: single ? { new: true } : { ...this.state.picked, new: true } }),
 uploadTitle: st0.toolWs ? 'Upload files to ' + st0.toolWs : 'Upload files', uploadNote: this.state.uploaded && st0.toolWs ? 'Saved to ' + st0.toolWs + ' and matched to its topics' : 'Drop PDFs, Word files or slides · [SIZE LIMIT]', fileRows, pickedCount, filesLabel: st0.toolWs ? 'Files in ' + st0.toolWs : 'Or pick from your uploads', inputType: single ? 'radio' : 'checkbox', singleNote: single ? ' (one file)' : '',
 hasSettings: cur.settings.length > 0, canCreate: st0.credits > 0 && pickedCount > 0 && !!st0.toolWs, cannotCreate: !(st0.credits > 0 && pickedCount > 0 && !!st0.toolWs), blockLabel: st0.credits <= 0 ? 'Locked · no AI credits' : !st0.toolWs ? 'Pick a workspace' : 'Upload or pick a file',
-  aiOn: st0.credits > 0, aiLocked: st0.credits <= 0, lockText: cur.label + ' uses AI, so it needs AI credits. Buy a Plus or Pro plan and every AI tool unlocks right away.',
-  creditLabel: st0.credits > 0 ? '✨ ' + st0.credits + ' AI credits left · Plus' : '🔒 AI tools are locked · get AI credits',
+  aiOn: st0.credits > 0, aiLocked: st0.credits <= 0, lockText: cur.label + ' uses AI, so it needs AI credits. Buy a credit pack once and every AI tool unlocks right away.',
+  creditLabel: st0.credits > 0 ? '✨ ' + st0.credits + ' AI credits left' : '🔒 AI tools are locked · get AI credits',
   creditChip: 'position: relative; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; text-decoration: none; ' + (st0.credits > 0 ? 'background: rgba(255,255,255,0.16); color: #FFFFFF;' : 'background: #FFC93C; color: #10162F;'),
 recent: ALL_ITEMS.slice(0, 6),
 
