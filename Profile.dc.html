@@ -85,6 +85,11 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <sc-for list="{{ programs }}" as="p" hint-placeholder-count="2"><div style="display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: 14px; background: #F5F7FB"><div style="display: flex; justify-content: space-between"><b>{{ p.t }}</b><span style="font-size: 12px; font-weight: 700">{{ p.pct }}%</span></div><span style="font-size: 12px; color: #4A5270">{{ p.by }}</span><div style="height: 6px; border-radius: 99px; background: #E3E7F0"><div style="height: 6px; border-radius: 99px; width: {{ p.pct }}%; background: #3B3FD8"></div></div></div></sc-for>
 </section>
 <section style="{{ card }}">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><h2 style="{{ h2 }}">My videos</h2><a href="Videos.dc.html?tab=mine" style="font-size: 14px; font-weight: 700">Manage →</a></div>
+<sc-for list="{{ myVideos }}" as="v" hint-placeholder-count="2"><div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 14px; background: #F5F7FB"><b style="font-size: 14px">{{ v.t }}</b><span style="font-size: 12px; color: #4A5270">{{ v.s }}</span></div></sc-for>
+<a href="Videos.dc.html?tab=mine&amp;upload=1" style="align-self: flex-start; padding: 10px 14px; border-radius: 10px; background: #10162F; color: #FFFFFF; font-weight: 700; font-size: 13px; text-decoration: none">＋ Upload video</a>
+</section>
+<section style="{{ card }}">
 <h2 style="{{ h2 }}">Gifts sent</h2>
 <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #EEF0F5; font-size: 14px"><span>☕ Sir Migs Math · Coffee gift</span><span style="color: #4A5270">Nov 28</span></div>
 <div style="display: flex; justify-content: space-between; padding: 10px 0; font-size: 14px"><span>⭐ Ma’am Ria Reads · Star gift</span><span style="color: #4A5270">Nov 20</span></div>
@@ -107,10 +112,11 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <!-- AI & USAGE -->
 <sc-if value="{{ isAi }}" hint-placeholder-val="{{ false }}">
 <section style="{{ card }}">
-<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px"><div><h2 style="{{ h2 }}">AI access</h2><p style="{{ sub }}">What your plan includes and how much AI you have used.</p></div><span style="padding: 5px 10px; border-radius: 999px; background: #FFF4D1; font-size: 12px; font-weight: 800">👑 Pro</span></div>
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px"><div><h2 style="{{ h2 }}">AI credits</h2><p style="{{ sub }}">Credits you bought once. They never expire and nothing renews.</p></div><span style="padding: 5px 10px; border-radius: 999px; background: #ECEDFF; color: #3B3FD8; font-size: 12px; font-weight: 800">✦ 146 credits</span></div>
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
-<sc-for list="{{ limits }}" as="l" hint-placeholder-count="2"><div style="background: #F5F7FB; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between"><b>{{ l.t }}</b><span style="font-size: 13px; color: #4A5270">{{ l.pct }}% used</span></div><div style="height: 8px; border-radius: 99px; background: #E3E7F0"><div style="height: 8px; border-radius: 99px; width: {{ l.pct }}%; background: #3B3FD8"></div></div><span style="font-size: 12px; color: #4A5270">{{ l.note }}</span></div></sc-for>
+<sc-for list="{{ limits }}" as="l" hint-placeholder-count="2"><div style="background: #F5F7FB; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between"><b>{{ l.t }}</b><span style="font-size: 13px; color: #4A5270">{{ l.pct }}%</span></div><div style="height: 8px; border-radius: 99px; background: #E3E7F0"><div style="height: 8px; border-radius: 99px; width: {{ l.pct }}%; background: #3B3FD8"></div></div><span style="font-size: 12px; color: #4A5270">{{ l.note }}</span></div></sc-for>
 </div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap"><a href="AIUsage.dc.html?plans=1" style="{{ primary }} text-decoration: none">Buy credits · from ₱49</a><a href="Pricing.dc.html" style="padding: 13px 18px; border-radius: 12px; border: 1px solid #C4CAD9; color: #10162F; font-weight: 700; text-decoration: none">See pricing</a></div>
 </section>
 <section style="{{ card }}">
 <div><h2 style="{{ h2 }}">Usage breakdown</h2><p style="{{ sub }}">What your AI use went on: messages by type and the tools the tutor used.</p></div>
@@ -118,7 +124,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <a href="AIUsage.dc.html" style="font-size: 14px; font-weight: 700">Full usage history →</a>
 </section>
 <section style="{{ card }}">
-<div><h2 style="{{ h2 }}">Included AI capabilities</h2><p style="{{ sub }}">Features your current plan unlocks.</p></div>
+<div><h2 style="{{ h2 }}">What credits work on</h2><p style="{{ sub }}">Every AI tool works with any pack. Each one shows its cost before it runs.</p></div>
 <div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ caps }}" as="c" hint-placeholder-count="6"><span style="padding: 7px 12px; border-radius: 999px; background: #DDF5EF; color: #0F6B5A; font-size: 13px; font-weight: 700">✓ {{ c }}</span></sc-for></div>
 </section>
 </sc-if>
@@ -131,15 +137,14 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div style="display: flex; flex-direction: column; gap: 0"><b style="font-size: 14px; margin-bottom: 6px">Coin activity</b><sc-for list="{{ coinLog }}" as="c" hint-placeholder-count="4"><div style="display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid #EEF0F5; font-size: 14px"><span>{{ c.what }} <span style="color: #4A5270">· {{ c.date }}</span></span><b style="{{ c.style }}">{{ c.n }}</b></div></sc-for></div>
 </section>
 <section style="{{ card }}">
-<div><h2 style="{{ h2 }}">Plan and billing</h2><p style="{{ sub }}">Your personal or institution-sponsored learning access.</p></div>
+<div><h2 style="{{ h2 }}">Plan and purchases</h2><p style="{{ sub }}">Rebyu is free. You only pay for what you buy, and there is no subscription to cancel.</p></div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
-<div style="background: #FFF4D1; border-radius: 16px; padding: 14px"><div style="font-size: 12px; color: #6B4A00; font-weight: 700">Plan</div><div style="font-weight: 800; font-size: 18px">{{ planName }}</div><div style="font-size: 12px; color: #4A5270">{{ planNote }}</div></div>
-<div style="background: #F5F7FB; border-radius: 16px; padding: 14px"><div style="font-size: 12px; color: #4A5270; font-weight: 700">Access source</div><div style="font-weight: 800; font-size: 18px">Personal subscription</div><div style="font-size: 12px; color: #4A5270">Paid with GCash · [PRICE] / month</div></div>
-<div style="background: #F5F7FB; border-radius: 16px; padding: 14px"><div style="font-size: 12px; color: #4A5270; font-weight: 700">{{ periodLabel }}</div><div style="font-weight: 800; font-size: 18px">Jan 2, 2027</div></div>
+<div style="background: #DDF5EF; border-radius: 16px; padding: 14px"><div style="font-size: 12px; color: #0B3B32; font-weight: 700">Plan</div><div style="font-weight: 800; font-size: 18px">Free</div><div style="font-size: 12px; color: #4A5270">No subscription · nothing renews</div></div>
+<div style="background: #ECEDFF; border-radius: 16px; padding: 14px"><div style="font-size: 12px; color: #3B3FD8; font-weight: 700">AI credits</div><div style="font-weight: 800; font-size: 18px">146 left</div><div style="font-size: 12px; color: #4A5270">One-time packs · never expire</div></div>
+<div style="background: #FFF4D1; border-radius: 16px; padding: 14px"><div style="font-size: 12px; color: #6B4A00; font-weight: 700">College Prep access</div><div style="font-weight: 800; font-size: 18px">Until Jan 2, 2027</div><div style="font-size: 12px; color: #4A5270">Monthly access · does not renew</div></div>
 </div>
-<div style="display: flex; gap: 10px; flex-wrap: wrap"><a href="AIUsage.dc.html" style="{{ primary }} text-decoration: none">Manage plan</a><a href="AIUsage.dc.html" style="padding: 13px 18px; border-radius: 12px; border: 1px solid #C4CAD9; color: #10162F; font-weight: 700; text-decoration: none">See plans</a>
-<sc-if value="{{ active }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ cancelPlan }}" style="padding: 13px 18px; border-radius: 12px; border: 1px solid #F2B8A0; background: #FFFFFF; color: #B4480C; font: inherit; font-weight: 700; cursor: pointer">Cancel subscription</button></sc-if></div>
-<sc-if value="{{ cancelled }}" hint-placeholder-val="{{ false }}"><div role="status" style="background: #FFEDDF; border-radius: 14px; padding: 12px 14px; font-size: 14px">Subscription cancelled. You keep premium access until the end of the paid period.</div></sc-if>
+<div style="display: flex; flex-direction: column"><b style="font-size: 14px; margin-bottom: 6px">Purchase history</b><sc-for list="{{ purchases }}" as="p" hint-placeholder-count="4"><div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid #EEF0F5; font-size: 14px"><span>{{ p.what }} <span style="color: #4A5270">· {{ p.date }} · {{ p.how }}</span></span><span style="display: flex; gap: 12px; align-items: center"><b>{{ p.amt }}</b><a href="#" style="font-size: 13px; font-weight: 700">Receipt</a></span></div></sc-for></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap"><a href="AIUsage.dc.html?plans=1" style="{{ primary }} text-decoration: none">Buy AI credits</a><a href="CollegePrep.dc.html" style="padding: 13px 18px; border-radius: 12px; border: 1px solid #C4CAD9; color: #10162F; font-weight: 700; text-decoration: none">Extend College Prep</a><a href="Pricing.dc.html" style="padding: 13px 18px; border-radius: 12px; border: 1px solid #C4CAD9; color: #10162F; font-weight: 700; text-decoration: none">See pricing</a></div>
 </section>
 </sc-if>
 
@@ -364,12 +369,11 @@ avatar: AV[st.avatar], avatarBg: '#FDF1D6', avatars, avatarsOpen: st.avatarsOpen
 openAvatars: () => this.setState({ avatarsOpen: true }), closeAvatars: () => this.setState({ avatarsOpen: false }),
 levels, achievements,
 programs: [{ t: 'UPCAT Full Review 2027', by: 'Bituin Review Hub', pct: 42 }, { t: 'Linear Equations Mastery', by: 'Sir Migs Math', pct: 75 }],
-limits: [{ t: 'Daily limit', pct: 12, note: '6 of 50 · resets in 20 hr 15 min' }, { t: 'Weekly', pct: 9, note: '22 of 250 · resets Mon 12:00 AM' }],
+limits: [{ t: 'Credits left', pct: 65, note: '146 of 420 left · Study pack + 20 sign-up credits · never expire' }, { t: 'Used this month', pct: 13, note: '54 credits · about 27 tutor questions' }],
 usage: [['Tutor questions', 28, '#3B3FD8'], ['Quizzes and flashcards from files', 18, '#FFC93C'], ['Mind maps and summaries', 6, '#0F6B5A'], ['Tutor tools: practice widgets', 14, '#B4480C']].map(([t, n, c]) => ({ t, n, c, w: Math.round(n / 28 * 100) })),
 caps: ['AI Tutor', 'Explain in Filipino', 'Quiz from files', 'Flashcards from files', 'Course from files', 'Mock exam from files', 'Study games', 'Mind maps'],
-planName: 'Rebyu Pro', planNote: st.cancelled ? 'Cancelled · access continues' : 'Premium learning access',
-periodLabel: st.cancelled ? 'Access ends' : 'Current period ends',
-active: !st.cancelled, cancelled: st.cancelled, cancelPlan: () => this.setState({ cancelled: true }),
+purchases: [['Study pack · 400 AI credits', 'Dec 1', 'GCash', '₱149'], ['College Prep · monthly access', 'Dec 2', 'Maya', '₱299'], ['120 Rebyu coins', 'Nov 30', 'GCash', '₱110'], ['Try it pack · 100 AI credits', 'Nov 12', 'GCash', '₱49']].map(([what, date, how, amt]) => ({ what, date, how, amt })),
+myVideos: [{ t: 'The circle trick that saved my UPCAT math', s: 'Live · 312 views · 9 gifts' }, { t: 'My 30-minute reading warm-up', s: 'In review' }],
 prefs, sessions, signOutAll: () => this.setState({ signedOut: true }), signOutLabel: st.signedOut ? 'Signed out on every other device ✓' : 'Sign out everywhere',
 notRequested: !st.requested, requested: st.requested, requestDelete: () => this.setState({ requested: true }), cancelDelete: () => this.setState({ requested: false }),
 card: 'background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 14px;',
