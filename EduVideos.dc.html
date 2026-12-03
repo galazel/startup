@@ -57,7 +57,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 
 <!-- Upload modal -->
 <sc-if value="{{ up }}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; background: rgba(16,22,47,0.5); z-index: 10; display: flex; justify-content: center; align-items: flex-start; padding: 60px 20px">
+<div style="position: fixed; inset: 0; background: rgba(16,22,47,0.5); z-index: 10; display: flex; justify-content: center; align-items: flex-start; padding: 40px 20px; overflow: auto">
 <div role="dialog" aria-label="Upload video" style="width: 720px; max-width: 100%; background: #FFFFFF; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">Upload video</h2><button type="button" onClick="{{ closeUpload }}" aria-label="Close" style="width: 36px; height: 36px; border-radius: 10px; border: 1px solid #E3E7F0; background: #FFFFFF; cursor: pointer">✕</button></div>
 <sc-if value="{{ noFile }}" hint-placeholder-val="{{ true }}">
@@ -71,6 +71,8 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
 <label style="{{ lbl }}">Topic<select style="{{ field }}"><option>Math</option><option>Science</option><option>English</option><option>Reading</option><option>Test tips</option></select></label>
 <label style="{{ lbl }}">Thumbnail<select style="{{ field }}"><option>Auto from the video</option><option>Upload an image</option></select></label>
+<label style="{{ lbl }}">Level<select style="{{ field }}"><option>Beginner</option><option>Review</option><option>Exam-ready</option></select></label>
+<label style="{{ lbl }}">Exam<select style="{{ field }}"><option>LET</option><option>NLE</option><option>CLE</option><option>UPCAT</option><option>Not specific</option></select></label>
 <label style="{{ lbl }}">Link to a program (optional)<select style="{{ field }}"><option>Not linked</option><option>LET Full Review 2027</option><option>LET Secondary Math Major</option></select></label>
 <label style="{{ lbl }}">Lesson (optional)<select style="{{ field }}"><option>Not linked</option><option>Linear Equations</option><option>Circles and Arcs</option></select></label>
 </div>
@@ -78,6 +80,15 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <sc-for list="{{ chosen }}" as="a" hint-placeholder-count="1"><div style="display: grid; grid-template-columns: 130px 1fr auto; gap: 8px; align-items: center; font-weight: 500"><span style="font-size: 13px; font-weight: 700">{{ a.label }}</span><select aria-label="{{ a.pickLabel }}" style="height: 38px; border-radius: 10px; border: 1px solid #C4CAD9; padding: 0 10px; font: inherit; font-size: 13px; background: #FFFFFF"><sc-for list="{{ a.opts }}" as="o" hint-placeholder-count="2"><option>{{ o }}</option></sc-for></select><a href="QuestionBank.dc.html" style="font-size: 12px; font-weight: 700; text-decoration: none">+ Build new</a></div></sc-for>
 <sc-if value="{{ attErr }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #B4480C; font-weight: 600">Add at least one assessment. Learners practice with it beside the video, and wrong answers go to their Mistake bank.</span></sc-if>
 <span style="font-size: 12px; font-weight: 500; color: #4A5270">Learners see these beside the video. Pick from your question bank or build a new one.</span></div>
+
+<div style="{{ lbl }}"><span>Study files <span style="font-weight: 500; color: #4A5270">handouts, reviewer PDF, slides or a formula sheet learners can download</span></span>
+<sc-for list="{{ files }}" as="f" hint-placeholder-count="2"><div style="display: flex; gap: 10px; align-items: center; padding: 8px 12px; border-radius: 10px; background: #F5F7FB; font-weight: 500; font-size: 13px"><span>{{ f.icon }}</span><span style="flex: 1"><b>{{ f.name }}</b> · {{ f.size }}</span><button type="button" onClick="{{ f.remove }}" aria-label="Remove {{ f.name }}" style="border: 0; background: transparent; color: #B4480C; font: inherit; font-weight: 700; cursor: pointer">Remove</button></div></sc-for>
+<button type="button" onClick="{{ addFile }}" style="align-self: flex-start; padding: 8px 14px; border-radius: 10px; border: 1px dashed #C4CAD9; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">＋ Add file</button></div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
+<div style="{{ lbl }}"><span>Chapters <span style="font-weight: 500; color: #4A5270">optional, one per line</span></span><textarea rows="3" placeholder="0:00 Intro&#10;2:15 Slope-intercept form&#10;7:40 Speed drills" style="{{ field }} height: auto; padding: 10px 12px; resize: vertical"></textarea></div>
+<label style="{{ lbl }}">Key takeaways <span style="font-weight: 500; color: #4A5270">optional, shown under the video</span><textarea rows="3" placeholder="What learners should remember" style="{{ field }} height: auto; padding: 10px 12px; resize: vertical"></textarea></label>
+</div>
 <div style="{{ lbl }}">Visibility<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ visOpts }}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.pressed }}" style="{{ o.style }}"><b>{{ o.label }}</b><br><span style="font-size: 12px; font-weight: 500">{{ o.hint }}</span></button></sc-for></div></div>
 <div style="display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid #EEF0F5; padding-top: 12px"><button type="button" onClick="{{ saveDraft }}" style="padding: 11px 18px; border-radius: 12px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Save draft</button><button type="button" onClick="{{ publish }}" style="{{ pubStyle }}">Publish</button></div>
 </div>
@@ -91,7 +102,7 @@ constructor(props) { super(props); this.state = { tab: 'pub', q: '', added: [], 
 renderVals() {
 const st = this.state;
 const BASE = [
-{ t: 'Circles & arcs: full walkthrough', short: 'Circles & arcs', bg: '#FFF4D1', len: '18:40', date: 'Nov 24', link: 'LET Secondary Math Major', views: '8.4k', likes: 842, comments: 3, vis: 'Public', asmt: '5 assessments', status: 'pub' },
+{ t: 'Circles & arcs: full walkthrough', short: 'Circles & arcs', bg: '#FFF4D1', len: '18:40', date: 'Nov 24', link: 'LET Secondary Math Major', views: '8.4k', likes: 842, comments: 3, vis: 'Public', asmt: '5 assessments · 2 files', status: 'pub' },
 { t: 'UPCAT test-day checklist', short: 'Test day', bg: '#FFEDDF', len: '9:30', date: 'Nov 2', link: 'Not linked', views: '21k', likes: '1.9k', comments: 48, vis: 'Public', asmt: '1 quiz', status: 'pub' },
 { t: 'Child and Adolescent Development recap', short: 'Child dev', bg: '#DDF5EF', len: '32:05', date: 'Nov 20', link: 'LET Full Review 2027', views: '1.2k', likes: 210, comments: 12, vis: 'Enrolled only', asmt: '1 quiz', status: 'pub' },
 { t: 'Mock exam #3 answer walkthrough', short: 'Mock #3', bg: '#ECEDFF', len: '41:10', date: 'Draft', link: 'LET Full Review 2027', views: '—', likes: '—', comments: '—', vis: 'Enrolled only', asmt: 'Needs an assessment to publish', status: 'draft' }
@@ -112,9 +123,11 @@ const chosen = ATT.filter((_, k) => st.att[k]).map(label => ({ label, opts: BANK
 const VIS = [['Public', 'Everyone on Rebyu'], ['Enrolled only', 'Learners in the linked program'], ['Unlisted', 'Only people with the link']];
 const visOpts = VIS.map(([label, hint]) => ({ label, hint, pressed: st.vis === label ? 'true' : 'false', pick: () => this.setState({ vis: label }), style: 'flex: 1; min-width: 150px; text-align: left; padding: 10px 12px; border-radius: 12px; font: inherit; font-size: 13px; cursor: pointer; ' + (st.vis === label ? 'border: 1.5px solid #3B3FD8; background: #ECEDFF; color: #10162F;' : 'border: 1px solid #E3E7F0; background: #FFFFFF; color: #10162F;') }));
 const nAtt = Object.values(st.att).filter(Boolean).length;
-const make = status => ({ t: st.title.trim(), short: st.title.trim().split(' ').slice(0, 2).join(' '), bg: '#FFF4D1', len: '14:18', date: status === 'pub' ? 'Dec 2' : 'Draft', link: 'Not linked', views: status === 'pub' ? '0' : '—', likes: status === 'pub' ? 0 : '—', comments: status === 'pub' ? 0 : '—', vis: st.vis, asmt: nAtt ? nAtt + (nAtt === 1 ? ' assessment' : ' assessments') : 'Needs an assessment to publish', status });
+const FILES = [['📄', 'linear-equations-handout.pdf', '1.4 MB'], ['📊', 'speed-drills-slides.pdf', '3.1 MB'], ['🖼', 'algebra-formula-sheet.png', '420 KB']];
+const files = st.files || [];
+const make = status => ({ t: st.title.trim(), short: st.title.trim().split(' ').slice(0, 2).join(' '), bg: '#FFF4D1', len: '14:18', date: status === 'pub' ? 'Dec 2' : 'Draft', link: 'Not linked', views: status === 'pub' ? '0' : '—', likes: status === 'pub' ? 0 : '—', comments: status === 'pub' ? 0 : '—', vis: st.vis, asmt: nAtt ? nAtt + (nAtt === 1 ? ' assessment' : ' assessments') + (files.length ? ' · ' + files.length + (files.length === 1 ? ' file' : ' files') : '') : 'Needs an assessment to publish', status });
 const canPub = st.file && st.title.trim() && nAtt > 0;
-const finish = status => { if (!st.title.trim() || (status === 'pub' && !nAtt)) return this.setState({ tried: true }); this.setState({ added: [make(status), ...st.added], up: false, file: false, title: '', tried: false, tab: status, toast: status === 'pub' ? 'Video published to your channel.' : 'Saved as a draft.' }); };
+const finish = status => { if (!st.title.trim() || (status === 'pub' && !nAtt)) return this.setState({ tried: true }); this.setState({ added: [make(status), ...st.added], up: false, file: false, title: '', tried: false, att: {}, files: [], tab: status, toast: status === 'pub' ? 'Video published to your channel.' : 'Saved as a draft.' }); };
 return {
   vidCount: pub.length, toast: st.toast, tabs, rows, empty: !rows.length, q: st.q, onQ: e => this.setState({ q: e.target.value }),
   kpis: [{ l: 'Views · 28 days', v: '64.5k', d: '+12% vs last period' }, { l: 'Watch time', v: '3,940 h', d: '+8%' }, { l: 'New followers', v: '1,204', d: '+19%' }, { l: 'Enrolled from videos', v: '86', d: '+23 this month' }],
@@ -122,6 +135,8 @@ return {
   noFile: !st.file, hasFile: st.file, pickFile: () => this.setState({ file: true }),
   title: st.title, onTitle: e => this.setState({ title: e.target.value }), titleErr: st.tried && !st.title.trim(), 
   attach, visOpts,
+  files: files.map((f, i) => ({ icon: f[0], name: f[1], size: f[2], remove: () => this.setState({ files: files.filter((_, j) => j !== i) }) })),
+  addFile: () => { const next = FILES.find(f => !files.some(x => x[1] === f[1])); if (next) this.setState({ files: [...files, next] }); },
   saveDraft: () => finish('draft'), publish: () => { if (!st.file) return; finish('pub'); }, chosen, attErr: st.tried && !nAtt,
   pubStyle: 'padding: 11px 20px; border-radius: 12px; border: 0; font: inherit; font-weight: 800; ' + (canPub ? 'background: #3B3FD8; color: #FFFFFF; cursor: pointer;' : 'background: #E3E7F0; color: #5A6280;'),
   lbl: 'display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700;',
