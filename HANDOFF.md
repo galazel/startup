@@ -36,6 +36,7 @@ Open them as a visual and behavioral reference — they are NOT production code
 - `ForEducators.dc.html` — For Educators: features cover instructors per course, approvals queue, admins & access (super admin + co-admins), question bank and import, AI tools and credit packs, channel, wallet, payouts; FAQ explains instructors vs co-admins and AI credits.
 - `ForInstructors.dc.html` — For Instructors: 10 feature cards (view-only curriculum with learner preview, assessment builder, class games, at-risk recommendations, grading inbox, announcements & Q&A, live classes, my profile); a "Turn Review Into a Game" card; FAQ says lessons are not editable.
 - `About.dc.html` — About Us
+- `Pricing.dc.html` — Pricing (header link between Who It's For and FAQ). Learners / Review centers & creators switch. Learners: Weekly / Monthly / Yearly toggle over Free ₱0, Plus ₱59/₱199/₱1,990, Pro ₱119/₱399/₱3,990 with AI credits per period (same numbers as AIUsage); College Prep add-on ₱100 for 7 days / ₱299 for 30 days; review programs priced by each center (₱950 to ₱12,000). Centers: ₱0 to join, 10% platform fee per paid enrollment with a price → fee → you receive calculator, AI credit packs (Starter 500/₱299, Pro 2,500/₱1,199, Center Pack 10,000/₱3,999, same as AICredits); instructors and co-admins free. Pricing FAQ. All prices are prototype values.
 - `SiteHeader.dc.html` — Component · Site header
 - `SiteFooter.dc.html` — Component · Site footer
 - `SignIn.dc.html` — Sign in / create account

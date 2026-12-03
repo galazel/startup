@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rebyu — Pricing</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F7FB}
+a{color:#3B3FD8}a:hover{color:#272AA8}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #10162F; background: #F5F7FB; width: 100%">
+<dc-import name="SiteHeader" active="pricing" hint-size="100%,80px"></dc-import>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 64px 24px 24px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center">
+<span style="padding: 8px 14px; border-radius: 999px; background: #ECEDFF; color: #3B3FD8; font-weight: 700; font-size: 13px; letter-spacing: 0.08em">PRICING</span>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 60px; line-height: 1.02">Start free. Pay for what helps.</h1>
+<p style="margin: 0; max-width: 680px; font-size: 18px; line-height: 1.6; color: #4A5270">Studying on Rebyu is free. AI features run on credits, College Prep tracks unlock by the week or month, and review centers only pay when they earn.</p>
+<div role="tablist" aria-label="Who is paying" style="display: inline-flex; gap: 4px; padding: 5px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E3E7F0">
+<sc-for list="{{ audTabs }}" as="t" hint-placeholder-count="2"><button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
+</div>
+</section>
+
+<!-- LEARNERS -->
+<sc-if value="{{ isLearner }}" hint-placeholder-val="{{ true }}">
+<section style="max-width: 1240px; margin: 0 auto; padding: 16px 24px 56px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; justify-content: center"><div role="tablist" aria-label="Billing period" style="display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; background: #E9ECF4">
+<sc-for list="{{ perTabs }}" as="t" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
+</div></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; align-items: stretch">
+<sc-for list="{{ plans }}" as="p" hint-placeholder-count="3"><article style="{{ p.card }}">
+<div style="display: flex; justify-content: space-between; align-items: center"><b style="font-size: 20px">{{ p.name }}</b><sc-if value="{{ p.tag }}" hint-placeholder-val="{{ false }}"><span style="padding: 4px 10px; border-radius: 999px; background: #FFC93C; color: #10162F; font-size: 12px; font-weight: 800">{{ p.tag }}</span></sc-if></div>
+<div style="display: flex; align-items: baseline; gap: 6px"><b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 48px; line-height: 1">{{ p.price }}</b><span style="color: {{ p.sub }}">{{ p.per }}</span></div>
+<span style="padding: 10px 12px; border-radius: 12px; background: {{ p.creditBg }}; font-size: 13px; font-weight: 600">{{ p.credits }}</span>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; flex: 1"><sc-for list="{{ p.features }}" as="f" hint-placeholder-count="4"><li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.45"><span aria-hidden="true" style="color: {{ p.check }}; font-weight: 800">✓</span>{{ f.t }}</li></sc-for></ul>
+<a href="SignIn.dc.html" style="{{ p.cta }}">{{ p.ctaLabel }}</a>
+</article></sc-for>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px">
+<article style="background: #FFF4D1; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: #6B4A00">ADD-ON · COLLEGE PREP</span>
+<b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px">Unlock a full exam track</b>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #4A5270">Lesson previews and the diagnostic are free. Unlocking gives all lessons in every subject, unlimited quiz and mock retakes, full explanations and a certificate per subject.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<div style="flex: 1 1 140px; background: #FFFFFF; border-radius: 16px; padding: 14px"><b style="font-size: 24px">₱100</b><div style="font-size: 13px; color: #4A5270">for 7 days · final push</div></div>
+<div style="flex: 1 1 140px; background: #FFFFFF; border: 2px solid #FFC93C; border-radius: 16px; padding: 14px"><b style="font-size: 24px">₱299</b><div style="font-size: 13px; color: #4A5270">for 30 days · about ₱10 a day</div></div>
+</div>
+</article>
+<article style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: #3B3FD8">REVIEW PROGRAMS</span>
+<b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px">Priced by each review center</b>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #4A5270">Join a center's program for its lessons, live classes, instructors and class games. The center sets the price; you see it before you enroll.</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px; font-weight: 700"><span style="padding: 6px 10px; border-radius: 999px; background: #ECEDFF">Short courses from ₱950</span><span style="padding: 6px 10px; border-radius: 999px; background: #ECEDFF">Full board reviews up to ₱12,000</span></div>
+<a href="Educators.dc.html" style="align-self: flex-start; font-weight: 700">Browse review centers →</a>
+</article>
+</div>
+<p style="margin: 0; text-align: center; font-size: 13px; color: #5A6280">Pay with GCash, Maya, QR Ph or card. Coins you earn by studying are never sold and never cost money.</p>
+</section>
+</sc-if>
+
+<!-- CENTERS -->
+<sc-if value="{{ isCenter }}" hint-placeholder-val="{{ false }}">
+<section style="max-width: 1240px; margin: 0 auto; padding: 16px 24px 56px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px">
+<article style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<b style="font-size: 20px">Join and publish</b>
+<div style="display: flex; align-items: baseline; gap: 6px"><b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 48px; line-height: 1">₱0</b><span style="color: #4A5270">to start</span></div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 14px"><sc-for list="{{ freeList }}" as="f" hint-placeholder-count="5"><li style="display: flex; gap: 10px"><span aria-hidden="true" style="color: #0F6B5A; font-weight: 800">✓</span>{{ f.t }}</li></sc-for></ul>
+</article>
+<article style="background: #3B3FD8; color: #FFFFFF; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 16px 36px rgba(59,63,216,0.3)">
+<b style="font-size: 20px">Platform fee</b>
+<div style="display: flex; align-items: baseline; gap: 6px"><b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 48px; line-height: 1">10%</b><span style="color: #E4E5FF">per paid enrollment</span></div>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #E4E5FF">Only when a learner pays. No monthly subscription, no setup fee.</p>
+<div style="background: rgba(255,255,255,0.14); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 6px; font-size: 14px">
+<label style="display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 700">Course price<select onChange="{{ pickPrice }}" style="padding: 6px 8px; border-radius: 8px; border: 0; font: inherit"><sc-for list="{{ priceOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}" selected="{{ o.sel }}">{{ o.label }}</option></sc-for></select></label>
+<div style="display: flex; justify-content: space-between"><span>Rebyu fee (10%)</span><span>−{{ feeLabel }}</span></div>
+<div style="display: flex; justify-content: space-between; border-top: 1px solid rgba(255,255,255,0.3); padding-top: 6px; font-weight: 800"><span>You receive</span><span>{{ netLabel }}</span></div>
+</div>
+<span style="font-size: 12px; color: #E4E5FF">Payment provider charges may apply to withdrawals. [VERIFY BEFORE LAUNCH]</span>
+</article>
+<article style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<b style="font-size: 20px">AI credit packs</b>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #4A5270">For the AI tools: build courses, add lessons, import past papers, generate exams. Shared by your admins and instructors. Credits never expire.</p>
+<sc-for list="{{ packs }}" as="k" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 14px; background: #F5F7FB"><span><b>{{ k.name }}</b> · {{ k.credits }} credits<br><span style="font-size: 12px; color: #4A5270">{{ k.per }}</span></span><b style="font-size: 18px">{{ k.price }}</b></div></sc-for>
+</article>
+</div>
+<div style="background: #DDF5EF; border-radius: 24px; padding: 22px 24px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 6px"><b style="font-size: 18px">Instructors and co-admins are free</b><span style="font-size: 14px; line-height: 1.55; color: #0B3B32">No per-seat charge. Invite as many co-admins and course instructors as you need. Instructors never pay; their AI drafts use the center's credits.</span></div>
+<a href="ForEducators.dc.html" style="padding: 14px 20px; border-radius: 14px; background: #10162F; color: #FFFFFF; font-weight: 700; text-decoration: none">Become a partner</a>
+</div>
+</section>
+</sc-if>
+
+<section style="max-width: 900px; margin: 0 auto; padding: 0 24px 72px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px">Pricing FAQ</h2>
+<sc-for list="{{ faq }}" as="q" hint-placeholder-count="6"><details style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 18px; padding: 18px 22px"><summary style="font-weight: 700; font-size: 17px; cursor: pointer">{{ q.q }}</summary><p style="margin: 10px 0 0; color: #4A5270; line-height: 1.6">{{ q.a }}</p></details></sc-for>
+<p style="margin: 8px 0 0; font-size: 12px; color: #5A6280">Prices are for the prototype and may change before launch.</p>
+</section>
+<dc-import name="SiteFooter" hint-size="100%,320px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2400}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { aud: 'learner', period: 'month', price: 4500 }; }
+renderVals() {
+const st = this.state;
+const fmt = n => '₱' + n.toLocaleString('en-US');
+const tab = (on, big) => 'padding: ' + (big ? '10px 20px' : '8px 16px') + '; border: 0; border-radius: ' + (big ? '12px' : '9px') + '; font: inherit; font-size: ' + (big ? '15px' : '14px') + '; font-weight: 700; cursor: pointer; ' + (on ? 'background: #10162F; color: #FFFFFF;' : 'background: transparent; color: #4A5270;');
+const PER = { week: ['Weekly', 'a week'], month: ['Monthly', 'a month'], year: ['Yearly · 2 months free', 'a year'] };
+const CRED = { week: { plus: 200, pro: 500 }, month: { plus: 800, pro: 2000 }, year: { plus: 9600, pro: 24000 } };
+const PLANS = [
+  ['free', 'Free', { week: '₱0', month: '₱0', year: '₱0' }, '', ['College Prep lesson previews and the diagnostic', 'Mock exams, mistake bank and study plan', 'Workspace for your reviewers', 'Coins, rewards and class games']],
+  ['plus', 'Plus', { week: '₱59', month: '₱199', year: '₱1,990' }, 'Popular', ['AI Tutor with sources from your files', 'Flashcards, quizzes, mind maps and games from your files', 'Unlimited workspaces', 'Weak-topic analytics per workspace']],
+  ['pro', 'Pro', { week: '₱119', month: '₱399', year: '₱3,990' }, 'Best value', ['Everything in Plus', 'Mock exams and structured courses from your files', 'Priority AI Tutor', 'Best price per credit']]
+];
+const P = [['Starter', 500, 299], ['Pro', 2500, 1199], ['Center Pack', 10000, 3999]];
+const fee = Math.round(st.price * 0.1);
+return {
+  audTabs: [['learner', 'Learners'], ['center', 'Review centers & creators']].map(([id, label]) => ({ label, sel: st.aud === id ? 'true' : 'false', pick: () => this.setState({ aud: id }), style: tab(st.aud === id, true) })),
+  isLearner: st.aud === 'learner', isCenter: st.aud === 'center',
+  perTabs: Object.keys(PER).map(id => ({ label: PER[id][0], sel: st.period === id ? 'true' : 'false', pick: () => this.setState({ period: id }), style: tab(st.period === id, false) })),
+  plans: PLANS.map(([id, name, price, tag, feats]) => { const hi = id === 'plus'; const c = id === 'free' ? 0 : CRED[st.period][id];
+    return { name, tag, price: price[st.period], per: id === 'free' ? 'forever' : PER[st.period][1],
+      credits: c ? c.toLocaleString('en-US') + ' AI credits ' + PER[st.period][1] + ' · about ' + Math.floor(c / 2).toLocaleString('en-US') + ' tutor questions' : 'No AI credits',
+      features: feats.map(t => ({ t })), ctaLabel: id === 'free' ? 'Start free' : 'Choose ' + name,
+      card: 'border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 14px; ' + (hi ? 'background: #3B3FD8; color: #FFFFFF; box-shadow: 0 16px 36px rgba(59,63,216,0.3);' : 'background: #FFFFFF; border: 1px solid #E3E7F0; color: #10162F;'),
+      sub: hi ? '#E4E5FF' : '#4A5270', creditBg: hi ? 'rgba(255,255,255,0.14)' : '#F5F7FB', check: hi ? '#FFC93C' : '#0F6B5A',
+      cta: 'text-align: center; padding: 13px; border-radius: 12px; font-weight: 800; text-decoration: none; ' + (hi ? 'background: #FFC93C; color: #10162F;' : 'background: #10162F; color: #FFFFFF;') }; }),
+  freeList: ['Public center page and channel', 'Unlimited courses and lessons', 'Question bank and past-paper import', 'Sections, live classes and class games', 'Wallet and payouts after verification'].map(t => ({ t })),
+  priceOpts: [950, 3500, 4500, 12000].map(v => ({ v: String(v), label: fmt(v), sel: v === st.price })),
+  pickPrice: (e) => this.setState({ price: Number(e.target.value) }),
+  feeLabel: fmt(fee), netLabel: fmt(st.price - fee),
+  packs: P.map(([name, credits, price]) => ({ name, credits: credits.toLocaleString('en-US'), price: fmt(price), per: '₱' + (price / credits).toFixed(2) + ' per credit · ≈ ' + Math.round(credits / 160) + ' lessons' })),
+  faq: [
+    { q: 'Is Rebyu free?', a: 'Yes. Studying, mock exams, the mistake bank and the workspace are free. You pay only for AI credits, a College Prep unlock or a review program.' },
+    { q: 'What is an AI credit?', a: 'AI tools measure the text they read and write. A tutor question costs about 2 credits and a quiz about 10. Your balance and history are on the AI usage page.' },
+    { q: 'Can I cancel?', a: 'Yes, any time. Your plan stays active until the end of the period you paid for.' },
+    { q: 'Do review centers pay a subscription?', a: 'No. Centers keep 90% of each paid enrollment and buy AI credits only if they use the AI tools.' },
+    { q: 'Do instructors pay?', a: 'No. Instructors are invited by a center and use the center’s credits.' },
+    { q: 'Which payment methods work?', a: 'GCash, Maya, QR Ph and cards. Centers can also pay for credits from wallet earnings.' }
+  ]
+};
+}
+}
+</script>
+</body>
+</html>
