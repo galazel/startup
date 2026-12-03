@@ -54,7 +54,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <!-- Curriculum -->
 <sc-if value="{{ isCurr }}" hint-placeholder-val="{{ true }}">
 <sc-if value="{{ hasReview }}" hint-placeholder-val="{{ true }}"><section style="background: #FFFFFF; border: 2px solid #FFC93C; border-radius: 22px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 800">Waiting for your approval ({{ reviewCount }})</h2><span style="font-size: 13px; color: #4A5270">Instructors can't publish. Learners see these once you approve.</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 800">Waiting for your approval ({{ reviewCount }})</h2><span style="font-size: 13px; color: #4A5270">Assessments from your instructors. Learners see them once you approve.</span></div>
 <sc-for list="{{ reviews }}" as="r" hint-placeholder-count="3"><div style="display: flex; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid #E3E7F0; border-radius: 14px; flex-wrap: wrap">
 <span style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: {{ r.bg }}; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">{{ r.ini }}</span>
 <div style="flex: 1; min-width: 200px"><b style="font-size: 14px">{{ r.what }}</b><div style="font-size: 12px; color: #4A5270">{{ r.kind }} · from {{ r.who }} · {{ r.when }}</div></div>
@@ -189,7 +189,7 @@ reqs.push({ icon: '🏁', t: mj.title + ' exam', kind: 'Major category exam', ok
 return { n: i + 1, title: mj.title, middles };
 });
 const built = reqs.filter(r => r.ok).length, missing = reqs.length - built;
-const REVIEWS = st.c === 0 ? [['Literature: Philippine and world', 'Lesson', 'Ana Santos', 'AS', '#7FD8C4', '2 hours ago', 'Lesson.dc.html'], ['Literature: Philippine and world · quiz', 'Lesson quiz · 10 items', 'Ana Santos', 'AS', '#7FD8C4', '2 hours ago', 'Quiz.dc.html'], ['English exam', 'Middle category exam · 30 items · opens Dec 8', 'Mark Reyes', 'MR', '#FFB3A7', 'Yesterday', 'MockExam.dc.html']] : [];
+const REVIEWS = st.c === 0 ? [['Test construction and item analysis · reteach quiz', 'Lesson quiz · 10 items · at-risk learners only', 'Ana Santos', 'AS', '#7FD8C4', '1 hour ago', 'Quiz.dc.html'], ['Literature: Philippine and world · quiz', 'Lesson quiz · 10 items', 'Ana Santos', 'AS', '#7FD8C4', '2 hours ago', 'Quiz.dc.html'], ['English exam', 'Middle category exam · 30 items · opens Dec 8', 'Mark Reyes', 'MR', '#FFB3A7', 'Yesterday', 'MockExam.dc.html']] : [];
 const reviewsLeft = REVIEWS.filter(r => !(st.reviewed || {})[r[0]]);
 const COL = ['#7FD8C4', '#8E91FF', '#FFB3A7', '#FFE08A', '#C9CBFF'];
 const emailOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(st.em.trim());

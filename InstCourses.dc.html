@@ -94,15 +94,13 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 <span style="width: 30px; height: 30px; border-radius: 50%; border: 1px solid #E3E7F0; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px">{{ l.n }}</span>
 <div style="flex: 1; min-width: 180px"><div style="font-weight: 700; font-size: 14px">{{ l.t }}</div><div style="font-size: 12px; color: #4A5270">{{ l.meta }} · edited {{ l.edited }}</div></div>
 <span style="{{ l.stateStyle }}">{{ l.state }}</span>
-<sc-if value="{{ l.canSubmit }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ l.submit }}" style="padding: 5px 10px; border-radius: 8px; border: 1px solid #0F6B5A; background: #FFFFFF; color: #0F6B5A; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer">Submit for review</button></sc-if>
 <sc-if value="{{ l.quiz }}" hint-placeholder-val="{{ true }}"><span style="font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #DDF5EF; color: #0F6B5A">✓ Quiz</span></sc-if>
 <sc-if value="{{ l.needQuiz }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ l.buildQuiz }}" style="padding: 5px 10px; border-radius: 8px; border: 1px solid #B4480C; background: #FFEDDF; color: #B4480C; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer">Build quiz</button></sc-if>
 <sc-if value="{{ l.canEdit }}" hint-placeholder-val="{{ true }}"><a href="{{ l.href }}" aria-label="{{ l.editLabel }}" style="font-weight: 800; font-size: 13px; text-decoration: none; color: #0F6B5A">Edit ↗</a></sc-if>
-<sc-if value="{{ l.viewOnly }}" hint-placeholder-val="{{ false }}"><a href="Lesson.dc.html" style="font-size: 13px; text-decoration: none; color: #4A5270">View</a></sc-if>
+<sc-if value="{{ l.viewOnly }}" hint-placeholder-val="{{ true }}"><a href="Lesson.dc.html" style="font-weight: 800; font-size: 13px; text-decoration: none; color: #0F6B5A">View lesson</a></sc-if>
 </div>
 </sc-for>
 <sc-if value="{{ md.empty }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #4A5270">No lessons match this filter.</span></sc-if>
-<sc-if value="{{ md.canAdd }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; gap: 8px"><button type="button" onClick="{{ md.addLesson }}" style="{{ dashed }}">+ Add lesson</button><button type="button" style="{{ dashed }}">⇪ Upload video</button><button type="button" style="{{ dashed }}">⇪ Upload PDF / slides</button></div></sc-if>
 </div>
 </sc-if>
 </div>
@@ -375,7 +373,7 @@ const state = st.submitted && st.submitted[t] ? 'In review' : state0;
 const qk = 'Lq' + i + '-' + j + '-' + k; const has = quiz || builtKey(qk);
 mTotal += 1; if (has) mDone += 1;
 if (inScope) { reqTotal += 1; if (has) reqBuilt += 1; required.push({ icon: '📝', t, kind: 'lesson quiz', ok: has, key: qk, open: openBuilder(t + ' · quiz', 'Lesson quiz', qk) }); }
-return { n: k + 1, t, meta, edited, state, quiz: has, canSubmit: inScope && state === 'Draft', submit: () => this.setState({ submitted: { ...(this.state.submitted || {}), [t]: true }, justPublished: t }), needQuiz: !has && inScope, canEdit: inScope, viewOnly: !inScope,
+return { n: k + 1, t, meta, edited, state, quiz: has, canSubmit: inScope && state === 'Draft', submit: () => this.setState({ submitted: { ...(this.state.submitted || {}), [t]: true }, justPublished: t }), needQuiz: !has && inScope, canEdit: false, viewOnly: true,
 href: 'LessonEditor.dc.html?l=' + encodeURIComponent(t), editLabel: 'Edit ' + t, buildQuiz: openBuilder(t + ' · quiz', 'Lesson quiz', qk),
 stateStyle: 'font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; ' + (state === 'Published' ? 'background: #ECEDFF; color: #3B3FD8;' : state === 'In review' ? 'background: #FFF4D1; color: #6B4A00;' : 'background: #F0F2F7; color: #4A5270;'),
 match: (!q || t.toLowerCase().includes(q)) && (st.filter === 'all' || (st.filter === 'quiz' && !has) || (st.filter === 'draft' && state === 'Draft')) };
@@ -384,7 +382,7 @@ const ek = 'Mx' + i + '-' + j; const examOk = md.exam || builtKey(ek);
 if (inScope) { reqTotal += 1; if (examOk) reqBuilt += 1; required.push({ icon: '🧩', t: md.title + ' exam', kind: 'module exam', ok: examOk, key: ek, open: openBuilder(md.title + ' exam', 'Module exam', ek) }); }
 const o = !!st.open[key];
 return { title: md.title, open: o, expanded: o ? 'true' : 'false', caret: o ? '▾' : '▸', countLabel: ls.length + (ls.length === 1 ? ' lesson' : ' lessons'), examLabel: examOk ? 'built' : 'required',
-lessons, empty: lessons.length === 0, canAdd: inScope,
+lessons, empty: lessons.length === 0,
 chevron: 'width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; ' + (o ? 'background: #0F6B5A; color: #FFFFFF;' : 'background: #F0F2F7; color: #10162F;'),
 toggle: () => this.setState({ open: { ...this.state.open, [key]: !this.state.open[key] } }),
 addLesson: () => this.setState({ added: { ...this.state.added, [key]: (this.state.added[key] || []).concat(['New lesson']) } }) };
@@ -612,8 +610,8 @@ return { ...peopleVals,
 isList: st.view !== 'course', isCourse: st.view === 'course', curDesc: DESC[st.c], notCurr: st.tab !== 'curr', goCurr: () => this.setState({ tab: 'curr' }), goAsmt: () => this.setState({ tab: 'asmt' }), goResults: () => this.setState({ tab: 'results' }), dueBadge: missing ? missing + ' due' : '', majorCount: majors.length, middleCount: majors.reduce((a, m) => a + m.middles.length, 0), lessonCount: majors.reduce((a, m) => a + m.middles.reduce((b, md) => b + md.lessons.length, 0), 0), heroIcon: 'width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,0.15); color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 18px;', backToList: () => this.setState({ view: 'list' }), courseCount: COURSES.length, curName: cur.name, curSection: cur.section, curStudents: cur.students, curScope: cur.scope,
 courses, tabs, filters, majors, required: reqList, reqTotal, reqBuilt,
 isCurr: st.tab === 'curr', isAsmt: st.tab === 'asmt', isResults: st.tab === 'results',
-allowed: ['View', 'Add lessons', 'Edit lessons', 'Build assessments', 'See students'], lockedLine: 'Your lessons and assessments go to the center admin for review before learners see them',
-scopeNote: cur.scopeIdx === null ? 'You can work on the whole program.' : 'You can edit ' + TREE[cur.scopeIdx].title + '. Other major categories are view only.',
+allowed: ['View curriculum', 'Build assessments', 'Grade answers', 'See students'], lockedLine: 'Lessons are added and edited by the center admin. Your assessments go to them for review before learners see them',
+scopeNote: 'The curriculum is view only. The center admin adds and edits lessons; you build assessments and teach' + (cur.scopeIdx === null ? ' the whole program.' : ' ' + TREE[cur.scopeIdx].title + '.'),
 q: st.q, onQ: e => this.setState({ q: e.target.value }),
 ...qb, ...recVals, builderTitle: ed.title, builderHeading: (ed.title || '').trim() || 'New assessment', builderType: ed.type, choices, qCount: st.qn, addQ: () => this.setState({ qn: this.state.qn + 1 }),
 publish: () => { const t = (ed.title || '').trim() || 'New assessment'; this.setState({ built: ed.key ? { ...this.state.built, [ed.key]: true } : this.state.built, editing: null, tab: 'curr', justPublished: t }); },

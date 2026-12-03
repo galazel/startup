@@ -21,7 +21,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 20px">
 <span style="align-self: flex-start; padding: 8px 14px; border-radius: 999px; background: #DDF5EF; color: #0F6B5A; font-weight: 700; font-size: 13px; letter-spacing: 0.08em">FOR INSTRUCTORS</span>
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 64px; line-height: 1.02">Focus on Teaching. Help Students Grow.</h1>
-<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #4A5270">Prepare lessons, create assessments, manage class sessions and monitor student progress in one workspace.</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #4A5270">Teach from your center’s curriculum, create assessments, run live classes and monitor student progress in one workspace.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="InstDashboard.dc.html" style="padding: 16px 26px; border-radius: 14px; background: #0F6B5A; color: #FFFFFF; font-weight: 700; text-decoration: none">Explore Instructor Tools</a><a href="ForEducators.dc.html" style="padding: 16px 26px; border-radius: 14px; border: 1.5px solid #10162F; color: #10162F; font-weight: 700; text-decoration: none">Become an Educator</a></div>
 </div>
 <div style="flex: 1 1 420px; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 24px 48px rgba(16,22,47,0.08)">
@@ -49,7 +49,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 
 <section style="max-width: 1240px; margin: 0 auto; padding: 0 24px 72px">
 <div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 28px; padding: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
-<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 800; color: #0F6B5A">Instructor can</span><span style="color: #4A5270; line-height: 1.6">Work on assigned courses, prepare lessons, assess students and support their class.</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 800; color: #0F6B5A">Instructor can</span><span style="color: #4A5270; line-height: 1.6">Teach assigned courses, build and grade assessments, and support their class.</span></div>
 <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 800; color: #3B3FD8">Educator can</span><span style="color: #4A5270; line-height: 1.6">Own and price programs, manage enrollments and team roles, and handle authorized payouts.</span></div>
 <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 800; color: #B4480C">Instructor cannot</span><span style="color: #4A5270; line-height: 1.6">Withdraw review center funds by default. Shared center-only settings.</span></div>
 </div>
@@ -80,16 +80,16 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3100}}'>
 class Component extends DCLogic {
 renderVals() {
-const F = [['Dashboard', 'Assigned courses, students, upcoming sessions and recent activity.', 'InstDashboard.dc.html'], ['Assigned Courses', 'Programs and subjects given to you.', 'InstCourses.dc.html'], ['Lesson Management', 'Upload PDFs, videos, slides and handouts.', 'InstCourses.dc.html'], ['Assessment Builder', 'Quizzes and timed mock exams with keys and explanations.', 'InstCourses.dc.html?tab=asmt'], ['AI Teaching Assistant', 'Draft outlines, summaries, questions and explanations.', 'InstCourses.dc.html?tab=asmt'], ['Student Analytics', 'Scores, lesson completion and commonly missed topics.', 'InstStudents.dc.html'], ['Live Classes', 'Schedule sessions and share links or recordings.', 'InstSchedule.dc.html'], ['Students & Q&A', 'Class rosters and learner questions.', 'InstStudents.dc.html']];
+const F = [['Dashboard', 'Assigned courses, students, upcoming sessions and recent activity.', 'InstDashboard.dc.html'], ['Assigned Courses', 'Programs and subjects given to you.', 'InstCourses.dc.html'], ['Curriculum View', 'See every lesson your center built, ready to teach from.', 'InstCourses.dc.html'], ['Assessment Builder', 'Eight question types, deadlines, automatic or manual checking, and competitive games.', 'InstCourses.dc.html'], ['Grading & Feedback', 'A grading inbox with rubrics for written and problem-solving answers.', 'InstStudents.dc.html?tab=grade'], ['Student Analytics', 'Scores, lesson completion and commonly missed topics.', 'InstStudents.dc.html'], ['Live Classes', 'Schedule sessions and share links or recordings.', 'InstSchedule.dc.html'], ['Students & Q&A', 'Class rosters and learner questions.', 'InstStudents.dc.html']];
 return {
 features: F.map(([t, d, href]) => ({ t, d, href })),
 tools: [
-{ title: 'Everything You Teach, Organized.', text: 'Open your assigned courses and find the lessons, files and assessments you need.', href: 'InstCourses.dc.html', bg: '#DDF5EF' },
+{ title: 'Everything You Teach, Organized.', text: 'Open your assigned courses to see the lessons and build the assessments you need.', href: 'InstCourses.dc.html', bg: '#DDF5EF' },
 { title: 'See What Students Understand.', text: 'Create practice tests, review class results and spot topics that need another explanation.', href: 'InstCourses.dc.html?tab=asmt', bg: '#ECEDFF' },
 { title: 'Spend Less Time on Repetitive Preparation.', text: 'Generate drafts, then check accuracy and edit everything before sharing.', href: 'InstCourses.dc.html?tab=asmt', bg: '#FFF4D1' },
 { title: 'Keep Classes and Questions Together.', text: 'Plan sessions, share Zoom or Google Meet links, upload replays and answer questions.', href: 'InstSchedule.dc.html', bg: '#FFEDDF' }
 ],
-steps: ['Receive an invitation from a review center.', 'Open your instructor workspace.', 'Review assigned courses.', 'Prepare lessons and assessments.', 'Teach and support learners.', 'Review performance and improve.'].map((t, i) => ({ t, n: i + 1 })),
+steps: ['Receive an invitation from a review center.', 'Open your instructor workspace.', 'Review assigned courses.', 'Build assessments for your lessons.', 'Teach and support learners.', 'Review performance and improve.'].map((t, i) => ({ t, n: i + 1 })),
 faq: [
 { q: 'How do I become an instructor?', a: 'A review center assigns or invites you, according to its onboarding process.' },
 { q: 'Can I publish my own paid program?', a: 'That belongs to an educator account.' },
