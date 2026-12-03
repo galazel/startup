@@ -110,7 +110,7 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 </section>
 </sc-if>
 
-<sc-if value="{{ justPublished }}" hint-placeholder-val="{{ false }}"><div role="status" style="background: #DDF5EF; border-radius: 14px; padding: 10px 14px; font-size: 14px">✓ Sent “{{ justPublished }}” to the center admin for review. Learners see it once it is approved.</div></sc-if>
+<sc-if value="{{ justPublished }}" hint-placeholder-val="{{ false }}"><div role="status" style="background: #DDF5EF; border-radius: 14px; padding: 10px 14px; font-size: 14px">✓ Published “{{ justPublished }}”. Learners in the section see it now, and the center admin can see it on the course page.</div></sc-if>
 <!-- ===== ASSESSMENTS ===== -->
 <sc-if value="{{ isAsmt }}" hint-placeholder-val="{{ false }}">
 
@@ -610,16 +610,16 @@ return { ...peopleVals,
 isList: st.view !== 'course', isCourse: st.view === 'course', curDesc: DESC[st.c], notCurr: st.tab !== 'curr', goCurr: () => this.setState({ tab: 'curr' }), goAsmt: () => this.setState({ tab: 'asmt' }), goResults: () => this.setState({ tab: 'results' }), dueBadge: missing ? missing + ' due' : '', majorCount: majors.length, middleCount: majors.reduce((a, m) => a + m.middles.length, 0), lessonCount: majors.reduce((a, m) => a + m.middles.reduce((b, md) => b + md.lessons.length, 0), 0), heroIcon: 'width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,0.15); color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 18px;', backToList: () => this.setState({ view: 'list' }), courseCount: COURSES.length, curName: cur.name, curSection: cur.section, curStudents: cur.students, curScope: cur.scope,
 courses, tabs, filters, majors, required: reqList, reqTotal, reqBuilt,
 isCurr: st.tab === 'curr', isAsmt: st.tab === 'asmt', isResults: st.tab === 'results',
-allowed: ['View curriculum', 'Build assessments', 'Grade answers', 'See students'], lockedLine: 'Lessons are added and edited by the center admin. Your assessments go to them for review before learners see them',
+allowed: ['View curriculum', 'Build assessments', 'Grade answers', 'See students'], lockedLine: 'Lessons are added and edited by the center admin. Your assessments publish straight to your learners',
 scopeNote: 'The curriculum is view only. The center admin adds and edits lessons; you build assessments and teach' + (cur.scopeIdx === null ? ' the whole program.' : ' ' + TREE[cur.scopeIdx].title + '.'),
 q: st.q, onQ: e => this.setState({ q: e.target.value }),
 ...qb, ...recVals, builderTitle: ed.title, builderHeading: (ed.title || '').trim() || 'New assessment', builderType: ed.type, choices, qCount: st.qn, addQ: () => this.setState({ qn: this.state.qn + 1 }),
 publish: () => { const t = (ed.title || '').trim() || 'New assessment'; this.setState({ built: ed.key ? { ...this.state.built, [ed.key]: true } : this.state.built, editing: null, tab: 'curr', justPublished: t }); },
 createAsmt: () => this.setState({ tab: 'asmt', editing: { title: '', type: 'Lesson quiz', key: null }, justPublished: '', rec: null, recOnly: false }),
 onBuilderTitle: e => this.setState({ editing: { ...ed, title: e.target.value } }),
-publishLabel: 'Submit for review', justPublished: st.justPublished || '',
+publishLabel: 'Publish', justPublished: st.justPublished || '',
 items: st.items, onItems: e => this.setState({ items: e.target.value }), aiCost: Number(st.items) * 4,
-genAi: () => this.setState({ qs: [...(this.state.qs || ['mcq', 'multi', 'short', 'desc']), 'mcq', 'mcq', 'multi', 'short'], aiDone: true, picker: false }), aiNote: st.aiDone ? '✓ Added AI drafts to the builder. Each is labeled AI-generated; review every item before you submit.' : 'Drafts are labeled AI-generated; review every item before you submit.', cost: { '10': 15, '25': 30, '50': 60 }[st.items],
+genAi: () => this.setState({ qs: [...(this.state.qs || ['mcq', 'multi', 'short', 'desc']), 'mcq', 'mcq', 'multi', 'short'], aiDone: true, picker: false }), aiNote: st.aiDone ? '✓ Added AI drafts to the builder. Each is labeled AI-generated; review every item before you publish.' : 'Drafts are labeled AI-generated; review every item before you publish.', cost: { '10': 15, '25': 30, '50': 60 }[st.items],
 kpis: [{ l: 'Class average', v: '68%' }, { l: 'Passing rate', v: '74%' }, { l: 'Submitted', v: '164 / 212' }, { l: 'Median time', v: '48 min' }],
 dist: [['0–20', 4], ['20–40', 11], ['40–60', 21], ['60–80', 78], ['80–100', 50]].map(([r, n]) => ({ r: r + '%', n, h: Math.round(n / 78 * 100), c: ['0–20', '20–40', '40–60'].includes(r) ? '#FFB48A' : '#0F6B5A' })),
 missed: [['Q14 · Sector area of a 120° sector', 58], ['Q22 · Inscribed angle theorem', 47], ['Q31 · Solving systems by elimination', 39]].map(([q, p]) => ({ q, p })),

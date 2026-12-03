@@ -93,7 +93,7 @@ constructor(props) { super(props); this.state = { done: { 3: true }, nudged: {} 
 renderVals() {
 const st = this.state;
 const chip = (s) => 'font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; ' + (s === 'At risk' ? 'background: #FFEDDF; color: #B4480C;' : s === 'Inactive' ? 'background: #F0F2F7; color: #4A5270;' : 'background: #FFF4D1; color: #6B4A00;');
-const TODO = [['3 assessments waiting for admin review', 'Literature quiz, English exam, reteach quiz'], ['Answer 8 student questions', 'Oldest is 2 days old'], ['Add the Zoom link for Thursday', 'LET Math Q&A · Section A'], ['Grade 5 written answers', 'Module 2 mock and Geometry exam'], ['Build 2 reteach quizzes', 'For your at-risk learners’ weakest lessons']];
+const TODO = [['Publish 3 draft assessments', 'Literature quiz, English exam, reteach quiz'], ['Answer 8 student questions', 'Oldest is 2 days old'], ['Add the Zoom link for Thursday', 'LET Math Q&A · Section A'], ['Grade 5 written answers', 'Module 2 mock and Geometry exam'], ['Build 2 reteach quizzes', 'For your at-risk learners’ weakest lessons']];
 return {
 kpis: [
 { l: 'My students', v: 276, d: '2 sections · 18 joined this week', ink: '#10162F', bg: '#FFFFFF', bd: '#E3E7F0', href: 'InstStudents.dc.html' },
