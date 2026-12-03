@@ -20,7 +20,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <section style="max-width: 1240px; margin: 0 auto; padding: 64px 24px 24px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center">
 <span style="padding: 8px 14px; border-radius: 999px; background: #ECEDFF; color: #3B3FD8; font-weight: 700; font-size: 13px; letter-spacing: 0.08em">PRICING</span>
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 60px; line-height: 1.02">Start free. Pay for what helps.</h1>
-<p style="margin: 0; max-width: 680px; font-size: 18px; line-height: 1.6; color: #4A5270">Studying on Rebyu is free. AI features run on credits, College Prep tracks unlock by the week or month, and review centers only pay when they earn.</p>
+<p style="margin: 0; max-width: 680px; font-size: 18px; line-height: 1.6; color: #4A5270">Studying on Rebyu is free. AI help is pay-as-you-go: buy credits once, use them whenever, and they never expire. Review centers only pay when they earn.</p>
 <div role="tablist" aria-label="Who is paying" style="display: inline-flex; gap: 4px; padding: 5px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E3E7F0">
 <sc-for list="{{ audTabs }}" as="t" hint-placeholder-count="2"><button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
 </div>
@@ -29,17 +29,31 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <!-- LEARNERS -->
 <sc-if value="{{ isLearner }}" hint-placeholder-val="{{ true }}">
 <section style="max-width: 1240px; margin: 0 auto; padding: 16px 24px 56px; display: flex; flex-direction: column; gap: 22px">
-<div style="display: flex; justify-content: center"><div role="tablist" aria-label="Billing period" style="display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; background: #E9ECF4">
-<sc-for list="{{ perTabs }}" as="t" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
-</div></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; align-items: stretch">
-<sc-for list="{{ plans }}" as="p" hint-placeholder-count="3"><article style="{{ p.card }}">
-<div style="display: flex; justify-content: space-between; align-items: center"><b style="font-size: 20px">{{ p.name }}</b><sc-if value="{{ p.tag }}" hint-placeholder-val="{{ false }}"><span style="padding: 4px 10px; border-radius: 999px; background: #FFC93C; color: #10162F; font-size: 12px; font-weight: 800">{{ p.tag }}</span></sc-if></div>
-<div style="display: flex; align-items: baseline; gap: 6px"><b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 48px; line-height: 1">{{ p.price }}</b><span style="color: {{ p.sub }}">{{ p.per }}</span></div>
-<span style="padding: 10px 12px; border-radius: 12px; background: {{ p.creditBg }}; font-size: 13px; font-weight: 600">{{ p.credits }}</span>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; flex: 1"><sc-for list="{{ p.features }}" as="f" hint-placeholder-count="4"><li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.45"><span aria-hidden="true" style="color: {{ p.check }}; font-weight: 800">✓</span>{{ f.t }}</li></sc-for></ul>
-<a href="SignIn.dc.html" style="{{ p.cta }}">{{ p.ctaLabel }}</a>
-</article></sc-for>
+<div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: stretch">
+<article style="flex: 1 1 320px; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<b style="font-size: 20px">Free, always</b>
+<div style="display: flex; align-items: baseline; gap: 6px"><b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 48px; line-height: 1">₱0</b><span style="color: #4A5270">no card needed</span></div>
+<span style="padding: 10px 12px; border-radius: 12px; background: #FFF4D1; font-size: 13px; font-weight: 700">🎁 20 free AI credits when you sign up, to try the AI Tutor</span>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; flex: 1"><sc-for list="{{ freeLearner }}" as="f" hint-placeholder-count="6"><li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.45"><span aria-hidden="true" style="color: #0F6B5A; font-weight: 800">✓</span>{{ f.t }}</li></sc-for></ul>
+<a href="SignIn.dc.html" style="text-align: center; padding: 13px; border-radius: 12px; font-weight: 800; text-decoration: none; background: #10162F; color: #FFFFFF">Start free</a>
+</article>
+<article style="flex: 2 1 560px; background: #3B3FD8; color: #FFFFFF; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 16px 36px rgba(59,63,216,0.3)">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap"><b style="font-size: 20px">AI credits · buy only when you need them</b><span style="font-size: 13px; color: #E4E5FF">One-time payment · no subscription · never expire</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px">
+<sc-for list="{{ lpacks }}" as="k" hint-placeholder-count="4"><button type="button" onClick="{{ k.pick }}" aria-pressed="{{ k.on }}" style="{{ k.style }}"><span style="font-size: 13px; font-weight: 700">{{ k.name }}</span><b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; line-height: 1.1">{{ k.price }}</b><span style="font-size: 12px; font-weight: 600">{{ k.credits }} credits</span><sc-if value="{{ k.tag }}" hint-placeholder-val="{{ false }}"><span style="padding: 2px 8px; border-radius: 999px; background: #FFC93C; color: #10162F; font-size: 11px; font-weight: 800">{{ k.tag }}</span></sc-if></button></sc-for>
+</div>
+<div style="background: rgba(255,255,255,0.12); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<b style="font-size: 15px">{{ lpackName }} covers about</b>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px"><sc-for list="{{ covers }}" as="c" hint-placeholder-count="4"><div style="display: flex; flex-direction: column"><b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px">{{ c.n }}</b><span style="font-size: 13px; color: #E4E5FF">{{ c.l }}</span></div></sc-for></div>
+<span style="font-size: 12px; color: #E4E5FF">Or any mix. {{ lpackPer }}</span>
+</div>
+<a href="SignIn.dc.html" style="align-self: flex-start; padding: 13px 20px; border-radius: 12px; font-weight: 800; text-decoration: none; background: #FFC93C; color: #10162F">Get {{ lpackName }} · {{ lpackPrice }}</a>
+</article>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 20px 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap"><b style="font-size: 18px">What AI costs</b><span style="font-size: 13px; color: #4A5270">Every tool shows its cost before it runs. Studying without AI never uses credits.</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px"><sc-for list="{{ costs }}" as="c" hint-placeholder-count="6"><div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 14px; border-radius: 14px; background: #F5F7FB; font-size: 14px"><span>{{ c.icon }} {{ c.l }}</span><b style="white-space: nowrap">{{ c.n }}</b></div></sc-for></div>
 </div>
 
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px">
@@ -107,31 +121,26 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2400}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { aud: 'learner', period: 'month', price: 4500 }; }
+constructor(props) { super(props); this.state = { aud: 'learner', lpack: 1, price: 4500 }; }
 renderVals() {
 const st = this.state;
 const fmt = n => '₱' + n.toLocaleString('en-US');
 const tab = (on, big) => 'padding: ' + (big ? '10px 20px' : '8px 16px') + '; border: 0; border-radius: ' + (big ? '12px' : '9px') + '; font: inherit; font-size: ' + (big ? '15px' : '14px') + '; font-weight: 700; cursor: pointer; ' + (on ? 'background: #10162F; color: #FFFFFF;' : 'background: transparent; color: #4A5270;');
-const PER = { week: ['Weekly', 'a week'], month: ['Monthly', 'a month'], year: ['Yearly · 2 months free', 'a year'] };
-const CRED = { week: { plus: 200, pro: 500 }, month: { plus: 800, pro: 2000 }, year: { plus: 9600, pro: 24000 } };
-const PLANS = [
-  ['free', 'Free', { week: '₱0', month: '₱0', year: '₱0' }, '', ['College Prep lesson previews and the diagnostic', 'Mock exams, mistake bank and study plan', 'Workspace for your reviewers', 'Coins, rewards and class games']],
-  ['plus', 'Plus', { week: '₱59', month: '₱199', year: '₱1,990' }, 'Popular', ['AI Tutor with sources from your files', 'Flashcards, quizzes, mind maps and games from your files', 'Unlimited workspaces', 'Weak-topic analytics per workspace']],
-  ['pro', 'Pro', { week: '₱119', month: '₱399', year: '₱3,990' }, 'Best value', ['Everything in Plus', 'Mock exams and structured courses from your files', 'Priority AI Tutor', 'Best price per credit']]
-];
+const LP = [['Try it', 100, 49, ''], ['Study', 400, 149, 'Most picked'], ['Review', 1200, 349, ''], ['Exam season', 3000, 749, 'Best value']];
+const COST = [['💬', 'AI Tutor question', 2], ['🧠', 'Mind map from a file', 6], ['🃏', 'Flashcards from a file', 8], ['📝', 'Quiz from a file', 10], ['🎮', 'Study game', 10], ['⏱', 'Mock exam from a file', 40]];
+const lp = LP[st.lpack] || LP[1];
+const n = v => Math.floor(v).toLocaleString('en-US');
 const P = [['Starter', 500, 299], ['Pro', 2500, 1199], ['Center Pack', 10000, 3999]];
 const fee = Math.round(st.price * 0.1);
 return {
   audTabs: [['learner', 'Learners'], ['center', 'Review centers & creators']].map(([id, label]) => ({ label, sel: st.aud === id ? 'true' : 'false', pick: () => this.setState({ aud: id }), style: tab(st.aud === id, true) })),
   isLearner: st.aud === 'learner', isCenter: st.aud === 'center',
-  perTabs: Object.keys(PER).map(id => ({ label: PER[id][0], sel: st.period === id ? 'true' : 'false', pick: () => this.setState({ period: id }), style: tab(st.period === id, false) })),
-  plans: PLANS.map(([id, name, price, tag, feats]) => { const hi = id === 'plus'; const c = id === 'free' ? 0 : CRED[st.period][id];
-    return { name, tag, price: price[st.period], per: id === 'free' ? 'forever' : PER[st.period][1],
-      credits: c ? c.toLocaleString('en-US') + ' AI credits ' + PER[st.period][1] + ' · about ' + Math.floor(c / 2).toLocaleString('en-US') + ' tutor questions' : 'No AI credits',
-      features: feats.map(t => ({ t })), ctaLabel: id === 'free' ? 'Start free' : 'Choose ' + name,
-      card: 'border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 14px; ' + (hi ? 'background: #3B3FD8; color: #FFFFFF; box-shadow: 0 16px 36px rgba(59,63,216,0.3);' : 'background: #FFFFFF; border: 1px solid #E3E7F0; color: #10162F;'),
-      sub: hi ? '#E4E5FF' : '#4A5270', creditBg: hi ? 'rgba(255,255,255,0.14)' : '#F5F7FB', check: hi ? '#FFC93C' : '#0F6B5A',
-      cta: 'text-align: center; padding: 13px; border-radius: 12px; font-weight: 800; text-decoration: none; ' + (hi ? 'background: #FFC93C; color: #10162F;' : 'background: #10162F; color: #FFFFFF;') }; }),
+  freeLearner: ['College Prep lesson previews and the diagnostic', 'Mock exams from the question bank', 'Mistake bank, calendar and study plan', 'Workspace for your reviewers', 'Coins, rewards, store and class games', 'Community and educator videos'].map(t => ({ t })),
+  lpacks: LP.map(([name, credits, price, tag], i) => { const on = i === (st.lpack ?? 1); return { name, tag, credits: credits.toLocaleString('en-US'), price: fmt(price), on: on ? 'true' : 'false', pick: () => this.setState({ lpack: i }),
+    style: 'display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px; border-radius: 16px; font: inherit; cursor: pointer; text-align: left; ' + (on ? 'background: #FFFFFF; color: #10162F; border: 2px solid #FFC93C;' : 'background: rgba(255,255,255,0.1); color: #FFFFFF; border: 1.5px solid rgba(255,255,255,0.35);') }; }),
+  lpackName: lp[0], lpackPrice: fmt(lp[2]), lpackPer: '₱' + (lp[2] / lp[1]).toFixed(2) + ' per credit.',
+  covers: [[lp[1] / 2, 'tutor questions'], [lp[1] / 10, 'quizzes from your files'], [lp[1] / 8, 'flashcard decks'], [lp[1] / 40, 'mock exams from your files']].map(([v, l]) => ({ n: n(v), l })),
+  costs: COST.map(([icon, l, c]) => ({ icon, l, n: c + ' credits' })),
   freeList: ['Public center page and channel', 'Unlimited courses and lessons', 'Question bank and past-paper import', 'Sections, live classes and class games', 'Wallet and payouts after verification'].map(t => ({ t })),
   priceOpts: [950, 3500, 4500, 12000].map(v => ({ v: String(v), label: fmt(v), sel: v === st.price })),
   pickPrice: (e) => this.setState({ price: Number(e.target.value) }),
@@ -140,7 +149,7 @@ return {
   faq: [
     { q: 'Is Rebyu free?', a: 'Yes. Studying, mock exams, the mistake bank and the workspace are free. You pay only for AI credits, a College Prep unlock or a review program.' },
     { q: 'What is an AI credit?', a: 'AI tools measure the text they read and write. A tutor question costs about 2 credits and a quiz about 10. Your balance and history are on the AI usage page.' },
-    { q: 'Can I cancel?', a: 'Yes, any time. Your plan stays active until the end of the period you paid for.' },
+    { q: 'Is there a subscription?', a: 'No. AI credits are a one-time purchase and never expire. Only the College Prep unlock is time-based (7 or 30 days), and it does not renew unless you choose to.' },
     { q: 'Do review centers pay a subscription?', a: 'No. Centers keep 90% of each paid enrollment and buy AI credits only if they use the AI tools.' },
     { q: 'Do instructors pay?', a: 'No. Instructors are invited by a center and use the center’s credits.' },
     { q: 'Which payment methods work?', a: 'GCash, Maya, QR Ph and cards. Centers can also pay for credits from wallet earnings.' }
