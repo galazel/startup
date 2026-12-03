@@ -97,7 +97,7 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 <sc-if value="{{ l.quiz }}" hint-placeholder-val="{{ true }}"><span style="font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #DDF5EF; color: #0F6B5A">✓ Quiz</span></sc-if>
 <sc-if value="{{ l.needQuiz }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ l.buildQuiz }}" style="padding: 5px 10px; border-radius: 8px; border: 1px solid #B4480C; background: #FFEDDF; color: #B4480C; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer">Build quiz</button></sc-if>
 <sc-if value="{{ l.canEdit }}" hint-placeholder-val="{{ true }}"><a href="{{ l.href }}" aria-label="{{ l.editLabel }}" style="font-weight: 800; font-size: 13px; text-decoration: none; color: #0F6B5A">Edit ↗</a></sc-if>
-<sc-if value="{{ l.viewOnly }}" hint-placeholder-val="{{ true }}"><a href="Lesson.dc.html" style="font-weight: 800; font-size: 13px; text-decoration: none; color: #0F6B5A">View lesson</a></sc-if>
+<sc-if value="{{ l.viewOnly }}" hint-placeholder-val="{{ true }}"><a href="Lesson.dc.html?preview=instructor" style="font-weight: 800; font-size: 13px; text-decoration: none; color: #0F6B5A">👁 Preview as learner</a></sc-if>
 </div>
 </sc-for>
 <sc-if value="{{ md.empty }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #4A5270">No lessons match this filter.</span></sc-if>
