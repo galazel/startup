@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Rebyu — Account settings</title>
 <script src="./support.js?v=5"></script>
-<script src="./gift-ledger.js"></script>
+<script src="./gift-ledger.js?v=2"></script>
 </head>
 <body>
 <x-dc>
@@ -75,8 +75,8 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </section>
 
 <section style="{{ card }}">
-<div><h2 style="{{ h2 }}">Gift earnings</h2><p style="{{ sub }}">See cash-value gifts you’ve received and request a simulated cash-out.</p></div>
-<a href="Profile.dc.html?tab=gifts" style="align-self:flex-start;font-size:14px;font-weight:700">View gift earnings →</a>
+<div><h2 style="{{ h2 }}">Creator earnings</h2><p style="{{ sub }}">See gifts, earnings from shared resources, and simulated cash-outs.</p></div>
+<a href="Profile.dc.html?tab=gifts" style="align-self:flex-start;font-size:14px;font-weight:700">View earnings →</a>
 </section>
 
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px">
@@ -216,7 +216,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
-const T = [['profile', 'Profile', '👤'], ['gifts', 'Gifts', '🎁'], ['account', 'Account', '⚙️'], ['ai', 'AI usage', '✦'], ['billing', 'Plan & billing', '💳'], ['notifications', 'Notifications', '🔔'], ['security', 'Security', '🛡']];
+const T = [['profile', 'Profile', '👤'], ['gifts', 'Earnings', '🎁'], ['account', 'Account', '⚙️'], ['ai', 'AI usage', '✦'], ['billing', 'Plan & billing', '💳'], ['notifications', 'Notifications', '🔔'], ['security', 'Security', '🛡']];
 class Component extends DCLogic {
 constructor(props) {
 super(props);

@@ -1,6 +1,8 @@
 (function () {
   const self = 'juan.dc';
   const key = 'rebyu-demo-gift-ledger';
+  const accessPrefix = 'rebyu-demo-resource-access:';
+  const accessValue = 100;
   const options = [
     { id: 'star', name: 'Star', icon: '⭐', centavos: 2500 },
     { id: 'coffee', name: 'Coffee', icon: '☕', centavos: 5000 },
@@ -21,12 +23,55 @@
     return { gifts: [], payouts: [] };
   }
 
+  const sampleAccess = { recipient: self, name: 'Juan Dela Cruz', source: 'Reading review notes', channel: 'Community', centavos: accessValue, sample: true };
+
+  function recordedAccess() {
+    const entries = [];
+    try {
+      for (const storageKey of Object.keys(localStorage)) {
+        if (!storageKey.startsWith(accessPrefix)) continue;
+        const entry = JSON.parse(localStorage.getItem(storageKey));
+        if (entry?.recipient && entry.centavos === accessValue) entries.push(entry);
+      }
+    } catch {
+      // Resource access still works when browser storage is unavailable.
+    }
+    return entries.sort((a, b) => b.openedAt - a.openedAt);
+  }
+
+  function recordResourceAccess(resource) {
+    if (!resource.creator || resource.creator.recipient === self) return;
+    const storageKey = accessPrefix + self + ':' + resource.id;
+    try {
+      if (localStorage.getItem(storageKey)) return;
+      localStorage.setItem(storageKey, JSON.stringify({
+        ...resource.creator,
+        source: resource.title,
+        channel: resource.channel,
+        centavos: accessValue,
+        openedAt: Date.now(),
+      }));
+    } catch {
+      // The content stays available if demo earnings could not be stored.
+    }
+  }
+
+  function resourceEarners() {
+    const creators = new Map();
+    for (const entry of recordedAccess()) {
+      if (!creators.has(entry.recipient)) creators.set(entry.recipient, entry.name);
+    }
+    return Array.from(creators, ([recipient, name]) => ({ recipient, name }));
+  }
+
   function summary(recipient, ledger = read()) {
     const gifts = [...ledger.gifts, ...samples].filter(gift => gift.recipient === recipient);
     const payouts = ledger.payouts.filter(payout => payout.recipient === recipient);
-    const total = gifts.reduce((sum, gift) => sum + gift.centavos, 0);
+    const resourceAccess = [...recordedAccess(), sampleAccess].filter(entry => entry.recipient === recipient);
+    const resourceTotal = resourceAccess.reduce((sum, entry) => sum + entry.centavos, 0);
+    const total = gifts.reduce((sum, gift) => sum + gift.centavos, resourceTotal);
     const pending = payouts.reduce((sum, payout) => sum + payout.centavos, 0);
-    return { gifts, payouts, total, pending, available: Math.max(0, total - pending), name: gifts[0]?.name };
+    return { gifts, resourceAccess, resourceTotal, payouts, total, pending, available: Math.max(0, total - pending), name: resourceAccess[0]?.name || gifts[0]?.name };
   }
 
   function send(target, giftId) {
@@ -48,5 +93,5 @@
   }
 
   const format = centavos => new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP' }).format(centavos / 100);
-  window.giftLedger = { self, options, format, send, summary, requestPayout };
+  window.giftLedger = { self, options, format, send, summary, requestPayout, recordResourceAccess, resourceEarners, accessValue };
 })();

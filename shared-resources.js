@@ -1,6 +1,7 @@
 (() => {
   const video = 'VideoWatch.dc.html';
   const community = 'Community.dc.html';
+  const videoCreator = { recipient: 'creator:Sir Migs Math', name: 'Sir Migs Math' };
   const catalog = {
     'circles-quiz': { title: 'Circles & arcs check', type: 'Quiz', page: 'Quiz.dc.html', source: video },
     'arc-length': { title: 'Arc length problems', type: 'Practice set', page: 'Quiz.dc.html', source: video },
@@ -8,14 +9,16 @@
     'geometry-mock': { title: 'Geometry mini mock', type: 'Timed mock', page: 'MockExam.dc.html', source: video },
     'circle-formulas': { title: 'Circle formulas deck', type: 'Flashcards', page: 'Flashcards.dc.html', source: video },
     'geometry-reviewer': { title: 'Circle geometry reviewer', type: 'Reviewer', page: 'SharedReviewer.dc.html', source: video },
-    'stoichiometry-drills': { title: 'Stoichiometry Drills deck', type: 'Flashcards', page: 'Flashcards.dc.html', source: community },
-    'reading-comprehension-mock': { title: 'Reading Comprehension Mock 1', type: 'Mock exam', page: 'MockExam.dc.html', source: community },
+    'stoichiometry-drills': { title: 'Stoichiometry Drills deck', type: 'Flashcards', page: 'Flashcards.dc.html', source: community, creator: { recipient: 'kuya_jun', name: 'u/kuya_jun' } },
+    'reading-comprehension-mock': { title: 'Reading Comprehension Mock 1', type: 'Mock exam', page: 'MockExam.dc.html', source: community, creator: { recipient: 'bea_r', name: 'u/bea_r' } },
   };
 
   function get(id) {
     if (!Object.hasOwn(catalog, id)) return null;
     const resource = catalog[id];
-    return { id, ...resource };
+    return resource.source === video
+      ? { id, ...resource, creator: videoCreator, channel: 'Videos' }
+      : { id, ...resource, channel: 'Community' };
   }
 
   const requested = () => get(new URLSearchParams(location.search).get('resource'));
@@ -42,7 +45,10 @@
       (params.has('resource') || page === 'SharedReviewer.dc.html');
     if ((!resource || page !== 'ResourceAccess.dc.html') && !isResourceView) return false;
 
-    if (resource?.page === page && learnerPackages.hasStudyAccess()) return false;
+    if (resource?.page === page && learnerPackages.hasStudyAccess()) {
+      window.giftLedger?.recordResourceAccess(resource);
+      return false;
+    }
     location.replace(!resource ? 'ResourceAccess.dc.html'
       : learnerPackages.hasStudyAccess() ? contentHref(resource) : upgradeHref(resource));
     return true;

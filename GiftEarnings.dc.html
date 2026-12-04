@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Gift earnings</title><script src="./support.js"></script></head>
+<html lang="en"><head><meta charset="utf-8"><title>Creator earnings</title><script src="./support.js"></script></head>
 <body><x-dc>
 <helmet><style>
 .gift-earnings{display:grid;gap:16px;padding:clamp(16px,3vw,24px);border:1px solid #E3E7F0;border-radius:24px;background:#FFF}
@@ -12,15 +12,18 @@
 .gift-totals dt{font-size:13px;color:#4A5270}
 .gift-totals dd{margin:5px 0 0;font-weight:800;font-size:21px}
 .gift-totals div:first-child{background:#ECEDFF}
+.gift-earnings-preview{font-size:13px;color:#4A5270}
+.gift-earnings-preview summary{cursor:pointer;font-weight:700}
+.gift-earnings-preview ul{display:grid;gap:7px;margin:8px 0 0;padding-left:20px}
 .gift-history{display:grid;gap:8px;list-style:none;margin:0;padding:0}
 .gift-history li{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap;padding:12px;border:1px solid #E3E7F0;border-radius:12px;font-size:14px;overflow-wrap:anywhere}
 .gift-earnings button{justify-self:start;border:0;border-radius:12px;background:#3B3FD8;color:#FFF;padding:11px 15px;font:inherit;font-weight:700;cursor:pointer}
 .gift-earnings button:disabled{opacity:.55;cursor:default}
 </style></helmet>
-<section class="gift-earnings" aria-label="Gift earnings">
-<header><h2>Gift earnings</h2><p class="gift-earnings-note">{{ description }}</p></header>
-<sc-if value="{{ recipientPreview }}"><a href="Profile.dc.html?tab=gifts">Back to my gift earnings</a></sc-if>
-<dl class="gift-totals"><div><dt>Available to cash out</dt><dd>{{ available }}</dd></div><div><dt>Pending cash-outs</dt><dd>{{ pending }}</dd></div><div><dt>Total received</dt><dd>{{ total }}</dd></div></dl>
+<section class="gift-earnings" aria-label="Creator earnings">
+<header><h2>Creator earnings</h2><p class="gift-earnings-note">{{ description }}</p></header>
+<sc-if value="{{ recipientPreview }}"><a href="Profile.dc.html?tab=gifts">Back to my earnings</a></sc-if>
+<dl class="gift-totals"><div><dt>Available to cash out</dt><dd>{{ available }}</dd></div><div><dt>Pending cash-outs</dt><dd>{{ pending }}</dd></div><div><dt>Total earned</dt><dd>{{ total }}</dd></div></dl>
 <sc-if value="{{ canCashOut }}">
 <sc-if value="{{ showCashOut }}"><button type="button" onClick="{{ openConfirm }}">Cash out</button></sc-if>
 <sc-if value="{{ confirm }}">
@@ -32,6 +35,11 @@
 <h3>Received gifts</h3>
 <sc-if value="{{ empty }}"><p class="gift-earnings-note">Gifts received on videos and Community posts will appear here.</p></sc-if>
 <ul class="gift-history"><sc-for list="{{ gifts }}" as="gift"><li><div><b>{{ gift.title }}</b><br><span class="gift-earnings-note">From {{ gift.sender }} · {{ gift.source }}</span></div><b>{{ gift.amount }}</b></li></sc-for></ul>
+<h3>Shared resource earnings · {{ resourceTotal }}</h3>
+<p class="gift-earnings-note">{{ rate }} per learner’s first access to an eligible shared resource in this demo.</p>
+<sc-if value="{{ noResourceAccess }}"><p class="gift-earnings-note">No shared resource earnings yet.</p></sc-if>
+<ul class="gift-history"><sc-for list="{{ resourceAccess }}" as="item"><li><div><b>{{ item.source }}</b><br><span class="gift-earnings-note">{{ item.channel }}{{ item.sampleLabel }}</span></div><b>{{ item.amount }}</b></li></sc-for></ul>
+<sc-if value="{{ hasResourceEarners }}"><details class="gift-earnings-preview"><summary>Preview earnings for creators whose resources you opened</summary><ul><sc-for list="{{ resourceEarners }}" as="item"><li><a href="{{ item.href }}">{{ item.name }}</a></li></sc-for></ul></details></sc-if>
 <sc-if value="{{ hasPayouts }}"><h3>Cash-out history</h3><ul class="gift-history"><sc-for list="{{ payouts }}" as="p"><li><span>Simulated payout · Pending</span><b>{{ p.amount }}</b></li></sc-for></ul></sc-if>
 </section>
 </x-dc>
@@ -45,11 +53,20 @@ class Component extends DCLogic {
     const recipient = preview ? requested : giftLedger.self;
     const balance = giftLedger.summary(recipient);
     const { confirm, status } = this.state;
+    const resourceEarners = giftLedger.resourceEarners().filter(item => item.recipient !== recipient)
+      .map(item => ({ ...item, href: 'Profile.dc.html?tab=gifts&recipient=' + encodeURIComponent(item.recipient) }));
     return {
       recipientPreview: !!preview,
-      description: preview ? 'Demo recipient view for ' + balance.name + '. Cash-outs are simulated.' : 'Cash-value gifts from Community posts and videos. Cash-outs are simulated.',
+      description: preview ? 'Demo recipient view for ' + balance.name + '. Cash-outs are simulated.' : 'Cash-value gifts and earnings from shared resources in Community and Videos. Cash-outs are simulated.',
       available: giftLedger.format(balance.available), pending: giftLedger.format(balance.pending), total: giftLedger.format(balance.total),
       canCashOut: balance.available > 0, showCashOut: !confirm, confirm, status,
+      resourceTotal: giftLedger.format(balance.resourceTotal),
+      rate: giftLedger.format(giftLedger.accessValue),
+      noResourceAccess: balance.resourceAccess.length === 0,
+      resourceAccess: balance.resourceAccess.map(entry => ({
+        ...entry, amount: giftLedger.format(entry.centavos), sampleLabel: entry.sample ? ' · Sample access' : ''
+      })),
+      resourceEarners, hasResourceEarners: !!resourceEarners.length,
       empty: balance.gifts.length === 0, hasPayouts: balance.payouts.length > 0,
       gifts: balance.gifts.map(gift => ({
         ...gift, title: giftLedger.options.find(option => option.id === gift.gift)?.name || 'Gift',
