@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Prep pass perks</title><script src="./support.js"></script></head>
+<body><x-dc>
+<helmet><style>
+.prep-perk-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:10px;margin:0;padding:0;list-style:none}
+.prep-perk-list li{display:grid;align-content:start;gap:5px;border-radius:13px;background:#F5F7FB;padding:14px 16px;font-size:14px}
+.prep-perk-list li span{font-size:13px;line-height:1.5;color:#4A5270}
+</style></helmet>
+<ul class="prep-perk-list">
+<li><b>{{ creditTitle }}</b><span>Use credits with Rebyu Tutor and other AI study tools. Unused credits never expire.</span></li>
+<li><b>Video study materials</b><span>Unlock reviewers, flashcards, quizzes, practice problems, and mock exams attached to videos.</span></li>
+<li><b>Community study resources</b><span>Unlock shared study materials, including flashcard decks and mock exams.</span></li>
+</ul>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    return { creditTitle: this.props.credits ? this.props.credits + ' AI credits' : 'Included AI credits' };
+  }
+}
+</script></body></html>

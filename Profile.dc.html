@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Rebyu — Account settings</title>
 <script src="./support.js?v=5"></script>
+<script src="./gift-ledger.js"></script>
 </head>
 <body>
 <x-dc>
@@ -73,6 +74,11 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </section>
 
+<section style="{{ card }}">
+<div><h2 style="{{ h2 }}">Gift earnings</h2><p style="{{ sub }}">See cash-value gifts you’ve received and request a simulated cash-out.</p></div>
+<a href="Profile.dc.html?tab=gifts" style="align-self:flex-start;font-size:14px;font-weight:700">View gift earnings →</a>
+</section>
+
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px">
 <section style="{{ card }}">
 <h2 style="{{ h2 }}">Enrolled programs</h2>
@@ -85,6 +91,8 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </section>
 </div>
 </sc-if>
+
+<sc-if value="{{ isGifts }}"><dc-import name="GiftEarnings"></dc-import></sc-if>
 
 <!-- ACCOUNT -->
 <sc-if value="{{ isAccount }}" hint-placeholder-val="{{ false }}">
@@ -208,7 +216,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
-const T = [['profile', 'Profile', '👤'], ['account', 'Account', '⚙️'], ['ai', 'AI usage', '✦'], ['billing', 'Plan & billing', '💳'], ['notifications', 'Notifications', '🔔'], ['security', 'Security', '🛡']];
+const T = [['profile', 'Profile', '👤'], ['gifts', 'Gifts', '🎁'], ['account', 'Account', '⚙️'], ['ai', 'AI usage', '✦'], ['billing', 'Plan & billing', '💳'], ['notifications', 'Notifications', '🔔'], ['security', 'Security', '🛡']];
 class Component extends DCLogic {
 constructor(props) {
 super(props);
@@ -222,6 +230,7 @@ const tabs = T.map(([id, label, icon]) => ({ label, icon, current: st.tab === id
   const url = new URL(location.href);
   if (id === 'profile') url.searchParams.delete('tab');
   else url.searchParams.set('tab', id);
+  if (id !== 'gifts') url.searchParams.delete('recipient');
   history.replaceState(history.state, '', url);
   this.setState({ tab: id });
 },
@@ -273,7 +282,7 @@ const passStatus = learnerPackages.passProducts.map(({ track, balanceKey }) => (
     : 'No active pass'
 }));
 return { ...planVals, split, log, usageCsv, passStatus,
-tabs, isProfile: st.tab === 'profile', isAccount: st.tab === 'account', isAi: st.tab === 'ai', isBilling: st.tab === 'billing', isNotif: st.tab === 'notifications', isSecurity: st.tab === 'security',
+tabs, isProfile: st.tab === 'profile', isGifts: st.tab === 'gifts', isAccount: st.tab === 'account', isAi: st.tab === 'ai', isBilling: st.tab === 'billing', isNotif: st.tab === 'notifications', isSecurity: st.tab === 'security',
 fullName: (st.first + ' ' + st.last).trim(), first: st.first, last: st.last,
 onFirst: e => this.setState({ first: e.target.value, saved: false }), onLast: e => this.setState({ last: e.target.value, saved: false }),
 saveProfile: () => this.setState({ saved: true }), saveProfileLabel: st.saved ? 'Profile updated ✓' : 'Save profile',

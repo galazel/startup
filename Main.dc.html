@@ -23,6 +23,15 @@ body{margin:0;background:#F5F7FB}
 .rb-scroll{scrollbar-width:none;-ms-overflow-style:none}
 .rb-scroll::-webkit-scrollbar{display:none}
 a{color:#3B3FD8}a:hover{color:#272AA8}
+.home-prep{max-width:1240px;margin:auto;padding:clamp(44px,7vw,86px) 24px 0}
+.home-prep-panel{display:grid;gap:18px;border:1px solid #E3E7F0;border-radius:26px;background:#FFF;padding:clamp(20px,4vw,36px)}
+.home-prep-panel h2{margin:0;font:800 clamp(27px,4vw,42px)/1.1 "Bricolage Grotesque",sans-serif}
+.home-prep-panel p{margin:0;color:#4A5270;line-height:1.6}
+.home-prep-tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:0;padding:0;list-style:none}
+.home-prep-tracks li{display:grid;gap:5px;border-top:1px solid #E3E7F0;padding-top:12px}
+.home-prep-tracks p{font-size:14px}
+.home-prep-action{justify-self:start;border-radius:12px;background:#3B3FD8;color:#FFF;padding:12px 18px;text-decoration:none;font-size:14px;font-weight:700}
+.home-prep-action:hover{background:#272AA8;color:#FFF}
 </style>
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #10162F; background: #F5F7FB; width: 100%">
@@ -214,6 +223,19 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </a>
 </sc-for>
 </div>
+</div>
+</section>
+
+<section id="prep-pass-perks" class="home-prep" aria-labelledby="home-prep-title">
+<div class="home-prep-panel">
+<h2 id="home-prep-title">What prep passes include</h2>
+<p>College Prep and Board Exam Prep passes give you AI credits and access to shared study materials in Videos and Community while your pass is active.</p>
+<dc-import name="PrepPassPerks"></dc-import>
+<ul class="home-prep-tracks">
+<li><b>College Prep</b><p>Unlock lessons and practice sets across all six College Prep subjects.</p></li>
+<li><b>Board Exam Prep</b><p>Use shared resources to review at your own pace. Educator-led review courses have separate enrollment and pricing.</p></li>
+</ul>
+<a class="home-prep-action" href="Pricing.dc.html#prep-pricing">Compare prep passes →</a>
 </div>
 </section>
 

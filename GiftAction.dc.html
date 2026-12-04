@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Send a gift</title><script src="./support.js"></script></head>
+<body><x-dc>
+<helmet><style>
+.gift-trigger{min-height:44px;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border:1.5px solid #C4CAD9;border-radius:99px;background:#FFF;color:#10162F;font:inherit;font-weight:700;cursor:pointer}
+.gift-trigger--compact{min-height:36px;border:0;padding:8px 10px;border-radius:10px;background:transparent;color:#4A5270;font-size:13px}
+.gift-trigger:hover{background:#ECEDFF}
+.gift-dialog{box-sizing:border-box;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);border:1px solid #E3E7F0;border-radius:22px;padding:20px;background:#FFF;color:#10162F;box-shadow:0 22px 60px #10162F33}
+.gift-dialog::backdrop{background:#10162F80}
+.gift-dialog-header{display:flex;align-items:start;justify-content:space-between;gap:12px}
+.gift-dialog h2{font:800 23px/1.15 "Bricolage Grotesque",sans-serif;margin:0}
+.gift-dialog p{font-size:14px;line-height:1.45;color:#4A5270}
+.gift-dialog-close{border:0;border-radius:9px;background:#F5F7FB;color:#10162F;width:34px;height:34px;font:inherit;cursor:pointer}
+.gift-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.gift-option{display:grid;justify-items:center;gap:4px;min-width:0;border:1px solid #C4CAD9;border-radius:13px;background:#FFF;color:#10162F;padding:10px 3px;font:inherit;font-size:13px;cursor:pointer}
+.gift-option[aria-pressed="true"]{border-color:#3B3FD8;background:#ECEDFF}
+.gift-cta{border:0;border-radius:12px;background:#3B3FD8;color:#FFF;padding:11px 15px;font:inherit;font-weight:700;cursor:pointer}
+.gift-cta:disabled{opacity:.55;cursor:default}
+</style></helmet>
+<button type="button" class="{{ triggerClass }}" onClick="{{ open }}" aria-haspopup="dialog" aria-label="{{ triggerLabel }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18v4H3zM5 12v8h14v-8M12 8v12M12 8H8a2.5 2.5 0 1 1 2-4zM12 8h4a2.5 2.5 0 1 0-2-4z"></path></svg>Gift</button>
+<dialog class="gift-dialog" aria-label="{{ triggerLabel }}">
+<header class="gift-dialog-header"><h2>Send a gift</h2><form method="dialog"><button class="gift-dialog-close" type="submit" aria-label="Close gift window">×</button></form></header>
+<sc-if value="{{ chooseGift }}">
+<p>Send a cash-value gift to <b>{{ target.name }}</b> for {{ target.source }}.</p>
+<div class="gift-options" role="group" aria-label="Choose a gift"><sc-for list="{{ options }}" as="o"><button type="button" class="gift-option" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}"><span aria-hidden="true">{{ o.icon }}</span><b>{{ o.name }}</b><span>{{ o.amount }}</span></button></sc-for></div>
+<p>Demo checkout. The gift amount becomes the recipient’s simulated cash-out balance.</p>
+<button type="button" class="gift-cta" onClick="{{ send }}">{{ sendLabel }}</button>
+</sc-if>
+<sc-if value="{{ sent }}"><p role="status">Gift sent in this demo. {{ target.name }} received {{ sentAmount }}.</p><a href="{{ inboxHref }}">Preview recipient earnings</a></sc-if>
+<sc-if value="{{ failed }}"><p role="alert">The gift could not be saved in this browser.</p></sc-if>
+</dialog>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { selected: 'star', sent: false, failed: false };
+  }
+  renderVals() {
+    const target = this.props.target ?? {};
+    const { selected, sent, failed } = this.state;
+    const amount = giftLedger.format(giftLedger.options.find(gift => gift.id === selected).centavos);
+    return {
+      target, sent, failed, chooseGift: !sent, sentAmount: amount, sendLabel: 'Send ' + amount + ' demo gift',
+      triggerClass: this.props.variant === 'compact' ? 'gift-trigger gift-trigger--compact' : 'gift-trigger',
+      triggerLabel: 'Send a gift to ' + target.name,
+      inboxHref: 'Profile.dc.html?tab=gifts&recipient=' + encodeURIComponent(target.recipient),
+      options: giftLedger.options.map(gift => ({ ...gift, amount: giftLedger.format(gift.centavos),
+        pressed: String(selected === gift.id), pick: () => this.setState({ selected: gift.id, failed: false }) })),
+      open: event => {
+        event.currentTarget.nextElementSibling.showModal();
+        this.setState({ sent: false, selected: 'star', failed: false });
+      },
+      send: () => {
+        if (this.state.sent) return;
+        try {
+          giftLedger.send(target, selected);
+          this.setState({ sent: true, failed: false });
+        } catch {
+          this.setState({ failed: true });
+        }
+      }
+    };
+  }
+}
+</script></body></html>

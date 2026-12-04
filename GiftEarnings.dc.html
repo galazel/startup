@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Gift earnings</title><script src="./support.js"></script></head>
+<body><x-dc>
+<helmet><style>
+.gift-earnings{display:grid;gap:16px;padding:clamp(16px,3vw,24px);border:1px solid #E3E7F0;border-radius:24px;background:#FFF}
+.gift-earnings h2,.gift-earnings h3,.gift-earnings p{margin:0}
+.gift-earnings h2{font:800 24px/1.15 "Bricolage Grotesque",sans-serif}
+.gift-earnings h3{font-size:16px}
+.gift-earnings-note{font-size:14px;color:#4A5270;line-height:1.5}
+.gift-totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:0}
+.gift-totals div{border-radius:14px;background:#F5F7FB;padding:13px}
+.gift-totals dt{font-size:13px;color:#4A5270}
+.gift-totals dd{margin:5px 0 0;font-weight:800;font-size:21px}
+.gift-totals div:first-child{background:#ECEDFF}
+.gift-history{display:grid;gap:8px;list-style:none;margin:0;padding:0}
+.gift-history li{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap;padding:12px;border:1px solid #E3E7F0;border-radius:12px;font-size:14px;overflow-wrap:anywhere}
+.gift-earnings button{justify-self:start;border:0;border-radius:12px;background:#3B3FD8;color:#FFF;padding:11px 15px;font:inherit;font-weight:700;cursor:pointer}
+.gift-earnings button:disabled{opacity:.55;cursor:default}
+</style></helmet>
+<section class="gift-earnings" aria-label="Gift earnings">
+<header><h2>Gift earnings</h2><p class="gift-earnings-note">{{ description }}</p></header>
+<sc-if value="{{ recipientPreview }}"><a href="Profile.dc.html?tab=gifts">Back to my gift earnings</a></sc-if>
+<dl class="gift-totals"><div><dt>Available to cash out</dt><dd>{{ available }}</dd></div><div><dt>Pending cash-outs</dt><dd>{{ pending }}</dd></div><div><dt>Total received</dt><dd>{{ total }}</dd></div></dl>
+<sc-if value="{{ canCashOut }}">
+<sc-if value="{{ showCashOut }}"><button type="button" onClick="{{ openConfirm }}">Cash out</button></sc-if>
+<sc-if value="{{ confirm }}">
+<p class="gift-earnings-note">Request a simulated payout for {{ available }}?</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" onClick="{{ request }}">Confirm cash-out</button><button type="button" onClick="{{ cancel }}" style="background:#F5F7FB;color:#10162F">Cancel</button></div>
+</sc-if>
+</sc-if>
+<sc-if value="{{ status }}"><p role="status" class="gift-earnings-note">{{ status }}</p></sc-if>
+<h3>Received gifts</h3>
+<sc-if value="{{ empty }}"><p class="gift-earnings-note">Gifts received on videos and Community posts will appear here.</p></sc-if>
+<ul class="gift-history"><sc-for list="{{ gifts }}" as="gift"><li><div><b>{{ gift.title }}</b><br><span class="gift-earnings-note">From {{ gift.sender }} · {{ gift.source }}</span></div><b>{{ gift.amount }}</b></li></sc-for></ul>
+<sc-if value="{{ hasPayouts }}"><h3>Cash-out history</h3><ul class="gift-history"><sc-for list="{{ payouts }}" as="p"><li><span>Simulated payout · Pending</span><b>{{ p.amount }}</b></li></sc-for></ul></sc-if>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { confirm: false, status: '' }; }
+  renderVals() {
+    const query = new URLSearchParams(location.search);
+    const requested = query.get('recipient');
+    const preview = requested && requested !== giftLedger.self && giftLedger.summary(requested).name;
+    const recipient = preview ? requested : giftLedger.self;
+    const balance = giftLedger.summary(recipient);
+    const { confirm, status } = this.state;
+    return {
+      recipientPreview: !!preview,
+      description: preview ? 'Demo recipient view for ' + balance.name + '. Cash-outs are simulated.' : 'Cash-value gifts from Community posts and videos. Cash-outs are simulated.',
+      available: giftLedger.format(balance.available), pending: giftLedger.format(balance.pending), total: giftLedger.format(balance.total),
+      canCashOut: balance.available > 0, showCashOut: !confirm, confirm, status,
+      empty: balance.gifts.length === 0, hasPayouts: balance.payouts.length > 0,
+      gifts: balance.gifts.map(gift => ({
+        ...gift, title: giftLedger.options.find(option => option.id === gift.gift)?.name || 'Gift',
+        sender: gift.sender === giftLedger.self ? 'Juan Dela Cruz' : 'u/' + gift.sender,
+        amount: giftLedger.format(gift.centavos)
+      })),
+      payouts: balance.payouts.map(payout => ({ amount: giftLedger.format(payout.centavos) })),
+      openConfirm: () => this.setState({ confirm: true, status: '' }),
+      cancel: () => this.setState({ confirm: false }),
+      request: () => {
+        try {
+          const queued = giftLedger.requestPayout(recipient);
+          this.setState({ confirm: false, status: queued ? 'Simulated cash-out requested.' : 'There is no balance to cash out.' });
+        } catch {
+          this.setState({ status: 'The cash-out could not be saved in this browser.' });
+        }
+      }
+    };
+  }
+}
+</script></body></html>

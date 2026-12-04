@@ -35,6 +35,9 @@ body{margin:0;background:#F5F7FB}
 .upgrade-card .price{font-family:'Bricolage Grotesque',Inter,sans-serif;font-weight:800;font-size:30px}
 .upgrade-card .item{font-size:14px}
 .upgrade-card .duration{font-size:13px;color:#4A5270}
+.upgrade-perks{margin-top:20px;padding-top:17px;border-top:1px solid #E3E7F0}
+.upgrade-perks h3{font-size:19px}
+.upgrade-perks .prep-perk-list{margin-top:12px}
 .upgrade-summary{background:#F5F7FB;border-radius:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding:14px;font-size:14px}
 .upgrade-continue{min-height:44px;padding:10px 16px;border:0;border-radius:10px;background:#3B3FD8;color:#FFF;font:inherit;font-weight:800;cursor:pointer}
 @media(max-width:760px){.upgrade{grid-template-columns:minmax(0,1fr)}.upgrade-sidebar{display:none}.upgrade-mobile{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:16px;font-size:14px}.upgrade-mobile a{color:#3B3FD8;font-weight:700}}
@@ -66,6 +69,12 @@ body{margin:0;background:#F5F7FB}
 </button>
 </sc-for>
 </div>
+<sc-if value="{{ hasPerks }}">
+<section class="upgrade-perks" aria-labelledby="upgrade-perks-title">
+<h3 id="upgrade-perks-title">What this pass includes</h3>
+<dc-import name="PrepPassPerks" credits="{{ selectedCredits }}"></dc-import>
+</section>
+</sc-if>
 <div class="upgrade-summary"><span><b>AI credit balance after purchase</b><br>{{ newBalance }}</span><button class="upgrade-continue" type="button" onClick="{{ buyPack }}">{{ buyLabel }}</button></div>
 </section>
 </main>
@@ -118,7 +127,11 @@ body{margin:0;background:#F5F7FB}
 class Component extends DCLogic {
 constructor(props) {
   super(props);
-  this.state = { product: learnerPackages.requestedProduct(), tierId: learnerPackages.requestedTier()?.id };
+  const requestedProduct = new URLSearchParams(location.search).get('product');
+  this.state = {
+    product: requestedProduct ? learnerPackages.requestedProduct() : 'access',
+    tierId: requestedProduct ? learnerPackages.requestedTier()?.id : undefined,
+  };
 }
 renderVals() {
 const st = this.state;
@@ -168,19 +181,21 @@ const { productsList } = learnerPackages;
 const product = productsList.find(option => option.id === st.product);
 const selected = product.tiers.find(tier => tier.id === st.tierId) || product.tiers[0];
 const descriptions = {
-  access: 'Unlock all 6 College Prep subjects and shared resources in Videos and Community. Every pass includes AI credits that stay in your balance after the pass ends.',
-  board: 'Choose 30 days or 365 days of access to shared study resources in Videos and Community. Every pass includes AI credits that stay in your balance after the pass ends. Educator-led programs are priced separately.',
+  access: 'Unlock all six College Prep subjects. Study lessons and work through practice sets with a weekly or monthly pass.',
+  board: 'Choose monthly or yearly access to shared study materials. Educator-led review courses have their own enrollment and pricing.',
   credits: 'Buy credits for the AI Tutor and other AI study tools. Credits never expire. Shared resources are included with an active prep pass.'
 };
 const contents = tier => [
   tier.days && tier.days + ' days of ' + product.track,
-  tier.days && 'Shared resources in Videos and Community',
+  tier.days && 'Reviewers and other shared study materials in Videos and Community',
   fmt(tier.credits) + ' AI credits'
 ].filter(Boolean);
 const activeUntil = wallet[product.balanceKey];
 return {
   ...coVals, returnToResource, resourceTitle: resource?.title, aiBalance: fmt(credits),
   offerTitle: product.label, description: descriptions[product.id],
+  hasPerks: !!product.balanceKey,
+  selectedCredits: fmt(selected.credits),
   activePass: activeUntil > Date.now()
     ? new Intl.DateTimeFormat('en-PH', { dateStyle: 'medium', timeZone: 'Asia/Manila' }).format(activeUntil)
     : '',

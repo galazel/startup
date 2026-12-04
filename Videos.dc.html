@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Rebyu — Videos</title>
 <script src="./support.js"></script>
+<script src="./video-bookmarks.js"></script>
 </head>
 <body>
 <x-dc>
@@ -19,19 +20,21 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <main style="position: relative; flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
 <div style="display: flex; gap: 10px; align-items: center"><h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 36px">Videos</h1></div>
-<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><label style="display: flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 12px; padding: 0 12px; height: 46px; min-width: 300px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A5270" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"></path></svg><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search videos</span><input type="search" placeholder="Search lessons" style="border: 0; outline: 0; font: inherit; flex: 1; background: transparent; color: #10162F"></label><button type="button" onClick="{{ openUpload }}" style="height: 46px; padding: 0 18px; border-radius: 12px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer">＋ Upload video</button></div>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><label style="display: flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 12px; padding: 0 12px; height: 46px; width: min(300px, 100%); box-sizing: border-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A5270" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"></path></svg><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search videos</span><input type="search" placeholder="Search lessons" style="border: 0; outline: 0; font: inherit; flex: 1; min-width: 0; background: transparent; color: #10162F"></label><button type="button" onClick="{{ openUpload }}" style="height: 46px; padding: 0 18px; border-radius: 12px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer">＋ Upload video</button></div>
 </div>
 <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div role="status" style="background: #DDF5EF; color: #0B3B32; border-radius: 12px; padding: 10px 14px; font-size: 14px">✓ {{ toast }}</div></sc-if>
-<div role="tablist" aria-label="Videos view" style="display: flex; gap: 6px; border-bottom: 1px solid #E3E7F0">
+<div role="tablist" aria-label="Videos view" style="display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid #E3E7F0">
 <sc-for list="{{ views }}" as="w" hint-placeholder-count="2"><button type="button" role="tab" aria-selected="{{ w.sel }}" onClick="{{ w.pick }}" style="{{ w.style }}">{{ w.label }}</button></sc-for>
 </div>
 <sc-if value="{{ isBrowse }}" hint-placeholder-val="{{ true }}">
 <div role="tablist" style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{ cats }}" as="c" hint-placeholder-count="6"><button type="button" role="tab" aria-selected="{{ c.sel }}" onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px 18px">
+</sc-if>
+<sc-if value="{{ showVideoGrid }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%,280px), 1fr)); gap: 22px 18px">
 <sc-for list="{{ vids }}" as="v" hint-placeholder-count="8">
-<a href="VideoWatch.dc.html" style="display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #10162F">
+<a href="{{ v.href }}" style="display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #10162F">
 <div style="aspect-ratio: 16 / 9; border-radius: 18px; background: {{ v.bg }}; position: relative; display: flex; align-items: center; justify-content: center">
 <span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 800; padding: 0 20px; text-align: center">{{ v.thumb }}</span>
 <span style="position: absolute; right: 10px; bottom: 10px; background: #10162F; color: #FFFFFF; font-size: 12px; font-weight: 700; padding: 3px 7px; border-radius: 6px">{{ v.len }}</span>
@@ -44,6 +47,8 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </sc-for>
 </div>
 </sc-if>
+
+<sc-if value="{{ savedEmpty }}"><div style="background:#FFF;border:1px dashed #C4CAD9;border-radius:16px;padding:24px;text-align:center;color:#4A5270">No saved videos yet. Open a video and select Save to find it here.</div></sc-if>
 
 <sc-if value="{{ isMine }}" hint-placeholder-val="{{ false }}">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px">
@@ -105,21 +110,11 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); let v0 = 'browse', u0 = false; try { const q = new URLSearchParams(location.search); if (q.get('tab') === 'mine') v0 = 'mine'; u0 = q.get('upload') === '1'; } catch (e) {} this.state = { c: 'All', view: v0, up: u0, file: false, title: '', topic: 'Math', vis: 'Public', agree: false, tried: false, toast: '', mine: null }; }
+constructor(props) { super(props); let v0 = 'browse', u0 = false; try { const q = new URLSearchParams(location.search); if (['mine', 'saved'].includes(q.get('tab'))) v0 = q.get('tab'); u0 = q.get('upload') === '1'; } catch (e) {} this.state = { c: 'All', view: v0, up: u0, file: false, title: '', topic: 'Math', vis: 'Public', agree: false, tried: false, toast: '', mine: null }; }
 renderVals() {
 const cur = this.state.c;
 const cats = ['All', 'Math', 'Science', 'English', 'Reading', 'Test tips'].map(label => ({ label, sel: label === cur ? 'true' : 'false', pick: () => this.setState({ c: label }),
 style: 'padding: 9px 16px; min-height: 40px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; ' + (label === cur ? 'background: #10162F; color: #FFFFFF; border: 1.5px solid #10162F;' : 'background: #FFFFFF; color: #10162F; border: 1.5px solid #C4CAD9;') }));
-const all = [
-['Main idea in 5 minutes', 'Main idea', 'Ma’am Ria Reads', 'MR', '5:12', '12k', '2 days ago', '#ECEDFF', 'Reading'],
-['Circles & arcs: full walkthrough', 'Circles & arcs', 'Sir Migs Math', 'SM', '18:40', '8.4k', '1 week ago', '#FFF4D1', 'Math'],
-['Stoichiometry without the panic', 'Moles 101', 'Kuya Jun Chem', 'KJ', '22:05', '6.1k', '3 days ago', '#DDF5EF', 'Science'],
-['UPCAT test-day checklist', 'Test day', 'Bituin Review Hub', 'BR', '9:30', '21k', '1 month ago', '#FFEDDF', 'Test tips'],
-['Subject–verb agreement traps', 'Grammar traps', 'Ma’am Ria Reads', 'MR', '11:02', '4.7k', '5 days ago', '#ECEDFF', 'English'],
-['Linear equations speed drills', 'Speed drills', 'Sir Migs Math', 'SM', '14:18', '9.9k', '2 weeks ago', '#FFF4D1', 'Math'],
-['Earth science in 20 minutes', 'Earth science', 'Agham Academy', 'AA', '20:00', '5.2k', '4 days ago', '#DDF5EF', 'Science'],
-['Inference questions explained', 'Inference', 'Bituin Review Hub', 'BR', '12:45', '7.3k', '6 days ago', '#FFEDDF', 'Reading']
-].map(([t, thumb, by, ini, len, views, when, bg, cat]) => ({ t, thumb, by, ini, len, views, when, bg, cat }));
 const st = this.state;
 const BG = { Math: '#FFF4D1', Science: '#DDF5EF', English: '#ECEDFF', Reading: '#ECEDFF', 'Test tips': '#FFEDDF' };
 const mine0 = [
@@ -144,9 +139,10 @@ const finish = (draft) => { if (!st.title.trim() || (!draft && (!st.file || !st.
   this.setState({ mine: [{ t, short: t.split(' ').slice(0, 2).join(' '), topic: st.topic, vis: st.vis, date: 'Dec 3', len: '4:05', status, views: 0, extras: nAtt + (nAtt === 1 ? ' assessment' : ' assessments') + (files.length ? ' · ' + files.length + (files.length === 1 ? ' file' : ' files') : '') }, ...list], up: false, file: false, title: '', agree: false, tried: false, att: {}, files: [], view: 'mine',
     toast: draft ? 'Saved as a draft.' : status === 'In review' ? 'Uploaded. It shows in Browse once the quick check passes (usually within a day).' : 'Uploaded. ' + (st.vis === 'Unlisted' ? 'Anyone with the link can watch it.' : 'Only you can see it.') }); };
 const tabSt = on => 'padding: 12px 14px; border: 0; background: transparent; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; ' + (on ? 'color: #3B3FD8; box-shadow: inset 0 -3px 0 #3B3FD8;' : 'color: #4A5270;');
-return { cats, vids: all.filter(v => cur === 'All' || v.cat === cur),
-  views: [['browse', 'Browse'], ['mine', 'My videos (' + list.length + ')']].map(([id, label]) => ({ label, sel: st.view === id ? 'true' : 'false', pick: () => this.setState({ view: id, toast: '' }), style: tabSt(st.view === id) })),
-  isBrowse: st.view !== 'mine', isMine: st.view === 'mine', toast: st.toast,
+const saved = videoBookmarks.saved().map(video => ({ ...video, href: video.href + '&from=saved' }));
+return { cats, vids: st.view === 'saved' ? saved : videoBookmarks.videos.filter(v => cur === 'All' || v.cat === cur),
+  views: [['browse', 'Browse'], ['saved', 'Saved'], ['mine', 'My videos (' + list.length + ')']].map(([id, label]) => ({ label, sel: st.view === id ? 'true' : 'false', pick: () => this.setState({ view: id, toast: '' }), style: tabSt(st.view === id) })),
+  isBrowse: st.view === 'browse', showVideoGrid: st.view !== 'mine', savedEmpty: st.view === 'saved' && saved.length === 0, isMine: st.view === 'mine', toast: st.toast,
   myStats: [['Videos', list.length], ['Views', list.reduce((n, m) => n + m.views, 0).toLocaleString('en-US')], ['In review', list.filter(m => m.status === 'In review').length]].map(([l, v]) => ({ l, v })),
   mine: list.map((m, i) => ({ ...m, bg: BG[m.topic] || '#ECEDFF', pill: pill(m.status), stats: m.status === 'Live' ? m.views + ' views' : m.status === 'Draft' ? 'Not shared yet' : 'Waiting for the community check',
     remove: () => this.setState({ mine: list.filter((_, j) => j !== i), toast: 'Video deleted.' }) })),

@@ -8,6 +8,7 @@
 if (location.hash === '#passer-showcase') location.replace('Blog.dc.html');
 </script>
 <script src="./support.js?v=4"></script>
+<script src="./gift-ledger.js"></script>
 </head>
 <body>
 <x-dc>
@@ -62,6 +63,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <button type="button" onClick="{{ p.toggleComments }}" aria-expanded="{{ p.cExpanded }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 10px; border-radius: 10px; border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 700; color: #4A5270; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg>{{ p.commentCount }} comments</button>
 <button type="button" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 10px; border-radius: 10px; border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 700; color: #4A5270; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7h16v-7M12 3v12M7 8l5-5 5 5"></path></svg>Share</button>
 <button type="button" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 10px; border-radius: 10px; border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 700; color: #4A5270; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"></path></svg>Save</button>
+<sc-if value="{{ p.giftTarget }}"><dc-import name="GiftAction" target="{{ p.giftTarget }}" variant="compact"></dc-import></sc-if>
 </div>
 <sc-if value="{{ p.commentsOpen }}" hint-placeholder-val="{{ false }}">
 <div style="border-top: 1px solid #EEF0F5; padding-top: 12px; display: flex; flex-direction: column; gap: 12px">
@@ -153,7 +155,7 @@ wrap: 'padding-left: ' + (op ? 28 : 0) + 'px; border-left: ' + (op ? '2px solid 
 upPressed: cv === 1 ? 'true' : 'false', downPressed: cv === -1 ? 'true' : 'false', upFill: cv === 1 ? 'currentColor' : 'none', downFill: cv === -1 ? 'currentColor' : 'none',
 upStyle: vbtn(cv === 1, UP, 28), downStyle: vbtn(cv === -1, DN, 28), up: () => this.vote('cvotes', key, 1), down: () => this.vote('cvotes', key, -1) }; });
 const grp = gMap[p.g];
-return { ...p, group: grp[1], gi: grp[4], gbg: grp[3], score: p.score + v, hasFlair: !!p.flair, hasShare: !!p.share, share: p.share?.resource
+return { ...p, giftTarget: p.by === giftLedger.self ? null : { recipient: p.by, name: 'u/' + p.by, source: p.title }, group: grp[1], gi: grp[4], gbg: grp[3], score: p.score + v, hasFlair: !!p.flair, hasShare: !!p.share, share: p.share?.resource
   ? { ...p.share, ...sharedResources.link(p.share.resource) }
   : { ...p.share, cta: 'Open', actionLabel: p.share ? 'Open ' + p.share.t : '', anchorId: p.hasShare ? 'personal-share-' + p.id : '' },
 upPressed: v === 1 ? 'true' : 'false', downPressed: v === -1 ? 'true' : 'false', upFill: v === 1 ? 'currentColor' : 'none', downFill: v === -1 ? 'currentColor' : 'none',
