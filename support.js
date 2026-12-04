@@ -14,7 +14,7 @@
   "use strict";
 
   // Keep the runtime and its modules on one revision when page templates are fetched fresh.
-  const runtimeRevision = new URL(document.currentScript.src).searchParams.get("v") || "3";
+  const runtimeRevision = new URL(document.currentScript.src).searchParams.get("v") || "5";
 
   // Hide the raw template until the first render replaces it.
   document.write("<style>x-dc{display:none!important}</style>");
@@ -353,7 +353,7 @@
       import("./shared-resources.js?v=" + runtimeRevision),
       fetch(location.href, { cache: "no-store" }).then((r) => r.text()),
     ]);
-    if (await sharedResources.redirectIfLocked()) return;
+    if (sharedResources.redirectResourceRoute()) return;
     const comp = parseSource(text);
     comp.styles.forEach((s) => document.head.insertAdjacentHTML("beforeend", s));
     await preloadImports(comp.template);
@@ -379,8 +379,8 @@
       document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: "center" });
     }
     if (typeof inst.componentDidMount === "function") inst.componentDidMount();
-    window.addEventListener("pageshow", async (event) => {
-      if (event.persisted && !(await sharedResources.redirectIfLocked())) renderPage();
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted && !(sharedResources.redirectResourceRoute())) renderPage();
     });
     window.addEventListener("pagehide", () => {
       const stop = (i) => {

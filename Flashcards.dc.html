@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Rebyu — Flashcards</title>
-<script src="./support.js?v=3"></script>
+<script src="./support.js?v=4"></script>
 </head>
 <body>
 <x-dc>
@@ -59,7 +59,8 @@ const sharedDecks = {
     ['Percent yield', 'Actual yield ÷ theoretical yield × 100%.']
   ]
 };
-const cards = sharedDecks[resource?.id] || [
+const tutorDeck = new URLSearchParams(location.search).get('tutor') === 'stoichiometry';
+const cards = sharedDecks[resource?.id || (tutorDeck ? 'stoichiometry-drills' : '')] || [
 ['Main idea', 'The single point the author wants the reader to understand.'],
 ['Supporting detail', 'Evidence that explains how, why or what kind — the main idea still stands without it.'],
 ['Inference', 'A conclusion drawn from clues in the text that is not stated directly.'],
@@ -70,9 +71,9 @@ const { i, flipped } = this.state;
 const c = cards[i % cards.length];
 const go = (k) => () => this.setState({ i: (i + 1) % cards.length, flipped: false, known: this.state.known + k });
 return {
-deckTitle: resource?.title || 'Reading Comprehension · Key terms',
-backHref: resource?.source || 'Workspace.dc.html',
-backLabel: resource ? '‹ Back to resources' : '‹ Workspace',
+deckTitle: resource?.title || (tutorDeck ? 'Stoichiometry terms' : 'Reading Comprehension · Key terms'),
+backHref: resource?.source || (tutorDeck ? 'Library.dc.html' : 'Workspace.dc.html'),
+backLabel: resource ? '‹ Back to resources' : tutorDeck ? '‹ Library' : '‹ Workspace',
 num: i + 1, total: cards.length, pct: Math.round((i + 1) / cards.length * 100), known: this.state.known,
 flipped, notFlipped: !flipped,
 side: flipped ? 'ANSWER' : 'TERM', text: flipped ? c[1] : c[0], size: flipped ? '30px' : '52px',

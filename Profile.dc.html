@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Rebyu — Account settings</title>
-<script src="./support.js"></script>
+<script src="./support.js?v=5"></script>
 </head>
 <body>
 <x-dc>
@@ -33,12 +33,6 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <span style="font-weight: 800; font-size: 18px">Steady Scholar</span>
 <div style="height: 8px; border-radius: 99px; background: rgba(255,255,255,0.18)"><div style="height: 8px; width: 83%; border-radius: 99px; background: #FFC93C"></div></div>
 <span style="font-size: 12px; color: #C9CEE0">1,240 / 1,500 XP · 🔥 12-day streak</span>
-</div>
-<div style="min-width: 200px; background: #FFF8E1; border: 1px solid #FFE08A; border-radius: 20px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #6B4A00">Coins available</span>
-<span style="display: flex; gap: 8px; align-items: center"><span aria-hidden="true" style="display: inline-block; width: 24px; height: 24px; border-radius: 50%; background: #FFC93C; border: 3px solid #B07800; box-sizing: border-box; flex: none"></span><b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; line-height: 1">{{ coins }}</b></span>
-<span style="font-size: 12px; color: #6B4A00">For gifts and the Store · never expire</span>
-<a href="Upgrade.dc.html?product=coins" style="margin-top: 2px; align-self: flex-start; padding: 8px 14px; border-radius: 10px; border: 0; background: #10162F; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; text-decoration: none">Buy coins</a>
 </div>
 </section>
 
@@ -89,11 +83,6 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <sc-for list="{{ myVideos }}" as="v" hint-placeholder-count="2"><div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 14px; background: #F5F7FB"><b style="font-size: 14px">{{ v.t }}</b><span style="font-size: 12px; color: #4A5270">{{ v.s }}</span></div></sc-for>
 <a href="Videos.dc.html?tab=mine&amp;upload=1" style="align-self: flex-start; padding: 10px 14px; border-radius: 10px; background: #10162F; color: #FFFFFF; font-weight: 700; font-size: 13px; text-decoration: none">＋ Upload video</a>
 </section>
-<section style="{{ card }}">
-<h2 style="{{ h2 }}">Gifts sent</h2>
-<div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #EEF0F5; font-size: 14px"><span>☕ Sir Migs Math · Coffee gift</span><span style="color: #4A5270">Nov 28</span></div>
-<div style="display: flex; justify-content: space-between; padding: 10px 0; font-size: 14px"><span>⭐ Ma’am Ria Reads · Star gift</span><span style="color: #4A5270">Nov 20</span></div>
-</section>
 </div>
 </sc-if>
 
@@ -111,40 +100,56 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 
 <!-- AI & USAGE -->
 <sc-if value="{{ isAi }}" hint-placeholder-val="{{ false }}">
-<section style="{{ card }}">
-<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px"><div><h2 style="{{ h2 }}">AI credits</h2><p style="{{ sub }}">Credits you bought once. They never expire and nothing renews.</p></div><span style="padding: 5px 10px; border-radius: 999px; background: #ECEDFF; color: #3B3FD8; font-size: 12px; font-weight: 800">✦ {{ aiCredits }} credits</span></div>
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
-<sc-for list="{{ limits }}" as="l" hint-placeholder-count="2"><div style="background: #F5F7FB; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between"><b>{{ l.t }}</b><span style="font-size: 13px; color: #4A5270">{{ l.pct }}%</span></div><div style="height: 8px; border-radius: 99px; background: #E3E7F0"><div style="height: 8px; border-radius: 99px; width: {{ l.pct }}%; background: #3B3FD8"></div></div><span style="font-size: 12px; color: #4A5270">{{ l.note }}</span></div></sc-for>
+<h2 style="{{ h2 }}">AI usage</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px">
+<section style="background: #3B3FD8; color: #FFFFFF; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 14px; font-weight: 600; color: #E4E5FF">Credits left</span>
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 56px; font-weight: 800; line-height: 1">{{ aiBalance }}</span><span style="font-size: 16px; font-weight: 600; color: #E4E5FF">of {{ totalCredits }}</span></div>
+<div style="height: 10px; border-radius: 99px; background: rgba(255,255,255,0.2)"><div style="height: 10px; width: {{ balancePercent }}%; border-radius: 99px; background: #FFC93C"></div></div>
+<span style="font-size: 13px; color: #E4E5FF">Credits never expire · about {{ tutorQuestions }} tutor questions or {{ quizzes }} quizzes left</span>
+<a href="Upgrade.dc.html?product=credits" style="margin-top: auto; align-self: flex-start; padding: 10px 14px; border-radius: 10px; background: #FFFFFF; color: #272AA8; font-weight: 700; text-decoration: none">Buy AI credits</a>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 700">Used this month</h2>
+<sc-for list="{{ split }}" as="s" hint-placeholder-count="5">
+<div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between; font-size: 13px"><span style="font-weight: 600">{{ s.label }}</span><span style="font-weight: 700">{{ s.n }}</span></div><div style="height: 8px; border-radius: 99px; background: #F0F2F7"><div style="height: 8px; border-radius: 99px; width: {{ s.w }}%; background: {{ s.c }}"></div></div></div>
+</sc-for>
+</section>
 </div>
-<div style="display: flex; gap: 10px; flex-wrap: wrap"><a href="Upgrade.dc.html?product=credits" style="{{ primary }} text-decoration: none">Buy AI credits</a><a href="Pricing.dc.html" style="padding: 13px 18px; border-radius: 12px; border: 1px solid #C4CAD9; color: #10162F; font-weight: 700; text-decoration: none">See pricing</a></div>
+
+<section style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 2 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700">How credits are counted</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #4A5270">AI reads text in (your files, your question) and writes text out (the answer, the quiz). Both are measured in tokens, about ¾ of a word each. Writing costs more than reading, so output tokens count 4 times.</p>
+<code style="display: block; background: #10162F; color: #FFC93C; border-radius: 14px; padding: 14px 16px; font-size: 15px; font-weight: 700; overflow-wrap: anywhere">credits = ⌈ (input tokens × 1 + output tokens × 4) ÷ 1,000 ⌉</code>
+<p style="margin: 0; font-size: 13px; color: #4A5270">Example: a quiz from a file reads about 6,000 tokens and writes about 1,000 → (6,000 + 4,000) ÷ 1,000 = <b style="color: #10162F">10 credits</b>. Always rounded up to a whole credit.</p>
+</div>
+<div style="flex: 1 1 260px; min-width: 0; background: #F5F7FB; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<b style="font-size: 14px">Try it</b>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700">Input tokens<input type="number" value="{{ inTok }}" onChange="{{ onIn }}" min="0" step="500" style="height: 40px; border-radius: 10px; border: 1.5px solid #C4CAD9; padding: 0 10px; font: inherit"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700">Output tokens<input type="number" value="{{ outTok }}" onChange="{{ onOut }}" min="0" step="100" style="height: 40px; border-radius: 10px; border: 1.5px solid #C4CAD9; padding: 0 10px; font: inherit"></label>
+<div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid #E3E7F0; padding-top: 10px"><span style="font-size: 13px; color: #4A5270">{{ calcWork }}</span><b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; color: #3B3FD8">{{ calcCredits }}</b></div>
+</div>
 </section>
-<section style="{{ card }}">
-<div><h2 style="{{ h2 }}">Usage breakdown</h2><p style="{{ sub }}">What your AI use went on: messages by type and the tools the tutor used.</p></div>
-<sc-for list="{{ usage }}" as="u" hint-placeholder-count="4"><div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between; font-size: 14px"><span>{{ u.t }}</span><b>{{ u.n }}</b></div><div style="height: 6px; border-radius: 99px; background: #F0F2F7"><div style="height: 6px; border-radius: 99px; width: {{ u.w }}%; background: {{ u.c }}"></div></div></div></sc-for>
-<a href="AIUsage.dc.html" style="font-size: 14px; font-weight: 700">Full usage history →</a>
-</section>
-<section style="{{ card }}">
-<div><h2 style="{{ h2 }}">What credits work on</h2><p style="{{ sub }}">Every AI tool works with any pack. Each one shows its cost before it runs.</p></div>
-<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ caps }}" as="c" hint-placeholder-count="6"><span style="padding: 7px 12px; border-radius: 999px; background: #DDF5EF; color: #0F6B5A; font-size: 13px; font-weight: 700">✓ {{ c }}</span></sc-for></div>
+
+<section style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700">Usage history</h2><a href="{{ usageCsv }}" download="rebyu-ai-usage.csv" style="padding: 10px 14px; color: #10162F; text-decoration: none; border-radius: 12px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Export CSV</a></div>
+<div role="region" aria-label="AI usage history" tabindex="0" style="overflow-x: auto"><table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 640px">
+<thead><tr style="text-align: left; color: #4A5270; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em"><th style="padding: 8px">Date</th><th style="padding: 8px">Action</th><th style="padding: 8px">Source</th><th style="padding: 8px">Saved to</th><th style="padding: 8px; text-align: right">Credits</th></tr></thead>
+<tbody><sc-for list="{{ log }}" as="u" hint-placeholder-count="6"><tr style="border-top: 1px solid #EEF0F5"><td style="padding: 13px 8px; color: #4A5270">{{ u.d }}</td><td style="padding: 13px 8px; font-weight: 600">{{ u.a }}</td><td style="padding: 13px 8px">{{ u.s }}</td><td style="padding: 13px 8px"><a href="Library.dc.html" style="font-weight: 600">{{ u.lib }}</a></td><td style="padding: 13px 8px; text-align: right; font-weight: 700; color: #B4480C">−{{ u.n }}</td></tr></sc-for></tbody>
+</table></div>
 </section>
 </sc-if>
 
 <!-- PLAN & BILLING -->
 <sc-if value="{{ isBilling }}" hint-placeholder-val="{{ false }}">
 <section style="{{ card }}">
-<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; flex-wrap: wrap"><div><h2 style="{{ h2 }}">Rebyu coins</h2><p style="{{ sub }}">Coins are for gifts to educators and the Store. You can earn coins by studying or get them in a learner package.</p></div><span style="display: flex; gap: 8px; align-items: center; padding: 8px 14px; border-radius: 999px; background: #FFF8E1; font-weight: 800"><span aria-hidden="true" style="display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: #FFC93C; border: 2px solid #B07800; box-sizing: border-box; flex: none"></span>{{ coins }} coins available</span></div>
-<a href="Upgrade.dc.html?product=coins" style="{{ primary }} text-decoration: none; align-self: flex-start">Buy coins</a>
-<div style="display: flex; flex-direction: column; gap: 0"><b style="font-size: 14px; margin-bottom: 6px">Coin activity</b><sc-for list="{{ coinLog }}" as="c" hint-placeholder-count="4"><div style="display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid #EEF0F5; font-size: 14px"><span>{{ c.what }} <span style="color: #4A5270">· {{ c.date }}</span></span><b style="{{ c.style }}">{{ c.n }}</b></div></sc-for></div>
-</section>
-<section style="{{ card }}">
 <div><h2 style="{{ h2 }}">Plan and purchases</h2><p style="{{ sub }}">Rebyu is free. You only pay for what you buy, and there is no subscription to cancel.</p></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
-<div style="background: #DDF5EF; border-radius: 16px; padding: 14px"><div style="font-size: 12px; color: #0B3B32; font-weight: 700">Plan</div><div style="font-weight: 800; font-size: 18px">Free</div><div style="font-size: 12px; color: #4A5270">No subscription · nothing renews</div></div>
-<div style="background: #ECEDFF; border-radius: 16px; padding: 14px"><div style="font-size: 12px; color: #3B3FD8; font-weight: 700">AI credits</div><div style="font-weight: 800; font-size: 18px">{{ aiCredits }} left</div><div style="font-size: 12px; color: #4A5270">One-time packs · never expire</div></div>
-<div style="background: #FFF4D1; border-radius: 16px; padding: 14px"><div style="font-size: 12px; color: #6B4A00; font-weight: 700">College Prep access</div><div style="font-weight: 800; font-size: 18px">Until Jan 2, 2027</div><div style="font-size: 12px; color: #4A5270">Monthly access · does not renew</div></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px">
+<sc-for list="{{ passStatus }}" as="pass" hint-placeholder-count="2"><div style="background: #F5F7FB; border-radius: 16px; padding: 14px"><div style="font-size: 13px; color: #4A5270">{{ pass.track }}</div><b>{{ pass.status }}</b></div></sc-for>
 </div>
 <div style="display: flex; flex-direction: column"><b style="font-size: 14px; margin-bottom: 6px">Purchase history</b><sc-for list="{{ purchases }}" as="p" hint-placeholder-count="4"><div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid #EEF0F5; font-size: 14px"><span>{{ p.what }} <span style="color: #4A5270">· {{ p.date }} · {{ p.how }}</span></span><span style="display: flex; gap: 12px; align-items: center"><b>{{ p.amt }}</b><a href="#" style="font-size: 13px; font-weight: 700">Receipt</a></span></div></sc-for></div>
-<div style="display: flex; gap: 10px; flex-wrap: wrap"><a href="Upgrade.dc.html?product=credits" style="{{ primary }} text-decoration: none">Buy AI credits</a><a href="Upgrade.dc.html?product=access" style="padding: 13px 18px; border-radius: 12px; border: 1px solid #C4CAD9; color: #10162F; font-weight: 700; text-decoration: none">Extend College Prep</a><a href="Pricing.dc.html" style="padding: 13px 18px; border-radius: 12px; border: 1px solid #C4CAD9; color: #10162F; font-weight: 700; text-decoration: none">See pricing</a></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap"><a href="Upgrade.dc.html?product=access" style="{{ primary }} text-decoration: none">View prep passes</a></div>
 </section>
 </sc-if>
 
@@ -199,44 +204,27 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </sc-if>
 
-<!-- ===== Checkout (shared) ===== -->
-<!-- ===== Send a gift ===== -->
-<sc-if value="{{ giftOpen }}" hint-placeholder-val="{{ false }}">
-<div style="position: fixed; inset: 0; background: rgba(16,22,47,0.55); z-index: 35; display: flex; justify-content: center; align-items: flex-start; padding: 50px 20px; overflow: auto">
-<div role="dialog" aria-modal="true" aria-label="Send a gift" style="width: 100%; max-width: 680px; background: #FFFFFF; border-radius: 26px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 32px 64px rgba(16,22,47,0.25)">
-<div style="display: flex; justify-content: space-between; align-items: center"><div style="display: flex; gap: 8px; align-items: center"><span style="display: flex; gap: 6px; align-items: center; padding: 6px 12px; border-radius: 999px; border: 1px solid #E3E7F0; font-weight: 800; font-size: 14px"><span aria-hidden="true" style="display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #FFC93C; border: 2px solid #B07800; box-sizing: border-box; vertical-align: -1px; margin-right: 4px"></span>{{ coins }}</span><a href="Upgrade.dc.html?product=coins" style="padding: 6px 12px; border-radius: 999px; border: 0; background: #FFF4D1; color: #6B4A00; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; text-decoration: none">Buy coins</a></div><button type="button" onClick="{{ closeGift }}" aria-label="Close" style="width: 36px; height: 36px; border-radius: 50%; border: 0; background: #F0F2F7; cursor: pointer">✕</button></div>
 
-<sc-if value="{{ giftPicking }}" hint-placeholder-val="{{ true }}">
-<div><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">Send a gift to {{ giftTo }}</h2><p style="margin: 2px 0 0; font-size: 13px; color: #4A5270">Say thanks for a lesson that helped. Educators earn from paid gifts.</p></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px">
-<sc-for list="{{ gifts }}" as="g" hint-placeholder-count="12"><button type="button" onClick="{{ g.pick }}" aria-pressed="{{ g.on }}" aria-label="{{ g.aria }}" style="{{ g.style }}"><span style="font-size: 34px; line-height: 1">{{ g.icon }}</span><span style="font-size: 12px; font-weight: 700">{{ g.name }}</span><span style="{{ g.costStyle }}"><sc-if value="{{ g.paid }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #FFC93C; border: 2px solid #B07800; box-sizing: border-box; vertical-align: -1px; margin-right: 4px"></span></sc-if>{{ g.cost }}</span></button></sc-for>
-</div>
-<span style="font-size: 12px; color: #4A5270">Free gifts: up to 3 a day. {{ giftTo }} keeps 70% of what paid gifts are worth.</span>
-<label style="display: flex; gap: 8px; align-items: center; font-size: 14px; cursor: pointer"><input type="checkbox" checked="{{ anon }}" onChange="{{ toggleAnon }}" style="width: 18px; height: 18px; accent-color: #3B3FD8">Give anonymously</label>
-<div style="display: flex; flex-direction: column; gap: 4px"><textarea rows="2" maxlength="100" value="{{ giftMsg }}" onChange="{{ onGiftMsg }}" placeholder="Add a message (optional)" aria-label="Message" style="border-radius: 14px; border: 0; background: #F5F7FB; padding: 12px 14px; font: inherit; font-size: 14px; resize: none"></textarea><div style="display: flex; justify-content: space-between; font-size: 12px; color: #5A6280"><span>Your message shows with the gift.</span><span>{{ giftMsgCount }}/100</span></div></div>
-<sc-if value="{{ giftShort }}" hint-placeholder-val="{{ false }}"><div style="background: #FFF4D1; border-radius: 12px; padding: 10px 12px; font-size: 13px">You need {{ giftNeed }} more coins for this gift. <a href="Upgrade.dc.html?product=coins" style="border: 0; background: transparent; padding: 0; font: inherit; font-weight: 800; color: #3B3FD8; cursor: pointer; text-decoration: none">Buy coins</a></div></sc-if>
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid #EEF0F5; padding-top: 12px"><span style="font-size: 12px; color: #5A6280">By sending you agree to the <a href="#">Gift terms</a>.</span><button type="button" onClick="{{ sendGift }}" disabled="{{ giftCantSend }}" style="{{ giftBtnStyle }}">{{ giftBtn }}</button></div>
-</sc-if>
-
-<sc-if value="{{ giftSent }}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 12px 0 6px"><span style="font-size: 56px">{{ sentIcon }}</span><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">{{ sentTitle }}</h2><span style="font-size: 14px; color: #4A5270">{{ sentNote }}</span><button type="button" onClick="{{ closeGift }}" style="margin-top: 8px; padding: 12px 20px; border-radius: 12px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer">Done</button></div>
-</sc-if>
-</div>
-</div>
-</sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+const T = [['profile', 'Profile', '👤'], ['account', 'Account', '⚙️'], ['ai', 'AI usage', '✦'], ['billing', 'Plan & billing', '💳'], ['notifications', 'Notifications', '🔔'], ['security', 'Security', '🛡']];
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { tab: 'profile', first: 'Juan', last: 'Dela Cruz', saved: false, avatar: 0, avatarsOpen: false, cancelled: false, signedOut: false, requested: false,
+const tab = new URLSearchParams(location.search).get('tab');
+this.state = { tab: T.some(([id]) => id === tab) ? tab : 'profile', inTok: 6000, outTok: 1000, first: 'Juan', last: 'Dela Cruz', saved: false, avatar: 0, avatarsOpen: false, cancelled: false, signedOut: false, requested: false,
 prefs: { 0: true, 1: true, 2: true, 3: false, 4: true } };
 }
 renderVals() {
 const st = this.state;
-const T = [['profile', 'Profile', '👤'], ['account', 'Account', '⚙️'], ['ai', 'AI & usage', '✦'], ['billing', 'Plan & billing', '💳'], ['notifications', 'Notifications', '🔔'], ['security', 'Security', '🛡']];
-const tabs = T.map(([id, label, icon]) => ({ label, icon, current: st.tab === id ? 'page' : 'false', go: () => this.setState({ tab: id }),
+const tabs = T.map(([id, label, icon]) => ({ label, icon, current: st.tab === id ? 'page' : 'false', go: () => {
+  const url = new URL(location.href);
+  if (id === 'profile') url.searchParams.delete('tab');
+  else url.searchParams.set('tab', id);
+  history.replaceState(history.state, '', url);
+  this.setState({ tab: id });
+},
 style: 'padding: 10px 14px; border-radius: 12px; border: 0; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; ' + (st.tab === id ? 'background: #ECEDFF; color: #3B3FD8;' : 'background: transparent; color: #4A5270;') }));
 const AV = ['🦉', '🐯', '🐢', '🦊', '🐼', '🐬', '🦁', '🐧'];
 const avatars = AV.map((e, i) => ({ e, label: 'Use avatar ' + (i + 1), pick: () => this.setState({ avatar: i, avatarsOpen: false }),
@@ -254,12 +242,37 @@ knob: 'width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; displ
 const sessions = [['💻', 'Chrome on Windows', 'Cebu City', 'This device', '#0F6B5A'], ['📱', 'Rebyu on Android', 'Cebu City', '2 hours ago', '#4A5270'], ['💻', 'Edge on Windows', 'Manila', 'Nov 26', '#4A5270']]
 .filter((_, i) => !st.signedOut || i === 0).map(([icon, device, where, when, ink]) => ({ icon, device, where, when, ink }));
 const lbl = 'display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700;';
-const { coins, credits, totalCredits } = learnerPackages.balance();
-const coinVals = {
-  coins: coins.toLocaleString(), aiCredits: credits.toLocaleString(),
-  coinLog: [['Bought 120 coins', 'Nov 30', '+120', true], ['☕ Kape to Sir Migs Math', 'Nov 28', '−15', false], ['⭐ Gold star to Ma’am Ria Reads', 'Nov 20', '−50', false], ['Bought 50 coins', 'Nov 18', '+50', true]].map(([what, date, n, plus]) => ({ what, date, n, style: 'color: ' + (plus ? '#0F6B5A' : '#10162F') + ';' }))
+const fmt = n => n.toLocaleString('en-US');
+const wallet = learnerPackages.balance();
+const { credits, totalCredits } = wallet;
+const inT = Math.max(0, Number(st.inTok) || 0), outT = Math.max(0, Number(st.outTok) || 0);
+const planVals = {
+  aiBalance: fmt(credits), totalCredits: fmt(totalCredits), balancePercent: credits / totalCredits * 100,
+  tutorQuestions: fmt(Math.floor(credits / 2)), quizzes: fmt(Math.floor(credits / 10)),
+  inTok: st.inTok, outTok: st.outTok, onIn: e => this.setState({ inTok: e.target.value }), onOut: e => this.setState({ outTok: e.target.value }),
+  calcWork: '(' + fmt(inT) + ' + ' + fmt(outT) + ' × 4) ÷ 1,000', calcCredits: Math.ceil((inT + outT * 4) / 1000) + ' credits'
 };
-return { ...coinVals,
+const split = [['AI Tutor questions', 28, '#3B3FD8'], ['Quizzes from files', 10, '#FFC93C'], ['Flashcard decks', 8, '#0F6B5A'], ['Mind maps & summaries', 6, '#B4480C'], ['Study games', 2, '#8990A8']]
+.map(([label, n, c]) => ({ label, n: n + ' credits', w: Math.round(n / 28 * 100), c }));
+const log = [
+['Dec 2', 'AI Tutor · 4 questions on Stoichiometry.pdf', 'Study Mode', 'Chat history', 8],
+['Dec 1', 'Quiz · Circles & arcs (10 items)', 'Geometry notes.pdf', 'Library · Quizzes', 10],
+['Nov 30', 'Mind map · Philippine literature', 'AI Tutor', 'Library · Mind maps', 6],
+['Nov 29', 'Flashcards · Earth science terms', 'Earth Science Reviewer.pdf', 'Library · Decks', 8],
+['Nov 28', 'AI Tutor · 6 questions on Reading 4', 'Video lesson', 'Chat history', 12],
+['Nov 27', 'Study game · Ratios match-up', 'Math Reviewer.pdf', 'Library · Games', 2]
+].map(([d, a, s, lib, n]) => ({ d, a, s, lib, n }));
+const usageCsv = 'data:text/csv;charset=utf-8,' + encodeURIComponent(
+  [['Date', 'Action', 'Source', 'Saved to', 'Credits used'], ...log.map(({ d, a, s, lib, n }) => [d, a, s, lib, n])]
+    .map(row => row.map(cell => '"' + String(cell).replaceAll('"', '""') + '"').join(',')).join(String.fromCharCode(13, 10))
+);
+const passStatus = learnerPackages.passProducts.map(({ track, balanceKey }) => ({
+  track,
+  status: wallet[balanceKey] > Date.now()
+    ? 'Active until ' + new Intl.DateTimeFormat('en-PH', { dateStyle: 'medium', timeZone: 'Asia/Manila' }).format(wallet[balanceKey])
+    : 'No active pass'
+}));
+return { ...planVals, split, log, usageCsv, passStatus,
 tabs, isProfile: st.tab === 'profile', isAccount: st.tab === 'account', isAi: st.tab === 'ai', isBilling: st.tab === 'billing', isNotif: st.tab === 'notifications', isSecurity: st.tab === 'security',
 fullName: (st.first + ' ' + st.last).trim(), first: st.first, last: st.last,
 onFirst: e => this.setState({ first: e.target.value, saved: false }), onLast: e => this.setState({ last: e.target.value, saved: false }),
@@ -268,11 +281,8 @@ avatar: AV[st.avatar], avatarBg: '#FDF1D6', avatars, avatarsOpen: st.avatarsOpen
 openAvatars: () => this.setState({ avatarsOpen: true }), closeAvatars: () => this.setState({ avatarsOpen: false }),
 levels, achievements,
 programs: [{ t: 'UPCAT Full Review 2027', by: 'Bituin Review Hub', pct: 42 }, { t: 'Linear Equations Mastery', by: 'Sir Migs Math', pct: 75 }],
-limits: [{ t: 'Credits left', pct: Math.round(credits / totalCredits * 100), note: credits.toLocaleString() + ' of ' + totalCredits.toLocaleString() + ' left · never expire' }, { t: 'Used this month', pct: 13, note: '54 credits · about 27 tutor questions' }],
-usage: [['Tutor questions', 28, '#3B3FD8'], ['Quizzes and flashcards from files', 18, '#FFC93C'], ['Mind maps and summaries', 6, '#0F6B5A'], ['Tutor tools: practice widgets', 14, '#B4480C']].map(([t, n, c]) => ({ t, n, c, w: Math.round(n / 28 * 100) })),
-caps: ['AI Tutor', 'Explain in Filipino', 'Quiz from files', 'Flashcards from files', 'Course from files', 'Mock exam from files', 'Study games', 'Mind maps'],
-purchases: [['Study pack · 400 AI credits', 'Dec 1', 'GCash', '₱149'], ['College Prep · monthly access', 'Dec 2', 'Maya', '₱299'], ['120 Rebyu coins', 'Nov 30', 'GCash', '₱110'], ['Try it pack · 100 AI credits', 'Nov 12', 'GCash', '₱49']].map(([what, date, how, amt]) => ({ what, date, how, amt })),
-myVideos: [{ t: 'The circle trick that saved my UPCAT math', s: 'Live · 312 views · 9 gifts' }, { t: 'My 30-minute reading warm-up', s: 'In review' }],
+purchases: [['Study pack · 400 AI credits', 'Dec 1', 'GCash', '₱149'], ['College Prep · monthly access', 'Dec 2', 'Maya', '₱299'], ['Try it pack · 100 AI credits', 'Nov 12', 'GCash', '₱49']].map(([what, date, how, amt]) => ({ what, date, how, amt })),
+myVideos: [{ t: 'The circle trick that saved my UPCAT math', s: 'Live · 312 views' }, { t: 'My 30-minute reading warm-up', s: 'In review' }],
 prefs, sessions, signOutAll: () => this.setState({ signedOut: true }), signOutLabel: st.signedOut ? 'Signed out on every other device ✓' : 'Sign out everywhere',
 notRequested: !st.requested, requested: st.requested, requestDelete: () => this.setState({ requested: true }), cancelDelete: () => this.setState({ requested: false }),
 card: 'background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 14px;',

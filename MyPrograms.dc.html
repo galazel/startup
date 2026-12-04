@@ -12,13 +12,24 @@
 <style>
 body{margin:0;background:#F5F7FB}
 a{color:#3B3FD8}a:hover{color:#272AA8}
+.programs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px}
+.program-cover{aspect-ratio:2/1;background:#ECEDFF;overflow:hidden}
+.program-cover img{display:block;width:100%;height:100%;object-fit:cover}
+.program-card-meta{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:#4A5270}
+.program-exam{border-radius:999px;padding:3px 9px;background:#ECEDFF;color:#3035AA;font-size:11px;font-weight:800}
+.program-next{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:12px;background:#F5F7FB}
+.program-next-label{font-size:12px;font-weight:700;color:#4A5270}
+.program-next-meta{font-size:13px;color:#4A5270}
+.program-action{border:0;border-radius:12px;padding:11px 16px;background:#3B3FD8;color:#FFF;font:inherit;font-weight:700;cursor:pointer}
+.program-action:focus-visible{outline:2px solid #3B3FD8;outline-offset:3px}
+@media(max-width:640px){.programs-main{padding-inline:16px!important}}
 </style>
 </helmet>
 <div style="display: flex; flex-wrap: wrap; width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F; position: relative">
 <div style="flex: 1 1 248px; max-width: 280px; min-width: 220px">
 <dc-import name="Sidebar" active="programs" hint-size="100%,1000px"></dc-import>
 </div>
-<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+<main class="programs-main" style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
 
 <!-- ===== LIST ===== -->
 <sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}">
@@ -38,22 +49,17 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 
 <!-- Active / completed -->
 <sc-if value="{{ showCards }}" hint-placeholder-val="{{ true }}">
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px">
+<div class="programs-grid">
 <sc-for list="{{ cards }}" as="c" hint-placeholder-count="2">
 <article style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
-<div style="background: {{ c.band }}; padding: 18px 20px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px">
-<div style="display: flex; gap: 10px; align-items: center"><span style="width: 44px; height: 44px; border-radius: 14px; background: #10162F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800">{{ c.ini }}</span><span style="font-size: 13px; font-weight: 700">{{ c.educator }}<br><span style="font-weight: 500; color: #4A5270">{{ c.kind }}</span></span></div>
-<span style="padding: 4px 10px; border-radius: 999px; background: #FFFFFF; font-size: 11px; font-weight: 800">{{ c.exam }}</span>
-</div>
+<div class="program-cover"><img src="{{ c.cover }}" alt="" decoding="async"></div>
 <div style="padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; flex: 1">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 21px; font-weight: 800">{{ c.name }}</h2>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 21px">{{ c.name }}</h2>
+<div class="program-card-meta"><span><b>{{ c.educator }}</b> · {{ c.kind }}</span><span class="program-exam">{{ c.exam }}</span></div>
 <span style="font-size: 13px; color: #4A5270">{{ c.section }} · {{ c.instructor }}</span>
 <div><div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 6px"><span>{{ c.done }} of {{ c.total }} lessons</span><span>{{ c.pct }}%</span></div><div style="height: 8px; border-radius: 999px; background: #EEF0F5"><div style="height: 8px; border-radius: 999px; background: #3B3FD8; width: {{ c.pct }}%"></div></div></div>
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12px">
-<span style="background: #F5F7FB; border-radius: 10px; padding: 8px 10px"><b style="display: block; font-size: 13px">{{ c.next }}</b>Next live class</span>
-<span style="background: {{ c.dueBg }}; border-radius: 10px; padding: 8px 10px"><b style="display: block; font-size: 13px">{{ c.due }}</b>Assessments due</span>
-</div>
-<div style="display: flex; gap: 8px; margin-top: auto"><button type="button" onClick="{{ c.open }}" style="flex: 1; padding: 11px; border-radius: 12px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Details</button><a href="Lesson.dc.html" style="flex: 1; text-align: center; padding: 11px; border-radius: 12px; background: #3B3FD8; color: #FFFFFF; font-weight: 700; text-decoration: none">{{ c.cta }}</a></div>
+<div class="program-next"><span class="program-next-label">{{ c.lessonLabel }}</span><b>{{ c.lesson.title }}</b></div>
+<div style="display: flex; gap: 8px; margin-top: auto"><button type="button" onClick="{{ c.open }}" style="flex: 1; padding: 11px; border-radius: 12px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Details</button><button class="program-action" style="flex: 1" type="button" onClick="{{ c.study }}">{{ c.cta }}</button></div>
 </div>
 </article>
 </sc-for>
@@ -85,22 +91,24 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 38px; line-height: 1.05">{{ d.name }}</h1>
 <span style="font-size: 14px; color: #DADBFF">{{ d.section }} · instructor {{ d.instructor }} · access until {{ d.until }}</span>
 </div>
-<a href="Lesson.dc.html" style="padding: 13px 22px; border-radius: 14px; background: #FFFFFF; color: #3B3FD8; font-weight: 800; text-decoration: none">{{ d.cta }} →</a>
+<button type="button" class="program-action" style="background: #FFFFFF; color: #3B3FD8" onClick="{{ d.study }}">{{ d.cta }} →</button>
 </section>
 
 <div style="display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap">
 <section style="flex: 2 1 460px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
 <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 800">Curriculum progress</h2>
 <sc-for list="{{ d.majors }}" as="m" hint-placeholder-count="3"><div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 14px"><b>{{ m.name }}</b><span style="color: #4A5270">{{ m.done }}/{{ m.total }} lessons · exam {{ m.exam }}</span></div><div style="height: 8px; border-radius: 999px; background: #EEF0F5"><div style="height: 8px; border-radius: 999px; background: #3B3FD8; width: {{ m.pct }}%"></div></div></div></sc-for>
+<sc-if value="{{ d.hasDues }}" hint-placeholder-val="{{ true }}">
 <h2 style="margin: 8px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 800">Due from your instructor</h2>
-<sc-for list="{{ d.dues }}" as="a" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid #EEF0F5; border-radius: 14px; font-size: 14px"><span><b>{{ a.t }}</b><br><span style="font-size: 12px; color: #4A5270">{{ a.meta }}</span></span><a href="{{ a.href }}" style="padding: 8px 14px; border-radius: 10px; background: #ECEDFF; font-weight: 700; font-size: 13px; text-decoration: none">Start</a></div></sc-for>
+<sc-for list="{{ d.dues }}" as="a" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid #EEF0F5; border-radius: 14px; font-size: 14px"><span><b>{{ a.t }}</b><br><span style="font-size: 12px; color: #4A5270"><sc-if value="{{ a.dueDate }}" hint-placeholder-val="{{ true }}">Due {{ a.dueDate }} · </sc-if>{{ a.meta }}</span></span><a href="{{ a.href }}" style="padding: 8px 14px; border-radius: 10px; background: #ECEDFF; font-weight: 700; font-size: 13px; text-decoration: none">Start</a></div></sc-for>
+</sc-if>
 </section>
 
 <aside style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
 <div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
-<span style="font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: #5A6280">NEXT LIVE CLASS</span>
+<span style="font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: #5A6280">{{ d.scheduleLabel }}</span>
 <b style="font-size: 16px">{{ d.classTitle }}</b><span style="font-size: 13px; color: #4A5270">{{ d.classWhen }}</span>
-<button type="button" style="padding: 11px; border-radius: 12px; border: 0; background: #FFC93C; font: inherit; font-weight: 800; cursor: pointer">Join class</button>
+<sc-if value="{{ d.isLive }}" hint-placeholder-val="{{ true }}"><button type="button" style="padding: 11px; border-radius: 12px; border: 0; background: #FFC93C; font: inherit; font-weight: 800; cursor: pointer">Join class</button></sc-if>
 </div>
 <div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
 <span style="font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: #5A6280">ANNOUNCEMENTS</span>
@@ -114,6 +122,15 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </aside>
 </div>
+</sc-if>
+<sc-if value="{{ isStudy }}" hint-placeholder-val="{{ false }}">
+<button type="button" class="program-action" style="align-self: flex-start" onClick="{{ backFromStudy }}">{{ studyBackLabel }}</button>
+<section style="max-width: 760px; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: clamp(20px, 4vw, 36px); display: flex; flex-direction: column; gap: 16px; line-height: 1.6" aria-label="Program study material">
+<div class="program-next-meta">{{ study.name }} · {{ study.lessonLabel }}</div>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(28px, 4vw, 40px); line-height: 1.1">{{ study.lesson.title }}</h1>
+<p style="margin: 0">{{ study.lesson.summary }}</p>
+<div class="program-next"><b>Worked example</b><p style="margin: 0">{{ study.lesson.example }}</p></div>
+</section>
 </sc-if>
 </main>
 
@@ -130,41 +147,55 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { tab: 'active', open: -1, left: [], accepted: [], declined: [], leaving: false, toast: '' }; }
+constructor(props) { super(props); this.state = { tab: 'active', open: -1, study: -1, left: [], accepted: [], declined: [], leaving: false, toast: '' }; }
 renderVals() {
 const st = this.state;
 const PROGRAMS = [
-{ name: 'LET Full Review 2027', educator: 'Bituin Review Hub', ini: 'BR', kind: 'Review Center', exam: 'LET', section: 'Section A · Weekday', instructor: 'Ma’am Joy Santos', done: 7, total: 15, due: 2, next: 'Thu 7:00 PM', band: 'linear-gradient(135deg, #DDF5EF, #7FD8C4)', until: 'Mar 30, 2027', status: 'active',
-  majors: [{ name: 'General Education', done: 4, total: 6, exam: 'passed' }, { name: 'Professional Education', done: 3, total: 6, exam: 'locked' }, { name: 'Specialization: English', done: 0, total: 3, exam: 'locked' }],
-  dues: [{ t: 'Quiz · Philippine Literature', meta: 'Due Fri, Dec 4 · 20 items', href: 'Quiz.dc.html' }, { t: 'Mock board exam #3', meta: 'Due Sat, Dec 5 · 150 items · timed', href: 'MockSetup.dc.html' }],
-  classTitle: 'Child and Adolescent Development', classWhen: 'Thu, Dec 3 · 7:00–8:30 PM', news: [{ t: 'Mock exam #3 opens Saturday 8 AM', when: '2 days ago' }, { t: 'New lesson: Assessment of Learning 2', when: 'Last week' }] },
-{ name: 'Civil Service Math Drills', educator: 'Sir Migs Math', ini: 'SM', kind: 'Independent Creator', exam: 'CSE', section: 'Self-paced', instructor: 'Sir Migs', done: 9, total: 12, due: 0, next: 'None', band: 'linear-gradient(135deg, #FFF4D1, #FFC93C)', until: 'Lifetime', status: 'active',
-  majors: [{ name: 'Numerical Ability', done: 6, total: 7, exam: 'passed' }, { name: 'Analytical Ability', done: 3, total: 5, exam: 'locked' }],
-  dues: [], classTitle: 'No live classes', classWhen: 'This program is self-paced', news: [{ t: 'Added 40 new word problems', when: '3 days ago' }] },
-{ name: 'UPCAT Crash Course 2026', educator: 'Agham Academy', ini: 'AA', kind: 'Review Center', exam: 'UPCAT', section: 'Batch 2', instructor: 'Sir Leo Cruz', done: 18, total: 18, due: 0, next: 'Ended', band: 'linear-gradient(135deg, #ECEDFF, #B9BEF5)', until: 'Ended Aug 2026', status: 'done',
+{ name: 'Nursing Board Exam Review', educator: 'Bituin Review Hub', kind: 'Review Center', exam: 'Nursing', section: 'Section A · Weekday', instructor: 'Ma’am Joy Santos', done: 7, total: 15, format: 'live', cover: 'program-covers/nursing.webp', until: 'Mar 30, 2027', status: 'active',
+  majors: [{ name: 'Nursing Fundamentals', done: 4, total: 5, exam: 'passed' }, { name: 'Community Health Nursing', done: 3, total: 5, exam: 'locked' }, { name: 'Medical-Surgical Nursing', done: 0, total: 5, exam: 'locked' }],
+  lesson: { title: 'Therapeutic communication', summary: 'In written review scenarios, look for responses that acknowledge the person’s concern and invite them to share more. Compare open-ended questions with responses that change the subject or assume what the person means.', example: 'In a role-play, the learner hears “I have a lot on my mind.” An open-ended reply is “What would you like to talk about first?”' },
+  dues: [], classTitle: 'Community Health Nursing review', classWhen: 'Thu, Dec 10 · 7:00–8:30 PM', news: [{ t: 'New lesson: Therapeutic communication', when: 'This week' }] },
+{ name: 'Civil Engineering Board Exam Review', educator: 'Bituin Review Hub', kind: 'Review Center', exam: 'Civil Engineering', section: 'Self-paced', instructor: 'Engr. Miguel Reyes', done: 9, total: 12, format: 'self-paced', cover: 'program-covers/civil-engineering.webp', until: 'Lifetime', status: 'active',
+  majors: [{ name: 'Mathematics and Surveying', done: 4, total: 4, exam: 'passed' }, { name: 'Structural Analysis', done: 3, total: 4, exam: 'locked' }, { name: 'Hydraulics and Geotechnical Engineering', done: 2, total: 4, exam: 'locked' }],
+  lesson: { title: 'Reading scales on engineering drawings', summary: 'A drawing scale compares distance on paper with the corresponding distance in the same units. At 1:100, each centimeter on the drawing represents 100 centimeters in the example.', example: 'A line measures 4 cm on a practice drawing at 1:100. Multiply by 100 to get 400 cm, or 4 m.' },
+  dues: [], classTitle: 'Self-paced', classWhen: 'Study whenever it fits your schedule', news: [{ t: 'New lesson: Reading scales on engineering drawings', when: 'This week' }] },
+{ name: 'UPCAT Crash Course 2026', educator: 'Agham Academy', kind: 'Review Center', exam: 'UPCAT', section: 'Batch 2', instructor: 'Sir Leo Cruz', done: 18, total: 18, format: 'completed', cover: 'program-covers/upcat.webp', until: 'Ended Aug 2026', status: 'done',
   majors: [{ name: 'Language Proficiency', done: 6, total: 6, exam: 'passed' }, { name: 'Science', done: 6, total: 6, exam: 'passed' }, { name: 'Mathematics', done: 6, total: 6, exam: 'passed' }],
-  dues: [], classTitle: 'Program ended', classWhen: 'Recordings stay in Library', news: [] }
+  lesson: { title: 'Reading comprehension recap', summary: 'Find the main idea by looking for the claim that connects the supporting details. For an inference question, choose the answer with the clearest evidence in the text.', example: 'If a paragraph describes how shade trees cool schoolyards and reduce air-conditioning use, both details support the idea that trees reduce heat around schools.' },
+  dues: [], classTitle: 'Program completed', classWhen: 'Your review materials are available here', news: [] }
 ];
 const INVITES = [{ name: 'LET Secondary Math Major', educator: 'Bituin Review Hub', ini: 'BR', section: 'Section A', sent: 'Dec 1' }];
 const invites = INVITES.map((v, i) => ({ ...v, i })).filter(v => !st.accepted.includes(v.i) && !st.declined.includes(v.i)).map(v => ({ ...v,
   accept: () => this.setState({ accepted: [...st.accepted, v.i], toast: 'You joined ' + v.name + '. It is now in Active.' }),
   decline: () => this.setState({ declined: [...st.declined, v.i], toast: 'Invitation declined.' }) }));
-const joined = INVITES.filter((v, i) => st.accepted.includes(i)).map(v => ({ name: v.name, educator: v.educator, ini: v.ini, kind: 'Review Center', exam: 'LET', section: v.section, instructor: 'Sir Paolo Lim', done: 0, total: 14, due: 1, next: 'Sat 9:00 AM', band: 'linear-gradient(135deg, #DDF5EF, #7FD8C4)', until: 'Mar 30, 2027', status: 'active',
+const joined = INVITES.filter((v, i) => st.accepted.includes(i)).map(v => ({ name: v.name, educator: v.educator, kind: 'Review Center', exam: 'LET', section: v.section, instructor: 'Sir Paolo Lim', done: 0, total: 14, format: 'live', cover: 'program-covers/let-math.webp', until: 'Mar 30, 2027', status: 'active',
   majors: [{ name: 'Algebra and Trigonometry', done: 0, total: 5, exam: 'locked' }, { name: 'Geometry and Calculus', done: 0, total: 5, exam: 'locked' }, { name: 'Statistics', done: 0, total: 4, exam: 'locked' }],
-  dues: [{ t: 'Diagnostic · Math Major', meta: 'Take this first · 30 items', href: 'Diagnostic.dc.html' }], classTitle: 'Orientation', classWhen: 'Sat, Dec 5 · 9:00–10:00 AM', news: [{ t: 'Welcome to Section A!', when: 'Today' }] }));
-const all = [...PROGRAMS, ...joined].map((p, i) => ({ ...p, i })).filter(p => !st.left.includes(p.i));
+  lesson: { title: 'Linear equations refresher', summary: 'Solve an equation by isolating the variable. Apply the same operation to both sides to keep the equation balanced.', example: 'For 3x + 5 = 20, subtract 5 from both sides to get 3x = 15. Divide both sides by 3 to get x = 5.' },
+  dues: [{ t: 'Diagnostic · Math Major', meta: 'Take this first · 30 items', href: 'Diagnostic.dc.html' }], classTitle: 'Orientation', classWhen: 'Mon, Dec 7 · 9:00–10:00 AM', news: [{ t: 'Welcome to Section A!', when: 'Today' }] }));
+const all = [...PROGRAMS, ...joined].map((p, i) => {
+  const completed = p.status === 'done';
+  const isLive = p.format === 'live';
+  return { ...p, i, isLive, hasDues: p.dues.length > 0,
+    scheduleLabel: isLive ? 'NEXT LIVE CLASS' : 'PROGRAM FORMAT',
+    lessonLabel: completed ? 'Review material' : 'Next lesson',
+    cta: completed ? 'Review materials' : (p.done ? 'Continue' : 'Start'),
+    open: () => this.setState({ open: i, toast: '' }),
+    study: () => this.setState({ study: i, toast: '' }) };
+}).filter(p => !st.left.includes(p.i));
 const active = all.filter(p => p.status === 'active'), done = all.filter(p => p.status === 'done');
 const tabStyle = on => 'padding: 8px 14px; min-height: 36px; border: 0; border-radius: 10px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; ' + (on ? 'background: #10162F; color: #FFFFFF;' : 'background: transparent; color: #4A5270;');
 const tabs = [['active', 'Active', active.length], ['invites', 'Invitations', invites.length], ['done', 'Completed', done.length]].map(([id, label, n]) => ({ label, n, sel: st.tab === id ? 'true' : 'false', style: tabStyle(st.tab === id), go: () => this.setState({ tab: id, toast: '' }) }));
 const list = st.tab === 'done' ? done : active;
-const pct = p => Math.round(p.done / p.total * 100);
-const cards = list.map(p => ({ ...p, pct: pct(p), due: p.due || 'None', dueBg: p.due ? '#FFEDDF' : '#F5F7FB', cta: p.status === 'done' ? 'Review again' : (p.done ? 'Continue' : 'Start'), open: () => this.setState({ open: p.i, toast: '' }) }));
+const cards = list.map(p => ({ ...p, pct: Math.round(p.done / p.total * 100) }));
 const sel = all.find(p => p.i === st.open) || all[0];
-const d = { ...sel, cta: sel.status === 'done' ? 'Review again' : (sel.done ? 'Continue learning' : 'Start learning'), majors: sel.majors.map(m => ({ ...m, pct: Math.round(m.done / m.total * 100) })) };
+const d = { ...sel, majors: (sel?.majors ?? []).map(m => ({ ...m, pct: Math.round(m.done / m.total * 100) })) };
+const study = all.find(p => p.i === st.study);
 return {
-  isList: st.open < 0, isDetail: st.open >= 0, toast: st.toast, tabs, cards, noCards: !cards.length,
+  isList: !study && st.open < 0, isDetail: !study && st.open >= 0, toast: st.toast, tabs, cards, noCards: !cards.length,
   showCards: st.tab !== 'invites', showInvites: st.tab === 'invites', invites, noInvites: !invites.length,
   d, back: () => this.setState({ open: -1 }),
+  study, isStudy: !!study, studyBackLabel: st.open >= 0 ? '‹ Program details' : '‹ My programs',
+  backFromStudy: () => this.setState({ study: -1 }),
   leaving: st.leaving, askLeave: () => this.setState({ leaving: true }), stay: () => this.setState({ leaving: false }),
   confirmLeave: () => this.setState({ leaving: false, left: [...st.left, st.open], open: -1, toast: 'You left ' + d.name + '.' })
 };

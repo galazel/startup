@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rebyu | Blog</title>
+<script src="./blog-posts.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#f5f7fb;color:#10162f;font-family:Inter,system-ui,sans-serif}
+.rb-blog-page{min-height:100vh;display:flex;flex-direction:column}
+.rb-blog{box-sizing:border-box;width:100%;max-width:1216px;margin:0 auto;padding:clamp(32px,5vw,66px) 24px 72px;flex:1}
+.rb-blog h1,.rb-blog h2,.rb-blog h3{margin:0;font-family:'Bricolage Grotesque',Inter,sans-serif;line-height:1.1;letter-spacing:-.025em}
+.rb-blog h1{font-size:clamp(38px,5vw,56px)}
+.rb-blog p{color:#4a5270;line-height:1.6}
+.rb-blog a{color:#3033b4}
+.blog-heading{margin-bottom:30px}
+.blog-heading p{margin:8px 0 0;font-size:17px}
+.blog-feature,.blog-card,.blog-compose,.blog-article{background:#fff;border:1px solid #dce2ef;border-radius:20px;overflow:hidden}
+.blog-feature{display:grid;grid-template-columns:1.15fr 1fr;}
+.blog-cover{position:relative;overflow:hidden;background:var(--cover-background,#e5e5ff);color:var(--cover-ink,#3436a9);min-height:155px}
+.blog-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.blog-cover:has(img)::after{display:none}
+.blog-cover::after{content:'';position:absolute;width:60%;aspect-ratio:1;inset:15% auto auto 40%;border:20px solid currentColor;border-radius:50%;opacity:.18}
+.blog-feature .blog-cover{min-height:310px}
+.blog-feature .blog-copy{padding:clamp(22px,4vw,46px);align-self:center}
+.blog-feature h2{font-size:clamp(25px,3vw,39px)}
+.blog-copy h2 a,.blog-copy h3 a{color:#10162f;text-decoration:none}
+.blog-copy h2 a:hover,.blog-copy h3 a:hover{text-decoration:underline;text-decoration-color:#3b3fd8;text-underline-offset:.16em}
+.blog-copy p{margin:10px 0 14px}
+.blog-tag{color:#393bab;font-size:13px;font-weight:700;margin-bottom:10px}
+.blog-meta{font-size:13px;color:#4a5270;margin-bottom:12px}
+.blog-carousel{margin-bottom:36px}
+.blog-carousel-controls{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:12px}
+.blog-carousel-controls p{margin:0;font-size:14px;font-variant-numeric:tabular-nums}
+.blog-carousel-controls button{border:1px solid #cbd1ee;border-radius:50%;background:#fff;color:#3337ad;width:42px;height:42px;cursor:pointer;font-size:19px}
+.blog-carousel-controls button:hover{background:#eaebff}
+.blog-carousel-controls button:focus-visible{outline:3px solid #3b3fd8;outline-offset:2px}
+.blog-visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.blog-more{display:inline-block;font-weight:700;font-size:14px}
+.blog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:14px}
+.blog-card .blog-copy{padding:20px}
+.blog-card h3{font-size:22px}
+.blog-card h3,.blog-feature h2,.blog-article h1{overflow-wrap:anywhere}
+.blog-article{max-width:790px;margin:16px auto 0}
+.blog-article .blog-cover{min-height:clamp(180px,35vw,360px)}
+.blog-article .blog-copy{padding:clamp(22px,5vw,56px)}
+.blog-article .blog-body{white-space:pre-wrap;font-size:17px;overflow-wrap:anywhere}
+.blog-compose{display:grid;max-width:700px;gap:14px;padding:clamp(18px,4vw,30px);margin-bottom:24px}
+.blog-compose p{margin:0}
+.blog-compose label{display:grid;gap:6px;font-weight:700;font-size:14px}
+.blog-compose input,.blog-compose select,.blog-compose textarea{box-sizing:border-box;width:100%;font:inherit;font-weight:400;padding:10px;border:1px solid #bfc8dd;border-radius:9px;background:#fff;color:#10162f}
+.blog-compose textarea{resize:vertical}
+.blog-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.blog-button{cursor:pointer;border:0;background:#3b3fd8;color:#fff;border-radius:10px;font:700 14px Inter,sans-serif;padding:11px 16px;min-height:42px}
+.blog-unpublish{border:0;background:none;color:#353791;cursor:pointer;font:inherit;font-weight:700;font-size:14px;padding:8px;margin-left:4px}
+.blog-status:empty{display:none}
+@media(max-width:820px){.blog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.blog-feature .blog-cover{min-height:240px}}
+@media(max-width:580px){.blog-grid,.blog-feature{grid-template-columns:minmax(0,1fr)}.blog-feature .blog-cover{min-height:200px}}
+</style>
+</helmet>
+<div class="rb-blog-page">
+<dc-import name="SiteHeader" active="blog" hint-size="100%,80px"></dc-import>
+<main class="rb-blog" id="blog" aria-labelledby="blog-title">
+<sc-if value="{{ listing }}">
+<div class="blog-heading">
+<h1 id="blog-title">Blog</h1>
+<p>Announcements, exam prep guides, and stories from Rebyu.</p>
+</div>
+<sc-if value="{{ canPost }}">
+<form class="blog-compose" onSubmit="{{ publish }}">
+<h2>Write a post</h2>
+<p>Admin preview. Posts are saved in this browser.</p>
+<label>Post type<select name="category"><sc-for list="{{ categories }}" as="category"><option>{{ category }}</option></sc-for></select></label>
+<label>Title<input name="title" required maxlength="120"></label>
+<label>Body<textarea name="body" required maxlength="8000" rows="7"></textarea></label>
+<label>Cover image (optional, up to 600 KB)<input name="cover" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<label>Image description (optional)<input name="alt" maxlength="160"></label>
+<div class="blog-actions">
+<button class="blog-button" type="submit" disabled="{{ publishing }}">Publish post</button>
+<a class="blog-more" href="Blog.dc.html">View Blog</a>
+</div>
+</form>
+</sc-if>
+<p class="blog-status" role="status">{{ status }}</p>
+<section class="blog-carousel" aria-label="Featured blog posts" aria-roledescription="carousel">
+<sc-for list="{{ featured }}" as="post">
+<article class="blog-feature">
+<div class="blog-cover" style="{{ post.palette }}"><sc-if value="{{ post.cover }}"><img src="{{ post.cover }}" alt="{{ post.alt }}"></sc-if></div>
+<div class="blog-copy">
+<div class="blog-tag">Featured · {{ post.category }}</div>
+<h2><a href="{{ post.href }}">{{ post.title }}</a></h2><p>{{ post.excerpt }}</p>
+<div class="blog-meta">{{ post.meta }}</div>
+<a class="blog-more" href="{{ post.href }}" aria-label="{{ post.readLabel }}">Read post →</a>
+<sc-if value="{{ post.canRemove }}"><button class="blog-unpublish" type="button" aria-label="{{ post.removeLabel }}" onClick="{{ post.remove }}">Unpublish</button></sc-if>
+</div>
+</article>
+</sc-for>
+<sc-if value="{{ multipleSlides }}">
+<div class="blog-carousel-controls">
+<button type="button" aria-label="Previous featured post" onClick="{{ previous }}">&#8592;</button>
+<p aria-hidden="true">{{ position }} / {{ slideCount }}</p>
+<p class="blog-visually-hidden" aria-live="polite">{{ slideAnnouncement }}</p>
+<button type="button" aria-label="Next featured post" onClick="{{ next }}">&#8594;</button>
+</div>
+</sc-if>
+</section>
+<h2>More from Rebyu</h2>
+<div class="blog-grid">
+<sc-for list="{{ others }}" as="post">
+<article class="blog-card">
+<div class="blog-cover" style="{{ post.palette }}"><sc-if value="{{ post.cover }}"><img src="{{ post.cover }}" alt="{{ post.alt }}" loading="lazy"></sc-if></div>
+<div class="blog-copy">
+<div class="blog-tag">{{ post.category }}</div>
+<h3><a href="{{ post.href }}">{{ post.title }}</a></h3><p>{{ post.excerpt }}</p>
+<div class="blog-meta">{{ post.meta }}</div>
+<sc-if value="{{ post.canRemove }}"><button class="blog-unpublish" type="button" aria-label="{{ post.removeLabel }}" onClick="{{ post.remove }}">Unpublish</button></sc-if>
+</div>
+</article>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ reading }}">
+<a class="blog-more" href="Blog.dc.html">← Back to Blog</a>
+<article class="blog-article">
+<sc-if value="{{ article.cover }}"><div class="blog-cover"><img src="{{ article.cover }}" alt="{{ article.alt }}"></div></sc-if>
+<div class="blog-copy">
+<div class="blog-tag">{{ article.category }}</div>
+<h1 id="blog-title">{{ article.title }}</h1>
+<div class="blog-meta">{{ article.meta }}</div>
+<p class="blog-body">{{ article.body }}</p>
+</div>
+</article>
+</sc-if>
+</main>
+<dc-import name="SiteFooter" hint-size="100%,320px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const params = new URLSearchParams(location.search);
+const canPost = params.get('preview') === 'admin' && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+const selectedId = params.get('post');
+const palettes = [
+  '--cover-background:#e5e5ff;--cover-ink:#3b3fd8',
+  '--cover-background:#fff0c8;--cover-ink:#a36710',
+  '--cover-background:#daf2ec;--cover-ink:#136e5c'
+];
+const dateFormat = new Intl.DateTimeFormat('en-PH', { dateStyle: 'medium' });
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { publishing: false, status: '', slideIndex: 0 };
+  }
+
+  async publish(event) {
+    event.preventDefault();
+    if (!canPost || this.state.publishing) return;
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const title = data.get('title').trim();
+    const body = data.get('body').trim();
+    if (!title || !body) {
+      this.setState({ status: 'Enter a title and body.' });
+      return;
+    }
+    const file = data.get('cover');
+    let cover = '';
+    if (file.size) {
+      if (file.size > 600 * 1024 || !['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+        this.setState({ status: 'Choose a JPG, PNG, or WebP image up to 600 KB.' });
+        return;
+      }
+      this.setState({ publishing: true, status: '' });
+      try {
+        cover = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      } catch {
+        this.setState({ publishing: false, status: 'Could not read the cover image. Choose another image and try again.' });
+        return;
+      }
+    }
+
+    const saved = window.rebyuBlog.publish({ category: data.get('category'), title, body, cover, alt: data.get('alt').trim() });
+    if (saved) form.reset();
+    this.setState({
+      publishing: false,
+      slideIndex: saved ? 0 : this.state.slideIndex,
+      status: saved ? 'Post published.' : 'Could not save the post. Check browser storage and try again.'
+    });
+  }
+
+  renderVals() {
+    const blog = window.rebyuBlog;
+    const posts = (blog?.list() || []).map((post, index) => {
+      const words = post.body.trim().split(/\s+/);
+      const date = new Date(post.date);
+      const dated = Number.isFinite(date.getTime());
+      return {
+        ...post,
+        href: 'Blog.dc.html?post=' + encodeURIComponent(post.id),
+        excerpt: post.excerpt || words.slice(0, 26).join(' ') + (words.length > 26 ? '…' : ''),
+        meta: ['Rebyu', dated && dateFormat.format(date), Math.max(1, Math.ceil(words.length / 200)) + ' min read'].filter(Boolean).join(' · '),
+        palette: palettes[index % palettes.length],
+        readLabel: 'Read ' + post.title,
+        canRemove: canPost && post.editable,
+        removeLabel: 'Unpublish ' + post.title,
+        remove: () => {
+          if (canPost && post.editable) this.setState({ status: blog.unpublish(post.id) ? 'Post unpublished.' : 'Could not remove the post. Try again.' });
+        }
+      };
+    });
+    const article = posts.find(post => post.id === selectedId);
+    const slides = posts.slice(0, 4);
+    const slideIndex = Math.min(this.state.slideIndex, Math.max(0, slides.length - 1));
+    const slide = slides[slideIndex];
+    const move = offset => () => this.setState({ slideIndex: (slideIndex + offset + slides.length) % slides.length });
+    return {
+      ...this.state,
+      canPost: canPost && !!blog,
+      listing: !article,
+      reading: !!article,
+      article,
+      featured: slide ? [slide] : [],
+      multipleSlides: slides.length > 1,
+      slideCount: slides.length,
+      position: slideIndex + 1,
+      slideAnnouncement: slide ? 'Featured post ' + (slideIndex + 1) + ' of ' + slides.length + '. ' + slide.title : '',
+      previous: move(-1),
+      next: move(1),
+      others: posts.slice(1),
+      categories: blog?.categories || [],
+      publish: event => this.publish(event)
+    };
+  }
+}
+</script>
+</body>
+</html>

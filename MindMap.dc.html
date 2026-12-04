@@ -16,11 +16,10 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </helmet>
 <div style="width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F; display: flex; flex-direction: column">
 <header style="background: #FFFFFF; border-bottom: 1px solid #E3E7F0; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
-<a href="Workspace.dc.html" style="padding: 10px 14px; border-radius: 12px; background: #F5F7FB; color: #10162F; text-decoration: none; font-weight: 600; font-size: 14px">‹ Workspace</a>
+<a href="{{ backHref }}" style="padding: 10px 14px; border-radius: 12px; background: #F5F7FB; color: #10162F; text-decoration: none; font-weight: 600; font-size: 14px">{{ backLabel }}</a>
 <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: #C2185B">MIND MAP</span><b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px">Circle theorems</b><span style="font-size: 13px; color: #4A5270">From Geometry Practice Set.pdf · {{ nodeCount }} ideas in {{ branchCount }} branches</span></div>
 <div style="display: flex; gap: 6px; align-items: center; background: #F5F7FB; border-radius: 12px; padding: 4px"><button type="button" onClick="{{ zoomOut }}" aria-label="Zoom out" style="{{ iconBtn }}">−</button><span style="min-width: 48px; text-align: center; font-size: 13px; font-weight: 700">{{ zoomLabel }}</span><button type="button" onClick="{{ zoomIn }}" aria-label="Zoom in" style="{{ iconBtn }}">+</button></div>
 <button type="button" onClick="{{ toggleAll }}" style="{{ ghost }}">{{ toggleLabel }}</button>
-<button type="button" onClick="{{ save }}" style="padding: 10px 16px; border-radius: 12px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">{{ saveLabel }}</button>
 </header>
 
 <div style="flex: 1; display: flex; flex-wrap: wrap; gap: 20px; padding: 20px 24px 32px; align-items: flex-start">
@@ -51,16 +50,16 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <a href="Quiz.dc.html" style="{{ action }}">❓ Quiz me on “{{ sel.branchName }}”</a>
 <a href="StudyMode.dc.html" style="{{ action }}">✨ Ask the AI Tutor about “{{ sel.t }}”</a>
 </div>
-<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div role="status" style="background: #DDF5EF; border-radius: 14px; padding: 12px 14px; font-size: 14px">{{ toast }}</div></sc-if>
 </aside>
 </div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { sel: 'root', zoom: 1, collapsed: {}, focus: null, saved: false, toast: '' }; }
+constructor(props) { super(props); this.state = { sel: 'root', zoom: 1, collapsed: {}, focus: null }; }
 renderVals() {
 const st = this.state;
+const fromTutor = new URLSearchParams(location.search).get('tutor') === 'geometry';
 const SRC = 'Geometry Practice Set.pdf';
 const ROOT = { id: 'root', t: 'Circles', note: 'A circle is every point the same distance from a centre. This map groups what the file covers about its parts, angles, arcs, areas and theorems.', src: SRC + ' · pages 1–14' };
 const B = [
@@ -95,11 +94,13 @@ B.forEach((b, bi) => {
   });
 });
 const outNodes = nodes.map(nd => { const w = width(nd.t, nd.fs); const on = st.sel === nd.id;
-  return { ...nd, w, x0: nd.x - w / 2, y0: nd.y - nd.h / 2, ty: nd.y + nd.fs * 0.36, stroke: on ? '#FFC93C' : nd.stroke, sw: on ? 4 : nd.sw, pick: () => this.setState({ sel: nd.id, toast: '' }) }; });
+  return { ...nd, w, x0: nd.x - w / 2, y0: nd.y - nd.h / 2, ty: nd.y + nd.fs * 0.36, stroke: on ? '#FFC93C' : nd.stroke, sw: on ? 4 : nd.sw, pick: () => this.setState({ sel: nd.id }) }; });
 const s0 = sel[st.sel] || sel.root;
 const z = st.zoom;
 const anyCollapsed = Object.values(st.collapsed).some(Boolean);
 return {
+  backHref: fromTutor ? 'Library.dc.html' : 'Workspace.dc.html',
+  backLabel: fromTutor ? '‹ Library' : '‹ Workspace',
   nodes: outNodes, links,
   nodeCount: B.reduce((a, b) => a + b.kids.length, 0), branchCount: B.length,
   viewTransform: 'translate(' + (600 - 600 * z) + ' ' + (440 - 440 * z) + ') scale(' + z + ')',
@@ -110,7 +111,6 @@ return {
   legend: [{ t: 'All branches', c: '#10162F', bi: null }].concat(B.map((b, i) => ({ t: b.t, c: b.c, bi: i }))).map(g => ({ ...g, focus: () => this.setState({ focus: g.bi, sel: g.bi === null ? 'root' : 'b' + g.bi }),
     style: 'display: flex; gap: 6px; align-items: center; padding: 6px 10px; border-radius: 999px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; ' + (st.focus === g.bi ? 'background: #10162F; color: #FFFFFF; border: 1px solid #10162F;' : 'background: #FFFFFF; color: #10162F; border: 1px solid #E3E7F0;') })),
   sel: { t: s0.t, note: s0.note, src: s0.src, branch: s0.branch || 'Main topic', branchName: s0.branch || 'Circles', c: s0.c || '#10162F', soft: s0.soft || '#F0F2F7' },
-  saveLabel: st.saved ? 'Saved ✓' : 'Save to Library', save: () => this.setState({ saved: true, toast: 'Saved to your Library under Mind maps.' }), toast: st.toast,
   iconBtn: 'width: 34px; height: 34px; border-radius: 9px; border: 0; background: #FFFFFF; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer;',
   ghost: 'padding: 10px 14px; border-radius: 12px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer;',
   action: 'display: block; padding: 11px 12px; border-radius: 12px; background: #F5F7FB; color: #10162F; text-decoration: none; font-size: 14px; font-weight: 600;'

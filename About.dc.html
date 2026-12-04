@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebyu — About Us</title>
 <script src="./support.js"></script>
 </head>
@@ -12,6 +13,37 @@
 <style>
 body{margin:0;background:#F5F7FB}
 a{color:#3B3FD8}a:hover{color:#272AA8}
+.about-story{box-sizing:border-box;max-width:1288px;margin:0 auto;padding:24px clamp(18px,4vw,40px) 64px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;align-items:stretch;scroll-margin-top:20px}
+.about-origin,.about-purpose article{border-radius:24px;padding:clamp(22px,3.2vw,42px)}
+.about-origin{background:#fff;border:1px solid #dce2ef;display:grid;align-content:start;gap:18px}
+.about-story h2,.about-story h3{font-family:'Bricolage Grotesque',Inter,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+.about-story h2{font-size:clamp(32px,4vw,48px)}
+.about-story h3{font-size:clamp(23px,3vw,31px)}
+.about-origin p,.about-purpose p{margin:0;line-height:1.65}
+.about-origin p{color:#4a5270}
+.about-origin figure{margin:0;padding:4px 0 4px 16px;border-left:4px solid #3b3fd8}
+.about-origin blockquote{margin:0;font-size:clamp(18px,2.2vw,25px);font-weight:700;line-height:1.4}
+.about-origin figcaption{margin-top:9px;color:#4a5270;font-size:14px}
+.about-purpose{display:grid;gap:14px}
+.about-purpose article{display:grid;gap:8px;align-content:start}
+.about-purpose article>span{font-size:13px;font-weight:800}
+.about-mission{background:#383bc9;color:#fff}
+.about-vision{background:#fff1c8;color:#10162f;border:1px solid #f3dfa1}
+@media(max-width:780px){.about-story{grid-template-columns:minmax(0,1fr)}}
+.about-roadmap{box-sizing:border-box;max-width:1288px;margin:0 auto;padding:clamp(38px,6vw,76px) 24px 64px;scroll-margin-top:20px}
+.about-roadmap h2,.about-roadmap h3{font-family:'Bricolage Grotesque',Inter,sans-serif;margin:0;line-height:1.15}
+.about-roadmap h2{font-size:clamp(32px,4vw,44px)}
+.about-roadmap>p{margin:9px 0 30px;color:#4a5270;line-height:1.6}
+.roadmap-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.roadmap-step{position:relative;border:1px solid #dce2ef;border-radius:18px;background:#fff;display:grid;align-content:start;justify-items:start;gap:8px;padding:22px;min-width:0}
+.roadmap-step.current{border-color:#8d90e8;background:#ebecff;box-shadow:inset 0 3px #3b3fd8}
+.roadmap-step h3{font-size:23px}
+.roadmap-step p{margin:0;color:#4a5270;font-size:14px;line-height:1.55}
+.roadmap-status{font-size:12px;font-weight:800;color:#5c470e;background:#fff1c8;border-radius:6px;padding:4px 8px}
+.roadmap-step.done .roadmap-status{color:#14584c;background:#dff4ee}
+.roadmap-step.current .roadmap-status{color:#fff;background:#3b3fd8}
+@media(max-width:860px){.roadmap-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.roadmap-list{grid-template-columns:minmax(0,1fr)}}
 </style>
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #10162F; background: #F5F7FB; width: 100%">
@@ -19,60 +51,58 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 
 <section style="max-width: 1000px; margin: 0 auto; padding: 80px 24px 56px; display: flex; flex-direction: column; gap: 20px; align-items: center; text-align: center">
 <span style="padding: 8px 14px; border-radius: 999px; background: #ECEDFF; color: #3B3FD8; font-weight: 700; font-size: 13px; letter-spacing: 0.08em">ABOUT REBYU</span>
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 68px; line-height: 1.02">Built for Learners. <span style="background: #FFC93C; padding: 0 10px; border-radius: 14px">Driven by Purpose.</span></h1>
-<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #4A5270; max-width: 720px">Meet the people and ideas behind Rebyu, a Filipino-focused platform working to make exam preparation more accessible and connected.</p>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(38px, 6vw, 68px); line-height: 1.02">Built for Learners. <span style="background: #FFC93C; padding: 0 10px; border-radius: 14px">Driven by Purpose.</span></h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #4A5270; max-width: 720px">Rebyu helps Filipino learners organize their exam review and gives educators a place to share their expertise.</p>
 <div style="display: flex; gap: 12px"><a href="#story" style="padding: 14px 22px; border-radius: 14px; background: #3B3FD8; color: #FFFFFF; font-weight: 700; text-decoration: none">Our Story</a><a href="#team" style="padding: 14px 22px; border-radius: 14px; border: 1.5px solid #10162F; color: #10162F; font-weight: 700; text-decoration: none">Meet the Team</a></div>
-<div style="width: 100%; height: 280px; margin-top: 16px; border-radius: 32px; background: #FFFFFF; border: 2px dashed #B9BEF5; display: flex; align-items: center; justify-content: center; color: #4A5270; font-weight: 600">[AUTHENTIC TEAM PHOTO, OR ILLUSTRATION]</div>
 </section>
 
-<section id="story" style="max-width: 1240px; margin: 0 auto; padding: 24px 24px 64px; display: flex; flex-wrap: wrap; gap: 24px">
-<div style="flex: 2 1 480px; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 28px; padding: 36px; display: flex; flex-direction: column; gap: 14px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px">Why We Started Rebyu.</h2>
-<figure style="margin: 0; position: relative; background: #F5F7FB; border-left: 6px solid #3B3FD8; border-radius: 22px; padding: 30px 30px 24px 34px; display: flex; flex-direction: column; gap: 14px">
-<span aria-hidden="true" style="position: absolute; top: -18px; left: 22px; font-family: 'Bricolage Grotesque', Georgia, serif; font-size: 96px; line-height: 1; font-weight: 800; color: #3B3FD8">“</span>
-<blockquote style="margin: 0; display: flex; flex-direction: column; gap: 12px">
-<p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; line-height: 1.35; font-weight: 700; color: #10162F">While preparing for my entrance and qualifying exams, I spent more time looking for what to study than actually studying.</p>
-<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #4A5270">My reviewers were scattered across different sites, pages and groups. I couldn’t tell which topics I was weak in, my study tools were all in separate apps, and I never knew what to prioritize with the time I had left. I built Rebyu so the next learner can spend their time studying, not searching.</p>
-</blockquote>
-<figcaption style="display: flex; gap: 12px; align-items: center"><span style="width: 44px; height: 44px; border-radius: 50%; background: #FFC93C; display: flex; align-items: center; justify-content: center; font-weight: 800">R</span><span><b style="display: block">[Your name]</b><span style="font-size: 13px; color: #4A5270">Founder, Rebyu</span></span></figcaption>
+<section id="story" class="about-story" aria-labelledby="about-story-title">
+<article class="about-origin">
+<h2 id="about-story-title">Why we started Rebyu</h2>
+<figure>
+<blockquote>“While preparing for my entrance and qualifying exams, I spent more time looking for what to study than actually studying.”</blockquote>
+<figcaption>Rebyu founder</figcaption>
 </figure>
-<span style="font-size: 13px; font-weight: 800; letter-spacing: 0.08em; color: #5A6280; margin-top: 6px">WHAT REBYU FIXES</span>
-<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 4px">
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: stretch"><div style="background: #FFEDDF; border-radius: 14px; padding: 12px 14px; font-size: 14px; line-height: 1.5"><b style="display: block; color: #B4480C; font-size: 12px; letter-spacing: 0.06em; margin-bottom: 2px">WHAT I FACED</b>Reviewers scattered across different sites, pages and groups</div><div style="background: #ECEDFF; border-radius: 14px; padding: 12px 14px; font-size: 14px; line-height: 1.5"><b style="display: block; color: #3B3FD8; font-size: 12px; letter-spacing: 0.06em; margin-bottom: 2px">WHAT REBYU DOES</b>Reviewers, lessons, videos and practice questions for each exam in one place</div></div>
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: stretch"><div style="background: #FFEDDF; border-radius: 14px; padding: 12px 14px; font-size: 14px; line-height: 1.5"><b style="display: block; color: #B4480C; font-size: 12px; letter-spacing: 0.06em; margin-bottom: 2px">WHAT I FACED</b>Not knowing which topics I was weak in</div><div style="background: #ECEDFF; border-radius: 14px; padding: 12px 14px; font-size: 14px; line-height: 1.5"><b style="display: block; color: #3B3FD8; font-size: 12px; letter-spacing: 0.06em; margin-bottom: 2px">WHAT REBYU DOES</b>A diagnostic test and a mistake bank that show your weakest topics</div></div>
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: stretch"><div style="background: #FFEDDF; border-radius: 14px; padding: 12px 14px; font-size: 14px; line-height: 1.5"><b style="display: block; color: #B4480C; font-size: 12px; letter-spacing: 0.06em; margin-bottom: 2px">WHAT I FACED</b>Study tools spread across separate apps</div><div style="background: #ECEDFF; border-radius: 14px; padding: 12px 14px; font-size: 14px; line-height: 1.5"><b style="display: block; color: #3B3FD8; font-size: 12px; letter-spacing: 0.06em; margin-bottom: 2px">WHAT REBYU DOES</b>Flashcards, quizzes, mock exams and an AI tutor in one workspace</div></div>
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: stretch"><div style="background: #FFEDDF; border-radius: 14px; padding: 12px 14px; font-size: 14px; line-height: 1.5"><b style="display: block; color: #B4480C; font-size: 12px; letter-spacing: 0.06em; margin-bottom: 2px">WHAT I FACED</b>Not knowing what to study first</div><div style="background: #ECEDFF; border-radius: 14px; padding: 12px 14px; font-size: 14px; line-height: 1.5"><b style="display: block; color: #3B3FD8; font-size: 12px; letter-spacing: 0.06em; margin-bottom: 2px">WHAT REBYU DOES</b>A study plan that puts your weakest topics and nearest exam first</div></div>
-</div>
-</div>
-<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 24px">
-<div style="background: #3B3FD8; color: #FFFFFF; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #E4E5FF">OUR MISSION</span><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px">Make Exam Preparation Easier to Access.</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #E4E5FF">Help Filipino learners prepare with organized resources and useful tools, while giving educators better ways to share their knowledge.</p></div>
-<div style="background: #FFC93C; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em">OUR VISION</span><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px">More Opportunities Through Education.</h3><p style="margin: 0; font-size: 15px; line-height: 1.6">A trusted learning community where Filipino students pursue their goals and educators reach more people.</p></div>
+<p>Reviewers were scattered across websites and study groups. It was hard to see which topics needed work or what to prioritize with the time left. Rebyu started with the idea of giving learners one place to organize their materials, practice, and plan their next study session.</p>
+</article>
+<div class="about-purpose">
+<article class="about-mission"><span>Our mission</span><h3>Make exam prep easier to access</h3><p>Give Filipino learners practical ways to find review materials, practice, and get feedback. Help educators share their expertise with the learners who need it.</p></article>
+<article class="about-vision"><span>Our vision</span><h3>More paths to education</h3><p>Build a trusted learning community where more Filipino learners can prepare for the exams that open up their next opportunity.</p></article>
 </div>
 </section>
 
-<section style="max-width: 1240px; margin: 0 auto; padding: 0 24px 64px; display: flex; flex-direction: column; gap: 20px">
+<section id="values" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 64px; display: flex; flex-direction: column; gap: 20px">
 <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px">Our Values</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px">
 <sc-for list="{{ values }}" as="v" hint-placeholder-count="6"><div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 22px; display: flex; gap: 14px"><span style="width: 44px; height: 44px; flex: 0 0 44px; border-radius: 14px; background: {{ v.bg }}; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10162F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ v.d }}"></path></svg></span><div><div style="font-weight: 700; font-size: 17px">{{ v.t }}</div><div style="font-size: 14px; color: #4A5270; margin-top: 4px">{{ v.x }}</div></div></div></sc-for>
 </div>
 </section>
+
+
 
 <section id="team" style="background: #FFFFFF; border-top: 1px solid #E3E7F0; border-bottom: 1px solid #E3E7F0">
 <div style="max-width: 1240px; margin: 0 auto; padding: 64px 24px; display: flex; flex-direction: column; gap: 20px">
 <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px">Meet the People Who Started Rebyu.</h2>
 <p style="margin: 0; color: #4A5270; font-size: 17px">Get to know the people who shaped the idea and are guiding its development.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px">
-<sc-for list="{{ founders }}" as="p" hint-placeholder-count="4"><div style="border: 1px solid #E3E7F0; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 10px"><div style="height: 180px; border-radius: 18px; background: {{ p.bg }}; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: #4A5270">[APPROVED PHOTO]</div><span style="font-weight: 700; font-size: 17px">[FULL NAME]</span><span style="font-size: 14px; font-weight: 600; color: #3B3FD8">{{ p.role }}</span><span style="font-size: 14px; color: #4A5270; line-height: 1.5">[2–3 sentence biography and why they started Rebyu]</span></div></sc-for>
+<sc-for list="{{ founders }}" as="p" hint-placeholder-count="4"><div style="border: 1px solid #E3E7F0; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 10px"><div style="height: 180px; border-radius: 18px; background: {{ p.bg }}; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: #4A5270">[APPROVED PHOTO]</div><span style="font-weight: 700; font-size: 17px">[FULL NAME]</span><span style="font-size: 14px; font-weight: 600; color: #3B3FD8">{{ p.role }}</span></div></sc-for>
 </div>
 
 </div>
 </section>
 
-<section style="max-width: 1240px; margin: 0 auto; padding: 64px 24px; display: flex; flex-direction: column; gap: 20px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px">From an Idea to a Platform.</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px">
-<sc-for list="{{ journey }}" as="j" hint-placeholder-count="6"><div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 700; color: {{ j.c }}">{{ j.s }}</span><span style="font-weight: 700">{{ j.t }}</span><span style="font-size: 13px; color: #4A5270">[DATE]</span></div></sc-for>
-</div>
+<section id="roadmap" class="about-roadmap" aria-labelledby="roadmap-title">
+<h2 id="roadmap-title">From an Idea to a Platform.</h2>
+<p>See how Rebyu got started, what we’re working on, and what comes next.</p>
+<ol class="roadmap-list">
+<sc-for list="{{ journey }}" as="milestone">
+<li class="{{ milestone.style }}" aria-current="{{ milestone.current }}">
+<span class="roadmap-status">{{ milestone.status }}</span>
+<h3>{{ milestone.title }}</h3>
+<p>{{ milestone.description }}</p>
+</li>
+</sc-for>
+</ol>
 </section>
 
 <section style="max-width: 1240px; margin: 0 auto; padding: 0 24px 64px">
@@ -97,12 +127,26 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3300}}'>
 class Component extends DCLogic {
+componentDidMount() {
+const section = location.hash.slice(1);
+if (['story', 'team', 'roadmap'].includes(section)) document.getElementById(section)?.scrollIntoView();
+}
 renderVals() {
 const V = [['Accessibility', 'Make learning resources easier to find and use.', '#ECEDFF', 'M12 5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM4 8h16M12 8v13M8 21l4-8 4 8'], ['Empowerment', 'Give learners and educators practical tools.', '#FFF4D1', 'M13 2L4 14h7l-1 8 9-12h-7z'], ['Integrity', 'Be clear about what the platform can and cannot do.', '#DDF5EF', 'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z'], ['Collaboration', 'Bring students, teachers and review centers together.', '#FFEDDF', 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c1-4 4-6 7-6s6 2 7 6M17 4a4 4 0 0 1 0 7'], ['Responsible AI', 'Use AI to support, not replace, human judgment.', '#ECEDFF', 'M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.5-.8z'], ['Continuous Improvement', 'Learn from feedback and keep improving.', '#FFF4D1', 'M4 12a8 8 0 1 0 3-6.2M4 4v4h4']];
 return {
 values: V.map(([t, x, bg, d]) => ({ t, x, bg, d })),
 founders: [{ role: '[ACTUAL ROLE]', bg: '#ECEDFF' }, { role: '[ACTUAL ROLE]', bg: '#FFF4D1' }, { role: '[ACTUAL ROLE]', bg: '#DDF5EF' }, { role: '[ACTUAL ROLE]', bg: '#FFEDDF' }],
-journey: [['Idea', 'Done', '#0F6B5A'], ['Research', 'Done', '#0F6B5A'], ['Prototype', 'Now', '#3B3FD8'], ['Testing', 'Planned', '#6B4A00'], ['Launch', 'Planned', '#6B4A00'], ['Future plans', 'Coming Soon', '#6B4A00']].map(([t, s, c]) => ({ t, s, c }))
+journey: [
+  ['Idea', 'Completed', 'Identify the study problems that led to Rebyu, including scattered reviewers and uncertainty about what to study next.', 'done'],
+  ['Research', 'Completed', 'Explore how learners prepare for exams and how educators organize review programs.', 'done'],
+  ['Prototype', 'In progress', 'Build and refine the study workspace, practice tools, and educator and instructor views.', 'current'],
+  ['Testing', 'Planned', 'Try the main study and teaching flows with learners and educators, then use their feedback to fix gaps.', ''],
+  ['Launch', 'Planned', 'Prepare the first public release after testing the core flows.', ''],
+  ['Future plans', 'Later', 'Use feedback from the first release to guide which exam tracks, resources, and tools to expand.', '']
+].map(([title, status, description, phase]) => ({
+  title, status, description, style: ['roadmap-step', phase].filter(Boolean).join(' '),
+  current: phase === 'current' ? 'step' : null
+}))
 };
 }
 }

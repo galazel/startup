@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Rebyu — Educator profile</title>
-<script src="./support.js"></script>
+<script src="./support.js?v=4"></script>
 </head>
 <body>
 <x-dc>
@@ -31,7 +31,6 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-end; padding-bottom: 8px">
 <div style="display: flex; gap: 10px"><button type="button" onClick="{{ goReviews }}" aria-label="Reviews" style="width: 58px; border-radius: 12px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; cursor: pointer; padding: 6px 0; display: flex; flex-direction: column; align-items: center"><span style="color: #3B3FD8">💬</span><b style="font-size: 14px">{{ reviewCount }}</b></button><button type="button" onClick="{{ toggleRec }}" aria-pressed="{{ recPressed }}" aria-label="Recommend" style="{{ recStyle }}"><span>▲</span><b style="font-size: 14px">{{ recCount }}</b></button><button type="button" onClick="{{ openRate }}" style="{{ rateStyle }}">{{ rateLabel }}</button>
-<button type="button" onClick="{{ openGift }}" style="padding: 12px 18px; border-radius: 12px; border: 1.5px solid #C4CAD9; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer; color: #10162F">Send a gift</button></div>
 <div style="display: flex; gap: 6px; flex-wrap: wrap"><button type="button" onClick="{{ copyLink }}" style="{{ chipBtn }}">🔗 {{ copyLabel }}</button><button type="button" style="{{ chipBtn }}">↗ Share on Facebook</button><button type="button" onClick="{{ toggleSave }}" aria-pressed="{{ savePressed }}" style="{{ chipBtn }}">🔖 {{ saveLabel }} {{ saveCount }}</button></div>
 </div>
 </div>
@@ -176,30 +175,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </sc-if>
 
-<!-- ===== Send a gift ===== -->
-<sc-if value="{{ giftOpen }}" hint-placeholder-val="{{ false }}">
-<div style="position: fixed; inset: 0; background: rgba(16,22,47,0.55); z-index: 35; display: flex; justify-content: center; align-items: flex-start; padding: 50px 20px; overflow: auto">
-<div role="dialog" aria-modal="true" aria-label="Send a gift" style="width: 100%; max-width: 680px; background: #FFFFFF; border-radius: 26px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 32px 64px rgba(16,22,47,0.25)">
-<div style="display: flex; justify-content: space-between; align-items: center"><div style="display: flex; gap: 8px; align-items: center"><span style="display: flex; gap: 6px; align-items: center; padding: 6px 12px; border-radius: 999px; border: 1px solid #E3E7F0; font-weight: 800; font-size: 14px"><span aria-hidden="true" style="display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #FFC93C; border: 2px solid #B07800; box-sizing: border-box; vertical-align: -1px; margin-right: 4px"></span>{{ coins }}</span><a href="Upgrade.dc.html?product=coins" style="padding: 6px 12px; border-radius: 999px; border: 0; background: #FFF4D1; color: #6B4A00; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; text-decoration: none">Buy coins</a></div><button type="button" onClick="{{ closeGift }}" aria-label="Close" style="width: 36px; height: 36px; border-radius: 50%; border: 0; background: #F0F2F7; cursor: pointer">✕</button></div>
 
-<sc-if value="{{ giftPicking }}" hint-placeholder-val="{{ true }}">
-<div><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">Send a gift to {{ giftTo }}</h2><p style="margin: 2px 0 0; font-size: 13px; color: #4A5270">Say thanks for a lesson that helped. Educators earn from paid gifts.</p></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px">
-<sc-for list="{{ gifts }}" as="g" hint-placeholder-count="12"><button type="button" onClick="{{ g.pick }}" aria-pressed="{{ g.on }}" aria-label="{{ g.aria }}" style="{{ g.style }}"><span style="font-size: 34px; line-height: 1">{{ g.icon }}</span><span style="font-size: 12px; font-weight: 700">{{ g.name }}</span><span style="{{ g.costStyle }}"><sc-if value="{{ g.paid }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #FFC93C; border: 2px solid #B07800; box-sizing: border-box; vertical-align: -1px; margin-right: 4px"></span></sc-if>{{ g.cost }}</span></button></sc-for>
-</div>
-<span style="font-size: 12px; color: #4A5270">Free gifts: up to 3 a day. {{ giftTo }} keeps 70% of what paid gifts are worth.</span>
-<label style="display: flex; gap: 8px; align-items: center; font-size: 14px; cursor: pointer"><input type="checkbox" checked="{{ anon }}" onChange="{{ toggleAnon }}" style="width: 18px; height: 18px; accent-color: #3B3FD8">Give anonymously</label>
-<div style="display: flex; flex-direction: column; gap: 4px"><textarea rows="2" maxlength="100" value="{{ giftMsg }}" onChange="{{ onGiftMsg }}" placeholder="Add a message (optional)" aria-label="Message" style="border-radius: 14px; border: 0; background: #F5F7FB; padding: 12px 14px; font: inherit; font-size: 14px; resize: none"></textarea><div style="display: flex; justify-content: space-between; font-size: 12px; color: #5A6280"><span>Your message shows with the gift.</span><span>{{ giftMsgCount }}/100</span></div></div>
-<sc-if value="{{ giftShort }}" hint-placeholder-val="{{ false }}"><div style="background: #FFF4D1; border-radius: 12px; padding: 10px 12px; font-size: 13px">You need {{ giftNeed }} more coins for this gift. <a href="Upgrade.dc.html?product=coins" style="border: 0; background: transparent; padding: 0; font: inherit; font-weight: 800; color: #3B3FD8; cursor: pointer; text-decoration: none">Buy coins</a></div></sc-if>
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid #EEF0F5; padding-top: 12px"><span style="font-size: 12px; color: #5A6280">By sending you agree to the <a href="#">Gift terms</a>.</span><button type="button" onClick="{{ sendGift }}" disabled="{{ giftCantSend }}" style="{{ giftBtnStyle }}">{{ giftBtn }}</button></div>
-</sc-if>
-
-<sc-if value="{{ giftSent }}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 12px 0 6px"><span style="font-size: 56px">{{ sentIcon }}</span><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">{{ sentTitle }}</h2><span style="font-size: 14px; color: #4A5270">{{ sentNote }}</span><button type="button" onClick="{{ closeGift }}" style="margin-top: 8px; padding: 12px 20px; border-radius: 12px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer">Done</button></div>
-</sc-if>
-</div>
-</div>
-</sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
@@ -258,32 +234,7 @@ const coVals = {
   coField: 'height: 42px; border-radius: 10px; border: 1.5px solid #C4CAD9; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 500;'
 };
 const openCo = (o) => this.setState({ co: o, coStep: 'form', coAgree: false, coPromo: false, coPromoText: '', coRenew: undefined });
-const GIFT_TO = 'Bituin Review Hub';
-const GIFTS = [['👏', 'Clap', 0], ['💡', 'Helpful', 0], ['🙏', 'Salamat', 0], ['❤️', 'Love this', 0], ['✏️', 'Pencil', 10], ['☕', 'Kape', 15], ['🍞', 'Pandesal', 15], ['📒', 'Notebook', 20], ['🧃', 'Merienda', 25], ['📚', 'Reviewer', 30], ['⭐', 'Gold star', 50], ['🎓', 'Topnotcher', 100], ['🏆', 'Passer', 150], ['💎', 'Diamond', 300]];
-const gst = this.state;
-const { coins } = learnerPackages.balance();
-const gIdx = gst.giftIdx === undefined ? 5 : gst.giftIdx;
-const gSel = GIFTS[gIdx];
-const gView = gst.giftView || 'pick';
-const short = gSel[2] > coins;
-const msg = gst.giftMsg || '';
-const giftVals = {
-  giftOpen: !!gst.gift, openGift: () => this.setState({ gift: true, giftView: 'pick', giftMsg: '' }), closeGift: () => this.setState({ gift: false, giftView: 'pick' }),
-  giftTo: GIFT_TO, coins,
-  giftPicking: gView === 'pick', giftSent: gView === 'sent',
-  gifts: GIFTS.map(([icon, name, cost], i) => ({ icon, name, cost: cost ? String(cost) : 'Free', paid: !!cost, aria: name + (cost ? ', ' + cost + ' coins' : ', free'), on: gIdx === i ? 'true' : 'false', pick: () => this.setState({ giftIdx: i }),
-    costStyle: 'font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; ' + (cost ? 'color: #6B4A00; background: #FFF4D1;' : 'color: #0B5446; background: #DDF5EF;'),
-    style: 'display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 12px 6px; border-radius: 16px; font: inherit; color: #10162F; cursor: pointer; ' + (gIdx === i ? 'background: #ECEDFF; border: 2px solid #3B3FD8;' : 'background: #FFFFFF; border: 1.5px solid #EEF0F5;') })),
-  anon: !!gst.anon, toggleAnon: () => this.setState({ anon: !gst.anon }),
-  giftMsg: msg, onGiftMsg: e => this.setState({ giftMsg: e.target.value.slice(0, 100) }), giftMsgCount: msg.length,
-  giftShort: short, giftNeed: gSel[2] - coins, giftCantSend: short,
-  giftBtn: short ? 'Not enough coins' : 'Send ' + gSel[1] + (gSel[2] ? ' · ' + gSel[2] + ' coins' : ' · free'),
-  giftBtnStyle: 'padding: 12px 18px; border-radius: 999px; border: 0; font: inherit; font-weight: 800; ' + (short ? 'background: #E3E7F0; color: #5A6280;' : 'background: #10162F; color: #FFFFFF; cursor: pointer;'),
-  sendGift: () => { if (!learnerPackages.spendCoins(gSel[2])) return; this.setState({ giftView: 'sent', sentGift: gIdx }); },
-  sentIcon: GIFTS[gst.sentGift || 0][0], sentTitle: GIFTS[gst.sentGift || 0][1] + ' sent to ' + GIFT_TO + '!',
-  sentNote: (gst.anon ? 'Sent anonymously. ' : 'They will see it came from you. ') + (GIFTS[gst.sentGift || 0][2] ? 'You have ' + coins + ' coins left.' : 'Free gifts left today: 2.'),
-};
-return { ...coVals, ...giftVals,
+return { ...coVals,
 tabs, showPrograms: tab === 'Programs', showAbout: tab === 'About', showVideos: tab === 'Videos',
 showCats: SHOW_CATS.map(([id, label]) => { const on = rs.showCat === id; return { label, count: id === 'all' ? SHOWCASE.length : SHOWCASE.filter(x => x.c === id).length, on: on ? 'true' : 'false', pick: () => this.setState({ showCat: id }),
 style: 'padding: 7px 12px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; ' + (on ? 'background: #3B3FD8; color: #FFFFFF; border: 1px solid #3B3FD8;' : 'background: #FFFFFF; color: #10162F; border: 1px solid #E3E7F0;') }; }),

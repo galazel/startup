@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Rebyu — Workspace</title>
+<script src="./study-activities.js"></script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -95,7 +96,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </sc-if>
 <sc-if value="{{ isGame }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 14px; border-top: 1px solid #E3E7F0; padding-top: 18px">
-<div><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">Learning tools</h3><p style="margin: 4px 0 0; font-size: 14px; color: #4A5270; line-height: 1.5">Choose an activity for these files. Generated activities are saved to your Library automatically. Generation uses your AI credits.</p></div>
+<div><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">Learning tools</h3><p style="margin: 4px 0 0; font-size: 14px; color: #4A5270; line-height: 1.5">Choose an activity for these files. Use Workspace to organize your files and the activities you make from them. Generation uses your AI credits.</p></div>
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid #E3E7F0; border-radius: 16px">
 <div><div style="font-weight: 700">Items per activity</div><div style="font-size: 12px; color: #4A5270">Minimum 10 · maximum 20</div></div>
 <select value="{{ gameItems }}" onChange="{{ onGameItems }}" style="height: 44px; border-radius: 12px; border: 1.5px solid #3B3FD8; padding: 0 10px; font: inherit; font-weight: 600; background: #FFFFFF"><option value="10">10 items</option><option value="15">15 items</option><option value="20">20 items</option></select>
@@ -279,30 +280,17 @@ return {  name: f[0], isNew: f[4] === 'new', on,
 toggle: () => this.setState({ picked: single ? { [key]: true } : { ...this.state.picked, [key]: !this.state.picked[key] } }),
 style: 'display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; cursor: pointer; ' + (on ? 'background: #ECEDFF; border: 1.5px solid #3B3FD8;' : 'background: #FFFFFF; border: 1.5px solid #E3E7F0;') }; });
 const pickedCount = fileRows.filter(f => f.on).length;
-const ACT = [
-['Myth or fact', 'recall', '✓', 'Spot facts and misconceptions.', 'A statement appears; swipe or tap Myth or Fact. Wrong calls show why.'],
-['Sorting & categorizing', 'organize', '▦', 'Drag items into the right groups.', 'Terms from your files are dropped into two to four labelled buckets.'],
-['Sequencing', 'organize', '⇅', 'Put steps or events in the correct order.', 'Drag the cards into order; correct positions lock in green.'],
-['Fill in the blank', 'recall', '✎', 'Complete missing terms and ideas.', 'Key terms are blanked from a passage; pick from a word list.'],
-['Crossword puzzle', 'words', '#', 'Use lesson clues to fill an interlocking word grid.', 'Clues come from definitions in your files.'],
-['Hangman', 'words', '?', 'Guess a keyword from its definition.', 'Six wrong letters and the round ends. The definition is the hint.'],
-['Unscramble', 'words', '⤨', 'Rearrange letters to reveal a term.', 'Tap letters in order; a hint shows after two tries.'],
-['Matching pairs', 'organize', '⇄', 'Connect lesson terms with their definitions.', 'Draw lines between two columns, or flip cards to find pairs.'],
-['Branching story', 'decision', 'Y', 'Make choices and explore different outcomes.', 'A short scenario; each choice leads to a new step and feedback.'],
-['Simulation / role-play', 'decision', '◎', 'Make decisions within a budget and other constraints.', 'You play a role and spend limited resources; the outcome is scored.'],
-['Two truths and a lie', 'decision', '!', 'Find the false statement in each group of three.', 'Three statements per round; pick the lie and see the explanation.']
-];
-const CAT = { recall: ['Recall', '#2F5BD8', '#E7EEFF'], organize: ['Organize', '#7C4DDB', '#F1EAFF'], words: ['Word games', '#B07800', '#FFF4D1'], decision: ['Decision & scenario', '#C2185B', '#FFE4EE'], timed: ['Timed recall', '#D9561A', '#FFEDDF'] };
+const { activities: activityTypes, categories: activityCategories } = window.rebyuStudyActivities;
 const gst = this.state;
-const activities = ACT.map(([t, c, icon, d, how], i) => {
-const [cat, ink, soft] = CAT[c]; const on = gst.gameIdx === i; const info = gst.gameInfo === i;
+const activities = activityTypes.map(([t, c, icon, d, how], i) => {
+const [cat, ink, soft] = activityCategories[c]; const on = gst.gameIdx === i; const info = gst.gameInfo === i;
 return { t, cat, ink, soft, icon, on: on ? 'true' : 'false', text: info ? 'How it works: ' + how : d,
 infoLabel: 'About ' + t,
 pick: () => this.setState({ gameIdx: i }),
 info: () => this.setState({ gameInfo: this.state.gameInfo === i ? null : i }),
 card: 'position: relative; border-radius: 16px; background: ' + (on ? soft : '#FFFFFF') + '; border: ' + (on ? '2px solid ' + ink : '1px solid #E3E7F0') + '; box-shadow: 0 3px 0 ' + soft + ';' };
 });
-const gameName = ACT[gst.gameIdx][0];
+const gameName = activityTypes[gst.gameIdx][0];
 const courseVals = { isCourse: this.state.tool === 'course', isGame: this.state.tool === 'game', activities, gameName,
 gameItems: gst.gameItems, onGameItems: (e) => this.setState({ gameItems: e.target.value }),
 gameCost: Math.round(Number(gst.gameItems) * 0.6) };
@@ -313,7 +301,7 @@ uploadTitle: st0.toolWs ? 'Upload files to ' + st0.toolWs : 'Upload files', uplo
 hasSettings: cur.settings.length > 0, canCreate: st0.credits > 0 && pickedCount > 0 && !!st0.toolWs, cannotCreate: !(st0.credits > 0 && pickedCount > 0 && !!st0.toolWs), blockLabel: st0.credits <= 0 ? 'Locked · no AI credits' : !st0.toolWs ? 'Pick a workspace' : 'Upload or pick a file',
   availableCredits: st0.credits.toLocaleString(),
   aiOn: st0.credits > 0, aiLocked: st0.credits <= 0, lockText: cur.label + ' uses AI, so it needs AI credits. Top up your AI credits to use the AI tools.',
-  creditHref: st0.credits > 0 ? 'AIUsage.dc.html' : learnerPackages.packagesHref(null, 'credits'),
+  creditHref: st0.credits > 0 ? 'Profile.dc.html?tab=ai' : learnerPackages.packagesHref(null, 'credits'),
   creditLabel: st0.credits > 0 ? '✨ ' + st0.credits + ' AI credits left' : '🔒 AI tools are locked · get AI credits',
   creditChip: 'position: relative; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; text-decoration: none; ' + (st0.credits > 0 ? 'background: rgba(255,255,255,0.16); color: #FFFFFF;' : 'background: #FFC93C; color: #10162F;'),
 recent: ALL_ITEMS.slice(0, 6),

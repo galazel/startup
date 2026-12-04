@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebyu — For Instructors</title>
 <script src="./support.js"></script>
 </head>
@@ -13,63 +14,71 @@
 body{margin:0;background:#F5F7FB}
 a{color:#3B3FD8}a:hover{color:#272AA8}
 </style>
+<link rel="stylesheet" href="./audience-landing.css">
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #10162F; background: #F5F7FB; width: 100%">
 <dc-import name="SiteHeader" active="instructors" hint-size="100%,80px"></dc-import>
 
-<section style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
-<div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 20px">
-<span style="align-self: flex-start; padding: 8px 14px; border-radius: 999px; background: #DDF5EF; color: #0F6B5A; font-weight: 700; font-size: 13px; letter-spacing: 0.08em">FOR INSTRUCTORS</span>
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 64px; line-height: 1.02">Focus on Teaching. Help Students Grow.</h1>
-<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #4A5270">Teach from your center’s curriculum, create assessments, run live classes and monitor student progress in one workspace.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="InstDashboard.dc.html" style="padding: 16px 26px; border-radius: 14px; background: #0F6B5A; color: #FFFFFF; font-weight: 700; text-decoration: none">Explore Instructor Tools</a><a href="ForEducators.dc.html" style="padding: 16px 26px; border-radius: 14px; border: 1.5px solid #10162F; color: #10162F; font-weight: 700; text-decoration: none">Become an Educator</a></div>
+<section class="audience-hero instructor-hero" aria-labelledby="instructor-hero-title">
+<div class="audience-hero-inner">
+<div class="audience-hero-copy">
+<span class="audience-eyebrow">For instructors</span>
+<h1 id="instructor-hero-title">Teach the classes assigned to you</h1>
+<p>Follow your review center’s curriculum, run a practice session, and give students feedback from your instructor workspace.</p>
+<div class="audience-actions"><a class="audience-primary" href="InstDashboard.dc.html">Preview instructor dashboard <span aria-hidden="true">→</span></a><a class="audience-secondary" href="#instructor-tools">See teaching tools</a></div>
 </div>
-<div style="flex: 1 1 420px; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 24px 48px rgba(16,22,47,0.08)">
-<span style="font-weight: 700">My assigned courses</span>
-<div style="background: #DDF5EF; border-radius: 16px; padding: 16px; display: flex; justify-content: space-between"><span style="font-weight: 600">UPCAT Math · Batch 3</span><span style="font-size: 13px; font-weight: 700">212 students</span></div>
-<div style="background: #ECEDFF; border-radius: 16px; padding: 16px; display: flex; justify-content: space-between"><span style="font-weight: 600">DOST-SEI Science</span><span style="font-size: 13px; font-weight: 700">148 students</span></div>
-<div style="background: #FFF4D1; border-radius: 16px; padding: 16px; display: flex; justify-content: space-between"><span style="font-weight: 600">Live Q&amp;A · Thu 7:00 PM</span><span style="font-size: 13px; font-weight: 700">Zoom</span></div>
+<div class="audience-sample agenda-sample">
+<span class="audience-eyebrow">Example class agenda</span>
+<h2>UPCAT Math Review</h2>
+<dl>
+<div><dt>Before class</dt><dd>Preview the assigned geometry lesson</dd></div>
+<div><dt>During class</dt><dd>Run a Live Race on circles and arcs</dd></div>
+<div><dt>After class</dt><dd>Review answers and give feedback</dd></div>
+</dl>
+</div>
 </div>
 </section>
 
 <section style="background: #FFFFFF; border-top: 1px solid #E3E7F0; border-bottom: 1px solid #E3E7F0">
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 28px">
-<div style="max-width: 760px; display: flex; flex-direction: column; gap: 12px"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px">Your Teaching Workspace.</h2><p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A5270">Instructors support learners in courses assigned by a review center, who build assessments, run class games and grade. The center keeps the curriculum.</p></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px">
-<sc-for list="{{ features }}" as="f" hint-placeholder-count="9"><a href="{{ f.href }}" style="border: 1px solid #E3E7F0; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #10162F"><span style="font-weight: 700">{{ f.t }}</span><span style="font-size: 14px; color: #4A5270; line-height: 1.5">{{ f.d }}</span></a></sc-for>
+<div style="max-width: 760px; display: flex; flex-direction: column; gap: 12px"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(30px, 4.7vw, 44px)">Your teaching workspace</h2><p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A5270">Open your assigned courses, find upcoming sessions, and see which learners need follow-up.</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 14px">
+<sc-for list="{{ features }}" as="f" hint-placeholder-count="6"><a href="{{ f.href }}" style="border: 1px solid #E3E7F0; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #10162F"><span style="font-weight: 700">{{ f.t }}</span><span style="font-size: 14px; color: #4A5270; line-height: 1.5">{{ f.d }}</span></a></sc-for>
 </div>
 </div>
 </section>
 
-<section style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px">
-<sc-for list="{{ tools }}" as="t" hint-placeholder-count="4">
-<div style="background: {{ t.bg }}; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 12px"><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800">{{ t.title }}</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4A5270">{{ t.text }}</p><a href="{{ t.href }}" style="align-self: flex-start; font-weight: 700">See the screen →</a></div>
+<section id="instructor-tools" class="audience-spotlight instructor-spotlight" aria-labelledby="instructor-tools-title">
+<h2 id="instructor-tools-title">Teaching tools in action</h2>
+<sc-for list="{{ tools }}" as="tool">
+<article class="audience-project" style="background: {{ tool.background }}">
+<h3>{{ tool.title }}</h3><p>{{ tool.description }}</p><a href="{{ tool.href }}">{{ tool.label }} →</a>
+</article>
 </sc-for>
 </section>
 
-<section style="max-width: 1240px; margin: 0 auto; padding: 0 24px 72px">
-<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 28px; padding: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
-<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 800; color: #0F6B5A">Instructor can</span><span style="color: #4A5270; line-height: 1.6">Teach assigned courses, build and grade assessments, and support their class.</span></div>
-<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 800; color: #3B3FD8">Educator can</span><span style="color: #4A5270; line-height: 1.6">Own and price programs, manage enrollments and team roles, and handle authorized payouts.</span></div>
-<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 800; color: #B4480C">Instructor cannot</span><span style="color: #4A5270; line-height: 1.6">Withdraw review center funds by default. Shared center-only settings.</span></div>
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 24px 72px" aria-labelledby="role-guidance-title">
+<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: clamp(18px, 3vw, 32px)">
+<h2 id="role-guidance-title" style="margin: 0 0 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px">How you work with a review center</h2>
+<p style="margin: 0; color: #4A5270; line-height: 1.6">Your center manages the curriculum, program pricing, and enrollments. As an instructor, you teach the sections assigned to you and manage their assessments and feedback.</p>
 </div>
 </section>
 
 <section style="max-width: 1240px; margin: 0 auto; padding: 0 24px 72px; display: flex; flex-direction: column; gap: 24px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px">How to Get Started</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px">
-<sc-for list="{{ steps }}" as="s" hint-placeholder-count="6"><div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 10px"><span style="width: 36px; height: 36px; border-radius: 10px; background: #7FD8C4; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800">{{ s.n }}</span><span style="font-weight: 600; font-size: 14px; line-height: 1.45">{{ s.t }}</span></div></sc-for>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(30px, 4.7vw, 44px)">Get ready for your first class</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr)); gap: 12px">
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="5"><div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 10px"><span style="width: 36px; height: 36px; border-radius: 10px; background: #7FD8C4; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800">{{ s.n }}</span><span style="font-weight: 600; font-size: 14px; line-height: 1.45">{{ s.t }}</span></div></sc-for>
 </div>
 </section>
 
 <section style="max-width: 900px; margin: 0 auto; padding: 0 24px 72px; display: flex; flex-direction: column; gap: 12px">
-<h2 style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px">Instructor FAQ</h2>
+<h2 style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(30px, 4.7vw, 44px)">Instructor FAQ</h2>
 <sc-for list="{{ faq }}" as="q" hint-placeholder-count="5"><details style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 18px; padding: 18px 22px"><summary style="font-weight: 700; font-size: 17px; cursor: pointer">{{ q.q }}</summary><p style="margin: 10px 0 0; color: #4A5270; line-height: 1.6">{{ q.a }}</p></details></sc-for>
 </section>
 
 <section style="max-width: 1240px; margin: 0 auto; padding: 0 24px 72px">
 <div style="background: #0F6B5A; color: #FFFFFF; border-radius: 36px; padding: 56px 40px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 52px">Make Every Lesson Count.</h2>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(32px, 5vw, 52px)">Get to know your classroom tools.</h2>
 <p style="margin: 0; font-size: 18px; color: #D4F2EA">Keep teaching materials, student progress and class activities organized.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center"><a href="InstDashboard.dc.html" style="padding: 16px 26px; border-radius: 14px; background: #FFC93C; color: #10162F; font-weight: 700; text-decoration: none">Explore Instructor Tools</a><a href="ForEducators.dc.html" style="padding: 16px 26px; border-radius: 14px; border: 1.5px solid #FFFFFF; color: #FFFFFF; font-weight: 700; text-decoration: none">Become an Educator</a></div>
 </div>
@@ -79,24 +88,32 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3100}}'>
 class Component extends DCLogic {
+componentDidMount() {
+  if (location.hash === '#instructor-tools') document.getElementById('instructor-tools')?.scrollIntoView();
+}
 renderVals() {
-const F = [['Dashboard', 'Assigned courses, answers to grade, at-risk learners and upcoming sessions.', 'InstDashboard.dc.html'], ['Assigned Courses', 'The courses a center invited you to teach.', 'InstCourses.dc.html'], ['Curriculum View', 'Every lesson your center built, view only, with a learner preview.', 'InstCourses.dc.html'], ['Assessment Builder', 'Eight question types, deadlines, sections and automatic or manual checking.', 'InstCourses.dc.html'], ['Class Games', 'Live Race, Quiz Show and a daily Question of the Day, with points for speed and streaks.', 'InstCourses.dc.html'], ['At-risk Recommendations', 'The weakest lessons are suggested first, so a reteach quiz is one click away.', 'InstCourses.dc.html'], ['Grading & Feedback', 'A grading inbox with rubrics for written and problem-solving answers.', 'InstStudents.dc.html?tab=grade'], ['Announcements & Q&A', 'Post to a section, pin notices and answer learner questions.', 'InstStudents.dc.html'], ['Live Classes', 'Schedule sessions, share links, see attendance and replays.', 'InstSchedule.dc.html'], ['My Profile', 'Credentials, subjects and office hours shown on the center page.', 'InstProfile.dc.html']];
+const features = [
+  ['Instructor dashboard', 'See your upcoming sessions, grading queue, and learners who need support.', 'InstDashboard.dc.html'],
+  ['Assigned curriculum', 'Preview lessons as learners see them and use them to plan your next class.', 'InstCourses.dc.html'],
+  ['Assessment builder', 'Create practice and scored assessments for your assigned sections.', 'InstCourses.dc.html'],
+  ['Grading & feedback', 'Review written answers with rubrics and give students specific feedback.', 'InstStudents.dc.html?tab=grade'],
+  ['Section announcements', 'Share reminders and answer questions from your assigned learners.', 'InstStudents.dc.html'],
+  ['Class schedule', 'Plan live sessions and keep meeting links, attendance, and replays together.', 'InstSchedule.dc.html']
+];
 return {
-features: F.map(([t, d, href]) => ({ t, d, href })),
+features: features.map(([t, d, href]) => ({ t, d, href })),
 tools: [
-{ title: 'Everything You Teach, Organized.', text: 'Open your assigned courses to see the lessons and build the assessments you need.', href: 'InstCourses.dc.html', bg: '#DDF5EF' },
-{ title: 'See What Students Understand.', text: 'Grade written answers with a rubric, nudge at-risk learners and build reteach quizzes for the topics they miss.', href: 'InstStudents.dc.html?tab=grade', bg: '#ECEDFF' },
-{ title: 'Turn Review Into a Game.', text: 'Run a Live Race or a Quiz Show in class, or send a Question of the Day. Points reward correct, fast and steady answers.', href: 'InstCourses.dc.html', bg: '#FFF4D1' },
-{ title: 'Keep Classes and Questions Together.', text: 'Plan sessions, share Zoom or Google Meet links, upload replays and answer questions.', href: 'InstSchedule.dc.html', bg: '#FFEDDF' }
+  { title: 'Check understanding in class', description: 'Run a Live Race or Quiz Show during review, or share a Question of the Day between sessions.', href: 'InstCourses.dc.html', label: 'Preview class games', background: '#E0F3EB' },
+  { title: 'Reteach a weak topic', description: 'Use learner results to find a topic your section missed, then prepare a short follow-up assessment.', href: 'InstStudents.dc.html?tab=grade', label: 'Preview learner progress', background: '#EEF0FC' },
+  { title: 'Schedule a live review', description: 'Add a meeting link and plan a session around the questions learners have raised.', href: 'InstSchedule.dc.html', label: 'Preview live scheduling', background: '#FFF2D5' }
 ],
-steps: ['Receive an invitation from a review center.', 'Open your instructor workspace.', 'Preview the curriculum as a learner.', 'Build and publish assessments and games.', 'Teach and support learners.', 'Review performance and improve.'].map((t, i) => ({ t, n: i + 1 })),
+steps: ['Accept the invitation from your review center.', 'Open an assigned course and review its curriculum.', 'Prepare an assessment or live review session.', 'Teach your section and review learner results.', 'Use feedback to plan the next session.'].map((t, i) => ({ t, n: i + 1 })),
 faq: [
-{ q: 'How do I become an instructor?', a: 'A review center assigns or invites you, according to its onboarding process.' },
-{ q: 'Can I publish my own paid program?', a: 'That belongs to an educator account.' },
-{ q: 'Can I view all students?', a: 'Only students within granted access.' },
-{ q: 'Can I edit lessons?', a: 'No. The curriculum is view only; the center admin adds and edits lessons.' },
-{ q: 'Can I use AI?', a: 'Yes, if your center turns it on. AI drafts questions from the center’s credits, and you review them before learners see them.' },
-{ q: 'Can I host live classes?', a: 'Where the center has enabled supported session tools.' }
+{ q: 'How do I get instructor access?', a: 'A review center invites you to teach a course. Your dashboard shows the courses and sections assigned to you.' },
+{ q: 'Who manages the curriculum?', a: 'The review center manages lessons. Instructors can preview those lessons and create assessments for their assigned sections.' },
+{ q: 'Which learners can I see?', a: 'You can see learners in the courses and sections your center assigns to you.' },
+{ q: 'Can I use AI to draft questions?', a: 'If your center enables AI, you can draft questions using the center’s credit balance and review them before sharing.' },
+{ q: 'How do I run a live session?', a: 'When live classes are enabled for your course, add a meeting link and session time to your class schedule.' }
 ]
 };
 }

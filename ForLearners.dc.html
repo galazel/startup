@@ -2,8 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebyu — For Learners</title>
-<script src="./support.js"></script>
+<script src="./study-activities.js"></script>
+<script src="./support.js?v=5"></script>
 </head>
 <body>
 <x-dc>
@@ -12,6 +14,69 @@
 <style>
 body{margin:0;background:#F5F7FB}
 a{color:#3B3FD8}a:hover{color:#272AA8}
+.learner-feature-section{background:#17172f;color:#fff;scroll-margin-top:16px}
+.learner-feature-inner{box-sizing:border-box;max-width:1560px;margin:0 auto;padding:clamp(40px,6vw,86px) clamp(20px,3.6vw,54px) clamp(36px,5vw,64px)}
+.learner-feature-section h2{margin:0 0 clamp(24px,4vw,46px);font:800 clamp(36px,5vw,62px)/1.06 'Bricolage Grotesque',Inter,sans-serif;letter-spacing:-.035em}
+.learner-feature-layout{display:grid;grid-template-columns:minmax(230px,1fr) minmax(0,2.15fr);align-items:start;gap:clamp(24px,4vw,62px)}
+.learner-feature-tabs{display:grid;gap:0}
+.learner-feature-option{padding:12px 12px 14px 18px;border-bottom:1px solid #39394f}
+.learner-feature-option.is-active{border-left:3px solid #ffce62;padding-left:15px;background:#23233e;border-radius:0 12px 12px 0}
+.learner-feature-tab{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;width:100%;min-height:38px;padding:2px 4px 2px 0;border:0;border-radius:4px;background:transparent;color:#dbd9f1;cursor:pointer;font:700 clamp(19px,2vw,27px)/1.1 'Bricolage Grotesque',Inter,sans-serif;letter-spacing:-.015em}
+.learner-feature-tab:hover,.learner-feature-tab[aria-selected=true]{color:#fff}
+.learner-feature-tab .feature-arrow{color:#cbc6f8;font-size:22px}
+.learner-feature-tab[aria-selected=true] .feature-arrow{color:#ffce62;transform:rotate(90deg)}
+.learner-feature-summary{margin:5px 0 0;color:#d2cee9;font:400 15px/1.55 Inter,system-ui,sans-serif;max-width:43ch}
+.learner-feature-option.is-active .learner-feature-summary{color:#fff;font-size:17px}
+.learner-feature-card{min-width:0}
+.learner-feature-card[hidden]{display:none}
+.learner-carousel{min-width:0}
+.learner-feature-stage{overflow:clip}
+.learner-feature-screen{overflow:hidden;margin:0;border:1px solid #aaa5dc;border-radius:15px;background:#11172e}
+@media(prefers-reduced-motion:no-preference){
+.learner-feature-card:not([hidden]) .learner-feature-screen{animation:learner-demo-slide-left 360ms cubic-bezier(.2,.7,.3,1)}
+@keyframes learner-demo-slide-left{
+from{transform:translateX(clamp(14px,4vw,56px))}
+to{transform:translateX(0)}
+}
+}
+.learner-feature-screen figcaption{display:flex;align-items:center;gap:10px;padding:10px 13px;background:#fff;color:#17172f;font-size:14px;font-weight:700}
+.learner-feature-screen figcaption span{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#3b3fd8;color:#fff;font-size:14px}
+.learner-feature-screen video{display:block;width:100%;aspect-ratio:8/5;object-fit:contain;background:#11172e}
+@media(max-width:760px){.learner-feature-layout{grid-template-columns:minmax(0,1fr)}.learner-feature-option{padding-top:8px;padding-bottom:10px}}
+.learner-study-routine{max-width:1240px;margin:0 auto;padding:clamp(36px,5vw,68px) 24px;display:flex;flex-direction:column;gap:clamp(18px,2.4vw,24px)}
+.learner-study-routine h2{font-size:clamp(32px,4.5vw,44px)}
+.learner-games{box-sizing:border-box;max-width:1560px;margin:0 auto;padding:clamp(40px,6vw,72px) clamp(20px,3.6vw,54px) 0;scroll-margin-top:20px}
+.learner-games-intro{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px;margin-bottom:22px}
+.learner-games h2,.learner-games h3{margin:0;font-family:'Bricolage Grotesque',Inter,sans-serif;line-height:1.14;letter-spacing:-.02em}
+.learner-games h2{font-size:clamp(32px,4.8vw,46px)}
+.learner-games h3{font-size:22px}
+.learner-games-intro p,.learner-games-note{color:#4a5270;line-height:1.55}
+.learner-games-intro p{max-width:60ch;margin:8px 0 0}
+.learner-games-launch{display:inline-flex;align-items:center;gap:8px;padding:12px 15px;border-radius:11px;background:#3b3fd8;color:#fff;font-weight:700;text-decoration:none}
+.learner-games-launch:hover{background:#2628a9;color:#fff}
+.learner-games-launch:focus-visible{outline:3px solid #3b3fd8;outline-offset:3px}
+.learner-game-deck{position:relative;isolation:isolate;padding:0 0 18px}
+.learner-game-deck::before,.learner-game-deck::after{content:"";position:absolute;height:42px;border:1px solid #c7cbe9;border-radius:0 0 17px 17px;pointer-events:none}
+.learner-game-deck::before{inset:auto 6% 0;background:#d9dcf4;z-index:-2}
+.learner-game-deck::after{inset:auto 3% 9px;background:#e6e8fb;z-index:-1}
+.learner-game-card{min-height:424px;border:1px solid #dce2ef;border-radius:22px;overflow:hidden;background:#fff;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.learner-game-copy{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:clamp(20px,4vw,42px);min-width:0}
+.learner-game-label{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px}
+.learner-game-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--game-tint);color:#10162f;font-size:18px}
+.learner-game-copy h3{font-size:clamp(27px,4vw,40px)}
+.learner-game-copy p{margin:0;line-height:1.55;color:#4a5270}
+.learner-game-controls{display:flex;gap:10px;align-items:center;margin-top:auto;padding-top:10px}
+.learner-game-controls button{width:44px;height:44px;border:1px solid #cfd4e7;border-radius:10px;background:#fff;color:#212561;font:700 20px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.learner-game-controls button:hover{background:#ececff}
+.learner-game-controls button:focus-visible{outline:3px solid #3b3fd8;outline-offset:3px}
+.learner-game-controls p{min-width:60px;text-align:center;color:#4a5270;font-size:14px;font-variant-numeric:tabular-nums}
+.learner-game-example{min-width:0;background:var(--game-tint);padding:clamp(18px,3.4vw,36px);display:grid;align-items:center}
+.learner-game-preview{min-width:0;margin:0;display:grid;gap:10px;border:1px solid #d0d6e8;background:#fff;border-radius:16px;padding:clamp(12px,1.6vw,22px)}
+.learner-game-preview figcaption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;color:#414777;font:800 13px Inter,system-ui,sans-serif}
+.learner-game-preview figcaption a{font-weight:700;text-underline-offset:3px}
+.learner-game-preview img{display:block;width:100%;height:clamp(250px,21vw,300px);object-fit:contain}
+.learner-games-note{margin:12px 0 0;font-size:14px}
+@media(max-width:690px){.learner-game-card{min-height:0;grid-template-columns:minmax(0,1fr)}.learner-game-preview img{height:auto;max-height:300px}}
 </style>
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #10162F; background: #F5F7FB; width: 100%">
@@ -20,24 +85,24 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <section style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
 <div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 20px">
 <span style="align-self: flex-start; padding: 8px 14px; border-radius: 999px; background: #ECEDFF; color: #3B3FD8; font-weight: 700; font-size: 13px; letter-spacing: 0.08em">FOR LEARNERS</span>
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 64px; line-height: 1.02">Prepare for Your Next Big Exam.</h1>
-<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #4A5270">Organize your reviewers, practice with quizzes and mock exams, get AI study help and see where you can improve.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="SignIn.dc.html" style="padding: 16px 26px; border-radius: 14px; background: #3B3FD8; color: #FFFFFF; font-weight: 700; text-decoration: none">Start Studying Free</a><a href="Main.dc.html#exams" style="padding: 16px 26px; border-radius: 14px; border: 1.5px solid #10162F; color: #10162F; font-weight: 700; text-decoration: none">Explore Exams</a></div>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 64px; line-height: 1.02">Know what to study next.</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #4A5270">Preparing for a college entrance, scholarship, or board exam? Organize your reviewers, practice at your own pace, and use your results to decide what to study next.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="SignIn.dc.html" style="padding: 16px 26px; border-radius: 14px; background: #3B3FD8; color: #FFFFFF; font-weight: 700; text-decoration: none">Start Studying Free</a><a href="Pricing.dc.html" style="padding: 16px 26px; border-radius: 14px; border: 1.5px solid #10162F; color: #10162F; font-weight: 700; text-decoration: none">View Pricing</a></div>
 </div>
 <div style="flex: 1 1 420px; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 28px; padding: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; box-shadow: 0 24px 48px rgba(16,22,47,0.08)">
-<div style="grid-column: span 2; background: #3B3FD8; color: #FFFFFF; border-radius: 20px; padding: 20px; display: flex; justify-content: space-between; align-items: center"><div><div style="font-size: 13px; color: #E4E5FF">UPCAT countdown</div><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; font-weight: 800">47 days</div></div><span style="background: #FFC93C; color: #10162F; padding: 8px 12px; border-radius: 999px; font-weight: 700; font-size: 13px">12-day streak</span></div>
+<div style="grid-column: span 2; background: #3B3FD8; color: #FFFFFF; border-radius: 20px; padding: 20px; display: flex; justify-content: space-between; align-items: center"><div><div style="font-size: 13px; color: #E4E5FF">Example UPCAT countdown</div><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; font-weight: 800">47 days</div></div><span style="background: #FFC93C; color: #10162F; padding: 8px 12px; border-radius: 999px; font-weight: 700; font-size: 13px">12-day streak</span></div>
 <div style="background: #FFF4D1; border-radius: 18px; padding: 16px"><div style="font-size: 13px; font-weight: 600">Today’s plan</div><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800">4 tasks</div></div>
 <div style="background: #ECEDFF; border-radius: 18px; padding: 16px"><div style="font-size: 13px; font-weight: 600">Readiness estimate</div><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800">68%</div></div>
 </div>
 </section>
 
-<section style="background: #FFFFFF; border-top: 1px solid #E3E7F0; border-bottom: 1px solid #E3E7F0">
+<section aria-labelledby="learner-toolkit-title" style="background: #FFFFFF; border-top: 1px solid #E3E7F0; border-bottom: 1px solid #E3E7F0">
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 28px">
-<div style="max-width: 760px; display: flex; flex-direction: column; gap: 12px"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px">Your Exam Preparation, Organized.</h2><p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A5270">Instead of switching between files, videos, notes and practice questions, keep your exam preparation in one place. Study independently or join a review program.</p></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px">
-<sc-for list="{{ features }}" as="f" hint-placeholder-count="12">
+<div style="max-width: 760px; display: flex; flex-direction: column; gap: 12px"><h2 id="learner-toolkit-title" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(32px, 5vw, 44px)">Tools for your study routine</h2><p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A5270">Plan your sessions, check your progress, and find what to review next.</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 16px">
+<sc-for list="{{ features }}" as="f" hint-placeholder-count="8">
 <div style="border: 1px solid #E3E7F0; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 8px; background: #FFFFFF">
-<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 700; font-size: 17px">{{ f.t }}</span><sc-if value="{{ f.soon }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #FFF4D1; color: #6B4A00">Coming Soon</span></sc-if></div>
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 700; font-size: 17px">{{ f.t }}</span></div>
 <span style="font-size: 14px; color: #4A5270; line-height: 1.5">{{ f.d }}</span>
 </div>
 </sc-for>
@@ -45,19 +110,70 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </section>
 
-<section style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 24px">
-<sc-for list="{{ tools }}" as="t" hint-placeholder-count="3">
-<div style="background: {{ t.bg }}; border-radius: 32px; padding: 40px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
-<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 12px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #4A5270">FEATURED TOOL</span><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 36px; font-weight: 800">{{ t.title }}</h3><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4A5270">{{ t.text }}</p><span style="font-size: 13px; color: #4A5270">{{ t.note }}</span><a href="{{ t.href }}" style="align-self: flex-start; margin-top: 6px; padding: 14px 22px; border-radius: 14px; background: #10162F; color: #FFFFFF; font-weight: 700; text-decoration: none">Try it</a></div>
-<div style="flex: 1 1 380px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
-<sc-for list="{{ t.steps }}" as="s" hint-placeholder-count="4"><span style="background: #FFFFFF; padding: 14px 16px; border-radius: 16px; font-weight: 600; font-size: 15px; box-shadow: 0 4px 12px rgba(16,22,47,0.06)">{{ s }}</span></sc-for>
-</div>
+<section id="featured-features" class="learner-feature-section" aria-labelledby="featured-features-title">
+<div class="learner-feature-inner">
+<h2 id="featured-features-title">Featured Features</h2>
+<div class="learner-feature-layout">
+<div class="learner-feature-tabs" role="tablist" aria-labelledby="featured-features-title" aria-orientation="vertical">
+<sc-for list="{{ featuredFeatures }}" as="feature">
+<div class="{{ feature.optionClass }}" role="presentation">
+<button type="button" id="{{ feature.tabId }}" class="learner-feature-tab" role="tab" aria-controls="{{ feature.panelId }}" aria-describedby="{{ feature.summaryId }}" aria-selected="{{ feature.selected }}" tabindex="{{ feature.tabIndex }}" onClick="{{ feature.select }}" onKeyDown="{{ feature.navigate }}">
+<span>{{ feature.title }}</span><span class="feature-arrow" aria-hidden="true">›</span>
+</button>
+<p id="{{ feature.summaryId }}" class="learner-feature-summary">{{ feature.visibleSummary }}</p>
 </div>
 </sc-for>
+</div>
+<div class="learner-carousel" role="region" aria-label="Feature demos" aria-roledescription="carousel">
+<sc-for list="{{ featuredFeatures }}" as="feature">
+<article id="{{ feature.panelId }}" class="learner-feature-card" role="tabpanel" aria-labelledby="{{ feature.tabId }}" hidden="{{ feature.hidden }}">
+<div class="learner-feature-stage">
+<figure class="learner-feature-screen">
+<figcaption><span aria-hidden="true">R</span>{{ feature.title }} demo</figcaption>
+<video controls playsinline preload="none" poster="{{ feature.poster }}" src="{{ feature.video }}" aria-label="{{ feature.videoLabel }}" aria-describedby="{{ feature.videoDescriptionId }}"></video>
+</figure>
+</div>
+<p id="{{ feature.videoDescriptionId }}" hidden>{{ feature.videoDescription }}</p>
+</article>
+</sc-for>
+</div>
+</div>
+</div>
 </section>
 
-<section style="max-width: 1240px; margin: 0 auto; padding: 0 24px 72px; display: flex; flex-direction: column; gap: 24px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px">How to Get Started</h2>
+<section id="study-games" class="learner-games" aria-labelledby="learner-games-title">
+<div class="learner-games-intro">
+<div>
+<h2 id="learner-games-title">Turn your reviewers into study games</h2>
+<p>Try a crossword for key terms, sort related ideas into groups, or see how your choices play out in a scenario.</p>
+</div>
+<a class="learner-games-launch" href="Workspace.dc.html?tool=game">Open game tools <span aria-hidden="true">→</span></a>
+</div>
+<div class="learner-game-deck" role="region" aria-roledescription="carousel" aria-label="Study game examples">
+<article class="learner-game-card" aria-labelledby="learner-game-title" style="--game-tint: {{ game.tint }}">
+<div class="learner-game-copy">
+<div class="learner-game-label"><span class="learner-game-icon" aria-hidden="true">{{ game.icon }}</span><span>{{ game.category }}</span></div>
+<h3 id="learner-game-title">{{ game.title }}</h3>
+<p>{{ game.description }}</p>
+<div class="learner-game-controls">
+<button type="button" aria-label="Previous game" onClick="{{ previousGame }}">&#8592;</button>
+<p role="status" aria-label="{{ game.announcement }}">{{ game.position }}</p>
+<button type="button" aria-label="Next game" onClick="{{ nextGame }}">&#8594;</button>
+</div>
+</div>
+<div class="learner-game-example">
+<figure class="learner-game-preview">
+<figcaption><span>Capstone activity preview</span><a href="{{ game.image }}" target="_blank" rel="noopener" aria-label="{{ game.previewLabel }}">View full size ↗</a></figcaption>
+<img src="{{ game.image }}" alt="{{ game.alt }}" decoding="async">
+</figure>
+</div>
+</article>
+</div>
+<p class="learner-games-note">Creating games from your files uses AI credits.</p>
+</section>
+
+<section class="learner-study-routine" aria-labelledby="learner-study-routine-title">
+<h2 id="learner-study-routine-title" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800">Build your study routine</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px">
 <sc-for list="{{ steps }}" as="s" hint-placeholder-count="6">
 <div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 12px"><span style="width: 40px; height: 40px; border-radius: 12px; background: #FFC93C; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px">{{ s.n }}</span><span style="font-weight: 600; line-height: 1.45">{{ s.t }}</span></div>
@@ -66,79 +182,157 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </section>
 
 
-<section id="learner-pricing" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 72px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(32px, 5vw, 44px)">Learner pricing</h2>
-<p style="margin: 8px 0 20px; color: #4A5270">Core study tools are free. Each optional package adds AI credits and Rebyu coins in one payment.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px">
-<sc-for list="{{ packages }}" as="tier" hint-placeholder-count="4">
-<article style="display: flex; flex-direction: column; gap: 8px; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 20px">
-<h3 style="margin: 0; font-size: 18px">{{ tier.name }}</h3>
-<b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 32px">{{ tier.price }}</b>
-<span>{{ tier.credits }} AI credits</span>
-<span>{{ tier.coins }} Rebyu coins</span>
-<a href="{{ tier.href }}" style="align-self: flex-start; margin-top: 8px; padding: 10px 14px; background: #3B3FD8; color: #FFFFFF; border-radius: 10px; font-weight: 700; text-decoration: none">Get {{ tier.name }}</a>
-</article>
-</sc-for>
-</div>
-<p style="margin: 18px 0 10px; color: #4A5270">Top up one balance whenever you need it.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ topUps }}" as="option" hint-placeholder-count="2"><a href="{{ option.href }}" style="padding: 10px 12px; border: 1px solid #10162F; border-radius: 10px; color: #10162F; font-weight: 700; text-decoration: none">{{ option.label }} from {{ option.price }}</a></sc-for><a href="SignIn.dc.html?product=access" style="padding: 10px 12px; border: 1px solid #10162F; border-radius: 10px; color: #10162F; font-weight: 700; text-decoration: none">College Prep passes</a></div>
-</section>
 
 <section style="max-width: 900px; margin: 0 auto; padding: 0 24px 72px; display: flex; flex-direction: column; gap: 12px">
-<h2 style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px">Learner FAQ</h2>
+<h2 style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px">Questions learners ask</h2>
 <sc-for list="{{ faq }}" as="q" hint-placeholder-count="5"><details style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 18px; padding: 18px 22px"><summary style="font-weight: 700; font-size: 17px; cursor: pointer">{{ q.q }}</summary><p style="margin: 10px 0 0; color: #4A5270; line-height: 1.6">{{ q.a }}</p></details></sc-for>
 </section>
 
 <section style="max-width: 1240px; margin: 0 auto; padding: 0 24px 72px">
 <div style="background: #3B3FD8; color: #FFFFFF; border-radius: 36px; padding: 56px 40px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 52px">Make Your Study Time Count.</h2>
-<p style="margin: 0; font-size: 18px; color: #E4E5FF">Start preparing with a clearer plan and tools that support your goals.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center"><a href="Dashboard.dc.html" style="padding: 16px 26px; border-radius: 14px; background: #FFC93C; color: #10162F; font-weight: 700; text-decoration: none">Start Studying Free</a><a href="CollegePrep.dc.html" style="padding: 16px 26px; border-radius: 14px; border: 1.5px solid #FFFFFF; color: #FFFFFF; font-weight: 700; text-decoration: none">Explore Exams</a></div>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 52px">Start with your exam goal.</h2>
+<p style="margin: 0; font-size: 18px; color: #E4E5FF">Open the learner dashboard to see how your study tasks, exam date, and progress fit together.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center"><a href="Dashboard.dc.html" style="padding: 16px 26px; border-radius: 14px; background: #FFC93C; color: #10162F; font-weight: 700; text-decoration: none">Preview the dashboard</a><a href="CollegePrep.dc.html" style="padding: 16px 26px; border-radius: 14px; border: 1.5px solid #FFFFFF; color: #FFFFFF; font-weight: 700; text-decoration: none">Browse College Prep</a></div>
 </div>
 </section>
 <dc-import name="SiteFooter" hint-size="100%,320px"></dc-import>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3300}}'>
+const featuredFeatures = [
+  {
+    id: 'college', title: 'College Prep',
+    summary: 'Review for college entrance and scholarship exams.',
+    description: 'Work through subject lessons and practice sets at your own pace. Take a diagnostic to see where to start, then build a mock exam around the topics you want to practice.',
+    videoDescription: 'Browse subjects and open the mock exam builder.'
+  },
+  {
+    id: 'centers', title: 'Review Centers',
+    summary: 'Find an online review program for your exam.',
+    description: 'Browse review centers and independent educators. Check the subjects, schedule, and format to see whether a program fits how you want to study.',
+    videoDescription: 'Filter the educator directory to view review centers.'
+  },
+  {
+    id: 'tutor-lesson', title: 'Rebyu Tutor',
+    summary: 'Get help understanding the material you’re reading.',
+    description: 'Open Rebyu Tutor alongside a lesson and ask for a simpler explanation. Keep the lesson and tutor conversation in view as you review.',
+    videoDescription: 'Open Rebyu Tutor beside the Requirements Collection and Analysis lesson and view a sample conversation.'
+  },
+  {
+    id: 'ai', title: 'AI Workspace',
+    summary: 'Organize your reviewers and turn them into practice.',
+    description: 'Keep your notes in workspaces for each exam or subject. Use your files to generate flashcards, quizzes, mind maps, or study games.',
+    videoDescription: 'Open the Flashcards tool in AI Workspace and see the source and format options.'
+  }
+];
+
+const gamePreviews = {
+  'Myth or fact': ['myth', 'Moon facts activity with Fact and Myth choices and feedback explaining that the Moon reflects sunlight.'],
+  'Sorting & categorizing': ['sorting', 'Energy sources sorting board with item cards and Renewable and Nonrenewable groups.'],
+  'Sequencing': ['sequencing', 'Water cycle activity with reorderable cards for evaporation, condensation, and precipitation.'],
+  'Fill in the blank': ['blanks', 'Geometry activity showing a completed blank for the number of sides in a triangle.'],
+  'Crossword puzzle': ['crossword', 'Motion and forces crossword showing numbered grid cells and across and down clues.'],
+  'Hangman': ['hangman', 'Motion and forces hangman activity showing a clue, concealed letters, and the letter keyboard.'],
+  'Unscramble': ['unscramble', 'Motion and forces word scramble showing a clue and letter tiles to rearrange.'],
+  'Matching pairs': ['matching', 'Matching board with angle types on one side and degree measurements on the other.'],
+  'Branching story': ['story', 'Study scenario showing two choices for how to spend the last 20 minutes of review.'],
+  'Simulation / role-play': ['simulation', 'Class project simulation showing a 200-peso budget, a progress goal, and two purchase choices.'],
+  'Two truths and a lie': ['truths', 'Earth facts activity marking the two-moons statement as the lie and showing an explanation.']
+};
+
 class Component extends DCLogic {
+constructor(props) {
+  super(props);
+  this.state = { featureIndex: 0, gameIndex: 0 };
+}
+componentDidMount() {
+  if (['#featured-features', '#important-features'].includes(location.hash)) {
+    document.getElementById('featured-features')?.scrollIntoView();
+  }
+  if (location.hash === '#study-games') document.getElementById('study-games')?.scrollIntoView();
+}
+selectFeature(index) {
+  if (index === this.state.featureIndex) return;
+  const current = featuredFeatures[this.state.featureIndex];
+  document.getElementById('featured-panel-' + current.id)?.querySelector('video')?.pause();
+  this.setState({ featureIndex: index });
+}
 renderVals() {
-const F = (t, d, soon) => ({ t, d, soon: !!soon });
+const count = featuredFeatures.length;
+const tabs = featuredFeatures.map((feature, index) => {
+  const active = index === this.state.featureIndex;
+  return {
+    ...feature,
+    optionClass: active ? 'learner-feature-option is-active' : 'learner-feature-option',
+    visibleSummary: active ? feature.description : feature.summary,
+    summaryId: 'featured-summary-' + feature.id,
+    videoDescriptionId: 'featured-video-description-' + feature.id,
+    videoLabel: feature.title + ' screen recording',
+    poster: 'learner-demos/' + feature.id + '.jpg',
+    video: 'learner-demos/' + feature.id + '.webm',
+    tabId: 'featured-tab-' + feature.id,
+    panelId: 'featured-panel-' + feature.id,
+    selected: String(active),
+    tabIndex: active ? 0 : -1,
+    hidden: !active,
+    select: () => this.selectFeature(index),
+    navigate: event => {
+      const next = {
+        ArrowUp: (index - 1 + count) % count,
+        ArrowDown: (index + 1) % count,
+        Home: 0,
+        End: count - 1
+      }[event.key];
+      if (typeof next !== 'number') return;
+      event.preventDefault();
+      this.selectFeature(next);
+      document.getElementById('featured-tab-' + featuredFeatures[next].id)?.focus();
+    }
+  };
+});
+const { activities, categories } = window.rebyuStudyActivities;
+const gameIndex = this.state.gameIndex;
+const [title, categoryId, icon, description] = activities[gameIndex];
+const [category, , tint] = categories[categoryId];
+const [previewFile, alt] = gamePreviews[title];
+const game = {
+  title, category, tint, icon, description,
+  position: (gameIndex + 1) + ' / ' + activities.length,
+  announcement: title + ', ' + (gameIndex + 1) + ' of ' + activities.length,
+  image: 'study-game-previews/' + previewFile + '.png',
+  previewLabel: 'View full-size preview of ' + title,
+  alt
+};
+const F = (t, d) => ({ t, d });
 return {
-  topUps: learnerPackages.topUps.map(option => ({ ...option, price: '₱' + option.price.toLocaleString('en-US') })),
-packages: learnerPackages.tiers.map(tier => ({
-  name: tier.name,
-  price: '₱' + tier.price.toLocaleString('en-US'),
-  credits: tier.credits.toLocaleString('en-US'),
-  coins: tier.coins.toLocaleString('en-US'),
-  href: learnerPackages.signInHref(tier)
-})),
+game,
+previousGame: () => this.setState({ gameIndex: (this.state.gameIndex - 1 + activities.length) % activities.length }),
+nextGame: () => this.setState({ gameIndex: (this.state.gameIndex + 1) % activities.length }),
 features: [
-F('Dashboard & Study Plan', 'Exam countdown, daily tasks, streaks, weak topics and a readiness estimate.'),
-F('College Prep', 'Exam-specific subjects, lessons and practice sets. Unlock a full exam track when you are ready.'),
-F('Workspace', 'Upload your reviewers, organize them in folders and turn them into flashcards, quizzes, mind maps and games.'),
-F('AI Study Mode', 'Read a document beside an AI Tutor that cites the page it used.'),
-F('Mock Exams & Diagnostic', 'A starting diagnostic, then timed practice tests with a full result breakdown.'),
-F('Mistake Bank', 'Every wrong answer saved by topic, ready to retry.'),
-F('My Programs', 'Courses you joined from review centers: lessons, live classes, quizzes and class games.'),
-F('Class Games', 'Live Race, Quiz Show and a daily Question of the Day set by your instructor.'),
-F('Coins, Rewards & Store', 'Earn coins for streaks and challenges, then spend them on themes and gifts.'),
-F('Videos', 'Watch educator channels with study aids alongside, and post your own videos.'),
-F('Library & Calendar', 'Saved resources in one place, and a planner for study sessions and exam dates.'),
-F('Community & Study Together', 'Ask questions, share study sets and study in rooms.')
+F('Study Plan', 'Set your exam date and see your upcoming tasks on the dashboard.'),
+F('Diagnostics & Mock Exams', 'Check your starting point with a diagnostic, then practice under timed conditions.'),
+F('Mistake Bank', 'Find questions you missed and retry them by topic.'),
+F('My Programs', 'Open lessons and assessments from programs you’ve joined, and see what your instructor has scheduled.'),
+F('Rewards', 'Earn XP and badges through practice, challenges, and study streaks.'),
+F('Educator Videos', 'Watch an explanation and find related exercises alongside the video.'),
+F('Library & Calendar', 'Find materials you saved from Rebyu Tutor and schedule your study sessions.'),
+F('Community', 'Ask fellow learners a question or share a study resource.')
 ],
-tools: [
-{ title: 'Turn Your Reviewers Into Study Tools.', text: 'Upload a PDF or document, then create practice resources from it.', note: 'AI responses can be inaccurate; check the original material.', href: 'Workspace.dc.html', bg: '#ECEDFF', steps: ['Upload a file', '→', 'Generate flashcards or quizzes', '→', 'Open beside the AI Tutor', '→', 'Ask for explanations'] },
-{ title: 'Know What to Study Next.', text: 'Set your target exam and date, review your study tasks and see which topics need more practice.', note: 'Readiness is an estimate, not a promise of passing.', href: 'Dashboard.dc.html', bg: '#FFF4D1', steps: ['Exam countdown', 'Daily tasks', 'Completed lessons', 'Weak topics', 'Recent scores', 'Readiness estimate'] },
-{ title: 'Practice. Learn From Mistakes. Improve.', text: 'Try timed practice exams, check explanations and revisit questions you missed.', note: 'Practice exams are not official exams.', href: 'MockSetup.dc.html', bg: '#DDF5EF', steps: ['Take exam', '→', 'See results', '→', 'Save missed questions', '→', 'Retry by topic'] }
-],
-steps: ['Create a learner account.', 'Choose your exam and target date.', 'Add materials or explore a review program.', 'Study using lessons, quizzes and AI help.', 'Take mock exams and review mistakes.', 'Track progress and adjust your plan.'].map((t, i) => ({ t, n: i + 1 })),
+featuredFeatures: tabs,
+steps: [
+  'Create a free learner account.',
+  'Choose your target exam and date.',
+  'Add a reviewer or pick a prep track.',
+  'Schedule a study session for one topic.',
+  'Try a practice set or a timed mock exam.',
+  'Use your results to plan what to review next.'
+].map((t, i) => ({ t, n: i + 1 })),
 faq: [
-{ q: 'Can I upload my own reviewers?', a: '[SUPPORTED FILE TYPES AND LIMITS]' },
-{ q: 'Can I study without a review center?', a: 'Yes, independent study is a planned learner pathway.' },
-{ q: 'Are mock exams official?', a: 'No. Practice materials are clearly labeled with their source.' },
-{ q: 'Can the AI Tutor make mistakes?', a: 'Yes. Verify important answers against your materials.' },
-{ q: 'Is everything free?', a: 'The core study tools are free. Learner packages are optional one-time purchases. College Prep unlocks at ₱100 for 7 days. See the Pricing page.' },
-{ q: 'What are coins for?', a: 'Use coins for themes in the Store and gifts to educators. Earn coins by studying, get them in a bundle, or buy a coin top-up.' }
+  { q: 'Can I use my own reviewers?', a: 'Yes. Upload PDFs, Word documents, or slides to Workspace and organize them by subject or exam.' },
+  { q: 'Do I need to enroll in a review center?', a: 'You can study independently with your own reviewers and Rebyu’s practice tools. Review-center programs are also available if you prefer guided classes.' },
+  { q: 'How should I use mock exam results?', a: 'Treat them as practice. Review the questions you missed to find topics to work on. Check your exam organizer for official coverage.' },
+  { q: 'How do AI credits work?', a: 'AI tasks show their credit cost before you run them. Review AI explanations against your source, especially when you’ll rely on them for an exam.' },
+  { q: 'What can I use for free?', a: 'Start with the core study tools, College Prep lesson previews, and the diagnostic. See Pricing for prep passes and separate AI credit packs.' }
 ]
 };
 }

@@ -1,0 +1,44 @@
+.audience-hero{--audience-ink:#17172f;--audience-accent:#3b3fd8;color:var(--audience-ink)}
+.educator-hero{--audience-ink:#fff;--audience-accent:#ffdb85;background:#232041}
+.instructor-hero{--audience-accent:#125a49;background:#e4f3ec}
+.audience-hero-inner{box-sizing:border-box;max-width:1320px;margin:0 auto;padding:clamp(48px,7vw,92px) clamp(20px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(28px,6vw,84px)}
+.instructor-hero .audience-hero-inner{border-bottom:1px solid #b9d9cb;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
+.audience-eyebrow{font-size:14px;font-weight:800;color:var(--audience-accent)}
+.audience-hero h1,.audience-hero h2{font-family:'Bricolage Grotesque',Inter,sans-serif;line-height:1.05;letter-spacing:-.035em;margin:10px 0 0}
+.audience-hero h1{font-size:clamp(41px,5.5vw,76px);max-width:15ch}
+.audience-hero-copy p{margin:16px 0 22px;max-width:52ch;font-size:clamp(16px,1.7vw,20px);line-height:1.6;color:#374b48}
+.educator-hero .audience-hero-copy p{color:#e0ddf0}
+.audience-actions{display:flex;flex-wrap:wrap;gap:10px}
+.audience-actions a{display:inline-flex;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;border-radius:12px;padding:10px 16px;text-decoration:none;font-weight:700;border:1px solid transparent}
+.educator-hero .audience-primary{background:#ffdb85;color:#22203a}
+.instructor-hero .audience-primary{background:#125a49;color:#fff}
+.audience-actions .audience-secondary{border-color:currentColor;color:var(--audience-ink)}
+.audience-actions a:focus-visible{outline:3px solid var(--audience-accent);outline-offset:4px}
+.audience-sample{box-sizing:border-box;background:#fff;color:#17172f;padding:clamp(18px,3vw,32px);min-width:0}
+.audience-sample h2{font-size:clamp(24px,3vw,36px);margin:6px 0 16px}
+.audience-sample .audience-eyebrow{color:#4b3c83}
+.program-sample{border-radius:18px;border:1px solid #c6b9ed;box-shadow:9px 9px #514470}
+.program-sample ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.program-sample li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;background:#f4f0fc;border-radius:8px;padding:12px;font-size:14px;font-weight:700}
+.program-sample li span{font-size:12px;color:#44416a;font-weight:700}
+.agenda-sample{border-radius:24px;border:1px solid #a7caba;border-top:7px solid #15664f}
+.agenda-sample .audience-eyebrow{color:#125a49}
+.agenda-sample dl{margin:0;display:grid;gap:6px}
+.agenda-sample dl>div{display:grid;grid-template-columns:minmax(100px,.55fr) minmax(0,1fr);align-items:start;gap:10px;padding:11px 0;border-bottom:1px solid #d5e6de}
+.agenda-sample dl>div:last-child{border-bottom:0}
+.agenda-sample dt{color:#125a49;font-size:14px;font-weight:800}
+.agenda-sample dd{margin:0;font-size:14px;line-height:1.4}
+.audience-spotlight{max-width:1240px;margin:auto;padding:clamp(38px,6vw,72px) 24px;display:grid;gap:14px}
+.audience-spotlight h2{font:800 clamp(30px,4.3vw,44px)/1.1 'Bricolage Grotesque',Inter,sans-serif;margin:0 0 6px}
+.educator-spotlight .audience-project{border-radius:18px;border:1px solid #dfd6f1;padding:clamp(18px,3vw,30px);display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:18px;align-items:center}
+.audience-project h3{margin:0;font:800 clamp(22px,3vw,32px)/1.12 'Bricolage Grotesque',Inter,sans-serif}
+.audience-project p{margin:8px 0 10px;line-height:1.6;color:#364463}
+.audience-project a{font-weight:700;text-underline-offset:3px}
+.audience-project ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.audience-project li{background:#fff;border:1px solid #e5dff0;border-radius:8px;padding:8px 11px;font-size:14px;font-weight:700}
+.instructor-spotlight{grid-template-columns:repeat(3,minmax(0,1fr))}
+.instructor-spotlight h2{grid-column:1/-1}
+.instructor-spotlight .audience-project{min-width:0;border-radius:3px 16px 16px 3px;border-left:4px solid #15664f;padding:clamp(15px,2.1vw,26px);display:grid;align-content:start}
+@media(max-width:760px){
+.audience-hero .audience-hero-inner,.educator-spotlight .audience-project,.instructor-spotlight{grid-template-columns:minmax(0,1fr)}
+}

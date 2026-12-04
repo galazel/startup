@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebyu — Upgrade</title>
-<script src="./support.js?v=3"></script>
+<script src="./support.js?v=5"></script>
 </head>
 <body>
 <x-dc>
@@ -43,12 +43,12 @@ body{margin:0;background:#F5F7FB}
 <div class="upgrade">
 <aside class="upgrade-sidebar"><dc-import name="Sidebar" active="upgrade" hint-size="100%,1000px"></dc-import></aside>
 <main class="upgrade-main">
-<nav class="upgrade-mobile" aria-label="Learner navigation"><a href="Dashboard.dc.html">Dashboard</a><a href="CollegePrep.dc.html">College Prep</a><a href="AIUsage.dc.html">AI usage</a></nav>
+<nav class="upgrade-mobile" aria-label="Learner navigation"><a href="Dashboard.dc.html">Dashboard</a><a href="CollegePrep.dc.html">College Prep</a><a href="Profile.dc.html?tab=ai">AI usage</a></nav>
 <header class="upgrade-intro">
-<div><h1>Upgrade</h1><p>Buy a College Prep pass, a bundle, or a top-up.</p></div>
-<div class="upgrade-balances" aria-label="Your balances"><span><b>{{ aiBalance }}</b> AI credits</span><span><b>{{ coinBalance }}</b> Rebyu coins</span></div>
+<div><h1>Upgrade</h1><p>Choose a prep pass with AI credits, or buy AI credits on their own.</p></div>
+<div class="upgrade-balances" aria-label="Your AI credit balance"><span><b>{{ aiBalance }}</b> AI credits</span></div>
 </header>
-<sc-if value="{{ returnToResource }}" hint-placeholder-val="{{ false }}"><p><a href="{{ returnToResource }}">‹ Back to {{ resourceTitle }}</a></p></sc-if>
+<sc-if value="{{ returnToResource }}" hint-placeholder-val="{{ false }}"><p><a href="{{ returnToResource }}">‹ Back to {{ resourceTitle }}</a><br><span style="font-size: 14px">This resource is included with either prep pass.</span></p></sc-if>
 <div class="upgrade-choice" role="group" aria-label="Purchase type">
 <sc-for list="{{ purchaseTypes }}" as="product" hint-placeholder-count="4"><button type="button" class="upgrade-type" onClick="{{ product.pick }}" aria-pressed="{{ product.on }}">{{ product.label }}</button></sc-for>
 </div>
@@ -61,13 +61,12 @@ body{margin:0;background:#F5F7FB}
 <button type="button" class="upgrade-card" onClick="{{ card.pick }}" aria-pressed="{{ card.on }}">
 <sc-if value="{{ card.title }}" hint-placeholder-val="{{ true }}"><b>{{ card.title }}</b></sc-if>
 <span class="price">{{ card.price }}</span>
-<sc-if value="{{ card.days }}" hint-placeholder-val="{{ false }}"><span class="duration">{{ card.days }} days of College Prep</span></sc-if>
+<sc-if value="{{ card.days }}" hint-placeholder-val="{{ false }}"><span class="duration">{{ card.days }} days of {{ card.track }}</span></sc-if>
 <sc-if value="{{ card.credits }}" hint-placeholder-val="{{ true }}"><span class="item">{{ card.credits }} AI credits</span></sc-if>
-<sc-if value="{{ card.coins }}" hint-placeholder-val="{{ true }}"><span class="item">{{ card.coins }} Rebyu coins</span></sc-if>
 </button>
 </sc-for>
 </div>
-<div class="upgrade-summary"><span><b>Balance after purchase</b><br>{{ newBalance }}</span><button class="upgrade-continue" type="button" onClick="{{ buyPack }}">{{ buyLabel }}</button></div>
+<div class="upgrade-summary"><span><b>AI credit balance after purchase</b><br>{{ newBalance }}</span><button class="upgrade-continue" type="button" onClick="{{ buyPack }}">{{ buyLabel }}</button></div>
 </section>
 </main>
 <sc-if value="{{ coOpen }}" hint-placeholder-val="{{ false }}">
@@ -126,6 +125,8 @@ const st = this.state;
 const resource = sharedResources.requested();
 const returnToResource = resource ? sharedResources.sourceHref(resource) : '';
 const co = this.state.co || null;
+const passBought = co?.tier.days;
+const openResource = resource && passBought ? sharedResources.contentHref(resource) : '';
 const coStep = this.state.coStep || 'form';
 const coMethod = this.state.coMethod || 'gcash';
 const peso = n => '₱' + Math.round(n).toLocaleString('en-US');
@@ -152,50 +153,51 @@ const coVals = {
   coPayStyle: 'padding: 15px; border-radius: 14px; border: 0; font: inherit; font-weight: 800; font-size: 16px; ' + (agree ? 'background: #3B3FD8; color: #FFFFFF; cursor: pointer;' : 'background: #E3E7F0; color: #5A6280;'),
   payNow: () => {
     if (!this.state.coAgree || !this.state.co || this.state.coStep !== 'form') return;
-    learnerPackages.buy(this.state.co.tier);
+    learnerPackages.buy(this.state.co.tier, this.state.co.product);
     this.setState({ coStep: 'done' });
   },
   closeCo: () => this.setState({ co: null }),
-  coDoneHref: returnToResource || (co?.tier.days ? 'CollegePrep.dc.html' : ''),
-  coDoneLabel: resource ? 'Back to resource' : 'Open College Prep',
+  coDoneHref: openResource || (passBought ? (co.product === 'access' ? 'CollegePrep.dc.html' : 'Community.dc.html') : ''),
+  coDoneLabel: openResource ? 'Open resource' : co?.product === 'access' ? 'Open College Prep' : 'Browse shared resources',
 };
 
 const fmt = n => n.toLocaleString('en-US');
-const { credits, coins, collegePrepUntil } = learnerPackages.balance();
+const wallet = learnerPackages.balance();
+const { credits } = wallet;
 const { productsList } = learnerPackages;
 const product = productsList.find(option => option.id === st.product);
 const selected = product.tiers.find(tier => tier.id === st.tierId) || product.tiers[0];
 const descriptions = {
-  access: 'Every pass unlocks all 6 subjects and includes both AI credits and Rebyu coins. The pass lasts 7 or 30 days. Included credits and coins never expire.',
-  bundle: 'Get AI credits for study tools and Rebyu coins for shared study resources, Store items and gifts in one payment. Both balances never expire.',
-  credits: 'Top up the credits you use for the AI Tutor and other AI study tools. Credits never expire.',
-  coins: 'Top up the coins you use for shared study resources, gifts and Store items. Coins never expire.'
+  access: 'Unlock all 6 College Prep subjects and shared resources in Videos and Community. Every pass includes AI credits that stay in your balance after the pass ends.',
+  board: 'Choose 30 days or 365 days of access to shared study resources in Videos and Community. Every pass includes AI credits that stay in your balance after the pass ends. Educator-led programs are priced separately.',
+  credits: 'Buy credits for the AI Tutor and other AI study tools. Credits never expire. Shared resources are included with an active prep pass.'
 };
 const contents = tier => [
-  tier.days && tier.days + ' days of access to all 6 College Prep subjects',
-  tier.credits && fmt(tier.credits) + ' AI credits',
-  tier.coins && fmt(tier.coins) + ' Rebyu coins'
+  tier.days && tier.days + ' days of ' + product.track,
+  tier.days && 'Shared resources in Videos and Community',
+  fmt(tier.credits) + ' AI credits'
 ].filter(Boolean);
+const activeUntil = wallet[product.balanceKey];
 return {
-  ...coVals, returnToResource, resourceTitle: resource?.title, aiBalance: fmt(credits), coinBalance: fmt(coins),
+  ...coVals, returnToResource, resourceTitle: resource?.title, aiBalance: fmt(credits),
   offerTitle: product.label, description: descriptions[product.id],
-  activePass: product.id === 'access' && learnerPackages.hasCollegePrep()
-    ? new Intl.DateTimeFormat('en-PH', { dateStyle: 'medium', timeZone: 'Asia/Manila' }).format(collegePrepUntil)
+  activePass: activeUntil > Date.now()
+    ? new Intl.DateTimeFormat('en-PH', { dateStyle: 'medium', timeZone: 'Asia/Manila' }).format(activeUntil)
     : '',
   purchaseTypes: productsList.map(({ id, label }) => ({
     label, on: id === product.id ? 'true' : 'false', pick: () => this.setState({ product: id })
   })),
   cards: product.tiers.map(tier => ({
-    title: tier.days || product.id === 'bundle' ? tier.name : '',
-    days: tier.days, price: peso(tier.price), credits: tier.credits && fmt(tier.credits), coins: tier.coins && fmt(tier.coins),
+    title: tier.name, track: product.track,
+    days: tier.days, price: peso(tier.price), credits: fmt(tier.credits),
     on: tier === selected ? 'true' : 'false', pick: () => this.setState({ tierId: tier.id })
   })),
-  newBalance: fmt(credits + selected.credits) + ' AI credits · ' + fmt(coins + selected.coins) + ' Rebyu coins',
+  newBalance: fmt(credits + selected.credits) + ' AI credits',
   buyLabel: 'Continue · ' + peso(selected.price),
   buyPack: () => this.setState({
     coStep: 'form', coAgree: false, coPromo: false, coPromoText: '', coPromoErr: false,
     co: {
-      tier: selected, title: selected.name, who: product.label,
+      tier: selected, product: product.id, title: selected.name, who: product.label,
       price: selected.price, unlocks: contents(selected).join(' · ')
     }
   })

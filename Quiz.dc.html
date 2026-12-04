@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Rebyu — Quiz</title>
-<script src="./support.js?v=3"></script>
+<script src="./support.js?v=4"></script>
 </head>
 <body>
 <x-dc>
@@ -43,6 +43,7 @@ class Component extends DCLogic {
 constructor(props) { super(props); this.state = { i: 0, pick: null, checked: false, xp: 20 }; }
 renderVals() {
 const resource = sharedResources.requested();
+const tutor = new URLSearchParams(location.search).get('tutor');
 const sharedQuestions = {
   'circles-quiz': [
     { text: 'An inscribed angle intercepts an arc of 130°. What is the angle?', choices: ['130°', '65°', '260°', '50°'], a: 1, why: 'An inscribed angle is half its intercepted arc.' },
@@ -60,7 +61,13 @@ const sharedQuestions = {
     { text: 'A 90° sector has area 16π cm². What is its radius?', choices: ['8 cm', '4 cm', '16 cm', '64 cm'], a: 0, why: 'The full circle has area 64π cm², so the radius is √64 cm.' }
   ]
 };
-const Q = sharedQuestions[resource?.id] || [
+const tutorReading = [
+  { text: 'After a storm, students cleared blocked drains and replanted damaged gardens. What is the main idea?', choices: ['The storm lasted all day.', 'Students helped repair their school grounds.', 'The gardens were new.', 'Drains are easy to clean.'], a: 1, why: 'The sentence centers on how students helped repair the grounds.' },
+  { text: 'Which detail supports the idea that libraries offer services beyond lending books?', choices: ['The library opened at nine.', 'The doors were painted blue.', 'The library ran free computer classes.', 'The librarian shelved novels.'], a: 2, why: 'Free classes are a service in addition to lending books.' },
+  { text: 'Which sentence is a main idea about commuting?', choices: ['Cycling is an affordable way to commute.', 'My helmet is green.', 'The trip took 19 minutes.', 'The bike rack is by the door.'], a: 0, why: 'The other sentences are details, while this sentence makes a broader point.' }
+];
+const tutorQuestions = tutor === 'geometry' ? sharedQuestions['circles-quiz'] : tutor === 'reading' ? tutorReading : null;
+const Q = sharedQuestions[resource?.id] || tutorQuestions || [
 { text: 'Solve for x: 2x + 6 = 14', choices: ['x = 3', 'x = 4', 'x = 10', 'x = 7'], a: 1, why: 'Subtract 6 from both sides (2x = 8), then divide by 2.' },
 { text: 'What is the slope of y = −3x + 5?', choices: ['5', '3', '−3', '−5'], a: 2, why: 'In y = mx + b, the slope is m, the number multiplying x.' },
 { text: 'Simplify: (x²)(x³)', choices: ['x⁵', 'x⁶', '2x⁵', 'x¹'], a: 0, why: 'When multiplying powers with the same base, add the exponents.' }
@@ -85,7 +92,8 @@ verdict = right ? 'Correct! +10 XP' : 'Not quite — saved to your Mistake bank'
 explain = q.why;
 }
 return {
-quizTitle: resource?.title || 'Algebra recall quiz', backHref: resource?.source || 'Workspace.dc.html', total: Q.length,
+quizTitle: resource?.title || (tutor === 'geometry' ? 'Inscribed angles quick quiz' : tutor === 'reading' ? 'Reading comprehension practice' : 'Algebra recall quiz'),
+backHref: resource?.source || (tutorQuestions ? 'Library.dc.html' : 'Workspace.dc.html'), total: Q.length,
 q, choices, num: i % Q.length + 1, pct: Math.round(((i % Q.length) + (checked ? 1 : 0)) / Q.length * 100), xp: this.state.xp,
 footStyle, verdict, explain,
 btnLabel: checked ? 'Continue' : 'Check',

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Rebyu — Study Mode</title>
+<script src="./tutor-library.js?v=1"></script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -20,7 +21,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div style="flex: 1 1 300px; display: flex; flex-direction: column"><span style="font-weight: 700; font-size: 16px">UPCAT Reading Comprehension Reviewer.pdf</span><span style="font-size: 13px; color: #4A5270">Study Mode · page 12 of 42</span></div>
 <div style="display: flex; gap: 8px; flex-wrap: wrap">
 <a href="Flashcards.dc.html" style="padding: 10px 14px; border-radius: 12px; border: 1px solid #E3E7F0; color: #10162F; text-decoration: none; font-weight: 600; font-size: 14px">Make flashcards</a>
-<a href="Quiz.dc.html" style="padding: 10px 14px; border-radius: 12px; background: #3B3FD8; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 14px">Quiz me on this</a>
+<a href="Quiz.dc.html?tutor=reading" onClick="{{ saveReadingQuiz }}" style="padding: 10px 14px; border-radius: 12px; background: #3B3FD8; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 14px">Quiz me on this</a>
 </div>
 </header>
 
@@ -56,6 +57,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <sc-for list="{{ messages }}" as="m" hint-placeholder-count="3">
 <div style="{{ m.wrapStyle }}">
 <div style="{{ m.bubbleStyle }}">{{ m.text }}</div>
+<sc-if value="{{ m.quiz }}" hint-placeholder-val="{{ false }}"><a href="Quiz.dc.html?tutor=reading" style="font-size: 13px; font-weight: 700">Open tutor quiz</a></sc-if>
 <sc-if value="{{ m.hasSource }}" hint-placeholder-val="{{ false }}">
 <button type="button" style="align-self: flex-start; display: flex; gap: 6px; align-items: center; padding: 8px 12px; border-radius: 10px; border: 1px solid #FFC93C; background: #FFF4D1; font: inherit; font-size: 13px; font-weight: 600; color: #10162F; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5"></path></svg>{{ m.source }}</button>
 </sc-if>
@@ -88,18 +90,25 @@ this.state = { draft: '', msgs: [
 ] };
 }
 ask(q) {
+if (q === 'Quiz me on page 12') {
+  tutorLibrary.save(12);
+  this.setState({ draft: '', msgs: [...this.state.msgs, { me: true, text: q }, {
+    me: false, text: 'Your reading comprehension practice is saved in the Library.', quiz: true
+  }] });
+  return;
+}
 const reply = { me: false, text: 'Good question. On this page, the reviewer suggests summarizing the paragraph in one sentence without using any example — that sentence is usually close to the main idea.', source: 'Page 12 · “A useful test…”' };
 this.setState({ draft: '', msgs: [...this.state.msgs, { me: true, text: q }, reply] });
 }
 renderVals() {
 const messages = this.state.msgs.map(m => ({
-text: m.text, hasSource: !!m.source, source: m.source || '',
+text: m.text, quiz: !!m.quiz, hasSource: !!m.source, source: m.source || '',
 wrapStyle: 'display: flex; flex-direction: column; gap: 8px; ' + (m.me ? 'align-items: flex-end;' : 'align-items: flex-start;'),
 bubbleStyle: 'max-width: 85%; padding: 12px 16px; border-radius: 18px; font-size: 15px; line-height: 1.55; ' + (m.me ? 'background: #3B3FD8; color: #FFFFFF; border-bottom-right-radius: 6px;' : 'background: #F5F7FB; color: #10162F; border-bottom-left-radius: 6px;')
 }));
 const chips = ['Explain in Filipino', 'Give me an example', 'Quiz me on page 12'].map(label => ({ label, ask: () => this.ask(label) }));
 return {
-messages, chips, draft: this.state.draft,
+messages, chips, saveReadingQuiz: () => tutorLibrary.save(12), draft: this.state.draft,
 onDraft: (e) => this.setState({ draft: e.target.value }),
 send: () => { const q = this.state.draft.trim(); if (q) this.ask(q); }
 };

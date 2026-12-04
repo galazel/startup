@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Rebyu — Video lesson</title>
-<script src="./support.js?v=3"></script>
+<script src="./support.js?v=4"></script>
 </head>
 <body>
 <x-dc>
@@ -30,8 +30,6 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
 <a href="EducatorProfile.dc.html" style="display: flex; gap: 10px; align-items: center; text-decoration: none; color: #10162F; flex: 1 1 240px"><span style="width: 44px; height: 44px; border-radius: 50%; background: #10162F; color: #FFFFFF; font-weight: 800; display: flex; align-items: center; justify-content: center">SM</span><span style="display: flex; flex-direction: column"><b>Sir Migs Math</b><span style="font-size: 13px; color: #4A5270">Independent Creator · 1.1k learners</span></span></a>
 <button type="button" onClick="{{ like }}" aria-pressed="{{ likePressed }}" style="{{ likeStyle }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H3V10zM7 10l4-7a2 2 0 0 1 3 2l-1 5h6a2 2 0 0 1 2 2l-2 7a2 2 0 0 1-2 2H7"></path></svg>{{ likes }}</button>
-<button type="button" onClick="{{ openGift }}" style="display: flex; gap: 8px; align-items: center; padding: 11px 16px; border-radius: 999px; border: 0; background: #FFC93C; font: inherit; font-weight: 700; cursor: pointer; color: #10162F"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v10H4zM2 7h20v4H2zM12 7v14M12 7c-2-4-6-4-6-1s6 1 6 1zM12 7c2-4 6-4 6-1s-6 1-6 1z"></path></svg>Send gift</button>
-<button type="button" style="padding: 11px 16px; border-radius: 999px; border: 1.5px solid #C4CAD9; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer; color: #10162F">Save to Library</button>
 </div>
 <div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
 <h2 style="margin: 0; font-size: 18px">{{ commentCount }} comments</h2>
@@ -46,11 +44,11 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <sc-if value="{{ tabNotes }}" hint-placeholder-val="{{ false }}">
 <div style="flex: 1; padding: 18px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 700">Study resources from Sir Migs Math</span><span style="font-size: 12px; color: #4A5270">{{ doneCount }} of {{ asmtCount }} assessments done</span></div>
-<p style="margin: 0; color: #4A5270; font-size: 13px">3 free resources · other resources use coins</p>
+<p style="margin: 0; color: #4A5270; font-size: 13px">Included with College Prep or Board Exam Prep.</p>
 <sc-for list="{{ assessments }}" as="a" hint-placeholder-count="6">
 <div id="{{ a.anchorId }}" style="border: 1px solid #E3E7F0; border-radius: 16px; padding: 14px; display: flex; gap: 12px; align-items: center">
 <span style="width: 42px; height: 42px; flex: 0 0 42px; border-radius: 12px; background: {{ a.bg }}; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10162F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ a.d }}"></path></svg></span>
-<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: #4A5270">{{ a.type }}</span><span style="font-weight: 700; font-size: 14px">{{ a.t }}</span><span style="font-size: 12px; color: #4A5270">{{ a.meta }}</span><sc-if value="{{ a.price }}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; color: #4A5270">{{ a.price }}</span></sc-if><sc-if value="{{ a.missing }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #8A3608">Need {{ a.missing }} more coins</span></sc-if></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: #4A5270">{{ a.type }}</span><span style="font-weight: 700; font-size: 14px">{{ a.t }}</span><span style="font-size: 12px; color: #4A5270">{{ a.meta }}</span></div>
 <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px"><sc-if value="{{ a.done }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #ECEDFF; color: #3B3FD8">{{ a.score }}</span></sc-if><a href="{{ a.href }}" aria-label="{{ a.actionLabel }}" style="padding: 8px 12px; border-radius: 10px; background: #3B3FD8; color: #FFFFFF; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap">{{ a.cta }}</a></div>
 </div>
 </sc-for>
@@ -63,32 +61,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </aside>
 </div>
 
-<!-- ===== Send a gift ===== -->
-<sc-if value="{{ giftOpen }}" hint-placeholder-val="{{ false }}">
-<div style="position: fixed; inset: 0; background: rgba(16,22,47,0.55); z-index: 35; display: flex; justify-content: center; align-items: flex-start; padding: 50px 20px; overflow: auto">
-<div role="dialog" aria-modal="true" aria-label="Send a gift" style="width: 100%; max-width: 680px; background: #FFFFFF; border-radius: 26px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 32px 64px rgba(16,22,47,0.25)">
-<div style="display: flex; justify-content: space-between; align-items: center"><div style="display: flex; gap: 8px; align-items: center"><span style="display: flex; gap: 6px; align-items: center; padding: 6px 12px; border-radius: 999px; border: 1px solid #E3E7F0; font-weight: 800; font-size: 14px"><span aria-hidden="true" style="display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #FFC93C; border: 2px solid #B07800; box-sizing: border-box; vertical-align: -1px; margin-right: 4px"></span>{{ coins }}</span><a href="Upgrade.dc.html?product=coins" style="padding: 6px 12px; border-radius: 999px; border: 0; background: #FFF4D1; color: #6B4A00; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; text-decoration: none">Buy coins</a></div><button type="button" onClick="{{ closeGift }}" aria-label="Close" style="width: 36px; height: 36px; border-radius: 50%; border: 0; background: #F0F2F7; cursor: pointer">✕</button></div>
 
-<sc-if value="{{ giftPicking }}" hint-placeholder-val="{{ true }}">
-<div><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">Send a gift to {{ giftTo }}</h2><p style="margin: 2px 0 0; font-size: 13px; color: #4A5270">Say thanks for a lesson that helped. Educators earn from paid gifts.</p></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px">
-<sc-for list="{{ gifts }}" as="g" hint-placeholder-count="12"><button type="button" onClick="{{ g.pick }}" aria-pressed="{{ g.on }}" aria-label="{{ g.aria }}" style="{{ g.style }}"><span style="font-size: 34px; line-height: 1">{{ g.icon }}</span><span style="font-size: 12px; font-weight: 700">{{ g.name }}</span><span style="{{ g.costStyle }}"><sc-if value="{{ g.paid }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #FFC93C; border: 2px solid #B07800; box-sizing: border-box; vertical-align: -1px; margin-right: 4px"></span></sc-if>{{ g.cost }}</span></button></sc-for>
-</div>
-<span style="font-size: 12px; color: #4A5270">Free gifts: up to 3 a day. {{ giftTo }} keeps 70% of what paid gifts are worth.</span>
-<label style="display: flex; gap: 8px; align-items: center; font-size: 14px; cursor: pointer"><input type="checkbox" checked="{{ anon }}" onChange="{{ toggleAnon }}" style="width: 18px; height: 18px; accent-color: #3B3FD8">Give anonymously</label>
-<div style="display: flex; flex-direction: column; gap: 4px"><textarea rows="2" maxlength="100" value="{{ giftMsg }}" onChange="{{ onGiftMsg }}" placeholder="Add a message (optional)" aria-label="Message" style="border-radius: 14px; border: 0; background: #F5F7FB; padding: 12px 14px; font: inherit; font-size: 14px; resize: none"></textarea><div style="display: flex; justify-content: space-between; font-size: 12px; color: #5A6280"><span>Your message shows with the gift.</span><span>{{ giftMsgCount }}/100</span></div></div>
-<sc-if value="{{ giftShort }}" hint-placeholder-val="{{ false }}"><div style="background: #FFF4D1; border-radius: 12px; padding: 10px 12px; font-size: 13px">You need {{ giftNeed }} more coins for this gift. <a href="Upgrade.dc.html?product=coins" style="border: 0; background: transparent; padding: 0; font: inherit; font-weight: 800; color: #3B3FD8; cursor: pointer; text-decoration: none">Buy coins</a></div></sc-if>
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid #EEF0F5; padding-top: 12px"><span style="font-size: 12px; color: #5A6280">By sending you agree to the <a href="#">Gift terms</a>.</span><button type="button" onClick="{{ sendGift }}" disabled="{{ giftCantSend }}" style="{{ giftBtnStyle }}">{{ giftBtn }}</button></div>
-</sc-if>
-
-<sc-if value="{{ giftSent }}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 12px 0 6px"><span style="font-size: 56px">{{ sentIcon }}</span><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">{{ sentTitle }}</h2><span style="font-size: 14px; color: #4A5270">{{ sentNote }}</span><button type="button" onClick="{{ closeGift }}" style="margin-top: 8px; padding: 12px 20px; border-radius: 12px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer">Done</button></div>
-</sc-if>
-</div>
-</div>
-</sc-if>
-
-<!-- ===== Checkout (shared) ===== -->
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
@@ -99,32 +72,7 @@ const tab = this.state.tab, l = this.state.liked;
 const tabs = ['Assessments', 'Up next'].map(label => ({ label, sel: label === tab ? 'true' : 'false', pick: () => this.setState({ tab: label }),
 style: 'flex: 1; padding: 12px; border: 0; background: transparent; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; ' + (label === tab ? 'color: #3B3FD8; box-shadow: inset 0 -3px 0 #3B3FD8;' : 'color: #4A5270;') }));
 const _x = 0;
-const GIFT_TO = 'Sir Migs Math';
-const GIFTS = [['👏', 'Clap', 0], ['💡', 'Helpful', 0], ['🙏', 'Salamat', 0], ['❤️', 'Love this', 0], ['✏️', 'Pencil', 10], ['☕', 'Kape', 15], ['🍞', 'Pandesal', 15], ['📒', 'Notebook', 20], ['🧃', 'Merienda', 25], ['📚', 'Reviewer', 30], ['⭐', 'Gold star', 50], ['🎓', 'Topnotcher', 100], ['🏆', 'Passer', 150], ['💎', 'Diamond', 300]];
-const gst = this.state;
-const { coins } = learnerPackages.balance();
-const gIdx = gst.giftIdx === undefined ? 5 : gst.giftIdx;
-const gSel = GIFTS[gIdx];
-const gView = gst.giftView || 'pick';
-const short = gSel[2] > coins;
-const msg = gst.giftMsg || '';
-const giftVals = {
-  giftOpen: !!gst.gift, openGift: () => this.setState({ gift: true, giftView: 'pick', giftMsg: '' }), closeGift: () => this.setState({ gift: false, giftView: 'pick' }),
-  giftTo: GIFT_TO, coins,
-  giftPicking: gView === 'pick', giftSent: gView === 'sent',
-  gifts: GIFTS.map(([icon, name, cost], i) => ({ icon, name, cost: cost ? String(cost) : 'Free', paid: !!cost, aria: name + (cost ? ', ' + cost + ' coins' : ', free'), on: gIdx === i ? 'true' : 'false', pick: () => this.setState({ giftIdx: i }),
-    costStyle: 'font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; ' + (cost ? 'color: #6B4A00; background: #FFF4D1;' : 'color: #0B5446; background: #DDF5EF;'),
-    style: 'display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 12px 6px; border-radius: 16px; font: inherit; color: #10162F; cursor: pointer; ' + (gIdx === i ? 'background: #ECEDFF; border: 2px solid #3B3FD8;' : 'background: #FFFFFF; border: 1.5px solid #EEF0F5;') })),
-  anon: !!gst.anon, toggleAnon: () => this.setState({ anon: !gst.anon }),
-  giftMsg: msg, onGiftMsg: e => this.setState({ giftMsg: e.target.value.slice(0, 100) }), giftMsgCount: msg.length,
-  giftShort: short, giftNeed: gSel[2] - coins, giftCantSend: short,
-  giftBtn: short ? 'Not enough coins' : 'Send ' + gSel[1] + (gSel[2] ? ' · ' + gSel[2] + ' coins' : ' · free'),
-  giftBtnStyle: 'padding: 12px 18px; border-radius: 999px; border: 0; font: inherit; font-weight: 800; ' + (short ? 'background: #E3E7F0; color: #5A6280;' : 'background: #10162F; color: #FFFFFF; cursor: pointer;'),
-  sendGift: () => { if (!learnerPackages.spendCoins(gSel[2])) return; this.setState({ giftView: 'sent', sentGift: gIdx }); },
-  sentIcon: GIFTS[gst.sentGift || 0][0], sentTitle: GIFTS[gst.sentGift || 0][1] + ' sent to ' + GIFT_TO + '!',
-  sentNote: (gst.anon ? 'Sent anonymously. ' : 'They will see it came from you. ') + (GIFTS[gst.sentGift || 0][2] ? 'You have ' + coins + ' coins left.' : 'Free gifts left today: 2.'),
-};
-return { ...giftVals,
+return {
 tabs, doneCount: 2, asmtCount: 5, tabNotes: tab === 'Assessments', tabNext: tab === 'Up next',
 likes: 842 + (l ? 1 : 0), likePressed: l ? 'true' : 'false', like: () => this.setState({ liked: !l }),
 likeStyle: 'display: flex; gap: 8px; align-items: center; padding: 11px 16px; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer; ' + (l ? 'background: #3B3FD8; color: #FFFFFF; border: 1.5px solid #3B3FD8;' : 'background: #FFFFFF; color: #10162F; border: 1.5px solid #C4CAD9;'),

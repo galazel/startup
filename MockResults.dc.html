@@ -135,7 +135,7 @@ headline: ff ? 'Attempt forfeited' : 'Passed · Developing', subline: ff ? 'The 
 metrics: [{ label: 'Accuracy', v: ff ? '—' : '68%' }, { label: 'Time', v: ff ? '31:08' : '54:12' }, { label: 'Speed', v: ff ? '—' : '81 s / item' }, { label: 'Rank', v: ff ? '—' : 'Top 35%' }],
 sections, filters, review, noneHere: review.length === 0,
 wrongCount: Q.filter(q => q.ok === false).length,
-xp: ff ? '+0 XP' : '+100 XP · 25 coins', xpBg: ff ? '#F0F2F7' : '#FFF4D1', xpNote: ff ? 'A forfeited attempt earns nothing.' : 'You had already earned the XP for attempts 1–2.',
+xp: ff ? '+0 XP' : '+100 XP', xpBg: ff ? '#F0F2F7' : '#FFF4D1', xpNote: ff ? 'A forfeited attempt earns nothing.' : 'You had already earned the XP for attempts 1–2.',
 focusLine: ff ? 'No focus issues recorded before the third exit.' : 'Stayed in the exam the whole time · no copy or paste attempts.'
 };
 }

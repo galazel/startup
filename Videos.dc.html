@@ -49,7 +49,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px">
 <sc-for list="{{ myStats }}" as="k" hint-placeholder-count="4"><div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 16px; padding: 14px 16px"><div style="font-size: 12px; color: #4A5270; font-weight: 700">{{ k.l }}</div><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 800">{{ k.v }}</div></div></sc-for>
 </div>
-<div style="background: #FFF8E1; border-radius: 14px; padding: 12px 14px; font-size: 13px; line-height: 1.5">Share what helped you: a topic you finally understood, a solving trick, your test-day routine. Public videos from learners are checked against the community guidelines before they show in Browse. Learner videos earn coins from gifts, not money.</div>
+<div style="background: #FFF8E1; border-radius: 14px; padding: 12px 14px; font-size: 13px; line-height: 1.5">Share what helped you: a topic you finally understood, a solving trick, your test-day routine. Public videos from learners are checked against the community guidelines before they show in Browse.</div>
 <div style="display: flex; flex-direction: column; gap: 10px">
 <sc-for list="{{ mine }}" as="m" hint-placeholder-count="3"><div style="display: flex; gap: 14px; align-items: center; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 16px; padding: 12px">
 <div style="flex: none; width: 150px; aspect-ratio: 16 / 9; border-radius: 12px; background: {{ m.bg }}; display: flex; align-items: center; justify-content: center; position: relative"><b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; text-align: center; padding: 0 8px">{{ m.short }}</b><span style="position: absolute; right: 6px; bottom: 6px; background: #10162F; color: #FFFFFF; font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 5px">{{ m.len }}</span></div>
@@ -123,9 +123,9 @@ const all = [
 const st = this.state;
 const BG = { Math: '#FFF4D1', Science: '#DDF5EF', English: '#ECEDFF', Reading: '#ECEDFF', 'Test tips': '#FFEDDF' };
 const mine0 = [
-  { t: 'The circle trick that saved my UPCAT math', short: 'Circle trick', topic: 'Math', vis: 'Public', date: 'Nov 24', len: '4:05', status: 'Live', views: 312, gifts: 9, extras: '2 assessments · 1 file' },
-  { t: 'My 30-minute reading warm-up', short: 'Reading warm-up', topic: 'Reading', vis: 'Public', date: 'Dec 2', len: '6:40', status: 'In review', views: 0, gifts: 0, extras: '1 assessment · 2 files' },
-  { t: 'Notes for myself: moles', short: 'Moles notes', topic: 'Science', vis: 'Only me', date: 'Nov 15', len: '3:12', status: 'Live', views: 4, gifts: 0, extras: '1 assessment' }
+  { t: 'The circle trick that saved my UPCAT math', short: 'Circle trick', topic: 'Math', vis: 'Public', date: 'Nov 24', len: '4:05', status: 'Live', views: 312, extras: '2 assessments · 1 file' },
+  { t: 'My 30-minute reading warm-up', short: 'Reading warm-up', topic: 'Reading', vis: 'Public', date: 'Dec 2', len: '6:40', status: 'In review', views: 0, extras: '1 assessment · 2 files' },
+  { t: 'Notes for myself: moles', short: 'Moles notes', topic: 'Science', vis: 'Only me', date: 'Nov 15', len: '3:12', status: 'Live', views: 4, extras: '1 assessment' }
 ];
 const list = st.mine || mine0;
 const pill = s => 'flex: none; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; ' + (s === 'Live' ? 'background: #DDF5EF; color: #0F6B5A;' : s === 'In review' ? 'background: #FFF4D1; color: #6B4A00;' : 'background: #F0F2F7; color: #4A5270;');
@@ -141,14 +141,14 @@ const canPub = st.file && st.title.trim() && st.agree && nAtt > 0;
 const finish = (draft) => { if (!st.title.trim() || (!draft && (!st.file || !st.agree || !nAtt))) return this.setState({ tried: true });
   const status = draft ? 'Draft' : st.vis === 'Public' ? 'In review' : 'Live';
   const t = st.title.trim();
-  this.setState({ mine: [{ t, short: t.split(' ').slice(0, 2).join(' '), topic: st.topic, vis: st.vis, date: 'Dec 3', len: '4:05', status, views: 0, gifts: 0, extras: nAtt + (nAtt === 1 ? ' assessment' : ' assessments') + (files.length ? ' · ' + files.length + (files.length === 1 ? ' file' : ' files') : '') }, ...list], up: false, file: false, title: '', agree: false, tried: false, att: {}, files: [], view: 'mine',
+  this.setState({ mine: [{ t, short: t.split(' ').slice(0, 2).join(' '), topic: st.topic, vis: st.vis, date: 'Dec 3', len: '4:05', status, views: 0, extras: nAtt + (nAtt === 1 ? ' assessment' : ' assessments') + (files.length ? ' · ' + files.length + (files.length === 1 ? ' file' : ' files') : '') }, ...list], up: false, file: false, title: '', agree: false, tried: false, att: {}, files: [], view: 'mine',
     toast: draft ? 'Saved as a draft.' : status === 'In review' ? 'Uploaded. It shows in Browse once the quick check passes (usually within a day).' : 'Uploaded. ' + (st.vis === 'Unlisted' ? 'Anyone with the link can watch it.' : 'Only you can see it.') }); };
 const tabSt = on => 'padding: 12px 14px; border: 0; background: transparent; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; ' + (on ? 'color: #3B3FD8; box-shadow: inset 0 -3px 0 #3B3FD8;' : 'color: #4A5270;');
 return { cats, vids: all.filter(v => cur === 'All' || v.cat === cur),
   views: [['browse', 'Browse'], ['mine', 'My videos (' + list.length + ')']].map(([id, label]) => ({ label, sel: st.view === id ? 'true' : 'false', pick: () => this.setState({ view: id, toast: '' }), style: tabSt(st.view === id) })),
   isBrowse: st.view !== 'mine', isMine: st.view === 'mine', toast: st.toast,
-  myStats: [['Videos', list.length], ['Views', list.reduce((n, m) => n + m.views, 0).toLocaleString('en-US')], ['Gifts received', list.reduce((n, m) => n + m.gifts, 0)], ['In review', list.filter(m => m.status === 'In review').length]].map(([l, v]) => ({ l, v })),
-  mine: list.map((m, i) => ({ ...m, bg: BG[m.topic] || '#ECEDFF', pill: pill(m.status), stats: m.status === 'Live' ? m.views + ' views · ' + m.gifts + ' gifts' : m.status === 'Draft' ? 'Not shared yet' : 'Waiting for the community check',
+  myStats: [['Videos', list.length], ['Views', list.reduce((n, m) => n + m.views, 0).toLocaleString('en-US')], ['In review', list.filter(m => m.status === 'In review').length]].map(([l, v]) => ({ l, v })),
+  mine: list.map((m, i) => ({ ...m, bg: BG[m.topic] || '#ECEDFF', pill: pill(m.status), stats: m.status === 'Live' ? m.views + ' views' : m.status === 'Draft' ? 'Not shared yet' : 'Waiting for the community check',
     remove: () => this.setState({ mine: list.filter((_, j) => j !== i), toast: 'Video deleted.' }) })),
   mineEmpty: !list.length,
   up: st.up, openUpload: () => this.setState({ up: true, toast: '' }), closeUpload: () => this.setState({ up: false }),

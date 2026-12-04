@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Rebyu — Sign in or create account</title>
-<script src="./support.js"></script>
+<script src="./support.js?v=5"></script>
 </head>
 <body>
 <x-dc>
@@ -65,7 +65,7 @@ const dest = { learner: 'Onboarding.dc.html', educator: 'EducatorPortal.dc.html'
 const isSignup = mode === 'signup';
 const tier = learnerPackages.requestedTier();
 const product = learnerPackages.requestedProduct();
-const hasPurchase = tier || product !== 'bundle';
+const hasPurchase = tier || product !== 'credits';
 const learnerDestination = hasPurchase ? learnerPackages.packagesHref(tier, product) : 'Dashboard.dc.html';
 return { modes, roles, isSignup, isSignin: !isSignup, isInstructor: isSignup && role === 'instructor',
 heading: isSignup ? 'Create your account' : 'Welcome back',

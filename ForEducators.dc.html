@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebyu — For Educators</title>
 <script src="./support.js"></script>
 </head>
@@ -13,74 +14,74 @@
 body{margin:0;background:#F5F7FB}
 a{color:#3B3FD8}a:hover{color:#272AA8}
 </style>
+<link rel="stylesheet" href="./audience-landing.css">
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #10162F; background: #F5F7FB; width: 100%">
 <dc-import name="SiteHeader" active="educators" hint-size="100%,80px"></dc-import>
 
-<section style="background: #10162F; color: #FFFFFF">
-<div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
-<div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 20px">
-<span style="align-self: flex-start; padding: 8px 14px; border-radius: 999px; background: #FFC93C; color: #10162F; font-weight: 700; font-size: 13px; letter-spacing: 0.08em">FOR EDUCATORS &amp; REVIEW CENTERS</span>
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 68px; line-height: 1.02">Teach More.<br>Reach More.</h1>
-<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #C9CEE0">Create review programs, manage enrollments, work with instructors and organize your educational business in one place.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="EducatorPortal.dc.html" style="padding: 16px 26px; border-radius: 14px; background: #FFC93C; color: #10162F; font-weight: 700; text-decoration: none">Become an Educator</a><a href="#features" style="padding: 16px 26px; border-radius: 14px; border: 1.5px solid #FFFFFF; color: #FFFFFF; font-weight: 700; text-decoration: none">Explore Features</a></div>
+<section class="audience-hero educator-hero" aria-labelledby="educator-hero-title">
+<div class="audience-hero-inner">
+<div class="audience-hero-copy">
+<span class="audience-eyebrow">For educators and review centers</span>
+<h1 id="educator-hero-title">Run your review programs online</h1>
+<p>Build a course, organize enrollments, and assign instructors from one educator portal.</p>
+<div class="audience-actions"><a class="audience-primary" href="EducatorPortal.dc.html">Explore educator portal <span aria-hidden="true">→</span></a><a class="audience-secondary" href="#features">See educator tools</a></div>
 </div>
-<div style="flex: 1 1 420px; background: #FFFFFF; color: #10162F; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
-<div style="background: #ECEDFF; border-radius: 16px; padding: 14px"><div style="font-size: 12px; font-weight: 600; color: #4A5270">Students</div><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800">2,418</div></div>
-<div style="background: #FFF4D1; border-radius: 16px; padding: 14px"><div style="font-size: 12px; font-weight: 600; color: #4A5270">Programs</div><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800">6</div></div>
-<div style="background: #DDF5EF; border-radius: 16px; padding: 14px"><div style="font-size: 12px; font-weight: 600; color: #4A5270">AI credits</div><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800">1,250</div></div>
-</div>
-<div style="border: 1px solid #E3E7F0; border-radius: 16px; padding: 14px; display: flex; justify-content: space-between"><span style="font-weight: 600">LET Full Review 2027</span><span style="font-size: 13px; font-weight: 700; color: #3B3FD8">812 enrolled</span></div>
-<div style="border: 1px solid #E3E7F0; border-radius: 16px; padding: 14px; display: flex; justify-content: space-between"><span style="font-weight: 600">Criminologist Licensure (CLE) Review</span><span style="font-size: 13px; font-weight: 700; color: #3B3FD8">655 enrolled</span></div>
+<div class="audience-sample program-sample">
+<span class="audience-eyebrow">Example program</span>
+<h2>Board Exam Review</h2>
+<ul>
+<li>Curriculum <span>Modules, lessons, and practice tests</span></li>
+<li>Enrollment <span>Sections and learner progress</span></li>
+<li>Teaching team <span>Instructors assigned by course</span></li>
+</ul>
 </div>
 </div>
 </section>
 
 <section style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 28px">
-<div style="max-width: 760px; display: flex; flex-direction: column; gap: 12px"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px">A Home for Your Review Programs.</h2><p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A5270">For review centers and independent educators who want to offer structured exam preparation and manage students, teaching content and payments.</p></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px">
-<sc-for list="{{ benefits }}" as="b" hint-placeholder-count="6"><div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 22px; display: flex; gap: 14px; align-items: flex-start"><span style="width: 40px; height: 40px; flex: 0 0 40px; border-radius: 12px; background: #ECEDFF; color: #3B3FD8; display: flex; align-items: center; justify-content: center; font-weight: 800">{{ b.n }}</span><div><div style="font-weight: 700; font-size: 17px">{{ b.t }}</div><div style="font-size: 14px; color: #4A5270; margin-top: 4px">{{ b.d }}</div></div></div></sc-for>
+<div style="max-width: 760px; display: flex; flex-direction: column; gap: 12px"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(30px, 4.7vw, 44px)">Set up your review program</h2><p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A5270">Give learners a place to find your programs and see how to enroll. Decide how you want to run each course before publishing.</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px">
+<sc-for list="{{ benefits }}" as="b" hint-placeholder-count="3"><div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 22px; display: flex; gap: 14px; align-items: flex-start"><div><div style="font-weight: 700; font-size: 17px">{{ b.t }}</div><div style="font-size: 14px; color: #4A5270; margin-top: 4px">{{ b.d }}</div></div></div></sc-for>
 </div>
 </section>
 
 <section id="features" style="background: #FFFFFF; border-top: 1px solid #E3E7F0; border-bottom: 1px solid #E3E7F0">
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 24px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px">Educator Features</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px">
-<sc-for list="{{ features }}" as="f" hint-placeholder-count="10"><div style="border: 1px solid #E3E7F0; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><div style="display: flex; justify-content: space-between; gap: 8px; align-items: center"><span style="font-weight: 700">{{ f.t }}</span><sc-if value="{{ f.soon }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #FFF4D1; color: #6B4A00; white-space: nowrap">Planned</span></sc-if></div><span style="font-size: 14px; color: #4A5270; line-height: 1.5">{{ f.d }}</span></div></sc-for>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(30px, 4.7vw, 44px)">Manage your center</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 14px">
+<sc-for list="{{ features }}" as="f" hint-placeholder-count="6"><div style="border: 1px solid #E3E7F0; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><div style="display: flex; justify-content: space-between; gap: 8px; align-items: center"><span style="font-weight: 700">{{ f.t }}</span><sc-if value="{{ f.soon }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #FFF4D1; color: #6B4A00; white-space: nowrap">Planned</span></sc-if></div><span style="font-size: 14px; color: #4A5270; line-height: 1.5">{{ f.d }}</span></div></sc-for>
 </div>
 </div>
 </section>
 
-<section style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px">
-<sc-for list="{{ tools }}" as="t" hint-placeholder-count="4">
-<div style="background: {{ t.bg }}; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
-<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800">{{ t.title }}</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4A5270">{{ t.text }}</p>
-<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px"><sc-for list="{{ t.chips }}" as="c" hint-placeholder-count="4"><span style="background: #FFFFFF; padding: 8px 12px; border-radius: 999px; font-size: 13px; font-weight: 600">{{ c }}</span></sc-for></div>
-<a href="{{ t.href }}" style="align-self: flex-start; margin-top: 6px; font-weight: 700">See the screen →</a>
-</div>
+<section class="audience-spotlight educator-spotlight" aria-labelledby="educator-examples-title">
+<h2 id="educator-examples-title">See how the portal works</h2>
+<sc-for list="{{ tools }}" as="tool">
+<article class="audience-project" style="background: {{ tool.background }}">
+<div><h3>{{ tool.title }}</h3><p>{{ tool.description }}</p><a href="{{ tool.href }}">{{ tool.label }} →</a></div>
+<ul><sc-for list="{{ tool.items }}" as="item"><li>{{ item }}</li></sc-for></ul>
+</article>
 </sc-for>
 </section>
 
 <section style="max-width: 1240px; margin: 0 auto; padding: 0 24px 72px; display: flex; flex-direction: column; gap: 24px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px">How to Get Started</h2>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(30px, 4.7vw, 44px)">Launch your first program</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px">
-<sc-for list="{{ steps }}" as="s" hint-placeholder-count="7"><div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 10px"><span style="width: 36px; height: 36px; border-radius: 10px; background: #FFC93C; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800">{{ s.n }}</span><span style="font-weight: 600; font-size: 14px; line-height: 1.45">{{ s.t }}</span></div></sc-for>
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="5"><div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 10px"><span style="width: 36px; height: 36px; border-radius: 10px; background: #FFC93C; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800">{{ s.n }}</span><span style="font-weight: 600; font-size: 14px; line-height: 1.45">{{ s.t }}</span></div></sc-for>
 </div>
 </section>
 
 <section style="max-width: 900px; margin: 0 auto; padding: 0 24px 72px; display: flex; flex-direction: column; gap: 12px">
-<h2 style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px">Educator FAQ</h2>
+<h2 style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(30px, 4.7vw, 44px)">Educator FAQ</h2>
 <sc-for list="{{ faq }}" as="q" hint-placeholder-count="6"><details style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 18px; padding: 18px 22px"><summary style="font-weight: 700; font-size: 17px; cursor: pointer">{{ q.q }}</summary><p style="margin: 10px 0 0; color: #4A5270; line-height: 1.6">{{ q.a }}</p></details></sc-for>
 </section>
 
 <section style="max-width: 1240px; margin: 0 auto; padding: 0 24px 72px">
 <div style="background: #FFC93C; border-radius: 36px; padding: 56px 40px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 52px">Bring Your Expertise to More Learners.</h2>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(32px, 5vw, 52px)">Get your program ready for learners.</h2>
 <p style="margin: 0; font-size: 18px; color: #3D3420">Create your educator profile and build organized review programs.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center"><a href="EducatorPortal.dc.html" style="padding: 16px 26px; border-radius: 14px; background: #10162F; color: #FFFFFF; font-weight: 700; text-decoration: none">Become an Educator</a><a href="ForInstructors.dc.html" style="padding: 16px 26px; border-radius: 14px; border: 1.5px solid #10162F; color: #10162F; font-weight: 700; text-decoration: none">Explore Instructor Tools</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center"><a href="EducatorPortal.dc.html" style="padding: 16px 26px; border-radius: 14px; background: #10162F; color: #FFFFFF; font-weight: 700; text-decoration: none">Open educator portal</a><a href="ForInstructors.dc.html" style="padding: 16px 26px; border-radius: 14px; border: 1.5px solid #10162F; color: #10162F; font-weight: 700; text-decoration: none">Explore Instructor Tools</a></div>
 </div>
 </section>
 <dc-import name="SiteFooter" hint-size="100%,320px"></dc-import>
@@ -88,27 +89,39 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3300}}'>
 class Component extends DCLogic {
+componentDidMount() {
+  if (location.hash === '#features') document.getElementById('features')?.scrollIntoView();
+}
 renderVals() {
-const B = [['Reach Learners', 'A public center page and channel so students can find your programs.'], ['Organize Courses', 'Modules, lessons, assessments and a question bank in one place.'], ['Manage Enrollments', 'See students, sections and their progress.'], ['Save Preparation Time', 'AI tools build lessons, import past papers and draft exams.'], ['Work as a Team', 'A super admin, co-admins with chosen areas, and instructors per course.'], ['Track Your Business', 'Sales, wallet, payouts and AI credit use.']];
-const F = [['Dashboard', 'Students, active programs, instructor activity and recent enrollments.'], ['Course Management', 'Descriptions, pricing, schedules, modules, lessons and a completion badge.'], ['Instructors per Course', 'Invite instructors by name and email; they teach, grade and build assessments for that course only.'], ['Admins & Access', 'One super admin plus co-admins limited to the areas you choose, like content or finance.'], ['Question Bank & Import', 'Write questions, or import past papers from a PDF and check them before use.'], ['AI Tools', 'Build a whole course, add lessons, generate exams and summaries. Every tool shows its credit cost first.'], ['AI Credit Packs', 'Buy credits with GCash, Maya, QR Ph, card or your wallet earnings. Credits never expire.'], ['Channel & Videos', 'Upload lessons and promos to your public channel.'], ['Student Management', 'Enrollment, payment status, sections and progress.'], ['Wallet & Earnings', 'Gross sales, fees, pending and available balances.', 1], ['Payouts & Verification', 'Identity and payout checks, then withdrawals, subject to provider rules.', 1]];
+const programs = [
+  ['Publish a program', 'Set the course schedule, price, and enrollment details.'],
+  ['Make it easy to find', 'Show your programs and sample lessons on your public page and video channel.'],
+  ['Bring in the right instructors', 'Invite teaching staff to the courses and sections they’ll support.']
+];
+const features = [
+  ['Educator dashboard', 'See active programs and recent enrollments across your center.'],
+  ['Learner management', 'Track enrollment status, sections, and course progress.'],
+  ['Team permissions', 'Give co-admins access to the areas they manage.'],
+  ['Question bank', 'Organize questions and review material imported from your papers before publishing.'],
+  ['AI authoring', 'Draft lessons or assessments, then review and edit them before sharing.'],
+  ['Wallet & payouts', 'Review sales, fees, and pending or available balances.', true]
+];
 return {
-benefits: B.map(([t, d], i) => ({ t, d, n: i + 1 })),
-features: F.map(([t, d, s]) => ({ t, d, soon: !!s })),
+benefits: programs.map(([t, d]) => ({ t, d })),
+features: features.map(([t, d, soon]) => ({ t, d, soon: !!soon })),
 tools: [
-{ title: 'Build and Publish Review Programs.', text: 'Create a course, add modules and lessons, attach materials, set a schedule and publish when ready.', chips: ['Course', 'Module', 'Lesson', 'Assessments'], href: 'CourseEditor.dc.html', bg: '#ECEDFF' },
-{ title: 'Keep Track of Your Learners.', text: 'See who enrolled, which course they joined, payment status and how far they have progressed.', chips: ['Name', 'Program', 'Enrolled', 'Payment', 'Progress'], href: 'Students.dc.html', bg: '#FFF4D1' },
-{ title: 'Prepare Learning Materials Faster.', text: 'Use AI to draft reviewers, quizzes, outlines and practice exams. Review and edit before sharing.', chips: ['File upload', 'Generation type', 'Credit cost', 'Edit & publish'], href: 'CourseEditor.dc.html', bg: '#DDF5EF' },
-{ title: 'Manage Revenue and AI Usage Clearly.', text: 'Earnings, payouts and AI credits in one view. Xendit is a proposed provider; methods and fees must be verified before launch.', chips: ['Gross sales', 'Enrollment fees', 'Withdrawals', 'Credit packages'], href: 'Wallet.dc.html', bg: '#FFEDDF' }
+  { title: 'Prepare a course for enrollment', description: 'Start with a draft, add the first module and assessment, then review the program details before publishing.', href: 'CourseEditor.dc.html', label: 'Preview course editor', background: '#F1EBFF', items: ['Course outline', 'Lesson materials', 'Enrollment details'] },
+  { title: 'Check how a batch is doing', description: 'Find the learners in a section and use their progress to decide which topics need more review.', href: 'Students.dc.html', label: 'Preview student management', background: '#FFF2D3', items: ['Enrolled learners', 'Payment status', 'Program progress'] },
+  { title: 'See what a program earned', description: 'Use the wallet preview to see how sales, fees, and payout status are displayed.', href: 'Wallet.dc.html', label: 'Preview wallet', background: '#F6E9ED', items: ['Gross sales', 'Fees', 'Available balance'] }
 ],
-steps: ['Create an educator account.', 'Complete profile and verification.', 'Create a review program.', 'Add lessons and assessments.', 'Publish your course.', 'Invite co-admins and course instructors.', 'Monitor results, earnings and payouts.'].map((t, i) => ({ t, n: i + 1 })),
+steps: ['Set up your educator profile.', 'Complete the verification steps in the portal.', 'Create a course and add the first module.', 'Set enrollment details and publish.', 'Invite instructors and monitor the first batch.'].map((t, i) => ({ t, n: i + 1 })),
 faq: [
-{ q: 'Can independent educators join?', a: '[ELIGIBILITY AND VERIFICATION RULES]' },
-{ q: 'Can I set my course price?', a: '[SUPPORTED PRICING CONTROLS]' },
-{ q: 'Can I add instructors?', a: 'Yes. Invite them on each course with their name and email. They can view the curriculum, build assessments and grade, but cannot edit lessons.' },
-{ q: 'Can someone else help run the center?', a: 'Yes. The super admin invites co-admins and picks which areas each one can open. Withdrawing funds stays with the super admin. Each co-admin is a ₱149 monthly seat and each instructor ₱249; see Pricing.' },
-{ q: 'How are payments handled?', a: '[LINK TO PAYMENT AND FEE POLICY]' },
-{ q: 'When can I withdraw earnings?', a: '[VERIFIED PAYOUT RULES AND TIMELINES]' },
-{ q: 'What are AI credits?', a: 'The center’s balance for AI tools. Each tool shows its cost before it runs, and instructors draw from the same balance.' }
+{ q: 'Can I join as an independent educator?', a: 'Yes. Rebyu has an educator portal for independent creators and review centers. Set up your profile and follow the verification steps there.' },
+{ q: 'Who sets the course price?', a: 'Educators set prices for their own review programs in the course settings. The Pricing page describes platform fees and team seats.' },
+{ q: 'How do instructors get access?', a: 'Invite instructors to a specific course. They can view its curriculum and teach, build assessments, or grade for the classes they’re assigned.' },
+{ q: 'What can co-admins manage?', a: 'The super admin chooses the areas each co-admin can access, such as content or finance. The super admin handles withdrawals.' },
+{ q: 'Where can I see payments and payouts?', a: 'The wallet preview shows sales, fees, and balances. The portal shows the verification steps and payout status when that workflow is available.' },
+{ q: 'How do shared AI credits work?', a: 'Educators and eligible instructors use the center’s AI credit balance. Each AI tool shows its cost before you run it.' }
 ]
 };
 }

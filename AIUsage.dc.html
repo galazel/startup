@@ -4,121 +4,18 @@
 <meta charset="utf-8">
 <title>Rebyu — AI usage</title>
 <script>
-{
-  const query = new URLSearchParams(location.search);
-  if (query.get('plans') === '1') {
-    query.delete('plans');
-    query.delete('from');
-    location.replace('Upgrade.dc.html' + (query.size ? '?' + query : ''));
-  }
+const query = new URLSearchParams(location.search);
+if (query.get('plans') === '1') {
+  query.delete('plans');
+  query.delete('from');
+  location.replace('Upgrade.dc.html' + (query.size ? '?' + query : ''));
+} else {
+  location.replace('Profile.dc.html?tab=ai' + location.hash);
 }
 </script>
-<script src="./support.js"></script>
+<noscript><meta http-equiv="refresh" content="0; url=Profile.dc.html?tab=ai"></noscript>
 </head>
 <body>
-<x-dc>
-<helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
-<style>
-body{margin:0;background:#F5F7FB}
-a{color:#3B3FD8}a:hover{color:#272AA8}
-</style>
-</helmet>
-<div style="display: flex; flex-wrap: wrap; width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F">
-<div style="flex: 1 1 248px; max-width: 280px; min-width: 220px"><dc-import name="Sidebar" active="ai" hint-size="100%,1000px"></dc-import></div>
-<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
-
-<div style="display: flex; flex-direction: column; gap: 4px">
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 36px">AI usage</h1>
-<p style="margin: 0; color: #4A5270; font-size: 15px">AI features run on credits you buy once. No subscription, and credits never expire. Every AI action shows its cost before it runs.</p>
-</div>
-
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
-<section style="background: #3B3FD8; color: #FFFFFF; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
-<span style="font-size: 14px; font-weight: 600; color: #E4E5FF">Credits left</span>
-<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 56px; font-weight: 800; line-height: 1">{{ aiBalance }}</span><span style="font-size: 16px; font-weight: 600; color: #E4E5FF">of {{ totalCredits }}</span></div>
-<div style="height: 10px; border-radius: 99px; background: rgba(255,255,255,0.2)"><div style="height: 10px; width: {{ balancePercent }}%; border-radius: 99px; background: #FFC93C"></div></div>
-<span style="font-size: 13px; color: #E4E5FF">Credits never expire · about {{ tutorQuestions }} tutor questions or {{ quizzes }} quizzes left</span>
-</section>
-<section style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 700">Used this month</h2>
-<sc-for list="{{ split }}" as="s" hint-placeholder-count="5">
-<div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between; font-size: 13px"><span style="font-weight: 600">{{ s.label }}</span><span style="font-weight: 700">{{ s.n }}</span></div><div style="height: 8px; border-radius: 99px; background: #F0F2F7"><div style="height: 8px; border-radius: 99px; width: {{ s.w }}%; background: {{ s.c }}"></div></div></div>
-</sc-for>
-</section>
-<section style="background: #FFC93C; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
-<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #6B4A00">Need more credits or coins?</span>
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">Top up your balance</h2>
-<span style="font-size: 14px; font-weight: 600">Buy AI credits, Rebyu coins, or a bundle on the Upgrade page.</span>
-<a href="Upgrade.dc.html?product=credits" style="margin-top: auto; align-self: flex-start; padding: 12px 18px; border-radius: 12px; border: 0; background: #10162F; color: #FFFFFF; font: inherit; font-weight: 700; text-decoration: none">Open Upgrade</a>
-</section>
-</div>
-
-<section style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
-<div style="flex: 2 1 420px; display: flex; flex-direction: column; gap: 10px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700">How credits are counted</h2>
-<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #4A5270">AI reads text in (your files, your question) and writes text out (the answer, the quiz). Both are measured in tokens, about ¾ of a word each. Writing costs more than reading, so output tokens count 4 times.</p>
-<code style="display: block; background: #10162F; color: #FFC93C; border-radius: 14px; padding: 14px 16px; font-size: 15px; font-weight: 700">credits = ⌈ (input tokens × 1 + output tokens × 4) ÷ 1,000 ⌉</code>
-<p style="margin: 0; font-size: 13px; color: #4A5270">Example: a quiz from a file reads about 6,000 tokens and writes about 1,000 → (6,000 + 4,000) ÷ 1,000 = <b style="color: #10162F">10 credits</b>. Always rounded up to a whole credit.</p>
-</div>
-<div style="flex: 1 1 260px; background: #F5F7FB; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
-<b style="font-size: 14px">Try it</b>
-<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700">Input tokens<input type="number" value="{{ inTok }}" onChange="{{ onIn }}" min="0" step="500" style="height: 40px; border-radius: 10px; border: 1.5px solid #C4CAD9; padding: 0 10px; font: inherit"></label>
-<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700">Output tokens<input type="number" value="{{ outTok }}" onChange="{{ onOut }}" min="0" step="100" style="height: 40px; border-radius: 10px; border: 1.5px solid #C4CAD9; padding: 0 10px; font: inherit"></label>
-<div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid #E3E7F0; padding-top: 10px"><span style="font-size: 13px; color: #4A5270">{{ calcWork }}</span><b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; color: #3B3FD8">{{ calcCredits }}</b></div>
-</div>
-</section>
-
-<section style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 12px; overflow-x: auto">
-<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700">Usage history</h2><button type="button" style="height: 40px; padding: 0 14px; border-radius: 12px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Export</button></div>
-<table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 640px">
-<thead><tr style="text-align: left; color: #4A5270; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em"><th style="padding: 8px">Date</th><th style="padding: 8px">Action</th><th style="padding: 8px">Source</th><th style="padding: 8px">Saved to</th><th style="padding: 8px; text-align: right">Credits</th></tr></thead>
-<tbody><sc-for list="{{ log }}" as="u" hint-placeholder-count="6"><tr style="border-top: 1px solid #EEF0F5"><td style="padding: 13px 8px; color: #4A5270">{{ u.d }}</td><td style="padding: 13px 8px; font-weight: 600">{{ u.a }}</td><td style="padding: 13px 8px">{{ u.s }}</td><td style="padding: 13px 8px"><a href="Library.dc.html" style="font-weight: 600">{{ u.lib }}</a></td><td style="padding: 13px 8px; text-align: right; font-weight: 700; color: #B4480C">−{{ u.n }}</td></tr></sc-for></tbody>
-</table>
-</section>
-</main>
-
-
-</div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
-class Component extends DCLogic {
-constructor(props) {
-  super(props);
-  this.state = { inTok: 6000, outTok: 1000 };
-}
-renderVals() {
-const st = this.state;
-const fmt = n => n.toLocaleString('en-US');
-const { credits, totalCredits } = learnerPackages.balance();
-const inT = Math.max(0, Number(st.inTok) || 0), outT = Math.max(0, Number(st.outTok) || 0);
-const planVals = {
-  aiBalance: fmt(credits), totalCredits: fmt(totalCredits), balancePercent: credits / totalCredits * 100,
-  tutorQuestions: fmt(Math.floor(credits / 2)), quizzes: fmt(Math.floor(credits / 10)),
-  inTok: st.inTok, outTok: st.outTok, onIn: e => this.setState({ inTok: e.target.value }), onOut: e => this.setState({ outTok: e.target.value }),
-  calcWork: '(' + fmt(inT) + ' + ' + fmt(outT) + ' × 4) ÷ 1,000', calcCredits: Math.ceil((inT + outT * 4) / 1000) + ' credits'
-};
-const split = [['AI Tutor questions', 28, '#3B3FD8'], ['Quizzes from files', 10, '#FFC93C'], ['Flashcard decks', 8, '#0F6B5A'], ['Mind maps & summaries', 6, '#B4480C'], ['Study games', 2, '#8990A8']]
-.map(([label, n, c]) => ({ label, n: n + ' credits', w: Math.round(n / 28 * 100), c }));
-const costs = [
-{ a: 'Ask the AI Tutor', n: '2', note: 'per question, with sources from your file', tok: '≈1,200 in · 200 out' },
-{ a: 'Quiz from a file', n: '10', note: '10 questions with explanations', tok: '≈6,000 in · 1,000 out' },
-{ a: 'Flashcard deck', n: '8', note: 'up to 30 cards', tok: '≈4,000 in · 1,000 out' },
-{ a: 'Structured course', n: '40', note: 'ordered lessons from your files', tok: '≈20,000 in · 5,000 out' },
-{ a: 'Mock exam from files', n: '25', note: '50 items, timed', tok: '≈13,000 in · 3,000 out' },
-{ a: 'Study game', n: '6', note: 'from one topic', tok: '≈2,000 in · 1,000 out' }
-];
-const log = [
-['Dec 2', 'AI Tutor · 4 questions on Stoichiometry.pdf', 'Study Mode', 'Chat history', 8],
-['Dec 1', 'Quiz · Circles & arcs (10 items)', 'Geometry notes.pdf', 'Library · Quizzes', 10],
-['Nov 30', 'Mind map · Philippine literature', 'AI Tutor', 'Library · Mind maps', 6],
-['Nov 29', 'Flashcards · Earth science terms', 'Earth Science Reviewer.pdf', 'Library · Decks', 8],
-['Nov 28', 'AI Tutor · 6 questions on Reading 4', 'Video lesson', 'Chat history', 12],
-['Nov 27', 'Study game · Ratios match-up', 'Math Reviewer.pdf', 'Library · Games', 2]
-].map(([d, a, s, lib, n]) => ({ d, a, s, lib, n }));
-return { ...planVals, split, costs, log };
-}
-}
-</script>
+<p><a href="Profile.dc.html?tab=ai">Continue to AI usage in Profile</a></p>
 </body>
 </html>
