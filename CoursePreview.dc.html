@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Course preview</title><script src="./support.js"></script></head>
+<body><x-dc>
+<helmet><style>
+.course-preview{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(260px,1fr);gap:24px;align-items:start}
+.course-preview-main,.course-preview-card{display:grid;gap:16px;min-width:0}
+.course-preview-card{padding:clamp(16px,3vw,24px);border:1px solid #E3E7F0;border-radius:24px;background:#FFF}
+.course-preview-card h2{margin:0;font:800 22px/1.15 "Bricolage Grotesque",sans-serif}
+.course-preview-access h2{font-size:30px}
+.course-preview-access{position:sticky;top:24px}
+.course-preview-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin:0;padding:0;list-style:none}
+.course-preview-step{display:grid;align-content:start;gap:7px;padding:16px;border-radius:16px;background:#F5F7FB}
+.course-preview-step-number{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:#3B3FD8;color:#FFF;font-weight:800}
+.course-preview-muted{font-size:14px;color:#4A5270;line-height:1.45;margin:0}
+.course-preview-action{padding:14px 16px;border:0;border-radius:14px;background:#3B3FD8;color:#FFF;text-align:center;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.course-preview-action:hover{color:#FFF;background:#272AA8}
+.course-preview-secondary,.course-preview-secondary:hover{background:#FFC93C;color:#10162F}
+.course-preview-facts{display:grid;gap:10px;margin:0;padding-top:14px;border-top:1px solid #E3E7F0;font-size:14px}
+.course-preview-facts div{display:flex;justify-content:space-between;gap:10px}
+.course-preview-facts dt{color:#4A5270}
+.course-preview-facts dd{margin:0;text-align:right;font-weight:700}
+.course-preview-requirements{margin:0;padding-left:20px;display:grid;gap:8px;font-size:14px}
+@media(max-width:760px){.course-preview{grid-template-columns:minmax(0,1fr)}.course-preview-access{position:static;grid-row:1}}
+</style></helmet>
+<div class="course-preview">
+<div class="course-preview-main">
+<section class="course-preview-card" aria-label="Learning process">
+<h2>Learning process</h2>
+<ol class="course-preview-steps"><sc-for list="{{ config.steps }}" as="step"><li class="course-preview-step">
+<span class="course-preview-step-number" aria-hidden="true">{{ step.n }}</span><b>{{ step.t }}</b><p class="course-preview-muted">{{ step.d }}</p>
+</li></sc-for></ol>
+</section>
+<dc-import name="CourseOutline" units="{{ config.units }}" summary="{{ config.summary }}" namespace="{{ config.namespace }}"></dc-import>
+<sc-if value="{{ hasRequirements }}"><section class="course-preview-card" aria-label="Requirements"><h2>Requirements</h2>
+<ul class="course-preview-requirements"><sc-for list="{{ config.requirements }}" as="item"><li>{{ item }}</li></sc-for></ul>
+</section></sc-if>
+</div>
+<aside class="course-preview-card course-preview-access" aria-label="Course access">
+<h2>{{ config.accessTitle }}</h2><p class="course-preview-muted">{{ config.accessDescription }}</p>
+<sc-if value="{{ config.primaryAction }}"><button type="button" class="course-preview-action" onClick="{{ config.primaryAction }}">{{ config.primaryLabel }}</button></sc-if>
+<sc-if value="{{ config.primaryHref }}"><a href="{{ config.primaryHref }}" class="course-preview-action">{{ config.primaryLabel }}</a></sc-if>
+<sc-if value="{{ config.secondaryHref }}"><a href="{{ config.secondaryHref }}" class="course-preview-action course-preview-secondary">{{ config.secondaryLabel }}</a></sc-if>
+<dl class="course-preview-facts"><sc-for list="{{ config.facts }}" as="fact"><div><dt>{{ fact.label }}</dt><dd>{{ fact.value }}</dd></div></sc-for></dl>
+<p class="course-preview-muted" style="font-size:12px">{{ config.footer }}</p>
+</aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const config = this.props.config || {};
+    return { config, hasRequirements: !!config.requirements?.length };
+  }
+}
+</script></body></html>

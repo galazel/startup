@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Rebyu — My programs</title>
 <script src="./support.js"></script>
+<script src="./program-catalog.js"></script>
 </head>
 <body>
 <x-dc>
@@ -21,14 +22,59 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 .program-next-label{font-size:12px;font-weight:700;color:#4A5270}
 .program-next-meta{font-size:13px;color:#4A5270}
 .program-action{border:0;border-radius:12px;padding:11px 16px;background:#3B3FD8;color:#FFF;font:inherit;font-weight:700;cursor:pointer}
+.program-panel{display:grid;gap:14px;padding:clamp(16px,3vw,24px);border:1px solid #E3E7F0;border-radius:24px;background:#FFF;min-width:0}
+.program-panel h2{margin:0;font:800 22px/1.2 "Bricolage Grotesque",sans-serif}
+.programs-main:has(.program-update-dock){padding-bottom:86px!important}
+.program-update-dock{position:fixed;z-index:5;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:row-reverse;align-items:flex-end;gap:12px}
+.program-update-controls{display:flex;flex-direction:column;gap:10px}
+.program-update-trigger{position:relative;display:grid;place-items:center;width:48px;height:48px;box-sizing:border-box;padding:0;border:1px solid #D5D9ED;border-radius:50%;background:#FFF;color:#3538BC;box-shadow:0 3px 10px #10162F1A;cursor:pointer}
+.program-update-trigger:hover{background:#ECEDFF}
+.program-update-trigger[aria-expanded="true"]{background:#3B3FD8;border-color:#3B3FD8;color:#FFF}
+.program-update-trigger svg{display:block}
+.program-update-badge{position:absolute;top:-4px;right:-4px;min-width:18px;padding:2px 3px;border:2px solid #FFF;border-radius:999px;background:#B4480C;color:#FFF;font:700 11px/1 Inter,system-ui,sans-serif;text-align:center}
+.program-update-panel{box-sizing:border-box;width:min(340px,calc(100vw - 92px));max-height:min(380px,55dvh);overflow:auto;display:grid;gap:10px;padding:16px;border:1px solid #E3E7F0;border-radius:18px;background:#FFF;box-shadow:0 12px 36px #10162F26}
+.program-update-panel header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.program-update-panel h2{margin:0;font:800 17px/1.2 "Bricolage Grotesque",sans-serif}
+.program-update-close{width:36px;height:36px;border:0;border-radius:10px;background:#F5F7FB;color:#10162F;font:inherit;cursor:pointer}
+.program-update-trigger:focus-visible,.program-update-close:focus-visible{outline:2px solid #3B3FD8;outline-offset:2px}
+.program-banner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:24px;border-radius:24px;background:#10162F;color:#FFF}
+.program-banner h2{margin:4px 0;font:800 clamp(22px,3vw,30px)/1.2 "Bricolage Grotesque",sans-serif}
+.program-banner p{margin:4px 0;color:#E4E5FF}
+.program-banner .program-action{background:#FFC93C;color:#10162F}
+.program-diagnostic-locked{position:relative}
+.program-diagnostic-locked ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;filter:blur(2px)}
+.program-lock-label{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:max-content;max-width:85%;text-align:center;background:#FFF;padding:10px 16px;border:1px solid #E3E7F0;border-radius:99px;font-weight:700}
+.program-diagnostic-status{padding:14px 18px;border-radius:16px;background:#DDF5EF}
+.programs-main:has(.program-lesson-shell){padding:0!important;gap:0!important}
+.program-lesson-shell{display:grid;grid-template-columns:clamp(195px,19vw,270px) minmax(0,1fr) clamp(240px,25vw,380px);min-height:calc(100dvh - 69px);background:#F5F7FB}
+.program-lesson-shell[data-tutor="false"]{grid-template-columns:clamp(195px,19vw,270px) minmax(0,1fr)}
+.program-lesson-center{align-self:start;width:100%;max-width:800px;box-sizing:border-box;padding:clamp(20px,3vw,40px);margin-inline:auto;display:grid;gap:22px;align-content:start;min-width:0}
+.program-lesson-center h1{margin:0;font:800 clamp(28px,3.4vw,40px)/1.1 "Bricolage Grotesque",sans-serif}
+.program-lesson-center h2{margin:0;font:800 24px/1.2 "Bricolage Grotesque",sans-serif}
+.program-worked-example{padding:18px 20px;border-radius:18px;background:#FFF4D1;line-height:1.65}
+.program-lesson-quick-label{font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:800;color:#3B3FD8}
+.program-lesson-tutor{display:flex;flex-direction:column;gap:14px;background:#FFF;border-left:1px solid #E3E7F0;min-width:0}
+.program-lesson-tutor-header{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid #EEF0F5}
+.program-lesson-tutor-header span[aria-hidden]{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:10px;background:#3B3FD8;color:#FFC93C}
+.program-tutor-chat{display:grid;gap:12px;padding:0 18px 18px;font-size:14px;line-height:1.55}
+.program-tutor-question{justify-self:end;max-width:90%;padding:10px 14px;border-radius:16px 16px 4px 16px;background:#3B3FD8;color:#FFF}
+.program-tutor-reply{margin:0;color:#10162F}
+.program-tutor-example{margin:0;padding:12px;border:1px solid #E3E7F0;border-radius:14px;background:#F5F7FB}
+.program-answer-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px}
+.program-answer{padding:12px;border:1px solid #C4CAD9;border-radius:12px;background:#FFF;color:#10162F;font:inherit;text-align:left;cursor:pointer}
+.program-answer[aria-pressed="true"]{border-color:#3B3FD8;background:#ECEDFF}
+.program-lesson-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+@media(max-width:850px){.program-lesson-shell,.program-lesson-shell[data-tutor="false"]{grid-template-columns:minmax(0,1fr)}.program-lesson-center{grid-row:1}.program-lesson-tutor{grid-row:2;border-left:0;border-top:1px solid #E3E7F0}.program-lesson-shell .lesson-outline{border-right:0;border-top:1px solid #E3E7F0}}
 .program-action:focus-visible{outline:2px solid #3B3FD8;outline-offset:3px}
 @media(max-width:640px){.programs-main{padding-inline:16px!important}}
 </style>
 </helmet>
 <div style="display: flex; flex-wrap: wrap; width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F; position: relative">
+<sc-if value="{{ showSidebar }}">
 <div style="flex: 1 1 248px; max-width: 280px; min-width: 220px">
 <dc-import name="Sidebar" active="programs" hint-size="100%,1000px"></dc-import>
 </div>
+</sc-if>
 <main class="programs-main" style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
 
 <!-- ===== LIST ===== -->
@@ -85,82 +131,118 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <!-- ===== DETAIL ===== -->
 <sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
 <button type="button" onClick="{{ back }}" style="align-self: flex-start; border: 0; background: transparent; padding: 0; font: inherit; font-size: 14px; font-weight: 700; color: #3B3FD8; cursor: pointer">‹ My programs</button>
-<section style="background: #3B3FD8; color: #FFFFFF; border-radius: 26px; padding: 26px 30px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: flex-end">
-<div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px">
-<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><span style="padding: 5px 12px; border-radius: 999px; background: #FFC93C; color: #10162F; font-size: 12px; font-weight: 800">{{ d.exam }}</span><a href="EducatorProfile.dc.html" style="font-size: 13px; color: #FFFFFF; font-weight: 700">{{ d.educator }} ↗</a></div>
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 38px; line-height: 1.05">{{ d.name }}</h1>
-<span style="font-size: 14px; color: #DADBFF">{{ d.section }} · instructor {{ d.instructor }} · access until {{ d.until }}</span>
-</div>
-<button type="button" class="program-action" style="background: #FFFFFF; color: #3B3FD8" onClick="{{ d.study }}">{{ d.cta }} →</button>
+<dc-import name="CourseHeader" course="{{ d.header }}"></dc-import>
+<sc-if value="{{ d.needsDiagnostic }}">
+<sc-if value="{{ d.showDiagnosticIntro }}">
+<section class="program-banner">
+<div><span style="font-size:12px;font-weight:800;color:#FFC93C">DIAGNOSTIC</span><h2>Complete the diagnostic to unlock your learning path.</h2><p>Answer a sample question to check your starting point.</p></div>
+<button type="button" class="program-action" onClick="{{ startDiagnostic }}">Start diagnostic</button>
 </section>
-
-<div style="display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap">
-<section style="flex: 2 1 460px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 800">Curriculum progress</h2>
-<sc-for list="{{ d.majors }}" as="m" hint-placeholder-count="3"><div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 14px"><b>{{ m.name }}</b><span style="color: #4A5270">{{ m.done }}/{{ m.total }} lessons · exam {{ m.exam }}</span></div><div style="height: 8px; border-radius: 999px; background: #EEF0F5"><div style="height: 8px; border-radius: 999px; background: #3B3FD8; width: {{ m.pct }}%"></div></div></div></sc-for>
-<sc-if value="{{ d.hasDues }}" hint-placeholder-val="{{ true }}">
-<h2 style="margin: 8px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 800">Due from your instructor</h2>
-<sc-for list="{{ d.dues }}" as="a" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid #EEF0F5; border-radius: 14px; font-size: 14px"><span><b>{{ a.t }}</b><br><span style="font-size: 12px; color: #4A5270"><sc-if value="{{ a.dueDate }}" hint-placeholder-val="{{ true }}">Due {{ a.dueDate }} · </sc-if>{{ a.meta }}</span></span><a href="{{ a.href }}" style="padding: 8px 14px; border-radius: 10px; background: #ECEDFF; font-weight: 700; font-size: 13px; text-decoration: none">Start</a></div></sc-for>
+<section class="program-panel"><h2>Your learning path</h2><div class="program-diagnostic-locked"><ul aria-hidden="true">
+<sc-for list="{{ d.units }}" as="u"><li class="program-next"><b>{{ u.title }}</b><span>{{ u.meta }}</span></li></sc-for></ul>
+<span class="program-lock-label">Opens after the diagnostic</span></div></section>
 </sc-if>
+<sc-if value="{{ diagnosticOpen }}">
+<section class="program-panel" aria-label="Program diagnostic"><h2>Diagnostic</h2><b>{{ d.question }}</b>
+<div class="program-answer-options"><sc-for list="{{ d.diagnosticChoices }}" as="choice"><button type="button" class="program-answer" aria-pressed="{{ choice.selected }}" onClick="{{ choice.pick }}">{{ choice.text }}</button></sc-for></div>
+<div><button type="button" class="program-action" disabled="{{ diagnosticUnanswered }}" onClick="{{ finishDiagnostic }}">Finish diagnostic</button></div></section>
+</sc-if>
+</sc-if>
+<sc-if value="{{ d.pathOpen }}">
+<div class="program-diagnostic-status program-lesson-top">
+<span><b>{{ d.pathStatus }}</b><br><span class="program-next-meta">{{ d.lessonLabel }} · {{ d.lesson.title }}</span></span>
+<button type="button" class="program-action" onClick="{{ d.study }}">{{ d.cta }} →</button>
+</div>
+<dc-import name="CourseOutline" mode="path" title="Your learning path" units="{{ d.units }}" summary="{{ d.pathSummary }}" initial="-1" namespace="program-path"></dc-import>
+</sc-if>
+<sc-if value="{{ d.hasDues }}" hint-placeholder-val="{{ true }}">
+<section class="program-panel" aria-labelledby="program-assessment-title">
+<h2 id="program-assessment-title">Due from your instructor</h2>
+<sc-for list="{{ d.dues }}" as="a" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid #EEF0F5; border-radius: 14px; font-size: 14px"><span><b>{{ a.t }}</b><br><span style="font-size: 12px; color: #4A5270"><sc-if value="{{ a.dueDate }}" hint-placeholder-val="{{ true }}">Due {{ a.dueDate }} · </sc-if>{{ a.meta }}</span></span><a href="{{ a.href }}" style="padding: 8px 14px; border-radius: 10px; background: #ECEDFF; font-weight: 700; font-size: 13px; text-decoration: none">Start</a></div></sc-for>
 </section>
+</sc-if>
 
-<aside style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
-<span style="font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: #5A6280">{{ d.scheduleLabel }}</span>
-<b style="font-size: 16px">{{ d.classTitle }}</b><span style="font-size: 13px; color: #4A5270">{{ d.classWhen }}</span>
-<sc-if value="{{ d.isLive }}" hint-placeholder-val="{{ true }}"><button type="button" style="padding: 11px; border-radius: 12px; border: 0; background: #FFC93C; font: inherit; font-weight: 800; cursor: pointer">Join class</button></sc-if>
+<aside class="program-update-dock" aria-label="Program updates" onKeyDown="{{ onUpdatesKey }}">
+<div class="program-update-controls">
+<sc-for list="{{ updateControls }}" as="item" hint-placeholder-count="3">
+<button id="{{ item.id }}" type="button" class="program-update-trigger" aria-label="{{ item.label }}" title="{{ item.label }}" aria-expanded="{{ item.expanded }}" aria-controls="program-update-card" onClick="{{ item.toggle }}">
+<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ item.icon }}"></path></svg>
+<sc-if value="{{ item.count }}"><span class="program-update-badge" aria-hidden="true">{{ item.count }}</span></sc-if>
+</button>
+</sc-for>
 </div>
-<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
-<span style="font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: #5A6280">ANNOUNCEMENTS</span>
-<sc-for list="{{ d.news }}" as="n" hint-placeholder-count="2"><div style="font-size: 13px; border-left: 3px solid #3B3FD8; padding-left: 10px"><b>{{ n.t }}</b><br><span style="color: #4A5270">{{ n.when }}</span></div></sc-for>
-</div>
-<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
-<span style="font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: #5A6280">YOUR INSTRUCTOR</span>
-<b>{{ d.instructor }}</b>
-<button type="button" style="padding: 10px; border-radius: 12px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Ask a question</button>
-<button type="button" onClick="{{ askLeave }}" style="border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 700; color: #B4480C; cursor: pointer; text-align: left; padding: 0">Leave program</button>
+<div id="program-update-card" style="{{ updatePanelStyle }}">
+<sc-if value="{{ activeUpdate }}" hint-placeholder-val="{{ false }}">
+<section class="program-update-panel" aria-labelledby="program-update-title">
+<header><h2 id="program-update-title">{{ updateTitle }}</h2><button type="button" class="program-update-close" aria-label="Close program update" onClick="{{ closeUpdate }}">×</button></header>
+<sc-if value="{{ showSchedule }}"><b>{{ d.classTitle }}</b><span class="program-next-meta">{{ d.classWhen }}</span>
+<sc-if value="{{ d.isLive }}"><button type="button" class="program-action" style="background:#FFC93C;color:#10162F">Join class</button></sc-if></sc-if>
+<sc-if value="{{ showNews }}">
+<sc-for list="{{ d.news }}" as="n"><div style="font-size:13px;border-left:3px solid #3B3FD8;padding-left:10px"><b>{{ n.t }}</b><br><span class="program-next-meta">{{ n.when }}</span></div></sc-for>
+<sc-if value="{{ noNews }}"><p class="program-next-meta" style="margin:0">No announcements yet.</p></sc-if>
+</sc-if>
+<sc-if value="{{ showInstructor }}"><b>{{ d.instructor }}</b><button type="button" class="program-answer">Ask a question</button></sc-if>
+</section>
+</sc-if>
 </div>
 </aside>
-</div>
 </sc-if>
 <sc-if value="{{ isStudy }}" hint-placeholder-val="{{ false }}">
-<button type="button" class="program-action" style="align-self: flex-start" onClick="{{ backFromStudy }}">{{ studyBackLabel }}</button>
-<section style="max-width: 760px; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: clamp(20px, 4vw, 36px); display: flex; flex-direction: column; gap: 16px; line-height: 1.6" aria-label="Program study material">
-<div class="program-next-meta">{{ study.name }} · {{ study.lessonLabel }}</div>
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(28px, 4vw, 40px); line-height: 1.1">{{ study.lesson.title }}</h1>
-<p style="margin: 0">{{ study.lesson.summary }}</p>
-<div class="program-next"><b>Worked example</b><p style="margin: 0">{{ study.lesson.example }}</p></div>
-</section>
+<dc-import name="LessonToolbar" options="{{ lessonToolbar }}"></dc-import>
+<div class="program-lesson-shell" data-tutor="{{ tutorVisible }}">
+<dc-import name="LessonOutline" units="{{ studyUnits }}"></dc-import>
+<article class="program-lesson-center" id="program-reading-content" aria-label="Lesson content">
+<span class="program-next-label">{{ study.lessonLabel }}</span><h1>{{ study.lesson.title }}</h1><p style="margin:0;line-height:1.65;color:#4A5270">{{ study.lesson.summary }}</p>
+<h2>Worked example</h2><div class="program-worked-example">{{ study.lesson.example }}</div>
+<section class="program-panel" aria-label="Quick check"><span class="program-lesson-quick-label">Quick check</span><b>{{ studyQuestion }}</b>
+<div class="program-answer-options"><sc-for list="{{ studyChoices }}" as="choice"><button type="button" class="program-answer" aria-pressed="{{ choice.selected }}" onClick="{{ choice.pick }}">{{ choice.text }}</button></sc-for></div>
+<span role="status" class="program-next-meta">{{ studyFeedback }}</span></section>
+</article>
+<sc-if value="{{ tutorOpen }}"><aside class="program-lesson-tutor" aria-label="AI Tutor">
+<header class="program-lesson-tutor-header"><span aria-hidden="true">✦</span><div><b>AI Tutor</b><div class="program-next-meta">Sample guidance for this lesson</div></div></header>
+<div class="program-tutor-chat"><span class="program-tutor-question">Explain this lesson in simple words.</span>
+<p class="program-tutor-reply">{{ study.lesson.summary }}</p>
+<sc-if value="{{ showExplanation }}"><p class="program-tutor-example" role="status">{{ study.lesson.example }}</p></sc-if>
+<sc-if value="{{ hideExplanation }}"><button type="button" class="program-answer" onClick="{{ explainLesson }}">Show me an example</button></sc-if>
+</div>
+</aside></sc-if>
+</div>
 </sc-if>
 </main>
 
-<sc-if value="{{ leaving }}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; background: rgba(16,22,47,0.5); z-index: 10; display: flex; justify-content: center; align-items: flex-start; padding-top: 200px">
-<div role="alertdialog" aria-label="Leave this program?" style="width: 440px; max-width: calc(100% - 40px); background: #FFFFFF; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">Leave {{ d.name }}?</h2>
-<p style="margin: 0; color: #4A5270; font-size: 14px">You lose access to its lessons, classes and assessments. Your notes, mistake bank and results stay in your account.</p>
-<div style="display: flex; gap: 10px; justify-content: flex-end"><button type="button" onClick="{{ stay }}" style="padding: 10px 16px; border-radius: 10px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Stay</button><button type="button" onClick="{{ confirmLeave }}" style="padding: 10px 16px; border-radius: 10px; border: 0; background: #B4480C; color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer">Leave program</button></div>
-</div>
-</div>
-</sc-if>
+
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { tab: 'active', open: -1, study: -1, left: [], accepted: [], declined: [], leaving: false, toast: '' }; }
+constructor(props) {
+  super(props);
+  const requested = new URLSearchParams(location.search).get('program');
+  this.purchasedPrograms = programCatalog.enrolled();
+  this.state = { tab: 'active', open: -1, requested, study: -1, accepted: [], declined: [], update: null, toast: '',
+    diagnosticOpen: false, diagnosticPick: null, results: {}, tutorOpen: true, explain: false, checkPick: null, readPercent: 0 };
+  this.measureReading = () => {
+    const article = document.getElementById('program-reading-content');
+    if (!article) return;
+    const bounds = article.getBoundingClientRect();
+    const visible = Math.max(0, Math.min(bounds.height, innerHeight - bounds.top));
+    const percent = Math.round(100 * visible / bounds.height);
+    if (Number.isFinite(percent) && percent > this.state.readPercent) this.setState({ readPercent: percent });
+  };
+}
 renderVals() {
 const st = this.state;
 const PROGRAMS = [
 { name: 'Nursing Board Exam Review', educator: 'Bituin Review Hub', kind: 'Review Center', exam: 'Nursing', section: 'Section A · Weekday', instructor: 'Ma’am Joy Santos', done: 7, total: 15, format: 'live', cover: 'program-covers/nursing.webp', until: 'Mar 30, 2027', status: 'active',
-  majors: [{ name: 'Nursing Fundamentals', done: 4, total: 5, exam: 'passed' }, { name: 'Community Health Nursing', done: 3, total: 5, exam: 'locked' }, { name: 'Medical-Surgical Nursing', done: 0, total: 5, exam: 'locked' }],
+  majors: [{ name: 'Nursing Fundamentals', done: 4, topics: ["Foundations of nursing", "Professional responsibilities", "Patient dignity and privacy", "Communication basics", "Documentation principles"] }, { name: 'Community Health Nursing', done: 3, topics: ["Community health concepts", "Health education", "Community assessment", "Therapeutic communication", "Community case review"] }, { name: 'Medical-Surgical Nursing', done: 0, topics: ["Reviewing case questions", "Organizing patient information", "Prioritization scenarios", "Continuity of care concepts", "Case review"] }],
   lesson: { title: 'Therapeutic communication', summary: 'In written review scenarios, look for responses that acknowledge the person’s concern and invite them to share more. Compare open-ended questions with responses that change the subject or assume what the person means.', example: 'In a role-play, the learner hears “I have a lot on my mind.” An open-ended reply is “What would you like to talk about first?”' },
   dues: [], classTitle: 'Community Health Nursing review', classWhen: 'Thu, Dec 10 · 7:00–8:30 PM', news: [{ t: 'New lesson: Therapeutic communication', when: 'This week' }] },
 { name: 'Civil Engineering Board Exam Review', educator: 'Bituin Review Hub', kind: 'Review Center', exam: 'Civil Engineering', section: 'Self-paced', instructor: 'Engr. Miguel Reyes', done: 9, total: 12, format: 'self-paced', cover: 'program-covers/civil-engineering.webp', until: 'Lifetime', status: 'active',
-  majors: [{ name: 'Mathematics and Surveying', done: 4, total: 4, exam: 'passed' }, { name: 'Structural Analysis', done: 3, total: 4, exam: 'locked' }, { name: 'Hydraulics and Geotechnical Engineering', done: 2, total: 4, exam: 'locked' }],
+  majors: [{ name: 'Mathematics and Surveying', done: 4, topics: ["Unit conversions", "Trigonometry review", "Coordinate geometry", "Surveying concepts"] }, { name: 'Structural Analysis', done: 3, topics: ["Forces and moments", "Support types", "Free-body diagrams", "Reading scales on engineering drawings"] }, { name: 'Hydraulics and Geotechnical Engineering', done: 2, topics: ["Fluid properties", "Pressure and head", "Soil classification", "Hydraulics practice problems"] }],
   lesson: { title: 'Reading scales on engineering drawings', summary: 'A drawing scale compares distance on paper with the corresponding distance in the same units. At 1:100, each centimeter on the drawing represents 100 centimeters in the example.', example: 'A line measures 4 cm on a practice drawing at 1:100. Multiply by 100 to get 400 cm, or 4 m.' },
   dues: [], classTitle: 'Self-paced', classWhen: 'Study whenever it fits your schedule', news: [{ t: 'New lesson: Reading scales on engineering drawings', when: 'This week' }] },
 { name: 'UPCAT Crash Course 2026', educator: 'Agham Academy', kind: 'Review Center', exam: 'UPCAT', section: 'Batch 2', instructor: 'Sir Leo Cruz', done: 18, total: 18, format: 'completed', cover: 'program-covers/upcat.webp', until: 'Ended Aug 2026', status: 'done',
-  majors: [{ name: 'Language Proficiency', done: 6, total: 6, exam: 'passed' }, { name: 'Science', done: 6, total: 6, exam: 'passed' }, { name: 'Mathematics', done: 6, total: 6, exam: 'passed' }],
+  majors: [{ name: 'Language Proficiency', done: 6, topics: ["Reading comprehension recap", "Vocabulary in context", "Main ideas", "Supporting details", "Inference", "Language review"] }, { name: 'Science', done: 6, topics: ["Scientific method", "Cells", "Matter", "Energy", "Earth science", "Science review"] }, { name: 'Mathematics', done: 6, topics: ["Number sense", "Algebra", "Geometry", "Data interpretation", "Probability", "Mathematics review"] }],
   lesson: { title: 'Reading comprehension recap', summary: 'Find the main idea by looking for the claim that connects the supporting details. For an inference question, choose the answer with the clearest evidence in the text.', example: 'If a paragraph describes how shade trees cool schoolyards and reduce air-conditioning use, both details support the idea that trees reduce heat around schools.' },
   dues: [], classTitle: 'Program completed', classWhen: 'Your review materials are available here', news: [] }
 ];
@@ -169,35 +251,133 @@ const invites = INVITES.map((v, i) => ({ ...v, i })).filter(v => !st.accepted.in
   accept: () => this.setState({ accepted: [...st.accepted, v.i], toast: 'You joined ' + v.name + '. It is now in Active.' }),
   decline: () => this.setState({ declined: [...st.declined, v.i], toast: 'Invitation declined.' }) }));
 const joined = INVITES.filter((v, i) => st.accepted.includes(i)).map(v => ({ name: v.name, educator: v.educator, kind: 'Review Center', exam: 'LET', section: v.section, instructor: 'Sir Paolo Lim', done: 0, total: 14, format: 'live', cover: 'program-covers/let-math.webp', until: 'Mar 30, 2027', status: 'active',
-  majors: [{ name: 'Algebra and Trigonometry', done: 0, total: 5, exam: 'locked' }, { name: 'Geometry and Calculus', done: 0, total: 5, exam: 'locked' }, { name: 'Statistics', done: 0, total: 4, exam: 'locked' }],
+  majors: [{ name: 'Algebra and Trigonometry', done: 0, topics: ["Linear equations refresher", "Inequalities", "Functions", "Polynomials", "Right-triangle trigonometry"] }, { name: 'Geometry and Calculus', done: 0, topics: ["Plane geometry", "Coordinate geometry", "Limits", "Derivatives", "Applications of derivatives"] }, { name: 'Statistics', done: 0, topics: ["Data displays", "Measures of center", "Measures of spread", "Probability review"] }],
   lesson: { title: 'Linear equations refresher', summary: 'Solve an equation by isolating the variable. Apply the same operation to both sides to keep the equation balanced.', example: 'For 3x + 5 = 20, subtract 5 from both sides to get 3x = 15. Divide both sides by 3 to get x = 5.' },
   dues: [{ t: 'Diagnostic · Math Major', meta: 'Take this first · 30 items', href: 'Diagnostic.dc.html' }], classTitle: 'Orientation', classWhen: 'Mon, Dec 7 · 9:00–10:00 AM', news: [{ t: 'Welcome to Section A!', when: 'Today' }] }));
-const all = [...PROGRAMS, ...joined].map((p, i) => {
+const purchased = this.purchasedPrograms.map(p => ({
+  ...p, educator: 'Bituin Review Hub', kind: 'Review Center', exam: p.tag, section: p.meta.split(' · ')[0],
+  done: 0, total: p.units.reduce((n, unit) => n + unit.count, 0), status: 'active', format: 'self-paced', until: 'Lifetime',
+  majors: p.units.map(unit => ({ ...unit, done: 0 })),
+  lesson: { title: p.units[0].topics[0], summary: p.sample[0], example: p.sample[1] },
+  question: p.sample.slice(2), dues: [], classTitle: 'Course schedule', classWhen: p.meta, news: []
+}));
+const sampleChecks = {
+  Nursing: ['Which response invites someone to share more?', 'What would you like to talk about first?', 'You shouldn’t worry about it.'],
+  'Civil Engineering': ['On a 1:100 drawing, what distance does 2 cm represent?', '2 m', '20 m'],
+  UPCAT: ['What connects the supporting details in a passage?', 'The main idea', 'The page number'],
+  LET: ['What is x if 2x + 4 = 10?', '3', '5']
+};
+const all = [...PROGRAMS, ...purchased, ...joined].map((p, i) => {
   const completed = p.status === 'done';
   const isLive = p.format === 'live';
-  return { ...p, i, isLive, hasDues: p.dues.length > 0,
-    scheduleLabel: isLive ? 'NEXT LIVE CLASS' : 'PROGRAM FORMAT',
+  const question = p.question || sampleChecks[p.exam];
+  const result = st.results[i] ?? (p.id ? programCatalog.diagnostic(p.id) : null);
+  const needsDiagnostic = !completed && !p.done && result == null;
+  const openProgram = () => this.setState({ open: i, requested: null, diagnosticOpen: false, diagnosticPick: null, update: null, toast: '' });
+  return { ...p, i, isLive, question, result, needsDiagnostic, hasDues: p.dues.length > 0,
+    scheduleLabel: isLive ? 'Next live class' : 'Program schedule',
     lessonLabel: completed ? 'Review material' : 'Next lesson',
-    cta: completed ? 'Review materials' : (p.done ? 'Continue' : 'Start'),
-    open: () => this.setState({ open: i, toast: '' }),
-    study: () => this.setState({ study: i, toast: '' }) };
-}).filter(p => !st.left.includes(p.i));
+    cta: needsDiagnostic ? 'Learning path' : completed ? 'Review materials' : p.done ? 'Continue' : 'Start lesson',
+    open: openProgram,
+    study: needsDiagnostic ? openProgram : () => {
+      this.setState({ study: i, tutorOpen: true, explain: false, checkPick: null, readPercent: 0, toast: '' });
+      window.scrollTo(0, 0);
+      window.addEventListener('scroll', this.measureReading, { passive: true });
+      window.addEventListener('resize', this.measureReading);
+      requestAnimationFrame(this.measureReading);
+    } };
+});
 const active = all.filter(p => p.status === 'active'), done = all.filter(p => p.status === 'done');
 const tabStyle = on => 'padding: 8px 14px; min-height: 36px; border: 0; border-radius: 10px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; ' + (on ? 'background: #10162F; color: #FFFFFF;' : 'background: transparent; color: #4A5270;');
 const tabs = [['active', 'Active', active.length], ['invites', 'Invitations', invites.length], ['done', 'Completed', done.length]].map(([id, label, n]) => ({ label, n, sel: st.tab === id ? 'true' : 'false', style: tabStyle(st.tab === id), go: () => this.setState({ tab: id, toast: '' }) }));
 const list = st.tab === 'done' ? done : active;
 const cards = list.map(p => ({ ...p, pct: Math.round(p.done / p.total * 100) }));
-const sel = all.find(p => p.i === st.open) || all[0];
-const d = { ...sel, majors: (sel?.majors ?? []).map(m => ({ ...m, pct: Math.round(m.done / m.total * 100) })) };
+const sel = all.find(p => p.i === st.open || (st.requested && p.id === st.requested));
 const study = all.find(p => p.i === st.study);
+const choices = (question, picked, field) => (question ? [question[2], question[1]] : []).map((text, index) => ({
+  text, selected: String(picked === index), pick: () => this.setState({ [field]: index })
+}));
+const pct = sel ? Math.round(sel.done / sel.total * 100) : 0;
+const unitsFor = p => (p?.majors ?? []).map((unit, index) => ({
+  title: (index + 1) + '. ' + unit.name, count: unit.count ?? unit.topics.length, done: unit.done,
+  meta: unit.done + ' of ' + (unit.count ?? unit.topics.length) + ' lessons',
+  lessons: unit.topics.map((title, index) => {
+    const isSample = title === p.lesson.title;
+    return { title, action: isSample ? p.study : null, current: isSample ? 'page' : 'false',
+      status: index < unit.done ? 'Completed' : isSample ? 'Next lesson' : '' };
+  })
+}));
+const d = { ...sel,
+  header: sel && { title: sel.name, kicker: sel.exam + ' · ' + sel.educator, description: sel.section + ' · ' + sel.instructor,
+    color: sel.bg || '#ECEDFF', stats: [sel.majors.length + ' units', sel.total + ' lessons', sel.status === 'done' ? 'Completed' : 'Enrolled'],
+    progress: sel.needsDiagnostic ? null : pct, progressNote: sel.done + ' of ' + sel.total + ' lessons completed' },
+  units: unitsFor(sel), pathOpen: Boolean(sel && !sel.needsDiagnostic),
+  showDiagnosticIntro: !st.diagnosticOpen,
+  question: sel?.question?.[0], diagnosticChoices: choices(sel?.question, st.diagnosticPick, 'diagnosticPick'),
+  pathStatus: sel?.result == null ? 'Your learning path is open' : 'Diagnostic complete · ' + sel.result + '%',
+  pathSummary: sel ? sel.done + ' of ' + sel.total + ' lessons completed' : ''
+};
+const studyUnitIndex = study?.majors.findIndex(unit => unit.topics.includes(study.lesson.title));
+const studyUnit = study?.majors[studyUnitIndex];
+const studyPosition = studyUnit ? 'Unit ' + (studyUnitIndex + 1) + ' · ' + studyUnit.name + ' · Lesson ' +
+  (studyUnit.topics.indexOf(study.lesson.title) + 1) + ' of ' + (studyUnit.count ?? studyUnit.topics.length) : '';
+const updateItems = [
+  { key: 'schedule', label: sel?.isLive ? 'Live class' : 'Schedule', heading: sel?.scheduleLabel,
+    icon: sel?.isLive ? 'M4 5h16v14H4zM10 9l5 3-5 3z' : 'M4 6h16v15H4zM4 10h16M9 3v4M15 3v4' },
+  { key: 'news', label: 'Announcements', heading: 'Announcements', count: sel?.news.length,
+    icon: 'M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4' },
+  { key: 'instructor', label: 'Instructor', heading: 'Your instructor',
+    icon: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0z' }
+];
+const closeUpdate = () => {
+  document.getElementById('program-update-' + st.update)?.focus();
+  this.setState({ update: null });
+};
 return {
-  isList: !study && st.open < 0, isDetail: !study && st.open >= 0, toast: st.toast, tabs, cards, noCards: !cards.length,
+  showSidebar: !study, isList: !study && !sel, isDetail: !study && !!sel, toast: st.toast, tabs, cards, noCards: !cards.length,
   showCards: st.tab !== 'invites', showInvites: st.tab === 'invites', invites, noInvites: !invites.length,
-  d, back: () => this.setState({ open: -1 }),
-  study, isStudy: !!study, studyBackLabel: st.open >= 0 ? '‹ Program details' : '‹ My programs',
-  backFromStudy: () => this.setState({ study: -1 }),
-  leaving: st.leaving, askLeave: () => this.setState({ leaving: true }), stay: () => this.setState({ leaving: false }),
-  confirmLeave: () => this.setState({ leaving: false, left: [...st.left, st.open], open: -1, toast: 'You left ' + d.name + '.' })
+  d, back: () => this.setState({ open: -1, requested: null, diagnosticOpen: false, diagnosticPick: null, update: null }),
+  updateControls: updateItems.map(({ key, label, icon, count }) => ({
+    id: 'program-update-' + key, label, icon, count, expanded: String(st.update === key),
+    toggle: () => this.setState({ update: st.update === key ? null : key })
+  })),
+  activeUpdate: !!st.update,
+  updatePanelStyle: st.update ? 'display:contents' : 'display:none',
+  updateTitle: updateItems.find(item => item.key === st.update)?.heading,
+  showSchedule: st.update === 'schedule', showNews: st.update === 'news', showInstructor: st.update === 'instructor',
+  noNews: !sel?.news.length, closeUpdate,
+  onUpdatesKey: event => { if (event.key === 'Escape' && st.update) closeUpdate(); },
+  diagnosticOpen: st.diagnosticOpen, diagnosticUnanswered: st.diagnosticPick === null,
+  startDiagnostic: () => this.setState({ diagnosticOpen: true, diagnosticPick: null }),
+  finishDiagnostic: () => {
+    if (st.diagnosticPick === null) return;
+    const result = st.diagnosticPick === 1 ? 100 : 0;
+    if (sel.id) programCatalog.saveDiagnostic(sel.id, result);
+    this.setState({ results: { ...st.results, [sel.i]: result }, diagnosticOpen: false, diagnosticPick: null });
+  },
+  study, isStudy: !!study, studyUnits: (study?.majors ?? []).map((unit, index) => ({
+    title: 'Unit ' + (index + 1) + ' · ' + unit.name,
+    lessons: unit.topics.map((title, i) => ({
+      title, status: title === study.lesson.title ? 'current' : i < unit.done ? 'done' : 'todo'
+    }))
+  })),
+  lessonToolbar: {
+    backLabel: '← Learning path', position: studyPosition, percent: st.readPercent,
+    tutorOpen: st.tutorOpen, tutorLabel: st.tutorOpen ? 'Hide AI Tutor' : 'Open AI Tutor',
+    toggleTutor: () => {
+      this.setState({ tutorOpen: !st.tutorOpen });
+      requestAnimationFrame(this.measureReading);
+    },
+    back: () => {
+      window.removeEventListener('scroll', this.measureReading);
+      window.removeEventListener('resize', this.measureReading);
+      this.setState({ study: -1, open: study.i, requested: null, update: null });
+    }
+  },
+  tutorOpen: st.tutorOpen, tutorVisible: String(st.tutorOpen),
+  explainLesson: () => this.setState({ explain: true }), showExplanation: st.explain, hideExplanation: !st.explain,
+  studyQuestion: study?.question?.[0], studyChoices: choices(study?.question, st.checkPick, 'checkPick'),
+  studyFeedback: st.checkPick === null ? '' : st.checkPick === 1 ? 'Correct.' : 'Try again. Check the worked example above.'
 };
 }
 }

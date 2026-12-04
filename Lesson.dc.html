@@ -25,28 +25,12 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div></sc-if>
 
 <!-- Top bar -->
-<header style="display: flex; align-items: center; gap: 16px; padding: 14px 24px; background: #FFFFFF; border-bottom: 1px solid #E3E7F0">
-<a href="{{ topBack }}" style="font-weight: 700; text-decoration: none; font-size: 14px">{{ topBackLabel }}</a>
-<div style="flex: 1; display: flex; flex-direction: column; gap: 4px; max-width: 520px; margin: 0 auto">
-<div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #4A5270"><span>Unit 3 · Geometry · Lesson 2 of 5</span><span>{{ readPct }}% read</span></div>
-<div style="height: 6px; border-radius: 99px; background: #F0F2F7"><div style="height: 6px; border-radius: 99px; width: {{ readPct }}%; background: #3B3FD8"></div></div>
-</div>
-<button type="button" onClick="{{ toggleTutor }}" style="height: 40px; padding: 0 14px; border-radius: 12px; border: 0; background: {{ tutorBtnBg }}; color: {{ tutorBtnInk }}; font: inherit; font-weight: 700; cursor: pointer">✦ {{ tutorBtn }}</button>
-</header>
+<dc-import name="LessonToolbar" options="{{ toolbar }}"></dc-import>
 
 <div style="flex: 1; display: flex; min-height: 0">
-
-<!-- Course outline -->
-<nav aria-label="Course outline" style="width: 270px; flex: none; background: #FFFFFF; border-right: 1px solid #E3E7F0; padding: 18px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
-<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #5A6280; padding: 0 6px">Course outline</span>
-<input type="search" placeholder="Search course outline" style="height: 40px; border-radius: 12px; border: 1px solid #E3E7F0; padding: 0 12px; font: inherit; font-size: 13px">
-<sc-for list="{{ outline }}" as="u" hint-placeholder-count="4">
-<div style="display: flex; flex-direction: column; gap: 2px">
-<span style="font-size: 13px; font-weight: 800; padding: 8px 6px 4px">{{ u.t }}</span>
-<sc-for list="{{ u.lessons }}" as="l" hint-placeholder-count="4"><a href="Lesson.dc.html" style="{{ l.style }}"><span style="{{ l.dot }}">{{ l.icon }}</span><span style="flex: 1">{{ l.t }}</span></a></sc-for>
+<div style="width:270px;flex:none;display:grid;background:#FFF">
+<dc-import name="LessonOutline" units="{{ outline }}"></dc-import>
 </div>
-</sc-for>
-</nav>
 
 <!-- Lesson content -->
 <main style="flex: 1; min-width: 0; padding: 32px 40px 60px; box-sizing: border-box; display: flex; justify-content: center">
@@ -159,9 +143,7 @@ const outline = [
 ['Unit 2 · Algebra', [['Linear equations', 'done'], ['Inequalities', 'done'], ['Quadratic equations', 'todo']]],
 ['Unit 3 · Geometry', [['Angles and triangles', 'done'], ['Circles: arcs and inscribed angles', 'current'], ['Area and perimeter', 'todo'], ['Solid figures', 'todo'], ['Coordinate geometry', 'todo']]],
 ['Unit 4 · Data & probability', [['Reading tables and graphs', 'todo'], ['Mean, median, mode', 'todo']]]
-].map(([t, ls]) => ({ t, lessons: ls.map(([lt, s]) => ({ t: lt, icon: s === 'done' ? '✓' : s === 'current' ? '▶' : '',
-style: 'display: flex; gap: 10px; align-items: center; padding: 8px 8px; border-radius: 10px; font-size: 13px; text-decoration: none; ' + (s === 'current' ? 'background: #ECEDFF; color: #3B3FD8; font-weight: 700;' : 'color: #4A5270; font-weight: 500;'),
-dot: 'width: 20px; height: 20px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; ' + (s === 'done' ? 'background: #0F6B5A; color: #FFFFFF;' : s === 'current' ? 'background: #3B3FD8; color: #FFFFFF;' : 'border: 1.5px solid #C4CAD9;') })) }));
+].map(([title, lessons]) => ({ title, lessons: lessons.map(([title, status]) => ({ title, status, href: 'Lesson.dc.html' })) }));
 const opts = ['35°', '70°', '17.5°', '145°'];
 const choices = opts.map((t, i) => {
 const picked = st.pick === i, right = i === 0;
@@ -183,12 +165,12 @@ masteryLabel: PV[pvKey][1], masteryInk: PV[pvKey][2],
 pvAs: Object.keys(PV).map(k => ({ label: PV[k][0], pressed: pvKey === k ? 'true' : 'false', pick: () => this.setState({ pvAs: k }),
 style: 'padding: 5px 10px; border-radius: 999px; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; ' + (pvKey === k ? 'background: #FFFFFF; color: #10162F; border: 1px solid #FFFFFF;' : 'background: transparent; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.6);') })) };
 return { ...pvVals, creditBalance: st.credits.toLocaleString(), aiOn: st.credits > 0, aiLocked: st.credits <= 0, outline, choices, messages, tutorOpen: st.tutor,
-tutorBtn: st.tutor ? 'Hide AI Tutor' : 'Open AI Tutor', tutorBtnBg: st.tutor ? '#ECEDFF' : '#3B3FD8', tutorBtnInk: st.tutor ? '#3B3FD8' : '#FFFFFF',
-toggleTutor: () => this.setState({ tutor: !this.state.tutor }),
+toolbar: { backHref: pvVals.topBack, backLabel: pvVals.topBackLabel, position: 'Unit 3 · Geometry · Lesson 2 of 5',
+  percent: st.done ? 100 : 72, tutorOpen: st.tutor, tutorLabel: st.tutor ? 'Hide AI Tutor' : 'Open AI Tutor',
+  toggleTutor: () => this.setState({ tutor: !this.state.tutor }) },
 answered: st.pick !== null,
 feedback: correct ? 'Correct — inscribed angles on the same arc are equal.' : 'Not quite. Both angles cut off the same arc, so they are equal: 35°. Added to your mistake bank.',
 feedbackStyle: 'font-size: 14px; font-weight: 600; padding: 10px 12px; border-radius: 12px; ' + (correct ? 'background: #DDF5EF; color: #0F6B5A;' : 'background: #FFEDDF; color: #B4480C;'),
-readPct: st.done ? 100 : 72,
 complete: () => this.setState({ done: true }),
 completeLabel: st.done ? 'Completed ✓ +20 XP' : 'Mark complete',
 completeNote: st.done ? 'Saved. Mastery updates after your next quiz on this topic.' : 'Mark it complete to earn 20 XP and schedule its spaced reviews.',

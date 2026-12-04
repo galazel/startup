@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Course outline</title><script src="./support.js"></script></head>
+<body><x-dc>
+<helmet><style>
+.course-outline{display:grid;gap:12px;background:#FFF;border:1px solid #E3E7F0;border-radius:24px;padding:clamp(16px,3vw,24px);min-width:0}
+.course-outline-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.course-outline h2{margin:0;font:800 22px/1.2 "Bricolage Grotesque",sans-serif}
+.course-outline small{font-size:13px;color:#4A5270}
+.course-outline-row{position:relative;border:1px solid #E3E7F0;border-radius:16px;background:#FFF}
+.course-outline-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;text-align:left;border:0;border-radius:inherit;background:transparent;color:#10162F;font:inherit;cursor:pointer}
+.course-outline-toggle:focus-visible,.course-outline-link:focus-visible{outline:2px solid #3B3FD8;outline-offset:2px}
+.course-outline-toggle span{display:grid;gap:4px}
+.course-outline-list{display:grid;gap:8px;margin:0;padding:4px 16px 14px;list-style:none;color:#4A5270;font-size:14px}
+.course-outline-list li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px}
+.course-outline-link{border:0;padding:0;background:none;color:#3B3FD8;font:inherit;font-weight:700;text-decoration:underline;text-align:left;cursor:pointer}
+.course-outline-path{padding:clamp(18px,4vw,36px);gap:0;border:0;background:radial-gradient(ellipse at top left,#ECEDFF,transparent 66%),radial-gradient(ellipse at bottom right,#FFF4D1,transparent 55%),#F9FAFC}
+.course-outline-path .course-outline-heading{width:min(100%,820px);margin:auto;border-bottom:3px solid #3B3FD8;padding-bottom:12px}
+.course-outline-path .course-outline-row{width:min(100%,410px);margin:16px 0 0 49%;border:0;background:transparent}
+.course-outline-path .course-outline-row:nth-of-type(odd){margin-left:max(0px,calc(49% - 230px))}
+.course-outline-path .course-outline-toggle{justify-content:flex-start;min-height:102px;padding:0;position:relative;z-index:1}
+.course-outline-path .course-outline-toggle svg{flex:0 0 94px}
+.course-outline-path .course-outline-list{position:relative;z-index:1;margin-left:94px;padding:12px;border:1px solid #E3E7F0;border-radius:14px;background:#FFF}
+.course-outline-path progress{width:min(180px,100%);height:8px;accent-color:#3B3FD8}
+.course-outline-connector{width:min(230px,26%);height:54px;margin-left:max(46px,calc(49% - 184px));overflow:visible}
+.course-outline-connector:nth-of-type(odd){transform:scaleX(-1)}
+@media(max-width:800px){
+.course-outline-path .course-outline-row:nth-of-type(n){margin-left:0}
+.course-outline-connector,.course-outline-connector:nth-of-type(odd){width:0;height:28px;transform:none;border-left:2px dashed #B9BEF5}
+}
+</style></helmet>
+<section class="{{ outlineClass }}" aria-label="{{ title }}">
+<div class="course-outline-heading"><h2>{{ title }}</h2><small>{{ summary }}</small></div>
+<sc-for list="{{ units }}" as="u">
+<div class="course-outline-row">
+<button type="button" class="course-outline-toggle" onClick="{{ u.toggle }}" aria-expanded="{{ u.expanded }}" aria-controls="{{ u.id }}">
+<sc-if value="{{ isPath }}"><svg width="94" height="102" viewBox="0 0 130 130" aria-hidden="true"><ellipse cx="65" cy="112" rx="42" ry="8" fill="#E3E7F0"></ellipse><g transform="rotate(-7 65 64)"><rect x="34" y="22" width="62" height="84" rx="6" fill="#FBF7EC" stroke="#10162F" stroke-width="3"></rect><rect x="28" y="18" width="62" height="86" rx="6" fill="#3B3FD8" stroke="#10162F" stroke-width="3"></rect><rect x="28" y="18" width="10" height="86" rx="3" fill="#272AA8"></rect><rect x="46" y="34" width="36" height="20" rx="4" fill="#FFFFFF" stroke="#10162F" stroke-width="2.5"></rect><line x1="51" y1="41" x2="77" y2="41" stroke="#10162F" stroke-width="2"></line><line x1="51" y1="47" x2="70" y2="47" stroke="#10162F" stroke-width="2"></line><line x1="46" y1="66" x2="80" y2="66" stroke="rgba(255,255,255,0.5)" stroke-width="2.5"></line><line x1="46" y1="74" x2="76" y2="74" stroke="rgba(255,255,255,0.5)" stroke-width="2.5"></line><path d="M70 100 v16 l6 -5 l6 5 v-16 z" fill="#FFC93C" stroke="#10162F" stroke-width="2.5"></path></g></svg></sc-if>
+<span><b>{{ u.title }}</b><small>{{ u.meta }}</small><sc-if value="{{ isPath }}"><progress aria-label="{{ u.title }}" value="{{ u.done }}" max="{{ u.count }}"></progress></sc-if></span><small aria-hidden="true">{{ u.indicator }}</small>
+</button>
+<div id="{{ u.id }}"><sc-if value="{{ u.open }}"><ul class="course-outline-list"><sc-for list="{{ u.lessons }}" as="l"><li>
+<sc-if value="{{ l.action }}"><button type="button" class="course-outline-link" onClick="{{ l.action }}">{{ l.title }}</button></sc-if>
+<sc-if value="{{ l.staticTitle }}"><span>{{ l.staticTitle }}</span></sc-if><small>{{ l.status }}</small>
+</li></sc-for></ul></sc-if></div>
+</div>
+<sc-if value="{{ u.connector }}"><svg class="course-outline-connector" viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><path d="M 0 0 C 0 28 100 22 100 50" fill="none" stroke="#B9BEF5" stroke-width="2" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"></path></svg></sc-if>
+</sc-for>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { active: null }; }
+  renderVals() {
+    const { units = [], title = 'Course content', summary = '', mode, initial = 0, namespace = 'course' } = this.props;
+    const isPath = mode === 'path';
+    const active = this.state.active ?? initial;
+    return { title, summary, isPath, outlineClass: isPath ? 'course-outline course-outline-path' : 'course-outline',
+      units: units.map((unit, index) => ({
+        ...unit, id: namespace + '-unit-' + index, open: active === index, expanded: String(active === index),
+        indicator: active === index ? '▴' : '▾', connector: isPath && index < units.length - 1,
+        toggle: () => this.setState({ active: active === index ? -1 : index }),
+        lessons: (unit.lessons || []).map(lesson => ({ ...lesson, staticTitle: lesson.action ? '' : lesson.title }))
+      }))
+    };
+  }
+}
+</script></body></html>

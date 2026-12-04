@@ -20,9 +20,10 @@ Open [Rebyu Home](http://127.0.0.1:4317/Main.dc.html). The screens load their te
 | Learner landing page | [For Learners](http://127.0.0.1:4317/ForLearners.dc.html), [Featured Features](http://127.0.0.1:4317/ForLearners.dc.html#featured-features), [Study games](http://127.0.0.1:4317/ForLearners.dc.html#study-games) |
 | Educator and instructor pages | [For Educators](http://127.0.0.1:4317/ForEducators.dc.html), [For Instructors](http://127.0.0.1:4317/ForInstructors.dc.html) |
 | Learner app | [Dashboard](http://127.0.0.1:4317/Dashboard.dc.html), [Workspace](http://127.0.0.1:4317/Workspace.dc.html), [Tutor Library](http://127.0.0.1:4317/Library.dc.html) |
+| Review program flow | [Educator programs](http://127.0.0.1:4317/EducatorProfile.dc.html), [Program details](http://127.0.0.1:4317/EducatorProfile.dc.html?program=acet-math), [My Programs](http://127.0.0.1:4317/MyPrograms.dc.html) |
 | Pricing and purchases | [Pricing](http://127.0.0.1:4317/Pricing.dc.html), [Upgrade](http://127.0.0.1:4317/Upgrade.dc.html), [Profile → AI usage](http://127.0.0.1:4317/Profile.dc.html?tab=ai) |
 | Local Blog authoring | [Blog admin preview](http://127.0.0.1:4317/Blog.dc.html?preview=admin) |
 
-Purchases are simulated. The preview stores learner balances, saved Tutor items, and Blog posts published through the local admin preview in the current browser. Use a fresh browser profile to try the starting state.
+Purchases are simulated. Program enrollments and diagnostic scores, learner balances, saved Tutor items, and Blog posts from the admin preview are stored in the current browser. Use a fresh browser profile to try the starting state.
 
 See [HANDOFF.md](HANDOFF.md) for screen behavior, pricing details, and implementation notes.

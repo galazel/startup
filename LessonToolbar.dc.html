@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson toolbar</title><script src="./support.js"></script></head>
+<body><x-dc>
+<helmet><style>
+.lesson-toolbar{display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,520px) minmax(110px,1fr);align-items:center;gap:16px;padding:14px 24px;background:#FFF;border-bottom:1px solid #E3E7F0}
+.lesson-toolbar-back{justify-self:start;border:0;background:none;padding:0;color:#3B3FD8;font:700 14px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.lesson-toolbar-progress{display:grid;gap:4px;min-width:0}
+.lesson-toolbar-meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;color:#4A5270}
+.lesson-toolbar-meta span:last-child{white-space:nowrap}
+.lesson-toolbar progress{appearance:none;width:100%;height:6px;border:0;border-radius:99px;background:#F0F2F7}
+.lesson-toolbar progress::-webkit-progress-bar{background:#F0F2F7;border-radius:99px}
+.lesson-toolbar progress::-webkit-progress-value{background:#3B3FD8;border-radius:99px}
+.lesson-toolbar progress::-moz-progress-bar{background:#3B3FD8;border-radius:99px}
+.lesson-toolbar-tutor{justify-self:end;min-height:40px;padding:8px 14px;border-radius:12px;border:0;background:#3B3FD8;color:#FFF;font:inherit;font-weight:700;cursor:pointer}
+.lesson-toolbar-tutor[aria-expanded="true"]{background:#ECEDFF;color:#3B3FD8}
+@media(max-width:700px){.lesson-toolbar{grid-template-columns:1fr auto;gap:12px;padding:12px 16px}.lesson-toolbar-progress{grid-row:2;grid-column:1/-1}}
+</style></helmet>
+<header class="lesson-toolbar">
+<sc-if value="{{ hasLink }}"><a class="lesson-toolbar-back" href="{{ options.backHref }}">{{ options.backLabel }}</a></sc-if>
+<sc-if value="{{ hasBackAction }}"><button class="lesson-toolbar-back" type="button" onClick="{{ options.back }}">{{ options.backLabel }}</button></sc-if>
+<div class="lesson-toolbar-progress">
+<div class="lesson-toolbar-meta"><span>{{ options.position }}</span><span>{{ options.percent }}% read</span></div>
+<progress max="100" value="{{ options.percent }}" aria-label="Reading progress"></progress>
+</div>
+<button class="lesson-toolbar-tutor" type="button" aria-expanded="{{ expanded }}" onClick="{{ options.toggleTutor }}">✦ {{ options.tutorLabel }}</button>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const options = this.props.options ?? {};
+    return { options, hasLink: !!options.backHref, hasBackAction: !!options.back, expanded: String(!!options.tutorOpen) };
+  }
+}
+</script></body></html>

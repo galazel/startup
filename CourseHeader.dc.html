@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Course header</title><script src="./support.js"></script></head>
+<body><x-dc>
+<helmet><style>
+.course-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;padding:clamp(20px,4vw,30px);border-radius:28px;color:#10162F}
+.course-header-copy{display:grid;gap:8px;min-width:0}
+.course-header h1{margin:0;font:800 clamp(28px,4vw,44px)/1.08 "Bricolage Grotesque",sans-serif}
+.course-header-kicker{font-size:12px;font-weight:800;letter-spacing:.08em;color:#4A5270;text-transform:uppercase}
+.course-header-copy p{margin:0;color:#4A5270}
+.course-header-stats{display:flex;gap:8px;flex-wrap:wrap}
+.course-header-stats span{padding:6px 12px;border-radius:99px;background:#FFF;font-size:13px;font-weight:700}
+.course-header-progress{display:grid;gap:6px;padding:16px 18px;border-radius:18px;background:#FFF;min-width:min(100%,240px);box-sizing:border-box;font-size:13px}
+.course-header-progress strong{display:flex;justify-content:space-between;gap:10px}
+.course-header-progress progress{width:100%;accent-color:#3B3FD8}
+</style></helmet>
+<section class="course-header" style="{{ background }}">
+<div class="course-header-copy"><span class="course-header-kicker">{{ course.kicker }}</span><h1>{{ course.title }}</h1><p>{{ course.description }}</p>
+<div class="course-header-stats"><sc-for list="{{ course.stats }}" as="stat"><span>{{ stat }}</span></sc-for></div></div>
+<sc-if value="{{ hasProgress }}"><div class="course-header-progress"><strong><span>Your progress</span><span>{{ course.progress }}%</span></strong>
+<progress value="{{ course.progress }}" max="100" aria-label="Lesson progress"></progress><span>{{ course.progressNote }}</span></div></sc-if>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const course = this.props.course || {};
+    return { course, background: 'background:' + (course.color || '#ECEDFF'), hasProgress: Number.isFinite(course.progress) };
+  }
+}
+</script></body></html>
