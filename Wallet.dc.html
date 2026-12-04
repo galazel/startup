@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <title>Rebyu — Wallet and payouts</title>
 <script src="./support.js"></script>
+<script src="./gift-ledger.js?v=3"></script>
+<script src="./educator-billing.js"></script>
 </head>
 <body>
 <x-dc>
@@ -26,6 +28,22 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 20px"><div style="font-size: 14px; color: #4A5270; font-weight: 600">Pending / clearing</div><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; font-weight: 800">₱12,900</div></div>
 <div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 20px"><div style="font-size: 14px; color: #4A5270; font-weight: 600">Lifetime net earnings</div><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; font-weight: 800">₱386,400</div></div>
 </div>
+<section aria-label="Monthly center bill" id="center-bill" style="background:#FFF;border:1px solid #E3E7F0;border-radius:22px;padding:20px;display:grid;gap:12px">
+<h2 style="margin:0;font-size:22px">Monthly center bill</h2>
+<dl style="display:grid;gap:9px;margin:0;font-size:14px">
+<sc-for list="{{ billLines }}" as="line"><div style="display:flex;justify-content:space-between;gap:12px"><dt>{{ line.label }}</dt><dd style="margin:0;font-weight:700">{{ line.amount }}</dd></div></sc-for>
+<div style="border-top:1px solid #E3E7F0;padding-top:10px;display:flex;justify-content:space-between"><dt>Total due</dt><dd style="margin:0;font-weight:800">{{ amountDue }}</dd></div>
+</dl>
+<p style="margin:0;color:#4A5270;font-size:13px">Sample bill. The super admin seat is included, and free-course enrollments are exempt.</p>
+<sc-if value="{{ billUnpaid }}"><button type="button" onClick="{{ payBill }}" style="justify-self:start;border:0;border-radius:11px;background:#3B3FD8;color:#FFF;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer">Simulate bill payment</button></sc-if>
+<sc-if value="{{ billPaid }}"><b style="color:#0F6B5A" role="status">Paid in this demo · {{ billTotal }}</b></sc-if>
+</section>
+<section aria-label="Creator earnings" id="creator-earnings" style="background:#FFF;border:1px solid #E3E7F0;border-radius:22px;padding:20px;display:grid;gap:10px">
+<h2 style="margin:0;font-size:22px">Creator earnings</h2>
+<p style="margin:0;color:#4A5270;font-size:14px">Shared-resource earnings {{ resourceEarnings }} · Gifts {{ giftEarnings }}</p>
+<p style="margin:0;font-size:14px"><b>{{ creatorAvailable }}</b> available for simulated cash-out</p>
+<sc-if value="{{ hasCreatorEarnings }}"><a href="Profile.dc.html?tab=gifts&amp;recipient=creator%3ABituin%20Review%20Hub" style="font-size:14px;font-weight:700">View earnings and cash-outs →</a></sc-if>
+</section>
 <div role="tablist" style="display: flex; gap: 4px; border-bottom: 1px solid #E3E7F0">
 <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2"><button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
 </div>
@@ -58,13 +76,25 @@ class Component extends DCLogic {
 constructor(props) { super(props); this.state = { tab: 'in', modal: false }; }
 renderVals() {
 const tab = this.state.tab;
+const { sample, seatFee, enrollmentFee, amount, peso } = educatorBilling;
+const paid = educatorBilling.paid();
+const creator = giftLedger.summary('creator:Bituin Review Hub');
 const tabs = [['in', 'Earnings ledger (money in)'], ['out', 'Withdrawal history (money out)']].map(([id, label]) => ({ label, sel: id === tab ? 'true' : 'false', pick: () => this.setState({ tab: id }),
 style: 'padding: 14px 16px; border: 0; background: transparent; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; ' + (id === tab ? 'color: #3B3FD8; box-shadow: inset 0 -3px 0 #3B3FD8;' : 'color: #4A5270;') }));
 const pill = 'display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; ';
 return {
+billLines: [
+  { label: sample.enrollments + ' paid enrollments × ' + peso(enrollmentFee), amount: peso(sample.enrollments * enrollmentFee) },
+  { label: sample.coAdmins + ' co-admin × ' + peso(seatFee), amount: peso(sample.coAdmins * seatFee) },
+  { label: sample.instructors + ' instructors × ' + peso(seatFee), amount: peso(sample.instructors * seatFee) }
+],
+amountDue: peso(paid ? 0 : amount()), billTotal: peso(amount()), billPaid: paid, billUnpaid: !paid,
+payBill: () => { educatorBilling.pay(); this.setState({ billPaid: true }); },
+resourceEarnings: giftLedger.format(creator.resourceTotal), giftEarnings: giftLedger.format(creator.total - creator.resourceTotal),
+creatorAvailable: giftLedger.format(creator.available), hasCreatorEarnings: creator.total > 0,
 tabs, inTab: tab === 'in', outTab: tab === 'out', modal: this.state.modal,
 open: () => this.setState({ modal: true }), close: () => this.setState({ modal: false }),
-sales: [['Dec 1', 'Rico B.', 'UPCAT Full Review', '₱4,500.00'], ['Nov 30', 'Lia M.', 'DOST-SEI Intensive', '₱3,200.00'], ['Nov 29', 'Kim S.', 'Civil Service Pro', '₱1,800.00'], ['Nov 28', 'Bea R.', 'UPCAT Full Review', '₱4,500.00'], ['Nov 27', 'Ana L.', 'DOST-SEI Intensive', '₱3,200.00'], ['Nov 26', 'Marco V.', 'Civil Service Pro', '₱1,800.00']].map(([d, who, p, g]) => [d, who, p, g, '₱49 · on monthly bill', g]).map(([d, who, p, g, f, n]) => ({ d, who, p, g, f, n })),
+sales: [['Dec 1', 'Rico B.', 'UPCAT Full Review', '₱4,500.00'], ['Nov 30', 'Lia M.', 'DOST-SEI Intensive', '₱3,200.00'], ['Nov 29', 'Kim S.', 'Civil Service Pro', '₱1,800.00'], ['Nov 28', 'Bea R.', 'UPCAT Full Review', '₱4,500.00'], ['Nov 27', 'Ana L.', 'DOST-SEI Intensive', '₱3,200.00'], ['Nov 26', 'Marco V.', 'Civil Service Pro', '₱1,800.00']].map(([d, who, p, g]) => [d, who, p, g, peso(enrollmentFee) + ' · on monthly bill', g]).map(([d, who, p, g, f, n]) => ({ d, who, p, g, f, n })),
 payouts: [['Nov 30', 'WD-24A91F', '₱20,000.00', 'Completed'], ['Nov 15', 'WD-23C04B', '₱35,000.00', 'Completed'], ['Nov 2', 'WD-21F7E2', '₱18,500.00', 'Failed'], ['Dec 1', 'WD-25B330', '₱10,000.00', 'Processing']].map(([d, ref, a, s]) => ({ d, ref, a, s, st: pill + (s === 'Completed' ? 'background: #ECEDFF; color: #3B3FD8;' : s === 'Failed' ? 'background: #FFEDDF; color: #B4480C;' : 'background: #FFF4D1; color: #6B4A00;') }))
 };
 }

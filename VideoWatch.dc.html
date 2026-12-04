@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Rebyu — Video lesson</title>
-<script src="./support.js?v=4"></script>
+<script src="./support.js?v=7"></script>
 <script src="./video-bookmarks.js"></script>
-<script src="./gift-ledger.js"></script>
+<script src="./gift-ledger.js?v=3"></script>
 </head>
 <body>
 <x-dc>
@@ -54,7 +54,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <sc-if value="{{ noAssessments }}"><p style="padding:0 18px;color:#4A5270;font-size:14px">No study resources are attached to this video.</p></sc-if>
 <sc-if value="{{ tabNotes }}" hint-placeholder-val="{{ false }}">
 <div style="flex: 1; padding: 18px; display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 700">Study resources from Sir Migs Math</span><span style="font-size: 12px; color: #4A5270">{{ doneCount }} of {{ asmtCount }} assessments done</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 700">Study resources from {{ video.by }}</span><span style="font-size: 12px; color: #4A5270">{{ doneCount }} of {{ asmtCount }} assessments done</span></div>
 <p style="margin: 0; color: #4A5270; font-size: 13px">Included with College Prep or Board Exam Prep.</p>
 <sc-for list="{{ assessments }}" as="a" hint-placeholder-count="6">
 <div id="{{ a.anchorId }}" style="border: 1px solid #E3E7F0; border-radius: 16px; padding: 14px; display: flex; gap: 12px; align-items: center">
@@ -91,8 +91,9 @@ style: 'flex: 1; padding: 12px; border: 0; background: transparent; font: inheri
 const video = this.video;
 const featured = video.id === 'circles-arcs';
 const saved = this.state.saved;
+const checklist = video.id === 'upcat-checklist';
 return {
-giftTarget: { recipient: video.by === 'Kuya Jun Chem' ? 'kuya_jun' : 'creator:' + video.by, name: video.by, source: video.t },
+giftTarget: { recipient: video.by === 'Kuya Jun Chem' ? 'kuya_jun' : 'creator:' + video.by, name: video.by, source: video.t, videoId: video.id },
 video, backHref: this.backHref, timecode: featured ? '6:21' : '0:00',
 creatorMeta: featured ? 'Independent Creator · 1.1k learners' : video.cat + ' · ' + video.views + ' views',
 savePressed: String(saved), saveLabel: saved ? 'Saved' : 'Save',
@@ -105,19 +106,19 @@ toggleSaved: () => {
     this.setState({ saveNotice: 'Could not update saved videos in this browser.' });
   }
 },
-tabs, doneCount: 2, asmtCount: 5, tabNotes: featured && tab === 'Assessments', noAssessments: !featured && tab === 'Assessments', tabNext: tab === 'Up next',
+tabs, doneCount: featured ? 2 : 0, asmtCount: featured ? 5 : 1, tabNotes: (featured || checklist) && tab === 'Assessments', noAssessments: !featured && !checklist && tab === 'Assessments', tabNext: tab === 'Up next',
 likes: (featured ? 842 : 0) + (l ? 1 : 0), likePressed: l ? 'true' : 'false', like: () => this.setState({ liked: !l }),
 likeStyle: 'display: flex; gap: 8px; align-items: center; padding: 11px 16px; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer; ' + (l ? 'background: #3B3FD8; color: #FFFFFF; border: 1.5px solid #3B3FD8;' : 'background: #FFFFFF; color: #10162F; border: 1.5px solid #C4CAD9;'),
 commentCount: featured ? 3 : 0,
 comments: featured ? [{ n: 'bea_r', w: '2d', t: 'The 4:12 part finally made arc length click for me. Salamat po!', ini: 'BR', bg: '#ECEDFF' }, { n: 'marco.ph', w: '3d', t: 'Can you do one on sector area next?', ini: 'MP', bg: '#FFF4D1' }, { n: 'ana.studies', w: '1w', t: 'Saved this for review week.', ini: 'AS', bg: '#DDF5EF' }] : [],
-assessments: [
+assessments: (checklist ? [['upcat-test-day-check', '2 questions', '#FFF4D1', 'M5 4h14v16H5zM8 9h8M8 14h8', '']] : [
 ['circles-quiz', '3 questions', '#ECEDFF', 'M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15M12 19h.01', '8/10'],
 ['arc-length', '3 problems', '#FFF4D1', 'M4 6h16M4 12h10M4 18h7', ''],
 ['sector-area', '3 problems', '#DDF5EF', 'M4 20l4-1 11-11-3-3L5 16zM14 6l3 3', ''],
 ['geometry-mock', '3 questions · 6 min', '#FFEDDF', 'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2 2M10 2h4', ''],
 ['circle-formulas', '5 cards', '#ECEDFF', 'M7 4h12v14H7zM4 7v13h12', 'Reviewed'],
 ['geometry-reviewer', '3 topics with worked examples', '#FFF4D1', 'M5 3h14v18H5zM8 8h8M8 12h8M8 16h6', '']
-].map(([id, meta, bg, d, score]) => {
+]).map(([id, meta, bg, d, score]) => {
   const { title, type } = sharedResources.get(id);
   const action = score ? 'Retake' : type === 'Reviewer' ? 'Read' : 'Start';
   const link = sharedResources.link(id, action);

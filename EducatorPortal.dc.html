@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <title>Rebyu — Educator portal dashboard</title>
 <script src="./support.js"></script>
+<script src="./gift-ledger.js?v=3"></script>
+<script src="./educator-billing.js"></script>
 </head>
 <body>
 <x-dc>
@@ -35,7 +37,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
 <div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; color: #4A5270; font-weight: 600">Enrolled students</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; font-weight: 800">2,418</span><span style="font-size: 13px; color: #3B3FD8; font-weight: 600">+86 this week</span></div>
 <div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; color: #4A5270; font-weight: 600">Active courses</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; font-weight: 800">6</span><span style="font-size: 13px; color: #4A5270">2 drafts</span></div>
-<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 14px; color: #4A5270; font-weight: 600">Available balance</span><span style="font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 999px; background: #FFF4D1; color: #6B4A00">Planned</span></div><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; font-weight: 800">₱48,250</span><span style="font-size: 13px; color: #4A5270">₱12,900 pending</span></div>
+<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 14px; color: #4A5270; font-weight: 600">Available balance</span><span style="font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 999px; background: #FFF4D1; color: #6B4A00">Planned</span></div><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; font-weight: 800">₱48,250</span><span style="font-size: 13px; color: #4A5270">₱12,900 pending</span><a href="Wallet.dc.html#creator-earnings" style="font-size:13px;font-weight:700">Creator earnings · {{ creatorAvailable }} available →</a><a href="Wallet.dc.html#center-bill" style="font-size:13px;font-weight:700">Monthly center bill · {{ centerDue }} due →</a></div>
 <div style="background: #3B3FD8; color: #FFFFFF; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; color: #E4E5FF; font-weight: 600">AI credits</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; font-weight: 800">1,250</span><div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 13px; color: #E4E5FF">~45 mock exams left</span><a href="AICredits.dc.html" style="padding: 6px 10px; border-radius: 10px; background: #FFC93C; color: #10162F; font-size: 13px; font-weight: 700; text-decoration: none">+ Buy credits</a></div></div>
 </div>
 
@@ -85,7 +87,9 @@ const activity = [
 { text: 'Payout of ₱20,000 to BDO •••• 4821 completed', when: 'Yesterday', tint: '#DDF5EF', d: 'M5 12l5 5 9-10' },
 { text: 'Draft “LET Secondary Math Major” saved', when: '2 days ago', tint: '#F0F2F7', d: 'M4 6h16M4 12h10M4 18h7' }
 ];
-return { courses, activity, showAlert: this.state.alert, dismiss: () => this.setState({ alert: false }) };
+return {
+  creatorAvailable: giftLedger.format(giftLedger.summary('creator:Bituin Review Hub').available),
+  centerDue: educatorBilling.peso(educatorBilling.paid() ? 0 : educatorBilling.amount()), courses, activity, showAlert: this.state.alert, dismiss: () => this.setState({ alert: false }) };
 }
 }
 </script>

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Rebyu — Channel</title>
 <script src="./support.js"></script>
+<script src="./gift-ledger.js?v=3"></script>
 </head>
 <body>
 <x-dc>
@@ -37,18 +38,26 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4"><div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 18px; padding: 16px"><div style="font-size: 12px; color: #4A5270; font-weight: 600">{{ k.l }}</div><b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px">{{ k.v }}</b><div style="font-size: 12px; color: #0F6B5A; font-weight: 700">{{ k.d }}</div></div></sc-for>
 </div>
 
-<section style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; overflow: hidden">
+<section aria-label="Channel earnings" style="display:grid;gap:12px;padding:20px;border-radius:22px;border:1px solid #E3E7F0;background:#FFF">
+<h2 style="margin:0;font-size:21px">Channel earnings</h2>
+<p style="margin:0;color:#4A5270;font-size:14px">Earn from gifts and the first eligible access to study resources attached to your videos. Amounts are simulated.</p>
+<dl style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:0">
+<sc-for list="{{ earnings }}" as="item"><div style="background:#F5F7FB;border-radius:12px;padding:12px"><dt style="font-size:13px;color:#4A5270">{{ item.label }}</dt><dd style="margin:4px 0 0;font-size:20px;font-weight:800">{{ item.value }}</dd></div></sc-for>
+</dl>
+<a href="Wallet.dc.html#creator-earnings" style="font-size:14px;font-weight:700">View Wallet &amp; Payouts →</a>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; overflow-x: auto">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 14px 18px; border-bottom: 1px solid #EEF0F5">
 <div role="tablist" aria-label="Videos" style="display: flex; gap: 4px; background: #F5F7FB; border-radius: 10px; padding: 3px"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.go }}" style="{{ t.style }}">{{ t.label }} · {{ t.n }}</button></sc-for></div>
 <input type="search" value="{{ q }}" onChange="{{ onQ }}" placeholder="Search your videos" style="height: 38px; border-radius: 10px; border: 1px solid #E3E7F0; padding: 0 12px; font: inherit; min-width: 240px">
 </div>
-<div style="display: grid; grid-template-columns: 2.6fr 1.2fr 0.8fr 0.8fr 0.8fr 1fr 90px; gap: 10px; padding: 10px 18px; font-size: 11px; font-weight: 800; letter-spacing: 0.05em; color: #5A6280; text-transform: uppercase; background: #F9FAFC"><span>Video</span><span>Linked to</span><span>Views</span><span>Likes</span><span>Comments</span><span>Visibility</span><span></span></div>
-<sc-for list="{{ rows }}" as="v" hint-placeholder-count="5"><div style="display: grid; grid-template-columns: 2.6fr 1.2fr 0.8fr 0.8fr 0.8fr 1fr 90px; gap: 10px; padding: 12px 18px; border-top: 1px solid #EEF0F5; align-items: center; font-size: 13px">
-<span style="display: flex; gap: 12px; align-items: center"><span style="width: 104px; height: 58px; border-radius: 10px; background: {{ v.bg }}; flex: none; position: relative; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11px; text-align: center; padding: 4px; box-sizing: border-box">{{ v.short }}<span style="position: absolute; right: 4px; bottom: 4px; background: #10162F; color: #FFFFFF; border-radius: 4px; padding: 1px 4px; font-size: 10px">{{ v.len }}</span></span><span><b style="font-size: 14px">{{ v.t }}</b><br><span style="font-size: 12px; color: #4A5270">{{ v.date }} · {{ v.asmt }}</span></span></span>
+<div style="display: grid; grid-template-columns: 2.6fr 1.2fr 0.8fr 0.8fr 0.8fr 1fr 90px; min-width: 740px; gap: 10px; padding: 10px 18px; font-size: 11px; font-weight: 800; letter-spacing: 0.05em; color: #5A6280; text-transform: uppercase; background: #F9FAFC"><span>Video</span><span>Linked to</span><span>Views</span><span>Likes</span><span>Comments</span><span>Visibility</span><span></span></div>
+<sc-for list="{{ rows }}" as="v" hint-placeholder-count="5"><div style="display: grid; grid-template-columns: 2.6fr 1.2fr 0.8fr 0.8fr 0.8fr 1fr 90px; min-width: 740px; gap: 10px; padding: 12px 18px; border-top: 1px solid #EEF0F5; align-items: center; font-size: 13px">
+<span style="display: flex; gap: 12px; align-items: center"><span style="width: 104px; height: 58px; border-radius: 10px; background: {{ v.bg }}; flex: none; position: relative; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11px; text-align: center; padding: 4px; box-sizing: border-box">{{ v.short }}<span style="position: absolute; right: 4px; bottom: 4px; background: #10162F; color: #FFFFFF; border-radius: 4px; padding: 1px 4px; font-size: 10px">{{ v.len }}</span></span><span><b style="font-size: 14px">{{ v.t }}</b><br><span style="font-size: 12px; color: #4A5270">{{ v.date }} · {{ v.asmt }}</span><sc-if value="{{ v.earnings }}"><br><b style="font-size:12px;color:#0F6B5A">{{ v.earnings }} earned</b></sc-if></span></span>
 <span style="color: #4A5270">{{ v.link }}</span>
 <b>{{ v.views }}</b><span>{{ v.likes }}</span><span>{{ v.comments }}</span>
 <span style="{{ v.visStyle }}">{{ v.vis }}</span>
-<span style="display: flex; gap: 6px"><a href="VideoWatch.dc.html" aria-label="{{ v.viewLabel }}" style="padding: 6px 9px; border-radius: 8px; border: 1px solid #E3E7F0; text-decoration: none; font-size: 12px">↗</a><button type="button" onClick="{{ v.del }}" aria-label="{{ v.delLabel }}" style="padding: 6px 9px; border-radius: 8px; border: 1px solid #E3E7F0; background: #FFFFFF; cursor: pointer; font-size: 12px">🗑</button></span>
+<span style="display: flex; gap: 6px"><a href="{{ v.href }}" aria-label="{{ v.viewLabel }}" style="padding: 6px 9px; border-radius: 8px; border: 1px solid #E3E7F0; text-decoration: none; font-size: 12px">↗</a><button type="button" onClick="{{ v.del }}" aria-label="{{ v.delLabel }}" style="padding: 6px 9px; border-radius: 8px; border: 1px solid #E3E7F0; background: #FFFFFF; cursor: pointer; font-size: 12px">🗑</button></span>
 </div></sc-for>
 <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><div style="padding: 30px; text-align: center; color: #4A5270">No videos here yet.</div></sc-if>
 </section>
@@ -101,9 +110,14 @@ class Component extends DCLogic {
 constructor(props) { super(props); this.state = { tab: 'pub', q: '', added: [], deleted: [], up: false, file: false, title: '', tried: false, att: {}, vis: 'Public', toast: '' }; }
 renderVals() {
 const st = this.state;
+const account = giftLedger.summary('creator:Bituin Review Hub');
+const videoAccess = account.resourceAccess.filter(item => item.channel === 'Videos');
+const videoGifts = account.gifts.filter(item => item.videoId || ['UPCAT test-day checklist', 'Inference questions explained'].includes(item.source));
+const sum = items => items.reduce((total, item) => total + item.centavos, 0);
+const accessAmount = sum(videoAccess), giftsAmount = sum(videoGifts);
 const BASE = [
-{ t: 'Circles & arcs: full walkthrough', short: 'Circles & arcs', bg: '#FFF4D1', len: '18:40', date: 'Nov 24', link: 'LET Secondary Math Major', views: '8.4k', likes: 842, comments: 3, vis: 'Public', asmt: '5 assessments · 2 files', status: 'pub' },
-{ t: 'UPCAT test-day checklist', short: 'Test day', bg: '#FFEDDF', len: '9:30', date: 'Nov 2', link: 'Not linked', views: '21k', likes: '1.9k', comments: 48, vis: 'Public', asmt: '1 quiz', status: 'pub' },
+{ id: 'circles-arcs', t: 'Circles & arcs: full walkthrough', short: 'Circles & arcs', bg: '#FFF4D1', len: '18:40', date: 'Nov 24', link: 'LET Secondary Math Major', views: '8.4k', likes: 842, comments: 3, vis: 'Public', asmt: '5 assessments · 2 files', status: 'pub' },
+{ id: 'upcat-checklist', t: 'UPCAT test-day checklist', short: 'Test day', bg: '#FFEDDF', len: '9:30', date: 'Nov 2', link: 'Not linked', views: '21k', likes: '1.9k', comments: 48, vis: 'Public', asmt: '1 quiz', status: 'pub' },
 { t: 'Child and Adolescent Development recap', short: 'Child dev', bg: '#DDF5EF', len: '32:05', date: 'Nov 20', link: 'LET Full Review 2027', views: '1.2k', likes: 210, comments: 12, vis: 'Enrolled only', asmt: '1 quiz', status: 'pub' },
 { t: 'Mock exam #3 answer walkthrough', short: 'Mock #3', bg: '#ECEDFF', len: '41:10', date: 'Draft', link: 'LET Full Review 2027', views: '—', likes: '—', comments: '—', vis: 'Enrolled only', asmt: 'Needs an assessment to publish', status: 'draft' }
 ];
@@ -114,6 +128,8 @@ const tabs = [['pub', 'Published', pub.length], ['draft', 'Drafts', drafts.lengt
 const q = st.q.trim().toLowerCase();
 const rows = (st.tab === 'pub' ? pub : drafts).filter(v => !q || v.t.toLowerCase().includes(q)).map(v => ({ ...v,
   visStyle: 'padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; justify-self: start; ' + (v.vis === 'Public' ? 'background: #DDF5EF; color: #0F6B5A;' : v.vis === 'Unlisted' ? 'background: #F5F7FB; color: #4A5270;' : 'background: #ECEDFF; color: #3B3FD8;'),
+  href: v.id ? 'VideoWatch.dc.html?v=' + v.id : 'VideoWatch.dc.html',
+  earnings: v.id === 'upcat-checklist' ? giftLedger.format(sum(videoAccess.filter(item => item.videoId === v.id)) + sum(videoGifts.filter(item => item.videoId === v.id || item.source === v.t))) : '',
   viewLabel: 'Open ' + v.t, delLabel: 'Delete ' + v.t, del: () => this.setState({ deleted: [...st.deleted, v.i], toast: 'Video deleted.' }) }));
 const ATT = ['Quiz', 'Practice set', 'Problem solving', 'Timed mock', 'Flashcards'];
 const chip = on => 'padding: 8px 12px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; ' + (on ? 'border: 1.5px solid #3B3FD8; background: #ECEDFF; color: #3B3FD8;' : 'border: 1px solid #E3E7F0; background: #FFFFFF; color: #4A5270;');
@@ -129,6 +145,8 @@ const make = status => ({ t: st.title.trim(), short: st.title.trim().split(' ').
 const canPub = st.file && st.title.trim() && nAtt > 0;
 const finish = status => { if (!st.title.trim() || (status === 'pub' && !nAtt)) return this.setState({ tried: true }); this.setState({ added: [make(status), ...st.added], up: false, file: false, title: '', tried: false, att: {}, files: [], tab: status, toast: status === 'pub' ? 'Video published to your channel.' : 'Saved as a draft.' }); };
 return {
+  earnings: [['Total from videos', accessAmount + giftsAmount], ['Resource access', accessAmount], ['Gifts', giftsAmount]]
+    .map(([label, value]) => ({ label, value: giftLedger.format(value) })),
   vidCount: pub.length, toast: st.toast, tabs, rows, empty: !rows.length, q: st.q, onQ: e => this.setState({ q: e.target.value }),
   kpis: [{ l: 'Views · 28 days', v: '64.5k', d: '+12% vs last period' }, { l: 'Watch time', v: '3,940 h', d: '+8%' }, { l: 'New followers', v: '1,204', d: '+19%' }, { l: 'Enrolled from videos', v: '86', d: '+23 this month' }],
   up: st.up, openUpload: () => this.setState({ up: true, toast: '' }), closeUpload: () => this.setState({ up: false }),

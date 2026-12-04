@@ -48,6 +48,7 @@
         ...resource.creator,
         source: resource.title,
         channel: resource.channel,
+        videoId: resource.videoId,
         centavos: accessValue,
         openedAt: Date.now(),
       }));
@@ -79,7 +80,7 @@
     if (!option || !target.recipient || target.recipient === self) throw new Error('Invalid gift');
     const ledger = read();
     ledger.gifts.unshift({ recipient: target.recipient, name: target.name, sender: self,
-      source: target.source, gift: giftId, centavos: option.centavos });
+      source: target.source, videoId: target.videoId, gift: giftId, centavos: option.centavos });
     localStorage.setItem(key, JSON.stringify(ledger));
   }
 

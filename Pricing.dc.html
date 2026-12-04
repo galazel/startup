@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebyu — Pricing</title>
 <script src="./support.js?v=5"></script>
+<script src="./educator-billing.js"></script>
 </head>
 <body>
 <x-dc>
@@ -216,7 +217,7 @@ a:hover{color:#272aa8}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2400}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { aud: 'learner', lpack: 1, nStu: 20, nInst: 3, nCo: 1 }; }
+constructor(props) { super(props); this.state = { aud: 'learner', lpack: 1, nStu: educatorBilling.sample.enrollments, nInst: educatorBilling.sample.instructors, nCo: educatorBilling.sample.coAdmins }; }
 renderVals() {
 const st = this.state;
 const fmt = n => '₱' + n.toLocaleString('en-US');
@@ -229,7 +230,7 @@ const n = v => Math.floor(v).toLocaleString('en-US');
 const P = [['Starter', 500, 299], ['Pro', 2500, 1199], ['Center Pack', 10000, 3999]];
 const nI = st.nInst ?? 3, nC = st.nCo ?? 1;
 const nS = st.nStu ?? 20;
-const SEAT_FEE = 150, ENROLLMENT_FEE = 150;
+const { seatFee: SEAT_FEE, enrollmentFee: ENROLLMENT_FEE } = educatorBilling;
 const seatMonthly = (nI + nC) * SEAT_FEE;
 const enrollmentSubtotal = nS * ENROLLMENT_FEE;
 return {

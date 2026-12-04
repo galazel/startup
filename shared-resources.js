@@ -3,6 +3,7 @@
   const community = 'Community.dc.html';
   const videoCreator = { recipient: 'creator:Sir Migs Math', name: 'Sir Migs Math' };
   const catalog = {
+    'upcat-test-day-check': { title: 'UPCAT test-day check', type: 'Quiz', page: 'Quiz.dc.html', source: video + '?v=upcat-checklist', videoId: 'upcat-checklist', creator: { recipient: 'creator:Bituin Review Hub', name: 'Bituin Review Hub' } },
     'circles-quiz': { title: 'Circles & arcs check', type: 'Quiz', page: 'Quiz.dc.html', source: video },
     'arc-length': { title: 'Arc length problems', type: 'Practice set', page: 'Quiz.dc.html', source: video },
     'sector-area': { title: 'Show-your-solution: sector area', type: 'Problem solving', page: 'Quiz.dc.html', source: video },
@@ -16,8 +17,8 @@
   function get(id) {
     if (!Object.hasOwn(catalog, id)) return null;
     const resource = catalog[id];
-    return resource.source === video
-      ? { id, ...resource, creator: videoCreator, channel: 'Videos' }
+    return resource.source.startsWith(video)
+      ? { id, videoId: 'circles-arcs', creator: videoCreator, ...resource, channel: 'Videos' }
       : { id, ...resource, channel: 'Community' };
   }
 

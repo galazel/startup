@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Rebyu — Quiz</title>
-<script src="./gift-ledger.js?v=2"></script>
-<script src="./support.js?v=6"></script>
+<script src="./gift-ledger.js?v=3"></script>
+<script src="./support.js?v=7"></script>
 </head>
 <body>
 <x-dc>
@@ -46,6 +46,10 @@ renderVals() {
 const resource = sharedResources.requested();
 const tutor = new URLSearchParams(location.search).get('tutor');
 const sharedQuestions = {
+  'upcat-test-day-check': [
+    { text: 'Where should you check what to bring to the exam?', choices: ['Your official exam instructions', 'A forwarded group message', 'An old checklist from another exam', 'An unverified comment'], a: 0, why: 'Use the instructions from the exam organizer to confirm the current requirements.' },
+    { text: 'What should you check before leaving for the exam?', choices: ['Your old test results', 'Your assigned venue and reporting time', 'A friend’s venue only', 'The national weather average'], a: 1, why: 'Use your own exam instructions to confirm where and when to report.' }
+  ],
   'circles-quiz': [
     { text: 'An inscribed angle intercepts an arc of 130°. What is the angle?', choices: ['130°', '65°', '260°', '50°'], a: 1, why: 'An inscribed angle is half its intercepted arc.' },
     { text: 'What angle does a semicircle subtend at the center?', choices: ['45°', '90°', '180°', '360°'], a: 2, why: 'A semicircle is half of the full 360° turn.' },
