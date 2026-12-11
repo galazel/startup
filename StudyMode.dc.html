@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Rebyu — Study Mode</title>
 <script src="./tutor-library.js?v=1"></script>
+<script src="./tutor-guard.js"></script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -54,6 +55,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <span style="font-size: 12px; font-weight: 700; padding: 5px 9px; border-radius: 999px; background: #ECEDFF; color: #3B3FD8">AI-generated</span>
 </div>
 <div style="flex: 1; padding: 20px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto">
+<sc-if value="{{ tutorNotice }}"><p role="status" style="margin: 0; color: #4A5270; font-size: 14px">{{ tutorNotice }}</p></sc-if>
 <sc-for list="{{ messages }}" as="m" hint-placeholder-count="3">
 <div style="{{ m.wrapStyle }}">
 <div style="{{ m.bubbleStyle }}">{{ m.text }}</div>
@@ -90,6 +92,16 @@ this.state = { draft: '', msgs: [
 ] };
 }
 ask(q) {
+if (learnerPackages.balance().credits <= 0) {
+  this.setState({ tutorNotice: 'AI Tutor access requires credits.' });
+  return;
+}
+const checked = window.rebyuTutorGuard.check(q, 'AI Coach');
+if (!checked.allowed) {
+  this.setState({ tutorNotice: checked.message, draft: '' });
+  return;
+}
+this.setState({ tutorNotice: '' });
 if (q === 'Quiz me on page 12') {
   tutorLibrary.save(12);
   this.setState({ draft: '', msgs: [...this.state.msgs, { me: true, text: q }, {
@@ -108,7 +120,7 @@ bubbleStyle: 'max-width: 85%; padding: 12px 16px; border-radius: 18px; font-size
 }));
 const chips = ['Explain in Filipino', 'Give me an example', 'Quiz me on page 12'].map(label => ({ label, ask: () => this.ask(label) }));
 return {
-messages, chips, saveReadingQuiz: () => tutorLibrary.save(12), draft: this.state.draft,
+messages, chips, tutorNotice: this.state.tutorNotice || '', saveReadingQuiz: () => tutorLibrary.save(12), draft: this.state.draft,
 onDraft: (e) => this.setState({ draft: e.target.value }),
 send: () => { const q = this.state.draft.trim(); if (q) this.ask(q); }
 };

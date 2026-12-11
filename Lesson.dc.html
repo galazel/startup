@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebyu — Lesson</title>
 <script src="./tutor-library.js?v=1"></script>
+<script src="./tutor-guard.js"></script>
 <script src="./support.js"></script>
 <script src="./content-catalog.js"></script>
 <script src="./content-tools.js"></script>
@@ -110,6 +111,8 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div style="display: flex; gap: 10px; align-items: center"><span style="width: 34px; height: 34px; border-radius: 10px; background: #3B3FD8; color: #FFC93C; display: flex; align-items: center; justify-content: center; font-weight: 800">✦</span><div><div style="font-weight: 800">AI Tutor</div><div style="font-size: 12px; color: #4A5270">Knows this lesson and your mastery</div></div></div>
 <a href="Profile.dc.html?tab=ai" style="font-size: 12px; font-weight: 700; text-decoration: none">{{ creditBalance }} credits</a>
 </div>
+<sc-if value="{{ !isPreview }}"><div style="padding: 10px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; border-bottom: 1px solid #EEF0F5"><span style="font-size: 13px; font-weight: 700">AI Coach</span><a href="{{ guidedHref }}" style="padding: 8px 12px; border-radius: 10px; background: #ECEDFF; color: #3B3FD8; font-size: 13px; font-weight: 700; text-decoration: none">Guided Dialogue</a></div></sc-if>
+<sc-if value="{{ tutorNotice }}"><p role="status" style="margin: 0; padding: 10px 18px; color: #4A5270; font-size: 14px">{{ tutorNotice }}</p></sc-if>
 <div style="flex: 1; overflow-y: auto; padding: 16px 18px; display: flex; flex-direction: column; gap: 14px">
 <sc-for list="{{ messages }}" as="m" hint-placeholder-count="3">
 <div style="{{ m.wrap }}"><span style="{{ m.bubble }}">{{ m.text }}</span>
@@ -128,7 +131,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <sc-if value="{{ aiOn }}" hint-placeholder-val="{{ true }}">
 <div style="padding: 12px 18px; border-top: 1px solid #EEF0F5; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{ prompts }}" as="p" hint-placeholder-count="3"><button type="button" onClick="{{ p.ask }}" style="padding: 7px 10px; border-radius: 999px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer">{{ p.t }}</button></sc-for></div>
-<div style="display: flex; gap: 8px"><input type="text" value="{{ draft }}" onChange="{{ onDraft }}" placeholder="Ask about this lesson…" style="flex: 1; height: 44px; border-radius: 12px; border: 1px solid #E3E7F0; padding: 0 12px; font: inherit; font-size: 14px"><button type="button" onClick="{{ send }}" style="height: 44px; padding: 0 14px; border-radius: 12px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Send</button></div>
+<div style="display: flex; gap: 8px"><input type="text" value="{{ draft }}" onChange="{{ onDraft }}" maxlength="600" placeholder="Ask about this lesson…" style="flex: 1; height: 44px; border-radius: 12px; border: 1px solid #E3E7F0; padding: 0 12px; font: inherit; font-size: 14px"><button type="button" onClick="{{ send }}" style="height: 44px; padding: 0 14px; border-radius: 12px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Send</button></div>
 <span style="font-size: 11px; color: #5A6280">2 credits per question · AI answers can be wrong; check the lesson.</span>
 </div>
 </sc-if>
@@ -149,6 +152,12 @@ this.state = { pv, pvAs: 'weak', credits: pv ? 146 : c0, tutor: true, pick: null
 ] };
 }
 ask(q) {
+if (this.state.credits <= 0) return;
+const checked = window.rebyuTutorGuard.check(q, 'AI Coach', !!this.state.pv);
+if (!checked.allowed) {
+  this.setState({ tutorNotice: checked.message, draft: '' });
+  return;
+}
 const result = {
   'Give me 3 practice questions': { id: 2, title: 'Inscribed angles quick quiz', href: 'Quiz.dc.html?tutor=geometry' },
   'Make a mind map': { id: 3, title: 'Circle theorems', href: 'MindMap.dc.html?tutor=geometry' }
@@ -157,7 +166,7 @@ if (result && !this.state.pv) tutorLibrary.save(result.id);
 const reply = result
   ? { me: false, text: this.state.pv ? 'Here is a preview of ' + result.title + '.' : 'Saved to your Library: ' + result.title + '.', outputHref: result.href, outputLabel: 'Open ' + result.title }
   : { me: false, text: 'Sige! In short: an angle with its corner on the circle is half the arc it opens onto. Halimbawa, an 80° arc gives a 40° angle.' };
-this.setState({ draft: '', msgs: [...this.state.msgs, { me: true, text: q }, reply] });
+this.setState({ tutorNotice: '', draft: '', msgs: [...this.state.msgs, { me: true, text: q }, reply] });
 }
 renderVals() {
 const st = this.state;
@@ -196,7 +205,10 @@ topBack: st.pv ? (isInst ? 'InstCourses.dc.html?course=0' : 'CourseView.dc.html?
 masteryLabel: PV[pvKey][1], masteryInk: PV[pvKey][2],
 pvAs: Object.keys(PV).map(k => ({ label: PV[k][0], pressed: pvKey === k ? 'true' : 'false', pick: () => this.setState({ pvAs: k }),
 style: 'padding: 5px 10px; border-radius: 999px; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; ' + (pvKey === k ? 'background: #FFFFFF; color: #10162F; border: 1px solid #FFFFFF;' : 'background: transparent; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.6);') })) };
-return { ...pvVals, creditBalance: st.credits.toLocaleString(), aiOn: st.credits > 0, aiLocked: st.credits <= 0,
+const creditsOverride = params.get('credits');
+const guidedHref = 'GuidedDialogue.dc.html' + (creditsOverride === null ? '' : '?' + new URLSearchParams({credits: creditsOverride}));
+const tutorLocked = !st.pv && window.rebyuTutorGuard.status().locked_until > Date.now();
+return { ...pvVals, guidedHref, tutorNotice: st.tutorNotice || (tutorLocked ? 'Tutor access is temporarily locked.' : ''), creditBalance: st.credits.toLocaleString(), aiOn: st.credits > 0 && !tutorLocked, aiLocked: st.credits <= 0,
 outline: pvVals.hasDraft ? [{ title: draftTitle, lessons: draftSections.map(section => ({ title: section.title, href: '#' + section.id })) }] : outline,
 choices, messages, tutorOpen: st.tutor,
 toolbar: { backHref: pvVals.isPreview ? pvVals.pvBack : pvVals.topBack,

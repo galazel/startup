@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rebyu — Tutor safety alerts</title>
+<script src="./tutor-guard.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&amp;family=Inter:wght@400;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F7FB;color:#10162F;font-family:Inter,system-ui,sans-serif}
+.alerts{width:min(100% - 32px,1040px);margin:36px auto 60px}
+.alerts h1,.alerts h2{font-family:'Bricolage Grotesque',Inter,sans-serif}
+.alerts h1{font-size:clamp(35px,5vw,52px);margin:0}
+.alerts h2{margin:0;font-size:22px}
+.alerts p{color:#4A5270;line-height:1.55}
+.alerts-list{display:grid;gap:14px;margin-top:24px}
+.alert-row,.alert-empty{display:grid;gap:10px;padding:20px;border:1px solid #E3E7F0;border-radius:18px;background:#fff}
+.alert-row header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px}
+.alert-row p{margin:0}
+.alert-row blockquote{overflow-wrap:anywhere;white-space:pre-wrap;margin:0;padding:12px;background:#F5F7FB;border-radius:12px}
+.alert-row button{min-height:44px;padding:8px 14px;border:0;border-radius:12px;background:#3B3FD8;color:white;font:inherit;font-weight:700;cursor:pointer}
+.alert-state{background:#FFF4D1;border-radius:8px;padding:4px 8px;font-size:13px;font-weight:700}
+.alert-row button:focus-visible{outline:3px solid #10162F;outline-offset:3px}
+</style>
+</helmet>
+<main class="alerts">
+<h1>Tutor safety alerts</h1>
+<p>Admin preview. This queue shows demo messages recorded by the tutor in this browser.</p>
+<div class="alerts-list">
+<sc-if value="{{ empty }}"><div class="alert-empty"><h2>No alerts yet</h2><p>Demo alerts from Guided Dialogue and AI Coach will appear here.</p></div></sc-if>
+<sc-for list="{{ rows }}" as="alert">
+<article class="alert-row">
+<header><div><h2>{{ alert.category }}</h2><p>{{ alert.learner }} · {{ alert.surface }} · {{ alert.time }}</p></div><span class="alert-state">{{ alert.status }}</span></header>
+<blockquote>{{ alert.message }}</blockquote>
+<sc-if value="{{ alert.pending }}"><div><button type="button" onClick="{{ alert.follow }}">Follow up</button></div></sc-if>
+</article>
+</sc-for>
+</div>
+<p role="status">{{ notice }}</p>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { notice: '' }; }
+  renderVals() {
+    const guard = window.rebyuTutorGuard;
+    const rows = guard.alerts().slice().reverse().map(alert => ({
+      ...alert, pending: alert.status === 'Needs follow-up', time: new Date(alert.at).toLocaleString(),
+      follow: () => { guard.followUp(alert.id); this.setState({ notice: 'Alert marked followed up in this browser.' }); }
+    }));
+    return { rows, empty: !rows.length, notice: this.state.notice };
+  }
+}
+</script>
+</body>
+</html>

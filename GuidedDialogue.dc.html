@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rebyu — Guided Dialogue</title>
+<script src="./guided-dialogue.js"></script>
+<script src="./tutor-guard.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F7FB}
+.gd-app{min-height:100vh;display:grid;grid-template-columns:248px minmax(0,1fr);font-family:Inter,system-ui,sans-serif;color:#10162F}
+.gd-sidebar{background:#fff}
+.gd-main{min-width:0;padding:30px clamp(16px,3vw,42px) 48px;max-width:1240px}
+.gd-main *, .gd-main *::before{box-sizing:border-box}
+.gd-main :is(a,button,textarea):focus-visible{outline:3px solid #3B3FD8;outline-offset:3px}
+.gd-main :is(h1,h2,h3,p){margin:0}
+.gd-main :is(h1,h2,h3){font-family:'Bricolage Grotesque',Inter,sans-serif;line-height:1.12;letter-spacing:-.02em}
+.gd-main h1{font-size:clamp(35px,4.5vw,55px)}
+.gd-main h2{font-size:25px}
+.gd-main h3{font-size:19px}
+.gd-main p{line-height:1.6;color:#4A5270}
+.gd-top{display:grid;gap:8px;margin-block:17px 24px}
+.gd-main a{color:#3B3FD8;font-weight:700}
+.gd-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,32%);gap:18px;align-items:start}
+.gd-conversation,.gd-topics,.gd-practice{display:grid;gap:16px;padding:22px;background:#fff;border:1px solid #E3E7F0;border-radius:22px;min-width:0}
+.gd-topics{background:#ECEDFF}
+.gd-topics ol{display:grid;gap:10px;margin:0;padding-left:22px}
+.gd-topics li::marker{color:#3B3FD8;font-weight:700}
+.gd-topics small{display:block;margin-top:3px;color:#4A5270}
+.gd-messages,.gd-form{display:grid;gap:12px}
+.gd-message{display:grid;gap:6px;padding:14px;background:#F5F7FB;border-radius:14px;overflow-wrap:anywhere}
+.gd-message p{white-space:pre-wrap;color:#10162F}
+.gd-message[data-role=learner]{background:#ECEDFF;margin-left:min(8%,36px)}
+.gd-message small{color:#4A5270}
+.gd-form label{display:grid;gap:6px;font-weight:700;font-size:14px}
+.gd-form textarea{padding:10px 12px;width:100%;min-height:88px;border:1px solid #C4CAD9;border-radius:12px;font:inherit;resize:vertical}
+.gd-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.gd-btn{min-height:44px;padding:10px 14px;border:1px solid #C4CAD9;border-radius:12px;background:#fff;color:#10162F;font:inherit;font-weight:700;cursor:pointer}
+.gd-btn-primary{background:#3B3FD8;color:#fff;border-color:#3B3FD8}
+.gd-btn:disabled{opacity:.5;cursor:default}
+.gd-summary{display:grid;gap:10px;background:#FFF4D1;border-radius:16px;padding:16px}
+.gd-summary p{white-space:pre-wrap;color:#10162F}
+.gd-status{font-size:14px;color:#4A5270}
+.gd-status:empty{display:none}
+.gd-practice{margin-top:18px}
+.gd-choice{display:block;width:100%;text-align:left}
+@media(max-width:1000px){.gd-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:850px){.gd-app{grid-template-columns:minmax(0,1fr)}.gd-sidebar{display:none}}
+</style>
+</helmet>
+<div class="gd-app">
+<aside class="gd-sidebar"><dc-import name="Sidebar" active="workspace" hint-size="100%,1000px"></dc-import></aside>
+<main class="gd-main">
+<a href="Lesson.dc.html">‹ Back to lesson and AI Coach</a>
+<header class="gd-top"><h1>Guided Dialogue</h1><p>{{ lessonTitle }}</p></header>
+<div class="gd-layout">
+<section class="gd-conversation" aria-labelledby="dialogue-title">
+<h2 id="dialogue-title">{{ panelTitle }}</h2>
+<sc-if value="{{ idle }}"><p>Work through one lesson with a question at a time and finish with a summary.</p></sc-if>
+<sc-if value="{{ canStart }}"><div class="gd-actions"><button type="button" class="gd-btn gd-btn-primary" onClick="{{ start }}">Start dialogue</button></div></sc-if>
+<sc-if value="{{ blocked }}"><p role="alert">{{ gateMessage }}</p><sc-if value="{{ needsCredits }}"><a href="Upgrade.dc.html?product=credits">View AI credits</a></sc-if></sc-if>
+<div class="gd-messages" aria-label="Dialogue transcript">
+<sc-for list="{{ messages }}" as="m"><div class="gd-message" data-role="{{ m.role }}"><b>{{ m.speaker }}</b><p>{{ m.content }}</p><sc-if value="{{ m.source }}"><small>Source: {{ m.source }}</small></sc-if></div></sc-for>
+<sc-if value="{{ busy }}"><div class="gd-message"><b>Tutor</b><p>{{ streaming }}</p></div></sc-if>
+</div>
+<sc-if value="{{ busy }}"><div class="gd-actions"><button type="button" class="gd-btn" onClick="{{ cancel }}">Stop response</button></div></sc-if>
+<sc-if value="{{ canReply }}"><form class="gd-form" onSubmit="{{ reply }}">
+<label>Your reply<textarea value="{{ draft }}" onChange="{{ changeDraft }}" maxlength="600" placeholder="Explain your thinking…" required></textarea></label>
+<div class="gd-actions"><button type="submit" class="gd-btn gd-btn-primary" disabled="{{ emptyDraft }}">Send reply</button></div>
+</form></sc-if>
+<sc-if value="{{ canSummarize }}"><div class="gd-actions"><button type="button" class="gd-btn" onClick="{{ finish }}">End and summarize</button></div></sc-if>
+<sc-if value="{{ completed }}">
+<div class="gd-summary"><h3>Session summary</h3><p>{{ summary }}</p></div>
+<div class="gd-actions"><button type="button" class="gd-btn" onClick="{{ start }}" disabled="{{ blocked }}">Start a new dialogue</button></div>
+</sc-if>
+<div role="status" class="gd-status">{{ status }}</div>
+</section>
+<aside class="gd-topics" aria-labelledby="dialogue-topics">
+<h2 id="dialogue-topics">Lesson topics</h2>
+<ol><sc-for list="{{ topics }}" as="topic" hint-placeholder-count="3"><li><b>{{ topic.title }}</b><small>{{ topic.state }}</small></li></sc-for></ol>
+<p>Prototype with scripted hints from this lesson. Demo transcripts are saved in this browser after you finish.</p>
+</aside>
+</div>
+<sc-if value="{{ hasPractice }}">
+<section class="gd-practice" aria-labelledby="dialogue-practice">
+<h2 id="dialogue-practice">Practice what you covered</h2>
+<div class="gd-actions"><button class="gd-btn" type="button" onClick="{{ flashcards }}">Flashcards</button><button class="gd-btn" type="button" onClick="{{ quiz }}">Quiz</button><button class="gd-btn" type="button" onClick="{{ game }}">Match the topic</button></div>
+<sc-if value="{{ practiceActive }}">
+<p>{{ practiceProgress }}</p>
+<sc-if value="{{ practiceQuestion }}"><h3>{{ practiceQuestion }}</h3></sc-if>
+<sc-if value="{{ practiceAnswer }}"><p>{{ practiceAnswer }}</p></sc-if>
+<sc-if value="{{ isFlashcard }}"><div class="gd-actions"><button class="gd-btn" type="button" onClick="{{ flip }}">{{ flipLabel }}</button><button class="gd-btn" type="button" onClick="{{ advance }}">Next card</button></div></sc-if>
+<sc-for list="{{ practiceOptions }}" as="option"><button class="gd-btn gd-choice" type="button" onClick="{{ option.pick }}" disabled="{{ option.answered }}">{{ option.label }}</button></sc-for>
+<sc-if value="{{ practiceFeedback }}"><p role="status">{{ practiceFeedback }}</p><button class="gd-btn" type="button" onClick="{{ advance }}">Continue</button></sc-if>
+</sc-if>
+</section>
+</sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+const guide = window.rebyuGuidedDialogue;
+const guard = window.rebyuTutorGuard;
+const noPractice = { mode: '', i: 0, reveal: false, answer: null, score: 0 };
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { messages: [], covered: [], index: 0, mode: 'idle', draft: '', busy: false, streaming: '', status: '', summary: '', practice: noPractice };
+    this.controller = null;
+    const credits = new URLSearchParams(location.search).get('credits');
+    this.creditOverride = credits === null ? null : Number(credits) || 0;
+  }
+
+  gate() {
+    const locked = guard.status().locked_until > Date.now();
+    const needsCredits = !locked && (this.creditOverride ?? learnerPackages.balance().credits) <= 0;
+    return { blocked: locked || needsCredits, needsCredits, gateMessage: locked ? 'Tutor access is temporarily locked.' : 'AI Tutor access requires credits.' };
+  }
+
+  async turn(action) {
+    if (this.controller || this.state.busy) return;
+    const gate = this.gate();
+    if (gate.blocked) return this.setState({ status: gate.gateMessage });
+    const st = this.state;
+    const isStart = action === 'start';
+    if (!isStart && st.mode !== 'active') return;
+    const draft = st.draft.trim();
+    if (action === 'reply') {
+      if (!draft || st.index >= guide.topics.length) return;
+      const check = guard.check(draft, 'Guided Dialogue');
+      if (!check.allowed) return this.setState({ status: check.message, draft: '' });
+    }
+    const history = isStart ? [] : [...st.messages];
+    if (action === 'reply') history.push({ role: 'learner', content: draft });
+    const controller = new AbortController();
+    this.controller = controller;
+    let streamed = '';
+    this.setState({ busy: true, streaming: '', status: 'Tutor response in progress.' });
+    try {
+      const result = await guide.request(action, { index: st.index, covered: st.covered, history: history.slice(-40) }, controller.signal, chunk => {
+        if (this.controller !== controller) return;
+        streamed += chunk;
+        this.setState({ streaming: streamed });
+      });
+      if (this.controller !== controller || controller.signal.aborted) return;
+      if (!result?.text?.trim()) throw new Error('The reply was empty.');
+      const next = { index: result.index, covered: result.covered, busy: false, streaming: '', status: '' };
+      if (action === 'summary') {
+        const saved = guide.save({ session_id: this.sessionId, learner_id: 'demo-learner', lesson_id: guide.lesson.id, topics: result.covered.map(i => guide.topics[i]), history, summary: result.text, completed_at: new Date().toISOString() });
+        this.setState({ ...next, summary: result.text, mode: 'complete', status: saved ? 'Session saved on this device.' : 'This session could not be saved on this device.' });
+      } else {
+        if (isStart) this.sessionId = crypto.randomUUID();
+        const messages = [...history, { role: 'tutor', content: result.text, source: result.source }];
+        this.setState({ ...next, messages, mode: 'active', draft: '', summary: '', practice: noPractice });
+      }
+    } catch (error) {
+      if (this.controller === controller && !controller.signal.aborted) this.setState({ busy: false, streaming: '', status: 'The tutor could not reply. Try again.' });
+    } finally {
+      if (this.controller === controller) this.controller = null;
+    }
+  }
+
+  cancelTurn() {
+    this.controller?.abort();
+    this.controller = null;
+    this.setState({ busy: false, streaming: '', status: 'Response stopped.' });
+  }
+
+  componentWillUnmount() { this.controller?.abort(); }
+
+  practiceVals() {
+    const { practice, covered, mode } = this.state;
+    const entries = guide.practice(covered);
+    const item = entries[practice.i];
+    const flash = practice.mode === 'flash';
+    const match = practice.mode === 'game';
+    const options = item && !flash ? (match ? item.matchOptions : item.options) : [];
+    const answer = item && (match ? item.topic : item.answer);
+    return {
+      hasPractice: mode === 'complete' && entries.length > 0, practiceActive: !!practice.mode,
+      practiceProgress: !item ? 'Score: ' + practice.score + ' of ' + entries.length : (flash ? 'Card ' : 'Item ') + (practice.i + 1) + ' of ' + entries.length,
+      practiceQuestion: item ? (match ? 'Which topic matches this rule? ' + item.fact : item.question) : '',
+      practiceAnswer: flash && practice.reveal && item ? item.answer + ' · ' + item.fact : '',
+      practiceFeedback: practice.answer === null ? '' : (practice.answer === answer ? 'Correct.' : 'Answer: ' + answer),
+      practiceOptions: options.map(label => ({ label, answered: practice.answer !== null, pick: () => this.setState({ practice: { ...practice, answer: label, score: practice.score + (label === answer ? 1 : 0) } }) })),
+      isFlashcard: flash && !!item, flipLabel: practice.reveal ? 'Hide answer' : 'Show answer',
+      flip: () => this.setState({ practice: { ...practice, reveal: !practice.reveal } }),
+      advance: () => this.setState({ practice: { ...practice, i: flash ? (practice.i + 1) % entries.length : practice.i + 1, reveal: false, answer: null } }),
+      flashcards: () => this.setState({ practice: { ...noPractice, mode: 'flash' } }),
+      quiz: () => this.setState({ practice: { ...noPractice, mode: 'quiz' } }),
+      game: () => this.setState({ practice: { ...noPractice, mode: 'game' } })
+    };
+  }
+
+  renderVals() {
+    const st = this.state;
+    const gate = this.gate();
+    const idle = st.mode === 'idle', active = st.mode === 'active', completed = st.mode === 'complete';
+    return {
+      ...gate, ...this.practiceVals(), idle, completed, busy: st.busy, streaming: st.streaming, summary: st.summary, status: st.status,
+      lessonTitle: guide.lesson.title, panelTitle: idle ? 'Ready to start?' : 'Lesson conversation',
+      canStart: idle && !st.busy && !gate.blocked, canReply: active && !st.busy && !gate.blocked && st.index < guide.topics.length,
+      canSummarize: active && !st.busy && !gate.blocked, emptyDraft: !st.draft.trim(), draft: st.draft,
+      topics: guide.topics.map((title, i) => ({ title, state: st.covered.includes(i) ? 'Covered' : active && i === st.index ? 'In progress' : 'Upcoming' })),
+      messages: st.messages.map(m => ({ ...m, speaker: m.role === 'learner' ? 'You' : 'Tutor' })),
+      start: () => this.turn('start'), finish: () => this.turn('summary'), cancel: () => this.cancelTurn(),
+      changeDraft: event => this.setState({ draft: event.target.value }),
+      reply: event => { event.preventDefault(); this.turn('reply'); }
+    };
+  }
+}
+</script>
+</body>
+</html>
