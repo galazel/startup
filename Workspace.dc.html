@@ -15,6 +15,7 @@
 body{margin:0;background:#F5F7FB}
 a{color:#3B3FD8}a:hover{color:#272AA8}
 .workspace-tool{display:flex;flex-direction:column;align-items:center;gap:10px;width:104px;padding:4px 0;border:0;background:none;font:inherit;color:#10162F;text-decoration:none;cursor:pointer}
+.workspace-tool-guided{width:120px}
 .workspace-tool:hover{color:#3B3FD8}
 .workspace-tool:focus-visible{outline:3px solid #3B3FD8;outline-offset:3px;border-radius:12px}
 .workspace-tool-icon{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(16,22,47,.10)}
@@ -31,13 +32,17 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <a href="{{ creditHref }}" style="{{ creditChip }}">{{ creditLabel }}</a>
 </section>
 
-<section style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px">
+<section style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px clamp(12px, 1.4vw, 28px)">
 <sc-for list="{{ tools }}" as="t" hint-placeholder-count="7">
 <button type="button" onClick="{{ t.open }}" class="workspace-tool">
 <span class="workspace-tool-icon" style="background: {{ t.bg }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="{{ t.fg }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ t.d }}"></path></svg></span>
 <span style="font-size: 14px; font-weight: 700">{{ t.label }}</span>
 </button>
 </sc-for>
+<a href="{{ guidedHref }}" class="workspace-tool workspace-tool-guided">
+<span class="workspace-tool-icon" style="background:#D9DBFF"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#10162F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-7l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM7 9h8m-8 3h5"></path></svg></span>
+<span style="font-size: 14px; font-weight: 700; white-space: nowrap">Guided Dialogue</span>
+</a>
 <a href="CheatSheet.dc.html" class="workspace-tool">
 <span class="workspace-tool-icon" style="background:#DDF5EF"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#10162F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"></path></svg></span>
 <span style="font-size: 14px; font-weight: 700">Cheat sheet</span>
@@ -190,6 +195,8 @@ let _x = 0; try { const sp = new URLSearchParams(location.search); t0 = sp.get('
 this.state = { credits: c0, nwStep: 1, nwFiles: [], nwOff: {}, ws: 'all', wsAdded: [], toolWs: w0, newWs: false, nwName: '', nwFor: 'Entrance exam', nwColor: 0, nwTried: false, toolTried: false, gameIdx: 0, gameItems: '10', gameInfo: null, tool: t0, picked: { 0: true }, uploaded: false, courseName: '', courseDesc: '', lessons: '10', bank: '100', mode: 'auto' }; }
 renderVals() {
 const st0 = this.state;
+const creditsOverride = new URLSearchParams(location.search).get('credits');
+const guidedHref = 'GuidedDialogue.dc.html' + (creditsOverride === null ? '' : '?' + new URLSearchParams({ credits: creditsOverride }));
 const WS = [
   { name: 'UPCAT Prep', for: 'Entrance exam', color: '#3B3FD8', soft: '#ECEDFF', fileNames: ['UPCAT Reading Reviewer.pdf', 'Algebra Formulas.pdf', 'Philippine Literature Timeline.pptx'], files: 3, made: 4, weak: 'Algebra word problems · 41%' },
   { name: 'Chemistry finals', for: 'School subject', color: '#0F6B5A', soft: '#DDF5EF', fileNames: ['Stoichiometry Drills.pdf', 'Earth Science Notes.docx'], files: 2, made: 4, weak: 'Mole ratios · 36%' },
@@ -307,7 +314,7 @@ const gameName = activityTypes[gst.gameIdx][0];
 const courseVals = { isCourse: this.state.tool === 'course', isGame: this.state.tool === 'game', activities, gameName,
 gameItems: gst.gameItems, onGameItems: (e) => this.setState({ gameItems: e.target.value }),
 gameCost: Math.round(Number(gst.gameItems) * 0.6) };
-return { ...courseVals, ...wsVals, ...contentVals, ...nwVals, 
+return { ...courseVals, ...wsVals, ...contentVals, ...nwVals, guidedHref,
 ctaLabel: this.state.tool === 'game' ? 'Create ' + gameName : cur.cta, tools, toolTabs, cur, modal: curId !== null, close: () => this.setState({ tool: null }),
 addUpload: () => this.setState({ uploaded: true, picked: single ? { new: true } : { ...this.state.picked, new: true } }),
 uploadTitle: st0.toolWs ? 'Upload files to ' + st0.toolWs : 'Upload files', uploadNote: this.state.uploaded && st0.toolWs ? 'Saved to ' + st0.toolWs + ' and matched to its topics' : 'Drop PDFs, Word files or slides · [SIZE LIMIT]', fileRows, pickedCount, filesLabel: st0.toolWs ? 'Files in ' + st0.toolWs : 'Or pick from your uploads', inputType: single ? 'radio' : 'checkbox', singleNote: single ? ' (one file)' : '',
