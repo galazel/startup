@@ -13,8 +13,9 @@
 <style>
 body{margin:0;background:#F5F7FB}
 a{color:#3B3FD8}a:hover{color:#272AA8}
-.calendar-app{min-height:100vh;color:#10162F;font-family:Inter,system-ui,sans-serif;position:relative}
-.calendar-topbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:12px clamp(14px,2.5vw,38px);background:#fff;border-bottom:1px solid #E3E7F0;font-size:14px}
+.calendar-app{display:grid;grid-template-columns:226px minmax(0,1fr);min-height:100vh;color:#10162F;font-family:Inter,system-ui,sans-serif;position:relative}
+.calendar-sidebar{min-width:0;background:#fff}
+.calendar-topbar{display:none;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:12px clamp(14px,2.5vw,38px);background:#fff;border-bottom:1px solid #E3E7F0;font-size:14px}
 .calendar-topbar a{font-weight:700}
 .calendar-brand{font-family:'Bricolage Grotesque',Inter,sans-serif;font-size:23px;color:#10162F;text-decoration:none}
 .calendar-menu{position:relative;margin-left:auto;z-index:3}
@@ -78,12 +79,13 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 .calendar-task button[aria-pressed=true]+div strong{text-decoration:line-through}
 .calendar-notes textarea{width:100%;min-height:105px;resize:vertical;border:1px solid #D8DEEB;border-radius:12px;padding:6px 10px 0;color:#10162F;font-size:14px;line-height:27px;background:repeating-linear-gradient(#FFFCF4 0 26px,#E7DFC9 26px 27px) 0 7px}
 @media(max-width:900px){.calendar-panels{grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}}
-@media(max-width:800px){.calendar-main{padding:20px 14px 36px}.calendar-heading{margin-bottom:16px}.calendar-topbar{gap:8px 12px}}
+@media(max-width:800px){.calendar-app{grid-template-columns:minmax(0,1fr)}.calendar-sidebar{display:none}.calendar-topbar{display:flex}.calendar-main{padding:20px 14px 36px}.calendar-heading{margin-bottom:16px}.calendar-topbar{gap:8px 12px}}
 @media(max-width:440px){.calendar-topbar [aria-current=page]{display:none}.calendar-topbar{gap:7px 10px}.calendar-menu summary{padding-inline:8px}}
 @media(max-width:560px){.calendar-month-head{padding:12px}.calendar-grid{grid-auto-rows:minmax(53px,auto)}.calendar-day,.calendar-spacer{min-height:53px}.calendar-day{padding:4px;gap:2px}.calendar-date{width:23px;height:23px;font-size:12px}.calendar-chip{font-size:0;padding:0;width:10px;height:4px;display:block}.calendar-more{font-size:0}.calendar-day .calendar-chip+.calendar-more{display:none}.calendar-legend{gap:7px 9px;padding:10px;font-size:11px}.calendar-panels{grid-template-columns:minmax(0,1fr)}.calendar-agenda{order:-1}}
 </style>
 </helmet>
 <div class="calendar-app">
+<aside class="calendar-sidebar"><dc-import name="Sidebar" active="calendar" hint-size="100%,1000px"></dc-import></aside>
 <nav class="calendar-topbar" aria-label="Learner navigation">
 <a class="calendar-brand" href="Main.dc.html">Rebyu</a>
 <a href="Dashboard.dc.html">Dashboard</a><a href="Workspace.dc.html">Workspace</a><span aria-current="page">Calendar</span>
