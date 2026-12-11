@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Learn about careers at Rebyu and get in touch.">
+<meta name="description" content="Explore sample roles and learn about working at Rebyu.">
 <title>Rebyu — Careers</title>
 <script src="./support.js"></script>
 </head>
@@ -14,55 +14,171 @@
 <style>
 body { margin: 0; background: #F5F7FB; }
 .careers { background: #F5F7FB; color: #10162F; font-family: Inter, system-ui, sans-serif; }
-.careers h1, .careers h2 { margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 800; line-height: 1.05; letter-spacing: -.03em; }
+.careers *, .careers *::before, .careers *::after { box-sizing: border-box; }
+.careers h1, .careers h2, .careers h3 { margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 800; line-height: 1.08; letter-spacing: -.025em; }
+.careers h1 { font-size: clamp(48px, 6.5vw, 88px); }
+.careers h2 { font-size: clamp(34px, 4vw, 54px); }
+.careers h3 { font-size: 23px; }
 .careers p { margin: 0; color: #4A5270; line-height: 1.65; }
-.careers-hero { position: relative; isolation: isolate; overflow: hidden; padding: clamp(64px, 9vw, 120px) 24px; background: #ECEDFF; text-align: center; }
-.careers-hero::before, .careers-hero::after { position: absolute; z-index: -1; width: clamp(110px, 28vw, 420px); aspect-ratio: 1; border-radius: 50%; content: ""; }
-.careers-hero::before { top: -62%; right: -9%; background: #D9DBFF; }
-.careers-hero::after { bottom: -72%; left: -9%; background: #FFF4D1; }
-.careers-hero-inner { display: grid; justify-items: center; gap: 20px; max-width: 760px; margin: auto; }
-.careers h1 { font-size: clamp(46px, 7vw, 86px); }
-.careers h2 { font-size: clamp(28px, 4vw, 40px); }
-.careers-hero p { max-width: 560px; font-size: clamp(17px, 2vw, 20px); }
-.careers-details { box-sizing: border-box; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 1240px; margin: auto; padding: 56px 24px 72px; }
-.careers-card { display: grid; align-content: start; justify-items: start; gap: 16px; padding: clamp(24px, 4vw, 42px); border: 1px solid #E3E7F0; border-radius: 28px; background: #FFFFFF; }
-.careers-card-interest { background: #FFF4D1; border-color: #F0E0AA; }
-.careers-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; box-sizing: border-box; border-radius: 14px; padding: 12px 20px; font-weight: 700; text-decoration: none; color: #3B3FD8; }
-.careers-link-primary { background: #3B3FD8; color: #FFFFFF; }
-.careers-link-primary:hover { background: #272AA8; color: #FFFFFF; }
-.careers-link-secondary { border: 1.5px solid #C4CAD9; background: #FFFFFF; }
-.careers-link:focus-visible { outline: 3px solid #10162F; outline-offset: 4px; }
-@media (max-width: 700px) {
-  .careers-details { grid-template-columns: minmax(0, 1fr); padding: 32px 20px 48px; gap: 16px; }
+.careers :is(a, button, input, select, summary):focus-visible { outline: 3px solid #3B3FD8; outline-offset: 4px; }
+.careers-wrap { width: min(100% - 48px, 1240px); margin-inline: auto; }
+.careers-hero { position: relative; isolation: isolate; overflow: hidden; min-height: 500px; display: grid; align-items: center; padding-block: 86px; color: #FFFFFF; background: #10162F; }
+.careers-hero img, .careers-hero::before { position: absolute; inset: 0; width: 100%; height: 100%; }
+.careers-hero img { z-index: -2; object-fit: cover; object-position: 62% 48%; }
+.careers-hero::before { z-index: -1; content: ""; background: linear-gradient(90deg, #10162F 0%, rgb(16 22 47 / .92) 28%, rgb(16 22 47 / .38) 62%, rgb(16 22 47 / .12) 100%); }
+.careers-hero-copy { display: grid; justify-items: start; gap: 20px; max-width: 560px; }
+.careers-hero p { max-width: 420px; color: #F2F3FF; font-size: clamp(17px, 2vw, 20px); }
+.careers-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 12px 20px; border-radius: 14px; font-weight: 700; text-decoration: none; }
+.careers-button-gold { background: #FFC93C; color: #10162F; }
+.careers-button-gold:hover { background: #FFE08A; color: #10162F; }
+.careers-button-primary { background: #3B3FD8; color: #FFFFFF; }
+.careers-button-primary:hover { background: #272AA8; color: #FFFFFF; }
+.careers-hero a:focus-visible { outline-color: #FFC93C; }
+.careers-benefits { padding-block: 68px; background: #FFFFFF; }
+.careers-section-head { display: grid; gap: 10px; max-width: 680px; margin-bottom: 28px; }
+.careers-benefits .careers-section-head { margin-inline: auto; text-align: center; }
+.careers-benefit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.careers-benefit { display: grid; align-content: start; gap: 10px; padding: 24px; background: #ECEDFF; border-radius: 24px; }
+.careers-benefit:nth-child(2) { background: #FFF4D1; }
+.careers-benefit:nth-child(3) { background: #DDF5EF; }
+.careers-openings { padding-block: 72px; scroll-margin-top: 24px; }
+.careers-board { display: grid; grid-template-columns: minmax(0, 1fr) 286px; grid-template-areas: 'results filters'; gap: 24px; align-items: start; }
+.careers-filters { grid-area: filters; display: grid; gap: 14px; padding: 22px; border: 1px solid #E3E7F0; border-radius: 22px; background: #FFFFFF; }
+.careers-filters label { display: grid; gap: 6px; color: #10162F; font-size: 14px; font-weight: 700; }
+.careers-filters :is(input, select) { width: 100%; min-width: 0; min-height: 44px; padding: 9px 11px; border: 1px solid #C4CAD9; border-radius: 10px; background: #FFFFFF; color: #10162F; font: inherit; font-weight: 500; }
+.careers-filter-reset { justify-self: start; min-height: 36px; padding: 0; border: 0; color: #3B3FD8; background: none; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.careers-results { grid-area: results; min-width: 0; }
+.careers-count { margin-bottom: 12px !important; font-size: 14px; font-weight: 600; }
+.careers-jobs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 14px; }
+.careers-job, .careers-empty { border: 1px solid #E3E7F0; border-radius: 20px; background: #FFFFFF; }
+.careers-job summary { display: grid; gap: 10px; min-height: 166px; padding: 20px; cursor: pointer; border-radius: 20px; list-style: none; }
+.careers-job summary::-webkit-details-marker { display: none; }
+.careers-job summary:hover { background: #F9F9FF; }
+.careers-job summary > span:first-child { color: #3B3FD8; font-size: 13px; font-weight: 700; }
+.careers-job-title { color: #10162F; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-size: 24px; font-weight: 800; line-height: 1.12; }
+.careers-job-meta { color: #4A5270; line-height: 1.45; font-size: 14px; }
+.careers-job-action { color: #3B3FD8; font-size: 14px; font-weight: 700; }
+.careers-job-action::after { content: " +"; }
+.careers-job[open] .careers-job-action::after { content: " −"; }
+.careers-role-detail { display: grid; justify-items: start; gap: 14px; margin: 0 20px; padding-block: 16px 20px; border-top: 1px solid #E3E7F0; font-size: 15px; }
+.careers-role-detail a { font-weight: 700; }
+.careers-empty { display: grid; gap: 8px; padding: 24px; }
+.careers-interest { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; margin-bottom: 64px; padding: clamp(28px, 5vw, 56px); border-radius: 30px; background: #FFF4D1; }
+.careers-interest div { display: grid; gap: 12px; }
+.careers-interest h2 { font-size: clamp(30px, 3.5vw, 46px); }
+.careers-interest-actions { display: grid; justify-items: center; gap: 14px; }
+.careers-interest-actions > a:last-child { color: #3B3FD8; font-size: 14px; font-weight: 700; }
+@media (max-width: 940px) {
+  .careers-board { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'filters' 'results'; gap: 20px; }
+  .careers-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .careers-filters h3 { grid-column: 1 / -1; }
+}
+@media (max-width: 620px) {
+  .careers-hero { min-height: 540px; align-items: end; padding-block: 44px; }
+  .careers-hero::before { background: linear-gradient(0deg, #10162F 1%, rgb(16 22 47 / .94) 31%, rgb(16 22 47 / .32) 69%, rgb(16 22 47 / .15) 100%); }
+  .careers-hero img { object-position: 64% top; }
+  .careers-benefits, .careers-openings { padding-block: 48px; }
+  .careers-benefit-grid, .careers-jobs, .careers-interest { grid-template-columns: minmax(0, 1fr); }
+  .careers-interest-actions { justify-items: start; }
+}
+@media (max-width: 400px) {
+  .careers-filters { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
 </helmet>
 <dc-import name="SiteHeader" active="careers" hint-size="100%,80px"></dc-import>
 <main class="careers">
 <section class="careers-hero" aria-labelledby="careers-title">
-<div class="careers-hero-inner">
+<img src="careers-team.png" alt="" width="1536" height="1024" fetchpriority="high">
+<div class="careers-wrap"><div class="careers-hero-copy">
 <h1 id="careers-title">Careers at Rebyu</h1>
 <p>Help make exam preparation easier to access for Filipino learners.</p>
-<a class="careers-link careers-link-secondary" href="About.dc.html#team">Meet the team</a>
+<a class="careers-button careers-button-gold" href="#openings">View openings <span aria-hidden="true">↓</span></a>
+</div></div>
+</section>
+<section class="careers-benefits" aria-labelledby="benefits-title">
+<div class="careers-wrap">
+<div class="careers-section-head"><h2 id="benefits-title">Benefits of working with Rebyu</h2><p>Example benefits for the careers prototype. Actual benefits depend on the role and offer.</p></div>
+<div class="careers-benefit-grid">
+<article class="careers-benefit"><h3>Health coverage</h3><p>Health insurance that can help with everyday care and unexpected expenses.</p></article>
+<article class="careers-benefit"><h3>Remote work</h3><p>Work from home for roles that can be done remotely.</p></article>
+<article class="careers-benefit"><h3>Work–life balance</h3><p>Time off and flexible schedules where the role allows.</p></article>
+</div>
 </div>
 </section>
-<div class="careers-details">
-<section class="careers-card" aria-labelledby="careers-openings">
-<h2 id="careers-openings">Open roles</h2>
-<p>There are no roles listed here yet.</p>
+<section id="openings" class="careers-wrap careers-openings" aria-labelledby="openings-title">
+<div class="careers-section-head"><h2 id="openings-title">Job openings</h2><p>Browse sample roles to try the filters and see how a listing works.</p></div>
+<div class="careers-board">
+<section class="careers-filters" aria-labelledby="careers-filters-title">
+<h3 id="careers-filters-title">Filter jobs</h3>
+<label>Search jobs<input type="search" value="{{ query }}" onChange="{{ changeQuery }}" placeholder="Job title or keyword"></label>
+<label>Department<select value="{{ department }}" onChange="{{ changeDepartment }}"><option value="">All departments</option><sc-for list="{{ departments }}" as="option"><option value="{{ option }}">{{ option }}</option></sc-for></select></label>
+<label>Job type<select value="{{ jobType }}" onChange="{{ changeJobType }}"><option value="">All job types</option><sc-for list="{{ jobTypes }}" as="option"><option value="{{ option }}">{{ option }}</option></sc-for></select></label>
+<label>Location<select value="{{ location }}" onChange="{{ changeLocation }}"><option value="">Any location</option><sc-for list="{{ locations }}" as="option"><option value="{{ option }}">{{ option }}</option></sc-for></select></label>
+<button type="button" class="careers-filter-reset" onClick="{{ clearFilters }}">Clear filters</button>
 </section>
-<section class="careers-card careers-card-interest" aria-labelledby="careers-interest">
-<h2 id="careers-interest">Interested in working with us?</h2>
-<p>Tell us about your experience and how you’d like to contribute to Rebyu.</p>
-<a class="careers-link careers-link-primary" href="Contact.dc.html?topic=careers">Get in touch <span aria-hidden="true">→</span></a>
-</section>
+<div class="careers-results">
+<p role="status" class="careers-count">{{ resultCount }}</p>
+<div class="careers-jobs">
+<sc-for list="{{ jobs }}" as="job" key="{{ job.id }}">
+<details class="careers-job">
+<summary><span>{{ job.department }}</span><span class="careers-job-title">{{ job.title }}</span><span class="careers-job-meta">{{ job.location }} · {{ job.type }}</span><span class="careers-job-action">Role details</span></summary>
+<div class="careers-role-detail"><p>{{ job.description }}</p></div>
+</details>
+</sc-for>
 </div>
+<sc-if value="{{ noMatches }}"><div class="careers-empty"><h3>No matching roles</h3><p>Try a different keyword or clear the filters to see all sample roles.</p><button type="button" class="careers-filter-reset" onClick="{{ clearFilters }}">Show all roles</button></div></sc-if>
+</div>
+</div>
+</section>
+<section class="careers-wrap careers-interest" aria-labelledby="careers-interest">
+<div><h2 id="careers-interest">Interested in working with us?</h2><p>Tell us about your experience and how you’d like to contribute to Rebyu.</p></div>
+<div class="careers-interest-actions"><a class="careers-button careers-button-primary" href="Contact.dc.html?topic=careers">Get in touch <span aria-hidden="true">→</span></a><a href="About.dc.html#team">Meet the team</a></div>
+</section>
 </main>
 <dc-import name="SiteFooter" hint-size="100%,320px"></dc-import>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2100}}'>
+const sampleJobs = [
+  { id: 'review-writer', title: 'Exam Review Content Writer', department: 'Learning Content', type: 'Contract', location: 'Remote · Philippines', description: 'Write practice questions, explanations and review material for Filipino learners preparing for entrance and qualifying exams.' },
+  { id: 'support', title: 'Learner Support Associate', department: 'Learner Support', type: 'Full-time', location: 'Metro Manila', description: 'Help learners use their study plans, troubleshoot account issues and share recurring questions with the product team.' },
+  { id: 'frontend', title: 'Frontend Developer', department: 'Engineering', type: 'Full-time', location: 'Remote · Philippines', description: 'Build and maintain the learner and educator interfaces, with a focus on accessibility and mobile usability.' },
+  { id: 'partnerships', title: 'Educator Partnerships Coordinator', department: 'Partnerships', type: 'Part-time', location: 'Metro Manila', description: 'Help review centers and independent educators get their courses and teaching teams set up on Rebyu.' }
+];
+
+const emptyFilters = { query: '', department: '', jobType: '', location: '' };
+const departments = [...new Set(sampleJobs.map(job => job.department))].sort();
+const jobTypes = [...new Set(sampleJobs.map(job => job.type))].sort();
+const locations = [...new Set(sampleJobs.map(job => job.location))].sort();
+
 class Component extends DCLogic {
-  renderVals() { return {}; }
+  constructor(props) {
+    super(props);
+    this.state = { ...emptyFilters };
+  }
+
+  renderVals() {
+    const { query, department, jobType, location } = this.state;
+    const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    const jobs = sampleJobs.filter(job => {
+      const searchable = [job.title, job.department, job.type, job.location, job.description].join(' ').toLowerCase();
+      return (!department || job.department === department)
+        && (!jobType || job.type === jobType)
+        && (!location || job.location === location)
+        && terms.every(term => searchable.includes(term));
+    });
+
+    return {
+      query, department, jobType, location, departments, jobTypes, locations, jobs,
+      noMatches: jobs.length === 0,
+      resultCount: jobs.length === 1 ? '1 sample role' : jobs.length + ' sample roles',
+      changeQuery: event => this.setState({ query: event.target.value }),
+      changeDepartment: event => this.setState({ department: event.target.value }),
+      changeJobType: event => this.setState({ jobType: event.target.value }),
+      changeLocation: event => this.setState({ location: event.target.value }),
+      clearFilters: () => this.setState({ ...emptyFilters })
+    };
+  }
 }
 </script>
 </body>
