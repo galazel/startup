@@ -13,10 +13,16 @@
 <style>
 body{margin:0;background:#F5F7FB}
 a{color:#3B3FD8}a:hover{color:#272AA8}
-.calendar-app{display:flex;min-height:100vh;color:#10162F;font-family:Inter,system-ui,sans-serif;position:relative}
-.calendar-sidebar{flex:0 0 226px;min-width:0;background:#fff;border-right:1px solid #E3E7F0}
-.calendar-mobile-nav{display:none}
-.calendar-main{min-width:0;flex:1;padding:32px clamp(16px,2.7vw,44px) 48px}
+.calendar-app{min-height:100vh;color:#10162F;font-family:Inter,system-ui,sans-serif;position:relative}
+.calendar-topbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:12px clamp(14px,2.5vw,38px);background:#fff;border-bottom:1px solid #E3E7F0;font-size:14px}
+.calendar-topbar a{font-weight:700}
+.calendar-brand{font-family:'Bricolage Grotesque',Inter,sans-serif;font-size:23px;color:#10162F;text-decoration:none}
+.calendar-menu{position:relative;margin-left:auto;z-index:3}
+.calendar-menu summary{min-height:40px;display:flex;align-items:center;padding:0 12px;border:1px solid #D8DEEB;border-radius:10px;font-weight:700;cursor:pointer}
+.calendar-menu summary:focus-visible,.calendar-topbar a:focus-visible{outline:3px solid #3B3FD8;outline-offset:3px}
+.calendar-menu-panel{position:absolute;right:0;top:calc(100% + 8px);width:min(260px,90vw);max-height:62vh;overflow:auto;border-radius:16px;border:1px solid #D8DEEB;box-shadow:0 16px 34px #10162F26;background:#fff}
+.calendar-menu-panel nav{min-height:0!important}
+.calendar-main{min-width:0;padding:24px clamp(14px,2.5vw,38px) 48px}
 .calendar-main *, .calendar-main *::before{box-sizing:border-box}
 .calendar-main h1,.calendar-main h2{font-family:'Bricolage Grotesque',Inter,sans-serif;margin:0;line-height:1.08;letter-spacing:-.025em}
 .calendar-main h1{font-size:clamp(33px,4vw,48px)}
@@ -33,7 +39,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 .calendar-control-primary{background:#3B3FD8;color:#fff;border-color:#3B3FD8}
 .calendar-control-primary:hover{background:#272AA8}
 .calendar-control-clear{color:#9B3E10}
-.calendar-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,28%);gap:18px;align-items:start}
+.calendar-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
 .calendar-month,.calendar-panel{min-width:0;border:1px solid #E3E7F0;border-radius:22px;background:#fff;overflow:hidden}
 .calendar-month-head{padding:18px 20px;background:#ECEDFF}
 .calendar-month-head h2{font-size:clamp(25px,3vw,38px)}
@@ -42,7 +48,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 .calendar-week,.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
 .calendar-week{background:#F6F2FF;text-align:center;font-size:12px;font-weight:700;color:#4A5270}
 .calendar-week span{padding:11px 1px}
-.calendar-grid{background:#E3E7F0;gap:1px;border-block:1px solid #E3E7F0}
+.calendar-grid{grid-auto-rows:minmax(clamp(88px,calc((100svh - 310px) / var(--calendar-weeks)),146px),auto);background:#E3E7F0;gap:1px;border-block:1px solid #E3E7F0}
 .calendar-day,.calendar-spacer{min-width:0;min-height:88px;background:#fff}
 .calendar-spacer{background:#F8F9FC}
 .calendar-day{display:flex;flex-direction:column;gap:3px;align-items:stretch;padding:7px;border:0;color:#10162F;text-align:left;cursor:pointer;position:relative}
@@ -56,7 +62,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 .calendar-legend{display:flex;flex-wrap:wrap;gap:10px 14px;padding:13px 17px;font-size:12px;font-weight:600;color:#4A5270}
 .calendar-legend span{display:flex;align-items:center;gap:5px}
 .calendar-legend i{width:9px;height:9px;border-radius:3px;display:inline-block}
-.calendar-panels{display:grid;gap:14px;min-width:0}
+.calendar-panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;min-width:0;align-items:start}
 .calendar-panel{display:grid;gap:12px;padding:17px}
 .calendar-panel p{font-size:13px}
 .calendar-countdown{background:#10162F;color:#fff;border-color:#10162F;gap:5px}
@@ -71,14 +77,18 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 .calendar-task button{flex:0 0 30px;height:32px;border-radius:8px;cursor:pointer}
 .calendar-task button[aria-pressed=true]+div strong{text-decoration:line-through}
 .calendar-notes textarea{width:100%;min-height:105px;resize:vertical;border:1px solid #D8DEEB;border-radius:12px;padding:6px 10px 0;color:#10162F;font-size:14px;line-height:27px;background:repeating-linear-gradient(#FFFCF4 0 26px,#E7DFC9 26px 27px) 0 7px}
-@media(max-width:1140px){.calendar-layout{grid-template-columns:minmax(0,1fr)}.calendar-panels{grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));align-items:start}}
-@media(max-width:800px){.calendar-app{display:block}.calendar-sidebar{display:none}.calendar-mobile-nav{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;padding:15px 18px;background:#fff;border-bottom:1px solid #E3E7F0;font-size:14px}.calendar-mobile-nav a{font-weight:700}.calendar-main{padding:20px 14px 36px}.calendar-heading{margin-bottom:16px}}
-@media(max-width:560px){.calendar-month-head{padding:12px}.calendar-day,.calendar-spacer{min-height:53px}.calendar-day{padding:4px;gap:2px}.calendar-date{width:23px;height:23px;font-size:12px}.calendar-chip{font-size:0;padding:0;width:10px;height:4px;display:block}.calendar-more{font-size:0}.calendar-day .calendar-chip+.calendar-more{display:none}.calendar-legend{gap:7px 9px;padding:10px;font-size:11px}.calendar-panels{grid-template-columns:minmax(0,1fr)}.calendar-agenda{order:-1}}
+@media(max-width:900px){.calendar-panels{grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}}
+@media(max-width:800px){.calendar-main{padding:20px 14px 36px}.calendar-heading{margin-bottom:16px}.calendar-topbar{gap:8px 12px}}
+@media(max-width:440px){.calendar-topbar [aria-current=page]{display:none}.calendar-topbar{gap:7px 10px}.calendar-menu summary{padding-inline:8px}}
+@media(max-width:560px){.calendar-month-head{padding:12px}.calendar-grid{grid-auto-rows:minmax(53px,auto)}.calendar-day,.calendar-spacer{min-height:53px}.calendar-day{padding:4px;gap:2px}.calendar-date{width:23px;height:23px;font-size:12px}.calendar-chip{font-size:0;padding:0;width:10px;height:4px;display:block}.calendar-more{font-size:0}.calendar-day .calendar-chip+.calendar-more{display:none}.calendar-legend{gap:7px 9px;padding:10px;font-size:11px}.calendar-panels{grid-template-columns:minmax(0,1fr)}.calendar-agenda{order:-1}}
 </style>
 </helmet>
 <div class="calendar-app">
-<div class="calendar-sidebar"><dc-import name="Sidebar" active="calendar" hint-size="100%,1000px"></dc-import></div>
-<nav class="calendar-mobile-nav" aria-label="Learner"><strong>Rebyu</strong><a href="Dashboard.dc.html">Dashboard</a><a href="Workspace.dc.html">Workspace</a><span aria-current="page">Calendar</span></nav>
+<nav class="calendar-topbar" aria-label="Learner navigation">
+<a class="calendar-brand" href="Main.dc.html">Rebyu</a>
+<a href="Dashboard.dc.html">Dashboard</a><a href="Workspace.dc.html">Workspace</a><span aria-current="page">Calendar</span>
+<details class="calendar-menu"><summary>Learner menu</summary><div class="calendar-menu-panel"><dc-import name="Sidebar" active="calendar" hint-size="100%,1000px"></dc-import></div></details>
+</nav>
 <main class="calendar-main">
 <header class="calendar-heading">
 <div><h1>Study calendar</h1><p>See what’s scheduled, track completed sessions and plan ahead.</p></div>
@@ -99,7 +109,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </header>
 <div class="calendar-week" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
-<div class="calendar-grid" aria-label="Choose a study day">
+<div class="calendar-grid" style="{{ gridStyle }}" aria-label="Choose a study day">
 <sc-for list="{{ days }}" as="d" hint-placeholder-count="35">
 <sc-if value="{{ d.inMonth }}" hint-placeholder-val="{{ true }}">
 <button class="calendar-day" type="button" onClick="{{ d.pick }}" aria-label="{{ d.aria }}" aria-pressed="{{ d.selected }}" aria-current="{{ d.current }}"><span class="calendar-date">{{ d.label }}</span>
@@ -340,7 +350,7 @@ const focusList = topicData.filter((_, i) => st.topics[i]).map(([t, p]) => ({ t,
 const scale = dayCount / 6;
 return {
 planned: st.planned, days, selEvents, noSel: selEvents.length === 0,
-monthTitle, monthSummary: total ? completed + ' of ' + total + ' tasks completed' : 'No scheduled tasks this month',
+monthTitle, gridStyle: '--calendar-weeks:'+(cellCount/7), monthSummary: total ? completed + ' of ' + total + ' tasks completed' : 'No scheduled tasks this month',
 selTitle: dateLabel(st.selected,{weekday:'short',month:'short',day:'numeric'}),
 planExam: st.planExam, examFilter: st.examFilter, showCountdown: showPlan,
 countdown: remaining > 0 ? remaining+' '+(remaining===1?'day':'days') : remaining===0 ? 'Today' : 'Exam date passed',
