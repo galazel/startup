@@ -37,7 +37,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </sc-if>
 </div>
-<sc-for list="{{ after }}" as="l" hint-placeholder-count="4"><a href="{{ l.href }}" aria-current="{{ l.current }}" style="{{ l.style }}">{{ l.label }}</a></sc-for>
+<sc-for list="{{ after }}" as="l" hint-placeholder-count="3"><a href="{{ l.href }}" aria-current="{{ l.current }}" style="{{ l.style }}">{{ l.label }}</a></sc-for>
 </nav>
 <div style="display: flex; gap: 12px; align-items: center">
 <a href="SignIn.dc.html" style="padding: 12px 18px; border-radius: 12px; font-weight: 600; font-size: 15px; color: #10162F; text-decoration: none">Sign In</a>
@@ -64,7 +64,7 @@ style: 'display: flex; gap: 12px; align-items: center; padding: 10px; border-rad
 const open = this.state.open;
 return {
 before: [['home', 'Home', 'Main.dc.html'], ['about', 'About Us', 'About.dc.html']].map(mk),
-after: [['pricing', 'Pricing', 'Pricing.dc.html'], ['blog', 'Blog', 'Blog.dc.html'], ['careers', 'Careers', 'Careers.dc.html'], ['faq', 'FAQ', 'Main.dc.html#faq']].map(mk),
+after: [['pricing', 'Pricing', 'Pricing.dc.html'], ['blog', 'Blog', 'Blog.dc.html'], ['careers', 'Careers', 'Careers.dc.html']].map(mk),
 roles, open, expanded: open ? 'true' : 'false', toggle: () => this.setState({ open: !open }),
 caret: open ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6',
 whoStyle: 'display: flex; align-items: center; gap: 6px; padding: 6px 0; border: 0; background: none; font: inherit; cursor: pointer; ' + (inRole || open ? 'color: #3B3FD8; font-weight: 700;' : 'color: #4A5270; font-weight: 500;') + (inRole ? ' box-shadow: inset 0 -2px 0 #3B3FD8;' : '')
