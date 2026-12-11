@@ -37,8 +37,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 .calendar-control-primary{background:#3B3FD8;color:#fff;border-color:#3B3FD8}
 .calendar-control-primary:hover{background:#272AA8}
 .calendar-control-clear{color:#9B3E10}
-.calendar-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
-.calendar-month,.calendar-panel{min-width:0;border:1px solid #E3E7F0;border-radius:22px;background:#fff;overflow:hidden}
+.calendar-month{min-width:0;border:1px solid #E3E7F0;border-radius:22px;background:#fff;overflow:hidden}
 .calendar-month-head{padding:18px 20px;background:#ECEDFF}
 .calendar-month-head h1{font-size:clamp(25px,3vw,38px)}
 .calendar-month-head p{margin-top:5px;font-size:13px}
@@ -60,12 +59,10 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 .calendar-legend{display:flex;flex-wrap:wrap;gap:10px 14px;padding:13px 17px;font-size:12px;font-weight:600;color:#4A5270}
 .calendar-legend span{display:flex;align-items:center;gap:5px}
 .calendar-legend i{width:9px;height:9px;border-radius:3px;display:inline-block}
-.calendar-panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;min-width:0;align-items:start}
-.calendar-panel{display:grid;gap:12px;padding:17px}
-.calendar-panel p{font-size:13px}
-.calendar-countdown{background:#10162F;color:#fff;border-color:#10162F;gap:5px}
-.calendar-countdown p{color:#D8DCF3}
-.calendar-countdown strong{font-family:'Bricolage Grotesque',Inter,sans-serif;font-size:32px;line-height:1.1}
+.calendar-day-dialog{width:min(440px,calc(100% - 32px));max-height:calc(100% - 32px);padding:20px;border:1px solid #E3E7F0;border-radius:22px;background:#fff;color:#10162F}
+.calendar-day-dialog::backdrop{background:rgba(16,22,47,.45)}
+.calendar-day-dialog header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.calendar-day-dialog p{font-size:14px}
 .calendar-agenda-list{display:grid;gap:8px}
 .calendar-task{display:flex;align-items:center;gap:9px;border-radius:11px;padding:8px;min-width:0}
 .calendar-task>div{min-width:0;flex:1}
@@ -74,11 +71,9 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 .calendar-task a{font-weight:700}
 .calendar-task button{flex:0 0 30px;height:32px;border-radius:8px;cursor:pointer}
 .calendar-task button[aria-pressed=true]+div strong{text-decoration:line-through}
-.calendar-notes textarea{width:100%;min-height:105px;resize:vertical;border:1px solid #D8DEEB;border-radius:12px;padding:6px 10px 0;color:#10162F;font-size:14px;line-height:27px;background:repeating-linear-gradient(#FFFCF4 0 26px,#E7DFC9 26px 27px) 0 7px}
-@media(max-width:900px){.calendar-panels{grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}}
 @media(max-width:800px){.calendar-app{grid-template-columns:minmax(0,1fr)}.calendar-sidebar{display:none}.calendar-topbar{display:flex}.calendar-main{padding:20px 14px 36px}.calendar-topbar{gap:8px 12px}}
 @media(max-width:440px){.calendar-topbar [aria-current=page]{display:none}.calendar-topbar{gap:7px 10px}.calendar-menu summary{padding-inline:8px}}
-@media(max-width:560px){.calendar-month-head{padding:12px}.calendar-month-tools{flex-direction:column;align-items:flex-start}.calendar-actions label{flex-basis:100%}.calendar-grid{grid-auto-rows:minmax(53px,auto)}.calendar-day,.calendar-spacer{min-height:53px}.calendar-day{padding:4px;gap:2px}.calendar-date{width:23px;height:23px;font-size:12px}.calendar-chip{font-size:0;padding:0;width:10px;height:4px;display:block}.calendar-more{font-size:0}.calendar-day .calendar-chip+.calendar-more{display:none}.calendar-legend{gap:7px 9px;padding:10px;font-size:11px}.calendar-panels{grid-template-columns:minmax(0,1fr)}.calendar-agenda{order:-1}}
+@media(max-width:560px){.calendar-month-head{padding:12px}.calendar-month-tools{flex-direction:column;align-items:flex-start}.calendar-actions label{flex-basis:100%}.calendar-grid{grid-auto-rows:minmax(53px,auto)}.calendar-day,.calendar-spacer{min-height:53px}.calendar-day{padding:4px;gap:2px}.calendar-date{width:23px;height:23px;font-size:12px}.calendar-chip{font-size:0;padding:0;width:10px;height:4px;display:block}.calendar-more{font-size:0}.calendar-day .calendar-chip+.calendar-more{display:none}.calendar-legend{gap:7px 9px;padding:10px;font-size:11px}}
 </style>
 </helmet>
 <div class="calendar-app">
@@ -89,27 +84,6 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <details class="calendar-menu"><summary>Learner menu</summary><div class="calendar-menu-panel"><dc-import name="Sidebar" active="calendar" hint-size="100%,1000px"></dc-import></div></details>
 </nav>
 <main class="calendar-main">
-<div class="calendar-layout">
-<aside class="calendar-panels" aria-label="Study details and notes">
-<sc-if value="{{ showCountdown }}" hint-placeholder-val="{{ true }}"><section class="calendar-panel calendar-countdown"><p>{{ planExam }} exam countdown</p><strong>{{ countdown }}</strong><p>{{ examDateLabel }}</p></section></sc-if>
-<section class="calendar-panel calendar-agenda" aria-labelledby="study-agenda-title">
-<h2 id="study-agenda-title">{{ selTitle }}</h2>
-<sc-if value="{{ noSel }}" hint-placeholder-val="{{ false }}"><p>No study tasks scheduled for this day.</p></sc-if>
-<div class="calendar-agenda-list">
-<sc-for list="{{ selEvents }}" as="e" hint-placeholder-count="2">
-<div class="calendar-task" style="background:{{ e.bg }}">
-<button type="button" onClick="{{ e.toggle }}" aria-label="{{ e.aria }}" aria-pressed="{{ e.done }}" style="{{ e.check }}"><sc-if value="{{ e.done }}" hint-placeholder-val="{{ false }}">✓</sc-if></button>
-<div><strong>{{ e.t }}</strong><p>{{ e.kind }} · {{ e.time }}</p></div><a href="{{ e.href }}" aria-label="{{ e.openLabel }}">Open</a>
-</div>
-</sc-for>
-</div>
-</section>
-<section class="calendar-panel calendar-notes" aria-labelledby="study-notes-title">
-<h2 id="study-notes-title">Month notes</h2>
-<textarea aria-label="{{ notesLabel }}" placeholder="Write a reminder or study goal…" value="{{ monthNote }}" onChange="{{ changeNotes }}" maxlength="2000"></textarea>
-<p>{{ notesHint }}</p>
-</section>
-</aside>
 <section class="calendar-month" aria-labelledby="calendar-month-title">
 <header class="calendar-month-head">
 <div aria-live="polite"><h1 id="calendar-month-title">{{ monthTitle }}</h1><p>{{ monthSummary }}</p></div>
@@ -130,7 +104,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div class="calendar-grid" style="{{ gridStyle }}" aria-label="Choose a study day">
 <sc-for list="{{ days }}" as="d" hint-placeholder-count="35">
 <sc-if value="{{ d.inMonth }}" hint-placeholder-val="{{ true }}">
-<button class="calendar-day" type="button" onClick="{{ d.pick }}" aria-label="{{ d.aria }}" aria-pressed="{{ d.selected }}" aria-current="{{ d.current }}"><span class="calendar-date">{{ d.label }}</span>
+<button class="calendar-day" type="button" onClick="{{ d.pick }}" aria-haspopup="dialog" aria-label="{{ d.aria }}" aria-pressed="{{ d.selected }}" aria-current="{{ d.current }}"><span class="calendar-date">{{ d.label }}</span>
 <sc-for list="{{ d.events }}" as="e" hint-placeholder-count="2"><span class="calendar-chip" style="{{ e.chip }}" aria-hidden="true">{{ e.t }}</span></sc-for>
 <sc-if value="{{ d.more }}" hint-placeholder-val="{{ false }}"><span class="calendar-more" aria-hidden="true">{{ d.more }}</span></sc-if>
 </button></sc-if>
@@ -141,7 +115,21 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <span><i style="background:#3B3FD8"></i>Lesson</span><span><i style="background:#FFC93C"></i>Recall quiz</span><span><i style="background:#A8E6D7"></i>Review</span><span><i style="background:#FFBA9B"></i>Mock exam</span><span><i style="background:#B6BDD1"></i>Live class</span>
 </div>
 </section>
+<dialog id="calendar-day-dialog" class="calendar-day-dialog" aria-labelledby="study-agenda-title">
+<header>
+<h2 id="study-agenda-title">{{ selTitle }}</h2>
+<form method="dialog"><button class="calendar-control" type="submit">Close</button></form>
+</header>
+<sc-if value="{{ noSel }}" hint-placeholder-val="{{ false }}"><p>No study tasks scheduled for this day.</p></sc-if>
+<div class="calendar-agenda-list">
+<sc-for list="{{ selEvents }}" as="e" hint-placeholder-count="2">
+<div class="calendar-task" style="background:{{ e.bg }}">
+<button type="button" onClick="{{ e.toggle }}" aria-label="{{ e.aria }}" aria-pressed="{{ e.done }}" style="{{ e.check }}"><sc-if value="{{ e.done }}" hint-placeholder-val="{{ false }}">✓</sc-if></button>
+<div><strong>{{ e.t }}</strong><p>{{ e.kind }} · {{ e.time }}</p></div><a href="{{ e.href }}" aria-label="{{ e.openLabel }}">Open</a>
 </div>
+</sc-for>
+</div>
+</dialog>
 </main>
 
 <!-- Study plan builder (capstone: opened from "Update plan" on the calendar) -->
@@ -228,7 +216,6 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
 const PLAN_KEY = 'rebyu-calendar-plan';
-const NOTES_KEY = 'rebyu-calendar-notes';
 const dateKey = date => [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
 const dateFrom = key => new Date(key + 'T12:00:00');
 const addDays = (date, days) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + days, 12);
@@ -256,7 +243,7 @@ const defaults = {
 };
 const saved = stored(PLAN_KEY, {});
 this.state = { ...defaults, ...saved, month: monthOf(today), selected: today,
-  notes: stored(NOTES_KEY, {}), notesSaved: true, examFilter: '', builder: false, confirmClear: false };
+  examFilter: '', builder: false, confirmClear: false };
 }
 componentDidMount() {
   if (!stored(PLAN_KEY, null)) this.persistPlan();
@@ -297,7 +284,6 @@ const eventsFor = date => {
   }
   return events.map(([type,t,time])=>({type,t,time,key:dateKey(date)+'|'+type+'|'+t,...TYPES[type]}));
 };
-const monthKey = dateKey(st.month).slice(0,7);
 const monthTitle = dateLabel(st.month,{month:'long',year:'numeric'});
 const monthLength = new Date(st.month.getFullYear(),st.month.getMonth()+1,0).getDate();
 const firstWeekday = st.month.getDay();
@@ -314,7 +300,11 @@ const days = Array.from({length:cellCount},(_,index)=>{
   return {inMonth:true,label:n,selected:key===selectedKey?'true':'false',current:key===todayKey?'date':'false',
     events:items.slice(0,2),more:items.length>2?'+'+(items.length-2)+' more':'',
     aria:dateLabel(date,{weekday:'long',month:'long',day:'numeric',year:'numeric'})+', '+items.length+' '+(items.length===1?'task':'tasks'),
-    pick:()=>this.setState({selected:date})};
+    pick:()=>{
+      this.setState({selected:date});
+      const dialog = document.getElementById('calendar-day-dialog');
+      if (dialog && !dialog.open) dialog.showModal();
+    }};
 });
 const selEvents = eventsFor(st.selected).map(e=>{
   const done=!!st.done[e.key];
@@ -326,7 +316,6 @@ const moveMonth = offset => {
   const month=new Date(st.month.getFullYear(),st.month.getMonth()+offset,1,12);
   this.setState({month,selected:dateKey(month).slice(0,7)===todayKey.slice(0,7)?today:month});
 };
-const remaining = dayDifference(target,today);
 // builder
 const names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const weekdays = names.map((label, i) => { const on = !!st.weekdays[i]; return { label, on: on ? 'true' : 'false',
@@ -350,18 +339,10 @@ return {
 planned: st.planned, days, selEvents, noSel: selEvents.length === 0,
 monthTitle, gridStyle: '--calendar-weeks:'+(cellCount/7), monthSummary: total ? completed + ' of ' + total + ' tasks completed' : 'No scheduled tasks this month',
 selTitle: dateLabel(st.selected,{weekday:'short',month:'short',day:'numeric'}),
-planExam: st.planExam, examFilter: st.examFilter, showCountdown: showPlan,
-countdown: remaining > 0 ? remaining+' '+(remaining===1?'day':'days') : remaining===0 ? 'Today' : 'Exam date passed',
-examDateLabel: dateLabel(target,{month:'long',day:'numeric',year:'numeric'}),
+planExam: st.planExam, examFilter: st.examFilter,
 planBtn: st.planned ? 'Update plan' : 'Create study plan',
 prevMonth: () => moveMonth(-1), nextMonth: () => moveMonth(1), goToday: () => this.setState({ month: monthOf(today), selected: today }),
 changeFilter: event => this.setState({ examFilter: event.target.value }),
-notesLabel: 'Notes for '+monthTitle, monthNote: st.notes[monthKey] || '', notesHint: st.notesSaved ? 'Saved on this device.' : 'Notes could not be saved on this device.',
-changeNotes: event => {
-  const notes = {...this.state.notes,[monthKey]:event.target.value};
-  if (!notes[monthKey]) delete notes[monthKey];
-  this.setState({notes,notesSaved:storeCalendar(NOTES_KEY,notes)});
-},
 target: st.target, minTarget: dateKey(addDays(start,1)), time: st.time, startLabel: dateLabel(start,{month:'short',day:'numeric'}),
 changeExam: event => this.setState({planExam:event.target.value}),
 changeTarget: event => this.setState({target:event.target.value||st.target}),
