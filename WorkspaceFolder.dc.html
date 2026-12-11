@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Rebyu — Workspace folder</title>
+<script src="./workspace-reviewers.js"></script>
 <script src="./cheat-sheets.js"></script>
 <script src="./support.js"></script>
 </head>
@@ -80,6 +81,8 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 18px; font-weight: 800">Files · {{ fileCount }}</h2><button type="button" onClick="{{ openAdd }}" style="padding: 7px 10px; border-radius: 10px; border: 1.5px dashed #B9BEF5; background: #ECEDFF; color: #3B3FD8; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">⇪ Add files</button></div>
 <sc-for list="{{ files }}" as="f" hint-placeholder-count="3"><div style="display: flex; gap: 10px; align-items: center; padding: 10px; border: 1px solid #EEF0F5; border-radius: 12px"><span style="width: 38px; height: 38px; border-radius: 10px; background: {{ f.tint }}; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; flex: none">{{ f.ext }}</span><span style="display: flex; flex-direction: column; min-width: 0"><b style="font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ f.name }}</b><span style="font-size: 12px; color: #4A5270">{{ f.meta }}</span></span></div></sc-for>
 <sc-if value="{{ noFiles }}" hint-placeholder-val="{{ false }}"><div style="padding: 16px; border: 1.5px dashed #E3E7F0; border-radius: 12px; text-align: center; color: #4A5270; font-size: 13px">No files yet. Add the reviewers or notes for this workspace.</div></sc-if>
+<sc-if value="{{ reviewerStatus }}"><p role="status" style="margin: 0; font-size: 13px; color: #4A5270">{{ reviewerStatus }}</p></sc-if>
+<sc-if value="{{ returnToTool }}"><a href="{{ returnToTool }}" style="font-size: 14px; font-weight: 700">Back to Create</a></sc-if>
 </section>
 <sc-if value="{{ hasWeak }}" hint-placeholder-val="{{ true }}"><section style="background: #FFEDDF; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: #B4480C">WEAKEST TOPIC HERE</span><b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px">{{ weakTopic }}</b><span style="font-size: 13px; color: #8A3608">{{ weakNote }}</span><a href="{{ dashHref }}" style="font-size: 13px; font-weight: 700; color: #B4480C">See all weak spots →</a></section></sc-if>
 </aside>
@@ -89,8 +92,16 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <sc-if value="{{ addOpen }}" hint-placeholder-val="{{ false }}">
 <div style="position: fixed; inset: 0; background: rgba(16,22,47,0.55); z-index: 20; display: flex; justify-content: center; align-items: flex-start; padding: 70px 20px; overflow: auto">
 <div role="dialog" aria-modal="true" aria-label="Add files" style="width: 100%; max-width: 620px; background: #FFFFFF; border-radius: 26px; padding: 24px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 32px 64px rgba(16,22,47,0.25)">
-<div style="display: flex; justify-content: space-between; align-items: flex-start"><div><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">Add files to {{ name }}</h2><p style="margin: 4px 0 0; font-size: 14px; color: #4A5270">New files are read and matched to this workspace's topics. Anything new becomes a new topic.</p></div><button type="button" onClick="{{ closeAdd }}" aria-label="Close" style="width: 36px; height: 36px; border-radius: 10px; border: 1px solid #E3E7F0; background: #FFFFFF; cursor: pointer">✕</button></div>
-<button type="button" onClick="{{ pickFiles }}" style="border: 2px dashed #B9BEF5; background: #ECEDFF; border-radius: 18px; padding: 18px; display: flex; gap: 14px; align-items: center; font: inherit; color: #10162F; cursor: pointer; text-align: left"><span style="width: 44px; height: 44px; border-radius: 12px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 20px">⇪</span><span style="display: flex; flex-direction: column; gap: 2px"><b>Drop files or choose several at once</b><span style="font-size: 13px; color: #4A5270">PDF, Word, slides or images · [SIZE LIMIT] each</span></span></button>
+<div style="display: flex; justify-content: space-between; align-items: flex-start"><div><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">Add files to {{ name }}</h2><p style="margin: 4px 0 0; font-size: 14px; color: #4A5270">Add readable text for Cheat sheet and Guided Dialogue.</p></div><button type="button" onClick="{{ closeAdd }}" aria-label="Close" style="width: 36px; height: 36px; border-radius: 10px; border: 1px solid #E3E7F0; background: #FFFFFF; cursor: pointer">✕</button></div>
+<label style="display: grid; gap: 6px; font-weight: 700">Upload text or Markdown reviewers<input type="file" accept=".txt,.md,.markdown" multiple onChange="{{ importReviewers }}" style="font: inherit; font-size: 14px"></label>
+<form onSubmit="{{ pasteReviewer }}" style="display: grid; gap: 10px; padding: 14px; border-radius: 14px; background: #F5F7FB">
+<b>Paste text from a PDF, document, or slides</b>
+<label style="display: grid; gap: 4px; font-size: 14px">Reviewer name<input name="reviewerName" required maxlength="140" style="padding: 8px; border: 1px solid #C4CAD9; border-radius: 8px; font: inherit"></label>
+<label style="display: grid; gap: 4px; font-size: 14px">Reviewer text<textarea name="reviewerText" required maxlength="30000" rows="4" style="padding: 8px; border: 1px solid #C4CAD9; border-radius: 8px; font: inherit"></textarea></label>
+<button type="submit" style="justify-self: start; background: #3B3FD8; color: #FFFFFF; border: 0; border-radius: 10px; padding: 10px 14px; font: inherit; font-weight: 700; cursor: pointer">Save reviewer</button>
+</form>
+<sc-if value="{{ reviewerError }}"><p role="alert" style="margin: 0; color: #B4480C; font-size: 14px">{{ reviewerError }}</p></sc-if>
+<button type="button" onClick="{{ pickFiles }}" style="border: 1px dashed #B9BEF5; background: #FFFFFF; border-radius: 12px; padding: 10px 14px; font: inherit; color: #3B3FD8; cursor: pointer; text-align: left">Try the sample file upload</button>
 <sc-for list="{{ upRows }}" as="f" hint-placeholder-count="2"><div style="display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border: 1px solid #E3E7F0; border-radius: 12px">
 <div style="display: flex; justify-content: space-between; gap: 10px; font-size: 13px"><b>{{ f.name }}</b><span style="{{ f.statusStyle }}">{{ f.status }}</span></div>
 <div style="height: 6px; border-radius: 999px; background: #EEF0F5"><div style="height: 6px; border-radius: 999px; background: {{ f.bar }}; width: {{ f.pct }}%; transition: width 0.5s"></div></div>
@@ -110,7 +121,38 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); let ws = 'Chemistry finals'; try { ws = new URLSearchParams(location.search).get('ws') || ws; } catch (e) {} this.state = { ws, kind: 'all', menu: false, added: 0, showUntagged: false, addOpen: false, up: [], toast: '' }; }
+constructor(props) {
+  super(props);
+  const params = new URLSearchParams(location.search);
+  const ws = params.get('ws') || 'Chemistry finals';
+  const tool = params.get('tool');
+  this.returnToTool = ['cheat', 'guided'].includes(tool) ? 'Workspace.dc.html?' + new URLSearchParams({ ws, tool }) : '';
+  this.state = { ws, kind: 'all', menu: false, added: 0, showUntagged: false, addOpen: params.has('add'), up: [], toast: '', reviewerStatus: '', reviewerError: '' };
+}
+saveReviewers(files) {
+  try {
+    window.rebyuWorkspaceReviewers.save(this.state.ws, files);
+    this.setState({ addOpen: false, reviewerError: '', reviewerStatus: files.length === 1 ? 'Reviewer saved.' : files.length + ' reviewers saved.' });
+  } catch (error) {
+    this.setState({ reviewerError: error.name === 'QuotaExceededError' ? 'There is not enough browser storage for these reviewers.' : error.message });
+  }
+}
+async importReviewers(event) {
+  const input = event.target;
+  const files = [...input.files];
+  if (!files.length) return;
+  input.value = '';
+  if (files.some(file => !/\.(txt|md|markdown)$/i.test(file.name) || file.size > 120000)) {
+    this.setState({ reviewerError: 'Choose text or Markdown files up to 120 KB each.' });
+    return;
+  }
+  try {
+    const reviewers = await Promise.all(files.map(async file => ({ name: file.name, text: await file.text() })));
+    this.saveReviewers(reviewers);
+  } catch {
+    this.setState({ reviewerError: 'Could not read these reviewer files. Try again.' });
+  }
+}
 renderVals() {
 const st = this.state;
 const WS = {
@@ -141,7 +183,7 @@ const STG = ['Uploading…', 'Reading pages…', 'Matching to topics…', 'Ready
 const upReady = st.up.length > 0 && st.up.every(f => f.stage === 3);
 const upBusy = st.up.length > 0 && !upReady;
 const addVals = {
-  addOpen: st.addOpen, openAdd: () => this.setState({ addOpen: true, up: [] }), closeAdd: () => this.setState({ addOpen: false, up: [] }),
+  addOpen: st.addOpen, openAdd: () => this.setState({ addOpen: true, up: [], reviewerError: '' }), closeAdd: () => this.setState({ addOpen: false, up: [], reviewerError: '' }),
   pickFiles: () => { if (this.state.up.length) return; this.setState({ up: up.files.map(([name, size, unit]) => ({ name, size, unit, stage: 0 })) });
     [0, 1, 2].forEach(k => up.files.forEach((_, i) => setTimeout(() => this.setState({ up: this.state.up.map((f, j) => j === i ? { ...f, stage: Math.max(f.stage, k + 1) } : f) }), 500 + k * 800 + i * 250))); },
   upRows: st.up.map(f => ({ name: f.name + ' · ' + f.size + ' ' + f.unit, status: STG[f.stage], pct: [20, 55, 85, 100][f.stage], bar: f.stage === 3 ? '#0F6B5A' : '#3B3FD8', statusStyle: 'font-weight: 700; color: ' + (f.stage === 3 ? '#0F6B5A' : '#3B3FD8') + ';' })),
@@ -169,20 +211,28 @@ const topicVals = {
   untagged: tp.u.map(([q, from]) => ({ q, from }))
 };
 const w = WS[st.ws] || { for: saved ? saved.for : 'New workspace', color: saved ? saved.color : '#7C4DDB', files: saved ? saved.files.map(f => f[0]) : [], weak: null };
-const fileNames = w.files.concat(st.added ? up.files.map(f => f[0]) : []);
+const addedReviewers = window.rebyuWorkspaceReviewers.added(st.ws);
+const fileNames = [...new Set([...w.files, ...(st.added ? up.files.map(f => f[0]) : []), ...addedReviewers.map(file => file.name)])];
 const savedMeta = saved ? Object.fromEntries(saved.files.map(([n, size]) => [n, [n.split('.').pop().slice(0, 3).toUpperCase(), size, '#FFEDDF']])) : {};
 const upMeta = Object.fromEntries(up.files.map(([n, size, unit]) => [n, [n.split('.').pop().slice(0, 3).toUpperCase(), size + ' ' + unit + ' · new', '#DDF5EF']]));
-const files = fileNames.map(n => { const m = META[n] || savedMeta[n] || upMeta[n] || ['PDF', 'just uploaded', '#FFEDDF']; return { name: n, ext: m[0], meta: m[1], tint: m[2] }; });
+const files = fileNames.map(n => { const m = addedReviewers.some(file => file.name === n) ? ['TXT', 'Reviewer text saved on this device', '#DDF5EF'] : META[n] || savedMeta[n] || upMeta[n] || ['PDF', 'just uploaded', '#FFEDDF']; return { name: n, ext: m[0], meta: m[1], tint: m[2] }; });
 const mine = ITEMS.filter(r => r.ws === st.ws);
 const sheet = window.rebyuCheatSheets.item(st.ws);
 if (sheet) mine.unshift(sheet);
 const KINDS = [['all', 'All'], ['FLASHCARDS', 'Flashcards'], ['QUIZ', 'Quizzes'], ['MOCK EXAM', 'Mock exams'], ['MIND MAP', 'Mind maps'], ['GAME', 'Games'], ['COURSE', 'Learning paths'], ['CHEAT SHEET', 'Cheat sheet']];
-const TOOLS = [['flash', 'Flashcards', '🗂', '#FFC93C'], ['quiz', 'Quiz', '❓', '#E4E5FF'], ['course', 'Learning path', '☰', '#7FD8C4'], ['mindmap', 'Mind map', '🧠', '#FFB3C7'], ['mock', 'Mock exam', '⏱', '#FF8A5B'], ['game', 'Games', '🎮', '#8E91FF'], ['study', 'Study Mode', '📖', '#FFF4D1'], ['cheat', 'Cheat sheet', '▤', '#DDF5EF']];
+const TOOLS = [['flash', 'Flashcards', '🗂', '#FFC93C'], ['quiz', 'Quiz', '❓', '#E4E5FF'], ['course', 'Learning path', '☰', '#7FD8C4'], ['mindmap', 'Mind map', '🧠', '#FFB3C7'], ['mock', 'Mock exam', '⏱', '#FF8A5B'], ['game', 'Games', '🎮', '#8E91FF'], ['study', 'Study Mode', '📖', '#FFF4D1'], ['guided', 'Guided Dialogue', '💬', '#D9DBFF'], ['cheat', 'Cheat sheet', '▤', '#DDF5EF']];
 return { ...topicVals, ...addVals,
   name: st.ws, color: w.color, forLabel: w.for.toUpperCase(),
   summary: files.length + (files.length === 1 ? ' file · ' : ' files · ') + mine.length + ' made' + (w.weak ? ' · weakest ' + w.weak[0] : ''),
   dashHref: 'Dashboard.dc.html?ws=' + encodeURIComponent(st.ws),
-  tools: TOOLS.map(([id, label, icon, bg]) => ({ label, icon, bg, href: id === 'cheat' ? window.rebyuCheatSheets.url(st.ws) : 'Workspace.dc.html?tool=' + id + '&ws=' + encodeURIComponent(st.ws) })),
+  tools: TOOLS.map(([id, label, icon, bg]) => ({ label, icon, bg, href: 'Workspace.dc.html?' + new URLSearchParams({ tool: id, ws: st.ws }) })),
+  reviewerStatus: st.reviewerStatus, reviewerError: st.reviewerError, returnToTool: this.returnToTool,
+  importReviewers: event => this.importReviewers(event),
+  pasteReviewer: event => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    this.saveReviewers([{ name: data.get('reviewerName'), text: data.get('reviewerText') }]);
+  },
   itemCount: mine.length, noItems: mine.length === 0,
   typeTabs: KINDS.map(([k, label]) => ({ k, label, n: k === 'all' ? mine.length : mine.filter(r => r.kind === k).length })).filter(t => t.k === 'all' || t.n > 0).map(t => ({ ...t, sel: st.kind === t.k ? 'true' : 'false', go: () => this.setState({ kind: t.k }),
     style: 'padding: 7px 12px; border: 0; border-radius: 8px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; ' + (st.kind === t.k ? 'background: #FFFFFF; color: #10162F; box-shadow: 0 1px 2px rgba(16,22,47,0.1);' : 'background: transparent; color: #4A5270;') })),

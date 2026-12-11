@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rebyu — Guided Dialogue</title>
+<script src="./workspace-reviewers.js"></script>
+<script src="./reviewer-tools.js"></script>
 <script src="./guided-dialogue.js"></script>
 <script src="./tutor-guard.js"></script>
 <script src="./support.js"></script>
@@ -62,8 +64,9 @@ body{margin:0;background:#F5F7FB}
 <div class="gd-layout">
 <section class="gd-conversation" aria-labelledby="dialogue-title">
 <h2 id="dialogue-title">{{ panelTitle }}</h2>
-<sc-if value="{{ idle }}"><p>Work through one lesson with a question at a time and finish with a summary.</p></sc-if>
+<sc-if value="{{ idle }}"><p>Answer one question at a time and finish with a summary.</p></sc-if>
 <sc-if value="{{ canStart }}"><div class="gd-actions"><button type="button" class="gd-btn gd-btn-primary" onClick="{{ start }}">Start dialogue</button></div></sc-if>
+<sc-if value="{{ missingReviewers }}"><p>Add readable reviewer text to this workspace to start.</p><a href="{{ workspaceHref }}">Return to Workspace</a></sc-if>
 <sc-if value="{{ blocked }}"><p role="alert">{{ gateMessage }}</p><sc-if value="{{ needsCredits }}"><a href="Upgrade.dc.html?product=credits">View AI credits</a></sc-if></sc-if>
 <div class="gd-messages" aria-label="Dialogue transcript">
 <sc-for list="{{ messages }}" as="m"><div class="gd-message" data-role="{{ m.role }}"><b>{{ m.speaker }}</b><p>{{ m.content }}</p><sc-if value="{{ m.source }}"><small>Source: {{ m.source }}</small></sc-if></div></sc-for>
@@ -82,9 +85,10 @@ body{margin:0;background:#F5F7FB}
 <div role="status" class="gd-status">{{ status }}</div>
 </section>
 <aside class="gd-topics" aria-labelledby="dialogue-topics">
-<h2 id="dialogue-topics">Lesson topics</h2>
+<h2 id="dialogue-topics">{{ topicsLabel }}</h2>
 <ol><sc-for list="{{ topics }}" as="topic" hint-placeholder-count="3"><li><b>{{ topic.title }}</b><small>{{ topic.state }}</small></li></sc-for></ol>
-<p>Prototype with scripted hints from this lesson. Demo transcripts are saved in this browser after you finish.</p>
+<sc-if value="{{ reviewerSources }}"><p>{{ reviewerSources }}</p></sc-if>
+<p>Completed transcripts are saved in this browser.</p>
 </aside>
 </div>
 <sc-if value="{{ hasPractice }}">
@@ -105,7 +109,6 @@ body{margin:0;background:#F5F7FB}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
-const guide = window.rebyuGuidedDialogue;
 const guard = window.rebyuTutorGuard;
 const noPractice = { mode: '', i: 0, reveal: false, answer: null, score: 0 };
 class Component extends DCLogic {
@@ -115,6 +118,10 @@ class Component extends DCLogic {
     this.controller = null;
     const params = new URLSearchParams(location.search);
     this.workspace = params.get('ws')?.trim() || '';
+    const reviewerTools = window.rebyuReviewerTools;
+    const plan = this.workspace && ((params.has('prepared') && reviewerTools.read('guided', this.workspace)) || reviewerTools.practiceFromReviewers(this.workspace));
+    this.guide = window.rebyuGuidedDialogue.create(plan || null);
+    this.reviewerMethod = plan?.method || 'Reviewer excerpts';
     const credits = params.get('credits');
     this.creditOverride = credits === null ? null : Number(credits) || 0;
     const workspaceParams = new URLSearchParams();
@@ -130,6 +137,8 @@ class Component extends DCLogic {
   }
 
   async turn(action) {
+    const guide = this.guide;
+    if (!guide.topics.length) return;
     if (this.controller || this.state.busy) return;
     const gate = this.gate();
     if (gate.blocked) return this.setState({ status: gate.gateMessage });
@@ -182,7 +191,7 @@ class Component extends DCLogic {
 
   practiceVals() {
     const { practice, covered, mode } = this.state;
-    const entries = guide.practice(covered);
+    const entries = this.guide.practice(covered);
     const item = entries[practice.i];
     const flash = practice.mode === 'flash';
     const match = practice.mode === 'game';
@@ -206,12 +215,15 @@ class Component extends DCLogic {
 
   renderVals() {
     const st = this.state;
+    const guide = this.guide;
     const gate = this.gate();
     const idle = st.mode === 'idle', active = st.mode === 'active', completed = st.mode === 'complete';
     return {
       ...gate, ...this.practiceVals(), idle, completed, busy: st.busy, streaming: st.streaming, summary: st.summary, status: st.status,
       lessonTitle: guide.lesson.title, workspace: this.workspace, workspaceHref: this.workspaceHref, panelTitle: idle ? 'Ready to start?' : 'Lesson conversation',
-      canStart: idle && !st.busy && !gate.blocked, canReply: active && !st.busy && !gate.blocked && st.index < guide.topics.length,
+      missingReviewers: idle && !guide.topics.length, topicsLabel: this.workspace ? 'Reviewer topics' : 'Lesson topics',
+      reviewerSources: this.workspace && guide.sources.length ? this.reviewerMethod + ' · ' + guide.sources.join(', ') : '',
+      canStart: idle && !st.busy && !gate.blocked && guide.topics.length > 0, canReply: active && !st.busy && !gate.blocked && st.index < guide.topics.length,
       canSummarize: active && !st.busy && !gate.blocked, emptyDraft: !st.draft.trim(), draft: st.draft,
       topics: guide.topics.map((title, i) => ({ title, state: st.covered.includes(i) ? 'Covered' : active && i === st.index ? 'In progress' : 'Upcoming' })),
       messages: st.messages.map(m => ({ ...m, speaker: m.role === 'learner' ? 'You' : 'Tutor' })),

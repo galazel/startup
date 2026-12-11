@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebyu — Cheat sheet</title>
+<script src="./workspace-reviewers.js"></script>
+<script src="./reviewer-tools.js"></script>
 <script src="./cheat-sheets.js"></script>
 <script src="./support.js"></script>
 </head>
@@ -62,7 +64,7 @@ body { margin: 0; background: #F5F7FB; }
 </header>
 <sc-if value="{{ viewing }}" hint-placeholder-val="{{ true }}">
 <article class="cheat-paper">
-<header class="cheat-paper-head"><h2>{{ title }}</h2><p>{{ sourceLabel }}</p></header>
+<header class="cheat-paper-head"><h2>{{ title }}</h2><p>{{ sourceLabel }}</p><sc-if value="{{ sources }}"><p>{{ sources }}</p></sc-if></header>
 <div class="cheat-sheet-grid">
 <sc-for list="{{ sections }}" as="part" hint-placeholder-count="3"><section class="cheat-section"><h3>{{ part.label }}</h3><p>{{ part.text }}</p></section></sc-for>
 </div>
@@ -83,16 +85,19 @@ body { margin: 0; background: #F5F7FB; }
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    const sheets = window.rebyuCheatSheets;
-    const requested = new URLSearchParams(location.search).get('ws');
-    this.workspaces = sheets.names();
-    this.fromFolder = this.workspaces.includes(requested);
-    const workspace = this.fromFolder ? requested : this.workspaces[0];
+    const params = new URLSearchParams(location.search);
+    const requested = params.get('ws');
+    this.workspaces = window.rebyuWorkspaceReviewers.names();
+    const workspace = this.workspaces.includes(requested) ? requested : this.workspaces[0];
+    this.generatedWorkspace = params.has('generated') && workspace === requested ? workspace : null;
+    this.fromFolder = workspace === requested && !this.generatedWorkspace;
     this.state = { ...this.loadSheet(workspace), editing: false, status: '' };
   }
 
   loadSheet(workspace) {
     const sheets = window.rebyuCheatSheets;
+    const draft = this.generatedWorkspace === workspace && window.rebyuReviewerTools.read('cheat', workspace);
+    if (draft) return { workspace, sheet: draft, saved: false };
     const saved = sheets.read(workspace);
     return { workspace, sheet: saved || sheets.starter(workspace), saved: !!saved };
   }
@@ -104,11 +109,12 @@ class Component extends DCLogic {
     return {
       workspace, editing, viewing: !editing, status, title: sheet.title,
       workspaces: this.workspaces,
-      backHref: this.fromFolder ? 'WorkspaceFolder.dc.html?ws=' + encodeURIComponent(workspace) : 'Workspace.dc.html',
+      backHref: this.fromFolder ? 'WorkspaceFolder.dc.html?ws=' + encodeURIComponent(workspace) : 'Workspace.dc.html?' + new URLSearchParams({ ws: workspace }),
       backLabel: this.fromFolder ? '‹ Workspace folder' : '‹ Workspace',
-      sourceLabel: saved ? 'Saved in ' + workspace : 'Starter sheet for ' + workspace,
+      sourceLabel: saved ? 'Saved in ' + workspace : sheet.method ? 'New draft for ' + workspace + ' · ' + sheet.method : 'Starter sheet for ' + workspace,
+      sources: Array.isArray(sheet.sources) && sheet.sources.length ? 'Reviewers used · ' + sheet.sources.join(', ') : '',
       sections: fields.map(([name, label]) => ({
-        label, value: sheet[name], text: sheet[name] || 'Add notes here when you edit the sheet.',
+        label, value: sheet[name], text: sheet[name] || (sheet.method ? 'None found in these reviewers.' : 'Add notes here when you edit the sheet.'),
         change: event => update(name, event)
       })),
       printSheet: () => window.print(),
@@ -124,6 +130,10 @@ class Component extends DCLogic {
         if (!window.rebyuCheatSheets.save(workspace, updated)) {
           this.setState({ status: 'Could not save this sheet on your device.' });
           return;
+        }
+        if (this.generatedWorkspace === workspace) {
+          this.generatedWorkspace = null;
+          history.replaceState(null, '', window.rebyuCheatSheets.url(workspace));
         }
         this.setState({ sheet: updated, saved: true, editing: false, status: 'Cheat sheet saved on this device.' });
       }

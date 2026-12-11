@@ -1,7 +1,5 @@
 (() => {
   const key = workspace => 'rebyu_cheat_sheet_' + workspace;
-  const workspacePrefix = 'rebyu_ws_';
-  const defaults = ['UPCAT Prep', 'Chemistry finals', 'Geometry'];
   const examples = {
     'UPCAT Prep': {
       title: 'Algebra essentials',
@@ -23,17 +21,7 @@
     }
   };
 
-  const url = workspace => 'CheatSheet.dc.html' + (workspace ? '?ws=' + encodeURIComponent(workspace) : '');
-
-  function names() {
-    try {
-      return [...new Set([...defaults, ...Object.keys(localStorage)
-        .filter(name => name.startsWith(workspacePrefix) && name.length > workspacePrefix.length)
-        .map(name => name.slice(workspacePrefix.length))])];
-    } catch {
-      return [...defaults];
-    }
-  }
+  const url = (workspace, options) => 'CheatSheet.dc.html' + (workspace ? '?' + new URLSearchParams({ ws: workspace, ...options }) : '');
 
   function read(workspace) {
     try {
@@ -65,5 +53,5 @@
     return sheet && { t: sheet.title, kind: 'CHEAT SHEET', thumb: 'Quick study reference', meta: 'Saved on this device', bg: '#F1EAFF', href: url(workspace), ws: workspace };
   }
 
-  window.rebyuCheatSheets = { names, read, save, starter, item, url };
+  window.rebyuCheatSheets = { read, save, starter, item, url };
 })();

@@ -1,0 +1,41 @@
+.reviewer-loading {
+  width: min(380px, calc(100% - 32px));
+  box-sizing: border-box;
+  padding: 28px;
+  border: 1px solid #E3E7F0;
+  border-radius: 24px;
+  background: #FFFFFF;
+  color: #10162F;
+  box-shadow: 0 24px 64px #10162F40;
+  text-align: center;
+  font-family: Inter, system-ui, sans-serif;
+}
+.reviewer-loading::backdrop { background: #10162F80; }
+.reviewer-loading h2 {
+  margin: 14px 0 6px;
+  font: 800 25px/1.15 'Bricolage Grotesque', Inter, sans-serif;
+}
+.reviewer-loading p { margin: 0 0 18px; color: #4A5270; font-size: 14px; line-height: 1.5; }
+.reviewer-loading button {
+  min-height: 44px;
+  padding: 9px 16px;
+  border: 1px solid #C4CAD9;
+  border-radius: 12px;
+  background: #FFFFFF;
+  color: #10162F;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.reviewer-loading button:focus-visible { outline: 3px solid #3B3FD8; outline-offset: 3px; }
+.reviewer-spinner {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  border: 4px solid #ECEDFF;
+  border-top-color: #3B3FD8;
+  border-radius: 50%;
+  animation: reviewer-spin .8s linear infinite;
+}
+@keyframes reviewer-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .reviewer-spinner { animation: none; } }
