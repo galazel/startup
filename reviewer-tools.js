@@ -3,9 +3,15 @@
   const normalize = text => text.trim().replace(/\s+/g, ' ');
   const label = { cheat: 'Generating your cheat sheet', guided: 'Preparing Guided Dialogue' };
   const draftKey = (kind, workspace) => 'rebyu-reviewer-result:' + kind + ':' + workspace;
+  class ReviewerSelectionError extends Error {
+    constructor(message) {
+      super(message);
+      this.name = 'ReviewerSelectionError';
+    }
+  }
 
-  function excerpts(workspace) {
-    const byReviewer = reviewers.list(workspace).map(file => {
+  function excerpts(workspace, reviewerNames) {
+    const byReviewer = reviewers.list(workspace).filter(file => reviewerNames === undefined || reviewerNames.has(file.name)).map(file => {
       const lines = file.text.split(/\r?\n/).flatMap(line => {
         const text = normalize(line.replace(/^\s*(?:[-*•]|\d+\.)\s+/, ''));
         if (text.includes(':')) return [text];
@@ -15,15 +21,17 @@
         .slice(0, 8).map(text => ({ source: file.name, text: text.slice(0, 340) }));
     });
     return Array.from({ length: 8 }, (_, index) => byReviewer.flatMap(items => items[index] || []))
-      .flat().slice(0, 30).map((item, index) => ({ ...item, id: index + 1 }));
+      .flat().slice(0, Math.max(30, byReviewer.length)).map((item, index) => ({ ...item, id: index + 1 }));
   }
 
   function cheatSheet(workspace, passages, model) {
     const usedIds = new Set();
     const sections = Object.fromEntries(['concepts', 'rules', 'example'].map(key => [key, []]));
+    const usedSources = new Set();
     const add = (key, passage) => {
-      if (!passage || usedIds.has(passage.id) || sections[key].length >= 8) return;
+      if (!passage || usedIds.has(passage.id) || (sections[key].length >= 8 && usedSources.has(passage.source))) return;
       usedIds.add(passage.id);
+      usedSources.add(passage.source);
       sections[key].push(passage.text + ' [' + passage.source + ']');
     };
     for (const key of Object.keys(sections)) {
@@ -36,7 +44,7 @@
     return {
       title: workspace + ' cheat sheet',
       ...Object.fromEntries(Object.entries(sections).map(([key, lines]) => [key, lines.join('\n')])),
-      sources: [...new Set(passages.filter(passage => usedIds.has(passage.id)).map(passage => passage.source))]
+      sources: [...usedSources]
     };
   }
 
@@ -56,7 +64,6 @@
     const bySource = new Map();
     const questions = Array.isArray(model?.questions) ? model.questions : [];
     for (const passage of passages) {
-      if (bySource.size >= 6) break;
       if (bySource.has(passage.source)) continue;
       const choice = questions.find(item => {
         const source = passages.find(candidate => candidate.id === item?.id);
@@ -106,24 +113,29 @@
     }
   }
 
-  async function generate(kind, workspace, signal) {
-    const passages = excerpts(workspace);
-    if (!passages.length) throw new Error('Add readable reviewer text to this workspace first.');
+  async function generate(kind, workspace, reviewerNames, signal) {
+    const selected = new Set(reviewerNames);
+    if (!selected.size) throw new ReviewerSelectionError('Select at least one reviewer.');
+    const passages = excerpts(workspace, selected);
+    const readable = new Set(passages.map(passage => passage.source));
+    if (readable.size !== selected.size) throw new ReviewerSelectionError('Select reviewers with readable text, or add text to the missing reviewers.');
     const model = await prompt(kind, passages, signal);
     signal.throwIfAborted();
     const result = kind === 'cheat' ? cheatSheet(workspace, passages, model) : dialoguePlan(workspace, passages, model);
-    if (kind === 'guided' && !result.topics.length) throw new Error('Add reviewer notes with enough text to make a question.');
+    if (kind === 'guided' && new Set(result.topics.map(topic => topic.source)).size !== selected.size) {
+      throw new ReviewerSelectionError('Each selected reviewer needs enough text to make a question.');
+    }
     return { ...result, method: model ? 'On-device AI' : 'Reviewer excerpts' };
   }
 
-  async function prepare(kind, workspace, toolLabel) {
+  async function prepare(kind, workspace, toolLabel, reviewerNames) {
     const controller = new AbortController();
     const dialog = document.createElement('dialog');
     dialog.className = 'reviewer-loading';
     dialog.setAttribute('aria-labelledby', 'reviewer-loading-title');
     dialog.innerHTML = '<span class="reviewer-spinner" aria-hidden="true"></span><h2 id="reviewer-loading-title"></h2><p role="status"></p><button type="button" autofocus>Cancel</button>';
     dialog.querySelector('h2').textContent = label[kind] || 'Preparing ' + toolLabel;
-    dialog.querySelector('p').textContent = label[kind] ? 'Reading the reviewers in ' + workspace + '…' : workspace;
+    dialog.querySelector('p').textContent = label[kind] ? 'Reading the selected reviewers in ' + workspace + '…' : workspace;
     dialog.querySelector('button').addEventListener('click', () => controller.abort());
     dialog.addEventListener('cancel', event => { event.preventDefault(); controller.abort(); });
     document.body.appendChild(dialog);
@@ -132,7 +144,7 @@
       const { signal } = controller;
       const showProgress = new Promise(resolve => setTimeout(resolve, 550));
       const [result] = await Promise.race([
-        Promise.all([label[kind] ? generate(kind, workspace, signal) : null, showProgress]),
+        Promise.all([label[kind] ? generate(kind, workspace, reviewerNames, signal) : null, showProgress]),
         new Promise((_, reject) => signal.addEventListener('abort', () => reject(signal.reason), { once: true }))
       ]);
       if (result) sessionStorage.setItem(draftKey(kind, workspace), JSON.stringify(result));
@@ -149,6 +161,6 @@
 
   window.rebyuReviewerTools = {
     prepare, read,
-    practiceFromReviewers: workspace => dialoguePlan(workspace, excerpts(workspace), null)
+    practiceFromReviewers: (workspace, reviewerNames) => dialoguePlan(workspace, excerpts(workspace, reviewerNames), null)
   };
 })();

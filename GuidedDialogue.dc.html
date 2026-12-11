@@ -66,7 +66,7 @@ body{margin:0;background:#F5F7FB}
 <h2 id="dialogue-title">{{ panelTitle }}</h2>
 <sc-if value="{{ idle }}"><p>Answer one question at a time and finish with a summary.</p></sc-if>
 <sc-if value="{{ canStart }}"><div class="gd-actions"><button type="button" class="gd-btn gd-btn-primary" onClick="{{ start }}">Start dialogue</button></div></sc-if>
-<sc-if value="{{ missingReviewers }}"><p>Add readable reviewer text to this workspace to start.</p><a href="{{ workspaceHref }}">Return to Workspace</a></sc-if>
+<sc-if value="{{ missingReviewers }}"><p>{{ missingReviewerMessage }}</p><a href="{{ workspaceHref }}">Return to Workspace</a></sc-if>
 <sc-if value="{{ blocked }}"><p role="alert">{{ gateMessage }}</p><sc-if value="{{ needsCredits }}"><a href="Upgrade.dc.html?product=credits">View AI credits</a></sc-if></sc-if>
 <div class="gd-messages" aria-label="Dialogue transcript">
 <sc-for list="{{ messages }}" as="m"><div class="gd-message" data-role="{{ m.role }}"><b>{{ m.speaker }}</b><p>{{ m.content }}</p><sc-if value="{{ m.source }}"><small>Source: {{ m.source }}</small></sc-if></div></sc-for>
@@ -119,13 +119,19 @@ class Component extends DCLogic {
     const params = new URLSearchParams(location.search);
     this.workspace = params.get('ws')?.trim() || '';
     const reviewerTools = window.rebyuReviewerTools;
-    const plan = this.workspace && ((params.has('prepared') && reviewerTools.read('guided', this.workspace)) || reviewerTools.practiceFromReviewers(this.workspace));
+    const prepared = this.workspace && params.has('prepared');
+    const draft = prepared && reviewerTools.read('guided', this.workspace);
+    this.missingPreparedDialogue = prepared && !draft;
+    const plan = this.workspace && (draft || reviewerTools.practiceFromReviewers(this.workspace, prepared ? new Set() : undefined));
     this.guide = window.rebyuGuidedDialogue.create(plan || null);
     this.reviewerMethod = plan?.method || 'Reviewer excerpts';
     const credits = params.get('credits');
     this.creditOverride = credits === null ? null : Number(credits) || 0;
     const workspaceParams = new URLSearchParams();
-    if (this.workspace) workspaceParams.set('ws', this.workspace);
+    if (this.workspace) {
+      workspaceParams.set('ws', this.workspace);
+      if (this.missingPreparedDialogue) workspaceParams.set('tool', 'guided');
+    }
     if (credits !== null) workspaceParams.set('credits', credits);
     this.workspaceHref = 'Workspace.dc.html' + (workspaceParams.size ? '?' + workspaceParams : '');
   }
@@ -167,7 +173,7 @@ class Component extends DCLogic {
       if (!result?.text?.trim()) throw new Error('The reply was empty.');
       const next = { index: result.index, covered: result.covered, busy: false, streaming: '', status: '' };
       if (action === 'summary') {
-        const saved = guide.save({ session_id: this.sessionId, learner_id: 'demo-learner', lesson_id: guide.lesson.id, ...(this.workspace ? { workspace: this.workspace } : {}), topics: result.covered.map(i => guide.topics[i]), history, summary: result.text, completed_at: new Date().toISOString() });
+        const saved = guide.save({ session_id: this.sessionId, learner_id: 'demo-learner', lesson_id: guide.lesson.id, ...(this.workspace ? { workspace: this.workspace, reviewers: guide.sources } : {}), topics: result.covered.map(i => guide.topics[i]), history, summary: result.text, completed_at: new Date().toISOString() });
         this.setState({ ...next, summary: result.text, mode: 'complete', status: saved ? 'Session saved on this device.' : 'This session could not be saved on this device.' });
       } else {
         if (isStart) this.sessionId = crypto.randomUUID();
@@ -222,6 +228,7 @@ class Component extends DCLogic {
       ...gate, ...this.practiceVals(), idle, completed, busy: st.busy, streaming: st.streaming, summary: st.summary, status: st.status,
       lessonTitle: guide.lesson.title, workspace: this.workspace, workspaceHref: this.workspaceHref, panelTitle: idle ? 'Ready to start?' : 'Lesson conversation',
       missingReviewers: idle && !guide.topics.length, topicsLabel: this.workspace ? 'Reviewer topics' : 'Lesson topics',
+      missingReviewerMessage: this.missingPreparedDialogue ? 'Prepare a new dialogue to use your chosen reviewers.' : 'Add readable reviewer text to this workspace to start.',
       reviewerSources: this.workspace && guide.sources.length ? this.reviewerMethod + ' · ' + guide.sources.join(', ') : '',
       canStart: idle && !st.busy && !gate.blocked && guide.topics.length > 0, canReply: active && !st.busy && !gate.blocked && st.index < guide.topics.length,
       canSummarize: active && !st.busy && !gate.blocked, emptyDraft: !st.draft.trim(), draft: st.draft,

@@ -22,6 +22,14 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 .workspace-tool:hover{color:#3B3FD8}
 .workspace-tool:focus-visible{outline:3px solid #3B3FD8;outline-offset:3px;border-radius:12px}
 .workspace-tool-icon{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(16,22,47,.10)}
+.workspace-file-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr));gap:8px}
+.workspace-file-option{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;cursor:pointer;background:#FFFFFF;border:1.5px solid #E3E7F0;min-width:0}
+.workspace-file-option:has(input:checked){background:#ECEDFF;border-color:#3B3FD8}
+.workspace-file-option:focus-within{outline:2px solid #3B3FD8;outline-offset:2px}
+.workspace-file-option input{flex:none;width:18px;height:18px;accent-color:#3B3FD8}
+.workspace-file-name{flex:1;font-size:13px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.workspace-reviewer-actions{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;font-size:13px;font-weight:700}
+.workspace-reviewer-actions button{padding:4px 0;border:0;background:none;color:#3B3FD8;font:inherit;text-decoration:underline;cursor:pointer}
 </style>
 </helmet>
 <div style="position: relative; display: flex; flex-wrap: wrap; width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F">
@@ -91,11 +99,15 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <sc-if value="{{ noToolWs }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 600; color: #B4480C">Pick a workspace to save this in.</span></sc-if>
 </div>
 <sc-if value="{{ showReviewers }}">
-<section style="display: grid; gap: 6px; padding: 16px; border: 1px solid #D9DBFF; border-radius: 16px; background: #ECEDFF">
-<b>Reviewers in {{ toolWs }}</b>
-<ul style="margin: 0; padding-left: 20px; color: #4A5270; font-size: 14px">
-<sc-for list="{{ reviewerFiles }}" as="reviewer"><li>{{ reviewer.name }}<sc-if value="{{ reviewer.sample }}"> · Sample</sc-if></li></sc-for>
-</ul>
+<section aria-labelledby="workspace-reviewer-heading" style="display: grid; gap: 8px">
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: #5A6280">STEP 2 · REVIEWERS</span>
+<div style="display:flex;gap:8px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+<h3 id="workspace-reviewer-heading" style="margin:0;font-size:14px">Reviewers in {{ toolWs }} <span aria-live="polite">· {{ reviewerCount }} selected</span></h3>
+<div class="workspace-reviewer-actions"><button type="button" onClick="{{ selectReviewers }}">{{ reviewerSelectLabel }}</button><a href="{{ addReviewersHref }}">Add reviewers</a></div>
+</div>
+<div class="workspace-file-grid">
+<sc-for list="{{ reviewerRows }}" as="reviewer"><label class="workspace-file-option"><input type="checkbox" checked="{{ reviewer.selected }}" onChange="{{ reviewer.toggle }}"><span class="workspace-file-name">{{ reviewer.name }}</span><sc-if value="{{ reviewer.sample }}"><span aria-hidden="true" style="font-size:10px;font-weight:700;color:#5A6280">Sample</span></sc-if></label></sc-for>
+</div>
 </section>
 </sc-if>
 <sc-if value="{{ reviewersMissing }}">
@@ -108,8 +120,8 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <span style="display: flex; flex-direction: column; gap: 2px"><b>{{ uploadTitle }}</b><span style="font-size: 13px; color: #4A5270">{{ uploadNote }}</span></span>
 </button>
 <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; font-weight: 700">{{ filesLabel }} · {{ pickedCount }} selected{{ singleNote }}</span>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px">
-<sc-for list="{{ fileRows }}" as="f" hint-placeholder-count="5"><label style="{{ f.style }}"><input type="{{ inputType }}" name="ws-files" checked="{{ f.on }}" onChange="{{ f.toggle }}" style="width: 18px; height: 18px; accent-color: #3B3FD8"><span style="flex: 1; font-size: 13px; font-weight: 600; line-height: 1.3">{{ f.name }}</span><sc-if value="{{ f.isNew }}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: #FFF4D1; color: #6B4A00">NEW</span></sc-if></label></sc-for>
+<div class="workspace-file-grid">
+<sc-for list="{{ fileRows }}" as="f" hint-placeholder-count="5"><label class="workspace-file-option"><input type="{{ inputType }}" name="ws-files" checked="{{ f.on }}" onChange="{{ f.toggle }}"><span class="workspace-file-name">{{ f.name }}</span><sc-if value="{{ f.isNew }}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: #FFF4D1; color: #6B4A00">NEW</span></sc-if></label></sc-for>
 </div></div>
 <sc-if value="{{ isCourse }}" hint-placeholder-val="{{ false }}">
 <div style="border-top: 1px solid #E3E7F0; padding-top: 18px"><dc-import name="GenerateForm" role="learner" docs="hide" hint-size="100%,2000px"></dc-import></div>
@@ -200,16 +212,19 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 class Component extends DCLogic {
 constructor(props) { super(props); let t0 = null, w0 = '', c0 = learnerPackages.balance().credits; try { const cq = new URLSearchParams(location.search).get('credits'); if (cq !== null) c0 = Number(cq) || 0; } catch (e) {}
 let _x = 0; try { const sp = new URLSearchParams(location.search); t0 = sp.get('tool'); w0 = sp.get('ws') || ''; } catch (e) {}
-this.state = { credits: c0, nwStep: 1, nwFiles: [], nwOff: {}, ws: 'all', wsAdded: [], toolWs: w0, newWs: false, nwName: '', nwFor: 'Entrance exam', nwColor: 0, nwTried: false, toolTried: false, gameIdx: 0, gameItems: '10', gameInfo: null, tool: t0, picked: { 0: true }, uploaded: false, courseName: '', courseDesc: '', lessons: '10', bank: '100', mode: 'auto', launchError: '' }; }
-async launchTool(tool, workspace) {
+this.state = { credits: c0, nwStep: 1, nwFiles: [], nwOff: {}, ws: 'all', wsAdded: [], toolWs: w0, newWs: false, nwName: '', nwFor: 'Entrance exam', nwColor: 0, nwTried: false, toolTried: false, gameIdx: 0, gameItems: '10', gameInfo: null, tool: t0, picked: { 0: true }, uploaded: false, courseName: '', courseDesc: '', lessons: '10', bank: '100', mode: 'auto', launchError: '', reviewerPicks: new Map() }; }
+setReviewerPicks(workspace, names) {
+  this.setState(state => ({ reviewerPicks: new Map(state.reviewerPicks).set(workspace, names), launchError: '' }));
+}
+async launchTool(tool, workspace, reviewerNames) {
   if (this.preparing) return;
   this.preparing = true;
   this.setState({ launchError: '' });
   try {
-    await window.rebyuReviewerTools.prepare(tool.id, workspace, tool.label);
+    await window.rebyuReviewerTools.prepare(tool.id, workspace, tool.label, reviewerNames);
     location.href = tool.href;
   } catch (error) {
-    if (error.name !== 'AbortError') this.setState({ launchError: 'Could not prepare ' + tool.label + '. Try again.' });
+    if (error.name !== 'AbortError') this.setState({ launchError: error.name === 'ReviewerSelectionError' ? error.message : 'Could not prepare ' + tool.label + '. Try again.' });
   } finally {
     this.preparing = false;
   }
@@ -322,8 +337,7 @@ const list = this.state.uploaded ? [[newName, 'PDF', 'uploaded', '#FFEDDF', 'new
 const single = !!cur.single;
 const fileRows = list.map((f, i) => { const key = f[4] === 'new' ? 'new' : (this.state.uploaded ? i - 1 : i); const on = !!this.state.picked[key];
 return {  name: f[0], isNew: f[4] === 'new', on,
-toggle: () => this.setState({ picked: single ? { [key]: true } : { ...this.state.picked, [key]: !this.state.picked[key] } }),
-style: 'display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; cursor: pointer; ' + (on ? 'background: #ECEDFF; border: 1.5px solid #3B3FD8;' : 'background: #FFFFFF; border: 1.5px solid #E3E7F0;') }; });
+toggle: () => this.setState({ picked: single ? { [key]: true } : { ...this.state.picked, [key]: !this.state.picked[key] } }) }; });
 const pickedCount = fileRows.filter(f => f.on).length;
 const isCheat = cur.id === 'cheat';
 const usesFileTools = cur.id !== 'guided' && !isCheat;
@@ -331,8 +345,16 @@ const toolAvailable = st0.credits > 0;
 const workspaces = usesFileTools ? wsVals.wsOptions : [...new Set([...wsVals.wsOptions, ...window.rebyuWorkspaceReviewers.names()])];
 const workspaceReady = usesFileTools ? !!st0.toolWs : workspaces.includes(st0.toolWs);
 const reviewerFiles = !usesFileTools && workspaceReady ? window.rebyuWorkspaceReviewers.list(st0.toolWs) : [];
+const reviewerNames = reviewerFiles.map(file => file.name);
+const reviewerPicks = st0.reviewerPicks.get(st0.toolWs) ?? reviewerNames;
+const selectedReviewers = reviewerNames.filter(name => reviewerPicks.includes(name));
+const allReviewersSelected = selectedReviewers.length === reviewerNames.length;
+const reviewerRows = reviewerFiles.map(({name, sample}) => ({
+  name, sample, selected: selectedReviewers.includes(name),
+  toggle: event => this.setReviewerPicks(st0.toolWs, event.target.checked ? [...selectedReviewers, name] : selectedReviewers.filter(item => item !== name))
+}));
 const reviewersMissing = !usesFileTools && workspaceReady && !reviewerFiles.length;
-const canCreate = toolAvailable && workspaceReady && (usesFileTools ? pickedCount > 0 : !reviewersMissing);
+const canCreate = toolAvailable && workspaceReady && (usesFileTools ? pickedCount > 0 : selectedReviewers.length > 0);
 const { activities: activityTypes, categories: activityCategories } = window.rebyuStudyActivities;
 const gst = this.state;
 const activities = activityTypes.map(([t, c, icon, d, how], i) => {
@@ -349,16 +371,18 @@ gameItems: gst.gameItems, onGameItems: (e) => this.setState({ gameItems: e.targe
 gameCost: Math.round(Number(gst.gameItems) * 0.6) };
 return { ...courseVals, ...wsVals, ...contentVals, ...nwVals,
 wsOptions: workspaces, usesFileTools, showToolSetup: toolAvailable || isCheat,
-workspaceHelp: usesFileTools ? 'Required. What you make and your results count toward this workspace on the Dashboard.' : 'We’ll use the reviewers saved in this workspace.',
-showFileOptions: usesFileTools && workspaceReady, showReviewers: reviewerFiles.length > 0, reviewerFiles, reviewersMissing,
+workspaceHelp: usesFileTools ? 'Required. What you make and your results count toward this workspace on the Dashboard.' : 'Choose which of its reviewers to use below.',
+showFileOptions: usesFileTools && workspaceReady, showReviewers: reviewerRows.length > 0, reviewerRows, reviewersMissing,
+reviewerCount: selectedReviewers.length, reviewerSelectLabel: allReviewersSelected ? 'Clear selection' : 'Select all',
+selectReviewers: () => this.setReviewerPicks(st0.toolWs, allReviewersSelected ? [] : reviewerNames),
 addReviewersHref: 'WorkspaceFolder.dc.html?' + new URLSearchParams({ ws: st0.toolWs, add: '1', tool: cur.id }),
 savedCheatHref: isCheat && workspaceReady && window.rebyuCheatSheets.read(st0.toolWs) ? window.rebyuCheatSheets.url(st0.toolWs) : '',
-launchTool: () => this.launchTool(cur, st0.toolWs), launchError: st0.launchError, noToolWsYet: !workspaceReady,
+launchTool: () => this.launchTool(cur, st0.toolWs, selectedReviewers), launchError: st0.launchError, noToolWsYet: !workspaceReady,
 pickWorkspaceNote: usesFileTools ? 'Then choose your files and settings. Everything you make here is saved in that workspace.' : 'Then use its reviewers to prepare your study material.',
 ctaLabel: this.state.tool === 'game' ? 'Create ' + gameName : cur.cta, tools, toolTabs, cur, modal: curId !== null, close: () => this.setState({ tool: null }),
 addUpload: () => this.setState({ uploaded: true, picked: single ? { new: true } : { ...this.state.picked, new: true } }),
 uploadTitle: st0.toolWs ? 'Upload files to ' + st0.toolWs : 'Upload files', uploadNote: this.state.uploaded && st0.toolWs ? 'Saved to ' + st0.toolWs + ' and matched to its topics' : 'Drop PDFs, Word files or slides · [SIZE LIMIT]', fileRows, pickedCount, filesLabel: st0.toolWs ? 'Files in ' + st0.toolWs : 'Or pick from your uploads', inputType: single ? 'radio' : 'checkbox', singleNote: single ? ' (one file)' : '',
-hasSettings: cur.settings.length > 0, canCreate, cannotCreate: !canCreate, blockLabel: !toolAvailable ? 'Locked · no AI credits' : !workspaceReady ? 'Pick a workspace' : reviewersMissing ? 'Add reviewers first' : 'Upload or pick a file',
+hasSettings: cur.settings.length > 0, canCreate, cannotCreate: !canCreate, blockLabel: !toolAvailable ? 'Locked · no AI credits' : !workspaceReady ? 'Pick a workspace' : reviewersMissing ? 'Add reviewers first' : usesFileTools ? 'Upload or pick a file' : 'Select at least one reviewer',
   availableCredits: st0.credits.toLocaleString(),
   aiLocked: !toolAvailable, lockText: cur.label + ' uses AI, so it needs AI credits. Top up your AI credits to use the AI tools.',
   creditHref: st0.credits > 0 ? 'Profile.dc.html?tab=ai' : learnerPackages.packagesHref(null, 'credits'),

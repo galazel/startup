@@ -62,6 +62,7 @@ body { margin: 0; background: #F5F7FB; }
 <sc-if value="{{ viewing }}"><button class="cheat-button" type="button" onClick="{{ printSheet }}">Print</button><button class="cheat-button cheat-button-primary" type="button" onClick="{{ edit }}">Edit sheet</button></sc-if>
 </div>
 </header>
+<sc-if value="{{ missingDraft }}"><p>Generate a new cheat sheet to use your chosen reviewers. <a href="{{ createHref }}">Return to Create</a></p></sc-if>
 <sc-if value="{{ viewing }}" hint-placeholder-val="{{ true }}">
 <article class="cheat-paper">
 <header class="cheat-paper-head"><h2>{{ title }}</h2><p>{{ sourceLabel }}</p><sc-if value="{{ sources }}"><p>{{ sources }}</p></sc-if></header>
@@ -97,17 +98,18 @@ class Component extends DCLogic {
   loadSheet(workspace) {
     const sheets = window.rebyuCheatSheets;
     const draft = this.generatedWorkspace === workspace && window.rebyuReviewerTools.read('cheat', workspace);
-    if (draft) return { workspace, sheet: draft, saved: false };
+    if (draft) return { workspace, sheet: draft, saved: false, missingDraft: false };
     const saved = sheets.read(workspace);
-    return { workspace, sheet: saved || sheets.starter(workspace), saved: !!saved };
+    return { workspace, sheet: saved || sheets.starter(workspace), saved: !!saved, missingDraft: this.generatedWorkspace === workspace };
   }
 
   renderVals() {
-    const { workspace, sheet, saved, editing, status } = this.state;
+    const { workspace, sheet, saved, editing, status, missingDraft } = this.state;
     const update = (field, event) => this.setState({ sheet: { ...this.state.sheet, [field]: event.target.value }, status: '' });
     const fields = [['concepts', 'Key concepts'], ['rules', 'Formulas and rules'], ['example', 'Worked example']];
     return {
-      workspace, editing, viewing: !editing, status, title: sheet.title,
+      workspace, editing, viewing: !editing && !missingDraft, status, title: sheet.title, missingDraft,
+      createHref: 'Workspace.dc.html?' + new URLSearchParams({ tool: 'cheat', ws: workspace }),
       workspaces: this.workspaces,
       backHref: this.fromFolder ? 'WorkspaceFolder.dc.html?ws=' + encodeURIComponent(workspace) : 'Workspace.dc.html?' + new URLSearchParams({ ws: workspace }),
       backLabel: this.fromFolder ? '‹ Workspace folder' : '‹ Workspace',
