@@ -81,17 +81,15 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </sc-if>
 <sc-if value="{{ toolAvailable }}" hint-placeholder-val="{{ true }}">
-<sc-if value="{{ needsWorkspace }}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-direction: column; gap: 6px; background: #F5F7FB; border-radius: 16px; padding: 14px">
 <span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: #5A6280">STEP 1 · WORKSPACE</span>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Which workspace is this for? <span style="font-weight: 500; font-size: 12px; color: #4A5270">Required. What you make and your results count toward this workspace on the Dashboard.</span>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Which workspace is this for? <span style="font-weight: 500; font-size: 12px; color: #4A5270">{{ workspaceHelp }}</span>
 <select value="{{ toolWs }}" onChange="{{ onToolWs }}" style="height: 44px; border-radius: 12px; border: 1.5px solid {{ toolWsBorder }}; padding: 0 10px; font: inherit; font-weight: 600; background: #FFFFFF"><option value="">Pick a workspace…</option><sc-for list="{{ wsOptions }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for><option value="__new">+ New workspace</option></select></label>
 <sc-if value="{{ noToolWs }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 600; color: #B4480C">Pick a workspace to save this in.</span></sc-if>
 </div>
-</sc-if>
-<sc-if value="{{ isGuided }}">
+<sc-if value="{{ showGuidedLesson }}">
 <section style="display: grid; gap: 6px; padding: 16px; border: 1px solid #D9DBFF; border-radius: 16px; background: #ECEDFF">
-<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: #4A5270">LESSON PREVIEW</span>
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: #4A5270">DEMO LESSON</span>
 <b>Circles: arcs and inscribed angles</b>
 <p style="margin: 0; color: #4A5270; font-size: 14px">Work through three talking points, then review your session summary.</p>
 </section>
@@ -200,7 +198,9 @@ this.state = { credits: c0, nwStep: 1, nwFiles: [], nwOff: {}, ws: 'all', wsAdde
 renderVals() {
 const st0 = this.state;
 const creditsOverride = new URLSearchParams(location.search).get('credits');
-const guidedHref = 'GuidedDialogue.dc.html' + (creditsOverride === null ? '' : '?' + new URLSearchParams({ credits: creditsOverride }));
+const guidedParams = new URLSearchParams({ ws: st0.toolWs });
+if (creditsOverride !== null) guidedParams.set('credits', creditsOverride);
+const guidedHref = 'GuidedDialogue.dc.html?' + guidedParams;
 const WS = [
   { name: 'UPCAT Prep', for: 'Entrance exam', color: '#3B3FD8', soft: '#ECEDFF', fileNames: ['UPCAT Reading Reviewer.pdf', 'Algebra Formulas.pdf', 'Philippine Literature Timeline.pptx'], files: 3, made: 4, weak: 'Algebra word problems · 41%' },
   { name: 'Chemistry finals', for: 'School subject', color: '#0F6B5A', soft: '#DDF5EF', fileNames: ['Stoichiometry Drills.pdf', 'Earth Science Notes.docx'], files: 2, made: 4, weak: 'Mole ratios · 36%' },
@@ -308,12 +308,11 @@ style: 'display: flex; gap: 10px; align-items: center; padding: 10px 12px; borde
 const pickedCount = fileRows.filter(f => f.on).length;
 const isGuided = cur.id === 'guided';
 const isCheat = cur.id === 'cheat';
-const needsWorkspace = !isGuided;
 const usesFileTools = !isGuided && !isCheat;
 const toolAvailable = isCheat || st0.credits > 0;
-const workspaces = isCheat ? [...new Set([...wsVals.wsOptions, ...window.rebyuCheatSheets.names()])] : wsVals.wsOptions;
-const workspaceReady = isCheat ? workspaces.includes(st0.toolWs) : !!st0.toolWs;
-const canCreate = toolAvailable && (isGuided || (workspaceReady && (isCheat || pickedCount > 0)));
+const workspaces = usesFileTools ? wsVals.wsOptions : [...new Set([...wsVals.wsOptions, ...window.rebyuCheatSheets.names()])];
+const workspaceReady = usesFileTools ? !!st0.toolWs : workspaces.includes(st0.toolWs);
+const canCreate = toolAvailable && workspaceReady && (!usesFileTools || pickedCount > 0);
 const { activities: activityTypes, categories: activityCategories } = window.rebyuStudyActivities;
 const gst = this.state;
 const activities = activityTypes.map(([t, c, icon, d, how], i) => {
@@ -329,10 +328,11 @@ const courseVals = { isCourse: this.state.tool === 'course', isGame: this.state.
 gameItems: gst.gameItems, onGameItems: (e) => this.setState({ gameItems: e.target.value }),
 gameCost: Math.round(Number(gst.gameItems) * 0.6) };
 return { ...courseVals, ...wsVals, ...contentVals, ...nwVals,
-wsOptions: workspaces, isGuided, needsWorkspace, usesFileTools, toolAvailable,
+wsOptions: workspaces, usesFileTools, toolAvailable,
+workspaceHelp: isGuided ? 'Your completed dialogue is saved with this workspace on this device.' : 'Required. What you make and your results count toward this workspace on the Dashboard.',
 toolHref: cur.href, showFileOptions: usesFileTools && workspaceReady, showCheatWorkspace: isCheat && workspaceReady,
-noToolWsYet: needsWorkspace && !workspaceReady,
-pickWorkspaceNote: isCheat ? 'Choose where to open and save your cheat sheet.' : 'Then choose your files and settings. Everything you make here is saved in that workspace.',
+showGuidedLesson: isGuided && workspaceReady, noToolWsYet: !workspaceReady,
+pickWorkspaceNote: isGuided ? 'Then open the demo lesson to start your dialogue.' : isCheat ? 'Choose where to open and save your cheat sheet.' : 'Then choose your files and settings. Everything you make here is saved in that workspace.',
 ctaLabel: this.state.tool === 'game' ? 'Create ' + gameName : cur.cta, tools, toolTabs, cur, modal: curId !== null, close: () => this.setState({ tool: null }),
 addUpload: () => this.setState({ uploaded: true, picked: single ? { new: true } : { ...this.state.picked, new: true } }),
 uploadTitle: st0.toolWs ? 'Upload files to ' + st0.toolWs : 'Upload files', uploadNote: this.state.uploaded && st0.toolWs ? 'Saved to ' + st0.toolWs + ' and matched to its topics' : 'Drop PDFs, Word files or slides · [SIZE LIMIT]', fileRows, pickedCount, filesLabel: st0.toolWs ? 'Files in ' + st0.toolWs : 'Or pick from your uploads', inputType: single ? 'radio' : 'checkbox', singleNote: single ? ' (one file)' : '',

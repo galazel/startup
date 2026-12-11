@@ -57,8 +57,8 @@ body{margin:0;background:#F5F7FB}
 <div class="gd-app">
 <aside class="gd-sidebar"><dc-import name="Sidebar" active="workspace" hint-size="100%,1000px"></dc-import></aside>
 <main class="gd-main">
-<a href="Workspace.dc.html">‹ Workspace</a>
-<header class="gd-top"><h1>Guided Dialogue</h1><p>{{ lessonTitle }}</p></header>
+<a href="{{ workspaceHref }}">‹ Workspace</a>
+<header class="gd-top"><h1>Guided Dialogue</h1><p>{{ lessonTitle }}</p><sc-if value="{{ workspace }}"><p><b>Workspace</b> · {{ workspace }}</p></sc-if></header>
 <div class="gd-layout">
 <section class="gd-conversation" aria-labelledby="dialogue-title">
 <h2 id="dialogue-title">{{ panelTitle }}</h2>
@@ -113,8 +113,14 @@ class Component extends DCLogic {
     super(props);
     this.state = { messages: [], covered: [], index: 0, mode: 'idle', draft: '', busy: false, streaming: '', status: '', summary: '', practice: noPractice };
     this.controller = null;
-    const credits = new URLSearchParams(location.search).get('credits');
+    const params = new URLSearchParams(location.search);
+    this.workspace = params.get('ws')?.trim() || '';
+    const credits = params.get('credits');
     this.creditOverride = credits === null ? null : Number(credits) || 0;
+    const workspaceParams = new URLSearchParams();
+    if (this.workspace) workspaceParams.set('ws', this.workspace);
+    if (credits !== null) workspaceParams.set('credits', credits);
+    this.workspaceHref = 'Workspace.dc.html' + (workspaceParams.size ? '?' + workspaceParams : '');
   }
 
   gate() {
@@ -152,7 +158,7 @@ class Component extends DCLogic {
       if (!result?.text?.trim()) throw new Error('The reply was empty.');
       const next = { index: result.index, covered: result.covered, busy: false, streaming: '', status: '' };
       if (action === 'summary') {
-        const saved = guide.save({ session_id: this.sessionId, learner_id: 'demo-learner', lesson_id: guide.lesson.id, topics: result.covered.map(i => guide.topics[i]), history, summary: result.text, completed_at: new Date().toISOString() });
+        const saved = guide.save({ session_id: this.sessionId, learner_id: 'demo-learner', lesson_id: guide.lesson.id, ...(this.workspace ? { workspace: this.workspace } : {}), topics: result.covered.map(i => guide.topics[i]), history, summary: result.text, completed_at: new Date().toISOString() });
         this.setState({ ...next, summary: result.text, mode: 'complete', status: saved ? 'Session saved on this device.' : 'This session could not be saved on this device.' });
       } else {
         if (isStart) this.sessionId = crypto.randomUUID();
@@ -204,7 +210,7 @@ class Component extends DCLogic {
     const idle = st.mode === 'idle', active = st.mode === 'active', completed = st.mode === 'complete';
     return {
       ...gate, ...this.practiceVals(), idle, completed, busy: st.busy, streaming: st.streaming, summary: st.summary, status: st.status,
-      lessonTitle: guide.lesson.title, panelTitle: idle ? 'Ready to start?' : 'Lesson conversation',
+      lessonTitle: guide.lesson.title, workspace: this.workspace, workspaceHref: this.workspaceHref, panelTitle: idle ? 'Ready to start?' : 'Lesson conversation',
       canStart: idle && !st.busy && !gate.blocked, canReply: active && !st.busy && !gate.blocked && st.index < guide.topics.length,
       canSummarize: active && !st.busy && !gate.blocked, emptyDraft: !st.draft.trim(), draft: st.draft,
       topics: guide.topics.map((title, i) => ({ title, state: st.covered.includes(i) ? 'Covered' : active && i === st.index ? 'In progress' : 'Upcoming' })),
