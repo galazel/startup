@@ -2,8 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebyu — Assigned courses</title>
 <script src="./support.js"></script>
+<script src="./content-catalog.js"></script>
+<script src="./content-tools.js"></script>
 </head>
 <body>
 <x-dc>
@@ -97,7 +100,7 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 <sc-if value="{{ l.quiz }}" hint-placeholder-val="{{ true }}"><span style="font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #DDF5EF; color: #0F6B5A">✓ Quiz</span></sc-if>
 <sc-if value="{{ l.needQuiz }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ l.buildQuiz }}" style="padding: 5px 10px; border-radius: 8px; border: 1px solid #B4480C; background: #FFEDDF; color: #B4480C; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer">Build quiz</button></sc-if>
 <sc-if value="{{ l.canEdit }}" hint-placeholder-val="{{ true }}"><a href="{{ l.href }}" aria-label="{{ l.editLabel }}" style="font-weight: 800; font-size: 13px; text-decoration: none; color: #0F6B5A">Edit ↗</a></sc-if>
-<sc-if value="{{ l.viewOnly }}" hint-placeholder-val="{{ true }}"><a href="Lesson.dc.html?preview=instructor" style="font-weight: 800; font-size: 13px; text-decoration: none; color: #0F6B5A">👁 Preview as learner</a></sc-if>
+<sc-if value="{{ l.viewOnly }}" hint-placeholder-val="{{ true }}"><a href="{{ l.previewHref }}" style="font-weight: 800; font-size: 13px; text-decoration: none; color: #0F6B5A">👁 Preview as learner</a></sc-if>
 </div>
 </sc-for>
 <sc-if value="{{ md.empty }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #4A5270">No lessons match this filter.</span></sc-if>
@@ -110,12 +113,18 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 </section>
 </sc-if>
 
-<sc-if value="{{ justPublished }}" hint-placeholder-val="{{ false }}"><div role="status" style="background: #DDF5EF; border-radius: 14px; padding: 10px 14px; font-size: 14px">✓ Published “{{ justPublished }}”. Learners in the section see it now, and the center admin can see it on the course page.</div></sc-if>
+<sc-if value="{{ hasLocalAssessments }}">
+<details style="background:white;border:1px solid #E3E7F0;border-radius:14px;padding:12px 14px">
+<summary style="font-weight:800;cursor:pointer">Published assessment previews in this browser</summary>
+<ul style="display:grid;gap:5px"><sc-for list="{{ localAssessments }}" as="assessment"><li><a href="{{ assessment.link }}">{{ assessment.title }}</a></li></sc-for></ul>
+</details>
+</sc-if>
+<sc-if value="{{ justPublished }}" hint-placeholder-val="{{ false }}"><div role="status" style="background: #DDF5EF; border-radius: 14px; padding: 10px 14px; font-size: 14px">✓ Published “{{ justPublished }}” in this browser's prototype.<sc-if value="{{ practiceLink }}"><br><a href="{{ practiceLink }}">Try the new questions in learner preview</a></sc-if></div></sc-if>
 <!-- ===== ASSESSMENTS ===== -->
 <sc-if value="{{ isAsmt }}" hint-placeholder-val="{{ false }}">
 
 <section style="{{ card }} border: 2px solid #0F6B5A">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap"><div><span style="font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: #0F6B5A">ASSESSMENT BUILDER</span><h2 style="margin: 2px 0 0; font-size: 20px">{{ builderHeading }}</h2></div><div style="display: flex; gap: 8px"><button type="button" style="{{ ghost }}">Save draft</button><button type="button" onClick="{{ publish }}" style="{{ primary }}">{{ publishLabel }}</button></div></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap"><div><span style="font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: #0F6B5A">ASSESSMENT BUILDER</span><h2 style="margin: 2px 0 0; font-size: 20px">{{ builderHeading }}</h2></div><div style="display: flex; gap: 8px"><button type="button" onClick="{{ saveContentDraft }}" style="{{ ghost }}">Save draft</button><button type="button" onClick="{{ publish }}" style="{{ primary }}">{{ publishLabel }}</button></div></div>
 <div style="background: #FFF8E1; border: 1.5px solid #FFC93C; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap"><b style="font-size: 15px">💡 Recommended for your at-risk learners</b><span style="font-size: 12px; color: #6B4A00">Lessons where your 4 at-risk learners score lowest, from their quiz and mock answers.</span></div>
 <sc-for list="{{ recs }}" as="r" hint-placeholder-count="3"><div style="{{ r.box }}">
@@ -164,6 +173,7 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 <span style="font-size: 12px; color: #4A5270">{{ chkNote }}</span></div>
 <label style="{{ lbl }}">Show correct answers to learners<select style="{{ field }}"><option>Right after they submit</option><option selected>After the deadline</option><option>After I finish grading</option><option>Never</option></select></label>
 </div>
+<sc-if value="{{ contentMessage }}"><p role="status" style="margin:0">{{ contentMessage }}</p></sc-if>
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap"><b style="font-size: 16px">Questions ({{ qTotal }}) · {{ ptsTotal }} points</b><span style="font-size: 12px; color: #4A5270">{{ qMix }}</span></div>
 <div style="display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap">
 <div style="flex: 1 1 210px; max-width: 260px; display: flex; flex-direction: column; gap: 6px">
@@ -172,10 +182,16 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 </div>
 <div style="flex: 3 1 420px; min-width: 0; border: 1.5px solid #0F6B5A; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
 <sc-if value="{{ picker }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; justify-content: space-between; align-items: center"><b>Pick a question type</b><button type="button" onClick="{{ closePicker }}" style="border: 0; background: transparent; font: inherit; font-weight: 700; color: #4A5270; cursor: pointer">Cancel</button></div>
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px"><sc-for list="{{ typeTiles }}" as="t" hint-placeholder-count="8"><button type="button" onClick="{{ t.add }}" disabled="{{ t.off }}" style="{{ t.style }}"><span style="font-size: 20px">{{ t.icon }}</span><span style="display: flex; flex-direction: column; gap: 2px; text-align: left"><b style="font-size: 14px">{{ t.label }}</b><span style="font-size: 12px; color: #4A5270">{{ t.desc }}</span></span></button></sc-for></div></div></sc-if>
+<input type="search" value="{{ toolSearch }}" onInput="{{ onToolSearch }}" placeholder="Search question types" aria-label="Search question types" style="{{ field }}">
+<sc-for list="{{ typeGroups }}" as="group"><details open="{{ group.open }}"><summary>{{ group.label }}</summary>
+<div style="display: grid; grid-template-columns: repeat(auto-fit,minmax(165px,1fr)); gap: 8px"><sc-for list="{{ group.tiles }}" as="t" hint-placeholder-count="8"><button type="button" onClick="{{ t.add }}" disabled="{{ t.off }}" style="{{ t.style }}"><span style="font-size: 20px">{{ t.icon }}</span><span style="display: flex; flex-direction: column; gap: 2px; text-align: left"><b style="font-size: 14px">{{ t.label }}</b><span style="font-size: 12px; color: #4A5270">{{ t.desc }}</span></span></button></sc-for></div></details></sc-for></div></sc-if>
 <sc-if value="{{ editing2 }}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap"><span style="padding: 4px 10px; border-radius: 999px; background: #DDF5EF; color: #0F6B5A; font-size: 12px; font-weight: 800">{{ cq.icon }} Question {{ cq.n }} · {{ cq.label }}</span><div style="display: flex; gap: 8px; align-items: center"><label style="display: flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 700">Points<select style="height: 32px; border-radius: 8px; border: 1.5px solid #C4CAD9; font: inherit"><option>{{ cq.pts }}</option><option>1</option><option>2</option><option>5</option><option>10</option></select></label><button type="button" onClick="{{ delQ }}" style="border: 0; background: transparent; font: inherit; font-size: 12px; font-weight: 800; color: #B4480C; cursor: pointer">Delete</button></div></div>
 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 8px 10px; border-radius: 12px; background: #F5F7FB"><span style="font-size: 12px; font-weight: 800; color: #4A5270">Check this question</span><div style="display: flex; gap: 4px; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 10px; padding: 3px"><sc-for list="{{ cq.chkOpts }}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{ o.pick }}" disabled="{{ o.off }}" aria-pressed="{{ o.pressed }}" style="{{ o.style }}">{{ o.label }}</button></sc-for></div><span style="font-size: 12px; color: #4A5270; flex: 1; min-width: 200px">{{ cq.chkNote }}</span></div>
+<sc-if value="{{ cq.newTool }}">
+<rebyu-content-tool kind="question" mode="edit" tool="{{ cq.tool }}" payload="{{ cq.payload }}" ontoolchange="{{ cq.update }}"></rebyu-content-tool>
+</sc-if>
+<sc-if value="{{ !cq.newTool }}">
 <label style="{{ lbl }}">Question<textarea rows="2" style="{{ field }} height: auto; padding: 8px 10px">{{ cq.stem }}</textarea></label>
 
 <sc-if value="{{ cq.isMcq }}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; font-weight: 700; color: #4A5270">Choices · pick the answer key</span><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px"><sc-for list="{{ cq.opts }}" as="c" hint-placeholder-count="4"><label style="{{ c.style }}"><input type="radio" name="key" checked="{{ c.on }}" onChange="{{ c.pick }}" style="accent-color: #0F6B5A"><b>{{ c.l }}</b> {{ c.t }}</label></sc-for></div></sc-if>
@@ -195,6 +211,7 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 <sc-if value="{{ cq.isDiagram }}" hint-placeholder-val="{{ false }}"><label style="{{ lbl }}">Diagram kind<select style="{{ field }}"><option>Flowchart</option><option>ERD</option><option>UML class</option><option>Use case</option><option>Concept map</option></select></label><div style="height: 130px; border-radius: 12px; border: 1.5px dashed #0F6B5A; background: repeating-linear-gradient(0deg, #F5F7FB 0 19px, #EEF0F5 19px 20px), repeating-linear-gradient(90deg, transparent 0 19px, #EEF0F5 19px 20px); display: flex; align-items: center; justify-content: center; gap: 10px"><span style="padding: 8px 12px; border-radius: 999px; background: #FFFFFF; border: 1.5px solid #10162F; font-size: 12px; font-weight: 700">Start</span><span>→</span><span style="padding: 8px 12px; background: #FFFFFF; border: 1.5px solid #10162F; font-size: 12px; font-weight: 700">Read score</span><span>→</span><span style="padding: 8px 12px; background: #FFF4D1; border: 1.5px solid #10162F; transform: rotate(0deg); font-size: 12px; font-weight: 700">score ≥ 75?</span></div><button type="button" style="{{ dashed }} align-self: flex-start">✏️ Draw the model answer</button><span style="font-size: 12px; color: #4A5270">Marked against your model: names, shapes, connections and direction.</span></sc-if>
 
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px"><label style="{{ lbl }}">Why the answer is right<textarea rows="2" style="{{ field }} height: auto; padding: 8px 10px">{{ cq.why }}</textarea></label><label style="{{ lbl }}">Common mistake<textarea rows="2" style="{{ field }} height: auto; padding: 8px 10px">{{ cq.mistake }}</textarea></label></div>
+</sc-if>
 </sc-if>
 </div>
 </div>
@@ -355,14 +372,26 @@ const TREE = [
 { title: 'Algebra', exam: 0, lessons: [['Linear equations', '6 sections', 0, 'Published', 'Nov 30'], ['Quadratic functions', '5 sections', 0, 'Draft', 'today']] },
 { title: 'Geometry', exam: 0, lessons: [['Circles: arcs and inscribed angles', '6 sections', 0, 'Published', 'Dec 1'], ['Area and perimeter', '4 sections', 0, 'Draft', 'today']] }] }
 ];
-const builtKey = (k) => !!st.built[k];
 const cur = COURSES[st.c];
 const DESC = ['Full review for the Licensure Examination for Teachers: General Education, Professional Education and your specialization, with weekly mock board exams and live Q&A.', 'Eight weeks of focused review for the Mathematics major of the LET, from algebra to statistics, with Saturday mock exams.'];
 
 const q = st.q.trim().toLowerCase();
 const required = [];
 let reqTotal = 0, reqBuilt = 0;
-const openBuilder = (title, type, key) => () => this.setState({ tab: 'asmt', editing: { title, type, key } });
+const content = window.RebyuContent;
+const publishedKey = 'course-assessments:' + st.c;
+const localAssessments = content.read(publishedKey, []);
+const assessmentLink = id => 'Quiz.dc.html?' + new URLSearchParams({ assessment: id, course: st.c });
+const builtKey = key => !!st.built[st.c + ':' + key] || localAssessments.some(assessment => assessment.key === key);
+const draftKey = key => 'assessment-draft:' + JSON.stringify([st.c, key || 'new']);
+const openBuilder = (title, type, key) => () => {
+const published = key && localAssessments.find(assessment => assessment.key === key);
+const draft = content.read(draftKey(key), null);
+this.setState({ tab: 'asmt', editing: { title, type, key, ...(draft?.editing || {}) },
+qs: draft?.qs ?? published?.cards.map(card => card.k) ?? null,
+toolData: draft?.toolData || Object.fromEntries((published?.cards || []).map((card, i) => [i, card.data])), qsel: 0, picker: false, toolSearch: '', contentMessage: '',
+fmt: draft?.fmt || 'standard', chk: draft?.chk || {}, justPublished: '', practiceLink: '' });
+};
 const majors = TREE.map((mj, i) => {
 const inScope = cur.scopeIdx === null || cur.scopeIdx === i;
 let mDone = 0, mTotal = 0;
@@ -375,7 +404,7 @@ const qk = 'Lq' + i + '-' + j + '-' + k; const has = quiz || builtKey(qk);
 mTotal += 1; if (has) mDone += 1;
 if (inScope) { reqTotal += 1; if (has) reqBuilt += 1; required.push({ icon: '📝', t, kind: 'lesson quiz', ok: has, key: qk, open: openBuilder(t + ' · quiz', 'Lesson quiz', qk) }); }
 return { n: k + 1, t, meta, edited, state, quiz: has, canSubmit: inScope && state === 'Draft', submit: () => this.setState({ submitted: { ...(this.state.submitted || {}), [t]: true }, justPublished: t }), needQuiz: !has && inScope, canEdit: false, viewOnly: true,
-href: 'LessonEditor.dc.html?l=' + encodeURIComponent(t), editLabel: 'Edit ' + t, buildQuiz: openBuilder(t + ' · quiz', 'Lesson quiz', qk),
+previewHref: 'Lesson.dc.html?' + new URLSearchParams({ preview: 'instructor', l: t, c: st.c, program: cur.name }), href: 'LessonEditor.dc.html?' + new URLSearchParams({ l: t, c: st.c, program: cur.name }), editLabel: 'Edit ' + t, buildQuiz: openBuilder(t + ' · quiz', 'Lesson quiz', qk),
 stateStyle: 'font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; ' + (state === 'Published' ? 'background: #ECEDFF; color: #3B3FD8;' : state === 'In review' ? 'background: #FFF4D1; color: #6B4A00;' : 'background: #F0F2F7; color: #4A5270;'),
 match: (!q || t.toLowerCase().includes(q)) && (st.filter === 'all' || (st.filter === 'quiz' && !has) || (st.filter === 'draft' && state === 'Draft')) };
 }).filter(l => l.match);
@@ -425,6 +454,8 @@ const QT = [
 ['prob', '🧮', 'Problem solving', 'Work out a value and show steps. Method marks.', false],
 ['code', '💻', 'Programming', 'Learners write code; it runs and the output is checked.', false],
 ['diagram', '🔷', 'Diagram', 'Learners build a flowchart, ERD or UML, marked against your model.', false]];
+const coreTypes = [...QT];
+for (const tool of Object.values(content.questions)) QT.push([tool.id, '◇', tool.name, tool.program || tool.group, tool.auto]);
 const QTM = Object.fromEntries(QT.map(x => [x[0], x]));
 const SAMPLE = {
 mcq: { stem: 'Which level of Bloom’s taxonomy does “design a lesson plan” target?', pts: 1, opts: ['Remembering', 'Applying', 'Evaluating', 'Creating'], why: 'Designing something new is Creating, the highest level.', mistake: 'Picking Applying: using a plan is applying, making one is creating.' },
@@ -472,6 +503,14 @@ ruleExample: gm === 'daily' ? (() => { const e = [rp('base') + ' correct']; let 
 const qs = st.qs || ['mcq', 'multi', 'short', 'desc'];
 const qsel = Math.min(st.qsel || 0, qs.length - 1);
 const qType = qs[qsel], smp = SAMPLE[qType] || SAMPLE.mcq, meta = QTM[qType] || QTM.mcq;
+const tool = content.questions[qType];
+const toolData = st.toolData || {};
+const remap = (data, keep) => Object.fromEntries(keep.flatMap((old, next) => Object.hasOwn(data, old) ? [[next, data[old]]] : []));
+const keepQuestions = keep => ({
+qs: keep.map(i => qs[i]), toolData: remap(toolData, keep),
+chk: remap(st.chk || {}, keep), keys: remap(st.keys || {}, keep),
+vars: remap(st.vars || {}, keep), langs: remap(st.langs || {}, keep)
+});
 const keySel = (st.keys || {})[qsel] || { mcq: { 3: true }, multi: { 0: true, 2: true } }[qType] || {};
 const optStyle = on => 'display: flex; gap: 8px; align-items: center; padding: 9px 11px; border-radius: 10px; cursor: pointer; font-size: 14px; ' + (on ? 'background: #DDF5EF; border: 1.5px solid #0F6B5A;' : 'background: #FFFFFF; border: 1.5px solid #E3E7F0;');
 const lang = (st.langs || {})[qsel] || 'Python';
@@ -480,7 +519,7 @@ const pts = qs.reduce((a, t) => a + (SAMPLE[t] ? SAMPLE[t].pts : 1), 0);
 const qCounts = {}; qs.forEach(t => { qCounts[t] = (qCounts[t] || 0) + 1; });
 
 const AUTO_HOW = { mcq: 'Marked right away with the answer key you pick below.', multi: 'Marked right away: every right choice ticked and no wrong one.', short: 'Marked right away against the answer and the variations you accept.', fill: 'Marked right away, blank by blank, against the passage answers.', desc: 'AI marks it on meaning against your model answer and rubric. You can still override it.', prob: 'Marked right away on the final answer, with method marks from the steps.', code: 'The code runs and its output is compared to your expected output.', diagram: 'Marked against your model: names, shapes, connections and direction.' };
-const DEF_MANUAL = { desc: true };
+const DEF_MANUAL = { desc: true, ...Object.fromEntries(Object.values(content.questions).filter(tool => !tool.auto).map(tool => [tool.id, true])) };
 const chkOf = (t, i) => isGame ? 'auto' : ((st.chk || {})[i] || (DEF_MANUAL[t] ? 'manual' : 'auto'));
 const chkList = qs.map((t, i) => chkOf(t, i));
 const nManual = chkList.filter(x => x === 'manual').length;
@@ -495,27 +534,32 @@ style: 'padding: 8px 12px; border-radius: 10px; font: inherit; font-size: 13px; 
 chkNote: isGame ? 'Games are always checked automatically, so the leaderboard updates live.' : mode === 'auto' ? 'Every question is marked with the correct answer you provide. Learners get their score right away.' : mode === 'manual' ? 'Every answer goes to your To grade inbox. Your correct answers are shown to you as a guide.' : nManual + ' of ' + qs.length + ' questions go to your To grade inbox; the rest are marked automatically.',
 cqChk: { chkOpts: [['auto', '⚙️ Automatic'], ['manual', '✋ Manual']].map(([id, label]) => { const off = isGame && id === 'manual'; return { label, off, pressed: curChk === id ? 'true' : 'false',
 pick: () => { if (!off) this.setState({ chk: { ...Object.fromEntries(qs.map((t, i) => [i, chkOf(t, i)])), [qsel]: id } }); }, style: segStyle(curChk === id) + (off ? ' opacity: 0.45; cursor: default;' : '') }; }),
-chkNote: curChk === 'auto' ? AUTO_HOW[qType] : 'You grade it in To grade. The correct answer below is your guide, not shown to the learner until you release it.' } };
+chkNote: curChk === 'auto' ? (AUTO_HOW[qType] || 'Checked against the answer key below.') : 'You grade it in To grade. The correct answer below is your guide, not shown to the learner until you release it.' } };
 const qb = {
 ...ruleVals, ...chkVals, isGame, gameLive: isGame && gm !== 'daily', isDaily: isGame && gm === 'daily', dailyDays: qs.length, dailyEnd: ['Dec 8', 'Dec 9', 'Dec 10', 'Dec 11', 'Dec 12', 'Dec 13', 'Dec 14', 'Dec 15', 'Dec 16', 'Dec 17', 'Dec 18', 'Dec 19'][Math.min(qs.length, 12) - 1] || 'Dec 8', hostNote: gm === 'show' ? 'Put your screen on the projector. Learners join on their phones with a 6-digit code and answer with coloured tiles.' : 'Start the race from a live class or here. Learners join with a 6-digit code and race through the questions.', hostLabel: st.hosted ? 'Code 482 913 · waiting for players' : '▶ Host now',
 hostGame: () => this.setState({ hosted: true }),
 fmts: [['standard', '📋 Standard assessment'], ['game', '🎮 Game']].map(([id, label]) => { const on = (st.fmt || 'standard') === id; return { label, pressed: on ? 'true' : 'false',
-pick: () => this.setState({ fmt: id, qs: id === 'game' ? qs.filter(t => QTM[t][4]) : qs, qsel: 0, picker: false }),
+pick: () => this.setState({ fmt: id, ...(id === 'game' ? keepQuestions(qs.map((_, i) => i).filter(i => QTM[qs[i]][4])) : {}), qsel: 0, picker: false }),
 style: 'padding: 9px 16px; border-radius: 10px; border: 0; font: inherit; font-weight: 800; cursor: pointer; ' + (on ? 'background: #0F6B5A; color: #FFFFFF;' : 'background: transparent; color: #4A5270;') }; }),
 games: GAMES.map(([id, icon, name, desc, how]) => { const on = gm === id; return { icon, name, desc, how, pressed: on ? 'true' : 'false', pick: () => this.setState({ game: id, hosted: false }),
 style: 'display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px; border-radius: 14px; font: inherit; color: #FFFFFF; cursor: pointer; text-align: left; ' + (on ? 'background: rgba(255,201,60,0.18); border: 2px solid #FFC93C;' : 'background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.18);') }; }),
 gameExtraLabel: EXTRA[0], gameExtraOpts: EXTRA[1],
 qTotal: qs.length, ptsTotal: pts, qMix: Object.keys(qCounts).map(t => qCounts[t] + ' ' + QTM[t][2].toLowerCase()).join(' · '),
-qList: qs.map((t, i) => { const on = i === qsel; const sm = SAMPLE[t]; const ck = chkOf(t, i); return { n: i + 1, icon: QTM[t][1], label: QTM[t][2], pts: sm.pts, chk: ck === 'auto' ? '⚙️ Auto' : '✋ Manual', chkStyle: 'align-self: flex-start; margin-top: 2px; font-size: 10px; font-weight: 800; padding: 1px 7px; border-radius: 999px; ' + (ck === 'auto' ? 'background: #DDF5EF; color: #0F6B5A;' : 'background: #FFF4D1; color: #6B4A00;'), short: sm.stem.length > 34 ? sm.stem.slice(0, 34) + '…' : sm.stem,
+qList: qs.map((t, i) => { const on = i === qsel; const sm = SAMPLE[t] || { pts: 1, stem: toolData[i]?.prompt || QTM[t][2] }; const ck = chkOf(t, i); return { n: i + 1, icon: QTM[t][1], label: QTM[t][2], pts: sm.pts, chk: ck === 'auto' ? '⚙️ Auto' : '✋ Manual', chkStyle: 'align-self: flex-start; margin-top: 2px; font-size: 10px; font-weight: 800; padding: 1px 7px; border-radius: 999px; ' + (ck === 'auto' ? 'background: #DDF5EF; color: #0F6B5A;' : 'background: #FFF4D1; color: #6B4A00;'), short: sm.stem.length > 34 ? sm.stem.slice(0, 34) + '…' : sm.stem,
 pick: () => this.setState({ qsel: i, picker: false }),
 style: 'display: flex; flex-direction: column; gap: 2px; padding: 9px 11px; border-radius: 12px; font: inherit; color: #10162F; cursor: pointer; text-align: left; ' + (on && !st.picker ? 'background: #F2FBF8; border: 2px solid #0F6B5A;' : 'background: #FFFFFF; border: 1px solid #E3E7F0;') }; }),
-picker: !!st.picker, editing2: !st.picker && qs.length > 0, openPicker: () => this.setState({ picker: true }), closePicker: () => this.setState({ picker: false }),
-typeTiles: QT.map(([id, icon, label, desc, auto]) => { const off = isGame && !auto; return { icon, label, desc: off ? 'Not in games: needs grading or takes too long' : desc, off,
-add: () => { if (!off) this.setState({ qs: [...qs, id], qsel: qs.length, picker: false }); },
-style: 'display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; font: inherit; color: #10162F; ' + (off ? 'background: #F5F7FB; border: 1px solid #E3E7F0; opacity: 0.5;' : 'background: #FFFFFF; border: 1px solid #C4CAD9; cursor: pointer;') }; }),
-delQ: () => { const keep = qs.map((t, i) => i).filter(i => i !== qsel); this.setState({ qs: keep.map(i => qs[i]), chk: Object.fromEntries(keep.map((i, j) => [j, chkOf(qs[i], i)])), qsel: Math.max(0, qsel - 1), picker: keep.length === 0 }); },
+picker: !!st.picker, editing2: !st.picker && qs.length > 0, openPicker: () => this.setState({ picker: true, toolSearch: '' }), closePicker: () => this.setState({ picker: false }),
+toolSearch: st.toolSearch || '', onToolSearch: event => this.setState({ toolSearch: event.target.value }),
+typeGroups: [['Core question types', coreTypes], ...content.groups(content.questions).map(([label, tools]) => [label, tools.map(tool => QTM[tool.id])])]
+.map(([label, entries], i) => ({ label, open: i === 0 || !!st.toolSearch, tiles: entries.filter(item => (item[2] + ' ' + label).toLowerCase().includes((st.toolSearch || '').trim().toLowerCase()))
+.map(([id, icon, label, desc, auto]) => { const off = isGame && !auto; return { icon, label, desc: off ? 'Not in games: needs grading or takes too long' : desc, off,
+add: () => { if (!off) this.setState({ qs: [...qs, id], toolData: { ...toolData, [qs.length]: { ...content.questions[id]?.defaults } }, qsel: qs.length, picker: false }); },
+style: 'display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; font: inherit; color: #10162F; ' + (off ? 'background: #F5F7FB; border: 1px solid #E3E7F0; opacity: 0.5;' : 'background: #FFFFFF; border: 1px solid #C4CAD9; cursor: pointer;') }; }) })).filter(group => group.tiles.length),
+delQ: () => { const keep = qs.map((t, i) => i).filter(i => i !== qsel); this.setState({ ...keepQuestions(keep), qsel: Math.max(0, qsel - 1), picker: keep.length === 0 }); },
 addVar: () => this.setState({ vars: { ...(this.state.vars || {}), [qsel]: [...((this.state.vars || {})[qsel] || []), 'new variation'] } }),
-cq: { ...chkVals.cqChk, n: qsel + 1, icon: meta[1], label: meta[2], pts: smp.pts, stem: qType === 'code' && lang === 'SQL' ? 'Write a query that returns the average score, rounded to 2 decimal places.' : smp.stem, why: qType === 'code' && lang === 'SQL' ? 'AVG over the three rows is 82.333…; ROUND(…, 2) gives 82.33.' : smp.why, mistake: qType === 'code' && lang === 'SQL' ? 'Forgetting ROUND, or using SUM instead of AVG.' : smp.mistake,
+cq: { ...chkVals.cqChk, n: qsel + 1, icon: meta[1], label: meta[2], pts: tool ? 1 : smp.pts,
+newTool: !!tool, tool: qType, payload: JSON.stringify(toolData[qsel] || {}),
+update: event => this.setState({ toolData: { ...(this.state.toolData || {}), [qsel]: event.detail }, contentMessage: '' }), stem: qType === 'code' && lang === 'SQL' ? 'Write a query that returns the average score, rounded to 2 decimal places.' : smp.stem, why: qType === 'code' && lang === 'SQL' ? 'AVG over the three rows is 82.333…; ROUND(…, 2) gives 82.33.' : smp.why, mistake: qType === 'code' && lang === 'SQL' ? 'Forgetting ROUND, or using SUM instead of AVG.' : smp.mistake,
 isMcq: qType === 'mcq', isMulti: qType === 'multi', isShort: qType === 'short', isFill: qType === 'fill', isDesc: qType === 'desc', isProb: qType === 'prob', isCode: qType === 'code', isDiagram: qType === 'diagram',
 need: Object.values(keySel).filter(Boolean).length || 2,
 opts: (smp.opts || []).map((t, k) => ({ t, l: 'ABCDE'[k], on: !!keySel[k], style: optStyle(!!keySel[k]), pick: () => setKey(k, qType === 'mcq') })),
@@ -614,8 +658,33 @@ allowed: ['View curriculum', 'Build assessments', 'Grade answers', 'See students
 scopeNote: 'The curriculum is view only. The center admin adds and edits lessons; you build assessments and teach' + (cur.scopeIdx === null ? ' the whole program.' : ' ' + TREE[cur.scopeIdx].title + '.'),
 q: st.q, onQ: e => this.setState({ q: e.target.value }),
 ...qb, ...recVals, builderTitle: ed.title, builderHeading: (ed.title || '').trim() || 'New assessment', builderType: ed.type, choices, qCount: st.qn, addQ: () => this.setState({ qn: this.state.qn + 1 }),
-publish: () => { const t = (ed.title || '').trim() || 'New assessment'; this.setState({ built: ed.key ? { ...this.state.built, [ed.key]: true } : this.state.built, editing: null, tab: 'curr', justPublished: t }); },
-createAsmt: () => this.setState({ tab: 'asmt', editing: { title: '', type: 'Lesson quiz', key: null }, justPublished: '', rec: null, recOnly: false }),
+contentMessage: st.contentMessage || '', practiceLink: st.practiceLink || '',
+hasLocalAssessments: localAssessments.length > 0 && !st.editing,
+localAssessments: localAssessments.map(assessment => ({ title: assessment.title, link: assessmentLink(assessment.id) })),
+saveContentDraft: () => {
+const saved = content.save(draftKey(ed.key), { editing: ed, qs, toolData, fmt: st.fmt, chk: st.chk });
+this.setState({ contentMessage: saved ? 'Draft saved in this browser.' : 'Could not save. Try using URLs for attached media.' });
+},
+publish: () => {
+const title = (ed.title || '').trim() || 'New assessment';
+const cards = qs.flatMap((k, i) => content.questions[k] ? [{ k, data: toolData[i] || {}, position: i + 1 }] : []);
+for (const card of cards) {
+const issue = !card.data.prompt?.trim() ? 'Enter a question or instructions.' : content.questionProblem(content.questions[card.k], card.data);
+if (issue) { this.setState({ contentMessage: 'Question ' + card.position + ': ' + issue }); return; }
+}
+let practiceLink = '';
+if (cards.length) {
+const previous = content.read(publishedKey, []);
+const id = (ed.key && previous.find(item => item.key === ed.key)?.id) || crypto.randomUUID();
+const current = { id, key: ed.key, title, cards, course: st.c };
+if (!content.save(publishedKey, [current, ...previous.filter(item => item.id !== id)])) {
+this.setState({ contentMessage: 'Could not save. Try using URLs for attached media.' }); return;
+}
+practiceLink = assessmentLink(id);
+}
+this.setState({ built: ed.key ? { ...this.state.built, [st.c + ':' + ed.key]: true } : this.state.built, editing: null, tab: 'curr', justPublished: title, practiceLink });
+},
+createAsmt: () => { openBuilder('', 'Lesson quiz', null)(); this.setState({ rec: null, recOnly: false }); },
 onBuilderTitle: e => this.setState({ editing: { ...ed, title: e.target.value } }),
 publishLabel: 'Publish', justPublished: st.justPublished || '',
 items: st.items, onItems: e => this.setState({ items: e.target.value }), aiCost: Number(st.items) * 4,

@@ -38,7 +38,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-end; margin-left: auto">
 <div style="display: flex; flex-direction: column; gap: 8px">
-<a href="CourseEditor.dc.html" title="Edit course" aria-label="Edit course" style="{{ heroIcon }}">✎</a>
+<a href="{{ editCourseHref }}" title="Edit course" aria-label="Edit course" style="{{ heroIcon }}">✎</a>
 <a href="Students.dc.html" title="Students" aria-label="Students" style="{{ heroIcon }}">👥</a>
 <a href="QuestionBank.dc.html" title="Question bank" aria-label="Question bank" style="{{ heroIcon }}">❓</a>
 <button type="button" onClick="{{ goResults }}" title="Results" aria-label="Results" style="{{ heroIcon }} border: 0; cursor: pointer">📊</button>
@@ -69,7 +69,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <span style="width: 30px; height: 30px; border-radius: 50%; border: 1px solid #E3E7F0; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px">{{ l.n }}</span>
 <div style="flex: 1; min-width: 180px"><div style="font-weight: 700; font-size: 14px">{{ l.t }}</div><div style="font-size: 12px; color: #4A5270">{{ l.meta }}</div></div>
 <span style="{{ l.quizStyle }}">{{ l.quizLabel }}</span>
-<a href="Lesson.dc.html?preview=educator" style="font-size: 13px; text-decoration: none; color: #4A5270">Preview</a>
+<a href="{{ l.previewHref }}" style="font-size: 13px; text-decoration: none; color: #4A5270">Preview</a>
 <a href="{{ l.href }}" aria-label="{{ l.editLabel }}" style="font-weight: 800; font-size: 13px; text-decoration: none">Edit ↗</a>
 </div>
 </sc-for>
@@ -172,7 +172,7 @@ reqs.push({ icon: '🧩', t: md.title + ' exam', kind: 'Middle category exam', o
 return { title: md.title, open: o, expanded: o ? 'true' : 'false', caret: o ? '▾' : '▸', countLabel: md.lessons.length + (md.lessons.length === 1 ? ' lesson' : ' lessons'), empty: !md.lessons.length,
 chevron: 'width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; ' + (o ? 'background: #3B3FD8; color: #FFFFFF;' : 'background: #F0F2F7; color: #10162F;'),
 toggle: () => this.setState({ open: { ...this.state.open, [key]: !this.state.open[key] } }),
-lessons: md.lessons.map(([t, meta, q], k) => ({ n: k + 1, t, meta, href: 'LessonEditor.dc.html?l=' + encodeURIComponent(t), editLabel: 'Edit ' + t, quizLabel: q ? '✓ Quiz' : 'Quiz missing',
+lessons: md.lessons.map(([t, meta, q], k) => ({ n: k + 1, t, meta, previewHref: 'Lesson.dc.html?' + new URLSearchParams({ preview: 'educator', l: t, c: st.c, program: c.name }), href: 'LessonEditor.dc.html?' + new URLSearchParams({ l: t, c: st.c, program: c.name }), editLabel: 'Edit ' + t, quizLabel: q ? '✓ Quiz' : 'Quiz missing',
 quizStyle: 'font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; ' + (q ? 'background: #ECEDFF; color: #3B3FD8;' : 'background: #FFEDDF; color: #B4480C;') })) };
 });
 reqs.push({ icon: '🏁', t: mj.title + ' exam', kind: 'Major category exam', ok: i === 0 });
@@ -202,6 +202,7 @@ majors, majorCount: tree.length, middleCount, lessonCount,
 statusChip: 'padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; ' + (pub ? 'background: #DDF5EF; color: #0F6B5A;' : 'background: #FFC93C; color: #10162F;'),
 heroIcon: 'width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,0.15); color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 18px; font-family: inherit;',
 missingBadge: missing ? missing + ' missing' : '',
+editCourseHref: "CourseEditor.dc.html?" + new URLSearchParams({ c: st.c, program: c.name }),
 isCurr: st.tab === 'curr', isAsmt: st.tab === 'asmt', isResults: st.tab === 'results', notCurr: st.tab !== 'curr',
 goCurr: () => this.setState({ tab: 'curr' }), goAsmt: () => this.setState({ tab: 'asmt', saved: false }), goResults: () => this.setState({ tab: 'results', saved: false }),
 reqCount: reqs.length, builtCount: built,

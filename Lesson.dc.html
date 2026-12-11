@@ -2,9 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebyu — Lesson</title>
 <script src="./tutor-library.js?v=1"></script>
 <script src="./support.js"></script>
+<script src="./content-catalog.js"></script>
+<script src="./content-tools.js"></script>
 </head>
 <body>
 <x-dc>
@@ -13,6 +16,11 @@
 <style>
 body{margin:0;background:#F5F7FB}
 a{color:#3B3FD8}a:hover{color:#272AA8}
+@media(max-width:860px){
+  .lesson-columns{flex-direction:column}
+  .lesson-columns > .lesson-side-outline,.lesson-columns > aside{width:100%!important;max-height:295px;overflow:auto;box-sizing:border-box}
+  .lesson-columns > main{padding:20px!important}
+}
 </style>
 </helmet>
 <div style="width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F; display: flex; flex-direction: column">
@@ -21,14 +29,14 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <sc-if value="{{ isPreview }}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 10px 24px; background: {{ pvBg }}; color: #FFFFFF; font-size: 14px">
 <b>👁 Learner preview</b><span style="opacity: 0.9">This is exactly what learners see. Nothing you do here is saved or counted.</span>
 <span style="display: flex; gap: 6px; align-items: center; margin-left: auto; flex-wrap: wrap"><span style="font-size: 12px; opacity: 0.85">See it as</span><sc-for list="{{ pvAs }}" as="v" hint-placeholder-count="3"><button type="button" onClick="{{ v.pick }}" aria-pressed="{{ v.pressed }}" style="{{ v.style }}">{{ v.label }}</button></sc-for></span>
-<a href="{{ pvBack }}" style="padding: 7px 12px; border-radius: 10px; background: #FFFFFF; color: #10162F; font-weight: 800; text-decoration: none; font-size: 13px">← Back to course</a>
+<a href="{{ pvBack }}" style="padding: 7px 12px; border-radius: 10px; background: #FFFFFF; color: #10162F; font-weight: 800; text-decoration: none; font-size: 13px">{{ pvBackLabel }}</a>
 </div></sc-if>
 
 <!-- Top bar -->
 <dc-import name="LessonToolbar" options="{{ toolbar }}"></dc-import>
 
-<div style="flex: 1; display: flex; min-height: 0">
-<div style="width:270px;flex:none;display:grid;background:#FFF">
+<div class="lesson-columns" style="flex: 1; display: flex; min-height: 0">
+<div class="lesson-side-outline" style="width:270px;flex:none;display:grid;background:#FFF">
 <dc-import name="LessonOutline" units="{{ outline }}"></dc-import>
 </div>
 
@@ -36,6 +44,18 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <main style="flex: 1; min-width: 0; padding: 32px 40px 60px; box-sizing: border-box; display: flex; justify-content: center">
 <article style="width: 100%; max-width: 720px; display: flex; flex-direction: column; gap: 20px; font-size: 16px; line-height: 1.65">
 <span style="font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: {{ masteryInk }}">{{ masteryLabel }}</span>
+<sc-if value="{{ hasDraft }}">
+<h1 style="margin:0">{{ draftTitle }}</h1>
+<sc-for list="{{ draftSections }}" as="section">
+<section id="{{ section.id }}" style="display:grid;gap:14px">
+<h2 style="margin:0">{{ section.title }}</h2>
+<sc-for list="{{ section.blocks }}" as="block">
+<rebyu-content-tool kind="lesson" tool="{{ block.type }}" payload="{{ block.payload }}"></rebyu-content-tool>
+</sc-for>
+</section>
+</sc-for>
+</sc-if>
+<sc-if value="{{ !hasDraft }}">
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1.1">Circles: arcs and inscribed angles</h1>
 <p style="margin: 0; color: #4A5270">An <b style="color: #10162F">inscribed angle</b> has its vertex on the circle. It always measures half of the arc it cuts off. This one rule answers most circle questions on entrance exams.</p>
 
@@ -70,6 +90,8 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <li>Inscribed angles on the same arc are equal.</li>
 <li>An angle inscribed in a semicircle is always 90°.</li>
 </ul>
+
+</sc-if>
 
 <div style="margin-top: 12px; background: #10162F; color: #FFFFFF; border-radius: 22px; padding: 22px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
 <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">You reached the end of this lesson</span><span style="font-size: 14px; color: #C9CEE0">{{ completeNote }}</span></div>
@@ -159,13 +181,26 @@ bubble: 'font-size: 14px; line-height: 1.55; ' + (m.me ? 'background: #3B3FD8; c
 const PV = { new: ['New learner', 'New lesson · not started', '#3B3FD8'], weak: ['Struggling', 'Study first · your mastery 38%', '#B4480C'], strong: ['Mastered', 'Review · your mastery 92%', '#0F6B5A'] };
 const pvKey = st.pv ? st.pvAs : 'weak';
 const isInst = st.pv === 'instructor';
-const pvVals = { isPreview: !!st.pv, pvBg: isInst ? '#0F6B5A' : '#3B3FD8', pvBack: isInst ? 'InstCourses.dc.html?course=0' : 'CourseView.dc.html?c=0',
+const params = new URLSearchParams(location.search);
+const draftTitle = params.get('l');
+const course = params.get('c') || '';
+const program = params.get('program') || '';
+const key = draftTitle && st.pv ? window.RebyuContent.lessonKey(draftTitle, program || course) : '';
+const drafts = key ? window.RebyuContent.read(key, null) : null;
+const draftSections = (drafts || []).map((section, index) => ({ ...section, id: 'lesson-section-' + index, blocks: section.blocks.map(block => ({ type: block.type, payload: JSON.stringify(window.RebyuContent.blockData(block)) })) }));
+const pvVals = { isPreview: !!st.pv, draftTitle, draftSections,
+lessonTrail: drafts ? (program || 'Lesson preview') : 'Unit 3 · Geometry · Lesson 2 of 5',
+pvBackLabel: st.pv === 'editor' ? 'Back to lesson editor' : 'Back to course', hasDraft: !!drafts || (!!draftTitle && st.pv === "editor"), pvBg: isInst ? '#0F6B5A' : '#3B3FD8', pvBack: st.pv === 'editor' ? 'LessonEditor.dc.html?' + new URLSearchParams({ l: draftTitle || '', c: course, program }) :
+isInst ? 'InstCourses.dc.html?course=' + encodeURIComponent(course || '0') : 'CourseView.dc.html?c=' + encodeURIComponent(course || '0'),
 topBack: st.pv ? (isInst ? 'InstCourses.dc.html?course=0' : 'CourseView.dc.html?c=0') : 'Subject.dc.html?s=Mathematics', topBackLabel: st.pv ? '← Course' : '← Mathematics',
 masteryLabel: PV[pvKey][1], masteryInk: PV[pvKey][2],
 pvAs: Object.keys(PV).map(k => ({ label: PV[k][0], pressed: pvKey === k ? 'true' : 'false', pick: () => this.setState({ pvAs: k }),
 style: 'padding: 5px 10px; border-radius: 999px; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; ' + (pvKey === k ? 'background: #FFFFFF; color: #10162F; border: 1px solid #FFFFFF;' : 'background: transparent; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.6);') })) };
-return { ...pvVals, creditBalance: st.credits.toLocaleString(), aiOn: st.credits > 0, aiLocked: st.credits <= 0, outline, choices, messages, tutorOpen: st.tutor,
-toolbar: { backHref: pvVals.topBack, backLabel: pvVals.topBackLabel, position: 'Unit 3 · Geometry · Lesson 2 of 5',
+return { ...pvVals, creditBalance: st.credits.toLocaleString(), aiOn: st.credits > 0, aiLocked: st.credits <= 0,
+outline: pvVals.hasDraft ? [{ title: draftTitle, lessons: draftSections.map(section => ({ title: section.title, href: '#' + section.id })) }] : outline,
+choices, messages, tutorOpen: st.tutor,
+toolbar: { backHref: pvVals.isPreview ? pvVals.pvBack : pvVals.topBack,
+backLabel: pvVals.isPreview ? pvVals.pvBackLabel : pvVals.topBackLabel, position: pvVals.lessonTrail,
   percent: st.done ? 100 : 72, tutorOpen: st.tutor, tutorLabel: st.tutor ? 'Hide AI Tutor' : 'Open AI Tutor',
   toggleTutor: () => this.setState({ tutor: !this.state.tutor }) },
 answered: st.pick !== null,

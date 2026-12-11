@@ -2,9 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebyu — Quiz</title>
 <script src="./gift-ledger.js?v=3"></script>
 <script src="./support.js?v=7"></script>
+<script src="./content-catalog.js"></script>
+<script src="./content-tools.js"></script>
 </head>
 <body>
 <x-dc>
@@ -15,6 +18,20 @@ body{margin:0;background:#F5F7FB}
 a{color:#3B3FD8}a:hover{color:#272AA8}
 </style>
 </helmet>
+<sc-if value="{{ isContentPreview }}">
+<main style="max-width:820px;margin:auto;padding:24px;font-family:Inter,system-ui,sans-serif">
+<a href="{{ previewBack }}">{{ previewBackLabel }}</a>
+<h1>{{ previewTitle }}</h1>
+<sc-if value="{{ noContent }}"><p>This practice preview is unavailable in this browser.</p></sc-if>
+<sc-for list="{{ previewItems }}" as="item">
+<section style="margin-block:16px">
+<h2 style="font-size:16px">{{ item.label }}</h2>
+<rebyu-content-tool kind="question" tool="{{ item.type }}" payload="{{ item.payload }}"></rebyu-content-tool>
+</section>
+</sc-for>
+</main>
+</sc-if>
+<sc-if value="{{ !isContentPreview }}">
 <div style="width: 100%; min-height: 1080px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; color: #10162F; display: flex; flex-direction: column">
 <header style="max-width: 960px; width: 100%; margin: 0 auto; padding: 24px; box-sizing: border-box; display: flex; gap: 16px; align-items: center">
 <a href="{{ backHref }}" aria-label="Close quiz" style="width: 44px; height: 44px; border-radius: 12px; background: #F5F7FB; display: flex; align-items: center; justify-content: center; color: #10162F; text-decoration: none; font-size: 22px">×</a>
@@ -38,11 +55,30 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </footer>
 </div>
+</sc-if>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
 class Component extends DCLogic {
 constructor(props) { super(props); this.state = { i: 0, pick: null, checked: false, xp: 20 }; }
 renderVals() {
+const params = new URLSearchParams(location.search);
+const bankId = params.get('bank');
+const assessmentId = params.get('assessment');
+if (bankId || assessmentId) {
+const content = window.RebyuContent;
+const bank = bankId ? content.read('question-bank', []).find(card => card.id === bankId) : null;
+const course = params.get('course') || '0';
+const assessment = assessmentId ? content.read('course-assessments:' + course, []).find(item => item.id === assessmentId) : null;
+const cards = (bank ? [bank] : assessment?.cards || []).filter(card => content.questions[card.k]);
+return {
+isContentPreview: true, noContent: cards.length === 0,
+previewTitle: assessment?.title || 'Question preview',
+previewBack: bankId ? 'QuestionBank.dc.html' : 'InstCourses.dc.html?course=' + encodeURIComponent(assessment?.course ?? course),
+previewBackLabel: bankId ? 'Back to question bank' : 'Back to assigned course',
+previewItems: cards.map((card, i) => ({ label: (i + 1) + '. ' + content.questions[card.k].name, type: card.k, payload: JSON.stringify(card.data) }))
+};
+}
+
 const resource = sharedResources.requested();
 const tutor = new URLSearchParams(location.search).get('tutor');
 const sharedQuestions = {

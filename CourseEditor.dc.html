@@ -206,6 +206,10 @@ this.state = { mode: start, tab: 'curr', open: { 0: true, 2: true }, extra: 0, a
 }
 renderVals() {
 const st = this.state;
+const params = new URLSearchParams(location.search);
+const lessonEditor = title => 'LessonEditor.dc.html?' + new URLSearchParams({
+  l: title, c: params.get('c') || '', program: params.get('program') || ''
+});
 const V = '#ECEDFF', P = '#FFEDDF', Q = '#FFF4D1', T = '#DDF5EF';
 // Capstone hierarchy: Major category → Middle category (module) → Lesson
 const BASE = [
@@ -235,7 +239,7 @@ const ls = md.lessons.concat((addedL[key] || []).map(t => [t, 'empty']));
 const lessons = ls.map((l, k) => ({ l, k })).filter(({ k }) => !removed['L' + key + '-' + k]).map(({ l, k }, n) => ({ n: n + 1, t: l[0], meta: l[1], ai: !!l[2],
 removeLabel: 'Delete ' + l[0], editLabel: 'Open ' + l[0],
 remove: () => this.setState({ removed: { ...(this.state.removed || {}), ['L' + key + '-' + k]: true } }),
-edit: () => { location.href = 'LessonEditor.dc.html?l=' + encodeURIComponent(l[0]); } }));
+edit: () => { location.href = lessonEditor(l[0]); } }));
 lessonCount += lessons.length; middleCount += 1;
 const o = st.openMid ? !!st.openMid[key] : key === '2-1';
 return { title: md.title, ai: !!md.ai || !!(st.aiModules || {})[key], open: o, expanded: o ? 'true' : 'false', caret: o ? '⌄' : '›',
@@ -308,7 +312,7 @@ importSteps: [['✅', 'Reading pages', '12 of 12'], ['✅', 'Checking against th
 courseLevel, asmtTree, reqCount, builtCount, emptyLessons, reqTag: 'font-size: 9px; font-weight: 800; letter-spacing: 0.06em; padding: 2px 6px; border-radius: 6px; background: #FFF4D1; color: #6B4A00; vertical-align: middle;', reqChip: 'font-size: 12px; font-weight: 800; padding: 6px 12px; border-radius: 999px; ' + (builtCount === reqCount ? 'background: #DDF5EF; color: #0F6B5A;' : 'background: #FFEDDF; color: #B4480C;'), steps, waiting: st.waiting, decided: !!st.decision, decision: st.decision,
 feedback: st.feedback, onFeedback: e => this.setState({ feedback: e.target.value }),
 approve: () => this.setState({ waiting: false, decision: 'Approved. Writing “Area and perimeter” next.' }),
-editDraft: () => { location.href = 'LessonEditor.dc.html?l=' + encodeURIComponent('Circles: arcs and inscribed angles'); },
+editDraft: () => { location.href = lessonEditor('Circles: arcs and inscribed angles'); },
 regen: () => this.setState({ decision: 'Regenerating with your feedback.' }),
 approveAll: () => this.setState({ waiting: false, decision: 'Approving the rest of this phase without pausing.' }),
 gen: st.gen, openGen: () => this.setState({ gen: true }), closeGen: () => this.setState({ gen: false }),

@@ -2,8 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebyu — Question bank</title>
 <script src="./support.js"></script>
+<script src="./content-catalog.js"></script>
+<script src="./content-tools.js"></script>
 </head>
 <body>
 <x-dc>
@@ -12,6 +15,7 @@
 <style>
 body{margin:0;background:#F5F7FB}
 a{color:#3B3FD8}a:hover{color:#272AA8}
+@media(max-width:760px){.bank-builder{flex-direction:column-reverse}.bank-builder aside{width:100%!important;max-height:260px!important;position:static!important;box-sizing:border-box}.bank-builder main{padding:14px!important}}
 </style>
 </helmet>
 <div style="width: 100%; min-height: 1080px; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; color: #10162F; background: #F5F7FB">
@@ -32,7 +36,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 
 <!-- QUESTION BUILDER -->
 <sc-if value="{{ isBuilder }}" hint-placeholder-val="{{ true }}">
-<div style="flex: 1; display: flex; min-height: 0">
+<div class="bank-builder" style="flex: 1; display: flex; min-height: 0">
 <main style="flex: 1; padding: 28px; display: flex; justify-content: center">
 <div style="width: 100%; max-width: 860px; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; justify-content: space-between; align-items: flex-end"><div><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">New questions</h2><span style="font-size: 13px; color: #4A5270">Choose each question’s lesson on its card.</span></div><span style="font-size: 14px; color: #4A5270">{{ newCount }} new</span></div>
@@ -44,33 +48,41 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap">
 <div style="display: flex; gap: 8px; align-items: center"><span style="font-weight: 800">Question {{ c.n }}</span><span style="padding: 3px 10px; border-radius: 999px; background: #ECEDFF; color: #3B3FD8; font-size: 12px; font-weight: 800">{{ c.icon }} {{ c.type }}</span></div>
 <div style="display: flex; gap: 8px; align-items: center">
-<select aria-label="Lesson" style="{{ small }}"><option>Choose a lesson</option><option>Linear equations</option><option>Quadratic functions</option><option>Circles: arcs and inscribed angles</option><option>Area and perimeter</option></select>
-<select aria-label="Difficulty" style="{{ small }}"><option>Medium</option><option>Easy</option><option>Hard</option></select>
+<select aria-label="Lesson" onChange="{{ c.onLesson }}" style="{{ small }}"><option value="">Choose a lesson</option><sc-for list="{{ c.lessons }}" as="lesson"><option value="{{ lesson.name }}" selected="{{ lesson.selected }}">{{ lesson.name }}</option></sc-for></select>
+<select aria-label="Difficulty" onChange="{{ c.onDifficulty }}" style="{{ small }}"><sc-for list="{{ c.difficulties }}" as="difficulty"><option value="{{ difficulty.name }}" selected="{{ difficulty.selected }}">{{ difficulty.name }}</option></sc-for></select>
 <button type="button" onClick="{{ c.remove }}" aria-label="{{ c.removeLabel }}" style="border: 0; background: transparent; cursor: pointer; color: #8990A8; font-size: 16px">🗑</button>
 </div>
 </div>
-<textarea rows="2" placeholder="{{ c.stemPh }}" style="{{ field }} height: auto; padding: 10px 12px; resize: vertical"></textarea>
+<sc-if value="{{ c.isNewTool }}"><rebyu-content-tool kind="question" mode="edit" tool="{{ c.tool }}" payload="{{ c.payload }}" ontoolchange="{{ c.update }}"></rebyu-content-tool></sc-if>
+<sc-if value="{{ !c.isNewTool }}">
+<textarea rows="2" onInput="{{ c.onPrompt }}" placeholder="{{ c.stemPh }}" value="{{ c.stem }}" style="{{ field }} height: auto; padding: 10px 12px; resize: vertical"></textarea>
 <sc-if value="{{ c.choice }}" hint-placeholder-val="{{ true }}">
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px"><sc-for list="{{ c.options }}" as="o" hint-placeholder-count="4"><label style="display: flex; gap: 8px; align-items: center; padding: 8px 10px; border-radius: 10px; border: 1px solid #E3E7F0; font-size: 14px"><input type="{{ c.inputType }}" name="{{ c.group }}" checked="{{ o.key }}" style="accent-color: #0F6B5A"><b>{{ o.l }}.</b><input type="text" placeholder="Choice" style="flex: 1; border: 0; outline: 0; font: inherit"></label></sc-for></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px"><sc-for list="{{ c.options }}" as="o" hint-placeholder-count="4"><label style="display: flex; gap: 8px; align-items: center; padding: 8px 10px; border-radius: 10px; border: 1px solid #E3E7F0; font-size: 14px"><input type="{{ c.inputType }}" name="{{ c.group }}" checked="{{ o.key }}" onChange="{{ o.onKey }}" style="accent-color: #0F6B5A"><b>{{ o.l }}.</b><input type="text" placeholder="Choice" value="{{ o.value }}" onInput="{{ o.onValue }}" style="flex: 1; border: 0; outline: 0; font: inherit"></label></sc-for></div>
 <span style="font-size: 12px; color: #4A5270">{{ c.keyHint }}</span>
 </sc-if>
-<sc-if value="{{ c.short }}" hint-placeholder-val="{{ false }}"><label style="{{ lbl }}">Accepted answers<input type="text" placeholder="e.g. inscribed angle; inscribed" style="{{ field }}"><span style="font-size: 12px; font-weight: 500; color: #4A5270">Separate variations with a semicolon. Marked by exact match.</span></label></sc-if>
-<sc-if value="{{ c.blanks }}" hint-placeholder-val="{{ false }}"><label style="{{ lbl }}">Passage<textarea rows="3" placeholder="Wrap each blank in [brackets], e.g. An inscribed angle is [half] its arc." style="{{ field }} height: auto; padding: 10px 12px"></textarea></label><label style="{{ lbl }}">Candidate list<input type="text" placeholder="half; double; equal" style="{{ field }}"></label></sc-if>
-<sc-if value="{{ c.written }}" hint-placeholder-val="{{ false }}"><label style="{{ lbl }}">{{ c.answerLabel }}<textarea rows="3" placeholder="{{ c.answerPh }}" style="{{ field }} height: auto; padding: 10px 12px; font-family: {{ c.font }}"></textarea></label></sc-if>
-<sc-if value="{{ c.code }}" hint-placeholder-val="{{ false }}"><div style="display: grid; grid-template-columns: 180px 1fr; gap: 10px"><label style="{{ lbl }}">Language<select style="{{ field }}"><option>Python</option><option>Java</option><option>C</option><option>C++</option><option>JavaScript</option><option>SQL</option></select></label><label style="{{ lbl }}">Expected output<textarea rows="3" placeholder="Exact output of one run, no input" style="{{ field }} height: auto; padding: 10px 12px; font-family: monospace"></textarea></label></div></sc-if>
+<sc-if value="{{ c.short }}" hint-placeholder-val="{{ false }}"><label style="{{ lbl }}">Accepted answers<input type="text" placeholder="e.g. inscribed angle; inscribed" value="{{ c.data.accepted }}" onInput="{{ c.onAccepted }}" style="{{ field }}"><span style="font-size: 12px; font-weight: 500; color: #4A5270">Separate variations with a semicolon. Marked by exact match.</span></label></sc-if>
+<sc-if value="{{ c.blanks }}" hint-placeholder-val="{{ false }}"><label style="{{ lbl }}">Passage<textarea rows="3" placeholder="Wrap each blank in [brackets], e.g. An inscribed angle is [half] its arc." value="{{ c.data.passage }}" onInput="{{ c.onPassage }}" style="{{ field }} height: auto; padding: 10px 12px"></textarea></label><label style="{{ lbl }}">Candidate list<input type="text" placeholder="half; double; equal" value="{{ c.data.candidates }}" onInput="{{ c.onCandidates }}" style="{{ field }}"></label></sc-if>
+<sc-if value="{{ c.written }}" hint-placeholder-val="{{ false }}"><label style="{{ lbl }}">{{ c.answerLabel }}<textarea rows="3" placeholder="{{ c.answerPh }}" value="{{ c.data.model }}" onInput="{{ c.onModel }}" style="{{ field }} height: auto; padding: 10px 12px; font-family: {{ c.font }}"></textarea></label></sc-if>
+<sc-if value="{{ c.code }}" hint-placeholder-val="{{ false }}"><div style="display: grid; grid-template-columns: 180px 1fr; gap: 10px"><label style="{{ lbl }}">Language<select onChange="{{ c.onLanguage }}" style="{{ field }}"><sc-for list="{{ c.languages }}" as="language"><option value="{{ language.name }}" selected="{{ language.selected }}">{{ language.name }}</option></sc-for></select></label><label style="{{ lbl }}">Expected output<textarea rows="3" placeholder="Exact output of one run, no input" value="{{ c.data.output }}" onInput="{{ c.onOutput }}" style="{{ field }} height: auto; padding: 10px 12px; font-family: monospace"></textarea></label></div></sc-if>
 <sc-if value="{{ c.diagram }}" hint-placeholder-val="{{ false }}"><div style="border: 2px dashed #B9BEF5; border-radius: 12px; padding: 18px; text-align: center; color: #3B3FD8; font-weight: 700; background: #ECEDFF">Draw or upload the model answer · ERD, UML class, flowchart</div></sc-if>
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
-<label style="{{ lbl }}">Explanation · why the right answer is right<textarea rows="2" style="{{ field }} height: auto; padding: 10px 12px"></textarea></label>
-<label style="{{ lbl }}">Common mistake · why wrong answers are wrong<textarea rows="2" style="{{ field }} height: auto; padding: 10px 12px"></textarea></label>
+<label style="{{ lbl }}">Explanation · why the right answer is right<textarea rows="2" value="{{ c.data.explanation }}" onInput="{{ c.onExplanation }}" style="{{ field }} height: auto; padding: 10px 12px"></textarea></label>
+<label style="{{ lbl }}">Common mistake · why wrong answers are wrong<textarea rows="2" value="{{ c.data.mistake }}" onInput="{{ c.onMistake }}" style="{{ field }} height: auto; padding: 10px 12px"></textarea></label>
 </div>
+</sc-if>
 </article>
 </sc-for>
 </div>
 </main>
-<aside style="width: 280px; flex: none; background: #FFFFFF; border-left: 1px solid #E3E7F0; padding: 18px 14px; display: flex; flex-direction: column; gap: 10px">
+<aside style="width: 280px; flex: none; background: #FFFFFF; border-left: 1px solid #E3E7F0; padding: 18px 14px; display: flex; flex-direction: column; gap: 10px; max-height: 80vh; overflow-y: auto; position: sticky; top: 12px">
 <span style="font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: #4A5270">ADD QUESTION</span>
 <span style="font-size: 13px; color: #4A5270">Pick a type; set its lesson on the card.</span>
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px"><sc-for list="{{ types }}" as="t" hint-placeholder-count="8"><button type="button" onClick="{{ t.add }}" style="height: 86px; border-radius: 14px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; font-size: 12px; font-weight: 700; color: #10162F; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px"><span style="width: 34px; height: 34px; border-radius: 10px; background: #F5F7FB; display: flex; align-items: center; justify-content: center; font-size: 15px">{{ t.icon }}</span>{{ t.label }}</button></sc-for></div>
+<input type="search" placeholder="Search question types" aria-label="Search question types" value="{{ typeQuery }}" onInput="{{ searchTypes }}" style="{{ field }}">
+<sc-for list="{{ typeGroups }}" as="group">
+<details open="{{ group.open }}"><summary style="cursor:pointer;font-size:13px;font-weight:750;margin-bottom:6px">{{ group.label }}</summary>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px"><sc-for list="{{ group.types }}" as="t" hint-placeholder-count="8"><button type="button" onClick="{{ t.add }}" style="height: 86px; border-radius: 14px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; font-size: 12px; font-weight: 700; color: #10162F; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px"><span style="width: 34px; height: 34px; border-radius: 10px; background: #F5F7FB; display: flex; align-items: center; justify-content: center; font-size: 15px">{{ t.icon }}</span>{{ t.label }}</button></sc-for></div>
+</details>
+</sc-for>
 </aside>
 </div>
 </sc-if>
@@ -79,9 +91,9 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <sc-if value="{{ isAll }}" hint-placeholder-val="{{ false }}">
 <main style="padding: 24px 28px; display: flex; flex-direction: column; gap: 14px; max-width: 1200px; width: 100%; box-sizing: border-box; margin: 0 auto">
 <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px"><sc-for list="{{ stats }}" as="s" hint-placeholder-count="4"><div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 16px; padding: 14px"><div style="font-size: 12px; color: #4A5270; font-weight: 600">{{ s.l }}</div><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 800; color: {{ s.ink }}">{{ s.n }}</div></div></sc-for></div>
-<div style="display: flex; gap: 8px; flex-wrap: wrap"><input type="search" value="{{ q }}" onChange="{{ onQ }}" placeholder="Search questions" style="{{ field }} flex: 1; min-width: 220px"><select style="{{ field }} width: auto"><option>All lessons</option><option>Linear equations</option><option>Circles: arcs and inscribed angles</option></select><select value="{{ typeF }}" onChange="{{ onType }}" style="{{ field }} width: auto"><option value="all">All types</option><option>Multiple Choice</option><option>Short Answer</option><option>Problem Solving</option></select><select style="{{ field }} width: auto"><option>All sources</option><option>Written here</option><option>Imported</option></select></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><input type="search" value="{{ q }}" onChange="{{ onQ }}" placeholder="Search questions" style="{{ field }} flex: 1; min-width: 220px"><select style="{{ field }} width: auto"><option>All lessons</option><option>Linear equations</option><option>Circles: arcs and inscribed angles</option></select><select value="{{ typeF }}" onChange="{{ onType }}" style="{{ field }} width: auto"><option value="all" selected="{{ typeF === 'all' }}">All types</option><sc-for list="{{ typeFilters }}" as="type"><option value="{{ type.name }}" selected="{{ type.selected }}">{{ type.name }}</option></sc-for></select><select style="{{ field }} width: auto"><option>All sources</option><option>Written here</option><option>Imported</option></select></div>
 <div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 18px; overflow: hidden">
-<sc-for list="{{ rows }}" as="r" hint-placeholder-count="6"><div style="display: flex; gap: 12px; align-items: center; padding: 13px 16px; border-top: 1px solid #EEF0F5"><span style="width: 34px; color: #5A6280; font-size: 13px">#{{ r.id }}</span><span style="flex: 1; font-weight: 600; font-size: 14px">{{ r.t }}</span><span style="font-size: 12px; color: #4A5270; width: 200px">{{ r.lesson }}</span><span style="font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #F0F2F7; width: 110px; text-align: center">{{ r.type }}</span><span style="font-size: 11px; font-weight: 700; color: {{ r.diffInk }}; width: 56px">{{ r.diff }}</span><span style="font-size: 11px; color: #5A6280; width: 70px">{{ r.src }}</span><a href="#" style="font-size: 12px; font-weight: 700">Edit</a></div></sc-for>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="6"><div style="display: flex; gap: 12px; align-items: center; padding: 13px 16px; border-top: 1px solid #EEF0F5"><span style="width: 34px; color: #5A6280; font-size: 13px">#{{ r.id }}</span><span style="flex: 1; font-weight: 600; font-size: 14px">{{ r.t }}</span><span style="font-size: 12px; color: #4A5270; width: 200px">{{ r.lesson }}</span><span style="font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #F0F2F7; width: 110px; text-align: center">{{ r.type }}</span><span style="font-size: 11px; font-weight: 700; color: {{ r.diffInk }}; width: 56px">{{ r.diff }}</span><span style="font-size: 11px; color: #5A6280; width: 70px">{{ r.src }}</span><sc-if value="{{ r.preview }}"><a href="{{ r.preview }}" style="font-size:12px;font-weight:700">Preview</a></sc-if><sc-if value="{{ r.edit }}"><button type="button" onClick="{{ r.edit }}">Edit</button></sc-if></div></sc-for>
 </div>
 </main>
 </sc-if>
@@ -89,32 +101,84 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { tab: 'builder', cards: [], seq: 0, saved: 0, q: '', typeF: 'all' }; }
+constructor(props) { super(props); this.state = { tab: 'builder', cards: [], bank: window.RebyuContent.read('question-bank', []), saved: 0, q: '', typeF: 'all', typeQuery: '' }; }
 renderVals() {
 const st = this.state;
 const TYPES = [['mc', 'Multiple Choice', '☰'], ['ma', 'Multiple Answer', '✓'], ['sa', 'Short Answer', '▭'], ['fb', 'Fill in the Blanks', '✎'], ['de', 'Descriptive', '¶'], ['ps', 'Problem Solving', '√x'], ['pr', 'Programming', '</>'], ['dg', 'Diagram', '⧉']];
+const content = window.RebyuContent;
+const nameOf = k => NAME[k] || content.questions[k]?.name || k;
 const NAME = {}; const ICON = {}; TYPES.forEach(([k, n, i]) => { NAME[k] = n; ICON[k] = i; });
-const types = TYPES.map(([k, label, icon]) => ({ label, icon, add: () => this.setState({ cards: [...this.state.cards, { k, id: this.state.seq + 1 }], seq: this.state.seq + 1, saved: 0 }) }));
-const cards = st.cards.map((c, i) => { const k = c.k; return { n: i + 1, type: NAME[k], icon: ICON[k], removeLabel: 'Remove question ' + (i + 1), group: 'q' + c.id,
+const tile = (k, label, icon) => ({ label, icon, add: () => {
+const id = crypto.randomUUID();
+this.setState({ cards: [...this.state.cards, { k, id, data: { ...content.questions[k]?.defaults }, lesson: '', diff: 'Medium' }], saved: 0, bankError: '' });
+} });
+const typeGroups = [['Core question types', TYPES.map(([k, label, icon]) => tile(k, label, icon))],
+...content.groups(content.questions).map(([label, list]) => [label, list.map(tool => tile(tool.id, tool.name, '◇'))])]
+.map(([label, types], i) => ({
+label, open: i === 0 || !!st.typeQuery, types: types.filter(tool => (tool.label + ' ' + label).toLowerCase().includes(st.typeQuery.trim().toLowerCase()))
+})).filter(group => group.types.length);
+const setCard = (id, patch) => this.setState({ cards: this.state.cards.map(card => card.id === id ? { ...card, ...patch } : card), bankError: '' });
+const cards = st.cards.map((c, i) => {
+const k = c.k;
+const data = c.data;
+const change = key => event => setCard(c.id, { data: { ...data, [key]: event.target.value } });
+return { n: i + 1, type: nameOf(k), icon: ICON[k] || '◇',
+isNewTool: !!content.questions[k], tool: k, payload: JSON.stringify(c.data), update: event => setCard(c.id, { data: event.detail }),
+onLesson: event => setCard(c.id, { lesson: event.target.value }), onDifficulty: event => setCard(c.id, { diff: event.target.value }),
+data, onPrompt: change('prompt'), onAccepted: change('accepted'), onPassage: change('passage'), onCandidates: change('candidates'),
+onModel: change('model'), onLanguage: change('language'), onOutput: change('output'),
+onExplanation: change('explanation'), onMistake: change('mistake'),
+languages: ['Python', 'JavaScript', 'Java', 'C#', 'C', 'C++', 'SQL'].map(name => ({ name, selected: (data.language || 'Python') === name })),
+lessons: ['Linear equations', 'Quadratic functions', 'Circles: arcs and inscribed angles', 'Area and perimeter'].map(name => ({ name, selected: c.lesson === name })),
+difficulties: ['Medium', 'Easy', 'Hard'].map(name => ({ name, selected: c.diff === name })), removeLabel: 'Remove question ' + (i + 1), group: 'q' + c.id,
 remove: () => this.setState({ cards: this.state.cards.filter(x => x.id !== c.id) }),
-choice: k === 'mc' || k === 'ma', inputType: k === 'ma' ? 'checkbox' : 'radio',
-options: ['A', 'B', 'C', 'D'].map((l, j) => ({ l, key: j === 0 })), keyHint: k === 'ma' ? 'Tick every right option. Marked right only when all are ticked.' : 'Tick the one right answer.',
+stem: c.data.prompt || "", choice: k === 'mc' || k === 'ma', inputType: k === 'ma' ? 'checkbox' : 'radio',
+options: ['A', 'B', 'C', 'D'].map((l, j) => ({
+l, key: (data.keys || [0]).includes(j), value: data.choices?.[j] || '',
+onKey: event => {
+const keys = k === 'ma' ? [...(data.keys || [0]).filter(key => key !== j), ...(event.target.checked ? [j] : [])] : [j];
+setCard(c.id, { data: { ...data, keys } });
+},
+onValue: event => {
+const choices = ['A', 'B', 'C', 'D'].map((_, i) => i === j ? event.target.value : data.choices?.[i] || '');
+setCard(c.id, { data: { ...data, choices } });
+}
+})), keyHint: k === 'ma' ? 'Tick every right option. Marked right only when all are ticked.' : 'Tick the one right answer.',
 short: k === 'sa', blanks: k === 'fb', written: k === 'de' || k === 'ps', code: k === 'pr', diagram: k === 'dg',
 answerLabel: k === 'ps' ? 'Model solution with steps' : 'Model answer', answerPh: k === 'ps' ? '3x − 7 = 11\n3x = 18\nx = 6' : 'What a full-marks answer says. Marked on meaning.', font: k === 'ps' ? 'Georgia, serif' : 'inherit',
 stemPh: k === 'pr' ? 'Describe the program the learner must write…' : k === 'dg' ? 'Describe the model to draw…' : 'Write the question…' }; });
 const tab = (on) => 'padding: 10px 16px; border-radius: 11px; border: 0; font: inherit; font-weight: 700; cursor: pointer; ' + (on ? 'background: #FFFFFF; color: #3B3FD8; box-shadow: 0 1px 3px rgba(16,22,47,0.12);' : 'background: transparent; color: #4A5270;');
 const ALL = [[101, 'Simplify 3/4 + 5/8.', 'Numbers and operations', 'Multiple Choice', 'Easy', 'Written here'], [102, 'Solve 3x − 7 = 11 and show your working.', 'Linear equations', 'Problem Solving', 'Medium', 'Written here'], [103, 'An inscribed angle cuts off a 130° arc. What is the angle?', 'Circles: arcs and inscribed angles', 'Multiple Choice', 'Medium', 'Written here'], [104, 'LET 2019 Q14 · ratio of boys to girls in a class…', 'Numbers and operations', 'Multiple Choice', 'Easy', 'Imported'], [105, 'What do you call an angle whose vertex lies on the circle?', 'Circles: arcs and inscribed angles', 'Short Answer', 'Easy', 'Written here'], [106, 'Find the vertex of y = x² − 4x + 1.', 'Quadratic functions', 'Problem Solving', 'Hard', 'Imported']];
 const q = st.q.trim().toLowerCase();
-const rows = ALL.filter(r => (!q || r[1].toLowerCase().includes(q)) && (st.typeF === 'all' || r[3] === st.typeF)).map(([id, t, lesson, type, diff, src]) => ({ id, t, lesson, type, diff, src, diffInk: diff === 'Hard' ? '#B4480C' : diff === 'Easy' ? '#0F6B5A' : '#3B3FD8' }));
+const rows = [...st.bank.map(card => ({
+id: card.id.slice(0, 6), t: card.data.prompt || nameOf(card.k), lesson: card.lesson || 'No lesson', type: nameOf(card.k), diff: card.diff, src: 'Written here',
+preview: content.questions[card.k] ? 'Quiz.dc.html?' + new URLSearchParams({ bank: card.id }) : '',
+edit: () => this.setState({ tab: 'builder', cards: st.cards.some(item => item.id === card.id) ? st.cards : [...st.cards, { ...card, data: { ...card.data } }] })
+})), ...ALL.map(([id, t, lesson, type, diff, src]) => ({ id, t, lesson, type, diff, src }))]
+.filter(row => (!q || row.t.toLowerCase().includes(q)) && (st.typeF === 'all' || row.type === st.typeF))
+.map(row => ({ ...row, diffInk: row.diff === 'Hard' ? '#B4480C' : row.diff === 'Easy' ? '#0F6B5A' : '#3B3FD8' }));
 const canSave = st.cards.length > 0;
 return {
 tabs: [['builder', 'Question Builder', '◧'], ['all', 'All Questions', '☰']].reverse().map(([id, label, icon]) => ({ label, icon, cur: st.tab === id ? 'page' : 'false', go: () => this.setState({ tab: id }), style: tab(st.tab === id) })),
 isBuilder: st.tab === 'builder', isAll: st.tab === 'all',
-types, cards, newCount: st.cards.length, noNew: st.cards.length === 0,
-cantSave: !canSave, save: () => { if (this.state.cards.length) this.setState({ saved: this.state.cards.length, cards: [] }); },
-savedMsg: st.saved ? st.saved + ' saved to the bank ✓' : '',
+typeGroups, typeQuery: st.typeQuery, searchTypes: event => this.setState({ typeQuery: event.target.value }),
+typeFilters: [...TYPES.map(row => row[1]), ...Object.values(content.questions).map(tool => tool.name)].map(name => ({ name, selected: name === st.typeF })), cards, newCount: st.cards.length, noNew: st.cards.length === 0,
+cantSave: !canSave, save: () => {
+const { cards } = this.state;
+const bank = content.read('question-bank', []);
+if (!cards.length) return;
+for (const [i, card] of cards.entries()) {
+const tool = content.questions[card.k];
+const issue = !card.data.prompt?.trim() ? 'Enter a question or instructions.' : tool ? content.questionProblem(tool, card.data) : '';
+if (issue) { this.setState({ bankError: 'Question ' + (i + 1) + ': ' + issue }); return; }
+}
+const next = [...bank.filter(card => !cards.some(item => item.id === card.id)), ...cards];
+if (!content.save('question-bank', next)) { this.setState({ bankError: 'Could not save. Try using a URL for attached media.' }); return; }
+this.setState({ bank: next, saved: cards.length, cards: [], tab: 'all', bankError: '' });
+},
+savedMsg: st.bankError || (st.saved ? st.saved + ' saved to the bank ✓' : ''),
 saveStyle: 'padding: 11px 18px; border-radius: 12px; border: 0; font: inherit; font-weight: 800; ' + (canSave ? 'background: #3B3FD8; color: #FFFFFF; cursor: pointer;' : 'background: #C9CCF5; color: #FFFFFF;'),
-stats: [{ l: 'Questions', n: 214 + st.saved, ink: '#10162F' }, { l: 'Lessons covered', n: '13 / 15', ink: '#3B3FD8' }, { l: 'Without explanation', n: 9, ink: '#B4480C' }, { l: 'Imported', n: 38, ink: '#0F6B5A' }],
+stats: [{ l: 'Questions', n: 214 + st.bank.length, ink: '#10162F' }, { l: 'Lessons covered', n: '13 / 15', ink: '#3B3FD8' }, { l: 'Without explanation', n: 9, ink: '#B4480C' }, { l: 'Imported', n: 38, ink: '#0F6B5A' }],
 rows, q: st.q, onQ: e => this.setState({ q: e.target.value }), typeF: st.typeF, onType: e => this.setState({ typeF: e.target.value }),
 field: 'height: 44px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 12px; font: inherit; font-weight: 500; color: #10162F; background: #FFFFFF; box-sizing: border-box; width: 100%;',
 small: 'height: 36px; border-radius: 10px; border: 1px solid #C4CAD9; padding: 0 8px; font: inherit; font-size: 13px; background: #FFFFFF;',
