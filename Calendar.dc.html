@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebyu — Study calendar</title>
 <script src="./support.js"></script>
 </head>
@@ -12,74 +13,127 @@
 <style>
 body{margin:0;background:#F5F7FB}
 a{color:#3B3FD8}a:hover{color:#272AA8}
+.calendar-app{display:flex;min-height:100vh;color:#10162F;font-family:Inter,system-ui,sans-serif;position:relative}
+.calendar-sidebar{flex:0 0 226px;min-width:0;background:#fff;border-right:1px solid #E3E7F0}
+.calendar-mobile-nav{display:none}
+.calendar-main{min-width:0;flex:1;padding:32px clamp(16px,2.7vw,44px) 48px}
+.calendar-main *, .calendar-main *::before{box-sizing:border-box}
+.calendar-main h1,.calendar-main h2{font-family:'Bricolage Grotesque',Inter,sans-serif;margin:0;line-height:1.08;letter-spacing:-.025em}
+.calendar-main h1{font-size:clamp(33px,4vw,48px)}
+.calendar-main h2{font-size:23px}
+.calendar-main p{margin:0;color:#4A5270;line-height:1.5}
+.calendar-main button,.calendar-main select,.calendar-main textarea{font:inherit}
+.calendar-main :is(button,select,a,textarea):focus-visible{outline:3px solid #3B3FD8;outline-offset:2px}
+.calendar-heading,.calendar-month-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.calendar-heading{margin-bottom:24px}
+.calendar-heading p{margin-top:6px}
+.calendar-actions,.calendar-month-nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.calendar-control{min-height:44px;padding:0 14px;border:1px solid #D8DEEB;border-radius:12px;background:#fff;color:#10162F;font-weight:700!important;cursor:pointer}
+.calendar-control:hover{background:#F4F4FF}
+.calendar-control-primary{background:#3B3FD8;color:#fff;border-color:#3B3FD8}
+.calendar-control-primary:hover{background:#272AA8}
+.calendar-control-clear{color:#9B3E10}
+.calendar-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,28%);gap:18px;align-items:start}
+.calendar-month,.calendar-panel{min-width:0;border:1px solid #E3E7F0;border-radius:22px;background:#fff;overflow:hidden}
+.calendar-month-head{padding:18px 20px;background:#ECEDFF}
+.calendar-month-head h2{font-size:clamp(25px,3vw,38px)}
+.calendar-month-head p{margin-top:5px;font-size:13px}
+.calendar-arrow{width:44px;padding:0;font-size:22px!important}
+.calendar-week,.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.calendar-week{background:#F6F2FF;text-align:center;font-size:12px;font-weight:700;color:#4A5270}
+.calendar-week span{padding:11px 1px}
+.calendar-grid{background:#E3E7F0;gap:1px;border-block:1px solid #E3E7F0}
+.calendar-day,.calendar-spacer{min-width:0;min-height:88px;background:#fff}
+.calendar-spacer{background:#F8F9FC}
+.calendar-day{display:flex;flex-direction:column;gap:3px;align-items:stretch;padding:7px;border:0;color:#10162F;text-align:left;cursor:pointer;position:relative}
+.calendar-day:hover{background:#F6F4FF}
+.calendar-day[aria-pressed=true]{background:#F4F2FF;box-shadow:inset 0 0 0 2px #3B3FD8}
+.calendar-day:focus-visible{z-index:1;outline-offset:-3px}
+.calendar-date{display:grid;place-items:center;align-self:flex-start;width:26px;height:26px;border-radius:50%;font-size:13px;font-weight:700}
+.calendar-day[aria-current=date] .calendar-date{background:#3B3FD8;color:#fff}
+.calendar-chip{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-radius:5px;padding:3px 5px;font-size:10px;font-weight:700}
+.calendar-more{font-size:10px;color:#4A5270}
+.calendar-legend{display:flex;flex-wrap:wrap;gap:10px 14px;padding:13px 17px;font-size:12px;font-weight:600;color:#4A5270}
+.calendar-legend span{display:flex;align-items:center;gap:5px}
+.calendar-legend i{width:9px;height:9px;border-radius:3px;display:inline-block}
+.calendar-panels{display:grid;gap:14px;min-width:0}
+.calendar-panel{display:grid;gap:12px;padding:17px}
+.calendar-panel p{font-size:13px}
+.calendar-countdown{background:#10162F;color:#fff;border-color:#10162F;gap:5px}
+.calendar-countdown p{color:#D8DCF3}
+.calendar-countdown strong{font-family:'Bricolage Grotesque',Inter,sans-serif;font-size:32px;line-height:1.1}
+.calendar-agenda-list{display:grid;gap:8px}
+.calendar-task{display:flex;align-items:center;gap:9px;border-radius:11px;padding:8px;min-width:0}
+.calendar-task>div{min-width:0;flex:1}
+.calendar-task strong{font-size:13px;display:block;overflow-wrap:anywhere}
+.calendar-task p,.calendar-task a{font-size:11px}
+.calendar-task a{font-weight:700}
+.calendar-task button{flex:0 0 30px;height:32px;border-radius:8px;cursor:pointer}
+.calendar-task button[aria-pressed=true]+div strong{text-decoration:line-through}
+.calendar-notes textarea{width:100%;min-height:105px;resize:vertical;border:1px solid #D8DEEB;border-radius:12px;padding:6px 10px 0;color:#10162F;font-size:14px;line-height:27px;background:repeating-linear-gradient(#FFFCF4 0 26px,#E7DFC9 26px 27px) 0 7px}
+@media(max-width:1140px){.calendar-layout{grid-template-columns:minmax(0,1fr)}.calendar-panels{grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));align-items:start}}
+@media(max-width:800px){.calendar-app{display:block}.calendar-sidebar{display:none}.calendar-mobile-nav{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;padding:15px 18px;background:#fff;border-bottom:1px solid #E3E7F0;font-size:14px}.calendar-mobile-nav a{font-weight:700}.calendar-main{padding:20px 14px 36px}.calendar-heading{margin-bottom:16px}}
+@media(max-width:560px){.calendar-month-head{padding:12px}.calendar-day,.calendar-spacer{min-height:53px}.calendar-day{padding:4px;gap:2px}.calendar-date{width:23px;height:23px;font-size:12px}.calendar-chip{font-size:0;padding:0;width:10px;height:4px;display:block}.calendar-more{font-size:0}.calendar-day .calendar-chip+.calendar-more{display:none}.calendar-legend{gap:7px 9px;padding:10px;font-size:11px}.calendar-panels{grid-template-columns:minmax(0,1fr)}.calendar-agenda{order:-1}}
 </style>
 </helmet>
-<div style="display: flex; flex-wrap: wrap; width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F; position: relative">
-<div style="flex: 1 1 248px; max-width: 280px; min-width: 220px"><dc-import name="Sidebar" active="calendar" hint-size="100%,1000px"></dc-import></div>
-<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 24px; align-content: flex-start">
-
-<!-- Header (capstone: "Study calendar", certification filter, month nav, Today, Update plan) -->
-<div style="flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
-<div style="display: flex; flex-direction: column; gap: 4px">
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 36px">Study calendar</h1>
-<p style="margin: 0; color: #4A5270; font-size: 15px">Your study plan day by day — every lesson, quiz and review it schedules.</p>
+<div class="calendar-app">
+<div class="calendar-sidebar"><dc-import name="Sidebar" active="calendar" hint-size="100%,1000px"></dc-import></div>
+<nav class="calendar-mobile-nav" aria-label="Learner"><strong>Rebyu</strong><a href="Dashboard.dc.html">Dashboard</a><a href="Workspace.dc.html">Workspace</a><span aria-current="page">Calendar</span></nav>
+<main class="calendar-main">
+<header class="calendar-heading">
+<div><h1>Study calendar</h1><p>See what’s scheduled, track completed sessions and plan ahead.</p></div>
+<div class="calendar-actions">
+<label><select class="calendar-control" aria-label="Filter by exam" value="{{ examFilter }}" onChange="{{ changeFilter }}"><option value="">All exams</option><option>UPCAT</option><option>DOST-SEI Scholarship</option></select></label>
+<sc-if value="{{ planned }}" hint-placeholder-val="{{ true }}"><button class="calendar-control calendar-control-clear" type="button" onClick="{{ askClear }}">Clear plan</button></sc-if>
+<button class="calendar-control calendar-control-primary" type="button" onClick="{{ openBuilder }}">{{ planBtn }}</button>
 </div>
-<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
-<label><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Filter by exam</span><select style="height: 44px; border-radius: 12px; border: 1px solid #E3E7F0; padding: 0 10px; font: inherit; font-weight: 700; color: #10162F; background: #FFFFFF"><option>All exams</option><option>UPCAT</option><option>DOST-SEI Scholarship</option></select></label>
-<button type="button" aria-label="Previous month" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #E3E7F0; background: #FFFFFF; cursor: pointer; font-size: 18px">‹</button>
-<span style="font-weight: 700; font-size: 17px; min-width: 130px; text-align: center">December 2026</span>
-<button type="button" aria-label="Next month" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #E3E7F0; background: #FFFFFF; cursor: pointer; font-size: 18px">›</button>
-<button type="button" onClick="{{ goToday }}" style="height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Today</button>
-<sc-if value="{{ planned }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ askClear }}" style="height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; font-weight: 700; color: #B4480C; cursor: pointer">Clear plan</button></sc-if>
-<button type="button" onClick="{{ openBuilder }}" style="height: 44px; padding: 0 18px; border-radius: 12px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">{{ planBtn }}</button>
+</header>
+<div class="calendar-layout">
+<section class="calendar-month" aria-labelledby="calendar-month-title">
+<header class="calendar-month-head">
+<div aria-live="polite"><h2 id="calendar-month-title">{{ monthTitle }}</h2><p>{{ monthSummary }}</p></div>
+<div class="calendar-month-nav">
+<button class="calendar-control calendar-arrow" type="button" aria-label="Previous month" onClick="{{ prevMonth }}">‹</button>
+<button class="calendar-control" type="button" onClick="{{ goToday }}">Today</button>
+<button class="calendar-control calendar-arrow" type="button" aria-label="Next month" onClick="{{ nextMonth }}">›</button>
 </div>
-</div>
-
-<!-- Month grid -->
-<section style="flex: 3 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 18px; box-sizing: border-box; position: relative">
-<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; text-align: center; font-size: 12px; font-weight: 700; color: #5A6280; padding-bottom: 8px"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
-<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px">
+</header>
+<div class="calendar-week" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+<div class="calendar-grid" aria-label="Choose a study day">
 <sc-for list="{{ days }}" as="d" hint-placeholder-count="35">
-<button type="button" onClick="{{ d.pick }}" aria-label="{{ d.aria }}" style="{{ d.style }}">
-<span style="{{ d.numStyle }}">{{ d.label }}</span>
-<sc-for list="{{ d.events }}" as="e" hint-placeholder-count="2"><span style="{{ e.chip }}">{{ e.t }}</span></sc-for>
-<sc-if value="{{ d.more }}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; font-weight: 700; color: #5A6280">{{ d.more }}</span></sc-if>
-</button>
+<sc-if value="{{ d.inMonth }}" hint-placeholder-val="{{ true }}">
+<button class="calendar-day" type="button" onClick="{{ d.pick }}" aria-label="{{ d.aria }}" aria-pressed="{{ d.selected }}" aria-current="{{ d.current }}"><span class="calendar-date">{{ d.label }}</span>
+<sc-for list="{{ d.events }}" as="e" hint-placeholder-count="2"><span class="calendar-chip" style="{{ e.chip }}" aria-hidden="true">{{ e.t }}</span></sc-for>
+<sc-if value="{{ d.more }}" hint-placeholder-val="{{ false }}"><span class="calendar-more" aria-hidden="true">{{ d.more }}</span></sc-if>
+</button></sc-if>
+<sc-if value="{{ d.outside }}" hint-placeholder-val="{{ false }}"><div class="calendar-spacer" aria-hidden="true"></div></sc-if>
 </sc-for>
 </div>
-<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 60px 18px 18px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.8); border-radius: 16px">
-<div style="text-align: center; max-width: 340px; display: flex; flex-direction: column; gap: 10px; align-items: center">
-<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">No scheduled study tasks</span>
-<span style="font-size: 14px; color: #4A5270">Create your plan and Rebyu fills this calendar with lessons, recall quizzes, reviews and mock exams.</span>
-<button type="button" onClick="{{ openBuilder }}" style="padding: 12px 18px; border-radius: 12px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Create study plan</button>
+<div class="calendar-legend">
+<span><i style="background:#3B3FD8"></i>Lesson</span><span><i style="background:#FFC93C"></i>Recall quiz</span><span><i style="background:#A8E6D7"></i>Review</span><span><i style="background:#FFBA9B"></i>Mock exam</span><span><i style="background:#B6BDD1"></i>Live class</span>
 </div>
-</div>
-</sc-if>
 </section>
-
-<!-- Side panel -->
-<aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<div style="background: #10162F; color: #FFFFFF; border-radius: 24px; padding: 22px"><span style="font-size: 13px; font-weight: 700; color: #C9CEE0">UPCAT EXAM DAY</span><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; font-weight: 800">47 days</div><span style="font-size: 13px; color: #C9CEE0">[EXAM DATE] · from your study plan</span></div>
-<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
-<h2 style="margin: 0; font-size: 18px">{{ selTitle }}</h2>
+<aside class="calendar-panels" aria-label="Study details and notes">
+<sc-if value="{{ showCountdown }}" hint-placeholder-val="{{ true }}"><section class="calendar-panel calendar-countdown"><p>{{ planExam }} exam countdown</p><strong>{{ countdown }}</strong><p>{{ examDateLabel }}</p></section></sc-if>
+<section class="calendar-panel calendar-agenda" aria-labelledby="study-agenda-title">
+<h2 id="study-agenda-title">{{ selTitle }}</h2>
+<sc-if value="{{ noSel }}" hint-placeholder-val="{{ false }}"><p>No study tasks scheduled for this day.</p></sc-if>
+<div class="calendar-agenda-list">
 <sc-for list="{{ selEvents }}" as="e" hint-placeholder-count="2">
-<div style="display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 14px; background: {{ e.bg }}">
-<button type="button" onClick="{{ e.toggle }}" aria-label="{{ e.aria }}" style="{{ e.check }}"><sc-if value="{{ e.done }}" hint-placeholder-val="{{ false }}">✓</sc-if></button>
-<div style="flex: 1; min-width: 0"><div style="{{ e.titleStyle }}">{{ e.t }}</div><div style="font-size: 12px; color: #4A5270">{{ e.kind }} · {{ e.time }}</div></div>
-<a href="{{ e.href }}" style="font-size: 13px; font-weight: 700">Open</a>
+<div class="calendar-task" style="background:{{ e.bg }}">
+<button type="button" onClick="{{ e.toggle }}" aria-label="{{ e.aria }}" aria-pressed="{{ e.done }}" style="{{ e.check }}"><sc-if value="{{ e.done }}" hint-placeholder-val="{{ false }}">✓</sc-if></button>
+<div><strong>{{ e.t }}</strong><p>{{ e.kind }} · {{ e.time }}</p></div><a href="{{ e.href }}" aria-label="{{ e.openLabel }}">Open</a>
 </div>
 </sc-for>
-<sc-if value="{{ noSel }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #4A5270; font-size: 14px">Nothing scheduled this day.</p></sc-if>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; font-weight: 600">
-<span style="display: flex; gap: 6px; align-items: center"><span style="width: 12px; height: 12px; border-radius: 3px; background: #3B3FD8"></span>Lesson</span>
-<span style="display: flex; gap: 6px; align-items: center"><span style="width: 12px; height: 12px; border-radius: 3px; background: #FFC93C"></span>Recall quiz</span>
-<span style="display: flex; gap: 6px; align-items: center"><span style="width: 12px; height: 12px; border-radius: 3px; background: #DDF5EF; border: 1px solid #0F6B5A"></span>Review</span>
-<span style="display: flex; gap: 6px; align-items: center"><span style="width: 12px; height: 12px; border-radius: 3px; background: #FFEDDF; border: 1px solid #B4480C"></span>Mock exam</span>
-<span style="display: flex; gap: 6px; align-items: center"><span style="width: 12px; height: 12px; border-radius: 3px; background: #F0F2F7; border: 1px solid #8990A8"></span>Live class</span>
-</div>
+</section>
+<section class="calendar-panel calendar-notes" aria-labelledby="study-notes-title">
+<h2 id="study-notes-title">Month notes</h2>
+<textarea aria-label="{{ notesLabel }}" placeholder="Write a reminder or study goal…" value="{{ monthNote }}" onChange="{{ changeNotes }}" maxlength="2000"></textarea>
+<p>{{ notesHint }}</p>
+</section>
 </aside>
+</div>
 </main>
 
 <!-- Study plan builder (capstone: opened from "Update plan" on the calendar) -->
@@ -97,9 +151,9 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <section style="{{ card }}">
 <h3 style="{{ h3 }}">Course and target</h3>
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
-<label style="{{ lbl }}">Exam<select style="{{ field }}"><option>UPCAT</option><option>DOST-SEI Scholarship</option><option>All my exams</option></select></label>
+<label style="{{ lbl }}">Exam<select aria-label="Exam" style="{{ field }}" value="{{ planExam }}" onChange="{{ changeExam }}"><option>UPCAT</option><option>DOST-SEI Scholarship</option></select></label>
 <label style="{{ lbl }}">Course goal<select style="{{ field }}"><option>Pass the exam</option><option>Finish every lesson</option><option>Top score</option></select></label>
-<label style="{{ lbl }}">Target exam date<input type="text" value="[EXAM DATE]" style="{{ field }}"></label>
+<label style="{{ lbl }}">Target exam date<input type="date" value="{{ target }}" min="{{ minTarget }}" onChange="{{ changeTarget }}" style="{{ field }}"></label>
 <label style="{{ lbl }}">Target readiness<select style="{{ field }}"><option>75% — comfortable pass</option><option>60% — just pass</option><option>90% — top score</option></select></label>
 </div>
 </section>
@@ -107,8 +161,8 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <section style="{{ card }}">
 <h3 style="{{ h3 }}">Schedule</h3>
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
-<label style="{{ lbl }}">Calendar starts<select style="{{ field }}"><option>Today · Dec 2</option><option>Next Monday · Dec 7</option></select></label>
-<label style="{{ lbl }}">Preferred study time<select style="{{ field }}"><option>Evening · 7:00 PM</option><option>Morning · 7:00 AM</option><option>Afternoon · 2:00 PM</option><option>Late night · 10:00 PM</option></select></label>
+<label style="{{ lbl }}">Calendar starts<input type="text" value="{{ startLabel }}" style="{{ field }}" readonly></label>
+<label style="{{ lbl }}">Preferred study time<select aria-label="Preferred study time" style="{{ field }}" value="{{ time }}" onChange="{{ changeTime }}"><option value="7:00 PM">Evening · 7:00 PM</option><option value="7:00 AM">Morning · 7:00 AM</option><option value="2:00 PM">Afternoon · 2:00 PM</option><option value="10:00 PM">Late night · 10:00 PM</option></select></label>
 </div>
 <span style="font-size: 13px; font-weight: 700">Study days per week</span>
 <div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ weekdays }}" as="w" hint-placeholder-count="7"><button type="button" onClick="{{ w.toggle }}" aria-pressed="{{ w.on }}" style="{{ w.style }}">{{ w.label }}</button></sc-for></div>
@@ -144,7 +198,8 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <sc-for list="{{ focusList }}" as="f" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; font-size: 13px"><span style="font-weight: 600">{{ f.t }}</span><span style="font-weight: 800; color: #B4480C">{{ f.p }}</span></div></sc-for>
 <span style="font-size: 12px; color: #4A5270; line-height: 1.5">Technique: <b style="color: #10162F">{{ techniqueName }}</b>. After every quiz and mock exam your mastery updates and weak topics move earlier. Missed days roll forward.</span>
 </section>
-<button type="button" onClick="{{ savePlan }}" style="padding: 16px; border-radius: 14px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer">{{ saveLabel }}</button>
+<sc-if value="{{ invalidPlan }}"><p role="status" style="font-size:14px;color:#9B3E10;margin:0">Choose at least one study day and an exam date after the start date.</p></sc-if>
+<button type="button" onClick="{{ savePlan }}" disabled="{{ invalidPlan }}" style="padding: 16px; border-radius: 14px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer">{{ saveLabel }}</button>
 </aside>
 </div>
 </div>
@@ -156,7 +211,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div style="position: absolute; inset: 0; background: rgba(16,22,47,0.45); display: flex; justify-content: center; align-items: flex-start; padding-top: 200px; z-index: 10">
 <div role="alertdialog" aria-label="Clear your study plan?" style="width: 420px; background: #FFFFFF; border-radius: 24px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
 <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">Clear your study plan?</h2>
-<p style="margin: 0; font-size: 14px; color: #4A5270">Every scheduled task is removed from your calendar. Your progress and mastery stay.</p>
+<p style="margin: 0; font-size: 14px; color: #4A5270">This removes the study sessions generated by your plan. Live classes and notes stay on your calendar.</p>
 <div style="display: flex; gap: 10px; justify-content: flex-end"><button type="button" onClick="{{ cancelClear }}" style="padding: 11px 16px; border-radius: 12px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Keep plan</button><button type="button" onClick="{{ doClear }}" style="padding: 11px 16px; border-radius: 12px; border: 0; background: #B4480C; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Clear plan</button></div>
 </div>
 </div>
@@ -164,64 +219,106 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+const PLAN_KEY = 'rebyu-calendar-plan';
+const NOTES_KEY = 'rebyu-calendar-notes';
+const dateKey = date => [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
+const dateFrom = key => new Date(key + 'T12:00:00');
+const addDays = (date, days) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + days, 12);
+const dayDifference = (a, b) => Math.round((Date.parse(dateKey(a)) - Date.parse(dateKey(b))) / 86400000);
+const monthOf = date => new Date(date.getFullYear(), date.getMonth(), 1, 12);
+const dateLabel = (date, options) => date.toLocaleDateString('en-US', options);
+
+function stored(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+  catch { return fallback; }
+}
+
+function storeCalendar(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+  catch { return false; }
+}
+
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { sel: 2, planned: true, builder: false, confirmClear: false, tech: 'spaced', done: { '2-0': true },
-weekdays: { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true }, topics: { 0: true, 1: true, 2: true } };
+const today = addDays(new Date(), 0);
+const defaults = {
+  planned: true, planExam: 'UPCAT', start: dateKey(today), target: dateKey(addDays(today, 47)), time: '7:00 PM',
+  weekdays: { 1:true, 2:true, 3:true, 4:true, 5:true, 6:true }, topics: { 0:true, 1:true, 2:true }, tech: 'spaced', done: {}
+};
+const saved = stored(PLAN_KEY, {});
+this.state = { ...defaults, ...saved, month: monthOf(today), selected: today,
+  notes: stored(NOTES_KEY, {}), notesSaved: true, examFilter: '', builder: false, confirmClear: false };
+}
+componentDidMount() {
+  if (!stored(PLAN_KEY, null)) this.persistPlan();
+}
+persistPlan(changes = {}) {
+  const { planned, planExam, start, target, time, weekdays, topics, tech, done } = { ...this.state, ...changes };
+  storeCalendar(PLAN_KEY, { planned, planExam, start, target, time, weekdays, topics, tech, done });
+  if (Object.keys(changes).length) this.setState(changes);
 }
 renderVals() {
 const st = this.state;
+const today = addDays(new Date(), 0);
+const start = dateFrom(st.start);
+const target = dateFrom(st.target);
+const showPlan = st.planned && (!st.examFilter || st.examFilter === st.planExam);
 const TYPES = {
-lesson: { kind: 'Lesson', chip: 'background: #3B3FD8; color: #FFFFFF;', bg: '#ECEDFF', href: 'StudyMode.dc.html' },
-recall: { kind: 'Recall quiz', chip: 'background: #FFC93C; color: #10162F;', bg: '#FFF4D1', href: 'Quiz.dc.html' },
-review: { kind: 'Spaced review', chip: 'background: #DDF5EF; color: #0F6B5A;', bg: '#DDF5EF', href: 'Flashcards.dc.html' },
-mock: { kind: 'Mock exam', chip: 'background: #FFEDDF; color: #B4480C;', bg: '#FFEDDF', href: 'MockSetup.dc.html' },
-live: { kind: 'Live class', chip: 'background: #F0F2F7; color: #4A5270;', bg: '#F0F2F7', href: 'Calendar.dc.html' }
+lesson: { kind: 'Lesson', chip: 'background:#3B3FD8;color:#FFFFFF', bg: '#ECEDFF', href: 'StudyMode.dc.html' },
+recall: { kind: 'Recall quiz', chip: 'background:#FFC93C;color:#10162F', bg: '#FFF4D1', href: 'Quiz.dc.html' },
+review: { kind: 'Spaced review', chip: 'background:#BDE9DB;color:#0A513F', bg: '#DDF5EF', href: 'Flashcards.dc.html' },
+mock: { kind: 'Mock exam', chip: 'background:#FFDBC7;color:#80300B', bg: '#FFEDDF', href: 'MockSetup.dc.html' },
+live: { kind: 'Live class', chip: 'background:#DDE1EC;color:#3E4866', bg: '#F0F2F7', href: 'Calendar.dc.html' }
 };
 const lessons = ['Circles & arcs', 'Stoichiometry', 'Phil. literature', 'Data interpretation', 'Reading 5', 'Ratios', 'Cell biology', 'Verb tenses', 'Probability', 'Earth science'];
-const live = { 4: 'Live Q&A · Bituin', 11: 'Live class · Chem' };
-const plan = {};
-if (st.planned) {
-let li = 0;
-for (let n = 2; n <= 31; n++) {
-const dow = (n + 1) % 7;
-if (!st.weekdays[dow]) continue;
-const list = [];
-if (dow === 6) { list.push(['mock', 'Mock exam · ' + (n < 15 ? 'Math' : 'Full'), '9:00 AM']); }
-else {
-const name = lessons[li++ % lessons.length];
-list.push(['lesson', name, '7:00 PM']);
-if (n > 3) list.push([st.tech === 'recall' ? 'recall' : 'review', (st.tech === 'recall' ? 'Recall · ' : 'Review · ') + lessons[(li + 7) % lessons.length], '7:25 PM']);
-}
-plan[n] = list;
-}
-}
-Object.keys(live).forEach(n => { plan[n] = (plan[n] || []).concat([['live', live[n], '7:00 PM · Zoom']]); });
-const days = [];
-for (let k = 0; k < 35; k++) {
-const n = k - 1;
-const inMonth = n >= 1 && n <= 31;
-const items = inMonth ? (plan[n] || []) : [];
-const sel = n === st.sel, today = n === 2;
-days.push({
-label: inMonth ? n : '',
-events: items.slice(0, 2).map(([type, t]) => ({ t, chip: 'display: block; text-align: left; font-size: 10.5px; font-weight: 700; padding: 3px 6px; border-radius: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; ' + TYPES[type].chip })),
-more: items.length > 2 ? '+' + (items.length - 2) + ' more' : '',
-aria: inMonth ? 'December ' + n + ', ' + items.length + ' tasks' : 'Outside month',
-pick: () => { if (inMonth) this.setState({ sel: n }); },
-style: 'min-height: 104px; padding: 7px; border-radius: 12px; display: flex; flex-direction: column; gap: 3px; align-items: stretch; font: inherit; cursor: pointer; text-align: left; min-width: 0; ' + (sel ? 'background: #FFFFFF; border: 2px solid #3B3FD8;' : inMonth ? 'background: #F9FAFC; border: 1px solid #EEF0F5;' : 'background: transparent; border: 1px solid transparent;'),
-numStyle: 'font-size: 13px; font-weight: 700; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; ' + (today ? 'background: #3B3FD8; color: #FFFFFF;' : 'color: #10162F;')
+const eventsFor = date => {
+  const offset = dayDifference(date, start), day = date.getDay();
+  const events = [];
+  if (showPlan && offset >= 0 && date < target && st.weekdays[day]) {
+    if (day === 6) events.push(['mock','Mock exam · '+(offset<14?'Math':'Full'),'9:00 AM']);
+    else {
+      events.push(['lesson',lessons[offset%lessons.length],st.time]);
+      if (offset > 1) events.push(st.tech === 'recall'
+        ? ['recall','Recall · '+lessons[(offset-1)%lessons.length],st.time]
+        : ['review','Review · '+lessons[(offset-1)%lessons.length],st.time]);
+    }
+  }
+  if ((!st.examFilter || st.examFilter === 'UPCAT') && (offset === 2 || offset === 9)) {
+    events.push(['live',offset === 2 ? 'Live Q&A · Bituin' : 'Live class · Chem','7:00 PM · Zoom']);
+  }
+  return events.map(([type,t,time])=>({type,t,time,key:dateKey(date)+'|'+type+'|'+t,...TYPES[type]}));
+};
+const monthKey = dateKey(st.month).slice(0,7);
+const monthTitle = dateLabel(st.month,{month:'long',year:'numeric'});
+const monthLength = new Date(st.month.getFullYear(),st.month.getMonth()+1,0).getDate();
+const firstWeekday = st.month.getDay();
+const cellCount = Math.ceil((firstWeekday + monthLength)/7)*7;
+const selectedKey = dateKey(st.selected);
+const todayKey = dateKey(today);
+let total = 0, completed = 0;
+const days = Array.from({length:cellCount},(_,index)=>{
+  const n = index-firstWeekday+1;
+  if (n<1 || n>monthLength) return {outside:true};
+  const date = addDays(st.month,n-1), key = dateKey(date), items = eventsFor(date);
+  total += items.length;
+  completed += items.filter(item=>st.done[item.key]).length;
+  return {inMonth:true,label:n,selected:key===selectedKey?'true':'false',current:key===todayKey?'date':'false',
+    events:items.slice(0,2),more:items.length>2?'+'+(items.length-2)+' more':'',
+    aria:dateLabel(date,{weekday:'long',month:'long',day:'numeric',year:'numeric'})+', '+items.length+' '+(items.length===1?'task':'tasks'),
+    pick:()=>this.setState({selected:date})};
 });
-}
-const selEvents = (plan[st.sel] || []).map(([type, t, time], i) => {
-const key = st.sel + '-' + i; const done = !!st.done[key];
-return { t, time, done, kind: TYPES[type].kind, bg: TYPES[type].bg, href: TYPES[type].href,
-aria: (done ? 'Mark not done: ' : 'Mark done: ') + t,
-toggle: () => this.setState({ done: { ...this.state.done, [key]: !this.state.done[key] } }),
-check: 'flex: none; width: 26px; height: 26px; border-radius: 8px; cursor: pointer; font-weight: 800; color: #FFFFFF; ' + (done ? 'background: #0F6B5A; border: 2px solid #0F6B5A;' : 'background: #FFFFFF; border: 2px solid #C4CAD9;'),
-titleStyle: 'font-weight: 700; font-size: 14px; ' + (done ? 'text-decoration: line-through; color: #5A6280;' : '') };
+const selEvents = eventsFor(st.selected).map(e=>{
+  const done=!!st.done[e.key];
+  return {...e,done,aria:(done?'Mark not done: ':'Mark done: ')+e.t,openLabel:'Open '+e.t,
+    toggle:()=>this.persistPlan({done:{...this.state.done,[e.key]:!this.state.done[e.key]}}),
+    check:done?'background:#0F6B5A;color:#fff;border:2px solid #0F6B5A':'background:#fff;color:#10162F;border:2px solid #A0AABD'};
 });
+const moveMonth = offset => {
+  const month=new Date(st.month.getFullYear(),st.month.getMonth()+offset,1,12);
+  this.setState({month,selected:dateKey(month).slice(0,7)===todayKey.slice(0,7)?today:month});
+};
+const remaining = dayDifference(target,today);
 // builder
 const names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const weekdays = names.map((label, i) => { const on = !!st.weekdays[i]; return { label, on: on ? 'true' : 'false',
@@ -242,14 +339,38 @@ style: 'padding: 8px 12px; border-radius: 999px; font: inherit; font-size: 13px;
 const focusList = topicData.filter((_, i) => st.topics[i]).map(([t, p]) => ({ t, p }));
 const scale = dayCount / 6;
 return {
-planned: st.planned, empty: !st.planned, days, selEvents, noSel: selEvents.length === 0,
-selTitle: names[(st.sel + 1) % 7] + ', Dec ' + st.sel,
+planned: st.planned, days, selEvents, noSel: selEvents.length === 0,
+monthTitle, monthSummary: total ? completed + ' of ' + total + ' tasks completed' : 'No scheduled tasks this month',
+selTitle: dateLabel(st.selected,{weekday:'short',month:'short',day:'numeric'}),
+planExam: st.planExam, examFilter: st.examFilter, showCountdown: showPlan,
+countdown: remaining > 0 ? remaining+' '+(remaining===1?'day':'days') : remaining===0 ? 'Today' : 'Exam date passed',
+examDateLabel: dateLabel(target,{month:'long',day:'numeric',year:'numeric'}),
 planBtn: st.planned ? 'Update plan' : 'Create study plan',
-goToday: () => this.setState({ sel: 2 }),
-openBuilder: () => this.setState({ builder: true }), closeBuilder: () => this.setState({ builder: false }),
-savePlan: () => this.setState({ builder: false, planned: true }),
+prevMonth: () => moveMonth(-1), nextMonth: () => moveMonth(1), goToday: () => this.setState({ month: monthOf(today), selected: today }),
+changeFilter: event => this.setState({ examFilter: event.target.value }),
+notesLabel: 'Notes for '+monthTitle, monthNote: st.notes[monthKey] || '', notesHint: st.notesSaved ? 'Saved on this device.' : 'Notes could not be saved on this device.',
+changeNotes: event => {
+  const notes = {...this.state.notes,[monthKey]:event.target.value};
+  if (!notes[monthKey]) delete notes[monthKey];
+  this.setState({notes,notesSaved:storeCalendar(NOTES_KEY,notes)});
+},
+target: st.target, minTarget: dateKey(addDays(start,1)), time: st.time, startLabel: dateLabel(start,{month:'short',day:'numeric'}),
+changeExam: event => this.setState({planExam:event.target.value}),
+changeTarget: event => this.setState({target:event.target.value||st.target}),
+changeTime: event => this.setState({time:event.target.value}),
+openBuilder: () => {
+  const { planExam, target, time, weekdays, topics, tech } = this.state;
+  this.builderSnapshot = { planExam, target, time, weekdays, topics, tech };
+  this.setState({ builder: true });
+},
+closeBuilder: () => this.setState({ ...this.builderSnapshot, builder: false }),
+savePlan: () => {
+  if (!dayCount || dayDifference(target,start) < 1) return;
+  this.persistPlan({ builder: false, planned: true, examFilter: '' });
+},
+invalidPlan: !dayCount || dayDifference(target,start)<1,
 askClear: () => this.setState({ confirmClear: true }), cancelClear: () => this.setState({ confirmClear: false }),
-doClear: () => this.setState({ confirmClear: false, planned: false }),
+doClear: () => this.persistPlan({ confirmClear: false, planned: false }),
 builder: st.builder, confirmClear: st.confirmClear,
 builderTitle: st.planned ? 'Update your study plan' : 'Create your study plan',
 saveLabel: st.planned ? 'Update plan' : 'Create plan and fill my calendar',
