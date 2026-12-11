@@ -64,7 +64,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <a href="{{ r.href }}" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #10162F">
 <div style="aspect-ratio: 4 / 3; border-radius: 18px; background: {{ r.bg }}; border: 1px solid #E3E7F0; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden">
 <span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800; padding: 0 16px; text-align: center; line-height: 1.15">{{ r.thumb }}</span>
-<span style="position: absolute; left: 10px; top: 10px; font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 8px; background: #FFFFFF">{{ r.kind }}</span>
+<span style="position: absolute; left: 10px; top: 10px; font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 8px; background: #FFFFFF">{{ r.kindLabel }}</span>
 </div>
 <span style="font-weight: 700; font-size: 14px">{{ r.t }}</span>
 <span style="font-size: 12px; color: #4A5270">{{ r.meta }}</span>
@@ -126,7 +126,7 @@ const ITEMS = [
 ['Mole ratio cards', 'FLASHCARDS', '2 C₃H₈ : 10 O₂', 'Edited 2 days ago · 30 cards', '#FFF4D1', 'Flashcards.dc.html', 'Chemistry finals'],
 ['Stoichiometry check', 'QUIZ', 'Limiting reagent?', 'Best score 47%', '#ECEDFF', 'Quiz.dc.html', 'Chemistry finals'],
 ['Stoichiometry Match Rush', 'GAME', 'Match Rush', 'Best time 0:48', '#E4E5FF', 'Game.dc.html', 'Chemistry finals'],
-['Earth Science course', 'COURSE', '6 lessons', '3 of 6 done', '#DDF5EF', 'CollegePrep.dc.html', 'Chemistry finals'],
+['Earth Science learning path', 'COURSE', '6 lessons', '3 of 6 done', '#DDF5EF', 'CollegePrep.dc.html', 'Chemistry finals'],
 ['Circles quiz', 'QUIZ', 'Inscribed angle = ?', 'Best score 44%', '#ECEDFF', 'Quiz.dc.html', 'Geometry'],
 ['Circle theorems', 'MIND MAP', '12 ideas', 'Edited 3 days ago · 5 branches', '#FFE3EC', 'MindMap.dc.html', 'Geometry']
 ].map(([t, kind, thumb, meta, bg, href, ws]) => ({ t, kind, thumb, meta, bg, href, ws }));
@@ -176,8 +176,8 @@ const files = fileNames.map(n => { const m = META[n] || savedMeta[n] || upMeta[n
 const mine = ITEMS.filter(r => r.ws === st.ws);
 const sheet = window.rebyuCheatSheets.item(st.ws);
 if (sheet) mine.unshift(sheet);
-const KINDS = [['all', 'All'], ['FLASHCARDS', 'Flashcards'], ['QUIZ', 'Quizzes'], ['MOCK EXAM', 'Mock exams'], ['MIND MAP', 'Mind maps'], ['GAME', 'Games'], ['COURSE', 'Courses'], ['CHEAT SHEET', 'Cheat sheet']];
-const TOOLS = [['flash', 'Flashcards', '🗂', '#FFC93C'], ['quiz', 'Quiz', '❓', '#E4E5FF'], ['course', 'Course', '☰', '#7FD8C4'], ['mindmap', 'Mind map', '🧠', '#FFB3C7'], ['mock', 'Mock exam', '⏱', '#FF8A5B'], ['game', 'Games', '🎮', '#8E91FF'], ['study', 'Study Mode', '📖', '#FFF4D1'], ['cheat', 'Cheat sheet', '▤', '#DDF5EF']];
+const KINDS = [['all', 'All'], ['FLASHCARDS', 'Flashcards'], ['QUIZ', 'Quizzes'], ['MOCK EXAM', 'Mock exams'], ['MIND MAP', 'Mind maps'], ['GAME', 'Games'], ['COURSE', 'Learning paths'], ['CHEAT SHEET', 'Cheat sheet']];
+const TOOLS = [['flash', 'Flashcards', '🗂', '#FFC93C'], ['quiz', 'Quiz', '❓', '#E4E5FF'], ['course', 'Learning path', '☰', '#7FD8C4'], ['mindmap', 'Mind map', '🧠', '#FFB3C7'], ['mock', 'Mock exam', '⏱', '#FF8A5B'], ['game', 'Games', '🎮', '#8E91FF'], ['study', 'Study Mode', '📖', '#FFF4D1'], ['cheat', 'Cheat sheet', '▤', '#DDF5EF']];
 return { ...topicVals, ...addVals,
   name: st.ws, color: w.color, forLabel: w.for.toUpperCase(),
   summary: files.length + (files.length === 1 ? ' file · ' : ' files · ') + mine.length + ' made' + (w.weak ? ' · weakest ' + w.weak[0] : ''),
@@ -186,7 +186,7 @@ return { ...topicVals, ...addVals,
   itemCount: mine.length, noItems: mine.length === 0,
   typeTabs: KINDS.map(([k, label]) => ({ k, label, n: k === 'all' ? mine.length : mine.filter(r => r.kind === k).length })).filter(t => t.k === 'all' || t.n > 0).map(t => ({ ...t, sel: st.kind === t.k ? 'true' : 'false', go: () => this.setState({ kind: t.k }),
     style: 'padding: 7px 12px; border: 0; border-radius: 8px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; ' + (st.kind === t.k ? 'background: #FFFFFF; color: #10162F; box-shadow: 0 1px 2px rgba(16,22,47,0.1);' : 'background: transparent; color: #4A5270;') })),
-  items: mine.filter(r => st.kind === 'all' || r.kind === st.kind),
+  items: mine.filter(r => st.kind === 'all' || r.kind === st.kind).map(r => ({ ...r, kindLabel: r.kind === 'COURSE' ? 'LEARNING PATH' : r.kind })),
   files, fileCount: files.length, noFiles: files.length === 0, addFile: () => this.setState({ added: 1 }),
   hasWeak: !!w.weak, weakTopic: w.weak ? w.weak[0] : '', weakNote: w.weak ? w.weak[1] : '',
   showMenu: st.menu, menuOpen: st.menu ? 'true' : 'false', toggleMenu: () => this.setState({ menu: !st.menu }),

@@ -214,7 +214,7 @@ const ALL_ITEMS = [
 ['Circles quiz', 'QUIZ', 'Inscribed angle = ?', 'Best score 44%', '#ECEDFF', 'Quiz.dc.html', 'Geometry'],
 ['Circle theorems', 'MIND MAP', '12 ideas', 'Edited 3 days ago · 5 branches', '#FFE3EC', 'MindMap.dc.html', 'Geometry'],
 ['Stoichiometry Match Rush', 'GAME', 'Match Rush', 'Best time 0:48', '#E4E5FF', 'Game.dc.html', 'Chemistry finals'],
-['Earth Science course', 'COURSE', '6 lessons', '3 of 6 done', '#DDF5EF', 'CollegePrep.dc.html', 'Chemistry finals']
+['Earth Science learning path', 'COURSE', '6 lessons', '3 of 6 done', '#DDF5EF', 'CollegePrep.dc.html', 'Chemistry finals']
 ].map(([t, kind, thumb, meta, bg, href, ws]) => ({ t, kind, thumb, meta, bg, href, ws, wsColor: (wsByName[ws] || {}).color || '#10162F', wsSoft: (wsByName[ws] || {}).soft || '#F0F2F7' }));
 for (const w of WS) {
   const sheet = window.rebyuCheatSheets.item(w.name);
@@ -260,7 +260,7 @@ const wsVals = {
     this.setState({ wsAdded: [...this.state.wsAdded, { name: n, for: this.state.nwFor, color: c, soft, fileNames: fileNamesNew, files: fileNamesNew.length, made: 0, weak: '' }], toolWs: n, newWs: false, nwName: '', nwTried: false, nwStep: 1, nwFiles: [], nwOff: {} }); if (!this.state.tool) { try { location.href = 'WorkspaceFolder.dc.html?ws=' + encodeURIComponent(n) + '&new=1'; } catch (e) {} } }
 };
 const curWs = wsByName[st0.ws];
-const KINDS = [['all', 'All'], ['FLASHCARDS', 'Flashcards'], ['QUIZ', 'Quizzes'], ['MOCK EXAM', 'Mock exams'], ['MIND MAP', 'Mind maps'], ['GAME', 'Games'], ['COURSE', 'Courses']];
+const KINDS = [['all', 'All'], ['FLASHCARDS', 'Flashcards'], ['QUIZ', 'Quizzes'], ['MOCK EXAM', 'Mock exams'], ['MIND MAP', 'Mind maps'], ['GAME', 'Games'], ['COURSE', 'Learning paths']];
 const inWs = ALL_ITEMS.filter(r => curWs && r.ws === curWs.name);
 const kind = st0.wsKind || 'all';
 const FILE_META = { 'UPCAT Reading Reviewer.pdf': ['PDF', '42 pages', '#FFEDDF'], 'Algebra Formulas.pdf': ['PDF', '18 pages', '#FFEDDF'], 'Philippine Literature Timeline.pptx': ['PPT', '24 slides', '#FFF4D1'], 'Stoichiometry Drills.pdf': ['PDF', '9 pages', '#FFEDDF'], 'Earth Science Notes.docx': ['DOC', '11 pages', '#ECEDFF'], 'Geometry Practice Set.pdf': ['PDF', '14 pages', '#FFEDDF'] };
@@ -278,7 +278,7 @@ const contentVals = {
 const T = [
 { id: 'flash', label: 'Flashcards', bg: '#FFC93C', fg: '#10162F', d: 'M7 4h12v14H7zM4 7v13h12', desc: 'Turn key terms in your files into a deck.', href: 'Flashcards.dc.html', cta: 'Create flashcards', settings: [{ label: 'Number of cards', opts: ['20', '40', '60'] }, { label: 'Card style', opts: ['Term → definition', 'Question → answer'] }] },
 { id: 'quiz', label: 'Quiz', bg: '#3B3FD8', fg: '#FFFFFF', d: 'M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15M12 19h.01', desc: 'Practice questions with instant feedback.', href: 'Quiz.dc.html', cta: 'Create quiz', settings: [{ label: 'Items', opts: ['10', '20', '30'] }, { label: 'Question type', opts: ['Multiple choice', 'True or false', 'Mixed'] }, { label: 'Difficulty', opts: ['Mixed', 'Easy', 'Exam-level'] }] },
-{ id: 'course', label: 'Course', bg: '#7FD8C4', fg: '#10162F', d: 'M4 6h16M4 12h10M4 18h7', desc: 'Lessons in order, built from your files.', href: 'CollegePrep.dc.html', cta: 'Generate course', settings: [] },
+{ id: 'course', label: 'Learning path', bg: '#7FD8C4', fg: '#10162F', d: 'M4 6h16M4 12h10M4 18h7', desc: 'A structured sequence of lessons built from your files.', href: 'CollegePrep.dc.html', cta: 'Generate learning path', settings: [] },
 { id: 'mindmap', label: 'Mind map', bg: '#FFB3C7', fg: '#10162F', d: 'M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM5 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM19 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM5 16.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM19 16.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM6.6 6.6l3.6 3.6M17.4 6.6l-3.6 3.6M6.6 17.4l3.6-3.6M17.4 17.4l-3.6-3.6', desc: 'See how the ideas in your files connect, branch by branch.', href: 'MindMap.dc.html', cta: 'Create mind map', settings: [{ label: 'Depth', opts: ['2 levels', '3 levels'] }, { label: 'Main branches', opts: ['Up to 6', 'Up to 8', 'Up to 10'] }, { label: 'Node text', opts: ['Key terms only', 'Terms with a short note'] }] },
 { id: 'mock', label: 'Mock exam', bg: '#FF8A5B', fg: '#10162F', d: 'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2 2M10 2h4', desc: 'A timed practice test from your files.', href: 'MockSetup.dc.html', cta: 'Create mock exam', settings: [{ label: 'Items', opts: ['30', '50', '100'] }, { label: 'Duration', opts: ['45 min', '1 hour', '2 hours', 'Untimed'] }, { label: 'Difficulty', opts: ['Mixed', 'Easy', 'Exam-level'] }] },
 { id: 'game', label: 'Games', bg: '#8E91FF', fg: '#10162F', d: 'M6 8h12a3 3 0 0 1 3 3v3a3 3 0 0 1-5 2l-1-1H9l-1 1a3 3 0 0 1-5-2v-3a3 3 0 0 1 3-3zM8 11v3M6.5 12.5h3M16 12h.01M18 13h.01', desc: 'Learn a topic by playing.', href: 'Game.dc.html', cta: 'Create game', settings: [] },
