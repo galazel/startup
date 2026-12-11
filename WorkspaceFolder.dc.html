@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Rebyu — Workspace folder</title>
+<script src="./cheat-sheets.js"></script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -40,7 +41,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <section style="display: flex; flex-direction: column; gap: 12px">
 <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">Create in {{ name }}</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
-<sc-for list="{{ tools }}" as="t" hint-placeholder-count="7"><a href="{{ t.href }}" style="display: flex; align-items: center; gap: 10px; padding: 10px 14px 10px 10px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E3E7F0; text-decoration: none; color: #10162F; font-weight: 700; font-size: 14px"><span style="width: 34px; height: 34px; border-radius: 50%; background: {{ t.bg }}; display: flex; align-items: center; justify-content: center; font-size: 15px">{{ t.icon }}</span>{{ t.label }}</a></sc-for>
+<sc-for list="{{ tools }}" as="t" hint-placeholder-count="8"><a href="{{ t.href }}" style="display: flex; align-items: center; gap: 10px; padding: 10px 14px 10px 10px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E3E7F0; text-decoration: none; color: #10162F; font-weight: 700; font-size: 14px"><span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 50%; background: {{ t.bg }}; display: flex; align-items: center; justify-content: center; font-size: 15px">{{ t.icon }}</span>{{ t.label }}</a></sc-for>
 </div>
 </section>
 
@@ -173,13 +174,15 @@ const savedMeta = saved ? Object.fromEntries(saved.files.map(([n, size]) => [n, 
 const upMeta = Object.fromEntries(up.files.map(([n, size, unit]) => [n, [n.split('.').pop().slice(0, 3).toUpperCase(), size + ' ' + unit + ' · new', '#DDF5EF']]));
 const files = fileNames.map(n => { const m = META[n] || savedMeta[n] || upMeta[n] || ['PDF', 'just uploaded', '#FFEDDF']; return { name: n, ext: m[0], meta: m[1], tint: m[2] }; });
 const mine = ITEMS.filter(r => r.ws === st.ws);
-const KINDS = [['all', 'All'], ['FLASHCARDS', 'Flashcards'], ['QUIZ', 'Quizzes'], ['MOCK EXAM', 'Mock exams'], ['MIND MAP', 'Mind maps'], ['GAME', 'Games'], ['COURSE', 'Courses']];
-const TOOLS = [['flash', 'Flashcards', '🗂', '#FFC93C'], ['quiz', 'Quiz', '❓', '#E4E5FF'], ['course', 'Course', '☰', '#7FD8C4'], ['mindmap', 'Mind map', '🧠', '#FFB3C7'], ['mock', 'Mock exam', '⏱', '#FF8A5B'], ['game', 'Games', '🎮', '#8E91FF'], ['study', 'Study Mode', '📖', '#FFF4D1']];
+const sheet = window.rebyuCheatSheets.item(st.ws);
+if (sheet) mine.unshift(sheet);
+const KINDS = [['all', 'All'], ['FLASHCARDS', 'Flashcards'], ['QUIZ', 'Quizzes'], ['MOCK EXAM', 'Mock exams'], ['MIND MAP', 'Mind maps'], ['GAME', 'Games'], ['COURSE', 'Courses'], ['CHEAT SHEET', 'Cheat sheet']];
+const TOOLS = [['flash', 'Flashcards', '🗂', '#FFC93C'], ['quiz', 'Quiz', '❓', '#E4E5FF'], ['course', 'Course', '☰', '#7FD8C4'], ['mindmap', 'Mind map', '🧠', '#FFB3C7'], ['mock', 'Mock exam', '⏱', '#FF8A5B'], ['game', 'Games', '🎮', '#8E91FF'], ['study', 'Study Mode', '📖', '#FFF4D1'], ['cheat', 'Cheat sheet', '▤', '#DDF5EF']];
 return { ...topicVals, ...addVals,
   name: st.ws, color: w.color, forLabel: w.for.toUpperCase(),
   summary: files.length + (files.length === 1 ? ' file · ' : ' files · ') + mine.length + ' made' + (w.weak ? ' · weakest ' + w.weak[0] : ''),
   dashHref: 'Dashboard.dc.html?ws=' + encodeURIComponent(st.ws),
-  tools: TOOLS.map(([id, label, icon, bg]) => ({ label, icon, bg, href: 'Workspace.dc.html?tool=' + id + '&ws=' + encodeURIComponent(st.ws) })),
+  tools: TOOLS.map(([id, label, icon, bg]) => ({ label, icon, bg, href: id === 'cheat' ? window.rebyuCheatSheets.url(st.ws) : 'Workspace.dc.html?tool=' + id + '&ws=' + encodeURIComponent(st.ws) })),
   itemCount: mine.length, noItems: mine.length === 0,
   typeTabs: KINDS.map(([k, label]) => ({ k, label, n: k === 'all' ? mine.length : mine.filter(r => r.kind === k).length })).filter(t => t.k === 'all' || t.n > 0).map(t => ({ ...t, sel: st.kind === t.k ? 'true' : 'false', go: () => this.setState({ kind: t.k }),
     style: 'padding: 7px 12px; border: 0; border-radius: 8px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; ' + (st.kind === t.k ? 'background: #FFFFFF; color: #10162F; box-shadow: 0 1px 2px rgba(16,22,47,0.1);' : 'background: transparent; color: #4A5270;') })),

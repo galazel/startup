@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rebyu — Cheat sheet</title>
+<script src="./cheat-sheets.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body { margin: 0; background: #F5F7FB; }
+.cheat-app { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; color: #10162F; font-family: Inter, system-ui, sans-serif; }
+.cheat-sidebar { background: #FFFFFF; }
+.cheat-main { min-width: 0; width: 100%; max-width: 1260px; box-sizing: border-box; padding: 30px clamp(16px, 3vw, 44px) 48px; }
+.cheat-main h1, .cheat-main h2, .cheat-main h3 { font-family: 'Bricolage Grotesque', Inter, sans-serif; line-height: 1.12; letter-spacing: -.02em; margin: 0; }
+.cheat-main h1 { font-size: clamp(36px, 4vw, 52px); }
+.cheat-main h2 { font-size: clamp(24px, 3vw, 36px); overflow-wrap: anywhere; }
+.cheat-main h3 { font-size: 23px; }
+.cheat-main p { margin: 0; color: #4A5270; line-height: 1.6; }
+.cheat-back { font-size: 14px; font-weight: 700; }
+.cheat-header { margin-block: 16px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
+.cheat-header p { margin-top: 6px; }
+.cheat-toolbar, .cheat-actions { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; }
+.cheat-main label { display: grid; gap: 7px; color: #10162F; font-size: 14px; font-weight: 700; }
+.cheat-main :is(input, select, textarea, button) { font: inherit; }
+.cheat-main :is(input, select, textarea) { width: 100%; box-sizing: border-box; padding: 10px 12px; min-height: 44px; border: 1px solid #C4CAD9; border-radius: 12px; background: #FFFFFF; color: #10162F; font-weight: 500; }
+.cheat-main select { min-width: 162px; }
+.cheat-main :is(a, button, select, input, textarea):focus-visible { outline: 3px solid #3B3FD8; outline-offset: 3px; }
+.cheat-main textarea { min-height: 108px; resize: vertical; line-height: 1.55; }
+.cheat-button { min-height: 44px; padding: 9px 16px; border: 1px solid #C4CAD9; border-radius: 12px; background: #FFFFFF; color: #10162F; cursor: pointer; font-weight: 700 !important; }
+.cheat-button-primary { background: #3B3FD8; border-color: #3B3FD8; color: #FFFFFF; }
+.cheat-button-primary:hover { background: #272AA8; }
+.cheat-paper, .cheat-editor { overflow: hidden; border: 1px solid #E3E7F0; border-radius: 24px; background: #FFFFFF; }
+.cheat-paper-head { display: grid; gap: 8px; padding: 24px; background: #F1EAFF; }
+.cheat-paper-head p { font-size: 14px; }
+.cheat-sheet-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 22px; }
+.cheat-section { display: grid; align-content: start; gap: 10px; background: #F5F7FB; border-radius: 18px; padding: 20px; min-width: 0; }
+.cheat-section:nth-child(2) { background: #ECEDFF; }
+.cheat-section:last-child { grid-column: 1 / -1; background: #FFF4D1; }
+.cheat-section p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.cheat-editor { display: grid; gap: 16px; padding: 22px; }
+.cheat-status { margin-top: 12px !important; font-size: 14px; }
+@media (max-width: 850px) { .cheat-app { grid-template-columns: minmax(0, 1fr); } .cheat-sidebar { display: none; } }
+@media (max-width: 600px) { .cheat-sheet-grid { grid-template-columns: minmax(0, 1fr); padding: 14px; } .cheat-header { margin-bottom: 18px; } }
+@media print { body, .cheat-paper { background: #FFFFFF; } .cheat-app { display: block; } .cheat-main { width: 100%; max-width: none; padding: 0; } .cheat-sidebar, .cheat-back, .cheat-header, .cheat-status { display: none; } .cheat-paper { border: 0; } .cheat-section { break-inside: avoid; } }
+</style>
+</helmet>
+<div class="cheat-app">
+<aside class="cheat-sidebar"><dc-import name="Sidebar" active="workspace" hint-size="100%,1000px"></dc-import></aside>
+<main class="cheat-main">
+<a class="cheat-back" href="{{ backHref }}">{{ backLabel }}</a>
+<header class="cheat-header">
+<div><h1>Cheat sheet</h1><p>Keep the key ideas, formulas and examples you want to review.</p></div>
+<div class="cheat-toolbar">
+<label>Workspace<select aria-label="Choose workspace" value="{{ workspace }}" onChange="{{ changeWorkspace }}" disabled="{{ editing }}"><sc-for list="{{ workspaces }}" as="name"><option value="{{ name }}">{{ name }}</option></sc-for></select></label>
+<sc-if value="{{ viewing }}"><button class="cheat-button" type="button" onClick="{{ printSheet }}">Print</button><button class="cheat-button cheat-button-primary" type="button" onClick="{{ edit }}">Edit sheet</button></sc-if>
+</div>
+</header>
+<sc-if value="{{ viewing }}" hint-placeholder-val="{{ true }}">
+<article class="cheat-paper">
+<header class="cheat-paper-head"><h2>{{ title }}</h2><p>{{ sourceLabel }}</p></header>
+<div class="cheat-sheet-grid">
+<sc-for list="{{ sections }}" as="part" hint-placeholder-count="3"><section class="cheat-section"><h3>{{ part.label }}</h3><p>{{ part.text }}</p></section></sc-for>
+</div>
+</article>
+</sc-if>
+<sc-if value="{{ editing }}">
+<form class="cheat-editor" onSubmit="{{ save }}">
+<label>Sheet title<input type="text" value="{{ title }}" onChange="{{ changeTitle }}" maxlength="100" required></label>
+<sc-for list="{{ sections }}" as="part" hint-placeholder-count="3"><label>{{ part.label }}<textarea value="{{ part.value }}" onChange="{{ part.change }}" maxlength="3000" rows="4"></textarea></label></sc-for>
+<div class="cheat-actions"><button type="submit" class="cheat-button cheat-button-primary">Save cheat sheet</button><button type="button" class="cheat-button" onClick="{{ cancel }}">Cancel</button></div>
+</form>
+</sc-if>
+<p role="status" class="cheat-status">{{ status }}</p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const sheets = window.rebyuCheatSheets;
+    const requested = new URLSearchParams(location.search).get('ws');
+    this.workspaces = sheets.names();
+    this.fromFolder = this.workspaces.includes(requested);
+    const workspace = this.fromFolder ? requested : this.workspaces[0];
+    this.state = { ...this.loadSheet(workspace), editing: false, status: '' };
+  }
+
+  loadSheet(workspace) {
+    const sheets = window.rebyuCheatSheets;
+    const saved = sheets.read(workspace);
+    return { workspace, sheet: saved || sheets.starter(workspace), saved: !!saved };
+  }
+
+  renderVals() {
+    const { workspace, sheet, saved, editing, status } = this.state;
+    const update = (field, event) => this.setState({ sheet: { ...this.state.sheet, [field]: event.target.value }, status: '' });
+    const fields = [['concepts', 'Key concepts'], ['rules', 'Formulas and rules'], ['example', 'Worked example']];
+    return {
+      workspace, editing, viewing: !editing, status, title: sheet.title,
+      workspaces: this.workspaces,
+      backHref: this.fromFolder ? 'WorkspaceFolder.dc.html?ws=' + encodeURIComponent(workspace) : 'Workspace.dc.html',
+      backLabel: this.fromFolder ? '‹ Workspace folder' : '‹ Workspace',
+      sourceLabel: saved ? 'Saved in ' + workspace : 'Starter sheet for ' + workspace,
+      sections: fields.map(([name, label]) => ({
+        label, value: sheet[name], text: sheet[name] || 'Add notes here when you edit the sheet.',
+        change: event => update(name, event)
+      })),
+      printSheet: () => window.print(),
+      changeWorkspace: event => this.setState({ ...this.loadSheet(event.target.value), status: '' }),
+      changeTitle: event => update('title', event),
+      edit: () => this.setState({ editing: true, status: '' }),
+      cancel: () => this.setState({ ...this.loadSheet(workspace), editing: false, status: '' }),
+      save: event => {
+        event.preventDefault();
+        const title = this.state.sheet.title.trim();
+        if (!title) { this.setState({ status: 'Enter a title for your cheat sheet.' }); return; }
+        const updated = { ...this.state.sheet, title };
+        if (!window.rebyuCheatSheets.save(workspace, updated)) {
+          this.setState({ status: 'Could not save this sheet on your device.' });
+          return;
+        }
+        this.setState({ sheet: updated, saved: true, editing: false, status: 'Cheat sheet saved on this device.' });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

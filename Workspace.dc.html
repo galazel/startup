@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Rebyu — Workspace</title>
 <script src="./study-activities.js"></script>
+<script src="./cheat-sheets.js"></script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -13,6 +14,10 @@
 <style>
 body{margin:0;background:#F5F7FB}
 a{color:#3B3FD8}a:hover{color:#272AA8}
+.workspace-tool{display:flex;flex-direction:column;align-items:center;gap:10px;width:104px;padding:4px 0;border:0;background:none;font:inherit;color:#10162F;text-decoration:none;cursor:pointer}
+.workspace-tool:hover{color:#3B3FD8}
+.workspace-tool:focus-visible{outline:3px solid #3B3FD8;outline-offset:3px;border-radius:12px}
+.workspace-tool-icon{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(16,22,47,.10)}
 </style>
 </helmet>
 <div style="position: relative; display: flex; flex-wrap: wrap; width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F">
@@ -27,12 +32,16 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </section>
 
 <section style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px">
-<sc-for list="{{ tools }}" as="t" hint-placeholder-count="6">
-<button type="button" onClick="{{ t.open }}" style="display: flex; flex-direction: column; align-items: center; gap: 10px; width: 104px; padding: 4px 0; border: 0; background: none; font: inherit; color: #10162F; cursor: pointer">
-<span style="width: 64px; height: 64px; border-radius: 50%; background: {{ t.bg }}; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 14px rgba(16,22,47,0.10)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="{{ t.fg }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ t.d }}"></path></svg></span>
+<sc-for list="{{ tools }}" as="t" hint-placeholder-count="7">
+<button type="button" onClick="{{ t.open }}" class="workspace-tool">
+<span class="workspace-tool-icon" style="background: {{ t.bg }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="{{ t.fg }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ t.d }}"></path></svg></span>
 <span style="font-size: 14px; font-weight: 700">{{ t.label }}</span>
 </button>
 </sc-for>
+<a href="CheatSheet.dc.html" class="workspace-tool">
+<span class="workspace-tool-icon" style="background:#DDF5EF"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#10162F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"></path></svg></span>
+<span style="font-size: 14px; font-weight: 700">Cheat sheet</span>
+</a>
 </section>
 
 <!-- My workspaces: folders that group files and everything made from them -->
@@ -200,6 +209,10 @@ const ALL_ITEMS = [
 ['Stoichiometry Match Rush', 'GAME', 'Match Rush', 'Best time 0:48', '#E4E5FF', 'Game.dc.html', 'Chemistry finals'],
 ['Earth Science course', 'COURSE', '6 lessons', '3 of 6 done', '#DDF5EF', 'CollegePrep.dc.html', 'Chemistry finals']
 ].map(([t, kind, thumb, meta, bg, href, ws]) => ({ t, kind, thumb, meta, bg, href, ws, wsColor: (wsByName[ws] || {}).color || '#10162F', wsSoft: (wsByName[ws] || {}).soft || '#F0F2F7' }));
+for (const w of WS) {
+  const sheet = window.rebyuCheatSheets.item(w.name);
+  if (sheet) ALL_ITEMS.push(sheet);
+}
 const cardStyle = (on, c) => 'display: flex; flex-direction: column; gap: 8px; align-items: flex-start; padding: 16px; border-radius: 18px; font: inherit; color: #10162F; cursor: pointer; text-align: left; background: #FFFFFF; ' + (on ? 'border: 2px solid ' + c + '; box-shadow: 0 6px 16px rgba(16,22,47,0.10);' : 'border: 1px solid #E3E7F0;');
 const wsCards = WS.map(w => ({ ...w, key: w.name }))
   .map(w => ({ ...w, forLabel: w.for, meta: ((n) => n + (n === 1 ? ' file · ' : ' files · '))(w.key === 'all' ? WS.reduce((a, x) => a + x.fileNames.length, 0) : w.fileNames.length) + (w.key === 'all' ? ALL_ITEMS.length : ALL_ITEMS.filter(r => r.ws === w.name).length) + ' made', hasWeak: !!w.weak, pressed: st0.ws === w.key ? 'true' : 'false', style: cardStyle(false, w.color), href: 'WorkspaceFolder.dc.html?ws=' + encodeURIComponent(w.name), pick: null }));
