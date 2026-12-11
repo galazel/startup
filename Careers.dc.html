@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Learn about careers at Rebyu and get in touch.">
+<title>Rebyu — Careers</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body { margin: 0; background: #F5F7FB; }
+.careers { background: #F5F7FB; color: #10162F; font-family: Inter, system-ui, sans-serif; }
+.careers h1, .careers h2 { margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 800; line-height: 1.05; letter-spacing: -.03em; }
+.careers p { margin: 0; color: #4A5270; line-height: 1.65; }
+.careers-hero { position: relative; isolation: isolate; overflow: hidden; padding: clamp(64px, 9vw, 120px) 24px; background: #ECEDFF; text-align: center; }
+.careers-hero::before, .careers-hero::after { position: absolute; z-index: -1; width: clamp(110px, 28vw, 420px); aspect-ratio: 1; border-radius: 50%; content: ""; }
+.careers-hero::before { top: -62%; right: -9%; background: #D9DBFF; }
+.careers-hero::after { bottom: -72%; left: -9%; background: #FFF4D1; }
+.careers-hero-inner { display: grid; justify-items: center; gap: 20px; max-width: 760px; margin: auto; }
+.careers h1 { font-size: clamp(46px, 7vw, 86px); }
+.careers h2 { font-size: clamp(28px, 4vw, 40px); }
+.careers-hero p { max-width: 560px; font-size: clamp(17px, 2vw, 20px); }
+.careers-details { box-sizing: border-box; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 1240px; margin: auto; padding: 56px 24px 72px; }
+.careers-card { display: grid; align-content: start; justify-items: start; gap: 16px; padding: clamp(24px, 4vw, 42px); border: 1px solid #E3E7F0; border-radius: 28px; background: #FFFFFF; }
+.careers-card-interest { background: #FFF4D1; border-color: #F0E0AA; }
+.careers-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; box-sizing: border-box; border-radius: 14px; padding: 12px 20px; font-weight: 700; text-decoration: none; color: #3B3FD8; }
+.careers-link-primary { background: #3B3FD8; color: #FFFFFF; }
+.careers-link-primary:hover { background: #272AA8; color: #FFFFFF; }
+.careers-link-secondary { border: 1.5px solid #C4CAD9; background: #FFFFFF; }
+.careers-link:focus-visible { outline: 3px solid #10162F; outline-offset: 4px; }
+@media (max-width: 700px) {
+  .careers-details { grid-template-columns: minmax(0, 1fr); padding: 32px 20px 48px; gap: 16px; }
+}
+</style>
+</helmet>
+<dc-import name="SiteHeader" active="careers" hint-size="100%,80px"></dc-import>
+<main class="careers">
+<section class="careers-hero" aria-labelledby="careers-title">
+<div class="careers-hero-inner">
+<h1 id="careers-title">Careers at Rebyu</h1>
+<p>Help make exam preparation easier to access for Filipino learners.</p>
+<a class="careers-link careers-link-secondary" href="About.dc.html#team">Meet the team</a>
+</div>
+</section>
+<div class="careers-details">
+<section class="careers-card" aria-labelledby="careers-openings">
+<h2 id="careers-openings">Open roles</h2>
+<p>There are no roles listed here yet.</p>
+</section>
+<section class="careers-card careers-card-interest" aria-labelledby="careers-interest">
+<h2 id="careers-interest">Interested in working with us?</h2>
+<p>Tell us about your experience and how you’d like to contribute to Rebyu.</p>
+<a class="careers-link careers-link-primary" href="Contact.dc.html?topic=careers">Get in touch <span aria-hidden="true">→</span></a>
+</section>
+</div>
+</main>
+<dc-import name="SiteFooter" hint-size="100%,320px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
