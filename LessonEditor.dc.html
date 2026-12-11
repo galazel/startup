@@ -96,16 +96,27 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-let name = 'Introduction to Requirements Engineering';
+const sampleLesson = 'Introduction to Requirements Engineering';
 const params = new URLSearchParams(location.search);
-name = params.get('l') || name;
+const name = params.get('l') || sampleLesson;
 this.course = params.get('c') || '';
 this.program = params.get('program') || '';
 this.storageKey = window.RebyuContent.lessonKey(name, this.program || this.course);
 const intro = 'In this lesson, you will explore the foundational concepts of requirements engineering — the discipline that bridges what stakeholders need and what software developers build. Poor requirements are among the leading causes of project failure.';
+const saved = window.RebyuContent.read(this.storageKey, null);
+const introduction = { title: 'Introduction', blocks: [{ type: 'description',
+text: 'This lesson introduces ' + name + '. You’ll review the key ideas and practice applying them in an example.' }] };
+if (name === 'Reading comprehension strategies') {
+  introduction.blocks = [
+    { type: 'description', text: 'Good readers look for the main idea, notice which details support it, and use clues in the passage to make inferences. In this lesson, you’ll practice all three on a short passage.' },
+    { type: 'subheading', text: 'What you’ll learn' },
+    { type: 'bullet', items: ['Identify the main idea of a passage.', 'Find details that support the main idea.', 'Use evidence from the text to make an inference.'] }
+  ];
+}
+const oldBlankIntroduction = name !== sampleLesson && saved?.length === 1 && saved[0].title === 'Introduction' &&
+  saved[0].blocks.length === 0 && !saved[0].introductionInitialized;
 this.state = { name, panel: 'elements', q: '', cur: 0, sel: null, zoom: 100, history: false, edits: 0,
-sections: window.RebyuContent.read(this.storageKey, null) || (params.has('l') && name !== 'Introduction to Requirements Engineering'
-? [{ title: 'Introduction', blocks: [] }] : [
+sections: saved && !oldBlankIntroduction ? saved : (name !== sampleLesson ? [introduction] : [
 { title: 'Introduction', blocks: [{ type: 'description', text: intro }] },
 { title: 'What is a requirement?', blocks: [{ type: 'heading', text: 'Functional and non-functional requirements' }, { type: 'table' }, { type: 'bullet', items: ['• Functional: what the system does', '• Non-functional: how well it does it', '• Constraints: limits the solution must respect'] }] },
 { title: 'Eliciting requirements', blocks: [{ type: 'image-left', text: 'Interviews, workshops and observation uncover what users actually need.' }, { type: 'accordion', text: 'Elicitation techniques', items: ['Interviews', 'Workshops', 'Prototyping'] }] },
@@ -115,6 +126,10 @@ sections: window.RebyuContent.read(this.storageKey, null) || (params.has('l') &&
 ]) };
 }
 saveSections(sections, patch = {}) {
+// Record an intentionally empty Introduction so it stays empty on reload.
+if (sections.length === 1 && sections[0].title === 'Introduction' && sections[0].blocks.length === 0) {
+  sections = [{ ...sections[0], introductionInitialized: true }];
+}
 const saved = window.RebyuContent.save(this.storageKey, sections);
 this.setState({ sections, edits: this.state.edits + 1, failedSave: !saved, ...patch });
 }
