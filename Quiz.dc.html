@@ -133,6 +133,7 @@ verdict = right ? 'Correct! +10 XP' : 'Not quite — saved to your Mistake bank'
 explain = q.why;
 }
 return {
+isContentPreview: false,
 quizTitle: resource?.title || (tutor === 'geometry' ? 'Inscribed angles quick quiz' : tutor === 'reading' ? 'Reading comprehension practice' : 'Algebra recall quiz'),
 backHref: resource?.source || (tutorQuestions ? 'Library.dc.html' : 'Workspace.dc.html'), total: Q.length,
 q, choices, num: i % Q.length + 1, pct: Math.round(((i % Q.length) + (checked ? 1 : 0)) / Q.length * 100), xp: this.state.xp,
