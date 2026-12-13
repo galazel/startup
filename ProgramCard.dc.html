@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Program card</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+.programs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px}
+.program-card{display:flex;flex-direction:column;min-width:0;border:1px solid #E3E7F0;border-radius:24px;background:#FFF;overflow:hidden}
+.program-card-cover{aspect-ratio:2/1;overflow:hidden}
+.program-card-cover img{display:block;width:100%;height:100%;object-fit:cover}
+.program-card-body{display:flex;flex:1;flex-direction:column;gap:12px;min-width:0;padding:18px 20px}
+.program-card-title{margin:0;font:800 21px/1.2 'Bricolage Grotesque',Inter,sans-serif;overflow-wrap:anywhere}
+.program-card-meta{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;color:#4A5270}
+.program-card-badge{padding:3px 9px;border-radius:999px;background:#ECEDFF;color:#3035AA;font-size:11px;font-weight:800}
+.program-card-badge--locked{background:#F0F2F7;color:#4A5270}
+.program-card-description{font-size:13px;color:#4A5270}
+.program-card-progress-label{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:12px;font-weight:700}
+.program-card-progress-track{height:8px;border-radius:999px;background:#EEF0F5;overflow:hidden}
+.program-card-progress-fill{height:100%;border-radius:inherit;background:#3B3FD8}
+.program-card-note{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:12px;background:#F5F7FB}
+.program-card-note span{font-size:12px;font-weight:700;color:#4A5270}
+.program-card-actions{display:flex;gap:8px;margin-top:auto}
+.program-card-button{box-sizing:border-box;display:inline-flex;flex:1;align-items:center;justify-content:center;padding:11px 16px;min-height:44px;border:1px solid #E3E7F0;border-radius:12px;background:#FFF;color:#10162F;font:inherit;font-weight:700;text-align:center;text-decoration:none;cursor:pointer}
+.program-card-button--primary{border-color:#3B3FD8;background:#3B3FD8;color:#FFF}
+.program-card-button--primary:hover{border-color:#272AA8;background:#272AA8;color:#FFF}
+.program-card-button:focus-visible{outline:2px solid #3B3FD8;outline-offset:2px}
+</style>
+</helmet>
+<article class="program-card">
+  <div class="program-card-cover" style="background: {{ coverBackground }}">
+    <sc-if value="{{ card.cover }}"><img src="{{ card.cover }}" alt="" decoding="async"></sc-if>
+  </div>
+  <div class="program-card-body">
+    <sc-if value="{{ subject }}"><h3 class="program-card-title">{{ card.title }}</h3></sc-if>
+    <sc-if value="{{ program }}"><h2 class="program-card-title">{{ card.title }}</h2></sc-if>
+    <div class="program-card-meta">
+      <span><sc-if value="{{ card.attribution }}"><b>{{ card.attribution }}</b> · </sc-if>{{ card.meta }}</span>
+      <sc-if value="{{ card.badge }}"><span class="{{ badgeClass }}">{{ card.badge }}</span></sc-if>
+    </div>
+    <sc-if value="{{ card.description }}"><span class="program-card-description">{{ card.description }}</span></sc-if>
+    <div>
+      <div class="program-card-progress-label"><span>{{ card.progressText }}</span><span>{{ card.pct }}%</span></div>
+      <div class="program-card-progress-track" role="progressbar" aria-label="{{ progressLabel }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ card.pct }}">
+        <div class="program-card-progress-fill" style="width: {{ card.pct }}%"></div>
+      </div>
+    </div>
+    <sc-if value="{{ card.noteTitle }}">
+      <div class="program-card-note"><span>{{ card.noteLabel }}</span><b>{{ card.noteTitle }}</b></div>
+    </sc-if>
+    <div class="program-card-actions">
+      <sc-if value="{{ card.details }}"><button class="program-card-button" type="button" onClick="{{ card.details }}">Details</button></sc-if>
+      <sc-if value="{{ card.action }}"><button class="program-card-button program-card-button--primary" type="button" onClick="{{ card.action }}">{{ card.cta }}</button></sc-if>
+      <sc-if value="{{ card.href }}"><a class="program-card-button program-card-button--primary" href="{{ card.href }}">{{ card.cta }}</a></sc-if>
+    </div>
+  </div>
+</article>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":380,"height":460}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const card = this.props.card || {};
+    return {
+      card,
+      subject: !!card.subject,
+      program: !card.subject,
+      coverBackground: card.coverBackground || '#ECEDFF',
+      badgeClass: card.locked ? 'program-card-badge program-card-badge--locked' : 'program-card-badge',
+      progressLabel: card.title + ' progress',
+    };
+  }
+}
+</script>
+</body>
+</html>
