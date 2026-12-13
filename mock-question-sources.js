@@ -21,6 +21,8 @@
       kind, subject, type: types[kind], stem,
       difficulty: [1, 2, 3].includes(question.difficulty) ? question.difficulty : 2,
     };
+    const lesson = clean(question.lesson, 100);
+    if (lesson) item.lesson = lesson;
     if (written.has(kind)) {
       const model = clean(question.model, 1800);
       return model ? { ...item, model } : null;
@@ -111,7 +113,7 @@
         type: 'array', items: {
           type: 'object', required: ['kind', 'subject', 'difficulty', 'stem'],
           properties: {
-            kind: { type: 'string' }, subject: { type: 'string' }, difficulty: { type: 'integer' }, stem: { type: 'string' },
+            kind: { type: 'string' }, subject: { type: 'string' }, lesson: { type: 'string' }, difficulty: { type: 'integer' }, stem: { type: 'string' },
             choices: { type: 'array', items: { type: 'string' } }, answer: { type: 'integer' },
             keys: { type: 'array', items: { type: 'integer' } }, accepted: { type: 'array', items: { type: 'string' } },
             blanks: { type: 'array', items: { type: 'array', items: { type: 'string' } } }, model: { type: 'string' },
@@ -121,7 +123,7 @@
     },
   };
 
-  async function generate({ selected, kinds, topic, count, quotas }, signal) {
+  async function generate({ selected, kinds, topic, count, quotas, lessonQuotas = {} }, signal) {
     const model = globalThis.LanguageModel;
     if (!model || await model.availability() !== 'available') {
       throw new Error('On-device AI is unavailable. Use the question bank or upload a reviewer.');
@@ -132,6 +134,7 @@
       const prompt = [
         'Write exactly ' + count + ' unique college entrance practice questions. Output JSON.',
         'Write exactly these numbers of items per subject: ' + JSON.stringify(quotas) + '.',
+        'Where exact lesson counts are given, use only those lessons and set the lesson field to the exact lesson name. Lesson counts: ' + JSON.stringify(lessonQuotas) + '.',
         'Allowed types: ' + kinds.map(kind => kind + ' (' + types[kind] + ')').join(', ') + '. Include each selected type.',
         'Vary the difficulty for adaptive practice. Use difficulty 1 for easy, 2 for medium and 3 for hard.',
         'For mc provide choices and one zero-based answer. For tf use answer 0 for true or 1 for false.',
@@ -144,9 +147,11 @@
       try { questions = JSON.parse(response).questions; }
       catch { throw new Error('AI returned an incomplete exam. Try fewer items or a narrower topic.'); }
       const result = prepared(Array.isArray(questions) ? questions : [], selected, kinds);
+      const wrongLessons = Object.entries(lessonQuotas).some(([subject, lessons]) => Object.entries(lessons).some(([lesson, amount]) =>
+        result.filter(question => question.subject === subject && question.lesson === lesson).length !== amount));
       if (result.length !== count || kinds.some(kind => !result.some(question => question.kind === kind))
-        || selected.some(subject => result.filter(question => question.subject === subject).length !== quotas[subject])) {
-        throw new Error('AI couldn’t complete this combination. Try fewer items or adjust the question types.');
+        || selected.some(subject => result.filter(question => question.subject === subject).length !== quotas[subject]) || wrongLessons) {
+        throw new Error('AI couldn’t match the selected counts and coverage. Try a smaller exam.');
       }
       return result;
     } finally {

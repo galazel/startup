@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <title>Create mock exam</title>
 <script src="./support.js"></script>
-<script src="./college-question-bank.js?v=3"></script>
-<script src="./mock-question-sources.js?v=2"></script>
+<script src="./college-subjects.js"></script>
+<script src="./college-question-bank.js?v=4"></script>
+<script src="./mock-question-sources.js?v=3"></script>
 </head>
 <body>
 <x-dc>
@@ -20,6 +21,15 @@
 .mock-create-header h2{margin:0;font:800 26px 'Bricolage Grotesque',sans-serif}
 .mock-create-close{flex:none;width:42px;height:42px;border:0;border-radius:12px;background:#F5F7FB;color:#10162F;cursor:pointer;font-size:22px}
 .mock-create-body{min-height:0;overflow-y:auto;overscroll-behavior:contain;display:grid;gap:20px;padding:22px 28px}
+.mock-create-route-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mock-create-route{display:grid;align-content:start;gap:0;min-width:0;padding:0;border:1px solid #DFE3F2;border-radius:16px;overflow:hidden;color:#10162F;background:#FFF;text-align:left;font:inherit;cursor:pointer}
+.mock-create-route:hover,.mock-create-route:focus-visible{border-color:#6467E6;outline:2px solid #6467E6;outline-offset:2px}
+.mock-create-route img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain}
+.mock-create-route:first-child img{background:#F0E7FF}
+.mock-create-route:last-child img{background:#FFF1D5}
+.mock-create-route-copy{display:grid;gap:5px;padding:14px 16px 16px}
+.mock-create-route-title{display:flex;align-items:center;justify-content:space-between;gap:8px;font:800 19px 'Bricolage Grotesque',sans-serif}
+.mock-create-route-title span{color:#3B3FD8;font-family:Inter,sans-serif}
 .mock-create-dialog fieldset{min-width:0;border:0;margin:0;padding:0}
 .mock-create-dialog legend,.mock-create-label{font-size:14px;font-weight:700}
 .mock-create-dialog legend{padding:0;margin-bottom:8px}
@@ -37,12 +47,17 @@
 .mock-create-types .mock-create-choice{justify-content:flex-start}
 .mock-create-availability{margin-left:auto;color:#4A5270;font-size:12px}
 .mock-create-stack,.mock-create-panel{display:grid;gap:8px}
-.mock-create-subject{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mock-create-subject,.mock-create-lesson-list{display:grid;gap:8px}
+.mock-create-subject-row,.mock-create-lesson-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.mock-create-lesson-row{padding:5px 0;border-top:1px solid #DFE3F2}
+.mock-create-lesson-list{border-top:1px solid #D3D8ED;padding-top:8px}
+.mock-create-lesson-count{color:#4A5270;font-size:12px}
 .mock-create-text-button{padding:2px 0;border:0;background:transparent;color:#3B3FD8;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .mock-create-options{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;font-size:14px}
 .mock-create-footer{flex-wrap:wrap;background:#F9FAFC;border-top:1px solid #E3E7F0}
 .mock-create-error{margin:3px 0 0;color:#9C3310;font-size:13px;line-height:1.45}
 @media(max-width:625px){.mock-create-controls{grid-template-columns:1fr}.mock-create-types{grid-template-columns:repeat(2,minmax(0,1fr))}.mock-create-header,.mock-create-body,.mock-create-footer{padding-inline:14px}.mock-create-footer{padding-block:12px}.mock-create-dialog .mock-create-primary,.mock-create-dialog .mock-create-secondary{padding:10px 12px}}
+@media(max-width:490px){.mock-create-route-grid{grid-template-columns:1fr;gap:12px}.mock-create-route{grid-template-columns:100px 1fr;align-items:stretch}.mock-create-route img{height:100%;aspect-ratio:auto}.mock-create-route-title{font-size:16px}.mock-create-route-copy{padding:12px}}
 @media(max-width:350px){.mock-create-types{grid-template-columns:1fr}}
 </style></helmet>
 <button type="button" class="mock-create-button" onClick="{{ openModal }}"><span aria-hidden="true">＋</span>Create mock exam</button>
@@ -50,17 +65,36 @@
 <div class="mock-create-overlay">
 <div role="dialog" aria-modal="true" aria-labelledby="mock-create-title" class="mock-create-dialog" onKeyDown="{{ onDialogKey }}">
 <header class="mock-create-header">
-<div><h2 id="mock-create-title">Create a mock exam</h2><p class="mock-create-note">Choose a question bank and set up an adaptive practice exam.</p></div>
+<div>
+<sc-if value="{{ setup }}"><button type="button" class="mock-create-text-button" onClick="{{ backToChoices }}">← Back to choices</button></sc-if>
+<h2 id="mock-create-title">{{ title }}</h2><p class="mock-create-note">{{ intro }}</p>
+</div>
 <button type="button" class="mock-create-close" onClick="{{ closeModal }}" aria-label="Close">×</button>
 </header>
 
+<sc-if value="{{ showChoices }}">
+<div class="mock-create-body mock-create-route-grid">
+<button type="button" class="mock-create-route" onClick="{{ chooseUpload }}" aria-label="Upload files">
+<img src="program-covers/mock-exam-upload.webp" alt="" width="576" height="384">
+<span class="mock-create-route-copy"><span class="mock-create-route-title">Upload files <span aria-hidden="true">→</span></span><span class="mock-create-note">Build questions from your own reviewers.</span></span>
+</button>
+<button type="button" class="mock-create-route" onClick="{{ chooseSubjects }}" aria-label="Choose subjects and lessons">
+<img src="program-covers/mock-exam-lessons.webp" alt="" width="576" height="384">
+<span class="mock-create-route-copy"><span class="mock-create-route-title">Choose subjects and lessons <span aria-hidden="true">→</span></span><span class="mock-create-note">Practice whole subjects or pick specific lessons.</span></span>
+</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ setup }}">
 <div class="mock-create-body">
 <label class="mock-create-label">Exam name<input type="text" class="mock-create-field" maxlength="100" value="{{ name }}" onInput="{{ onName }}"></label>
 
+<sc-if value="{{ showSubjects }}">
 <label class="mock-create-label">Question bank
 <select class="mock-create-field" value="{{ method }}" disabled="{{ busy }}" onChange="{{ onMethod }}">
-<option value="bank">Rebyu question bank</option><option value="files">Upload files</option><option value="ai">Generate with AI</option>
+<option value="bank">Rebyu question bank</option><option value="ai">Generate with AI</option>
 </select></label>
+</sc-if>
 <sc-if value="{{ fromFiles }}" hint-placeholder-val="{{ false }}">
 <div class="mock-create-panel">
 <label class="mock-create-label">Upload reviewer files<input type="file" class="mock-create-field" multiple accept=".txt,.md,.csv,.json" disabled="{{ busy }}" onChange="{{ upload }}"></label>
@@ -79,9 +113,31 @@
 <fieldset><legend>Subject coverage</legend>
 <div class="mock-create-stack"><sc-for list="{{ subRows }}" as="r" hint-placeholder-count="6">
 <div class="mock-create-subject">
+<div class="mock-create-subject-row">
 <label class="mock-create-row"><input type="checkbox" checked="{{ r.checked }}" onChange="{{ r.toggle }}">{{ r.name }}</label>
+<sc-if value="{{ r.checked }}">
+<button type="button" class="mock-create-text-button" aria-label="{{ r.lessonLabel }}" aria-expanded="{{ r.expanded }}" onClick="{{ r.toggleLessons }}">{{ r.lessonButton }}</button>
+<sc-if value="{{ r.wholeSubject }}">
 <label class="mock-create-row" style="font-size:13px">Items
-<input type="number" inputmode="numeric" min="1" max="{{ r.max }}" value="{{ r.count }}" aria-label="{{ r.itemsLabel }}" class="mock-create-field" style="width:80px" disabled="{{ r.disabled }}" onInput="{{ r.setCount }}"></label>
+<input type="number" inputmode="numeric" min="1" max="{{ r.max }}" value="{{ r.count }}" aria-label="{{ r.itemsLabel }}" class="mock-create-field" style="width:76px" disabled="{{ r.disabled }}" onInput="{{ r.setCount }}"></label>
+</sc-if>
+<sc-if value="{{ r.hasLessonPicks }}"><span class="mock-create-lesson-count">{{ r.count }} items</span></sc-if>
+</sc-if>
+</div>
+<sc-if value="{{ r.showLessons }}">
+<div class="mock-create-lesson-list">
+<p class="mock-create-note">Leave all lessons unchecked to practice the whole subject.</p>
+<sc-for list="{{ r.lessons }}" as="lesson">
+<div class="mock-create-lesson-row">
+<label class="mock-create-row"><input type="checkbox" checked="{{ lesson.checked }}" onChange="{{ lesson.toggle }}">{{ lesson.name }}</label>
+<sc-if value="{{ lesson.checked }}">
+<label class="mock-create-row" style="font-size:13px">Items
+<input type="number" inputmode="numeric" min="1" max="{{ lesson.max }}" value="{{ lesson.count }}" aria-label="{{ lesson.itemsLabel }}" class="mock-create-field" style="width:76px" onInput="{{ lesson.setCount }}"></label>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</sc-if>
 </div>
 </sc-for></div>
 <div class="mock-create-options" style="margin-top:8px"><button type="button" class="mock-create-text-button" onClick="{{ selectAll }}">Select all</button><button type="button" class="mock-create-text-button" onClick="{{ clearAll }}">Clear</button></div>
@@ -125,6 +181,7 @@
 <button type="button" class="mock-create-secondary" onClick="{{ saveDraft }}" disabled="{{ draftDisabled }}">Save as draft</button>
 <button type="button" class="mock-create-primary" onClick="{{ createMock }}" disabled="{{ createDisabled }}">{{ createLabel }}</button>
 </footer>
+</sc-if>
 </div>
 </div>
 </sc-if>
@@ -139,10 +196,13 @@ class Component extends DCLogic {
     const reviewers = workspace && globalThis.rebyuWorkspaceReviewers ? rebyuWorkspaceReviewers.list(workspace) : [];
     const workspaceQuestions = reviewers.flatMap(reviewer => mockQuestionSources.fromText(reviewer.text));
     this.state = {
-      modal: !!draft || params.get('create') === 'mock', draftId: draft?.id, name: draft?.name ?? (workspace ? workspace + ' mock exam' : 'My Mock Exam 4'),
+      modal: !!draft || params.get('create') === 'mock', setup: !!draft || !!workspaceQuestions.length,
+      draftId: draft?.id, name: draft?.name ?? (workspace ? workspace + ' mock exam' : 'My Mock Exam 4'),
       subs: draft?.subs ?? { 0: true, 1: true, 2: true, 3: true }, counts: draft?.quotas ? Object.fromEntries(collegeQuestionBank.subjects.map((name, i) => [i, draft.quotas[name]])) : draft?.counts ?? {},
       dur: String(draft?.minutes ?? 60), count: draft?.method === 'files' ? String(draft.count) : null,
       method: draft?.method ?? (workspaceQuestions.length ? 'files' : 'bank'),
+      subjectMethod: draft?.method === 'ai' ? 'ai' : 'bank',
+      lessonPicks: draft?.lessonQuotas ?? {}, expandedSubjects: {},
       kinds: draft?.kinds ?? (workspaceQuestions.length ? ['sa'] : collegeQuestionBank.initialKinds),
       topic: draft?.topic ?? '',
       files: draft?.files ?? (workspaceQuestions.length ? reviewers.map(reviewer => reviewer.name) : []),
@@ -191,12 +251,12 @@ class Component extends DCLogic {
 
   componentWillUnmount() { this.generator?.abort(); }
 
-  focusClose() {
-    requestAnimationFrame(() => document.querySelector('.mock-create-close')?.focus());
+  focusDialog() {
+    requestAnimationFrame(() => document.querySelector(this.state.setup ? '.mock-create-close' : '.mock-create-route')?.focus());
   }
 
   componentDidMount() {
-    if (this.state.modal) this.focusClose();
+    if (this.state.modal) this.focusDialog();
   }
 
   renderVals() {
@@ -207,9 +267,13 @@ class Component extends DCLogic {
     const fromFiles = st.method === 'files';
     const fromAI = st.method === 'ai';
     const chosenSubjects = subjects.filter((_, i) => st.subs[i]);
+    const chosenLessons = Object.fromEntries(chosenSubjects.filter(subject => Object.keys(st.lessonPicks[subject] || {}).length)
+      .map(subject => [subject, st.lessonPicks[subject]]));
+    const allBankQuestions = fromBank ? questionsFor(chosenSubjects, Object.keys(types)) : [];
     const uploaded = 'Uploaded reviewers';
     const fileSubjects = [...new Set(st.uploads.map(question => question.subject || uploaded))];
-    const pool = fromBank ? questionsFor(chosenSubjects, Object.keys(types)) : fromFiles
+    const pool = fromBank ? allBankQuestions.filter(({ subject, lesson }) =>
+      !chosenLessons[subject] || Object.hasOwn(chosenLessons[subject], lesson)) : fromFiles
       ? prepared(st.uploads.map(question => ({ ...question, subject: question.subject || uploaded })), fileSubjects, Object.keys(types))
       : [];
     const typeCounts = Object.fromEntries(Object.keys(types).map(kind => [kind, pool.filter(question => question.kind === kind).length]));
@@ -218,18 +282,52 @@ class Component extends DCLogic {
     const selected = fromFiles ? [...new Set(usable.map(question => question.subject))] : chosenSubjects;
     const countInput = st.count ?? (available ? String(Math.min(10, available)) : '');
     const quotas = {};
+    const lessonQuotas = {};
     let invalidQuota = false;
     const subRows = subjects.map((name, i) => {
       const checked = !!st.subs[i];
       const max = fromAI ? aiLimit : usable.filter(question => question.subject === name).length;
       const input = st.counts[i] ?? String(Math.min(fromAI ? 3 : 5, max));
-      const count = Number(input);
+      const picks = st.lessonPicks[name] || {};
+      const hasLessonPicks = Object.keys(picks).length > 0;
+      const showLessons = checked && !!st.expandedSubjects[name];
+      const subjectQuestions = allBankQuestions.filter(question => question.subject === name);
+      const setLessonPicks = next => this.update({ lessonPicks: { ...st.lessonPicks, [name]: next } });
+      const lessons = showLessons ? collegeSubjects.get(name).units.flatMap(([, lessonNames]) => lessonNames)
+        .filter(lesson => fromAI || subjectQuestions.some(question => question.lesson === lesson) || Object.hasOwn(picks, lesson))
+        .map(lesson => {
+          const lessonMax = fromAI ? aiLimit : subjectQuestions.filter(question => question.lesson === lesson && st.kinds.includes(question.kind)).length;
+          const on = Object.hasOwn(picks, lesson);
+          return {
+            name: lesson, checked: on, max: lessonMax, count: String(picks[lesson] ?? 1),
+            itemsLabel: name + ' · ' + lesson + ' items',
+            toggle: () => {
+              const next = { ...picks };
+              if (on) delete next[lesson];
+              else next[lesson] = '1';
+              setLessonPicks(next);
+            },
+            setCount: event => setLessonPicks({ ...picks, [lesson]: event.target.value }),
+          };
+        }) : [];
+      let count = Number(input);
       if (checked) {
+        if (hasLessonPicks) {
+          const entries = Object.entries(picks).map(([lesson, value]) => [lesson, Number(value)]);
+          lessonQuotas[name] = Object.fromEntries(entries);
+          count = entries.reduce((sum, [, value]) => sum + value, 0);
+          if (entries.some(([lesson, value]) => !Number.isInteger(value) || value < 1 ||
+            (!fromAI && value > usable.filter(question => question.subject === name && question.lesson === lesson).length))) invalidQuota = true;
+        }
         quotas[name] = count;
         if (!Number.isInteger(count) || count < 1 || count > max) invalidQuota = true;
       }
       return {
-        name, checked, max, count: max ? String(input) : '0', itemsLabel: name + ' items', disabled: !checked || !max,
+        name, checked, max, count: hasLessonPicks ? count : max ? String(input) : '0',
+        itemsLabel: name + ' items', disabled: !max, wholeSubject: !hasLessonPicks, hasLessonPicks, showLessons, lessons,
+        expanded: String(showLessons), lessonLabel: 'Choose ' + name + ' lessons',
+        lessonButton: hasLessonPicks ? Object.keys(picks).length + (Object.keys(picks).length === 1 ? ' lesson selected' : ' lessons selected') : 'Choose lessons',
+        toggleLessons: () => this.update({ expandedSubjects: { ...st.expandedSubjects, [name]: !showLessons } }),
         toggle: () => this.update({ subs: { ...st.subs, [i]: !checked } }),
         setCount: event => this.update({ counts: { ...st.counts, [i]: event.target.value } }),
       };
@@ -242,7 +340,7 @@ class Component extends DCLogic {
     else if (!st.kinds.length) setupError = 'Pick at least one question type.';
     else if (!available) setupError = 'No questions match this selection. Change the question types or subjects.';
     else if (!fromAI && st.kinds.some(kind => !typeCounts[kind])) setupError = 'Remove selected question types with zero available questions.';
-    else if (!fromFiles && invalidQuota) setupError = 'Enter a valid item count for each selected subject. Remove subjects with no available items.';
+    else if (!fromFiles && invalidQuota) setupError = 'Set item counts within the available questions for each selected subject or lesson.';
     else if (!Number.isInteger(count) || count < 1 || count > available) setupError = 'Choose between 1 and ' + available + ' total items.';
     else if (count < st.kinds.length) setupError = 'Choose at least one item per question type.';
     const scheduleError = st.when === 'later' && !(scheduleTime > Date.now()) ? 'Choose a future date and time.' : '';
@@ -250,6 +348,7 @@ class Component extends DCLogic {
       id: st.draftId, name: st.name.trim() || 'My mock exam', status, when: status === 'scheduled' ? scheduleTime : null,
       method: st.method, difficulty: 'Adaptive', minutes: Number(st.dur), topic: st.topic.trim(),
       selected, subs: st.subs, counts: st.counts, quotas: fromFiles ? null : quotas, kinds: st.kinds,
+      lessonQuotas: fromFiles ? null : lessonQuotas,
       count, opt: st.opt, files: fromFiles ? st.files : null,
       uploads: fromFiles && status === 'draft' ? st.uploads : null, questions: fromFiles ? usable : null,
     });
@@ -259,8 +358,18 @@ class Component extends DCLogic {
       requestAnimationFrame(() => document.querySelector('.mock-create-button')?.focus());
     };
     const durations = { 0: 'Untimed', 30: '30 min', 45: '45 min', 60: '1 hour', 90: '1 hr 30 min', 120: '2 hours' };
+    const goTo = (setup, method) => {
+      this.update({ setup, method });
+      this.focusDialog();
+    };
     return {
-      modal: st.modal, openModal: () => { this.update({ modal: true }); this.focusClose(); }, closeModal,
+      modal: st.modal, setup: st.setup, showChoices: !st.setup,
+      title: 'Create a mock exam',
+      intro: !st.setup ? 'Choose how you want to build your adaptive exam.' : fromFiles
+        ? 'Choose reviewer files and set up your exam.' : 'Choose the subjects, lessons and item counts for your exam.',
+      openModal: () => { this.update({ modal: true, setup: false }); this.focusDialog(); }, closeModal,
+      chooseUpload: () => goTo(true, 'files'), chooseSubjects: () => goTo(true, st.subjectMethod),
+      backToChoices: () => { if (!st.busy) goTo(false, st.method); },
       onDialogKey: event => {
         if (event.key === 'Escape') closeModal();
         if (event.key !== 'Tab') return;
@@ -273,7 +382,7 @@ class Component extends DCLogic {
           controls[0]?.focus();
         }
       },
-      method: st.method, onMethod: event => this.update({ method: event.target.value, count: null, counts: {} }),
+      method: st.method, onMethod: event => this.update({ method: event.target.value, subjectMethod: event.target.value }),
       fromFiles, fromAI, showSubjects: !fromFiles, subRows, available, countInput,
       name: st.name, onName: event => this.update({ name: event.target.value }),
       topic: st.topic, onTopic: event => this.update({ topic: event.target.value }),
