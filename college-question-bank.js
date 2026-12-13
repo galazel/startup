@@ -92,14 +92,15 @@
     return [...regular, ...extras].filter(question => selected.includes(question.subject) && kinds.includes(question.kind));
   }
 
-  function nextQuestion(pool, served, grade) {
+  function nextQuestion(pool, served, grade, quotas) {
     const seen = new Set(served.map(question => question.id));
-    const remaining = pool.filter(question => !seen.has(question.id));
+    const servedCounts = new Map();
+    served.forEach(question => servedCounts.set(question.subject, (servedCounts.get(question.subject) || 0) + 1));
+    const remaining = pool.filter(question => !seen.has(question.id)
+      && (!quotas || (servedCounts.get(question.subject) || 0) < quotas[question.subject]));
     const seenKinds = new Set(served.map(question => question.kind));
     const untried = remaining.filter(question => !seenKinds.has(question.kind));
     const candidates = untried.length ? untried : remaining;
-    const servedCounts = new Map();
-    served.forEach(question => servedCounts.set(question.subject, (servedCounts.get(question.subject) || 0) + 1));
     const nextSubject = candidates.reduce((least, question) =>
       (servedCounts.get(question.subject) || 0) < (servedCounts.get(least) || 0) ? question.subject : least,
       candidates[0]?.subject);
@@ -171,7 +172,13 @@
     const pool = mock?.questions ?? questionsFor(selected, mock?.kinds);
     if (!Number.isInteger(count) || count < 1 || count > pool.length || !durations.includes(minutes)) return null;
     const name = mock?.name || (params.get('name') || '').trim().slice(0, 100) || 'Mock exam';
-    const list = difficulty === 'Adaptive' ? null : fixedQuestions(pool, count, difficulty, mock?.quotas);
+    const quotas = mock?.quotas;
+    if (quotas) {
+      const sizes = Object.entries(quotas);
+      if (sizes.reduce((sum, [, size]) => sum + size, 0) !== count || sizes.some(([subject, size]) =>
+        !Number.isInteger(size) || size < 1 || size > pool.filter(question => question.subject === subject).length)) return null;
+    }
+    const list = difficulty === 'Adaptive' ? null : fixedQuestions(pool, count, difficulty, quotas);
     if (list && list.length !== count) return null;
     if (list && mock?.opt?.shuffle) {
       for (let i = list.length - 1; i > 0; i--) {
@@ -179,14 +186,14 @@
         [list[i], list[j]] = [list[j], list[i]];
       }
     }
-    return { name, selected, count, minutes, pool, list, difficulty };
+    return { name, selected, count, minutes, pool, list, difficulty, quotas };
   }
 
   function attemptHref({ id, name, selected, count, minutes, difficulty, method }) {
     if (difficulty !== 'Adaptive') return 'MockExam.dc.html?' + new URLSearchParams({ mock: id, ...(method && { bank: '1' }) });
     const params = new URLSearchParams({ adaptive: '1', name, items: count, minutes });
     if (id) params.set('mock', id);
-    if (method && method !== 'bank') params.set('bank', '1');
+    if (method) params.set('bank', '1');
     selected.forEach(subject => params.append('subject', subject));
     return 'MockExam.dc.html?' + params;
   }

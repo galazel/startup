@@ -66,14 +66,14 @@
     return terms.flatMap((term, index) => {
       const description = entries.get(term);
       const questions = [
-        { kind: 'sa', stem: 'Name the term described here.\n\n' + description, accepted: [term] },
-        { kind: 'fb', stem: 'Fill in the missing term.\n\n___ — ' + description, blanks: [[term]] },
+        { kind: 'sa', difficulty: 2, stem: 'Name the term described here.\n\n' + description, accepted: [term] },
+        { kind: 'fb', difficulty: 2, stem: 'Fill in the missing term.\n\n___ — ' + description, blanks: [[term]] },
       ];
       if (terms.length >= 3) {
         const choices = [term, terms[(index + 1) % terms.length], terms[(index + 2) % terms.length]];
         const answer = index % choices.length;
         [choices[0], choices[answer]] = [choices[answer], choices[0]];
-        questions.push({ kind: 'mc', stem: 'Which term matches this description?\n\n' + description, choices, answer });
+        questions.push({ kind: 'mc', difficulty: 1, stem: 'Which term matches this description?\n\n' + description, choices, answer });
       }
       return questions;
     });
@@ -121,7 +121,7 @@
     },
   };
 
-  async function generate({ selected, kinds, topic, count, difficulty }, signal) {
+  async function generate({ selected, kinds, topic, count, quotas }, signal) {
     const model = globalThis.LanguageModel;
     if (!model || await model.availability() !== 'available') {
       throw new Error('On-device AI is unavailable. Use the question bank or upload a reviewer.');
@@ -131,9 +131,9 @@
     try {
       const prompt = [
         'Write exactly ' + count + ' unique college entrance practice questions. Output JSON.',
-        'Allowed subjects: ' + selected.join(', ') + '.',
+        'Write exactly these numbers of items per subject: ' + JSON.stringify(quotas) + '.',
         'Allowed types: ' + kinds.map(kind => kind + ' (' + types[kind] + ')').join(', ') + '. Include each selected type.',
-        'Difficulty: ' + difficulty + '. Set difficulty to 1 for easy, 2 for medium or 3 for hard.',
+        'Vary the difficulty for adaptive practice. Use difficulty 1 for easy, 2 for medium and 3 for hard.',
         'For mc provide choices and one zero-based answer. For tf use answer 0 for true or 1 for false.',
         'For ma provide choices and the zero-based correct keys. For sa provide accepted answers.',
         'For fb use ___ in the stem and an array of accepted answers for each blank. For de, ps, pr and dg provide a sample response in model. Use self-contained questions.',
@@ -144,7 +144,8 @@
       try { questions = JSON.parse(response).questions; }
       catch { throw new Error('AI returned an incomplete exam. Try fewer items or a narrower topic.'); }
       const result = prepared(Array.isArray(questions) ? questions : [], selected, kinds);
-      if (result.length !== count || kinds.some(kind => !result.some(question => question.kind === kind))) {
+      if (result.length !== count || kinds.some(kind => !result.some(question => question.kind === kind))
+        || selected.some(subject => result.filter(question => question.subject === subject).length !== quotas[subject])) {
         throw new Error('AI couldn’t complete this combination. Try fewer items or adjust the question types.');
       }
       return result;

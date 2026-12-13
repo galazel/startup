@@ -6,7 +6,7 @@
 <title>Rebyu — Mock exam in progress</title>
 <script src="./gift-ledger.js?v=2"></script>
 <script src="./support.js?v=6"></script>
-<script src="./college-question-bank.js?v=2"></script>
+<script src="./college-question-bank.js?v=3"></script>
 </head>
 <body>
 <x-dc>
@@ -160,7 +160,7 @@ this.state = { idx: 10, secs: 47 * 60 + 12, answers: { 0: 1, 1: 1, 2: 2, 3: 1, 4
 if (this.resource) Object.assign(this.state, { idx: 0, secs: 6 * 60, answers: {}, flags: {} });
 if (this.attempt) Object.assign(this.state, {
   idx: 0, secs: this.attempt.minutes * 60, answers: {}, flags: {},
-  questions: this.attempt.list || [collegeQuestionBank.nextQuestion(this.attempt.pool, [], () => null)],
+  questions: this.attempt.list || [collegeQuestionBank.nextQuestion(this.attempt.pool, [], () => null, this.attempt.quotas)],
 });
 if (this.mock && !this.configured) Object.assign(this.state, { idx: 0, answers: {}, flags: {} });
 }
@@ -241,7 +241,7 @@ const goNext = (finish = false) => {
   }
   if (questions?.length === idx + 1) {
     const question = collegeQuestionBank.nextQuestion(this.attempt.pool, questions, index =>
-      answered(this.state, index) ? collegeQuestionBank.isCorrect(questions[index], this.state, index) : null);
+      answered(this.state, index) ? collegeQuestionBank.isCorrect(questions[index], this.state, index) : null, this.attempt.quotas);
     this.setState({ questions: [...questions, question], idx: idx + 1 });
     return;
   }
