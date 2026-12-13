@@ -130,7 +130,7 @@ to{transform:translateX(0)}
 <div class="learner-feature-stage">
 <figure class="learner-feature-screen">
 <figcaption><span aria-hidden="true">R</span>{{ feature.title }} demo</figcaption>
-<video controls playsinline preload="none" poster="{{ feature.poster }}" src="{{ feature.video }}" aria-label="{{ feature.videoLabel }}" aria-describedby="{{ feature.videoDescriptionId }}"></video>
+<video muted loop playsinline disablepictureinpicture preload="metadata" poster="{{ feature.poster }}" src="{{ feature.video }}" aria-label="{{ feature.videoLabel }}" aria-describedby="{{ feature.videoDescriptionId }}"></video>
 </figure>
 </div>
 <p id="{{ feature.videoDescriptionId }}" hidden>{{ feature.videoDescription }}</p>
@@ -250,12 +250,23 @@ componentDidMount() {
     document.getElementById('featured-features')?.scrollIntoView();
   }
   if (location.hash === '#study-games') document.getElementById('study-games')?.scrollIntoView();
+  this.playActive();
+}
+playActive() {
+  const current = featuredFeatures[this.state.featureIndex];
+  const video = document.getElementById('featured-panel-' + current.id)?.querySelector('video');
+  if (!video) return;
+  video.muted = true;
+  const started = video.play();
+  if (started && started.catch) started.catch(() => {});
 }
 selectFeature(index) {
   if (index === this.state.featureIndex) return;
   const current = featuredFeatures[this.state.featureIndex];
-  document.getElementById('featured-panel-' + current.id)?.querySelector('video')?.pause();
+  const old = document.getElementById('featured-panel-' + current.id)?.querySelector('video');
+  if (old) { old.pause(); old.currentTime = 0; }
   this.setState({ featureIndex: index });
+  setTimeout(() => this.playActive(), 80);
 }
 renderVals() {
 const count = featuredFeatures.length;
