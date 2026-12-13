@@ -1,0 +1,83 @@
+.edu-main{flex:999 1 560px;min-width:0;box-sizing:border-box;padding:clamp(16px,3vw,32px);padding-bottom:48px;display:flex;flex-direction:column;gap:22px}
+.edu-heading h1{margin:0;font:800 clamp(30px,4vw,40px)/1.1 "Bricolage Grotesque",Inter,sans-serif}
+.edu-heading p{margin:7px 0 0;color:#4A5270;line-height:1.55}
+.edu-filters{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px;background:#FFF;border:1px solid #E3E7F0;border-radius:18px}
+.edu-type-group{display:flex;flex-wrap:wrap;gap:4px;padding:3px;border-radius:12px;background:#F5F7FB}
+.edu-type-group button{border:0;border-radius:9px;min-height:38px;padding:8px 11px;background:transparent;color:#4A5270;font:700 14px Inter,sans-serif;cursor:pointer}
+.edu-type-group button[aria-pressed="true"]{background:#10162F;color:#FFF}
+.edu-field{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.edu-field select,.edu-search{min-height:44px;box-sizing:border-box;border:1px solid #DCE1ED;border-radius:11px;background:#FFF;color:#10162F;font:600 14px Inter,sans-serif}
+.edu-field select{padding:0 10px;max-width:100%}
+.edu-search{margin-left:auto;flex:1 1 240px;max-width:340px;min-width:0;display:flex;align-items:center;gap:9px;padding:0 11px}
+.edu-search input{min-width:0;width:100%;border:0;background:transparent;color:inherit;font:400 14px Inter,sans-serif}
+.edu-search:focus-within{outline:2px solid #3B3FD8;outline-offset:2px}
+.edu-search input:focus{outline:0}
+.edu-results-count{margin:0;color:#4A5270;font-size:14px;font-weight:600}
+.edu-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.edu-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid #E3E7F0;border-radius:22px;background:#FFF}
+.edu-card:focus-within,.edu-card:hover{border-color:#B9BEF5;box-shadow:0 8px 24px #10162F0C}
+.edu-cover{position:relative;aspect-ratio:2.65;min-height:115px;max-height:172px}
+.edu-cover img,.edu-profile-cover img,.edu-program img{display:block;width:100%;height:100%;object-fit:cover}
+.edu-cover img{position:absolute;inset:0;object-position:center 42%}
+.edu-initials{display:grid;place-items:center;flex:none;box-sizing:border-box;width:56px;height:56px;border:4px solid #FFF;border-radius:17px;background:#10162F;color:#FFF;font:800 20px "Bricolage Grotesque",Inter,sans-serif}
+.edu-cover .edu-initials{position:absolute;left:18px;bottom:-18px}
+.edu-card-body{display:flex;flex-direction:column;flex:1;gap:10px;padding:29px 18px 18px}
+.edu-card-title,.edu-profile-title{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+.edu-card-title h2{margin:0;font:800 21px/1.16 "Bricolage Grotesque",Inter,sans-serif;overflow-wrap:anywhere}
+.edu-verified,.edu-format,.edu-topic{display:inline-flex;align-items:center;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:700;line-height:1.35}
+.edu-verified,.edu-format{background:#ECEDFF;color:#3035AA}
+.edu-format--hybrid{background:#DDF5EF;color:#0F6254}
+.edu-topic{background:#F0F2F7;color:#29344F}
+.edu-chips{display:flex;flex-wrap:wrap;gap:6px}
+.edu-copy,.edu-meta{margin:0;color:#4A5270;font-size:14px;line-height:1.5}
+.edu-stats{display:flex;flex-wrap:wrap;gap:6px 15px;margin-top:auto;padding-top:6px;color:#4A5270;font-size:13px}
+.edu-stats b{color:#10162F}
+.edu-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;box-sizing:border-box;padding:9px 13px;border:1px solid transparent;border-radius:11px;background:#ECEDFF;color:#3035AA;font:700 14px Inter,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.edu-action:hover{background:#DFE1FF;color:#272AA8}
+.edu-action--primary{background:#3B3FD8;color:#FFF}
+.edu-action--primary:hover{background:#272AA8;color:#FFF}
+.edu-action--quiet{background:#FFF;border-color:#E3E7F0;color:#10162F}
+.edu-main :is(a,button,select):focus-visible{outline:2px solid #3B3FD8;outline-offset:2px}
+.edu-empty{display:grid;justify-items:start;gap:8px;padding:22px;border:1px solid #E3E7F0;border-radius:18px;background:#FFF}
+.edu-empty h2,.edu-empty p{margin:0}
+.edu-back{align-self:flex-start;font-size:14px;font-weight:700;text-decoration:none}
+.edu-profile-header{border:1px solid #E3E7F0;border-radius:24px;background:#FFF;overflow:hidden}
+.edu-profile-cover{height:clamp(125px,18vw,225px);overflow:hidden}
+.edu-profile-cover img{object-position:center 45%}
+.edu-profile-identity{position:relative;display:grid;gap:12px;padding:0 clamp(14px,3vw,24px) 20px}
+.edu-profile-identity .edu-initials{width:72px;height:72px;margin-top:-32px;font-size:27px}
+.edu-profile-identity .edu-heading p{max-width:68ch}
+.edu-profile-actions{display:flex;flex-wrap:wrap;gap:8px}
+.edu-profile-tabs{display:flex;flex-wrap:wrap;align-self:stretch;border-bottom:1px solid #E3E7F0;gap:4px}
+.edu-profile-tabs button{white-space:nowrap}
+.edu-profile-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(232px,290px);gap:20px;align-items:start}
+.edu-profile-content,.edu-profile-aside{display:grid;gap:16px;min-width:0}
+.edu-program-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.edu-program-heading h2{margin:0;font:800 24px "Bricolage Grotesque",Inter,sans-serif}
+.edu-profile-content select{min-height:40px}
+.edu-programs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.edu-program{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid #E3E7F0;border-radius:20px;background:#FFF}
+.edu-program-media{aspect-ratio:2.45;min-height:100px;max-height:154px;overflow:hidden}
+.edu-program-body{display:flex;flex-direction:column;flex:1;gap:10px;padding:16px}
+.edu-program-body h3{margin:0;font:800 20px/1.15 "Bricolage Grotesque",Inter,sans-serif}
+.edu-program-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid #E3E7F0}
+.edu-program-price{font:800 21px "Bricolage Grotesque",Inter,sans-serif}
+.edu-details{background:#FFF;border:1px solid #E3E7F0;border-radius:20px;padding:18px}
+.edu-details h2{margin:0 0 12px;font-size:18px}
+.edu-details dl{display:grid;gap:10px;margin:0;font-size:14px}
+.edu-details dl div{display:flex;justify-content:space-between;gap:10px}
+.edu-details dt{color:#4A5270}
+.edu-details dd{margin:0;text-align:right;font-weight:700;overflow-wrap:anywhere}
+@media(min-width:1000px){
+  .edu-profile-header{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,34%)}
+  .edu-profile-cover{grid-area:1/2;align-self:stretch;height:auto;position:relative}
+  .edu-profile-cover img{position:absolute;inset:0;object-position:center}
+  .edu-profile-identity{grid-area:1/1;grid-template-columns:auto minmax(0,1fr);padding:24px;align-content:center;align-items:start;column-gap:16px}
+  .edu-profile-identity .edu-initials{grid-row:1/span 4;margin-top:0}
+  .edu-profile-actions{grid-column:1/-1}
+}
+@media(max-width:1230px){.edu-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.edu-programs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:940px){.edu-profile-layout{grid-template-columns:minmax(0,1fr)}.edu-programs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.edu-main{flex-basis:100%}}
+@media(max-width:610px){.edu-list,.edu-programs{grid-template-columns:minmax(0,1fr)}.edu-search{max-width:none}.edu-profile-tabs button{padding-inline:10px!important}}

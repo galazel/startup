@@ -6,11 +6,14 @@
 <title>Rebyu — Educator profile</title>
 <script src="./support.js?v=4"></script>
 <script src="./program-catalog.js"></script>
+<script src="./educator-directory.js"></script>
+<script src="./video-bookmarks.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="./educators.css">
 <style>
 body{margin:0;background:#F5F7FB}
 a{color:#3B3FD8}a:hover{color:#272AA8}
@@ -19,55 +22,83 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div style="display: flex; flex-wrap: wrap; width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F; position: relative">
 <div class="app-sidebar-column" style="flex: 1 1 248px; max-width: 280px; min-width: 220px"><dc-import name="Sidebar" active="educators" hint-size="100%,1000px"></dc-import></div>
 <sc-if value="{{ showProgramCatalog }}">
-<main style="flex: 999 1 560px; min-width: 0; padding: 0 0 48px; box-sizing: border-box; display: flex; flex-direction: column">
-<div style="padding: 24px clamp(16px, 3vw, 32px) 20px">
+<main class="edu-main">
 <dc-import name="AppToolbar" hint-size="100%,46px"></dc-import>
+<a class="edu-back" href="Educators.dc.html">← All educators</a>
+
+<header class="edu-profile-header">
+  <div class="edu-profile-cover" style="background:{{ educator.color }}"><img src="{{ educator.cover }}" alt="" decoding="async"></div>
+  <div class="edu-profile-identity">
+    <span class="edu-initials" aria-hidden="true">{{ educator.initials }}</span>
+    <div class="edu-heading">
+      <div class="edu-profile-title"><h1>{{ educator.name }}</h1><sc-if value="{{ educator.verified }}"><span class="edu-verified">✓ Verified</span></sc-if></div>
+      <p>{{ educator.description }}</p>
+    </div>
+    <p class="edu-meta">{{ educator.location }} · {{ educator.learnerLabel }} learners</p>
+    <div class="edu-chips" role="group" aria-label="Teaching formats">
+      <sc-for list="{{ educator.formatBadges }}" as="f"><span class="{{ f.className }}">{{ f.label }}</span></sc-for>
+    </div>
+    <sc-if value="{{ isBituin }}">
+      <div class="edu-meta"><span style="color:#915B00" aria-hidden="true">★</span> <b>{{ avg }}/5</b> · {{ ratingCount }} ratings<sc-if value="{{ rated }}"> · You rated {{ myStars }}/5</sc-if></div>
+    </sc-if>
+    <div class="edu-profile-actions">
+      <sc-if value="{{ isBituin }}">
+        <button type="button" class="edu-action edu-action--primary" onClick="{{ openRate }}">{{ rateLabel }}</button>
+        <button type="button" class="edu-action edu-action--quiet" onClick="{{ goReviews }}">Reviews · {{ reviewCount }}</button>
+        <button type="button" class="edu-action edu-action--quiet" onClick="{{ toggleRec }}" aria-pressed="{{ recPressed }}">Recommend · {{ recCount }}</button>
+        <button type="button" class="edu-action edu-action--quiet" onClick="{{ toggleSave }}" aria-pressed="{{ savePressed }}">{{ saveLabel }} · {{ saveCount }}</button>
+      </sc-if>
+      <button type="button" class="edu-action edu-action--quiet" onClick="{{ copyLink }}">{{ copyLabel }}</button>
+      <a class="edu-action edu-action--quiet" href="{{ facebookHref }}" target="_blank" rel="noopener noreferrer">Share on Facebook ↗</a>
+    </div>
+  </div>
+</header>
+
+<div class="edu-profile-tabs" role="tablist" aria-label="Educator profile">
+  <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4"><button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
 </div>
-<div style="height: 220px; background: #8E91FF; position: relative">
-<a href="Educators.dc.html" style="position: absolute; left: 32px; top: 24px; padding: 10px 14px; border-radius: 12px; background: #FFFFFF; color: #10162F; text-decoration: none; font-weight: 600; font-size: 14px">‹ All educators</a>
-<svg width="100%" height="220" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0"><circle cx="1050" cy="40" r="120" fill="#FFC93C" opacity="0.6"></circle><circle cx="880" cy="200" r="90" fill="#FFFFFF" opacity="0.25"></circle></svg>
-</div>
-<div style="padding: 0 32px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end; margin-top: -56px; position: relative">
-<span style="width: 120px; height: 120px; border-radius: 32px; background: #10162F; color: #FFFFFF; border: 6px solid #F5F7FB; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 42px">BR</span>
-<div style="flex: 1 1 320px; padding-bottom: 8px">
-<div style="display: flex; align-items: center; gap: 8px"><h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px">Bituin Review Hub</h1><span style="font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #ECEDFF; color: #3B3FD8">Verified</span></div>
-<div style="font-size: 16px; color: #4A5270; margin-top: 2px">UPCAT, DOST-SEI and ACET review since 2019</div>
-<div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; font-size: 13px"><sc-for list="{{ examChips }}" as="c" hint-placeholder-count="3"><span style="padding: 3px 10px; border-radius: 999px; background: #ECEDFF; color: #3B3FD8; font-weight: 700">{{ c }}</span></sc-for><span style="color: #4A5270">· Review Center · Quezon City &amp; Online · 2.4k learners · 6 programs</span></div>
-<div style="display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 14px"><span style="color: #E0A100; font-size: 16px; letter-spacing: 1px">★★★★★</span><b>{{ avg }}</b><span style="color: #4A5270">· {{ ratingCount }} ratings</span><sc-if value="{{ rated }}" hint-placeholder-val="{{ false }}"><span style="color: #0F6B5A; font-weight: 700">· you rated {{ myStars }}★</span></sc-if></div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-end; padding-bottom: 8px">
-<div style="display: flex; gap: 10px"><button type="button" onClick="{{ goReviews }}" aria-label="Reviews" style="width: 58px; border-radius: 12px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; cursor: pointer; padding: 6px 0; display: flex; flex-direction: column; align-items: center"><span style="color: #3B3FD8">💬</span><b style="font-size: 14px">{{ reviewCount }}</b></button><button type="button" onClick="{{ toggleRec }}" aria-pressed="{{ recPressed }}" aria-label="Recommend" style="{{ recStyle }}"><span>▲</span><b style="font-size: 14px">{{ recCount }}</b></button><button type="button" onClick="{{ openRate }}" style="{{ rateStyle }}">{{ rateLabel }}</button>
-<div style="display: flex; gap: 6px; flex-wrap: wrap"><button type="button" onClick="{{ copyLink }}" style="{{ chipBtn }}">🔗 {{ copyLabel }}</button><button type="button" style="{{ chipBtn }}">↗ Share on Facebook</button><button type="button" onClick="{{ toggleSave }}" aria-pressed="{{ savePressed }}" style="{{ chipBtn }}">🔖 {{ saveLabel }} {{ saveCount }}</button></div>
-</div>
-</div>
-<div role="tablist" style="margin: 20px 32px 0; display: flex; gap: 4px; border-bottom: 1px solid #E3E7F0">
-<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
-</div>
-<div style="padding: 24px 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
-<div style="flex: 3 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div class="edu-profile-layout">
+<div class="edu-profile-content">
 <sc-if value="{{ showPrograms }}" hint-placeholder-val="{{ true }}">
-<sc-for list="{{ programs }}" as="p" hint-placeholder-count="4">
-<article style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 20px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center">
-<div style="width: 120px; height: 84px; border-radius: 16px; background: {{ p.bg }}; flex: 0 0 120px; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 18px">{{ p.tag }}</div>
-<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px"><h2 style="margin: 0; font-size: 18px">{{ p.name }}</h2><span style="font-size: 13px; color: #4A5270">{{ p.meta }}</span><span style="font-size: 13px; color: #4A5270">Provided by Bituin Review Hub · review program, not a credential</span></div>
-<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px">{{ p.price }}</span><a href="{{ p.detailsHref }}" style="padding:11px 18px;border-radius:12px;background:#3B3FD8;color:#FFF;font-size:14px;font-weight:700;text-decoration:none">View details</a></div>
-</article>
-</sc-for>
-<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px"><h2 style="margin: 0; font-size: 20px">More review centers</h2><a href="Educators.dc.html" style="font-size: 14px; font-weight: 700">View all →</a></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px"><sc-for list="{{ more }}" as="m" hint-placeholder-count="3"><a href="EducatorProfile.dc.html" style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 18px; padding: 16px; text-decoration: none; color: #10162F; display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; align-items: flex-start"><span style="width: 44px; height: 44px; border-radius: 12px; background: {{ m.bg }}; display: flex; align-items: center; justify-content: center; font-weight: 800">{{ m.ini }}</span><span style="font-size: 12px; color: #4A5270">💬 {{ m.reviews }} · ▲ {{ m.recs }}</span></div><b>{{ m.name }}</b><span style="font-size: 13px; color: #4A5270">{{ m.d }}</span><span style="font-size: 12px"><span style="color: #E0A100">★</span> {{ m.rating }} · {{ m.type }}</span></a></sc-for></div>
+  <div class="edu-program-heading">
+    <h2>Review programs</h2>
+    <sc-if value="{{ isBituin }}">
+      <label class="edu-field">Format
+        <select value="{{ programFormat }}" onChange="{{ selectProgramFormat }}">
+          <option value="">All formats</option><option>Online</option><option>Hybrid</option>
+        </select>
+      </label>
+    </sc-if>
+  </div>
+  <sc-if value="{{ noPrograms }}">
+    <div class="edu-empty"><p class="edu-copy">Program details for this educator are unavailable in the prototype.</p></div>
+  </sc-if>
+  <div class="edu-programs">
+    <sc-for list="{{ programs }}" as="p" hint-placeholder-count="4">
+      <article class="edu-program">
+        <div class="edu-program-media" style="background:{{ p.bg }}"><img src="{{ p.cover }}" alt="" decoding="async"></div>
+        <div class="edu-program-body">
+          <div class="edu-chips"><span class="edu-topic">{{ p.tag }}</span><span class="{{ p.formatClass }}">{{ p.format }}</span></div>
+          <h3>{{ p.name }}</h3>
+          <p class="edu-copy">{{ p.meta }}</p>
+          <div class="edu-program-footer"><strong class="edu-program-price">{{ p.price }}</strong><a href="{{ p.detailsHref }}" class="edu-action edu-action--primary" aria-label="{{ p.detailsLabel }}">View details</a></div>
+        </div>
+      </article>
+    </sc-for>
+  </div>
 </sc-if>
 <sc-if value="{{ showAbout }}" hint-placeholder-val="{{ false }}">
-<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 12px; line-height: 1.65">
-<h2 style="margin: 0; font-size: 20px">About Bituin Review Hub</h2>
-<p style="margin: 0; color: #4A5270"><b style="color: #10162F">Bituin Review Hub</b> is a [APPROVED CENTER DESCRIPTION — background, teaching approach, approved credentials]. Programs combine recorded lessons, live Q&amp;A and timed mock exams in the real exam format.</p>
-<p style="margin: 0; color: #4A5270">Teaching approach: diagnostic first, weakest topics next, then weekly mocks. [APPROVED DETAILS]</p>
-<p style="margin: 0; font-size: 14px">Instructors: Ma’am Bituin Santos, Sir Migs Reyes, Ma’am Ria Cruz</p>
-</div>
-<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap"><h2 style="margin: 0; font-size: 20px">Showcase</h2><span style="padding: 3px 10px; border-radius: 999px; background: #ECEDFF; color: #3B3FD8; font-size: 12px; font-weight: 800">{{ showCount }} photos</span></div>
+<section class="edu-details">
+  <h2>About {{ educator.name }}</h2>
+  <p class="edu-copy">{{ educator.description }}</p>
+  <sc-if value="{{ isBituin }}"><p class="edu-copy" style="margin-top:10px">The review starts with a diagnostic, followed by lessons on weaker topics and regular mock exams.</p></sc-if>
+</section>
+<sc-if value="{{ isBituin }}">
+<div style="background:#FFF;border:1px solid #E3E7F0;border-radius:22px;padding:clamp(14px,3vw,24px);display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-size:20px">Showcase</h2>
 <dc-import name="ShowcaseCarousel" size="large" hint-size="100%,560px"></dc-import>
-<span style="font-size: 12px; color: #5A6280">Photos are uploaded by the center and checked by Rebyu before they appear. Results shown are the center’s past learners, not a promise of yours.</span>
 </div>
+</sc-if>
 </sc-if>
 <sc-if value="{{ showReviews }}" hint-placeholder-val="{{ false }}">
 <div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
@@ -96,22 +127,28 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </sc-if>
 <sc-if value="{{ showVideos }}" hint-placeholder-val="{{ false }}">
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px"><sc-for list="{{ vids }}" as="v" hint-placeholder-count="4"><a href="VideoWatch.dc.html" style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 18px; overflow: hidden; text-decoration: none; color: #10162F"><div style="height: 120px; background: {{ v.bg }}"></div><div style="padding: 12px; font-weight: 600; font-size: 14px">{{ v.t }}</div></a></sc-for></div>
+<div class="edu-programs">
+  <sc-for list="{{ vids }}" as="v" hint-placeholder-count="2">
+    <a href="{{ v.href }}" class="edu-program" style="text-decoration:none;color:#10162F">
+      <div class="edu-program-media" style="background:{{ v.bg }};display:grid;place-items:center;padding:10px;text-align:center;font-weight:800">{{ v.thumb }}</div>
+      <div class="edu-program-body"><strong>{{ v.t }}</strong><span class="edu-meta">{{ v.cat }} · {{ v.len }}</span></div>
+    </a>
+  </sc-for>
+</div>
 </sc-if>
 </div>
-<aside style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
-<span style="font-weight: 800; font-size: 18px">Details</span>
-<sc-for list="{{ details }}" as="d" hint-placeholder-count="7"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px"><span style="color: #4A5270">{{ d.k }}</span><b style="text-align: right">{{ d.v }}</b></div></sc-for>
-<a href="Community.dc.html" style="margin-top: 4px; text-align: center; padding: 12px; border-radius: 12px; background: #F0F2F7; color: #10162F; font-weight: 700; text-decoration: none">✉ Message the center</a>
-</div>
-<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
-<span style="font-weight: 800; font-size: 18px">Instructors</span>
-<sc-for list="{{ team }}" as="t" hint-placeholder-count="3"><div style="display: flex; gap: 10px; align-items: center"><span style="width: 40px; height: 40px; border-radius: 50%; background: {{ t.bg }}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px">{{ t.ini }}</span><div><div style="font-weight: 700">{{ t.name }}</div><div style="font-size: 12px; color: #4A5270">{{ t.role }}</div></div></div></sc-for>
-</div>
-<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 10px"><span style="font-weight: 700">Upcoming live class</span><span style="font-size: 14px; color: #4A5270">UPCAT Math Q&amp;A · Thu, Dec 4 · 7:00 PM</span><a href="Calendar.dc.html" style="font-weight: 700; font-size: 14px">Add to calendar</a></div>
-<div style="background: #FFF4D1; border-radius: 22px; padding: 20px; font-size: 14px; line-height: 1.5">Identity verified by Rebyu. Check each program’s details before enrolling; Rebyu never guarantees a passing result.</div>
-<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 12px"><span style="font-weight: 800; font-size: 18px">Tags</span><div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ tags }}" as="t" hint-placeholder-count="8"><span style="padding: 6px 11px; border-radius: 999px; background: #F0F2F7; font-size: 13px; font-weight: 600">{{ t }}</span></sc-for></div></div>
+<aside class="edu-profile-aside">
+<section class="edu-details">
+  <h2>Details</h2>
+  <dl><sc-for list="{{ details }}" as="d" hint-placeholder-count="6"><div><dt>{{ d.k }}</dt><dd>{{ d.v }}</dd></div></sc-for></dl>
+  <sc-if value="{{ isBituin }}"><a class="edu-action edu-action--quiet" style="display:flex;margin-top:14px" href="Community.dc.html">Message the center</a></sc-if>
+</section>
+<sc-if value="{{ isBituin }}">
+<section class="edu-details" style="display:flex;flex-direction:column;gap:12px">
+  <h2 style="margin:0">Instructors</h2>
+  <sc-for list="{{ team }}" as="t" hint-placeholder-count="3"><div style="display:flex;gap:10px;align-items:center"><span style="width:40px;height:40px;border-radius:50%;background:{{ t.bg }};display:grid;place-items:center;font-weight:800;font-size:13px;flex:none">{{ t.ini }}</span><div><strong>{{ t.name }}</strong><div class="edu-meta">{{ t.role }}</div></div></div></sc-for>
+</section>
+</sc-if>
 </aside>
 </div>
 </main>
@@ -128,7 +165,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 
 <sc-if value="{{ rateOpen }}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0 0 auto 0; min-height: 100%; background: rgba(16,22,47,0.45); z-index: 10; display: flex; justify-content: center; align-items: flex-start; padding-top: 160px">
-<div role="dialog" aria-label="Rate Bituin Review Hub" style="width: 480px; background: #FFFFFF; border-radius: 24px; padding: 26px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 30px 80px rgba(16,22,47,0.3)">
+<div role="dialog" aria-label="Rate Bituin Review Hub" style="box-sizing:border-box;width:min(480px,calc(100% - 24px));background: #FFFFFF; border-radius: 24px; padding: clamp(14px,4vw,26px); display: flex; flex-direction: column; gap: 14px; box-shadow: 0 30px 80px rgba(16,22,47,0.3)">
 <div style="display: flex; justify-content: space-between; align-items: flex-start"><div><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">Rate Bituin Review Hub</h2><p style="margin: 4px 0 0; font-size: 14px; color: #4A5270">Only learners enrolled in one of its programs can rate. Your name shows with your review.</p></div><button type="button" onClick="{{ closeRate }}" aria-label="Close" style="width: 36px; height: 36px; border-radius: 10px; border: 1px solid #E3E7F0; background: #FFFFFF; cursor: pointer">✕</button></div>
 <div role="radiogroup" aria-label="Your rating" style="display: flex; gap: 6px; justify-content: center"><sc-for list="{{ stars }}" as="st" hint-placeholder-count="5"><button type="button" role="radio" aria-checked="{{ st.on }}" aria-label="{{ st.label }}" onClick="{{ st.pick }}" style="{{ st.style }}">★</button></sc-for></div>
 <span style="text-align: center; font-weight: 700; color: #4A5270">{{ starWord }}</span>
@@ -195,26 +232,39 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { tab: 'Programs', rateOpen: false, stars: 0, myStars: 0, review: '', rec: false, saved: false, copied: false, shot: 0, showCat: 'all', photo: null, draft: '', helpful: {}, posted: [] }; }
+constructor(props) { super(props); this.state = { tab: 'Programs', programFormat: '', rateOpen: false, stars: 0, myStars: 0, review: '', rec: false, saved: false, copyLabel: 'Copy link', draft: '', helpful: {}, posted: [] }; }
 renderVals() {
 const tab = this.state.tab, rs = this.state;
-const SHOW_CATS = [['all', 'All'], ['top', 'Topnotchers'], ['ach', 'Achievements'], ['class', 'Classes & events'], ['place', 'Facilities']];
-const CAT_META = { top: ['Topnotcher', '#B07800', '#FFF4D1'], ach: ['Achievement', '#0F6B5A', '#DDF5EF'], class: ['Class & event', '#3B3FD8', '#ECEDFF'], place: ['Facility', '#B4480C', '#FFEDDF'] };
-const SHOWCASE = [
-{ c: 'top', icon: '🏆', t: 'Bea Ramos · UPCAT 2026', d: 'Qualified for UP Diliman, BS Biology. UPCAT Full Review batch 2.' },
-{ c: 'top', icon: '🥇', t: 'Carlo Mendoza · DOST-SEI 2026', d: 'DOST-SEI merit scholar. DOST-SEI Science Intensive.' },
-{ c: 'top', icon: '🎓', t: 'Batch 2 qualifiers', d: '37 of 52 learners passed their target college exam.' },
-{ c: 'ach', icon: '📜', t: 'Rebyu verified center', d: 'Identity and business documents checked, 2026.' },
-{ c: 'ach', icon: '⭐', t: 'Top-rated in Quezon City', d: 'Highest learner rating among QC review centers, Nov 2026.' },
-{ c: 'class', icon: '📝', t: 'Saturday mock exam day', d: 'Full UPCAT simulation in real exam conditions.' },
-{ c: 'class', icon: '🎉', t: 'Batch 3 orientation', d: 'Welcome day with parents and instructors, Jan 2026.' },
-{ c: 'place', icon: '🏫', t: 'Quezon City study hall', d: 'Air-conditioned room for 40, open 8 AM – 8 PM.' }
-];
-const tabs = ['Programs', 'About', 'Reviews', 'Videos'].map(label => ({ label, sel: label === tab ? 'true' : 'false', pick: () => this.setState({ tab: label }),
+const params = new URLSearchParams(location.search);
+const educator = educatorDirectory.get(params.get('educator'));
+const isBituin = educator.id === 'bituin';
+const vids = videoBookmarks.videos.filter(video => video.by === educator.name);
+const tabLabels = ['Programs', 'About'];
+if (isBituin) tabLabels.push('Reviews');
+if (vids.length) tabLabels.push('Videos');
+const tabs = tabLabels.map(label => ({ label, sel: String(label === tab), pick: () => this.setState({ tab: label }),
 style: 'padding: 14px 18px; border: 0; background: transparent; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; ' + (label === tab ? 'color: #3B3FD8; box-shadow: inset 0 -3px 0 #3B3FD8;' : 'color: #4A5270;') }));
+const programFormat = rs.programFormat;
+const programs = isBituin ? programCatalog.list
+  .filter(program => !programFormat || program.format === programFormat)
+  .map(program => ({
+    ...program,
+    formatClass: program.format === 'Hybrid' ? 'edu-format edu-format--hybrid' : 'edu-format',
+    detailsHref: 'EducatorProfile.dc.html?program=' + encodeURIComponent(program.id),
+    detailsLabel: 'View details for ' + program.name,
+  })) : [];
+const details = [
+  ['Type', educator.kind],
+  ['Exams and subjects', educator.tags.join(', ')],
+  ['Formats', educator.formats.join(' · ')],
+  ['Location', educator.place],
+  ['Learners', educator.learnerLabel],
+];
+if (isBituin) details.push(['Price range', '₱950 – ₱4,500'], ['Branches', 'Quezon City, Cebu'], ['Founded', '2019']);
+const profileUrl = new URL(educator.href, location.href).href;
 const co = this.state.co || null;
-const programId = new URLSearchParams(location.search).get('program');
-const preview = programCatalog.list.find(p => p.id === programId);
+const programId = params.get('program');
+const preview = isBituin && programCatalog.list.find(p => p.id === programId);
 const previewEnrolled = !!preview && programCatalog.enrolled().some(p => p.id === preview.id);
 const coStep = this.state.coStep || 'form';
 const coMethod = this.state.coMethod || 'gcash';
@@ -257,26 +307,23 @@ const coVals = {
 };
 const openCo = (o) => this.setState({ co: o, coStep: 'form', coAgree: false, coPromo: false, coPromoText: '', coRenew: undefined });
 return { ...coVals,
+educator, isBituin, programs, programFormat, vids, noPrograms: programs.length === 0,
+selectProgramFormat: event => this.setState({ programFormat: event.target.value }),
+details: details.filter(([, value]) => value).map(([k, v]) => ({ k, v })),
 tabs, showPrograms: tab === 'Programs', showAbout: tab === 'About', showVideos: tab === 'Videos',
-showCats: SHOW_CATS.map(([id, label]) => { const on = rs.showCat === id; return { label, count: id === 'all' ? SHOWCASE.length : SHOWCASE.filter(x => x.c === id).length, on: on ? 'true' : 'false', pick: () => this.setState({ showCat: id }),
-style: 'padding: 7px 12px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; ' + (on ? 'background: #3B3FD8; color: #FFFFFF; border: 1px solid #3B3FD8;' : 'background: #FFFFFF; color: #10162F; border: 1px solid #E3E7F0;') }; }),
-showItems: SHOWCASE.filter(x => rs.showCat === 'all' || x.c === rs.showCat).map(x => ({ ...x, cat: CAT_META[x.c][0], ink: CAT_META[x.c][1], bg: CAT_META[x.c][2], aria: 'Open photo: ' + x.t, open: () => this.setState({ photo: SHOWCASE.indexOf(x) }) })),
-showCount: SHOWCASE.length,
-photoOpen: rs.photo !== null, photo: rs.photo !== null ? { ...SHOWCASE[rs.photo], cat: CAT_META[SHOWCASE[rs.photo].c][0], ink: CAT_META[SHOWCASE[rs.photo].c][1], bg: CAT_META[SHOWCASE[rs.photo].c][2] } : { t: '', d: '', icon: '', cat: '', ink: '', bg: '' },
-photoPos: rs.photo !== null ? (rs.photo + 1) + ' of ' + SHOWCASE.length : '',
-photoPrev: () => this.setState({ photo: (this.state.photo + SHOWCASE.length - 1) % SHOWCASE.length }),
-photoNext: () => this.setState({ photo: (this.state.photo + 1) % SHOWCASE.length }),
-closePhoto: () => this.setState({ photo: null }),
 showReviews: tab === 'Reviews', goReviews: () => this.setState({ tab: 'Reviews' }),
-examChips: ['UPCAT', 'DOST-SEI', 'ACET'],
 reviewCount: 312 + rs.posted.length,
 recCount: (rs.rec ? '1,249' : '1,248'), recPressed: rs.rec ? 'true' : 'false', toggleRec: () => this.setState({ rec: !this.state.rec }),
-recStyle: 'width: 58px; border-radius: 12px; font: inherit; cursor: pointer; padding: 6px 0; display: flex; flex-direction: column; align-items: center; ' + (rs.rec ? 'background: #ECEDFF; border: 1.5px solid #3B3FD8; color: #3B3FD8;' : 'background: #FFFFFF; border: 1px solid #E3E7F0; color: #10162F;'),
-chipBtn: 'padding: 7px 11px; border-radius: 10px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; color: #10162F;',
-copyLink: () => this.setState({ copied: true }), copyLabel: rs.copied ? 'Link copied ✓' : 'Copy link',
+facebookHref: 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(profileUrl),
+copyLink: async () => {
+  try {
+    await navigator.clipboard.writeText(profileUrl);
+    this.setState({ copyLabel: 'Link copied' });
+  } catch {
+    this.setState({ copyLabel: 'Copy link failed' });
+  }
+}, copyLabel: rs.copyLabel,
 toggleSave: () => this.setState({ saved: !this.state.saved }), savePressed: rs.saved ? 'true' : 'false', saveLabel: rs.saved ? 'Saved' : 'Save', saveCount: rs.saved ? 87 : 86,
-shots: [['Lesson player', 'Recorded lesson with notes', '#ECEDFF'], ['Mock exam', 'Timed UPCAT-format paper', '#FFF4D1'], ['Live Q&A', 'Thursday evening class', '#DDF5EF'], ['Results', 'Section breakdown after a mock', '#FFEDDF']].slice(rs.shot, rs.shot + 2).map(([t, d, bg]) => ({ t, d, bg })),
-shotCount: 4, shotPrev: () => this.setState({ shot: Math.max(0, this.state.shot - 1) }), shotNext: () => this.setState({ shot: Math.min(2, this.state.shot + 1) }),
 dist: [[5, 241], [4, 52], [3, 12], [2, 4], [1, 3]].map(([n, c]) => ({ n, c, w: Math.round(c / 241 * 100) })),
 draft: rs.draft, onDraft: (e) => this.setState({ draft: e.target.value }),
 post: () => { const t = this.state.draft.trim(); if (t) this.setState({ posted: [t, ...this.state.posted], draft: '' }); },
@@ -287,15 +334,11 @@ reviews: rs.posted.map(t => ['You', 'JD', '#FFC93C', 'UPCAT Full Review 2027 · 
 ]).map(([name, ini, bg, role, date, n, text, ups, reply, replyDate], i) => { const on = !!rs.helpful[i]; return { name, ini, bg, role, date, stars: '★'.repeat(n) + '☆'.repeat(5 - n), text, ups: ups + (on ? 1 : 0), reply, replyDate,
 up: () => this.setState({ helpful: { ...this.state.helpful, [i]: !this.state.helpful[i] } }),
 upStyle: 'padding: 4px 10px; border-radius: 8px; font: inherit; font-size: 12px; cursor: pointer; ' + (on ? 'background: #ECEDFF; border: 1px solid #3B3FD8; color: #3B3FD8;' : 'background: #FFFFFF; border: 1px solid #E3E7F0;') }; }),
-more: [['Topnotch Prep PH', 'TP', '#FFF4D1', 'UPCAT and NMAT review', 4.8, 'Review center', 204, '980'], ['Sir Migs Math', 'SM', '#DDF5EF', 'Math for entrance exams', 4.9, 'Independent creator', 96, '612'], ['Ma’am Ria Reads', 'RR', '#FFEDDF', 'Reading comprehension', 4.7, 'Independent creator', 58, '340']].map(([name, ini, bg, d, rating, type, reviews, recs]) => ({ name, ini, bg, d, rating, type, reviews, recs })),
-details: [['Type', 'Review center'], ['Exams', 'UPCAT, DOST-SEI, ACET'], ['Price range', '₱950 – ₱4,500'], ['Formats', 'Online · In-person · Live'], ['Branches', 'Quezon City, Cebu'], ['Founded', '2019'], ['Learners', '2.4k'], ['Recommends', rs.rec ? '1,249' : '1,248']].map(([k, v]) => ({ k, v })),
 team: [['Ma’am Bituin Santos', 'Founder · Math & Science', 'BS', '#ECEDFF'], ['Sir Migs Reyes', 'Instructor · Mathematics', 'MR', '#DDF5EF'], ['Ma’am Ria Cruz', 'Instructor · Reading & Filipino', 'RC', '#FFEDDF']].map(([name, role, ini, bg]) => ({ name, role, ini, bg })),
-tags: ['UPCAT', 'DOST-SEI', 'ACET', 'Mock exams', 'Live classes', 'Math', 'Science', 'Scholarship', 'Quezon City'],
 
 rated: rs.myStars > 0, myStars: rs.myStars,
 avg: rs.myStars ? ((4.7 * 312 + rs.myStars) / 313).toFixed(1) : '4.7', ratingCount: rs.myStars ? 313 : 312,
 rateLabel: rs.myStars ? '★ Rated ' + rs.myStars + '/5' : '★ Rate',
-rateStyle: 'padding: 12px 20px; border-radius: 12px; font: inherit; font-weight: 700; cursor: pointer; ' + (rs.myStars ? 'background: #FFF4D1; color: #6B4A00; border: 1.5px solid #E0A100;' : 'background: #3B3FD8; color: #FFFFFF; border: 1.5px solid #3B3FD8;'),
 openRate: () => this.setState({ rateOpen: true, stars: this.state.myStars }), closeRate: () => this.setState({ rateOpen: false }), rateOpen: rs.rateOpen,
 stars: [1, 2, 3, 4, 5].map(n => ({ label: n + (n === 1 ? ' star' : ' stars'), on: rs.stars === n ? 'true' : 'false', pick: () => this.setState({ stars: n }),
 style: 'width: 52px; height: 52px; border: 0; background: transparent; font-size: 40px; line-height: 1; cursor: pointer; color: ' + (n <= rs.stars ? '#E0A100' : '#D5D9E4') + ';' })),
@@ -304,10 +347,9 @@ review: rs.review, onReview: (e) => this.setState({ review: e.target.value }),
 noStars: rs.stars === 0, submitLabel: rs.myStars ? 'Update rating' : 'Submit rating',
 submitStyle: 'padding: 14px; border-radius: 14px; border: 0; font: inherit; font-weight: 800; ' + (rs.stars ? 'background: #3B3FD8; color: #FFFFFF; cursor: pointer;' : 'background: #E3E7F0; color: #5A6280;'),
 submitRate: () => { if (this.state.stars) this.setState({ myStars: this.state.stars, rateOpen: false }); },
-programs: programCatalog.list.map(p => ({ ...p, detailsHref: 'EducatorProfile.dc.html?program=' + encodeURIComponent(p.id) })),
 showProgramCatalog: !preview,
 programPreviewOpen: !!preview,
-previewHeader: preview && { title: preview.name, kicker: preview.tag + ' · Bituin Review Hub', description: preview.description, color: preview.bg, stats: preview.meta.split(' · ') },
+previewHeader: preview && { title: preview.name, kicker: preview.tag + ' · Bituin Review Hub', description: preview.description, color: preview.bg, stats: [preview.format, ...preview.meta.split(' · ')] },
 previewConfig: preview && {
   units: preview.units.map(unit => ({ title: unit.name, meta: unit.count + ' lessons', lessons: unit.topics.map(title => ({ title })) })),
   summary: preview.units.length + ' units · ' + preview.units.reduce((total, unit) => total + unit.count, 0) + ' lessons',
@@ -326,13 +368,13 @@ previewConfig: preview && {
   ],
   facts: [
     { label: 'Course content', value: preview.units.reduce((total, unit) => total + unit.count, 0) + ' lessons' },
+    { label: 'Format', value: preview.format },
     { label: 'Schedule', value: preview.meta.split(' · ').filter(part => !/lessons|mock exams|live Q/.test(part)).join(' · ') },
     { label: 'Instructor', value: preview.instructor },
     { label: 'Includes', value: preview.meta.split(' · ').filter(part => /mock exams|live Q/.test(part)).join(' · ') || 'Lessons and practice' }
   ],
   footer: 'Review program offered by Bituin Review Hub.'
-},
-vids: [{ t: 'Main idea in 5 minutes', bg: '#ECEDFF' }, { t: 'Circles & arcs walkthrough', bg: '#FFF4D1' }, { t: 'Stoichiometry basics', bg: '#DDF5EF' }, { t: 'UPCAT test-day tips', bg: '#FFEDDF' }]
+}
 };
 }
 }

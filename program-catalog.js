@@ -18,6 +18,7 @@
       ['Choose the main idea that accounts for the passage as a whole.','A passage about bike lanes and safer crossings may make a broader point about safer streets.','What should a main idea capture?','The point connecting the supporting details','Only the first detail']]
   ].map(([id, name, tag, bg, price, meta, instructor, cover, description, outline, sample]) => ({
     id, name, tag, bg, price, meta, instructor, cover: 'program-covers/' + cover + '.webp', description, sample,
+    format: id === 'upcat-full' ? 'Hybrid' : 'Online',
     units: outline.map(([name, count, ...topics]) => ({ name, count, topics }))
   }));
 
