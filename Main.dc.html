@@ -42,35 +42,6 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 .home-how :is(button,a,[role="tabpanel"]):focus-visible{outline:3px solid #3B3FD8;outline-offset:3px}
 @media(max-width:720px){.home-how-steps{grid-template-columns:minmax(0,1fr);gap:12px}.home-how-card{padding:20px}.home-how-tabs{width:100%;box-sizing:border-box}.home-how-tabs button{flex:1;min-width:0;padding:10px 5px}}
 @media(max-width:420px){.home-how{padding-inline:18px}}
-.home-showcase{background:#fff;border-block:1px solid #E3E7F0}
-.home-showcase-inner{display:grid;gap:28px;padding-block:clamp(56px,6vw,96px)}
-.home-showcase-intro,.home-showcase-note{box-sizing:border-box;width:100%;max-width:1288px;margin-inline:auto;padding-inline:24px}
-.home-showcase-intro{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
-.home-showcase-intro h2{margin:0;font-family:'Bricolage Grotesque',Inter,sans-serif;font-size:clamp(32px,4.2vw,48px);line-height:1.08;letter-spacing:-.01em}
-.showcase-panel{--showcase-padding:clamp(20px,3vw,56px);min-width:0;overflow:hidden}
-.showcase-scholars{position:relative;display:grid;gap:18px;background:#3B3FD8;color:#fff;padding-block:clamp(28px,3vw,36px) 26px}
-.showcase-team-header,.showcase-filters{position:relative;display:flex;flex-wrap:wrap;padding-inline:var(--showcase-padding)}
-.showcase-team-header{gap:18px;align-items:flex-end}
-.showcase-team-header h3{margin:0;font-family:'Bricolage Grotesque',Inter,sans-serif;font-size:clamp(24px,3.3vw,34px);font-weight:800;line-height:1.1}
-.showcase-filters{gap:8px}
-.showcase-rail{position:relative;display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--showcase-padding);scroll-behavior:smooth;padding:20px var(--showcase-padding) 30px}
-.showcase-card{flex:0 0 clamp(200px,68vw,232px);scroll-snap-align:start;box-sizing:border-box;border-radius:22px;padding:8px;background:#fff;color:#10162F;box-shadow:0 14px 30px rgba(8,10,40,.25)}
-.showcase-partners{display:grid;gap:22px;padding:clamp(28px,3vw,40px) var(--showcase-padding);background:#FFF4D1}
-.showcase-partner-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
-.showcase-partner-card{min-width:0;display:flex;flex-direction:column;gap:14px;border-radius:26px;padding:26px;background:#fff;box-shadow:0 10px 24px rgba(16,22,47,.08)}
-.showcase-partner-card p{max-width:54ch}
-.showcase-partner-card a{margin-top:auto}
-.showcase-scholars :is(button,.showcase-rail):focus-visible{outline:2px solid #fff;outline-offset:-3px}
-@supports (animation-timeline:view()) and (animation-range:entry 0px entry 320px){
-  @media (min-width:840px) and (prefers-reduced-motion:no-preference){
-    .showcase-panel{animation:showcase-expand linear both;animation-timeline:view(block);animation-range:entry 0px entry 320px}
-  }
-}
-@keyframes showcase-expand{
-  from{margin-inline:max(22px,calc((100% - 1240px)/2));border-radius:36px}
-  to{margin-inline:0;border-radius:0}
-}
-@media(prefers-reduced-motion:reduce){.showcase-rail{scroll-behavior:auto}}
 </style>
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #10162F; background: #F5F7FB; width: 100%">
@@ -142,36 +113,37 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </section>
 
 
-<section id="exams" class="home-showcase" aria-labelledby="showcase-title">
-<div class="home-showcase-inner">
-<div class="home-showcase-intro">
+<section id="exams" style="background: #FFFFFF; border-top: 1px solid #E3E7F0; border-bottom: 1px solid #E3E7F0">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
-<h2 id="showcase-title">Made by Scholars and Passers.</h2>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 48px; letter-spacing: -0.01em">Made by Scholars and Passers.</h2>
 <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A5270">Meet the people behind Rebyu’s college, scholarship and qualifying content — scholars and exam passers who have been where you are.</p>
 </div>
-<a href="About.dc.html#team" style="padding: 14px 22px; border-radius: 14px; border: 1.5px solid #10162F; color: #10162F; font-weight: 700; text-decoration: none">Meet the team</a>
+<a href="About.dc.html" style="padding: 14px 22px; border-radius: 14px; border: 1.5px solid #10162F; color: #10162F; font-weight: 700; text-decoration: none">Meet the team</a>
 </div>
 
-<div class="showcase-panel showcase-scholars">
+<div data-row="1" style="position: relative; overflow: hidden; background: #3B3FD8; color: #FFFFFF; border-radius: 36px; padding: 36px 0 28px 36px; display: flex; flex-direction: column; gap: 18px">
 <svg width="100%" height="100%" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; inset: 0"><circle cx="1130" cy="40" r="170" fill="#8E91FF" opacity="0.55"></circle><circle cx="40" cy="620" r="150" fill="#FFC93C" opacity="0.18"></circle><path d="M760 70c60-30 120-30 180 0" fill="none" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 14"></path></svg>
-<div class="showcase-team-header">
-<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="position: relative; display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-end; padding-right: 36px">
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 8px">
 <span style="align-self: flex-start; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; padding: 6px 12px; border-radius: 999px; background: #FFC93C; color: #10162F">REBYU CONTENT TEAM</span>
-<h3>College, Scholarship &amp; Qualifying Exams</h3>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 34px; font-weight: 800; line-height: 1.1">College, Scholarship &amp; Qualifying Exams</h3>
 <span style="font-size: 15px; color: #E4E5FF">The scholars and passers who build our subject coverage.</span>
 </div>
 <div style="display: flex; gap: 10px; align-items: center">
 <span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 34px; font-weight: 800; line-height: 1">{{ shownCount }}</span><span style="font-size: 13px; font-weight: 600; color: #E4E5FF; margin-right: 8px; line-height: 1.2">team<br>members</span>
-<button type="button" onClick="{{ scrollPrev }}" aria-label="Scroll left" aria-controls="showcase-people" style="width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.5); background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
-<button type="button" onClick="{{ scrollNext }}" aria-label="Scroll right" aria-controls="showcase-people" style="width: 52px; height: 52px; border-radius: 50%; border: 0; background: #FFC93C; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10162F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+<button type="button" onClick="{{ scrollPrev }}" aria-label="Scroll left" style="width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.5); background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<button type="button" onClick="{{ scrollNext }}" aria-label="Scroll right" style="width: 52px; height: 52px; border-radius: 50%; border: 0; background: #FFC93C; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10162F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
 </div>
 </div>
-<div class="showcase-filters" role="tablist" aria-label="Filter by scholarship or exam">
+<div role="tablist" aria-label="Filter by scholarship or exam" style="position: relative; display: flex; flex-wrap: wrap; gap: 8px; padding-right: 36px">
 <sc-for list="{{ typeChips }}" as="c" hint-placeholder-count="7"><button type="button" role="tab" aria-selected="{{ c.sel }}" onClick="{{ c.pick }}" style="{{ c.style }}"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{ c.dot }}"></span>{{ c.label }}</button></sc-for>
 </div>
-<div id="showcase-people" role="list" aria-label="Content team members" tabindex="0" class="rb-scroll showcase-rail">
+<div style="position: relative; -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent)">
+<div role="list" class="rb-scroll" style="display: flex; gap: 26px; overflow-x: auto; scroll-snap-type: x proximity; scroll-behavior: smooth; padding: 22px 160px 26px 6px">
 <sc-for list="{{ people }}" as="p" hint-placeholder-count="6">
-<div class="showcase-card" role="listitem" style="transform: rotate({{ p.rot }}deg)">
+<div role="listitem" style="flex: 0 0 232px; scroll-snap-align: start; background: #FFFFFF; color: #10162F; border-radius: 22px; padding: 8px; box-sizing: border-box; box-shadow: 0 16px 34px rgba(8,10,40,0.28); transform: rotate({{ p.rot }}deg)">
 <div style="height: 220px; border-radius: 16px; background: {{ p.tint }}; position: relative; overflow: hidden">
 <svg width="100%" height="100%" viewBox="0 0 216 220" aria-hidden="true" style="position: absolute; inset: 0">
 <circle cx="176" cy="40" r="46" fill="#FFFFFF" opacity="0.4"></circle><circle cx="30" cy="190" r="34" fill="#FFFFFF" opacity="0.3"></circle>
@@ -193,21 +165,22 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </sc-for>
 </div>
 </div>
+</div>
 
-<div class="showcase-panel showcase-partners">
+<div style="background: #FFF4D1; border-radius: 32px; padding: 32px 28px; display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; justify-content: space-between">
 <div style="flex: 1 1 420px"><span style="display: inline-block; margin-bottom: 6px; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; padding: 5px 10px; border-radius: 999px; background: #10162F; color: #FFFFFF">PARTNER EDUCATORS · OPENING SOON</span><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 700">Review Centers &amp; Independent Creators</h3><span style="font-size: 14px; color: #4A5270">Professional licensure reviews will come from verified partners. Be one of the first.</span></div>
 <a href="ForEducators.dc.html" style="padding: 14px 22px; border-radius: 14px; background: #10162F; color: #FFFFFF; font-weight: 700; text-decoration: none">Become a partner</a>
 </div>
-<div class="showcase-partner-grid">
-<div class="showcase-partner-card">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px">
+<div style="background: #FFFFFF; border-radius: 26px; padding: 26px; display: flex; flex-direction: column; gap: 14px; transform: rotate(-1.5deg); box-shadow: 0 14px 30px rgba(16,22,47,0.10)">
 <span style="width: 64px; height: 64px; border-radius: 20px; background: #B9BEF5; display: flex; align-items: center; justify-content: center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#10162F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6M9 11h.01M15 11h.01"></path></svg></span>
 <h4 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px">Review Centers</h4>
 <p style="margin: 0; color: #4A5270; line-height: 1.55">Bring your LET, NLE, CPA, engineering or criminology programs online, with your own instructors, enrollments and analytics.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #F5F7FB">Team accounts</span><span style="font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #F5F7FB">Cohorts</span><span style="font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #F5F7FB">Verified profile</span></div>
 <a href="ForEducators.dc.html" style="align-self: flex-start; font-weight: 700">Partner as a review center →</a>
 </div>
-<div class="showcase-partner-card">
+<div style="background: #FFFFFF; border-radius: 26px; padding: 26px; display: flex; flex-direction: column; gap: 14px; transform: rotate(1.5deg); box-shadow: 0 14px 30px rgba(16,22,47,0.10)">
 <span style="width: 64px; height: 64px; border-radius: 20px; background: #A8E6D7; display: flex; align-items: center; justify-content: center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#10162F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM5 21c1-4 4-6 7-6s6 2 7 6M18 4l1.5 1.5L22 3"></path></svg></span>
 <h4 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px">Independent Creators</h4>
 <p style="margin: 0; color: #4A5270; line-height: 1.55">Licensed professionals and board passers who want to teach on their own — publish courses, videos and practice tests.</p>
@@ -222,7 +195,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </div>
 </div>
-<p class="home-showcase-note" style="margin-block: 0; font-size: 13px; color: #5A6280">Team names and photos are samples for the prototype — replace with your real team. Badges appear only after proof is verified.</p>
+<p style="margin: 0; font-size: 13px; color: #5A6280">Team names and photos are samples for the prototype — replace with your real team. Badges appear only after proof is verified.</p>
 </div>
 </section>
 
@@ -318,22 +291,12 @@ const T = ['#B9BEF5', '#FFE08A', '#A8E6D7', '#FFC2A6', '#D9DBFF'];
 const ROT = [-3, 2, -1.5, 3, -2.5, 1.5, -3.5, 2.5];
 const cur = this.state.type || 'All';
 const typeDefs = [['All', 'All', '#FFFFFF'], ['DOST', 'DOST Scholars', '#8E91FF'], ['OWWA', 'OWWA Scholars', '#7FD8C4'], ['CHED', 'CHED Scholars', '#FF8A5B'], ['NSA', 'NSA Scholars', '#C79BFF'], ['SM', 'SM Foundation', '#C4CAD9'], ['Passer', 'Exam Passers', '#FFC93C']];
-const typeChips = typeDefs.map(([id, label, dot]) => ({ label, dot, sel: id === cur ? 'true' : 'false', pick: () => {
-  document.getElementById('showcase-people')?.scrollTo({ left: 0, behavior: 'instant' });
-  this.setState({ type: id });
-},
+const typeChips = typeDefs.map(([id, label, dot]) => ({ label, dot, sel: id === cur ? 'true' : 'false', pick: () => this.setState({ type: id }),
 style: 'display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; min-height: 40px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; ' + (id === cur ? 'background: #FFFFFF; color: #10162F; border: 1.5px solid #FFFFFF;' : 'background: rgba(255,255,255,0.1); color: #FFFFFF; border: 1.5px solid rgba(255,255,255,0.35);') }));
 const people = P0.filter(p => cur === 'All' || p[1].some(t => BADGE(t).key === cur)).map(([name, tags, hs, skin, shirt, hair], i) => ({ name, skin, shirt, hair,
 hairBack: HAIR[hs].back, hairFront: HAIR[hs].front, tint: T[i % T.length], rot: ROT[i % ROT.length],
 badges: tags.map(t => { const b = BADGE(t); return { label: t, bg: b.bg, fg: b.fg, icon: b.key === 'Passer' ? 'M5 12l5 5 9-10' : 'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5' }; }) }));
-const scroll = direction => () => {
-  const list = document.getElementById('showcase-people');
-  const firstCard = list?.firstElementChild;
-  if (!firstCard) return;
-  const cardStep = firstCard.offsetWidth + parseFloat(getComputedStyle(list).columnGap);
-  const steps = Math.max(1, Math.floor(list.clientWidth / cardStep) - 1);
-  list.scrollBy({ left: direction * cardStep * steps });
-};
+const scroll = (dir) => (e) => { const row = e.currentTarget.closest('[data-row]'); const list = row && row.querySelector('[role=list]'); if (list) list.scrollBy({ left: dir * 516, behavior: 'smooth' }); };
 const howData = [
   { id: 'learners', label: 'Learners', href: 'SignIn.dc.html', cta: 'Start as a learner', accent: '#3B3FD8', steps: [
     ['Set your exam goal', 'Choose your exam and target date to build a study plan.'],
