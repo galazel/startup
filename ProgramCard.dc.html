@@ -25,7 +25,7 @@
 .program-card-note{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:12px;background:#F5F7FB}
 .program-card-note span{font-size:12px;font-weight:700;color:#4A5270}
 .program-card-actions{display:flex;gap:8px;margin-top:auto}
-.program-card-button{box-sizing:border-box;display:inline-flex;flex:1;align-items:center;justify-content:center;padding:11px 16px;min-height:44px;border:1px solid #E3E7F0;border-radius:12px;background:#FFF;color:#10162F;font:inherit;font-weight:700;text-align:center;text-decoration:none;cursor:pointer}
+.program-card-button{box-sizing:border-box;display:inline-flex;flex:1;align-items:center;justify-content:center;min-width:0;min-height:44px;padding:11px 16px;border:1px solid #E3E7F0;border-radius:12px;background:#FFF;color:#10162F;font:inherit;font-weight:700;text-align:center;text-decoration:none;overflow-wrap:anywhere;cursor:pointer}
 .program-card-button--primary{border-color:#3B3FD8;background:#3B3FD8;color:#FFF}
 .program-card-button--primary:hover{border-color:#272AA8;background:#272AA8;color:#FFF}
 .program-card-button:focus-visible{outline:2px solid #3B3FD8;outline-offset:2px}
@@ -54,6 +54,7 @@
     </sc-if>
     <div class="program-card-actions">
       <sc-if value="{{ card.details }}"><button class="program-card-button" type="button" onClick="{{ card.details }}">Details</button></sc-if>
+      <sc-if value="{{ card.detailsHref }}"><a class="program-card-button" href="{{ card.detailsHref }}">Details</a></sc-if>
       <sc-if value="{{ card.action }}"><button class="program-card-button program-card-button--primary" type="button" onClick="{{ card.action }}">{{ card.cta }}</button></sc-if>
       <sc-if value="{{ card.href }}"><a class="program-card-button program-card-button--primary" href="{{ card.href }}">{{ card.cta }}</a></sc-if>
     </div>

@@ -8,6 +8,7 @@
 if (new URLSearchParams(location.search).get('access') === '1') location.replace('Upgrade.dc.html?product=access');
 </script>
 <script src="./support.js"></script>
+<script src="./college-subjects.js"></script>
 </head>
 <body>
 <x-dc>
@@ -118,10 +119,15 @@ const S = [
 const hasPass = learnerPackages.hasCollegePrep();
 const subjects = S.map(([title, lessons, sets, pct, coverBackground, cover]) => {
   const locked = !hasPass && pct === 0;
+  const { firstLesson, nextLesson } = collegeSubjects.get(title);
+  const topic = pct === 0 ? firstLesson : nextLesson;
+  const detailsHref = 'Subject.dc.html?s=' + encodeURIComponent(title);
   return {
-    subject: true, title, cover, coverBackground, pct, meta: lessons + ' lessons · ' + sets + ' practice sets',
-    progressText: 'Progress', locked, badge: locked ? 'Locked' : '',
-    href: 'Subject.dc.html?s=' + encodeURIComponent(title), cta: locked ? 'Preview free lesson' : 'Continue',
+    subject: true, title, cover, coverBackground, pct, attribution: 'Rebyu', meta: 'Self-paced',
+    description: lessons + ' lessons · ' + sets + ' practice sets',
+    progressText: 'Subject progress', locked, badge: locked ? 'Locked' : '',
+    noteLabel: locked ? 'Free preview' : 'Next lesson', noteTitle: topic,
+    detailsHref, href: detailsHref + '&topic=' + encodeURIComponent(topic), cta: locked ? 'Preview free lesson' : 'Continue',
   };
 });
 const st = this.state;

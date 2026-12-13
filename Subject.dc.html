@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebyu — Subject</title>
 <script src="./support.js"></script>
+<script src="./college-subjects.js"></script>
 </head>
 <body>
 <x-dc>
@@ -135,29 +136,14 @@ const hasPass = learnerPackages.hasCollegePrep();
 const st = this.state;
 let subject = this.props.subject || 'Mathematics';
 try { const q = new URLSearchParams(location.search).get('s'); if (q) subject = q; } catch (e) {}
-const DATA = {
-Mathematics: { hero: '#FFF4D1', blurb: 'Arithmetic to geometry and data, the way entrance and scholarship exams test it.', units: [
-['Numbers & operations', ['Fractions, decimals & percents', 'Ratios and proportions', 'Exponents and radicals', 'Word problems'], 82],
-['Algebra', ['Linear equations', 'Inequalities', 'Quadratic equations', 'Functions & graphs', 'Systems of equations'], 63],
-['Geometry', ['Angles and triangles', 'Circles: arcs and inscribed angles', 'Area and perimeter', 'Solid figures', 'Coordinate geometry'], 38],
-['Data & probability', ['Reading tables and graphs', 'Mean, median, mode', 'Counting principles', 'Probability'], 55],
-['Problem solving', ['Number patterns', 'Logic puzzles', 'Time, rate and work'], 0]] },
-Science: { hero: '#DDF5EF', blurb: 'Biology, chemistry, physics and earth science at entrance-exam depth.', units: [
-['Biology', ['Cells', 'Genetics', 'Ecology', 'Human body systems'], 71], ['Chemistry', ['Matter and atoms', 'Stoichiometry', 'Acids and bases', 'Chemical reactions'], 52],
-['Physics', ['Motion', 'Forces', 'Energy and work', 'Waves and light'], 60], ['Earth science', ['Rocks and minerals', 'Weather and climate', 'The solar system'], 81]] }
-};
-const d = DATA[subject] || { hero: '#ECEDFF', blurb: 'Every topic the college entrance and scholarship exams cover, in order.', units: [
-['Foundations', ['Core concepts', 'Key terms', 'Common question types'], 74], ['Building skills', ['Strategy 1', 'Strategy 2', 'Timed practice'], 58],
-['Exam practice', ['Past-style questions', 'Trap answers', 'Speed drills'], 44]] };
-const weakest = Math.min(...d.units.filter(u => u[2] > 0).map(u => u[2]));
-let next = '';
+const d = collegeSubjects.get(subject);
+const { weakest, nextLesson } = d;
 const units = d.units.map(([t, ls, mastery], i) => {
 const open = !!st.open[i];
-const doneCount = mastery >= 80 ? ls.length : Math.floor(ls.length * mastery / 100);
+const doneCount = collegeSubjects.completedCount(ls, mastery);
 const color = mastery === 0 ? '#8990A8' : mastery < 50 ? '#B4480C' : mastery < 70 ? '#3B3FD8' : '#0F6B5A';
 const lessons = ls.map((lt, j) => {
 const done = j < doneCount, current = j === doneCount && mastery === weakest;
-if (current) next = lt;
 const locked = !hasPass && mastery === 0 && j > 0;
 return { t: lt, href: locked ? '#' : 'Lesson.dc.html',
 icon: done ? '✓' : locked ? '🔒' : current ? '▶' : String(j + 1),
@@ -232,6 +218,7 @@ const sourceTopic = new URLSearchParams(location.search).get('topic');
 const initialUnit = previewUnits.findIndex(unit => unit.lessons.some(lesson => lesson.title === sourceTopic));
 const preview = {
   units: previewUnits, summary: previewSummary, namespace: 'college-preview', initialUnit: Math.max(0, initialUnit),
+  sourceTopic,
   accessTitle: 'Free to study', accessDescription: 'First unit free · all units with a College Prep pass',
   primaryLabel: 'Enroll', primaryAction: () => this.setState({ stage: 'diag' }),
   secondaryHref: 'Upgrade.dc.html?product=access', secondaryLabel: hasPass ? 'Extend College Prep' : 'View College Prep passes',
@@ -248,7 +235,7 @@ const preview = {
 };
 return { courseHeader, preview, sections, subject, blurb: d.blurb, hero: d.hero, units, stages,
 doneLessons: units.reduce((a, u) => a + u.done, 0), progress: Math.round(units.reduce((a, u) => a + u.done, 0) / units.reduce((a, u) => a + u.count, 0) * 100),
-unitCount: units.length, lessonCount: units.reduce((a, u) => a + u.count, 0), nextLesson: next || units[0].lessons[0].t,
+unitCount: units.length, lessonCount: units.reduce((a, u) => a + u.count, 0), nextLesson,
 isDetails: st.stage === 'details', isDiag: st.stage === 'diag', isPath: st.stage === 'path',
 finishDiag: () => this.setState({ stage: 'path', open: { 2: true } }),
 card: 'background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 14px;',
