@@ -128,9 +128,10 @@ class Component extends DCLogic {
 constructor(props) {
   super(props);
   const requestedProduct = new URLSearchParams(location.search).get('product');
+  const requestedTier = learnerPackages.requestedTier();
   this.state = {
-    product: requestedProduct ? learnerPackages.requestedProduct() : 'access',
-    tierId: requestedProduct ? learnerPackages.requestedTier()?.id : undefined,
+    product: requestedProduct || requestedTier ? learnerPackages.requestedProduct() : 'access',
+    tierId: requestedTier?.id,
   };
 }
 renderVals() {
