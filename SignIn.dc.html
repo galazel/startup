@@ -44,7 +44,15 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Email<input type="email" autocomplete="email" style="height: 48px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 14px; font: inherit; color: #10162F"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Password<input type="password" autocomplete="current-password" style="height: 48px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 14px; font: inherit; color: #10162F"></label>
 <sc-if value="{{ isSignin }}" hint-placeholder-val="{{ true }}"><a href="#" style="align-self: flex-end; font-size: 14px; font-weight: 600; margin-top: -8px">Forgot password?</a></sc-if>
-<sc-if value="{{ isSignup }}" hint-placeholder-val="{{ false }}"><label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: #4A5270; line-height: 1.5"><input type="checkbox" style="width: 18px; height: 18px; accent-color: #3B3FD8; margin-top: 1px">I agree to the Terms of Service and Privacy Policy, including how my study data is used.</label></sc-if>
+<sc-if value="{{ isSignup }}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; gap: 6px; font-size: 13px; color: #4A5270; line-height: 1.5">
+<label style="display: flex; gap: 10px; align-items: flex-start"><input type="checkbox" aria-describedby="signup-legal-links" style="width: 18px; height: 18px; accent-color: #3B3FD8; margin-top: 1px">I agree to the prototype terms.</label>
+<div id="signup-legal-links" style="display: flex; flex-wrap: wrap; gap: 12px; padding-inline-start: 32px">
+<a href="TermsOfService.dc.html">Terms of Service</a>
+<a href="PrivacyPolicy.dc.html">Privacy Policy</a>
+</div>
+</div>
+</sc-if>
 <a href="{{ nextHref }}" style="text-align: center; padding: 15px; border-radius: 14px; background: #3B3FD8; color: #FFFFFF; font-weight: 800; font-size: 16px; text-decoration: none">{{ cta }}</a>
 <div style="display: flex; align-items: center; gap: 12px; font-size: 13px; color: #5A6280"><span style="flex: 1; height: 1px; background: #E3E7F0"></span>or<span style="flex: 1; height: 1px; background: #E3E7F0"></span></div>
 <a href="{{ nextHref }}" style="display: flex; align-items: center; justify-content: center; gap: 10px; padding: 14px; border-radius: 14px; border: 1.5px solid #C4CAD9; color: #10162F; font-weight: 700; text-decoration: none"><span style="width: 20px; height: 20px; border-radius: 50%; border: 2px solid #10162F; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800">G</span>Continue with Google</a>
