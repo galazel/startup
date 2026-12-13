@@ -26,11 +26,11 @@
 </header>
 
 <div class="edu-filters" aria-label="Educator filters" role="group">
-  <div class="edu-type-group" role="group" aria-label="Educator type">
-    <sc-for list="{{ types }}" as="t" hint-placeholder-count="3">
-    <button type="button" aria-pressed="{{ t.pressed }}" onClick="{{ t.pick }}">{{ t.label }}</button>
-    </sc-for>
-  </div>
+  <label class="edu-field">Educator type
+    <select value="{{ type }}" onChange="{{ selectType }}">
+      <option value="">All educators</option><option value="Review Center">Review Centers</option><option value="Independent Creator">Independent Creators</option>
+    </select>
+  </label>
   <label class="edu-field">Format
     <select value="{{ format }}" onChange="{{ selectFormat }}">
       <option value="">All formats</option><option>Online</option><option>Hybrid</option>
@@ -67,9 +67,12 @@
           <h2>{{ c.name }}</h2>
           <sc-if value="{{ c.verified }}"><span class="edu-verified">✓ Verified</span></sc-if>
         </div>
-        <p class="edu-meta">{{ c.location }}</p>
-        <div class="edu-chips" aria-label="Teaching formats" role="group">
-          <sc-for list="{{ c.formatBadges }}" as="f"><span class="{{ f.className }}">{{ f.label }}</span></sc-for>
+        <div class="edu-card-details">
+          <span class="edu-type-badge">{{ c.kind }}</span>
+          <sc-if value="{{ c.place }}"><span class="edu-meta">{{ c.place }}</span></sc-if>
+          <div class="edu-chips" aria-label="Teaching formats" role="group">
+            <sc-for list="{{ c.formatBadges }}" as="f"><span class="{{ f.className }}">{{ f.label }}</span></sc-for>
+          </div>
         </div>
         <p class="edu-copy">{{ c.description }}</p>
         <div class="edu-chips" aria-label="Exams and subjects" role="group">
@@ -87,7 +90,6 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
 const defaultFilters = { type: '', format: '', sort: 'popular', query: '' };
-const types = [['', 'All educators'], ['Review Center', 'Review Centers'], ['Independent Creator', 'Independent Creators']];
 const sortBy = {
   popular: (a, b) => b.learners - a.learners,
   programs: (a, b) => b.programs - a.programs,
@@ -111,11 +113,9 @@ class Component extends DCLogic {
     }).sort(sortBy[sort]);
 
     return {
-      cards, format, sort, query, noResults: cards.length === 0,
+      cards, type, format, sort, query, noResults: cards.length === 0,
       resultCount: cards.length + (cards.length === 1 ? ' educator found' : ' educators found'),
-      types: types.map(([value, label]) => ({
-        label, pressed: String(type === value), pick: () => this.setState({ type: value }),
-      })),
+      selectType: event => this.setState({ type: event.target.value }),
       selectFormat: event => this.setState({ format: event.target.value }),
       selectSort: event => this.setState({ sort: event.target.value }),
       search: event => this.setState({ query: event.target.value }),

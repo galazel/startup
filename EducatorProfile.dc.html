@@ -17,75 +17,112 @@
 <style>
 body{margin:0;background:#F5F7FB}
 a{color:#3B3FD8}a:hover{color:#272AA8}
+.educator-profile-main{flex:999 1 560px;min-width:0;padding-bottom:48px;box-sizing:border-box;display:flex;flex-direction:column}
+.educator-profile-banner{position:relative;height:220px;overflow:hidden}
+.educator-profile-back{position:absolute;top:24px;left:clamp(16px,3vw,32px);padding:10px 14px;border-radius:12px;background:#FFF;color:#10162F;font-size:14px;font-weight:600;text-decoration:none}
+.educator-profile-header{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;gap:20px;margin-top:-56px;padding:0 clamp(16px,3vw,32px)}
+.educator-profile-avatar{display:grid;place-items:center;flex:none;width:120px;height:120px;border:6px solid #F5F7FB;border-radius:32px;background:#10162F;color:#FFF;font:800 42px "Bricolage Grotesque",Inter,sans-serif}
+.educator-profile-intro{flex:1 1 320px;min-width:0;padding-bottom:8px}
+.educator-profile-intro h1{margin:0;font:800 clamp(28px,4vw,34px)/1.15 "Bricolage Grotesque",Inter,sans-serif}
+.educator-profile-meta{align-self:center;font-size:13px;color:#4A5270}
+.educator-profile-actions{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;padding-bottom:8px}
+.educator-profile-action,.educator-profile-recommend,.educator-profile-rate{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;box-sizing:border-box;padding:8px 11px;border:1px solid #E3E7F0;border-radius:10px;background:#FFF;color:#10162F;font:700 12px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.educator-profile-recommend{flex-direction:column;min-width:58px;font-size:14px}
+.educator-profile-rate{padding-inline:20px;background:#3B3FD8;border-color:#3B3FD8;color:#FFF;font-size:15px}
+.educator-profile-rate:hover{background:#272AA8}
+.educator-profile-actions [aria-pressed="true"]{background:#ECEDFF;border-color:#3B3FD8;color:#3B3FD8}
+.educator-profile-tabs{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto;border-bottom:1px solid #E3E7F0}
+.educator-profile-tabs button{padding:14px 16px;border:0;background:transparent;color:#4A5270;font:700 15px Inter,sans-serif;cursor:pointer}
+.educator-profile-tabs button[aria-selected="true"]{color:#3B3FD8;box-shadow:inset 0 -3px #3B3FD8}
+.educator-profile-layout{display:flex;flex-wrap:wrap;align-items:flex-start;gap:24px;padding:24px clamp(16px,3vw,32px)}
+.educator-profile-program{display:flex;flex-wrap:wrap;align-items:center;gap:18px;padding:20px;border:1px solid #E3E7F0;border-radius:22px;background:#FFF}
+.educator-profile-program-tag{display:grid;place-items:center;flex:0 0 120px;height:84px;border-radius:16px;font:800 18px "Bricolage Grotesque",Inter,sans-serif}
+.educator-profile-program-copy{display:grid;gap:4px;flex:1 1 245px;min-width:0;font-size:13px;color:#4A5270}
+.educator-profile-program-copy h2{margin:0;color:#10162F;font-size:18px}
+.educator-profile-program-price{display:grid;justify-items:end;gap:8px;margin-left:auto}
+.educator-profile-program-price strong{font:800 22px "Bricolage Grotesque",Inter,sans-serif}
+.educator-profile-program-price a{padding:11px 18px;border-radius:12px;background:#3B3FD8;color:#FFF;font-size:14px;font-weight:700;text-decoration:none}
+.educator-profile-program-price a:hover{background:#272AA8}
+.educator-profile-more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.educator-profile-more a{display:grid;gap:6px;padding:16px;border:1px solid #E3E7F0;border-radius:18px;background:#FFF;color:#10162F;text-decoration:none}
+.educator-profile-more-initials{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;font-weight:800}
+@media(max-width:1260px){
+  .educator-profile-tabs{margin-left:0}
+}
+@media(max-width:760px){
+  .educator-profile-main{flex-basis:100%}
+  .educator-profile-banner{height:138px}
+  .educator-profile-header{margin-top:-34px;gap:12px}
+  .educator-profile-avatar{width:72px;height:72px;border-radius:22px;font-size:28px}
+  .educator-profile-intro{flex-basis:100%}
+  .educator-profile-tabs{width:100%}
+  .educator-profile-tabs button{padding-inline:10px}
+  .educator-profile-program{padding:16px;gap:12px}
+  .educator-profile-program-tag{height:52px;flex-basis:82px;font-size:15px}
+}
 </style>
 </helmet>
 <div style="display: flex; flex-wrap: wrap; width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F; position: relative">
 <div class="app-sidebar-column" style="flex: 1 1 248px; max-width: 280px; min-width: 220px"><dc-import name="Sidebar" active="educators" hint-size="100%,1000px"></dc-import></div>
 <sc-if value="{{ showProgramCatalog }}">
-<main class="edu-main">
-<dc-import name="AppToolbar" hint-size="100%,46px"></dc-import>
-<a class="edu-back" href="Educators.dc.html">← All educators</a>
-
-<header class="edu-profile-header">
-  <div class="edu-profile-cover" style="background:{{ educator.color }}"><img src="{{ educator.cover }}" alt="" decoding="async"></div>
-  <div class="edu-profile-identity">
-    <span class="edu-initials" aria-hidden="true">{{ educator.initials }}</span>
-    <div class="edu-heading">
-      <div class="edu-profile-title"><h1>{{ educator.name }}</h1><sc-if value="{{ educator.verified }}"><span class="edu-verified">✓ Verified</span></sc-if></div>
-      <p>{{ educator.description }}</p>
-    </div>
-    <p class="edu-meta">{{ educator.location }} · {{ educator.learnerLabel }} learners</p>
-    <div class="edu-chips" role="group" aria-label="Teaching formats">
-      <sc-for list="{{ educator.formatBadges }}" as="f"><span class="{{ f.className }}">{{ f.label }}</span></sc-for>
-    </div>
-    <sc-if value="{{ isBituin }}">
-      <div class="edu-meta"><span style="color:#915B00" aria-hidden="true">★</span> <b>{{ avg }}/5</b> · {{ ratingCount }} ratings<sc-if value="{{ rated }}"> · You rated {{ myStars }}/5</sc-if></div>
-    </sc-if>
-    <div class="edu-profile-actions">
-      <sc-if value="{{ isBituin }}">
-        <button type="button" class="edu-action edu-action--primary" onClick="{{ openRate }}">{{ rateLabel }}</button>
-        <button type="button" class="edu-action edu-action--quiet" onClick="{{ goReviews }}">Reviews · {{ reviewCount }}</button>
-        <button type="button" class="edu-action edu-action--quiet" onClick="{{ toggleRec }}" aria-pressed="{{ recPressed }}">Recommend · {{ recCount }}</button>
-        <button type="button" class="edu-action edu-action--quiet" onClick="{{ toggleSave }}" aria-pressed="{{ savePressed }}">{{ saveLabel }} · {{ saveCount }}</button>
-      </sc-if>
-      <button type="button" class="edu-action edu-action--quiet" onClick="{{ copyLink }}">{{ copyLabel }}</button>
-      <a class="edu-action edu-action--quiet" href="{{ facebookHref }}" target="_blank" rel="noopener noreferrer">Share on Facebook ↗</a>
-    </div>
-  </div>
-</header>
-
-<div class="edu-profile-tabs" role="tablist" aria-label="Educator profile">
-  <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4"><button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
+<main class="educator-profile-main">
+<div style="padding:24px clamp(16px,3vw,32px) 20px"><dc-import name="AppToolbar" hint-size="100%,46px"></dc-import></div>
+<div class="educator-profile-banner" style="background:{{ bannerColor }}">
+  <svg width="100%" height="100%" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:0"><circle cx="1050" cy="40" r="120" fill="#FFC93C" opacity="0.6"></circle><circle cx="880" cy="200" r="90" fill="#FFFFFF" opacity="0.25"></circle></svg>
+  <a href="Educators.dc.html" class="educator-profile-back">‹ All educators</a>
 </div>
-<div class="edu-profile-layout">
-<div class="edu-profile-content">
-<sc-if value="{{ showPrograms }}" hint-placeholder-val="{{ true }}">
-  <div class="edu-program-heading">
-    <h2>Review programs</h2>
+<div class="educator-profile-header">
+  <span class="educator-profile-avatar" aria-hidden="true">{{ educator.initials }}</span>
+  <div class="educator-profile-intro">
+    <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px">
+      <h1>{{ educator.name }}</h1>
+      <sc-if value="{{ educator.verified }}"><span class="edu-verified">Verified</span></sc-if>
+    </div>
+    <div style="font-size:16px;color:#4A5270;margin-top:2px">{{ profileSubtitle }}</div>
+    <div class="edu-chips" style="margin-top:8px">
+      <sc-for list="{{ educator.tags }}" as="exam"><span class="edu-verified">{{ exam }}</span></sc-for>
+      <span class="educator-profile-meta">{{ educator.location }} · {{ educator.learnerLabel }} learners · {{ educator.programs }} programs</span>
+    </div>
     <sc-if value="{{ isBituin }}">
-      <label class="edu-field">Format
-        <select value="{{ programFormat }}" onChange="{{ selectProgramFormat }}">
-          <option value="">All formats</option><option>Online</option><option>Hybrid</option>
-        </select>
-      </label>
+      <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:14px"><span style="color:#A97100;font-size:16px;letter-spacing:1px" aria-hidden="true">★★★★★</span><b>{{ avg }}</b><span style="color:#4A5270">· {{ ratingCount }} ratings</span><sc-if value="{{ rated }}"><span style="color:#0F6B5A;font-weight:700">· You rated {{ myStars }}★</span></sc-if></div>
     </sc-if>
   </div>
+  <div class="educator-profile-actions">
+    <sc-if value="{{ isBituin }}">
+      <button type="button" onClick="{{ toggleRec }}" aria-pressed="{{ recPressed }}" aria-label="Recommend" class="educator-profile-recommend"><span aria-hidden="true">▲</span><b>{{ recCount }}</b></button>
+      <button type="button" onClick="{{ openRate }}" class="educator-profile-rate">{{ rateLabel }}</button>
+    </sc-if>
+    <button type="button" onClick="{{ copyLink }}" class="educator-profile-action">🔗 {{ copyLabel }}</button>
+    <a href="{{ facebookHref }}" target="_blank" rel="noopener noreferrer" class="educator-profile-action">↗ Share on Facebook</a>
+    <sc-if value="{{ isBituin }}">
+      <button type="button" onClick="{{ toggleSave }}" aria-pressed="{{ savePressed }}" class="educator-profile-action">🔖 {{ saveLabel }} {{ saveCount }}</button>
+    </sc-if>
+  </div>
+  <div class="educator-profile-tabs" role="tablist" aria-label="Educator profile">
+    <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4"><button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for>
+  </div>
+</div>
+<div class="educator-profile-layout">
+<div style="flex:3 1 480px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<sc-if value="{{ showPrograms }}" hint-placeholder-val="{{ true }}">
   <sc-if value="{{ noPrograms }}">
     <div class="edu-empty"><p class="edu-copy">Program details for this educator are unavailable in the prototype.</p></div>
   </sc-if>
-  <div class="edu-programs">
-    <sc-for list="{{ programs }}" as="p" hint-placeholder-count="4">
-      <article class="edu-program">
-        <div class="edu-program-media" style="background:{{ p.bg }}"><img src="{{ p.cover }}" alt="" decoding="async"></div>
-        <div class="edu-program-body">
-          <div class="edu-chips"><span class="edu-topic">{{ p.tag }}</span><span class="{{ p.formatClass }}">{{ p.format }}</span></div>
-          <h3>{{ p.name }}</h3>
-          <p class="edu-copy">{{ p.meta }}</p>
-          <div class="edu-program-footer"><strong class="edu-program-price">{{ p.price }}</strong><a href="{{ p.detailsHref }}" class="edu-action edu-action--primary" aria-label="{{ p.detailsLabel }}">View details</a></div>
-        </div>
-      </article>
-    </sc-for>
-  </div>
+  <sc-for list="{{ programs }}" as="p" hint-placeholder-count="4">
+    <article class="educator-profile-program">
+      <div class="educator-profile-program-tag" style="background:{{ p.bg }}">{{ p.tag }}</div>
+      <div class="educator-profile-program-copy"><h2>{{ p.name }}</h2><span>{{ p.meta }}</span><span>Provided by Bituin Review Hub</span></div>
+      <div class="educator-profile-program-price"><strong>{{ p.price }}</strong><a href="{{ p.detailsHref }}" aria-label="{{ p.detailsLabel }}">View details</a></div>
+    </article>
+  </sc-for>
+  <sc-if value="{{ isBituin }}">
+    <h2 style="margin:10px 0 0;font-size:20px">More review centers</h2>
+    <div class="educator-profile-more">
+      <sc-for list="{{ moreCenters }}" as="m" hint-placeholder-count="2">
+        <a href="{{ m.href }}"><span class="educator-profile-more-initials" style="background:{{ m.color }}" aria-hidden="true">{{ m.initials }}</span><b>{{ m.name }}</b><span class="edu-meta">{{ m.place }} · {{ m.formats.join(' · ') }}</span></a>
+      </sc-for>
+    </div>
+  </sc-if>
 </sc-if>
 <sc-if value="{{ showAbout }}" hint-placeholder-val="{{ false }}">
 <section class="edu-details">
@@ -127,27 +164,27 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </sc-if>
 <sc-if value="{{ showVideos }}" hint-placeholder-val="{{ false }}">
-<div class="edu-programs">
+<div class="educator-profile-more">
   <sc-for list="{{ vids }}" as="v" hint-placeholder-count="2">
-    <a href="{{ v.href }}" class="edu-program" style="text-decoration:none;color:#10162F">
-      <div class="edu-program-media" style="background:{{ v.bg }};display:grid;place-items:center;padding:10px;text-align:center;font-weight:800">{{ v.thumb }}</div>
-      <div class="edu-program-body"><strong>{{ v.t }}</strong><span class="edu-meta">{{ v.cat }} · {{ v.len }}</span></div>
-    </a>
+    <a href="{{ v.href }}"><div style="height:120px;background:{{ v.bg }};border-radius:12px;display:grid;place-items:center;text-align:center;font-weight:800">{{ v.thumb }}</div><strong>{{ v.t }}</strong><span class="edu-meta">{{ v.cat }} · {{ v.len }}</span></a>
   </sc-for>
 </div>
 </sc-if>
 </div>
-<aside class="edu-profile-aside">
-<section class="edu-details">
-  <h2>Details</h2>
-  <dl><sc-for list="{{ details }}" as="d" hint-placeholder-count="6"><div><dt>{{ d.k }}</dt><dd>{{ d.v }}</dd></div></sc-for></dl>
-  <sc-if value="{{ isBituin }}"><a class="edu-action edu-action--quiet" style="display:flex;margin-top:14px" href="Community.dc.html">Message the center</a></sc-if>
-</section>
+<aside style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-weight: 800; font-size: 18px">Details</span>
+<sc-for list="{{ details }}" as="d" hint-placeholder-count="7"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px"><span style="color: #4A5270">{{ d.k }}</span><b style="text-align: right">{{ d.v }}</b></div></sc-for>
+<sc-if value="{{ isBituin }}"><a href="Community.dc.html" style="margin-top: 4px; text-align: center; padding: 12px; border-radius: 12px; background: #F0F2F7; color: #10162F; font-weight: 700; text-decoration: none">✉ Message the center</a></sc-if>
+</div>
 <sc-if value="{{ isBituin }}">
-<section class="edu-details" style="display:flex;flex-direction:column;gap:12px">
-  <h2 style="margin:0">Instructors</h2>
-  <sc-for list="{{ team }}" as="t" hint-placeholder-count="3"><div style="display:flex;gap:10px;align-items:center"><span style="width:40px;height:40px;border-radius:50%;background:{{ t.bg }};display:grid;place-items:center;font-weight:800;font-size:13px;flex:none">{{ t.ini }}</span><div><strong>{{ t.name }}</strong><div class="edu-meta">{{ t.role }}</div></div></div></sc-for>
-</section>
+<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-weight: 800; font-size: 18px">Instructors</span>
+<sc-for list="{{ team }}" as="t" hint-placeholder-count="3"><div style="display: flex; gap: 10px; align-items: center"><span style="width: 40px; height: 40px; border-radius: 50%; background: {{ t.bg }}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px">{{ t.ini }}</span><div><div style="font-weight: 700">{{ t.name }}</div><div style="font-size: 12px; color: #4A5270">{{ t.role }}</div></div></div></sc-for>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 10px"><span style="font-weight: 700">Upcoming live class</span><span style="font-size: 14px; color: #4A5270">UPCAT Math Q&amp;A · Thu, Dec 4 · 7:00 PM</span><a href="Calendar.dc.html" style="font-weight: 700; font-size: 14px">Add to calendar</a></div>
+<div style="background: #FFF4D1; border-radius: 22px; padding: 20px; font-size: 14px; line-height: 1.5">Identity verified by Rebyu. Check each program’s details before enrolling; Rebyu never guarantees a passing result.</div>
+<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 12px"><span style="font-weight: 800; font-size: 18px">Tags</span><div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ tags }}" as="t" hint-placeholder-count="8"><span style="padding: 6px 11px; border-radius: 999px; background: #F0F2F7; font-size: 13px; font-weight: 600">{{ t }}</span></sc-for></div></div>
 </sc-if>
 </aside>
 </div>
@@ -232,7 +269,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { tab: 'Programs', programFormat: '', rateOpen: false, stars: 0, myStars: 0, review: '', rec: false, saved: false, copyLabel: 'Copy link', draft: '', helpful: {}, posted: [] }; }
+constructor(props) { super(props); this.state = { tab: 'Programs', rateOpen: false, stars: 0, myStars: 0, review: '', rec: false, saved: false, copyLabel: 'Copy link', draft: '', helpful: {}, posted: [] }; }
 renderVals() {
 const tab = this.state.tab, rs = this.state;
 const params = new URLSearchParams(location.search);
@@ -242,17 +279,12 @@ const vids = videoBookmarks.videos.filter(video => video.by === educator.name);
 const tabLabels = ['Programs', 'About'];
 if (isBituin) tabLabels.push('Reviews');
 if (vids.length) tabLabels.push('Videos');
-const tabs = tabLabels.map(label => ({ label, sel: String(label === tab), pick: () => this.setState({ tab: label }),
-style: 'padding: 14px 18px; border: 0; background: transparent; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; ' + (label === tab ? 'color: #3B3FD8; box-shadow: inset 0 -3px 0 #3B3FD8;' : 'color: #4A5270;') }));
-const programFormat = rs.programFormat;
-const programs = isBituin ? programCatalog.list
-  .filter(program => !programFormat || program.format === programFormat)
-  .map(program => ({
-    ...program,
-    formatClass: program.format === 'Hybrid' ? 'edu-format edu-format--hybrid' : 'edu-format',
-    detailsHref: 'EducatorProfile.dc.html?program=' + encodeURIComponent(program.id),
-    detailsLabel: 'View details for ' + program.name,
-  })) : [];
+const tabs = tabLabels.map(label => ({ label, sel: String(label === tab), pick: () => this.setState({ tab: label }) }));
+const programs = isBituin ? programCatalog.list.map(program => ({
+  ...program,
+  detailsHref: 'EducatorProfile.dc.html?program=' + encodeURIComponent(program.id),
+  detailsLabel: 'View details for ' + program.name,
+})) : [];
 const details = [
   ['Type', educator.kind],
   ['Exams and subjects', educator.tags.join(', ')],
@@ -307,11 +339,14 @@ const coVals = {
 };
 const openCo = (o) => this.setState({ co: o, coStep: 'form', coAgree: false, coPromo: false, coPromoText: '', coRenew: undefined });
 return { ...coVals,
-educator, isBituin, programs, programFormat, vids, noPrograms: programs.length === 0,
-selectProgramFormat: event => this.setState({ programFormat: event.target.value }),
+educator, isBituin, programs, vids, noPrograms: programs.length === 0,
+bannerColor: isBituin ? '#8E91FF' : educator.color,
+profileSubtitle: isBituin ? 'UPCAT, DOST-SEI and ACET review since 2019' : educator.description,
+moreCenters: educatorDirectory.list.filter(item => item.kind === 'Review Center' && item.id !== educator.id),
+tags: [...educator.tags, 'Mock exams', 'Live classes', 'Math', 'Science', 'Scholarship', educator.place],
 details: details.filter(([, value]) => value).map(([k, v]) => ({ k, v })),
 tabs, showPrograms: tab === 'Programs', showAbout: tab === 'About', showVideos: tab === 'Videos',
-showReviews: tab === 'Reviews', goReviews: () => this.setState({ tab: 'Reviews' }),
+showReviews: tab === 'Reviews',
 reviewCount: 312 + rs.posted.length,
 recCount: (rs.rec ? '1,249' : '1,248'), recPressed: rs.rec ? 'true' : 'false', toggleRec: () => this.setState({ rec: !this.state.rec }),
 facebookHref: 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(profileUrl),
