@@ -14,15 +14,14 @@
 .mock-create-primary,.mock-create-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border:1px solid transparent;border-radius:14px;background:#3B3FD8;color:#FFF;font:inherit;font-weight:800;cursor:pointer}
 .mock-create-secondary{background:#FFF;color:#10162F;border-color:#C4CAD9}
 .mock-create-primary:disabled,.mock-create-secondary:disabled{opacity:.55;cursor:default}
-.mock-create-overlay{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:clamp(8px,3vw,24px);background:rgba(16,22,47,.55)}
-.mock-create-dialog{max-height:100%;width:min(100%,760px);display:flex;flex-direction:column;overflow:hidden;border-radius:24px;background:#FFF;box-shadow:0 32px 64px rgba(16,22,47,.25)}
-.mock-create-header,.mock-create-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 28px}
-.mock-create-header{display:grid;grid-template-columns:minmax(0,1fr) auto auto;border-bottom:1px solid #E3E7F0}
-.mock-create-header h2{margin:0;font:800 26px 'Bricolage Grotesque',sans-serif}
-.mock-create-close{grid-column:3;grid-row:1;width:42px;height:42px;border:0;border-radius:12px;background:#F5F7FB;color:#10162F;cursor:pointer;font-size:22px}
-.mock-create-dialog .mock-create-change-method{grid-column:2;grid-row:1;padding:9px 12px;min-height:40px;color:#3538B9;font-size:13px;white-space:nowrap}
-.mock-create-body{min-height:0;overflow-y:auto;overscroll-behavior:contain;display:grid;gap:20px;padding:22px 28px}
-.mock-create-route-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+
+
+
+
+
+
+
+
 .mock-create-route{display:grid;align-content:start;gap:0;min-width:0;padding:0;border:1px solid #DFE3F2;border-radius:16px;overflow:hidden;color:#10162F;background:#FFF;text-align:left;font:inherit;cursor:pointer}
 .mock-create-route:hover,.mock-create-route:focus-visible{border-color:#6467E6;outline:2px solid #6467E6;outline-offset:2px}
 .mock-create-route img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain}
@@ -31,17 +30,17 @@
 .mock-create-route-copy{display:grid;gap:5px;padding:14px 16px 16px}
 .mock-create-route-title{display:flex;align-items:center;justify-content:space-between;gap:8px;font:800 19px 'Bricolage Grotesque',sans-serif}
 .mock-create-route-title span{color:#3B3FD8;font-family:Inter,sans-serif}
-.mock-create-dialog fieldset{min-width:0;border:0;margin:0;padding:0}
-.mock-create-dialog legend,.mock-create-label{font-size:14px;font-weight:700}
-.mock-create-dialog legend{padding:0;margin-bottom:8px}
+.mock-create-content fieldset{min-width:0;border:0;margin:0;padding:0}
+.mock-create-content legend,.mock-create-label{font-size:14px;font-weight:700}
+.mock-create-content legend{padding:0;margin-bottom:8px}
 .mock-create-label{display:grid;gap:6px;min-width:0}
 .mock-create-field{box-sizing:border-box;min-width:0;max-width:100%;padding:10px 12px;border:1px solid #C4CAD9;border-radius:12px;background:#FFF;color:#10162F;font:inherit}
-.mock-create-dialog input:is([type=checkbox],[type=radio]){width:18px;height:18px;flex:none;margin:0;accent-color:#3B3FD8}
+.mock-create-content input:is([type=checkbox],[type=radio]){width:18px;height:18px;flex:none;margin:0;accent-color:#3B3FD8}
 .mock-create-row,.mock-create-options label{display:flex;gap:8px;align-items:center}
 .mock-create-note{color:#4A5270;font-size:13px;margin:4px 0 0;line-height:1.45}
 .mock-create-types,.mock-create-controls{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .mock-create-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.mock-create-dialog .mock-create-choice,.mock-create-subject,.mock-create-panel{padding:11px 12px;border:1px solid #E3E7F0;border-radius:12px}
+.mock-create-choice,.mock-create-subject,.mock-create-panel{padding:11px 12px;border:1px solid #E3E7F0;border-radius:12px}
 .mock-create-choice{font-size:14px;font-weight:600}
 .mock-create-choice:has(input:checked),.mock-create-subject:has(input:checked){border-color:#6467E6;background:#F0F0FF}
 .mock-create-choice:has(input:disabled){opacity:.6}
@@ -55,27 +54,26 @@
 .mock-create-lesson-count{color:#4A5270;font-size:12px}
 .mock-create-text-button{padding:2px 0;border:0;background:transparent;color:#3B3FD8;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .mock-create-options{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;font-size:14px}
-.mock-create-footer{flex-wrap:wrap;background:#F9FAFC;border-top:1px solid #E3E7F0}
+
 .mock-create-error{margin:3px 0 0;color:#9C3310;font-size:13px;line-height:1.45}
-@media(max-width:625px){.mock-create-controls{grid-template-columns:1fr}.mock-create-types{grid-template-columns:repeat(2,minmax(0,1fr))}.mock-create-header,.mock-create-body,.mock-create-footer{padding-inline:14px}.mock-create-footer{padding-block:12px}.mock-create-dialog .mock-create-primary,.mock-create-dialog .mock-create-secondary{padding:10px 12px}}
-@media(max-width:490px){.mock-create-dialog .mock-create-change-method{grid-column:1/-1;grid-row:2;justify-self:start}.mock-create-route-grid{grid-template-columns:1fr;gap:12px}.mock-create-route{grid-template-columns:100px 1fr;align-items:stretch}.mock-create-route img{height:100%;aspect-ratio:auto}.mock-create-route-title{font-size:16px}.mock-create-route-copy{padding:12px}}
+
+
+.mock-create-route-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mock-create-empty{display:grid;justify-items:center;text-align:center;padding:30px 18px;border:2px dashed #E3E7F0;border-radius:18px}
+.mock-create-method-line{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-block:5px;background:#FFF}
+.mock-create-change-method{font-size:13px;padding:8px 12px}
+.mock-create-footer .mock-create-cancel{order:1}
+.mock-create-footer button:not(.mock-create-cancel){order:2}
+@media(max-width:625px){.mock-create-controls{grid-template-columns:1fr}.mock-create-types{grid-template-columns:repeat(2,minmax(0,1fr))}.mock-create-footer .mock-create-primary,.mock-create-footer .mock-create-secondary{padding:9px 12px}}
+@media(max-width:490px){.mock-create-route-grid{grid-template-columns:1fr;gap:12px}.mock-create-route{grid-template-columns:92px 1fr;align-items:stretch}.mock-create-route img{height:100%;aspect-ratio:auto}.mock-create-route-title{font-size:16px}.mock-create-route-copy{padding:12px}}
 @media(max-width:350px){.mock-create-types{grid-template-columns:1fr}}
 </style></helmet>
-<button type="button" class="workspace-tool mock-create-launcher" onClick="{{ openModal }}">
-<span class="workspace-tool-icon" style="background:#FF8A5B"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#10162F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2 2M10 2h4"></path></svg></span>
-<span style="font-size:14px;font-weight:700">Create mock exam</span>
-</button>
-<sc-if value="{{ modal }}" hint-placeholder-val="{{ false }}">
-<div class="mock-create-overlay">
-<div role="dialog" aria-modal="true" aria-labelledby="mock-create-title" class="mock-create-dialog" onKeyDown="{{ onDialogKey }}">
-<header class="mock-create-header">
-<div><h2 id="mock-create-title">{{ title }}</h2><p class="mock-create-note">{{ intro }}</p></div>
-<sc-if value="{{ setup }}"><button type="button" class="mock-create-secondary mock-create-change-method" disabled="{{ busy }}" onClick="{{ backToChoices }}">Change method</button></sc-if>
-<button type="button" class="mock-create-close" onClick="{{ closeModal }}" aria-label="Close">×</button>
-</header>
-
+<div class="workspace-create-body mock-create-content">
+<dc-import name="WorkspacePicker" workspace="{{ workspace }}" options="{{ options }}" help="Mock exams and drafts appear in this workspace." change="{{ changeWorkspace }}" disabled="{{ busy }}"></dc-import>
+<sc-if value="{{ needsWorkspace }}"><div class="mock-create-empty"><strong>Pick a workspace first</strong><p class="mock-create-note">Then choose how you want to build your exam.</p></div></sc-if>
+<sc-if value="{{ workspace }}">
 <sc-if value="{{ showChoices }}">
-<div class="mock-create-body mock-create-route-grid">
+<div class="mock-create-route-grid">
 <button type="button" class="mock-create-route" data-method="files" onClick="{{ chooseUpload }}" aria-label="Upload files">
 <img src="program-covers/mock-exam-upload.webp" alt="" width="576" height="384">
 <span class="mock-create-route-copy"><span class="mock-create-route-title">Upload files <span aria-hidden="true">→</span></span><span class="mock-create-note">Build questions from your own reviewers.</span></span>
@@ -88,7 +86,7 @@
 </sc-if>
 
 <sc-if value="{{ setup }}">
-<div class="mock-create-body">
+<div class="mock-create-method-line"><strong>{{ methodLabel }}</strong><button type="button" class="mock-create-secondary mock-create-change-method" disabled="{{ busy }}" onClick="{{ backToChoices }}">Change method</button></div>
 <label class="mock-create-label">Exam name<input type="text" class="mock-create-field" maxlength="100" value="{{ name }}" onInput="{{ onName }}"></label>
 
 <sc-if value="{{ showSubjects }}">
@@ -99,6 +97,7 @@
 </sc-if>
 <sc-if value="{{ fromFiles }}" hint-placeholder-val="{{ false }}">
 <div class="mock-create-panel">
+<sc-if value="{{ hasReviewers }}"><button type="button" class="mock-create-secondary" onClick="{{ useReviewers }}" disabled="{{ busy }}" style="justify-self:start;padding:8px 12px">Use workspace reviewers</button></sc-if>
 <label class="mock-create-label">Upload reviewer files<input type="file" class="mock-create-field" multiple accept=".txt,.md,.csv,.json" disabled="{{ busy }}" onChange="{{ upload }}"></label>
 <p class="mock-create-note">Use one “Term: definition” per line in TXT, Markdown or CSV, or upload a prepared JSON question bank. Up to 2 MB per file.</p>
 <sc-if value="{{ filesLabel }}"><p class="mock-create-note" role="status">{{ filesLabel }}</p></sc-if>
@@ -175,32 +174,30 @@
 <label><input type="radio" name="mock-when" checked="{{ whenLater }}" onChange="{{ setLater }}">Schedule on my Calendar</label>
 <sc-if value="{{ whenLater }}" hint-placeholder-val="{{ false }}"><label>Date and time <input type="datetime-local" class="mock-create-field" value="{{ whenDate }}" onInput="{{ onWhenDate }}"></label></sc-if>
 </div></fieldset>
+</sc-if>
+</sc-if>
 </div>
 
-<footer class="mock-create-footer">
+<footer class="workspace-create-footer mock-create-footer">
+<button type="button" class="mock-create-secondary mock-create-cancel" onClick="{{ close }}" disabled="{{ busy }}">Cancel</button>
+<sc-if value="{{ showSave }}">
 <div style="flex:1 1 175px"><strong>{{ totalLabel }} · {{ durLabel }}</strong><p class="mock-create-note">{{ summary }}</p>
 <sc-if value="{{ notice }}"><p role="status" class="mock-create-error">{{ notice }}</p></sc-if></div>
 <button type="button" class="mock-create-secondary" onClick="{{ saveDraft }}" disabled="{{ draftDisabled }}">Save as draft</button>
 <button type="button" class="mock-create-primary" onClick="{{ createMock }}" disabled="{{ createDisabled }}">{{ createLabel }}</button>
+</sc-if>
 </footer>
-</sc-if>
-</div>
-</div>
-</sc-if>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":760,"height":900}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    const params = new URLSearchParams(location.search);
-    const draft = collegeQuestionBank.mocks().find(mock => mock.id === params.get('draft') && mock.status === 'draft');
-    const launch = params.get('create') === 'mock' || params.get('tool') === 'mock';
-    const workspace = launch ? params.get('ws') : null;
-    const reviewers = workspace && globalThis.rebyuWorkspaceReviewers ? rebyuWorkspaceReviewers.list(workspace) : [];
+    const { draft, workspace } = props;
+    const reviewers = props.prefill && workspace ? rebyuWorkspaceReviewers.list(workspace) : [];
     const workspaceQuestions = reviewers.flatMap(reviewer => mockQuestionSources.fromText(reviewer.text));
     const choices = draft?.choices;
     this.state = {
-      modal: !!draft || launch, setup: !!draft || !!workspaceQuestions.length,
+      setup: !!draft || !!workspaceQuestions.length,
       draftId: draft?.id, name: draft?.name ?? (workspace ? workspace + ' mock exam' : 'My Mock Exam 4'),
       subs: draft?.subs ?? { 0: true, 1: true, 2: true, 3: true },
       counts: draft?.counts ?? Object.fromEntries(collegeQuestionBank.subjects.map((name, i) => [i, draft?.quotas?.[name]])),
@@ -216,6 +213,7 @@ class Component extends DCLogic {
       topic: draft?.topic ?? '',
       files: draft?.files ?? choices?.files ?? (workspaceQuestions.length ? reviewers.map(reviewer => reviewer.name) : []),
       uploads: draft?.uploads ?? choices?.uploads ?? workspaceQuestions,
+      fileWorkspace: draft?.fileWorkspace ?? choices?.fileWorkspace ?? (workspaceQuestions.length ? workspace : ''),
       opt: draft?.opt ?? { shuffle: true, pause: false }, when: 'now', whenDate: '', busy: '', error: '',
     };
   }
@@ -224,26 +222,31 @@ class Component extends DCLogic {
     if (!this.state.busy) this.setState({ error: '', ...patch });
   }
 
+  setBusy(busy, patch = {}) {
+    this.setState({ busy, ...patch });
+    this.props['busy-change']?.(busy);
+  }
+
   async upload(files) {
     if (this.state.busy || !files.length) return;
-    this.setState({ busy: 'Reading files…', error: '' });
+    this.setBusy('Reading files…', { error: '' });
     try {
       const uploads = await mockQuestionSources.readFiles(files);
-      this.setState({ error: '', uploads, files: files.map(file => file.name), count: null, busy: '' });
+      this.setBusy('', { error: '', uploads, files: files.map(file => file.name), fileWorkspace: '', count: null });
     } catch (error) {
-      this.setState({ error: error.message, busy: '' });
+      this.setBusy('', { error: error.message });
     }
   }
 
   async save(spec) {
-    if (this.state.busy) return;
+    if (this.state.busy || !spec.workspace) return;
+    this.setBusy(spec.method === 'ai' && spec.status !== 'draft' ? 'Generating questions…' : 'Saving exam…', { error: '' });
     if (spec.method === 'ai' && spec.status !== 'draft') {
-      this.setState({ busy: 'Generating questions…', error: '' });
       this.generator = new AbortController();
       try {
         spec.questions = await mockQuestionSources.generate(spec, this.generator.signal);
       } catch (error) {
-        if (!this.generator.signal.aborted) this.setState({ busy: '', error: error.message || 'AI generation failed. Try again.' });
+        if (!this.generator.signal.aborted) this.setBusy('', { error: error.message || 'AI generation failed. Try again.' });
         return;
       } finally {
         this.generator = null;
@@ -254,7 +257,7 @@ class Component extends DCLogic {
       location.href = mock.status === 'draft' ? 'MockSetup.dc.html' : mock.status === 'scheduled'
         ? 'Calendar.dc.html?mock=' + encodeURIComponent(mock.id) : collegeQuestionBank.attemptHref(mock);
     } catch {
-      this.setState({ busy: '', error: 'Couldn’t save this exam on your device. Try again.' });
+      this.setBusy('', { error: 'Couldn’t save this exam on your device. Try again.' });
     }
   }
 
@@ -262,22 +265,31 @@ class Component extends DCLogic {
 
   focusDialog() {
     requestAnimationFrame(() => {
+      const body = document.querySelector('.mock-create-content');
+      if (!body) return;
       if (this.state.setup) document.querySelector('.mock-create-change-method')?.focus();
       else {
         const path = this.state.method === 'files' ? 'files' : 'subjects';
-        document.querySelector('.mock-create-route[data-method="' + path + '"]')?.focus();
+        (body.querySelector('.mock-create-route[data-method="' + path + '"]') || body.querySelector('select'))?.focus();
       }
     });
   }
 
   componentDidMount() {
-    if (this.state.modal) this.focusDialog();
+    this.focusDialog();
   }
 
   renderVals() {
     const st = this.state;
     const { subjects, types, questionsFor } = collegeQuestionBank;
     const { aiLimit, prepared } = mockQuestionSources;
+    const workspace = this.props.workspace;
+    const reviewers = workspace ? rebyuWorkspaceReviewers.list(workspace) : [];
+    const reviewerQuestions = reviewers.flatMap(file => mockQuestionSources.fromText(file.text));
+    const reviewerKinds = st.kindsByPath.files.filter(kind => reviewerQuestions.some(question => question.kind === kind));
+    const currentFiles = !st.fileWorkspace || st.fileWorkspace === workspace;
+    const files = currentFiles ? st.files : [];
+    const uploads = currentFiles ? st.uploads : [];
     const fromBank = st.method === 'bank';
     const fromFiles = st.method === 'files';
     const fromAI = st.method === 'ai';
@@ -288,10 +300,10 @@ class Component extends DCLogic {
       .map(subject => [subject, st.lessonPicks[subject]]));
     const allBankQuestions = fromBank ? questionsFor(chosenSubjects, Object.keys(types)) : [];
     const uploaded = 'Uploaded reviewers';
-    const fileSubjects = [...new Set(st.uploads.map(question => question.subject || uploaded))];
+    const fileSubjects = [...new Set(uploads.map(question => question.subject || uploaded))];
     const pool = fromBank ? allBankQuestions.filter(({ subject, lesson }) =>
       !chosenLessons[subject] || Object.hasOwn(chosenLessons[subject], lesson)) : fromFiles
-      ? prepared(st.uploads.map(question => ({ ...question, subject: question.subject || uploaded })), fileSubjects, Object.keys(types))
+      ? prepared(uploads.map(question => ({ ...question, subject: question.subject || uploaded })), fileSubjects, Object.keys(types))
       : [];
     const typeCounts = Object.fromEntries(Object.keys(types).map(kind => [kind, pool.filter(question => question.kind === kind).length]));
     const usable = pool.filter(question => kinds.includes(question.kind));
@@ -352,8 +364,9 @@ class Component extends DCLogic {
     const count = fromFiles ? Number(countInput) : Object.values(quotas).reduce((sum, value) => sum + value, 0);
     const scheduleTime = Date.parse(st.whenDate);
     let setupError = '';
-    if (!fromFiles && !selected.length) setupError = 'Pick at least one subject.';
-    else if (fromFiles && !st.files.length) setupError = 'Upload a reviewer or question bank.';
+    if (!workspace) setupError = 'Pick a workspace first.';
+    else if (!fromFiles && !selected.length) setupError = 'Pick at least one subject.';
+    else if (fromFiles && !files.length) setupError = 'Upload a reviewer or choose workspace reviewers.';
     else if (!kinds.length) setupError = 'Pick at least one question type.';
     else if (!available) setupError = 'No questions match this selection. Change the question types or subjects.';
     else if (!fromAI && kinds.some(kind => !typeCounts[kind])) setupError = 'Remove selected question types with zero available questions.';
@@ -362,52 +375,38 @@ class Component extends DCLogic {
     else if (count < kinds.length) setupError = 'Choose at least one item per question type.';
     const scheduleError = st.when === 'later' && !(scheduleTime > Date.now()) ? 'Choose a future date and time.' : '';
     const write = status => this.save({
-      id: st.draftId, name: st.name.trim() || 'My mock exam', status, when: status === 'scheduled' ? scheduleTime : null,
+      id: st.draftId, name: st.name.trim() || 'My mock exam', workspace, status, when: status === 'scheduled' ? scheduleTime : null,
       method: st.method, difficulty: 'Adaptive', minutes: Number(st.dur), topic: st.topic.trim(),
       selected, subs: st.subs, counts: st.counts, quotas: fromFiles ? null : quotas, kinds,
       lessonQuotas: fromFiles ? null : lessonQuotas,
-      count, opt: st.opt, files: fromFiles ? st.files : null,
-      uploads: fromFiles && status === 'draft' ? st.uploads : null, questions: fromFiles ? usable : null,
+      count, opt: st.opt, files: fromFiles ? files : null, fileWorkspace: fromFiles ? st.fileWorkspace : null,
+      uploads: fromFiles && status === 'draft' ? uploads : null, questions: fromFiles ? usable : null,
       choices: status === 'draft' ? {
         subjectMethod: st.subjectMethod, lessonPicks: st.lessonPicks, kindsByPath: st.kindsByPath,
-        fileCount: st.count, ...(fromFiles ? {} : { files: st.files, uploads: st.uploads }),
+        fileCount: st.count, ...(fromFiles ? {} : { files: st.files, uploads: st.uploads, fileWorkspace: st.fileWorkspace }),
       } : null,
     });
-    const closeModal = () => {
-      if (st.busy) return;
-      this.update({ modal: false });
-      requestAnimationFrame(() => document.querySelector('.mock-create-launcher')?.focus());
-    };
     const durations = { 0: 'Untimed', 30: '30 min', 45: '45 min', 60: '1 hour', 90: '1 hr 30 min', 120: '2 hours' };
     const goTo = (setup, method) => {
       this.update({ setup, method });
       this.focusDialog();
     };
     return {
-      modal: st.modal, setup: st.setup, showChoices: !st.setup,
-      title: 'Create a mock exam',
-      intro: !st.setup ? 'Choose how you want to build your adaptive exam.' : fromFiles
-        ? 'Choose reviewer files and set up your exam.' : 'Choose the subjects, lessons and item counts for your exam.',
-      openModal: () => { this.update({ modal: true, setup: false }); this.focusDialog(); }, closeModal,
+      setup: st.setup, showChoices: !st.setup, showSave: !!workspace && st.setup,
+      workspace, needsWorkspace: !workspace, options: this.props.options, changeWorkspace: this.props['change-workspace'],
+      close: this.props.close, methodLabel: fromFiles ? 'Upload files' : 'Subjects and lessons',
       chooseUpload: () => goTo(true, 'files'), chooseSubjects: () => goTo(true, st.subjectMethod),
       backToChoices: () => { if (!st.busy) goTo(false, st.method); },
-      onDialogKey: event => {
-        if (event.key === 'Escape') closeModal();
-        if (event.key !== 'Tab') return;
-        const controls = [...event.currentTarget.querySelectorAll('button:not(:disabled),input:not(:disabled),select:not(:disabled)')];
-        if (event.shiftKey && document.activeElement === controls[0]) {
-          event.preventDefault();
-          controls.at(-1)?.focus();
-        } else if (!event.shiftKey && document.activeElement === controls.at(-1)) {
-          event.preventDefault();
-          controls[0]?.focus();
-        }
-      },
       method: st.method, onMethod: event => this.update({ method: event.target.value, subjectMethod: event.target.value }),
       fromFiles, fromAI, showSubjects: !fromFiles, subRows, available, countInput,
       name: st.name, onName: event => this.update({ name: event.target.value }),
       topic: st.topic, onTopic: event => this.update({ topic: event.target.value }),
-      filesLabel: st.files.join(', '), upload: event => this.upload(Array.from(event.target.files)),
+      filesLabel: files.join(', '), upload: event => this.upload(Array.from(event.target.files)),
+      hasReviewers: reviewerQuestions.length > 0,
+      useReviewers: () => this.update({
+        files: reviewers.map(reviewer => reviewer.name), uploads: reviewerQuestions, fileWorkspace: workspace, count: null,
+        kindsByPath: { ...st.kindsByPath, files: reviewerKinds.length ? reviewerKinds : ['sa'] },
+      }),
       showAvailability: !fromAI,
       typeNote: fromAI ? 'Select one or more types to generate.' : 'Counts show the questions available for each type in this bank.',
       typeRows: Object.entries(types).map(([kind, label]) => {
@@ -426,7 +425,7 @@ class Component extends DCLogic {
       setNow: () => this.update({ when: 'now' }), setLater: () => this.update({ when: 'later' }),
       onWhenDate: event => this.update({ whenDate: event.target.value }),
       busy: !!st.busy, totalLabel: (count || 0) + (count === 1 ? ' item' : ' items'), durLabel: durations[st.dur],
-      summary: (fromFiles ? st.files.length + ' files' : selected.length + ' subjects') + ' · ' + kinds.length + (kinds.length === 1 ? ' question type' : ' question types') + ' · Adaptive',
+      summary: (fromFiles ? files.length + ' files' : selected.length + ' subjects') + ' · ' + kinds.length + (kinds.length === 1 ? ' question type' : ' question types') + ' · Adaptive',
       notice: st.busy || st.error || setupError || scheduleError,
       draftDisabled: !!(st.busy || setupError), createDisabled: !!(st.busy || setupError || scheduleError),
       saveDraft: () => { if (!setupError) write('draft'); },

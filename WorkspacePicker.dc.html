@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Workspace picker</title><script src="./support.js"></script></head>
+<body>
+<x-dc>
+<div style="display:flex;flex-direction:column;gap:6px;background:#F5F7FB;border-radius:16px;padding:14px">
+<span style="font-size:12px;font-weight:800;letter-spacing:.06em;color:#5A6280">STEP 1 · WORKSPACE</span>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">Which workspace is this for?
+<span id="workspace-picker-help" style="font-weight:500;font-size:12px;color:#4A5270">{{ help }}</span>
+<select value="{{ workspace }}" onChange="{{ change }}" disabled="{{ disabled }}" aria-label="Which workspace is this for?" aria-describedby="workspace-picker-help" style="height:44px;border-radius:12px;border:1.5px solid #C4CAD9;padding:0 10px;font:inherit;font-weight:600;background:#FFF">
+<option value="">Pick a workspace…</option>
+<sc-for list="{{ options }}" as="option"><option value="{{ option }}">{{ option }}</option></sc-for>
+<option value="__new">+ New workspace</option>
+</select>
+</label>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() { return this.props; }
+}
+</script>
+</body>
+</html>

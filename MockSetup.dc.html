@@ -81,7 +81,7 @@ const savedMocks = collegeQuestionBank.mocks().map((mock, i) => {
   const draft = mock.status === 'draft';
   const method = { bank: 'Question bank', ai: 'AI generated' }[mock.method];
   return {
-    name: mock.name, files: mock.files || [method, mock.difficulty, ...mock.selected].filter(Boolean), items: mock.count,
+    name: mock.name, files: [mock.workspace, ...(mock.files || [method, mock.difficulty, ...mock.selected])].filter(Boolean), items: mock.count,
     time: mock.minutes ? mock.minutes + ' min' : 'Untimed', date: dateLabel(mock.createdAt, { month: 'short', day: 'numeric' }),
     when: mock.when ? dateLabel(mock.when, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '',
     taken, score: scored ? mock.bestScore + '%' : '—', scoreLabel: scored ? 'Best score' : taken ? 'Completed' : draft ? 'Draft' : mock.when ? 'Scheduled' : 'Ready',
