@@ -23,6 +23,13 @@ body{margin:0;background:#F5F7FB}
 .rb-scroll{scrollbar-width:none;-ms-overflow-style:none}
 .rb-scroll::-webkit-scrollbar{display:none}
 a{color:#3B3FD8}a:hover{color:#272AA8}
+.home-demo{position:relative;max-width:1180px;margin:0 auto;padding:0 24px clamp(48px,7vw,96px)}
+.home-demo-frame{position:relative}
+.home-demo-frame::before{content:"";position:absolute;inset:12px -8px -8px 12px;background:#3B3FD8;border-radius:clamp(16px,3vw,40px);transform:rotate(1deg)}
+.home-demo video{position:relative;display:block;width:100%;height:auto;aspect-ratio:16/9;background:#10162F;border-radius:clamp(16px,3vw,40px);box-shadow:0 24px 52px rgba(16,22,47,.16)}
+.home-demo details{position:relative;margin:24px 0 0;color:#4A5270;font-size:14px;line-height:1.55}
+.home-demo summary{width:fit-content;color:#3B3FD8;font-weight:700;cursor:pointer}
+.home-demo details ol{margin:10px 0 0;padding-inline-start:23px}
 .home-how{max-width:1240px;margin:0 auto;padding:clamp(48px,6vw,80px) 24px;display:grid;gap:28px}
 .home-how-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px}
 .home-how-eyebrow{color:#3B3FD8;font-size:13px;font-weight:800;letter-spacing:.1em}
@@ -56,21 +63,22 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <p style="margin: 0; font-size: 19px; line-height: 1.65; color: #4A5270; max-width: 640px">Reviewers, practice tests, AI study tools and educator-led review programs in one place — made with scholars and passers who have walked the same path.</p>
 </div>
 </div>
-<!-- ===== HERO VIDEO (below, centered) ===== -->
-<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 0 24px 96px">
-<div style="position: relative; max-width: 1180px; width: 100%; margin: 0 auto">
-<div style="position: absolute; inset: 18px -14px -14px 18px; background: #3B3FD8; border-radius: 40px; transform: rotate(1.5deg)" aria-hidden="true"></div>
-<div style="position: relative; aspect-ratio: 16 / 9; background: #10162F; border-radius: 40px; overflow: hidden; box-shadow: 0 30px 60px rgba(16,22,47,0.16)">
-<!-- Option A: your own MP4 (put the file in a videos/ folder next to this page) -->
-<video controls preload="metadata" playsinline poster="videos/rebyu-demo-poster.jpg" style="width: 100%; height: 100%; display: block; object-fit: cover">
+<div class="home-demo" id="product-demo">
+<div class="home-demo-frame">
+<video controls preload="none" playsinline poster="videos/rebyu-demo-poster.jpg" aria-label="Rebyu product walkthrough">
 <source src="videos/rebyu-demo.mp4" type="video/mp4">
-Your browser does not support the video tag.
+<a href="videos/rebyu-demo.mp4">Download the Rebyu product walkthrough</a>
 </video>
-<!-- Option B: YouTube instead. Delete the <video> above and use this, replacing VIDEO_ID:
-<iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Rebyu demo" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen style="width: 100%; height: 100%; border: 0"></iframe>
--->
 </div>
-</div>
+<details>
+<summary>Video transcript</summary>
+<ol>
+<li>The Dashboard shows today’s study plan, readiness estimate, and exam countdown.</li>
+<li>In Workspace, create a mock exam from your reviewers or choose subjects and lessons.</li>
+<li>Open the AI Tutor beside a lesson to get help as you study.</li>
+<li>Browse review centers and independent educators in the Educators directory.</li>
+</ol>
+</details>
 </div>
 </section>
 
