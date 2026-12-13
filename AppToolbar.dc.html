@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>App toolbar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+.app-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:2;width:100%;min-width:0;box-sizing:border-box;font-family:Inter,system-ui,sans-serif}
+.app-search{flex:1 1 0;max-width:440px;min-width:0;position:relative}
+.app-search-field{display:flex;align-items:center;gap:10px;height:46px;box-sizing:border-box;padding:0 14px;border:1px solid #E3E7F0;border-radius:14px;background:#fff;color:#4A5270}
+.app-search-field svg{flex:none}
+.app-search-field:focus-within{border-color:#3B3FD8;box-shadow:0 0 0 2px #E4E5FF}
+.app-tools .app-search-field input{box-sizing:border-box;width:100%;min-width:0;min-height:0;height:100%;padding:0;border:0;outline:0;background:transparent;color:#10162F;font:inherit;font-size:14px}
+.app-notifications{flex:none;position:relative}
+.app-bell{border:1px solid #E3E7F0;border-radius:14px;background:#fff;color:#10162F;font:inherit;font-weight:700;cursor:pointer}
+.app-bell{position:relative;width:46px;height:46px;display:grid;place-items:center;padding:0}
+.app-bell[aria-expanded="true"]{background:#ECEDFF;color:#3B3FD8;border-color:#D5D7FF}
+.app-bell-count{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;box-sizing:border-box;display:grid;place-items:center;padding:0 4px;border:2px solid #F5F7FB;border-radius:99px;background:#3B3FD8;color:#fff;font-size:10px}
+.app-tool-panel{position:absolute;top:calc(100% + 8px);box-sizing:border-box;padding:8px;border:1px solid #E3E7F0;border-radius:18px;background:#fff;box-shadow:0 14px 32px rgba(16,22,47,.14)}
+.app-search-results{inset-inline:0;max-height:min(320px,50vh);overflow:auto}
+.app-notification-panel{right:0;width:min(360px,calc(100vw - 32px))}
+.app-tool-panel ul{list-style:none;margin:0;padding:0}
+.app-tool-panel li + li{margin-top:4px}
+.app-tools .app-tool-link{display:grid;gap:4px;padding:10px 12px;border-radius:10px;color:#10162F;text-decoration:none;overflow-wrap:anywhere;font-size:14px;font-weight:400;line-height:1.35}
+.app-tool-link:hover,.app-tool-link:focus-visible{background:#F5F7FB;color:#10162F}
+.app-tool-link[data-unread="true"]{background:#ECEDFF}
+.app-tool-link span,.app-search-empty{color:#4A5270;font-size:13px}
+.app-search-empty{margin:0;padding:10px 12px}
+.app-visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.app-notification-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;padding:4px 8px 8px}
+.app-tools .app-notification-heading h2{margin:0;font:700 16px/1.3 Inter,system-ui,sans-serif;letter-spacing:normal}
+.app-notification-heading button{border:0;background:transparent;min-height:34px;padding:0;color:#3B3FD8;cursor:pointer;font:inherit;font-size:13px;font-weight:700}
+.app-notification-heading button:disabled{color:#5A6280;cursor:default}
+.app-tools :is(button,a):focus-visible{outline:2px solid #3B3FD8;outline-offset:2px}
+
+.app-tools[data-spaced="true"]{margin-bottom:20px}
+.app-tools[data-role="instructor"] .app-bell-count{background:#0F6B5A}
+.app-tools[data-role="instructor"] .app-bell[aria-expanded="true"],.app-tools[data-role="instructor"] .app-tool-link[data-unread="true"]{background:#DDF5EF;color:#0F6B5A;border-color:#B9E4D8}
+@media(max-width:800px){
+  .app-sidebar-column{flex:1 1 100%!important;max-width:none!important;min-width:0!important}
+  .app-sidebar-column + main{padding-inline:16px!important}
+  .app-sidebar-column .app-sidebar-toggle{display:block;margin:16px 16px 0;padding:10px 14px;border:1px solid #E3E7F0;border-radius:14px;background:#fff;color:#10162F;font:700 14px Inter,system-ui,sans-serif;cursor:pointer}
+  .app-sidebar-column .app-sidebar-toggle:focus-visible{outline:2px solid #3B3FD8;outline-offset:2px}
+  .app-sidebar-column nav[data-mobile-open="false"]{display:none!important}
+  .app-sidebar-column nav[data-mobile-open="true"]{min-height:auto!important}
+  .app-tools .app-search-field input{font-size:16px}
+}
+@media print{.app-tools{display:none}}
+</style>
+</helmet>
+<header id="app-tools" class="app-tools" data-spaced="{{ spaced }}" data-role="{{ role }}" onFocusOut="{{ dismissUnfocusedTool }}">
+  <form class="app-search" role="search" aria-label="{{ searchRegion }}" onSubmit="{{ submitSearch }}" onKeyDown="{{ searchKeys }}">
+    <div class="app-search-field">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+      <input id="app-search" type="search" value="{{ searchQuery }}" onInput="{{ updateSearch }}" onFocus="{{ openSearch }}" onClick="{{ openSearch }}" aria-label="{{ searchLabel }}" aria-controls="app-search-results" placeholder="{{ searchPlaceholder }}" autocomplete="off">
+    </div>
+    <div id="app-search-results" class="app-tool-panel app-search-results" hidden="{{ hideSearchResults }}">
+      <ul aria-label="Search results">
+        <sc-for list="{{ searchResults }}" as="result" hint-placeholder-count="4">
+          <li><a class="app-tool-link" href="{{ result.href }}"><b>{{ result.title }}</b><span>{{ result.kind }}</span></a></li>
+        </sc-for>
+      </ul>
+      <sc-if value="{{ noSearchResults }}"><p class="app-search-empty" role="status">No matches for “{{ searchQuery }}”.</p></sc-if>
+    </div>
+  </form>
+  <div class="app-notifications" onKeyDown="{{ notificationKeys }}">
+    <button id="app-bell" class="app-bell" type="button" aria-label="{{ notificationLabel }}" aria-controls="app-notification-panel" aria-expanded="{{ notificationExpanded }}" onClick="{{ toggleNotifications }}">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4zM10 21h4"></path></svg>
+      <sc-if value="{{ hasUnread }}" hint-placeholder-val="{{ true }}"><span class="app-bell-count" aria-hidden="true">{{ unreadCount }}</span></sc-if>
+    </button>
+    <section id="app-notification-panel" class="app-tool-panel app-notification-panel" aria-labelledby="app-notification-title" hidden="{{ hideNotifications }}">
+      <div class="app-notification-heading">
+        <h2 id="app-notification-title">Notifications</h2>
+        <button type="button" onClick="{{ markAllNotificationsRead }}" disabled="{{ allNotificationsRead }}">Mark all as read</button>
+      </div>
+      <ul>
+        <sc-for list="{{ notifications }}" as="notice" hint-placeholder-count="2">
+          <li><a class="app-tool-link" href="{{ notice.href }}" data-unread="{{ notice.unread }}" onClick="{{ notice.markRead }}"><b>{{ notice.title }}</b><span>{{ notice.detail }}</span><sc-if value="{{ notice.isUnread }}"><span class="app-visually-hidden">Unread</span></sc-if></a></li>
+        </sc-for>
+      </ul>
+    </section>
+  </div>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"role":{"editor":"enum","options":["learner","instructor","educator"],"default":"learner"},"spaced":{"editor":"boolean","default":false},"$preview":{"width":1024,"height":64}}'>
+const learnerTools = [
+  { title: 'Calendar', kind: 'Study plan', href: 'Calendar.dc.html' },
+  { title: 'Workspace', kind: 'Organize reviewers and study activities', href: 'Workspace.dc.html' },
+  { title: 'College Prep', kind: 'Lessons and mock exams', href: 'CollegePrep.dc.html' },
+  { title: 'My programs', kind: 'Review programs', href: 'MyPrograms.dc.html' },
+  { title: 'Mistake bank', kind: 'Review missed questions', href: 'MistakeBank.dc.html' },
+  { title: 'Library', kind: 'Saved study materials', href: 'Library.dc.html' },
+  { title: 'Videos', kind: 'Video lessons', href: 'Videos.dc.html' },
+  { title: 'Educators', kind: 'Review centers and creators', href: 'Educators.dc.html' },
+  { title: 'Study Mode', kind: 'Study with the AI Tutor', href: 'Workspace.dc.html?tool=study' },
+  { title: 'Guided Dialogue', kind: 'Answer questions from your reviewers', href: 'Workspace.dc.html?tool=guided' },
+  { title: 'Cheat sheet', kind: 'Summarize your reviewers', href: 'Workspace.dc.html?tool=cheat' },
+  { title: 'AI usage', kind: 'Credits and activity', href: 'Profile.dc.html?tab=ai' },
+];
+const learnerNotices = [
+  { id: 'study-plan', title: 'Your study plan is ready', detail: 'See your upcoming tasks in Calendar.', href: 'Calendar.dc.html' },
+  { id: 'mistakes', title: '6 saved mistakes to review', detail: 'Revisit missed questions in your Mistake bank.', href: 'MistakeBank.dc.html' },
+];
+const readNoticesKey = 'rebyu-dashboard-read-notices';
+
+const roleSearch = {
+  learner: {
+    region: 'Learner', label: 'Search workspaces, study tasks, and tools', placeholder: 'Search your study tools',
+    tools: learnerTools, notices: learnerNotices,
+  },
+  instructor: {
+    region: 'Instructor', label: 'Search courses, classes, and teaching tools', placeholder: 'Search courses, classes, and tools',
+    tools: [
+      { title: 'My assigned courses', kind: 'Courses and assessments', href: 'InstCourses.dc.html' },
+      { title: 'Live classes', kind: 'Teaching schedule and meeting links', href: 'InstSchedule.dc.html' },
+      { title: 'Students & Q&A', kind: 'Roster and learner questions', href: 'InstStudents.dc.html' },
+      { title: 'Answers to grade', kind: 'Grading inbox', href: 'InstStudents.dc.html?tab=grade' },
+      { title: 'Unanswered questions', kind: 'Student Q&A', href: 'InstStudents.dc.html?tab=qa' },
+      { title: 'LET Full Review 2027', kind: 'Assigned course', href: 'InstCourses.dc.html?course=0' },
+      { title: 'LET Secondary Math Major', kind: 'Assigned course', href: 'InstCourses.dc.html?course=1' },
+      { title: 'My profile', kind: 'Instructor account', href: 'InstProfile.dc.html' },
+    ],
+    notices: [
+      { id: 'grading', title: '5 answers to grade', detail: 'Review written submissions in the grading inbox.', href: 'InstStudents.dc.html?tab=grade' },
+      { id: 'live-class', title: 'The LET Math Q&A needs a meeting link', detail: 'Open your schedule to add the link.', href: 'InstSchedule.dc.html' },
+    ],
+  },
+  educator: {
+    region: 'Educator', label: 'Search programs, students, and portal tools', placeholder: 'Search programs, students, and tools',
+    tools: [
+      { title: 'Review programs', kind: 'Courses, drafts, and publishing', href: 'Courses.dc.html' },
+      { title: 'Create review program', kind: 'Course editor', href: 'CourseEditor.dc.html?new=1' },
+      { title: 'Channel', kind: 'Manage videos and replays', href: 'EduVideos.dc.html' },
+      { title: 'Students', kind: 'Enrollments and learner progress', href: 'Students.dc.html' },
+      { title: 'Wallet & payouts', kind: 'Earnings and center billing', href: 'Wallet.dc.html' },
+      { title: 'AI Tools', kind: 'AI credits and usage', href: 'AICredits.dc.html' },
+      { title: 'Payout verification', kind: 'KYC and payout setup', href: 'PayoutKYC.dc.html' },
+      { title: 'Profile & team', kind: 'Center profile and staff', href: 'CenterProfile.dc.html' },
+    ],
+    notices: [
+      { id: 'verification', title: 'Payout verification is pending', detail: 'Continue verification to receive payouts.', href: 'PayoutKYC.dc.html' },
+      { id: 'drafts', title: '2 review program drafts', detail: 'Open Courses to continue working on your drafts.', href: 'Courses.dc.html' },
+    ],
+  },
+};
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.role = Object.hasOwn(roleSearch, props.role) ? props.role : 'learner';
+    this.storageKey = this.role === 'learner' ? readNoticesKey : readNoticesKey + '-' + this.role;
+    this.state = { openTool: null, searchQuery: '', readNotices: this.storedReadNotices() };
+  }
+
+  storedReadNotices() {
+    try {
+      const stored = JSON.parse(localStorage.getItem(this.storageKey));
+      return Array.isArray(stored) ? stored : [];
+    } catch {
+      return [];
+    }
+  }
+
+  componentDidMount() {
+    const listener = new AbortController();
+    const options = { signal: listener.signal };
+    document.addEventListener('pointerdown', event => {
+      if (this.state.openTool && !event.target.closest('#app-tools')) this.setState({ openTool: null });
+    }, options);
+    window.addEventListener('storage', event => {
+      if (event.key === this.storageKey || event.key === null) this.setState({ readNotices: this.storedReadNotices() });
+    }, options);
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) this.setState({ readNotices: this.storedReadNotices(), openTool: null });
+    }, options);
+    window.addEventListener('pagehide', event => {
+      if (!event.persisted) listener.abort();
+    }, options);
+    if (this.role === 'learner') {
+      const load = [];
+      if (!window.rebyuLearnerStudyTasks) load.push(import('./learner-study-tasks.js'));
+      if (!window.rebyuWorkspaceReviewers) load.push(import('./workspace-reviewers.js'));
+      if (load.length) Promise.allSettled(load).then(() => this.setState({}));
+    }
+  }
+
+  markNoticesRead(ids) {
+    const readNotices = [...new Set([...this.storedReadNotices(), ...this.state.readNotices, ...ids])];
+    try { localStorage.setItem(this.storageKey, JSON.stringify(readNotices)); } catch {}
+    this.setState({ readNotices });
+  }
+
+  renderVals() {
+    const st = this.state;
+    const { region, label, placeholder, tools, notices } = roleSearch[this.role];
+    const searchText = st.searchQuery.trim().toLowerCase();
+    const searchWords = searchText.split(/\s+/);
+    const entries = this.role === 'learner' && searchText
+      ? [
+          ...(window.rebyuLearnerStudyTasks || []),
+          ...(window.rebyuWorkspaceReviewers?.names() || []).map(name => ({
+            title: name, kind: 'Workspace', href: 'WorkspaceFolder.dc.html?ws=' + encodeURIComponent(name),
+          })),
+          ...tools,
+        ]
+      : tools;
+    const searchResults = searchText ? entries.filter(item => {
+      const indexed = (item.title + ' ' + item.kind).toLowerCase();
+      return searchWords.every(word => indexed.includes(word));
+    }).slice(0, 8) : [];
+    const notifications = notices.map(notice => {
+      const isUnread = !st.readNotices.includes(notice.id);
+      return { ...notice, isUnread, unread: String(isUnread), markRead: () => this.markNoticesRead([notice.id]) };
+    });
+    const unreadCount = notifications.filter(notice => notice.isUnread).length;
+    const notificationsOpen = st.openTool === 'notifications';
+    return {
+      role: this.role, spaced: String(this.props.spaced ?? false),
+      searchRegion: region, searchLabel: label, searchPlaceholder: placeholder,
+      searchQuery: st.searchQuery,
+      searchResults, hideSearchResults: st.openTool !== 'search' || !searchText,
+      noSearchResults: !!searchText && !searchResults.length,
+      updateSearch: event => this.setState({ searchQuery: event.target.value, openTool: 'search' }),
+      openSearch: () => this.setState({ openTool: 'search' }),
+      submitSearch: event => {
+        event.preventDefault();
+        if (searchResults.length) location.href = searchResults[0].href;
+      },
+      searchKeys: event => {
+        if (event.key === 'Escape' && this.state.openTool === 'search') {
+          event.preventDefault();
+          document.getElementById('app-search')?.focus();
+          this.setState({ openTool: null });
+        }
+        if (event.key === 'ArrowDown' && event.target.id === 'app-search' && searchResults.length) {
+          event.preventDefault();
+          this.setState({ openTool: 'search' });
+          queueMicrotask(() => document.querySelector('#app-search-results a')?.focus());
+        }
+      },
+      notifications, unreadCount, hasUnread: unreadCount > 0, allNotificationsRead: unreadCount === 0,
+      notificationLabel: unreadCount ? 'Notifications, ' + unreadCount + ' unread' : 'Notifications',
+      notificationExpanded: String(notificationsOpen), hideNotifications: !notificationsOpen,
+      toggleNotifications: () => this.setState({ openTool: notificationsOpen ? null : 'notifications' }),
+      markAllNotificationsRead: () => this.markNoticesRead(notices.map(notice => notice.id)),
+      notificationKeys: event => {
+        if (event.key !== 'Escape' || !notificationsOpen) return;
+        event.preventDefault();
+        document.getElementById('app-bell')?.focus();
+        this.setState({ openTool: null });
+      },
+      dismissUnfocusedTool: event => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) this.setState({ openTool: null });
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

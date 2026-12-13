@@ -18,8 +18,9 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 </style>
 </helmet>
 <div style="display: flex; flex-wrap: wrap; width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F; position: relative">
-<div style="flex: 1 1 248px; max-width: 280px; min-width: 220px"><dc-import name="PortalNav" role="instructor" active="courses" hint-size="100%,1000px"></dc-import></div>
+<div class="app-sidebar-column" style="flex: 1 1 248px; max-width: 280px; min-width: 220px"><dc-import name="PortalNav" role="instructor" active="courses" hint-size="100%,1000px"></dc-import></div>
 <main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<dc-import name="AppToolbar" role="instructor" hint-size="100%,46px"></dc-import>
 
 <!-- LIST VIEW: clean course cards -->
 <sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}">

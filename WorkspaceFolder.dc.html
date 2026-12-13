@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebyu — Workspace folder</title>
 <script src="./workspace-reviewers.js"></script>
 <script src="./cheat-sheets.js"></script>
@@ -17,8 +18,9 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </style>
 </helmet>
 <div style="display: flex; flex-wrap: wrap; width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F">
-<div style="flex: 1 1 248px; max-width: 280px; min-width: 220px"><dc-import name="Sidebar" active="workspace" hint-size="100%,1000px"></dc-import></div>
+<div class="app-sidebar-column" style="flex: 1 1 248px; max-width: 280px; min-width: 220px"><dc-import name="Sidebar" active="workspace" hint-size="100%,1000px"></dc-import></div>
 <main style="flex: 999 1 560px; min-width: 0; padding: 24px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<dc-import name="AppToolbar" hint-size="100%,46px"></dc-import>
 
 <nav aria-label="Breadcrumb" style="font-size: 14px; font-weight: 600; color: #4A5270"><a href="Workspace.dc.html" style="text-decoration: none">Workspace</a> <span aria-hidden="true">›</span> <span>My workspaces</span> <span aria-hidden="true">›</span> <b style="color: #10162F">{{ name }}</b></nav>
 

@@ -12,9 +12,11 @@
 <style>
 body{margin:0}
 a{color:#3B3FD8}a:hover{color:#272AA8}
+.app-sidebar-toggle{display:none}
 </style>
 </helmet>
-<nav aria-label="Learner" style="width: 100%; min-height: 1000px; box-sizing: border-box; background: #FFFFFF; border-right: 1px solid #E3E7F0; padding: 24px 16px; display: flex; flex-direction: column; gap: 20px; font-family: Inter, system-ui, sans-serif; color: #10162F">
+<button class="app-sidebar-toggle" type="button" aria-expanded="{{ mobileExpanded }}" onClick="{{ toggleMobile }}">Learner menu</button>
+<nav aria-label="Learner" data-mobile-open="{{ mobileExpanded }}" style="width: 100%; min-height: 1000px; box-sizing: border-box; background: #FFFFFF; border-right: 1px solid #E3E7F0; padding: 24px 16px; display: flex; flex-direction: column; gap: 20px; font-family: Inter, system-ui, sans-serif; color: #10162F">
 <a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #10162F; padding: 0 8px">
 <span style="width: 34px; height: 34px; border-radius: 10px; background: #3B3FD8; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 19px">R</span>
 <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px">Rebyu</span>
@@ -54,17 +56,19 @@ style: base + (id === active ? ' background: #ECEDFF; color: #3B3FD8;' : ' color
 });
 const { credits } = learnerPackages.balance();
 return {
+mobileExpanded: String(!!this.state.mobile),
+toggleMobile: () => this.setState({ mobile: !this.state.mobile }),
 creditBalance: credits.toLocaleString(),
 groups: [
 { label: 'Learning', items: [
 mk('dashboard', 'Dashboard', 'Dashboard.dc.html', 'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z'),
 mk('programs', 'My programs', 'MyPrograms.dc.html', 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM16.5 13v7M13 16.5h7'),
-mk('prep', 'College Prep', 'CollegePrep.dc.html', 'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5'),
 mk('workspace', 'Workspace', 'Workspace.dc.html', 'M3 7h6l2 2h10v10H3z'),
 mk('mistakes', 'Mistake bank', 'MistakeBank.dc.html', 'M4 12a8 8 0 1 0 3-6.2M4 4v4h4'),
 mk('calendar', 'Calendar', 'Calendar.dc.html', 'M4 6h16v15H4zM4 10h16M9 3v4M15 3v4')
 ]},
 { label: 'Explore', items: [
+mk('prep', 'College Prep', 'CollegePrep.dc.html', 'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5'),
 mk('educators', 'Educators', 'Educators.dc.html', 'M4 21V9l8-5 8 5v12M9 21v-6h6v6'),
 mk('community', 'Community', 'Community.dc.html', 'M4 5h16v11H9l-5 4z', true),
 mk('videos', 'Videos', 'Videos.dc.html', 'M4 5h16v14H4zM10 9l5 3-5 3z')

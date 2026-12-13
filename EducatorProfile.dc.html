@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebyu — Educator profile</title>
 <script src="./support.js?v=4"></script>
 <script src="./program-catalog.js"></script>
@@ -16,9 +17,12 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </style>
 </helmet>
 <div style="display: flex; flex-wrap: wrap; width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F; position: relative">
-<div style="flex: 1 1 248px; max-width: 280px; min-width: 220px"><dc-import name="Sidebar" active="educators" hint-size="100%,1000px"></dc-import></div>
+<div class="app-sidebar-column" style="flex: 1 1 248px; max-width: 280px; min-width: 220px"><dc-import name="Sidebar" active="educators" hint-size="100%,1000px"></dc-import></div>
 <sc-if value="{{ showProgramCatalog }}">
 <main style="flex: 999 1 560px; min-width: 0; padding: 0 0 48px; box-sizing: border-box; display: flex; flex-direction: column">
+<div style="padding: 24px clamp(16px, 3vw, 32px) 20px">
+<dc-import name="AppToolbar" hint-size="100%,46px"></dc-import>
+</div>
 <div style="height: 220px; background: #8E91FF; position: relative">
 <a href="Educators.dc.html" style="position: absolute; left: 32px; top: 24px; padding: 10px 14px; border-radius: 12px; background: #FFFFFF; color: #10162F; text-decoration: none; font-weight: 600; font-size: 14px">‹ All educators</a>
 <svg width="100%" height="220" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0"><circle cx="1050" cy="40" r="120" fill="#FFC93C" opacity="0.6"></circle><circle cx="880" cy="200" r="90" fill="#FFFFFF" opacity="0.25"></circle></svg>
@@ -114,6 +118,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </sc-if>
 <sc-if value="{{ programPreviewOpen }}">
 <main style="flex:999 1 560px;min-width:0;box-sizing:border-box;padding:clamp(16px,3vw,32px);display:grid;align-content:start;gap:22px">
+<dc-import name="AppToolbar" hint-size="100%,46px"></dc-import>
 <a href="EducatorProfile.dc.html" style="justify-self:start;font-size:14px;font-weight:700;text-decoration:none">← Bituin Review Hub programs</a>
 <dc-import name="CourseHeader" course="{{ previewHeader }}"></dc-import>
 <dc-import name="CoursePreview" config="{{ previewConfig }}"></dc-import>
