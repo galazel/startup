@@ -6,7 +6,6 @@
 <title>Rebyu — Educators</title>
 <script src="./support.js"></script>
 <script src="./educator-directory.js"></script>
-<script src="./program-catalog.js"></script>
 </head>
 <body>
 <x-dc>
@@ -23,18 +22,13 @@
 <dc-import name="AppToolbar" hint-size="100%,46px"></dc-import>
 <header class="edu-heading">
   <h1>Educators</h1>
-  <p>Find review centers and independent creators offering online or hybrid exam prep.</p>
+  <p>Find review centers and independent creators for your exam prep.</p>
 </header>
 
 <div class="edu-filters" aria-label="Educator filters" role="group">
   <label class="edu-field">Educator type
     <select value="{{ type }}" onChange="{{ selectType }}">
       <option value="">All educators</option><option value="Review Center">Review Centers</option><option value="Independent Creator">Independent Creators</option>
-    </select>
-  </label>
-  <label class="edu-field">Program format
-    <select value="{{ format }}" onChange="{{ selectFormat }}">
-      <option value="">All formats</option><option>Online</option><option>Hybrid</option>
     </select>
   </label>
   <label class="edu-field">Sort
@@ -87,7 +81,7 @@
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
-const defaultFilters = { type: '', format: '', sort: 'popular', query: '' };
+const defaultFilters = { type: '', sort: 'popular', query: '' };
 const sortBy = {
   popular: (a, b) => b.learners - a.learners,
   programs: (a, b) => b.programs - a.programs,
@@ -101,24 +95,18 @@ class Component extends DCLogic {
   }
 
   renderVals() {
-    const { type, format, sort, query } = this.state;
+    const { type, sort, query } = this.state;
     const terms = query.toLowerCase().trim().split(/\s+/);
     const cards = educatorDirectory.list.filter(educator => {
       if (type && educator.kind !== type) return false;
-      if (format && !programCatalog.forEducator(educator.id).some(program => program.format === format)) return false;
       const searchable = [educator.name, educator.kind, educator.place, ...educator.tags].join(' ').toLowerCase();
       return terms.every(term => searchable.includes(term));
-    }).sort(sortBy[sort]).map(educator => {
-      const query = new URLSearchParams(educator.href.split('?')[1]);
-      if (format) query.set('format', format);
-      return { ...educator, href: 'EducatorProfile.dc.html' + (query.size ? '?' + query : '') };
-    });
+    }).sort(sortBy[sort]);
 
     return {
-      cards, type, format, sort, query, noResults: cards.length === 0,
+      cards, type, sort, query, noResults: cards.length === 0,
       resultCount: cards.length + (cards.length === 1 ? ' educator found' : ' educators found'),
       selectType: event => this.setState({ type: event.target.value }),
-      selectFormat: event => this.setState({ format: event.target.value }),
       selectSort: event => this.setState({ sort: event.target.value }),
       search: event => this.setState({ query: event.target.value }),
       clear: () => this.setState(defaultFilters),
