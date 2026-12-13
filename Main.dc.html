@@ -23,6 +23,25 @@ body{margin:0;background:#F5F7FB}
 .rb-scroll{scrollbar-width:none;-ms-overflow-style:none}
 .rb-scroll::-webkit-scrollbar{display:none}
 a{color:#3B3FD8}a:hover{color:#272AA8}
+.home-how{max-width:1240px;margin:0 auto;padding:clamp(48px,6vw,80px) 24px;display:grid;gap:28px}
+.home-how-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px}
+.home-how-eyebrow{color:#3B3FD8;font-size:13px;font-weight:800;letter-spacing:.1em}
+.home-how h2{margin:8px 0 0;font-family:'Bricolage Grotesque',Inter,sans-serif;font-size:clamp(32px,5vw,48px);font-weight:800;line-height:1.08;letter-spacing:-.02em}
+.home-how-tabs{display:flex;gap:4px;border:1px solid #E3E7F0;border-radius:16px;background:#fff;padding:5px}
+.home-how-tabs button{min-height:42px;border:0;border-radius:11px;background:transparent;color:#4A5270;padding:10px 16px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.home-how-tabs button[aria-selected="true"]{background:#10162F;color:#fff}
+.home-how-tabs button[aria-selected="false"]:hover{background:#F5F7FB;color:#10162F}
+.home-how-panel{display:grid;justify-items:start;gap:24px;min-width:0}
+.home-how-steps{align-self:stretch;justify-self:stretch;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.home-how-card{display:grid;align-content:start;gap:12px;background:#fff;border:1px solid #E3E7F0;border-radius:22px;padding:24px;min-width:0}
+.home-how-number{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--how-tint);color:var(--how-accent);font-size:16px;font-weight:800}
+.home-how-card h3{margin:0;color:#10162F;font-size:20px;line-height:1.25}
+.home-how-card p{margin:0;color:#4A5270;font-size:16px;line-height:1.55}
+.home-how-cta{display:inline-flex;align-items:center;gap:10px;padding:14px 20px;border-radius:13px;background:#10162F;color:#fff;font-weight:700;text-decoration:none}
+.home-how-cta:hover{background:#252D51;color:#fff}
+.home-how :is(button,a,[role="tabpanel"]):focus-visible{outline:3px solid #3B3FD8;outline-offset:3px}
+@media(max-width:720px){.home-how-steps{grid-template-columns:minmax(0,1fr);gap:12px}.home-how-card{padding:20px}.home-how-tabs{width:100%;box-sizing:border-box}.home-how-tabs button{flex:1;min-width:0;padding:10px 5px}}
+@media(max-width:420px){.home-how{padding-inline:18px}}
 </style>
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #10162F; background: #F5F7FB; width: 100%">
@@ -76,23 +95,21 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 12px"><sc-for list="{{ aboutStats }}" as="s" hint-placeholder-count="3"><div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: 18px 20px; display: flex; gap: 14px; align-items: center"><span style="width: 12px; height: 44px; border-radius: 6px; background: {{ s.c }}; flex: none"></span><div><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 800">{{ s.v }}</div><div style="font-size: 14px; color: #4A5270">{{ s.l }}</div></div></div></sc-for></div>
 </section>
 
-<section id="how" style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end; justify-content: space-between">
-<div style="display: flex; flex-direction: column; gap: 12px"><span style="font-size: 13px; font-weight: 800; letter-spacing: 0.1em; color: #3B3FD8">HOW IT WORKS</span><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 52px">Three Ways to Get Started.</h2></div>
-<div role="tablist" aria-label="Role" style="display: flex; gap: 4px; background: #FFFFFF; border: 1px solid #E3E7F0; padding: 5px; border-radius: 16px">
-<sc-for list="{{ howTabs }}" as="t" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
+<section id="how" class="home-how" aria-labelledby="how-title">
+<div class="home-how-header">
+<div><span class="home-how-eyebrow">HOW IT WORKS</span><h2 id="how-title">Get started with Rebyu</h2></div>
+<div class="home-how-tabs" role="tablist" aria-label="Role" onKeyDown="{{ howKeys }}">
+<sc-for list="{{ howTabs }}" as="t" hint-placeholder-count="3"><button type="button" role="tab" id="{{ t.id }}" aria-controls="how-panel" aria-selected="{{ t.sel }}" tabindex="{{ t.tabIndex }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for>
 </div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+<div id="how-panel" class="home-how-panel" role="tabpanel" aria-labelledby="{{ howActiveTab }}" tabindex="0" style="--how-accent: {{ howAccent }}; --how-tint: {{ howTint }}">
+<ol class="home-how-steps" role="list">
 <sc-for list="{{ howSteps }}" as="s" hint-placeholder-count="3">
-<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 14px; position: relative">
-<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 72px; font-weight: 800; line-height: 0.9; color: {{ s.c }}">{{ s.n }}</span>
-<h3 style="margin: 0; font-size: 22px">{{ s.t }}</h3>
-<p style="margin: 0; color: #4A5270; line-height: 1.55">{{ s.x }}</p>
-</div>
+<li class="home-how-card"><span class="home-how-number" aria-hidden="true">{{ s.n }}</span><h3>{{ s.t }}</h3><p>{{ s.x }}</p></li>
 </sc-for>
+</ol>
+<a href="{{ howHref }}" class="home-how-cta">{{ howCta }} <span aria-hidden="true">→</span></a>
 </div>
-<a href="{{ howHref }}" style="align-self: flex-start; padding: 15px 24px; border-radius: 14px; background: #10162F; color: #FFFFFF; font-weight: 700; text-decoration: none">{{ howCta }}</a>
 </section>
 
 
@@ -281,9 +298,21 @@ hairBack: HAIR[hs].back, hairFront: HAIR[hs].front, tint: T[i % T.length], rot: 
 badges: tags.map(t => { const b = BADGE(t); return { label: t, bg: b.bg, fg: b.fg, icon: b.key === 'Passer' ? 'M5 12l5 5 9-10' : 'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5' }; }) }));
 const scroll = (dir) => (e) => { const row = e.currentTarget.closest('[data-row]'); const list = row && row.querySelector('[role=list]'); if (list) list.scrollBy({ left: dir * 516, behavior: 'smooth' }); };
 const howData = [
-{ label: 'Learners', href: 'SignIn.dc.html', cta: 'Start as a learner', c: '#3B3FD8', steps: [['Choose an exam', 'Pick your target exam and date so Rebyu can build a plan.'], ['Study and practice', 'Use lessons, flashcards, quizzes and the AI Tutor.'], ['Track improvement', 'Take mock exams, fix mistakes and watch your readiness grow.']] },
-{ label: 'Educators', href: 'ForEducators.dc.html', cta: 'Become an educator', c: '#B4480C', steps: [['Set up a profile', 'Complete verification and your public page.'], ['Create review programs', 'Build courses with AI tools, then invite instructors per course.'], ['Run your center', 'Co-admins, instructors, enrollments and earnings in one place.']] },
-{ label: 'Instructors', href: 'ForInstructors.dc.html', cta: 'Explore instructor tools', c: '#0F6B5A', steps: [['Receive an assignment', 'A review center invites you to teach a course.'], ['Teach and assess', 'Run live classes, build assessments and host class games.'], ['Support students', 'Grade answers, nudge at-risk learners and answer questions.']] }
+  { id: 'learners', label: 'Learners', href: 'SignIn.dc.html', cta: 'Start as a learner', accent: '#3B3FD8', tint: '#ECEDFF', steps: [
+    ['Set your exam goal', 'Choose your exam and target date to build a study plan.'],
+    ['Practice with your reviewers', 'Use your reviewers, lessons, quizzes, and the AI Tutor to work through difficult topics.'],
+    ['Check your readiness', 'Take a timed mock exam and revisit missed questions in your Mistake bank.']
+  ] },
+  { id: 'educators', label: 'Educators', href: 'ForEducators.dc.html', cta: 'Explore educator tools', accent: '#97400D', tint: '#FFF1C8', steps: [
+    ['Set up your educator profile', 'Create your profile and complete verification before you publish.'],
+    ['Build and publish a program', 'Add lessons and assessments, then set enrollment details so learners can join.'],
+    ['Manage your review program', 'Invite instructors, organize sections, and track enrollments and learner progress.']
+  ] },
+  { id: 'instructors', label: 'Instructors', href: 'ForInstructors.dc.html', cta: 'Explore instructor tools', accent: '#0F6B5A', tint: '#DDF5EF', steps: [
+    ['Accept your invitation', 'Open the course and sections your review center has assigned to you.'],
+    ['Teach and assess', 'Review the curriculum, run a live session, and create assessments for your section.'],
+    ['Give feedback', 'Grade answers and use learner results to decide what to review next.']
+  ] }
 ];
 const hd = howData[this.state.how];
 const howVals = {
@@ -293,9 +322,24 @@ aboutStats: [
   { v: 'Instructors', l: 'Teach assigned classes, create assessments, and give learner feedback.', c: '#7FD8C4' }
 ],
 
-howTabs: howData.map((h, i) => ({ label: h.label, sel: i === this.state.how ? 'true' : 'false', pick: () => this.setState({ how: i }),
-style: 'padding: 10px 18px; min-height: 42px; border: 0; border-radius: 12px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; ' + (i === this.state.how ? 'background: #10162F; color: #FFFFFF;' : 'background: transparent; color: #4A5270;') })),
-howSteps: hd.steps.map(([t, x], i) => ({ t, x, n: '0' + (i + 1), c: hd.c })), howHref: hd.href, howCta: hd.cta,
+howTabs: howData.map((h, i) => ({
+  id: 'how-' + h.id, label: h.label, sel: String(i === this.state.how),
+  tabIndex: i === this.state.how ? 0 : -1, pick: () => this.setState({ how: i })
+})),
+howKeys: event => {
+  const count = howData.length;
+  const current = this.state.how;
+  const next = {
+    ArrowLeft: (current + count - 1) % count, ArrowRight: (current + 1) % count,
+    Home: 0, End: count - 1
+  }[event.key];
+  if (!Number.isInteger(next)) return;
+  event.preventDefault();
+  this.setState({ how: next });
+  event.currentTarget.querySelectorAll('[role="tab"]')[next].focus();
+},
+howActiveTab: 'how-' + hd.id, howAccent: hd.accent, howTint: hd.tint,
+howSteps: hd.steps.map(([t, x], i) => ({ t, x, n: i + 1 })), howHref: hd.href, howCta: hd.cta,
 benefits: [['Everything in One Place', 'Keep study materials and review activities organized.', '#B9BEF5', 'M3 7h6l2 2h10v10H3z', -6], ['Smarter Preparation', 'Focus on the topics that need attention.', '#FFE08A', 'M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5M12 12l8-8', 5], ['Learn Your Way', 'Study independently or join an educator-led program.', '#A8E6D7', 'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5', -4], ['Better Connections', 'Find educators and review centers, and get support.', '#FFC2A6', 'M4 5h16v11H9l-5 4z', 6]].map(([t, x, bg, d, rot]) => ({ t, x, bg, d, rot })),
 roles: [['For Learners', 'ForLearners.dc.html', '#FFC93C', 'M12 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM5 21c1-4 4-6 7-6s6 2 7 6M8 4.5l4-2 4 2', 'Student illustration', -2], ['For Educators', 'ForEducators.dc.html', '#B9BEF5', 'M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6M9 11h.01M15 11h.01', 'Review center illustration', 1.5], ['For Instructors', 'ForInstructors.dc.html', '#A8E6D7', 'M3 4h14v10H3zM7 18l3-4 3 4M19 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 21c0-3 1-5 2-5s2 2 2 5', 'Teacher illustration', -1.5]].map(([t, href, bg, d, alt, rot], i) => ({ t, href, bg, d, alt, rot, perks: [['Study plan and readiness estimate', 'Workspace, AI Tutor and mind maps', 'Mock exams and a mistake bank', 'Rewards and class games'], ['Courses, channel and question bank', 'AI tools with clear credit costs', 'Super admin, co-admins and instructors', 'Enrollments, wallet and payouts'], ['View-only curriculum with learner preview', 'Assessments with 8 question types', 'Live Race, Quiz Show, Question of the Day', 'Grading inbox and at-risk nudges']][i].map(p => ({ p })) })),
 faq: [['What is Rebyu?', 'A platform for exam preparation, learning resources and educator-led review programs.'], ['Who can use it?', 'Learners, independent educators, review centers (with their admins) and the instructors they invite.'], ['Can instructors change a course?', 'No. Instructors view the curriculum and build assessments; only the center admin edits lessons.'], ['Who writes the college and qualifying content?', 'The Rebyu Content Team — scholars and exam passers who prepare each subject’s coverage.'], ['Can I study on my own?', 'Rebyu is designed to support independent study and structured programs.'], ['Is it free?', 'Core study tools are free. Optional AI credit packs are one-time purchases. College Prep offers weekly and monthly passes. Board Exam Prep offers monthly and yearly passes. Review centers set their own program prices. See the Pricing page for details.'], ['How do I start?', 'Create an account and choose your role.']].map(([q, a], i) => { const o = !!this.state.faq[i]; return { q, a, open: o, expanded: o ? 'true' : 'false', icon: o ? 'M5 12h14' : 'M12 5v14M5 12h14', toggle: () => this.setState({ faq: { ...this.state.faq, [i]: !this.state.faq[i] } }),
