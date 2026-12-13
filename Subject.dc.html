@@ -123,6 +123,13 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <script type="text/x-dc" data-dc-script data-props='{"subject":{"editor":"enum","options":["English","Mathematics","Science","Reading Comprehension","Filipino","Abstract Reasoning"],"default":"Mathematics"},"$preview":{"width":1440,"height":1400}}'>
 class Component extends DCLogic {
 constructor(props) { super(props); this.state = { stage: 'details', open: { 0: true } }; }
+componentDidMount() {
+  const topic = new URLSearchParams(location.search).get('topic');
+  if (!topic) return;
+  const lesson = [...document.querySelectorAll('.course-outline-list li')]
+    .find(item => item.firstElementChild?.textContent === topic);
+  lesson?.scrollIntoView({ block: 'center' });
+}
 renderVals() {
 const hasPass = learnerPackages.hasCollegePrep();
 const st = this.state;
@@ -221,8 +228,10 @@ const courseHeader = { kicker: 'College Prep · UPCAT, DOST-SEI, ACET', title: s
 };
 const previewUnits = units.map(unit => ({ title: unit.n + '. ' + unit.t, meta: unit.count + ' lessons', lessons: unit.lessons.map(lesson => ({ title: lesson.t })) }));
 const previewSummary = units.length + ' units · ' + totalLessons + ' lessons';
+const sourceTopic = new URLSearchParams(location.search).get('topic');
+const initialUnit = previewUnits.findIndex(unit => unit.lessons.some(lesson => lesson.title === sourceTopic));
 const preview = {
-  units: previewUnits, summary: previewSummary, namespace: 'college-preview',
+  units: previewUnits, summary: previewSummary, namespace: 'college-preview', initialUnit: Math.max(0, initialUnit),
   accessTitle: 'Free to study', accessDescription: 'First unit free · all units with a College Prep pass',
   primaryLabel: 'Enroll', primaryAction: () => this.setState({ stage: 'diag' }),
   secondaryHref: 'Upgrade.dc.html?product=access', secondaryLabel: hasPass ? 'Extend College Prep' : 'View College Prep passes',

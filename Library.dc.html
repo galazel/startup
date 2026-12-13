@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebyu — Library</title>
-<script src="./tutor-library.js?v=1"></script>
+<script src="./tutor-library.js?v=2"></script>
 <script src="./support.js?v=5"></script>
 </head>
 <body>
@@ -14,6 +14,28 @@
 <style>
 body{margin:0;background:#F5F7FB}
 a{color:#3B3FD8}a:hover{color:#272AA8}
+.library-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,236px),1fr));gap:16px}
+.library-card{min-width:0;display:flex;flex-direction:column;border:1px solid #E3E7F0;border-radius:18px;overflow:hidden;background:#fff}
+.library-card-preview{min-height:100px;display:grid;place-items:center;position:relative;padding:24px 12px 12px}
+.library-type{position:absolute;inset:10px auto auto 10px;padding:3px 8px;border-radius:999px;background:#fff;font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.library-card-icon{font-size:34px;line-height:1}
+.library-card-body{display:flex;flex:1;flex-direction:column;gap:8px;padding:14px}
+.library-card h2{margin:0;font:700 16px/1.3 Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+.library-card-meta,.library-created{font-size:12px;color:#4A5270;line-height:1.45}
+.library-created{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:2px}
+.library-score{padding:2px 8px;border-radius:999px;background:#DDF5EF;color:#0F6B5A;font-size:11px;font-weight:800}
+.library-source{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;margin-top:auto;min-height:44px;box-sizing:border-box;border:1px solid #E3E7F0;border-radius:10px;background:#F5F7FB;text-decoration:none}
+.library-source:hover{background:#ECEDFF;border-color:#D9D9F9}
+.library-source-copy{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere;font-size:13px;line-height:1.25}
+.library-source-copy small{color:#4A5270;font-size:11px}
+.library-source svg{flex:none}
+.library-card-actions{display:flex;justify-content:flex-end;gap:6px}
+.library-card-actions a,.library-card-actions button{min-height:36px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;border-radius:9px}
+.library-card-actions a{padding:6px 12px;background:#ECEDFF;color:#3B3FD8;font-size:13px;font-weight:700;text-decoration:none}
+.library-card-actions a:hover{background:#E1E3FF;color:#272AA8}
+.library-card-actions button{width:36px;padding:0;border:1px solid #E3E7F0;background:#fff;color:#4A5270;cursor:pointer}
+.library-card-actions button:hover{background:#FFF0E9;color:#B4480C}
+.library-card :is(a,button):focus-visible{outline:2px solid #3B3FD8;outline-offset:2px}
 </style>
 </helmet>
 <div style="display: flex; flex-wrap: wrap; width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F; position: relative">
@@ -45,30 +67,33 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </sc-if>
 
-<!-- Groups -->
-<sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
-<section style="display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 10px"><div><span style="font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #5A6280">{{ g.kicker }}</span><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 800">{{ g.title }}</h2></div><sc-if value="{{ g.link }}" hint-placeholder-val="{{ true }}"><a href="{{ g.link }}" style="font-size: 13px; font-weight: 700">{{ g.linkLabel }}</a></sc-if></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 12px">
-<sc-for list="{{ g.items }}" as="it" hint-placeholder-count="3">
-<article style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column">
-<div style="height: 96px; background: {{ it.bg }}; display: flex; align-items: center; justify-content: center; position: relative"><span style="font-size: 34px">{{ it.icon }}</span><span style="position: absolute; left: 10px; top: 10px; padding: 3px 8px; border-radius: 999px; background: #FFFFFF; font-size: 10px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase">{{ it.kind }}</span></div>
-<div style="padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1">
-<b style="font-size: 15px; line-height: 1.3">{{ it.title }}</b>
-<span style="font-size: 12px; color: #4A5270">{{ it.meta }}</span>
-<div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: auto; padding-top: 6px">
-<span style="font-size: 12px; color: #5A6280; white-space: nowrap">{{ it.date }}</span>
-<sc-if value="{{ it.score }}" hint-placeholder-val="{{ false }}"><span title="Your last score" style="padding: 2px 8px; border-radius: 999px; background: #DDF5EF; color: #0F6B5A; font-size: 11px; font-weight: 800; white-space: nowrap">{{ it.score }}</span></sc-if>
-<span style="flex: 1"></span>
-<button type="button" onClick="{{ it.askRemove }}" aria-label="{{ it.removeLabel }}" style="width: 32px; height: 32px; border-radius: 9px; border: 1px solid #E3E7F0; background: #FFFFFF; cursor: pointer">🗑</button>
-<a href="{{ it.href }}" style="padding: 8px 12px; border-radius: 10px; background: #ECEDFF; color: #3B3FD8; font-weight: 700; font-size: 13px; text-decoration: none; white-space: nowrap">{{ it.cta }}</a>
-</div>
-</div>
-</article>
-</sc-for>
-</div>
+<sc-if value="{{ hasItems }}" hint-placeholder-val="{{ true }}">
+<section class="library-grid" aria-label="Library items">
+  <sc-for list="{{ items }}" as="it" hint-placeholder-count="6">
+    <article class="library-card">
+      <div class="library-card-preview" style="background: {{ it.bg }}">
+        <span class="library-type">{{ it.kind }}</span><span class="library-card-icon" aria-hidden="true">{{ it.icon }}</span>
+      </div>
+      <div class="library-card-body">
+        <h2>{{ it.title }}</h2>
+        <span class="library-card-meta">{{ it.meta }}</span>
+        <div class="library-created">
+          <span>Created <time datetime="{{ it.createdOn }}">{{ it.dateLabel }}</time></span>
+          <sc-if value="{{ it.score }}" hint-placeholder-val="{{ false }}"><span class="library-score" title="Your last score">{{ it.score }}</span></sc-if>
+        </div>
+        <a class="library-source" href="{{ it.source.href }}">
+          <span class="library-source-copy"><small>Source</small><b>{{ it.source.title }}</b></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+        </a>
+        <div class="library-card-actions">
+          <button type="button" onClick="{{ it.askRemove }}" aria-label="{{ it.removeLabel }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"></path></svg></button>
+          <a href="{{ it.href }}" aria-label="{{ it.openLabel }}">{{ it.cta }}</a>
+        </div>
+      </div>
+    </article>
+  </sc-for>
 </section>
-</sc-for>
+</sc-if>
 </main>
 
 <!-- Remove confirm -->
@@ -85,32 +110,35 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+const libraryDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
+
 class Component extends DCLogic {
 constructor(props) { super(props); this.state = { cat: 'all', q: '', sort: 'newest', gameType: 'all', confirm: null, toast: false }; }
 renderVals() {
 const st = this.state;
-// [id, cat, kind, title, meta, group, groupKicker, date(sortable), dateLabel, score, href, cta, icon, bg, ai, gameType]
 const ITEMS = tutorLibrary.list();
 const C = [['all', 'All', '✦'], ['activity', 'Games & activities', '🎮'], ['quiz', 'Quizzes', '❓'], ['flashcard', 'Flashcards', '🗂'], ['mindmap', 'Mind maps', '🧠']];
 const cats = C.map(([id, label, icon]) => { const on = st.cat === id; const count = id === 'all' ? ITEMS.length : ITEMS.filter(i => i.cat === id).length; return { label, icon, count, on: on ? 'true' : 'false', pick: () => this.setState({ cat: id }),
 style: 'padding: 9px 14px; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; display: flex; gap: 6px; align-items: center; ' + (on ? 'background: #3B3FD8; color: #FFFFFF; border: 1px solid #3B3FD8;' : 'background: #FFFFFF; color: #10162F; border: 1px solid #E3E7F0;'),
 countStyle: 'padding: 1px 7px; border-radius: 999px; font-size: 11px; ' + (on ? 'background: rgba(255,255,255,0.2);' : 'background: #F0F2F7; color: #4A5270;') }; });
 const q = st.q.trim().toLowerCase();
-let list = ITEMS.filter(i => st.cat === 'all' || i.cat === st.cat)
+const list = ITEMS.filter(i => st.cat === 'all' || i.cat === st.cat)
 .filter(i => st.cat !== 'activity' || st.gameType === 'all' || i.gameType === st.gameType)
-.filter(i => !q || (i.title + i.group + i.kind + i.meta).toLowerCase().includes(q));
-list.sort((a, b) => st.sort === 'title' ? a.title.localeCompare(b.title) : st.sort === 'oldest' ? a.d - b.d : b.d - a.d);
-const order = []; const byGroup = {};
-list.forEach(i => { if (!byGroup[i.group]) { byGroup[i.group] = { title: i.group, kicker: i.kicker, items: [] }; order.push(i.group); } byGroup[i.group].items.push({ ...i,
-removeLabel: 'Remove ' + i.title, askRemove: () => this.setState({ confirm: i.id, toast: false }) }); });
-const groups = order.map(k => {
-  const group = byGroup[k];
-  return k === 'Circles: arcs and inscribed angles' ? { ...group, link: 'Lesson.dc.html', linkLabel: 'Open lesson →' } : group;
-});
+.filter(i => !q || [i.title, i.source.title, i.kind, i.meta].join(' ').toLowerCase().includes(q));
+list.sort((a, b) => st.sort === 'title'
+  ? a.title.localeCompare(b.title)
+  : st.sort === 'oldest' ? a.createdOn.localeCompare(b.createdOn) : b.createdOn.localeCompare(a.createdOn));
+const items = list.map(i => ({
+  ...i,
+  dateLabel: libraryDate.format(new Date(i.createdOn)),
+  openLabel: i.cta + ' ' + i.title,
+  removeLabel: 'Remove ' + i.title,
+  askRemove: () => this.setState({ confirm: i.id, toast: false }),
+}));
 const removing = ITEMS.find(i => i.id === st.confirm);
 return { cats, q: st.q, onQ: e => this.setState({ q: e.target.value }), sort: st.sort, onSort: e => this.setState({ sort: e.target.value }),
 isGames: st.cat === 'activity', gameType: st.gameType, onGameType: e => this.setState({ gameType: e.target.value }),
-groups, empty: groups.length === 0, emptyTitle: ITEMS.length ? 'Nothing matches' : 'No tutor-generated items yet',
+items, hasItems: items.length > 0, empty: items.length === 0, emptyTitle: ITEMS.length ? 'Nothing matches' : 'No tutor-generated items yet',
 emptyNote: ITEMS.length ? 'Try another search or switch to All.' : 'Items you generate with Rebyu Tutor will appear here.',
 confirming: !!removing, removingTitle: removing ? removing.title : '',
 keepIt: () => this.setState({ confirm: null }),

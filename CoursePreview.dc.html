@@ -30,7 +30,7 @@
 <span class="course-preview-step-number" aria-hidden="true">{{ step.n }}</span><b>{{ step.t }}</b><p class="course-preview-muted">{{ step.d }}</p>
 </li></sc-for></ol>
 </section>
-<dc-import name="CourseOutline" units="{{ config.units }}" summary="{{ config.summary }}" namespace="{{ config.namespace }}"></dc-import>
+<dc-import name="CourseOutline" units="{{ config.units }}" summary="{{ config.summary }}" namespace="{{ config.namespace }}" initial="{{ config.initialUnit ?? 0 }}"></dc-import>
 <sc-if value="{{ hasRequirements }}"><section class="course-preview-card" aria-label="Requirements"><h2>Requirements</h2>
 <ul class="course-preview-requirements"><sc-for list="{{ config.requirements }}" as="item"><li>{{ item }}</li></sc-for></ul>
 </section></sc-if>
