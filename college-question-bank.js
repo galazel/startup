@@ -44,47 +44,149 @@
     ],
   };
   const subjects = Object.keys(bank);
+  const types = {
+    mc: 'Multiple Choice', ma: 'Multiple Answer', tf: 'True or False', sa: 'Short Answer',
+    fb: 'Fill in the Blanks', de: 'Descriptive', ps: 'Problem Solving', pr: 'Programming', dg: 'Diagram',
+  };
+  const written = new Set(['de', 'ps', 'pr', 'dg']);
+  const initialKinds = ['mc'];
+  const supplements = [
+    ['English', 'ma', 'Which words are verbs?', { choices: ['Think', 'Quiet', 'Write', 'Notebook'], keys: [0, 2] }],
+    ['English', 'tf', '“Quickly” is an adverb.', { choices: ['True', 'False'], answer: 0 }],
+    ['English', 'sa', 'What is the opposite of “temporary”?', { accepted: ['permanent', 'lasting'] }],
+    ['English', 'fb', '“The learners ___ already finished.” Enter the verb.', { blanks: [['have']] }],
+    ['English', 'de', 'Explain how a topic sentence helps a reader.', { model: 'It introduces the main point so the reader can connect the supporting details to it.' }],
+    ['Mathematics', 'ma', 'Which of these numbers are prime?', { choices: ['21', '23', '27', '29'], keys: [1, 3] }],
+    ['Mathematics', 'tf', 'Every square is a rectangle.', { choices: ['True', 'False'], answer: 0 }],
+    ['Mathematics', 'sa', 'What is the slope of y = 3x − 2?', { accepted: ['3', '+3'] }],
+    ['Mathematics', 'fb', 'Complete the two blanks: 0.25 = ___/100 = ___%.', { blanks: [['25'], ['25', '25%']] }],
+    ['Mathematics', 'ps', 'Find the area of a circle with radius 6 cm. Show your steps.', { model: 'Use A = πr². With r = 6 cm, the area is 36π cm².' }],
+    ['Mathematics', 'pr', 'Write a function that returns the average of two numbers.', { model: 'Example in Python:\ndef average(a, b):\n    return (a + b) / 2' }],
+    ['Mathematics', 'dg', 'Sketch or describe a triangle and label its three vertices and one exterior angle.', { model: 'Draw triangle ABC, extend BC to D, and label angle ACD as the exterior angle at C.' }],
+    ['Science', 'ma', 'Which of these are renewable energy sources?', { choices: ['Sunlight', 'Coal', 'Wind', 'Natural gas'], keys: [0, 2] }],
+    ['Science', 'tf', 'Sound can travel through a vacuum.', { choices: ['True', 'False'], answer: 1 }],
+    ['Science', 'sa', 'Name the process in which plants use light energy to make sugars.', { accepted: ['photosynthesis'] }],
+    ['Science', 'fb', 'Complete the statement: A solid becomes a liquid through ___.', { blanks: [['melting', 'fusion']] }],
+    ['Science', 'de', 'Explain how a controlled experiment helps test a hypothesis.', { model: 'Change one independent variable and hold other relevant conditions constant so differences can be linked to that variable.' }],
+    ['Science', 'ps', 'A runner travels 100 meters in 20 seconds. Find the average speed and show your work.', { model: 'Average speed = distance ÷ time = 100 m ÷ 20 s = 5 m/s.' }],
+    ['Science', 'dg', 'Represent the water cycle with labeled arrows between at least three stages.', { model: 'Surface water → evaporation → condensation in clouds → precipitation → collection at the surface.' }],
+    ['Reading Comprehension', 'tf', 'A passage’s supporting details can help identify its main idea.', { choices: ['True', 'False'], answer: 0 }],
+    ['Reading Comprehension', 'de', 'A school opened its library on Saturdays after surveying students. What evidence would help determine whether the longer hours met students’ needs?', { model: 'Compare weekend visits and student feedback before and after the change, while taking the previous opening schedule into account.' }],
+    ['Filipino', 'sa', 'Ano ang kasingkahulugan ng “mabilis”?', { accepted: ['matulin', 'maliksi'] }],
+    ['Filipino', 'fb', 'Kumpletuhin ang salawikain: “Kung may tiyaga, may ___.”', { blanks: [['nilaga']] }],
+    ['Abstract Reasoning', 'pr', 'Write a function that returns the next number in the sequence 2, 4, 8, 16, … given the current number.', { model: 'Return the current number times two. For example: return current * 2.' }],
+    ['Abstract Reasoning', 'dg', 'Represent the repeating pattern circle, square, triangle with two full cycles.', { model: '○ → □ → △ → ○ → □ → △' }],
+  ];
   const durations = [0, 30, 45, 60, 90, 120];
   const mocksKey = 'rebyu-college-mock-exams';
 
-  function questionsFor(selected) {
-    return subjects.filter(subject => selected.includes(subject)).flatMap(subject =>
+  function questionsFor(selected = subjects, kinds = initialKinds) {
+    const regular = subjects.filter(subject => selected.includes(subject)).flatMap(subject =>
       bank[subject].map(([difficulty, stem, choices, answer], index) => ({
-        id: subject + ':' + index, subject, difficulty, stem, choices, answer, type: 'Multiple choice',
+        id: subject + ':' + index, subject, difficulty, stem, choices, answer, kind: 'mc', type: types.mc,
       }))
     );
+    const extras = supplements.map(([subject, kind, stem, data], index) => ({
+      id: 'type:' + index, subject, kind, stem, type: types[kind], difficulty: 2, ...data,
+    }));
+    return [...regular, ...extras].filter(question => selected.includes(question.subject) && kinds.includes(question.kind));
   }
 
-  function nextQuestion(pool, served, answers) {
+  function nextQuestion(pool, served, grade) {
     const seen = new Set(served.map(question => question.id));
     const remaining = pool.filter(question => !seen.has(question.id));
+    const seenKinds = new Set(served.map(question => question.kind));
+    const untried = remaining.filter(question => !seenKinds.has(question.kind));
+    const candidates = untried.length ? untried : remaining;
     const servedCounts = new Map();
     served.forEach(question => servedCounts.set(question.subject, (servedCounts.get(question.subject) || 0) + 1));
-    const nextSubject = remaining.reduce((least, question) =>
+    const nextSubject = candidates.reduce((least, question) =>
       (servedCounts.get(question.subject) || 0) < (servedCounts.get(least) || 0) ? question.subject : least,
-    remaining[0]?.subject);
+      candidates[0]?.subject);
     const prior = served.findLastIndex(question => question.subject === nextSubject);
-    const lastAnswer = answers[prior];
-    const step = lastAnswer === undefined ? 0 : lastAnswer === served[prior].answer ? 1 : -1;
+    const lastGrade = prior === -1 ? null : grade(prior);
+    const step = lastGrade === null ? 0 : lastGrade ? 1 : -1;
     const target = Math.max(1, Math.min(3, prior === -1 ? 2 : served[prior].difficulty + step));
-    return remaining.filter(question => question.subject === nextSubject).sort((a, b) =>
-      Math.abs(a.difficulty - target) - Math.abs(b.difficulty - target)
+    const used = kind => served.filter(question => question.kind === kind).length;
+    return candidates.filter(question => question.subject === nextSubject).sort((a, b) =>
+      used(a.kind) - used(b.kind) || Math.abs(a.difficulty - target) - Math.abs(b.difficulty - target)
     )[0];
   }
 
-  function specFrom(params) {
-    const selected = subjects.filter(subject => params.getAll('subject').includes(subject));
-    const count = Number(params.get('items'));
-    const minutes = Number(params.get('minutes') ?? 60);
-    const pool = questionsFor(selected);
-    if (!Number.isInteger(count) || count < 1 || count > pool.length || !durations.includes(minutes)) return null;
-    return { name: (params.get('name') || '').trim().slice(0, 100) || 'Adaptive mock exam', selected, count, minutes, pool };
+  function isCorrect(question, state, index) {
+    if (written.has(question.kind)) return null;
+    const normal = value => String(value ?? '').trim().replace(/\s+/g, ' ').normalize('NFC').toLowerCase();
+    if (question.kind === 'sa') return question.accepted.some(answer => normal(answer) === normal(state.texts[index]));
+    if (question.kind === 'fb') return question.blanks.every((answers, i) =>
+      answers.some(answer => normal(answer) === normal(state.blanks?.[index]?.[i])));
+    if (question.kind === 'ma') {
+      const picked = Object.keys(state.multi[index] || {}).filter(key => state.multi[index][key]).map(Number);
+      return picked.length === question.keys.length && picked.every(key => question.keys.includes(key));
+    }
+    return state.answers[index] === question.answer;
   }
 
-  function attemptHref({ id, name, selected, count, minutes, difficulty }) {
-    if (difficulty !== 'Adaptive') return 'MockExam.dc.html?mock=' + encodeURIComponent(id);
+  function fixedQuestions(pool, count, difficulty, quotas) {
+    const target = difficulty === 'Easy' ? 1 : difficulty === 'Exam-level' ? 3 : 2;
+    const questions = [...pool].sort((a, b) => Math.abs(a.difficulty - target) - Math.abs(b.difficulty - target));
+    const slots = quotas ? Object.entries(quotas).flatMap(([subject, size]) => Array(size).fill(subject)) : Array(count).fill(null);
+    const selected = Array(slots.length).fill(null);
+    const fits = (question, index) => !slots[index] || slots[index] === question.subject;
+    const placeKind = (kind, visited) => {
+      const empty = slots.findIndex((_, index) => !selected[index] && !visited.has(index)
+        && questions.some(question => question.kind === kind && fits(question, index)));
+      if (empty !== -1) {
+        selected[empty] = questions.find(question => question.kind === kind && fits(question, empty));
+        return true;
+      }
+      for (let i = 0; i < slots.length; i++) {
+        if (visited.has(i)) continue;
+        const match = questions.find(question => question.kind === kind && fits(question, i));
+        if (!match) continue;
+        visited.add(i);
+        if (selected[i] && placeKind(selected[i].kind, visited)) {
+          selected[i] = match;
+          return true;
+        }
+      }
+      return false;
+    };
+    for (const kind of new Set(questions.map(question => question.kind))) placeKind(kind, new Set());
+    const used = new Set(selected.filter(Boolean).map(question => question.id));
+    for (let i = 0; i < slots.length; i++) {
+      if (selected[i]) continue;
+      const next = questions.find(question => !used.has(question.id) && fits(question, i));
+      if (!next) continue;
+      used.add(next.id);
+      selected[i] = next;
+    }
+    return selected.filter(Boolean);
+  }
+
+  function specFrom(params, mock) {
+    const selected = mock?.selected ?? subjects.filter(subject => params.getAll('subject').includes(subject));
+    const count = Number(mock?.count ?? params.get('items'));
+    const minutes = Number(mock?.minutes ?? params.get('minutes') ?? 60);
+    const difficulty = mock?.difficulty || 'Adaptive';
+    const pool = mock?.questions ?? questionsFor(selected, mock?.kinds);
+    if (!Number.isInteger(count) || count < 1 || count > pool.length || !durations.includes(minutes)) return null;
+    const name = mock?.name || (params.get('name') || '').trim().slice(0, 100) || 'Mock exam';
+    const list = difficulty === 'Adaptive' ? null : fixedQuestions(pool, count, difficulty, mock?.quotas);
+    if (list && list.length !== count) return null;
+    if (list && mock?.opt?.shuffle) {
+      for (let i = list.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [list[i], list[j]] = [list[j], list[i]];
+      }
+    }
+    return { name, selected, count, minutes, pool, list, difficulty };
+  }
+
+  function attemptHref({ id, name, selected, count, minutes, difficulty, method }) {
+    if (difficulty !== 'Adaptive') return 'MockExam.dc.html?' + new URLSearchParams({ mock: id, ...(method && { bank: '1' }) });
     const params = new URLSearchParams({ adaptive: '1', name, items: count, minutes });
     if (id) params.set('mock', id);
+    if (method && method !== 'bank') params.set('bank', '1');
     selected.forEach(subject => params.append('subject', subject));
     return 'MockExam.dc.html?' + params;
   }
@@ -109,8 +211,11 @@
   function recordScore(id, score) {
     const mock = mocks().find(record => record.id === id);
     if (!mock) return;
-    saveMock({ ...mock, bestScore: Math.max(mock.bestScore ?? 0, score) });
+    saveMock({
+      ...mock, completedAt: Date.now(),
+      bestScore: score === null ? mock.bestScore : Math.max(mock.bestScore ?? 0, score),
+    });
   }
 
-  window.collegeQuestionBank = { questionsFor, nextQuestion, specFrom, attemptHref, mocks, saveMock, recordScore };
+  window.collegeQuestionBank = { subjects, types, written, initialKinds, questionsFor, nextQuestion, isCorrect, specFrom, attemptHref, mocks, saveMock, recordScore };
 })();

@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Create mock exam</title>
+<script src="./support.js"></script>
+<script src="./college-question-bank.js?v=2"></script>
+<script src="./mock-question-sources.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><style>
+.mock-create-button,.mock-create-primary,.mock-create-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border:1px solid transparent;border-radius:14px;background:#3B3FD8;color:#FFF;font:inherit;font-weight:800;cursor:pointer}
+.mock-create-secondary{background:#FFF;color:#10162F;border-color:#C4CAD9}
+.mock-create-button:disabled,.mock-create-primary:disabled,.mock-create-secondary:disabled{opacity:.55;cursor:default}
+.mock-create-overlay{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:clamp(8px,3vw,24px);background:rgba(16,22,47,.55)}
+.mock-create-dialog{max-height:100%;width:min(100%,760px);display:flex;flex-direction:column;overflow:hidden;border-radius:24px;background:#FFF;box-shadow:0 32px 64px rgba(16,22,47,.25)}
+.mock-create-header,.mock-create-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 28px}
+.mock-create-header{border-bottom:1px solid #E3E7F0}
+.mock-create-header h2{margin:0;font:800 26px 'Bricolage Grotesque',sans-serif}
+.mock-create-close{flex:none;width:42px;height:42px;border:0;border-radius:12px;background:#F5F7FB;color:#10162F;cursor:pointer;font-size:22px}
+.mock-create-body{min-height:0;overflow-y:auto;overscroll-behavior:contain;display:grid;gap:20px;padding:22px 28px}
+.mock-create-dialog fieldset{min-width:0;border:0;margin:0;padding:0}
+.mock-create-dialog legend,.mock-create-label{font-size:14px;font-weight:700}
+.mock-create-dialog legend{padding:0;margin-bottom:8px}
+.mock-create-label{display:grid;gap:6px;min-width:0}
+.mock-create-field{box-sizing:border-box;min-width:0;max-width:100%;padding:10px 12px;border:1px solid #C4CAD9;border-radius:12px;background:#FFF;color:#10162F;font:inherit}
+.mock-create-dialog input:is([type=checkbox],[type=radio]){width:18px;height:18px;flex:none;margin:0;accent-color:#3B3FD8}
+.mock-create-row,.mock-create-options label{display:flex;gap:8px;align-items:center}
+.mock-create-note{color:#4A5270;font-size:13px;margin:4px 0 0;line-height:1.45}
+.mock-create-methods,.mock-create-types,.mock-create-controls{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.mock-create-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mock-create-dialog .mock-create-choice,.mock-create-subject,.mock-create-panel{padding:11px 12px;border:1px solid #E3E7F0;border-radius:12px}
+.mock-create-choice{font-size:14px;font-weight:600}
+.mock-create-choice:has(input:checked),.mock-create-subject:has(input:checked){border-color:#6467E6;background:#F0F0FF}
+.mock-create-choice:has(input:disabled){opacity:.6}
+.mock-create-types .mock-create-choice{justify-content:flex-start}
+.mock-create-availability{margin-left:auto;color:#4A5270;font-size:12px}
+.mock-create-stack,.mock-create-panel{display:grid;gap:8px}
+.mock-create-subject{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mock-create-text-button{padding:2px 0;border:0;background:transparent;color:#3B3FD8;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.mock-create-options{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;font-size:14px}
+.mock-create-footer{flex-wrap:wrap;background:#F9FAFC;border-top:1px solid #E3E7F0}
+.mock-create-error{margin:3px 0 0;color:#9C3310;font-size:13px;line-height:1.45}
+@media(max-width:625px){.mock-create-methods,.mock-create-controls{grid-template-columns:1fr}.mock-create-types{grid-template-columns:repeat(2,minmax(0,1fr))}.mock-create-header,.mock-create-body,.mock-create-footer{padding-inline:14px}.mock-create-footer{padding-block:12px}.mock-create-dialog .mock-create-primary,.mock-create-dialog .mock-create-secondary{padding:10px 12px}}
+@media(max-width:350px){.mock-create-types{grid-template-columns:1fr}}
+</style></helmet>
+<button type="button" class="mock-create-button" onClick="{{ openModal }}"><span aria-hidden="true">＋</span>Create mock exam</button>
+<sc-if value="{{ modal }}" hint-placeholder-val="{{ false }}">
+<div class="mock-create-overlay">
+<div role="dialog" aria-modal="true" aria-labelledby="mock-create-title" class="mock-create-dialog" onKeyDown="{{ onDialogKey }}">
+<header class="mock-create-header">
+<div><h2 id="mock-create-title">Create a mock exam</h2><p class="mock-create-note">Set up a practice exam for the subjects you want to review.</p></div>
+<button type="button" class="mock-create-close" onClick="{{ closeModal }}" aria-label="Close">×</button>
+</header>
+
+<div class="mock-create-body">
+<fieldset><legend>Create from</legend>
+<div class="mock-create-methods"><sc-for list="{{ methods }}" as="m" hint-placeholder-count="3">
+<label class="mock-create-choice mock-create-row"><input type="radio" name="mock-method" checked="{{ m.checked }}" disabled="{{ busy }}" onChange="{{ m.choose }}">{{ m.label }}</label>
+</sc-for></div>
+</fieldset>
+
+<label class="mock-create-label">Exam name<input type="text" class="mock-create-field" maxlength="100" value="{{ name }}" onInput="{{ onName }}"></label>
+
+<sc-if value="{{ fromFiles }}" hint-placeholder-val="{{ false }}">
+<div class="mock-create-panel">
+<label class="mock-create-label">Upload reviewer files<input type="file" class="mock-create-field" multiple accept=".txt,.md,.csv,.json" disabled="{{ busy }}" onChange="{{ upload }}"></label>
+<p class="mock-create-note">Use one “Term: definition” per line in TXT, Markdown or CSV for multiple choice, short answer and fill-in-the-blank items. Use a prepared JSON question bank for other types. Up to 2 MB per file.</p>
+<sc-if value="{{ filesLabel }}"><p class="mock-create-note" role="status">{{ filesLabel }}</p></sc-if>
+<label class="mock-create-label">Subject for unlabelled questions
+<select class="mock-create-field" value="{{ fileSubject }}" onChange="{{ onFileSubject }}"><sc-for list="{{ chosenSubjects }}" as="subject"><option value="{{ subject }}">{{ subject }}</option></sc-for></select></label>
+</div>
+</sc-if>
+<sc-if value="{{ fromAI }}" hint-placeholder-val="{{ false }}">
+<div class="mock-create-panel">
+<label class="mock-create-label">Topic <span class="mock-create-note">Optional</span><input type="text" class="mock-create-field" maxlength="300" value="{{ topic }}" onInput="{{ onTopic }}" placeholder="e.g. Fractions and ratios"></label>
+<p class="mock-create-note">Uses your browser’s on-device AI when available.</p>
+</div>
+</sc-if>
+
+<fieldset><legend>Subject coverage</legend>
+<div class="mock-create-stack"><sc-for list="{{ subRows }}" as="r" hint-placeholder-count="6">
+<div class="mock-create-subject">
+<label class="mock-create-row"><input type="checkbox" checked="{{ r.checked }}" onChange="{{ r.toggle }}">{{ r.name }}</label>
+<sc-if value="{{ subjectCounts }}"><label class="mock-create-row" style="font-size:13px">Items <select aria-label="{{ r.itemsLabel }}" class="mock-create-field" value="{{ r.count }}" onChange="{{ r.setCount }}" disabled="{{ r.disabled }}">
+<sc-for list="{{ r.options }}" as="n"><option value="{{ n }}">{{ n }}</option></sc-for></select></label></sc-if>
+</div>
+</sc-for></div>
+<div class="mock-create-options" style="margin-top:8px"><button type="button" class="mock-create-text-button" onClick="{{ selectAll }}">Select all</button><button type="button" class="mock-create-text-button" onClick="{{ clearAll }}">Clear</button></div>
+</fieldset>
+
+<fieldset><legend>Question types</legend>
+<div class="mock-create-types"><sc-for list="{{ typeRows }}" as="r" hint-placeholder-count="9">
+<label class="mock-create-choice mock-create-row"><input type="checkbox" aria-label="{{ r.label }}" checked="{{ r.checked }}" disabled="{{ r.disabled }}" onChange="{{ r.toggle }}">{{ r.label }}<sc-if value="{{ showAvailability }}"><span class="mock-create-availability" aria-hidden="true">{{ r.available }}</span></sc-if></label>
+</sc-for></div>
+<p class="mock-create-note">{{ typeNote }}</p>
+</fieldset>
+
+<sc-if value="{{ totalItems }}"><label class="mock-create-label">Number of items
+<input type="number" inputmode="numeric" min="1" max="{{ available }}" step="1" value="{{ countInput }}" onInput="{{ onCount }}" class="mock-create-field" style="width:130px" aria-describedby="mock-item-note"></label><p id="mock-item-note" class="mock-create-note" style="margin-top:-14px">{{ countNote }}</p></sc-if>
+
+<div class="mock-create-controls">
+<label class="mock-create-label">Duration<select class="mock-create-field" value="{{ dur }}" onChange="{{ onDur }}">
+<option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">1 hour</option><option value="90">1 hour 30 minutes</option><option value="120">2 hours</option><option value="0">Untimed</option>
+</select></label>
+<label class="mock-create-label">Difficulty<select class="mock-create-field" value="{{ diff }}" onChange="{{ onDiff }}"><option>Easy</option><option>Mixed</option><option>Exam-level</option><option>Adaptive</option></select></label>
+</div>
+<sc-if value="{{ adaptive }}"><p class="mock-create-note" style="margin-top:-14px">Adaptive difficulty changes based on your answers in each subject.</p></sc-if>
+
+<fieldset><legend>Exam options</legend>
+<div class="mock-create-options"><label><input type="checkbox" checked="{{ shuffle }}" onChange="{{ toggleShuffle }}" disabled="{{ adaptive }}">Shuffle question order</label><label><input type="checkbox" checked="{{ pause }}" onChange="{{ togglePause }}">Allow pausing the timer</label></div>
+</fieldset>
+
+<fieldset><legend>When</legend>
+<div class="mock-create-options">
+<label><input type="radio" name="mock-when" checked="{{ whenNow }}" onChange="{{ setNow }}">Start now</label>
+<label><input type="radio" name="mock-when" checked="{{ whenLater }}" onChange="{{ setLater }}">Schedule on my Calendar</label>
+<sc-if value="{{ whenLater }}" hint-placeholder-val="{{ false }}"><label>Date and time <input type="datetime-local" class="mock-create-field" value="{{ whenDate }}" onInput="{{ onWhenDate }}"></label></sc-if>
+</div></fieldset>
+</div>
+
+<footer class="mock-create-footer">
+<div style="flex:1 1 175px"><strong>{{ totalLabel }} · {{ durLabel }}</strong><p class="mock-create-note">{{ summary }}</p>
+<sc-if value="{{ notice }}"><p role="status" class="mock-create-error">{{ notice }}</p></sc-if></div>
+<button type="button" class="mock-create-secondary" onClick="{{ saveDraft }}" disabled="{{ draftDisabled }}">Save as draft</button>
+<button type="button" class="mock-create-primary" onClick="{{ createMock }}" disabled="{{ createDisabled }}">{{ createLabel }}</button>
+</footer>
+</div>
+</div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":760,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const params = new URLSearchParams(location.search);
+    const draft = collegeQuestionBank.mocks().find(mock => mock.id === params.get('draft') && mock.status === 'draft');
+    const workspace = params.get('create') === 'mock' ? params.get('ws') : null;
+    const reviewers = workspace && globalThis.rebyuWorkspaceReviewers ? rebyuWorkspaceReviewers.list(workspace) : [];
+    const workspaceQuestions = reviewers.flatMap(reviewer => mockQuestionSources.fromText(reviewer.text));
+    this.state = {
+      modal: !!draft || params.get('create') === 'mock', draftId: draft?.id, name: draft?.name ?? (workspace ? workspace + ' mock exam' : 'My Mock Exam 4'),
+      subs: draft?.subs ?? { 0: true, 1: true, 2: true, 3: true }, counts: draft?.counts ?? {},
+      dur: String(draft?.minutes ?? 60), diff: draft?.difficulty ?? 'Mixed', count: draft ? String(draft.count) : null,
+      method: draft?.method ?? (workspaceQuestions.length ? 'files' : 'bank'),
+      kinds: draft?.kinds ?? (workspaceQuestions.length ? ['sa'] : collegeQuestionBank.initialKinds),
+      topic: draft?.topic ?? '', fileSubject: draft?.fileSubject ?? '',
+      files: draft?.files ?? (workspaceQuestions.length ? reviewers.map(reviewer => reviewer.name) : []),
+      uploads: draft?.uploads ?? workspaceQuestions,
+      opt: draft?.opt ?? { shuffle: true, pause: false }, when: 'now', whenDate: '', busy: '', error: '',
+    };
+  }
+
+  update(patch) {
+    if (!this.state.busy) this.setState({ error: '', ...patch });
+  }
+
+  async upload(files) {
+    if (this.state.busy || !files.length) return;
+    this.setState({ busy: 'Reading files…', error: '' });
+    try {
+      const uploads = await mockQuestionSources.readFiles(files);
+      this.setState({ error: '', uploads, files: files.map(file => file.name), count: null, busy: '' });
+    } catch (error) {
+      this.setState({ error: error.message, busy: '' });
+    }
+  }
+
+  async save(spec) {
+    if (this.state.busy) return;
+    if (spec.method === 'ai' && spec.status !== 'draft') {
+      this.setState({ busy: 'Generating questions…', error: '' });
+      this.generator = new AbortController();
+      try {
+        spec.questions = await mockQuestionSources.generate(spec, this.generator.signal);
+      } catch (error) {
+        if (!this.generator.signal.aborted) this.setState({ busy: '', error: error.message || 'AI generation failed. Try again.' });
+        return;
+      } finally {
+        this.generator = null;
+      }
+    }
+    try {
+      const mock = collegeQuestionBank.saveMock(spec);
+      location.href = mock.status === 'draft' ? 'MockSetup.dc.html' : mock.status === 'scheduled'
+        ? 'Calendar.dc.html?mock=' + encodeURIComponent(mock.id) : collegeQuestionBank.attemptHref(mock);
+    } catch {
+      this.setState({ busy: '', error: 'Couldn’t save this exam on your device. Try again.' });
+    }
+  }
+
+  componentWillUnmount() { this.generator?.abort(); }
+
+  focusClose() {
+    requestAnimationFrame(() => document.querySelector('.mock-create-close')?.focus());
+  }
+
+  componentDidMount() {
+    if (this.state.modal) this.focusClose();
+  }
+
+  renderVals() {
+    const st = this.state;
+    const { subjects, types, questionsFor } = collegeQuestionBank;
+    const { aiLimit, prepared } = mockQuestionSources;
+    const selected = subjects.filter((_, i) => st.subs[i]);
+    const fromBank = st.method === 'bank';
+    const fromFiles = st.method === 'files';
+    const fromAI = st.method === 'ai';
+    const adaptive = st.diff === 'Adaptive';
+    const subjectCounts = fromBank && !adaptive;
+    const fileSubject = selected.includes(st.fileSubject) ? st.fileSubject : selected[0];
+    const pool = fromBank ? questionsFor(selected, Object.keys(types)) : fromFiles
+      ? prepared(st.uploads.map(question => ({ ...question, subject: question.subject || fileSubject })), selected, Object.keys(types))
+      : [];
+    const typeCounts = Object.fromEntries(Object.keys(types).map(kind => [kind, pool.filter(question => question.kind === kind).length]));
+    const usable = pool.filter(question => st.kinds.includes(question.kind));
+    const totalItems = !subjectCounts;
+    const available = fromAI ? aiLimit : usable.length;
+    const countInput = st.count ?? (available ? String(Math.min(10, available)) : '');
+    const quotas = {};
+    const subRows = subjects.map((name, i) => {
+      const checked = !!st.subs[i];
+      const max = usable.filter(question => question.subject === name).length;
+      const count = Math.min(st.counts[i] ?? 5, max);
+      if (checked && subjectCounts) quotas[name] = count;
+      return {
+        name, checked, count: String(count), itemsLabel: name + ' items', disabled: !checked || !max,
+        options: max ? Array.from({ length: max }, (_, index) => String(index + 1)) : ['0'],
+        toggle: () => this.update({ subs: { ...st.subs, [i]: !checked } }),
+        setCount: event => this.update({ counts: { ...st.counts, [i]: Number(event.target.value) } }),
+      };
+    });
+    const count = subjectCounts ? Object.values(quotas).reduce((sum, value) => sum + value, 0) : Number(countInput);
+    const scheduleTime = Date.parse(st.whenDate);
+    let setupError = '';
+    if (!selected.length) setupError = 'Pick at least one subject.';
+    else if (fromFiles && !st.files.length) setupError = 'Upload a reviewer or question bank.';
+    else if (!st.kinds.length) setupError = 'Pick at least one question type.';
+    else if (!fromAI && !available) setupError = 'No questions match this selection. Change the subjects or question types.';
+    else if (!fromAI && st.kinds.some(kind => !typeCounts[kind])) setupError = 'Remove any selected question type with zero available questions.';
+    else if ((fromAI || totalItems) && (!Number.isInteger(count) || count < 1 || count > available)) setupError = 'Enter a whole number from 1 to ' + available + '.';
+    else if (subjectCounts && Object.values(quotas).some(value => !value)) setupError = 'Add question types or remove subjects with 0 items.';
+    else if (count < st.kinds.length) setupError = 'Choose at least one item per question type.';
+    else if (subjectCounts) {
+      const exam = collegeQuestionBank.specFrom(new URLSearchParams(), {
+        selected, count, quotas, kinds: st.kinds, minutes: Number(st.dur), difficulty: st.diff,
+      });
+      if (st.kinds.some(kind => !exam?.list.some(question => question.kind === kind))) {
+        setupError = 'Increase the item count for a subject with the missing question type.';
+      }
+    }
+    const scheduleError = st.when === 'later' && !(scheduleTime > Date.now()) ? 'Choose a future date and time.' : '';
+    const write = status => this.save({
+      id: st.draftId, name: st.name.trim() || 'My mock exam', status, when: status === 'scheduled' ? scheduleTime : null,
+      method: st.method, difficulty: st.diff, minutes: Number(st.dur), topic: st.topic.trim(),
+      selected, subs: st.subs, counts: st.counts, quotas: subjectCounts ? quotas : null, kinds: st.kinds,
+      count, opt: st.opt, fileSubject, files: fromFiles ? st.files : null,
+      uploads: fromFiles && status === 'draft' ? st.uploads : null, questions: fromFiles ? usable : null,
+    });
+    const closeModal = () => {
+      if (st.busy) return;
+      this.update({ modal: false });
+      requestAnimationFrame(() => document.querySelector('.mock-create-button')?.focus());
+    };
+    const fields = [['bank', 'Question bank'], ['files', 'Upload files'], ['ai', 'Generate with AI']];
+    const durations = { 0: 'Untimed', 30: '30 min', 45: '45 min', 60: '1 hour', 90: '1 hr 30 min', 120: '2 hours' };
+    return {
+      modal: st.modal, openModal: () => { this.update({ modal: true }); this.focusClose(); }, closeModal,
+      onDialogKey: event => {
+        if (event.key === 'Escape') closeModal();
+        if (event.key !== 'Tab') return;
+        const controls = [...event.currentTarget.querySelectorAll('button:not(:disabled),input:not(:disabled),select:not(:disabled)')];
+        if (event.shiftKey && document.activeElement === controls[0]) {
+          event.preventDefault();
+          controls.at(-1)?.focus();
+        } else if (!event.shiftKey && document.activeElement === controls.at(-1)) {
+          event.preventDefault();
+          controls[0]?.focus();
+        }
+      },
+      methods: fields.map(([id, label]) => ({
+        label, checked: st.method === id, choose: () => this.update({ method: id, count: null }),
+      })),
+      fromFiles, fromAI, subRows, chosenSubjects: selected, subjectCounts, totalItems, adaptive, available, countInput,
+      name: st.name, onName: event => this.update({ name: event.target.value }),
+      topic: st.topic, onTopic: event => this.update({ topic: event.target.value }),
+      filesLabel: st.files.join(', '), fileSubject, onFileSubject: event => this.update({ fileSubject: event.target.value }),
+      upload: event => this.upload(Array.from(event.target.files)),
+      showAvailability: !fromAI, typeNote: fromAI ? 'Select all the types you want AI to generate.' : 'Counts show availability for the selected subjects. Select one or more types.',
+      typeRows: Object.entries(types).map(([kind, label]) => {
+        const checked = st.kinds.includes(kind);
+        return { label, checked, available: typeCounts[kind], disabled: !fromAI && !checked && !typeCounts[kind],
+          toggle: () => this.update({ kinds: checked ? st.kinds.filter(value => value !== kind) : [...st.kinds, kind] }),
+        };
+      }),
+      countNote: fromAI ? 'Up to ' + aiLimit + ' items per exam.' : available + ' questions available for the selected subjects and types.',
+      onCount: event => this.update({ count: event.target.value }),
+      selectAll: () => this.update({ subs: Object.fromEntries(subjects.map((_, i) => [i, true])) }),
+      clearAll: () => this.update({ subs: {} }),
+      diff: st.diff, onDiff: event => this.update({ diff: event.target.value, count: null }),
+      dur: st.dur, onDur: event => this.update({ dur: event.target.value }),
+      shuffle: !adaptive && st.opt.shuffle, pause: st.opt.pause,
+      toggleShuffle: () => this.update({ opt: { ...st.opt, shuffle: !st.opt.shuffle } }),
+      togglePause: () => this.update({ opt: { ...st.opt, pause: !st.opt.pause } }),
+      whenNow: st.when === 'now', whenLater: st.when === 'later', whenDate: st.whenDate,
+      setNow: () => this.update({ when: 'now' }), setLater: () => this.update({ when: 'later' }),
+      onWhenDate: event => this.update({ whenDate: event.target.value }),
+      busy: !!st.busy, totalLabel: (count || 0) + (count === 1 ? ' item' : ' items'), durLabel: durations[st.dur],
+      summary: selected.length + ' subjects · ' + st.kinds.length + ' question types · ' + st.diff,
+      notice: st.busy || st.error || setupError || scheduleError,
+      draftDisabled: !!(st.busy || setupError), createDisabled: !!(st.busy || setupError || scheduleError),
+      saveDraft: () => { if (!setupError) write('draft'); },
+      createMock: () => { if (!setupError && !scheduleError) write(st.when === 'now' ? 'ready' : 'scheduled'); },
+      createLabel: st.when === 'now' ? 'Create & start' : 'Create & schedule',
+    };
+  }
+}
+</script>
+</body>
+</html>
