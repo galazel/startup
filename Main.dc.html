@@ -287,7 +287,11 @@ const howData = [
 ];
 const hd = howData[this.state.how];
 const howVals = {
-aboutStats: [{ v: 'Learners', l: 'Study plans, mock exams, a mistake bank and an AI tutor', c: '#FFC93C' }, { v: 'Review centers and creators', l: 'Review programs, videos and a question bank', c: '#8E91FF' }, { v: 'Instructors', l: 'Classes, sections and learner results', c: '#7FD8C4' }],
+aboutStats: [
+  { v: 'Learners', l: 'Plan your review, take timed mock exams, and get AI help with difficult topics.', c: '#FFC93C' },
+  { v: 'Review centers and creators', l: 'Publish review programs, manage enrollments, and assign instructors.', c: '#8E91FF' },
+  { v: 'Instructors', l: 'Teach assigned classes, create assessments, and give feedback on learner progress.', c: '#7FD8C4' }
+],
 
 howTabs: howData.map((h, i) => ({ label: h.label, sel: i === this.state.how ? 'true' : 'false', pick: () => this.setState({ how: i }),
 style: 'padding: 10px 18px; min-height: 42px; border: 0; border-radius: 12px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; ' + (i === this.state.how ? 'background: #10162F; color: #FFFFFF;' : 'background: transparent; color: #4A5270;') })),
