@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebyu — Study calendar</title>
 <script src="./support.js"></script>
+<script src="./college-question-bank.js"></script>
 </head>
 <body>
 <x-dc>
@@ -243,11 +244,17 @@ const defaults = {
   weekdays: { 1:true, 2:true, 3:true, 4:true, 5:true, 6:true }, topics: { 0:true, 1:true, 2:true }, tech: 'spaced', done: {}
 };
 const saved = stored(PLAN_KEY, {});
-this.state = { ...defaults, ...saved, month: monthOf(today), selected: today,
+this.scheduledMocks = collegeQuestionBank.mocks().filter(mock => mock.status === 'scheduled' && Number.isFinite(mock.when));
+const requested = new URLSearchParams(location.search).get('mock');
+const scheduled = this.scheduledMocks.find(mock => mock.id === requested);
+const selected = scheduled ? addDays(new Date(scheduled.when), 0) : today;
+this.openScheduledDay = !!scheduled;
+this.state = { ...defaults, ...saved, month: monthOf(selected), selected,
   examFilter: '', builder: false, confirmClear: false };
 }
 componentDidMount() {
   if (!stored(PLAN_KEY, null)) this.persistPlan();
+  if (this.openScheduledDay) document.getElementById('calendar-day-dialog')?.showModal();
 }
 persistPlan(changes = {}) {
   const { planned, planExam, start, target, time, weekdays, topics, tech, done } = { ...this.state, ...changes };
@@ -283,7 +290,14 @@ const eventsFor = date => {
   if ((!st.examFilter || st.examFilter === 'UPCAT') && (offset === 2 || offset === 9)) {
     events.push(['live',offset === 2 ? 'Live Q&A · Bituin' : 'Live class · Chem','7:00 PM · Zoom']);
   }
-  return events.map(([type,t,time])=>({type,t,time,key:dateKey(date)+'|'+type+'|'+t,...TYPES[type]}));
+  const key = dateKey(date);
+  const planned = events.map(([type,t,time])=>({type,t,time,key:key+'|'+type+'|'+t,...TYPES[type]}));
+  const mocks = this.scheduledMocks.filter(mock => dateKey(new Date(mock.when)) === key).map(mock => ({
+    ...TYPES.mock, type: 'mock', t: mock.name, key: 'college-mock|' + mock.id,
+    time: new Date(mock.when).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }),
+    href: collegeQuestionBank.attemptHref(mock),
+  }));
+  return [...mocks, ...planned];
 };
 const monthTitle = dateLabel(st.month,{month:'long',year:'numeric'});
 const monthLength = new Date(st.month.getFullYear(),st.month.getMonth()+1,0).getDate();

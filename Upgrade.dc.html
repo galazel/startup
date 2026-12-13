@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebyu — Upgrade</title>
 <script src="./support.js?v=5"></script>
+<script src="./rebyu-cart.js"></script>
 </head>
 <body>
 <x-dc>
@@ -40,6 +41,8 @@ body{margin:0;background:#F5F7FB}
 .upgrade-perks .prep-perk-list{margin-top:12px}
 .upgrade-summary{background:#F5F7FB;border-radius:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding:14px;font-size:14px}
 .upgrade-continue{min-height:44px;padding:10px 16px;border:0;border-radius:10px;background:#3B3FD8;color:#FFF;font:inherit;font-weight:800;cursor:pointer}
+.upgrade-cart-actions{display:flex;flex-wrap:wrap;gap:8px}
+.upgrade-add-cart{border:1px solid #C4CAD9;background:#FFF;color:#10162F}
 @media(max-width:760px){.upgrade{grid-template-columns:minmax(0,1fr)}.upgrade-sidebar{display:none}.upgrade-mobile{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:16px;font-size:14px}.upgrade-mobile a{color:#3B3FD8;font-weight:700}}
 </style>
 </helmet>
@@ -76,7 +79,8 @@ body{margin:0;background:#F5F7FB}
 <dc-import name="PrepPassPerks" credits="{{ selectedCredits }}"></dc-import>
 </section>
 </sc-if>
-<div class="upgrade-summary"><span><b>AI credit balance after purchase</b><br>{{ newBalance }}</span><button class="upgrade-continue" type="button" onClick="{{ buyPack }}">{{ buyLabel }}</button></div>
+<div class="upgrade-summary"><span><b>AI credit balance after purchase</b><br>{{ newBalance }}</span><div class="upgrade-cart-actions"><button class="upgrade-continue upgrade-add-cart" type="button" onClick="{{ addToCart }}">Add to cart</button><button class="upgrade-continue" type="button" onClick="{{ buyPack }}">{{ buyLabel }}</button></div></div>
+<sc-if value="{{ cartMessage }}"><p role="status">{{ cartMessage }} <a href="Cart.dc.html?role=learner">View cart</a></p></sc-if>
 </section>
 </main>
 <sc-if value="{{ coOpen }}" hint-placeholder-val="{{ false }}">
@@ -135,6 +139,10 @@ constructor(props) {
     tierId: requestedTier?.id,
   };
 }
+componentDidMount() {
+  const { selectedCart, buyPack } = this.renderVals();
+  if (rebyuCart.requested('learner', selectedCart.id)) buyPack(true);
+}
 renderVals() {
 const st = this.state;
 const resource = sharedResources.requested();
@@ -168,7 +176,9 @@ const coVals = {
   coPayStyle: 'padding: 15px; border-radius: 14px; border: 0; font: inherit; font-weight: 800; font-size: 16px; ' + (agree ? 'background: #3B3FD8; color: #FFFFFF; cursor: pointer;' : 'background: #E3E7F0; color: #5A6280;'),
   payNow: () => {
     if (!this.state.coAgree || !this.state.co || this.state.coStep !== 'form') return;
-    learnerPackages.buy(this.state.co.tier, this.state.co.product);
+    if (co.fromCart && !rebyuCart.has('learner', co.cartId)) { this.setState({ co: null, cartMessage: 'This item has already left your cart.' }); return; }
+    learnerPackages.buy(co.tier, co.product);
+    try { rebyuCart.remove('learner', co.cartId); } catch {}
     this.setState({ coStep: 'done' });
   },
   closeCo: () => this.setState({ co: null }),
@@ -193,6 +203,12 @@ const contents = tier => [
   fmt(tier.credits) + ' AI credits'
 ].filter(Boolean);
 const activeUntil = wallet[product.balanceKey];
+const selectedCart = {
+  id: 'upgrade:' + product.id + ':' + selected.id,
+  title: product.balanceKey ? product.track + ' · ' + selected.name : selected.name + ' AI credit pack',
+  price: selected.price, description: contents(selected).filter(text => !text.startsWith('Reviewers')).join(' · '),
+  href: learnerPackages.packagesHref(selected, product.id),
+};
 return {
   ...coVals, returnToResource, resourceTitle: resource?.title, aiBalance: fmt(credits),
   offerTitle: product.label, description: descriptions[product.id],
@@ -211,11 +227,12 @@ return {
   })),
   newBalance: fmt(credits + selected.credits) + ' AI credits',
   buyLabel: 'Continue · ' + peso(selected.price),
-  buyPack: () => this.setState({
+  selectedCart, cartMessage: st.cartMessage, addToCart: () => rebyuCart.status(this, 'learner', selectedCart),
+  buyPack: (fromCart) => this.setState({
     coStep: 'form', coAgree: false, coPromo: false, coPromoText: '', coPromoErr: false,
     co: {
       tier: selected, product: product.id, title: selected.name, who: product.label,
-      price: selected.price, unlocks: contents(selected).join(' · ')
+      price: selected.price, unlocks: contents(selected).join(' · '), cartId: selectedCart.id, fromCart: fromCart === true
     }
   })
 };

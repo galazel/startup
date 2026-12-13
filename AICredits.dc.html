@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebyu — AI Tools</title>
 <script src="./support.js"></script>
+<script src="./rebyu-cart.js"></script>
 </head>
 <body>
 <x-dc>
@@ -35,7 +36,8 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div style="flex: 3 1 560px; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap"><b style="font-size: 17px">Buy credits</b><span style="font-size: 12px; color: #5A6280">GCash · Maya · QR Ph · Card · or wallet earnings. Credits never expire.</span></div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px"><sc-for list="{{ packs }}" as="p" hint-placeholder-count="3"><button type="button" onClick="{{ p.pick }}" aria-pressed="{{ p.pressed }}" style="{{ p.style }}"><span style="font-size: 13px; font-weight: 700; color: #4A5270">{{ p.name }}</span><b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px">{{ p.credits }}</b><span style="font-size: 12px; color: #4A5270">{{ p.per }} · {{ p.fits }}</span><b style="font-size: 18px; margin-top: 4px">{{ p.price }}</b></button></sc-for></div>
-<div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end"><button type="button" onClick="{{ payWallet }}" style="padding: 12px 16px; border-radius: 12px; border: 1px solid #C4CAD9; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Use wallet earnings</button><button type="button" onClick="{{ payCheckout }}" style="padding: 12px 20px; border-radius: 12px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer">Pay {{ selPrice }} via checkout</button></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end"><sc-if value="{{ educator }}"><button type="button" onClick="{{ payWallet }}" style="padding:12px 16px;border-radius:12px;border:1px solid #C4CAD9;background:#FFF;font:inherit;font-weight:700;cursor:pointer">Use wallet earnings</button></sc-if><button type="button" onClick="{{ addToCart }}" style="padding:12px 16px;border-radius:12px;border:1px solid #C4CAD9;background:#FFF;font:inherit;font-weight:700;cursor:pointer">Add to cart</button><button type="button" onClick="{{ payCheckout }}" style="padding:12px 20px;border-radius:12px;border:0;background:#3B3FD8;color:#FFF;font:inherit;font-weight:800;cursor:pointer">Pay {{ selPrice }} via checkout</button></div>
+<sc-if value="{{ cartMessage }}"><p role="status" style="margin:0;color:#4A5270">{{ cartMessage }} <a href="{{ cartHref }}">View cart</a></p></sc-if>
 </div>
 </section>
 
@@ -100,10 +102,9 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <sc-if value="{{ coDone }}" hint-placeholder-val="{{ false }}">
 <div style="flex: 1 1 100%; padding: 40px 32px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px">
 <span style="width: 72px; height: 72px; border-radius: 50%; background: #DDF5EF; color: #0F6B5A; display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 800">✓</span>
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800">Payment successful</h2>
-<span style="font-size: 15px; color: #4A5270">{{ coTotal }} paid with {{ coMethodLabel }} · Reference RBY-2026-48213</span>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800">Demo purchase complete</h2>
+<span style="font-size: 15px; color: #4A5270">{{ coTotal }} · {{ coMethodLabel }}</span>
 <div style="background: #F5F7FB; border-radius: 16px; padding: 14px 18px; font-size: 14px; max-width: 520px; line-height: 1.5"><b>{{ coTitle }}</b><br>{{ coUnlocks }}</div>
-<span style="font-size: 13px; color: #4A5270">A receipt was sent to juan.delacruz@example.com.</span>
 <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center"><button type="button" onClick="{{ closeCo }}" style="padding: 13px 18px; border-radius: 12px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Close</button><a href="{{ coDoneHref }}" style="padding: 13px 20px; border-radius: 12px; background: #3B3FD8; color: #FFFFFF; font-weight: 800; text-decoration: none">{{ coDoneLabel }}</a></div>
 </div>
 </sc-if>
@@ -151,10 +152,20 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"role":{"editor":"enum","options":["educator","instructor"],"default":"educator"},"$preview":{"width":1440,"height":1080}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { detail: null, pack: 1, reload: false, estTool: 'course', lessons: 10, questions: 100, pages: 40, items: 50, toast: '' }; }
+constructor(props) {
+  super(props);
+  const params = new URLSearchParams(location.search);
+  this.role = params.get('role') === 'instructor' || this.props.role === 'instructor' ? 'instructor' : 'educator';
+  const pack = params.get('pack');
+  this.state = { detail: null, pack: /^[0-2]$/.test(pack ?? '') ? Number(pack) : 1, reload: false, estTool: 'course', lessons: 10, questions: 100, pages: 40, items: 50, toast: '' };
+}
+componentDidMount() {
+  const { cartItem, payCheckout } = this.renderVals();
+  if (rebyuCart.requested(this.role, cartItem.id)) payCheckout(true);
+}
 renderVals() {
 const st = this.state;
-const role = this.props.role ?? 'educator';
+const role = this.role;
 const co = this.state.co || null;
 const coStep = this.state.coStep || 'form';
 const coMethod = this.state.coMethod || 'gcash';
@@ -185,7 +196,14 @@ const coVals = {
   coCantPay: !agree || paying,
   coPayLabel: paying ? 'Processing payment…' : !agree ? 'Agree to the terms to pay' : 'Pay ' + peso(coTot) + ' with ' + mLabel,
   coPayStyle: 'padding: 15px; border-radius: 14px; border: 0; font: inherit; font-weight: 800; font-size: 16px; ' + (agree && !paying ? 'background: #3B3FD8; color: #FFFFFF; cursor: pointer;' : 'background: #E3E7F0; color: #5A6280;'),
-  payNow: () => { if (!agree || paying) return; this.setState({ coStep: 'paying' }); setTimeout(() => this.setState({ coStep: 'done' }), 1400); },
+  payNow: () => {
+    if (!agree || !co || this.state.coStep !== 'form') return;
+    if (co.fromCart && !rebyuCart.has(role, co.cartId)) { this.setState({ co: null, cartMessage: 'This item has already left your cart.' }); return; }
+    try { rebyuCart.addCredits(role, co.credits); }
+    catch { this.setState({ co: null, cartMessage: 'Couldn’t save the credit purchase. Try again.' }); return; }
+    try { rebyuCart.remove(role, co.cartId); } catch {}
+    this.setState({ coStep: 'done' });
+  },
   closeCo: () => this.setState({ co: null, coStep: 'form', coPromo: false, coPromoText: '', coPromoErr: false, coAgree: false, coRenew: undefined }),
   coDoneHref: co ? co.doneHref : '#', coDoneLabel: co ? co.doneLabel : '',
   coLbl: 'display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700;',
@@ -193,7 +211,7 @@ const coVals = {
 };
 const openCo = (o) => this.setState({ co: o, coStep: 'form', coAgree: false, coPromo: false, coPromoText: '', coRenew: undefined });
 
-const BAL = 1250;
+const BAL = rebyuCart.staffBalance(role);
 const fmt = n => Math.round(n).toLocaleString('en-US');
 const PESO_PER_CREDIT = 1199 / 2500;
 // id, icon, bg, name, description, rate text, example, href, inputs
@@ -221,6 +239,18 @@ const cur = TOOLS.find(t => t[0] === st.estTool) || TOOLS[1];
 const cost = costOf(cur[0], vals);
 const short = cost > BAL;
 const P = [['Starter', 500, 299], ['Pro', 2500, 1199], ['Center Pack', 10000, 3999]];
+const [packName, packCredits, packPrice] = P[st.pack];
+const cartItem = {
+  id: 'ai-pack:' + st.pack, title: packName + ' · ' + fmt(packCredits) + ' AI credits', price: packPrice,
+  description: role === 'instructor' ? 'Instructor AI credits' : 'Center AI credits for Bituin Review Hub',
+  href: 'AICredits.dc.html?' + new URLSearchParams({ role, pack: st.pack }),
+};
+const payCheckout = fromCart => openCo({
+  title: cartItem.title, who: cartItem.description, price: cartItem.price, credits: packCredits, cartId: cartItem.id, fromCart: fromCart === true,
+  recurring: false, unlocks: fmt(packCredits) + ' credits for the AI tools. Credits never expire.',
+  doneHref: fromCart === true ? rebyuCart.cartHref(role) : 'AICredits.dc.html?role=' + role,
+  doneLabel: fromCart === true ? 'Back to cart' : 'Back to AI Tools',
+});
 const packs = P.map(([name, credits, price], i) => { const on = i === st.pack; return { name, credits: fmt(credits), price: '₱' + fmt(price), per: '₱' + (price / credits).toFixed(2) + ' each', fits: '≈ ' + fmt(credits / 160) + ' lessons', pressed: on ? 'true' : 'false', pick: () => this.setState({ pack: i }),
   style: 'display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 14px 16px; border-radius: 16px; font: inherit; color: #10162F; cursor: pointer; text-align: left; ' + (on ? 'background: #FFF8E1; border: 2px solid #FFC93C;' : 'background: #FFFFFF; border: 1px solid #E3E7F0;') }; });
 const dId = st.detail;
@@ -235,13 +265,14 @@ const detailVals = {
     presets: dx.presets.map(([label, v]) => ({ label, pick: () => this.setState(v) })),
     breakdown: brk(dId, vals) + ' = ' + fmt(cost) + ' credits',
     byPack: PK.map(([name, r]) => ({ name, rate: '₱' + r.toFixed(2), cost: '₱' + fmt(cost * r) })) } : {},
-  buyFromD: () => { this.setState({ detail: null }); openCo({ title: P[st.pack][0] + ' · ' + fmt(P[st.pack][1]) + ' AI credits', who: 'Center AI credits for Bituin Review Hub', price: P[st.pack][2], recurring: false, unlocks: fmt(P[st.pack][1]) + ' credits for every AI tool. Credits never expire.', doneHref: 'AICredits.dc.html', doneLabel: 'Back to AI Tools' }); }
+  buyFromD: () => { this.setState({ detail: null }); payCheckout(); }
 };
 const me = 'Ana Santos';
 const usage = [['Dec 2', me, 'Add to a course', '3 lessons + 30 questions for Assessment of Learning', 'LET Full Review 2027', 480], ['Dec 1', 'Admin', 'Import questions', '2024 LET paper + key, 38 pages, 150 questions tagged', 'LET Full Review 2027', 114], ['Nov 30', me, 'Generate a mock exam', '50-item Professional Education mock board', 'LET Full Review 2027', 80], ['Nov 29', 'Admin', 'Generate a course', 'Psychometrician Board Review: 12 lessons + 120 questions', 'Psychometrician Board Review', 1950], ['Nov 28', 'Paolo Cruz', 'Generate questions', '40 questions for Mole ratios', 'Nursing Licensure (NLE) Review', 160]]
   .map(([d, who, tool, a, c, n]) => ({ d, who, tool, a, c, n: fmt(n) }));
-return { ...coVals, ...detailVals, role, toast: st.toast,
-  balanceLabel: fmt(BAL), balanceTitle: 'Center balance',
+return { ...coVals, ...detailVals, role, educator: role === 'educator', toast: st.toast,
+  cartItem, cartHref: rebyuCart.cartHref(role), cartMessage: st.cartMessage, addToCart: () => rebyuCart.status(this, role, cartItem),
+  balanceLabel: fmt(BAL), balanceTitle: role === 'instructor' ? 'Instructor balance' : 'Center balance',
   recent: usage.slice(0, 3),
   tools: ['course', 'append', 'lesson', 'import', 'bank', 'exam'].map(x => TOOLS.find(t => t[0] === x)).map(([id, icon, bg, name, desc, rate, example, href]) => ({ icon, bg, name, desc, rate, example, href, details: () => this.setState({ detail: id, estTool: id }), estimate: () => { this.setState({ estTool: id }); try { document.getElementById('estimate').scrollIntoView({ behavior: 'smooth' }); } catch (e) {} } })),
   toolOpts: TOOLS.map(t => ({ id: t[0], name: t[3] })), estTool: st.estTool, onEstTool: e => this.setState({ estTool: e.target.value }),
@@ -253,7 +284,7 @@ return { ...coVals, ...detailVals, role, toast: st.toast,
   packs, selName: P[st.pack][0], selPrice: '₱' + fmt(P[st.pack][2]),
   reload: st.reload, toggleReload: () => this.setState({ reload: !st.reload }),
   payWallet: () => this.setState({ toast: fmt(P[st.pack][1]) + ' credits added. ₱' + fmt(P[st.pack][2]) + ' was deducted from your wallet earnings.' }),
-  payCheckout: () => openCo({ title: P[st.pack][0] + ' · ' + fmt(P[st.pack][1]) + ' AI credits', who: 'Center AI credits for Bituin Review Hub', price: P[st.pack][2], recurring: false, unlocks: fmt(P[st.pack][1]) + ' credits for every AI tool: import questions, generate courses, add to courses and more. Credits never expire.', doneHref: 'AICredits.dc.html', doneLabel: 'Back to AI Tools' }),
+  payCheckout,
   lbl: 'display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700;',
   field: 'height: 44px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 12px; font: inherit; font-weight: 600; background: #FFFFFF; box-sizing: border-box; width: 100%;',
   usage

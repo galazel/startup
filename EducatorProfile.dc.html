@@ -8,6 +8,7 @@
 <script src="./program-catalog.js?v=2"></script>
 <script src="./educator-directory.js"></script>
 <script src="./video-bookmarks.js"></script>
+<script src="./rebyu-cart.js"></script>
 </head>
 <body>
 <x-dc>
@@ -263,10 +264,9 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <sc-if value="{{ coDone }}" hint-placeholder-val="{{ false }}">
 <div style="flex: 1 1 100%; padding: 40px 32px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px">
 <span style="width: 72px; height: 72px; border-radius: 50%; background: #DDF5EF; color: #0F6B5A; display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 800">✓</span>
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800">Payment successful</h2>
-<span style="font-size: 15px; color: #4A5270">{{ coTotal }} paid with {{ coMethodLabel }} · Reference RBY-2026-48213</span>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800">Demo enrollment complete</h2>
+<span style="font-size: 15px; color: #4A5270">{{ coTotal }} · {{ coMethodLabel }}</span>
 <div style="background: #F5F7FB; border-radius: 16px; padding: 14px 18px; font-size: 14px; max-width: 520px; line-height: 1.5"><b>{{ coTitle }}</b><br>{{ coUnlocks }}</div>
-<span style="font-size: 13px; color: #4A5270">A receipt was sent to juan.delacruz@example.com.</span>
 <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center"><button type="button" onClick="{{ closeCo }}" style="padding: 13px 18px; border-radius: 12px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Close</button><a href="{{ coDoneHref }}" style="padding: 13px 20px; border-radius: 12px; background: #3B3FD8; color: #FFFFFF; font-weight: 800; text-decoration: none">{{ coDoneLabel }}</a></div>
 </div>
 </sc-if>
@@ -285,6 +285,10 @@ constructor(props) {
   const format = new URLSearchParams(location.search).get('format');
   const programFormat = ['Online', 'Hybrid'].includes(format) ? format : '';
   this.state = { tab: 'Programs', programFormat, rateOpen: false, stars: 0, myStars: 0, review: '', rec: false, saved: false, copyLabel: 'Copy link', draft: '', helpful: {}, posted: [] };
+}
+componentDidMount() {
+  const { previewCart, previewConfig } = this.renderVals();
+  if (previewCart && rebyuCart.requested('learner', previewCart.id)) previewConfig.primaryAction?.(true);
 }
 renderVals() {
 const tab = this.state.tab, rs = this.state;
@@ -317,6 +321,11 @@ const co = this.state.co || null;
 const programId = params.get('program');
 const preview = offering.find(program => program.id === programId);
 const previewEnrolled = !!preview && programCatalog.enrolled().some(p => p.id === preview.id);
+const previewCart = preview && {
+  id: 'program:' + preview.id, title: preview.name, price: Number(preview.price.replace(/[^0-9]/g, '')),
+  description: educator.name + ' · ' + programCatalog.formatLabel(preview),
+  href: 'EducatorProfile.dc.html?' + new URLSearchParams({ educator: educator.id, program: preview.id }),
+};
 const coStep = this.state.coStep || 'form';
 const coMethod = this.state.coMethod || 'gcash';
 const peso = n => '₱' + Math.round(n).toLocaleString('en-US');
@@ -348,7 +357,9 @@ const coVals = {
   coPayStyle: 'padding: 15px; border-radius: 14px; border: 0; font: inherit; font-weight: 800; font-size: 16px; ' + (agree && !paying ? 'background: #3B3FD8; color: #FFFFFF; cursor: pointer;' : 'background: #E3E7F0; color: #5A6280;'),
   payNow: () => { if (!agree || paying) return; this.setState({ coStep: 'paying' }); setTimeout(() => {
     if (this.state.co !== co || this.state.coStep !== 'paying') return;
+    if (co.fromCart && !rebyuCart.has('learner', co.cartId)) { this.setState({ co: null, cartMessage: 'This program has already left your cart.' }); return; }
     programCatalog.enroll(co.id);
+    try { rebyuCart.remove('learner', co.cartId); } catch {}
     this.setState({ coStep: 'done' });
   }, 1400); },
   closeCo: () => this.setState({ co: null, coStep: 'form', coPromo: false, coPromoText: '', coPromoErr: false, coAgree: false, coRenew: undefined }),
@@ -358,7 +369,7 @@ const coVals = {
 };
 const openCo = (o) => this.setState({ co: o, coStep: 'form', coAgree: false, coPromo: false, coPromoText: '', coRenew: undefined });
 return { ...coVals,
-educator, isBituin, programs, vids, noPrograms: programs.length === 0,
+educator, isBituin, programs, vids, noPrograms: programs.length === 0, previewCart,
 hasPrograms: offering.length > 0, programFormat, programsHref: programsUrl.href,
 emptyPrograms: offering.length ? 'No programs match this format.' : 'Program details for this educator are unavailable in the prototype.',
 selectProgramFormat: event => this.setState({ programFormat: event.target.value }),
@@ -415,8 +426,9 @@ previewConfig: preview && {
   accessDescription: previewEnrolled ? 'Your program is available in My Programs.' : 'One-time payment to ' + educator.name,
   primaryLabel: previewEnrolled ? 'Open learning path' : 'Enroll',
   primaryHref: previewEnrolled ? 'MyPrograms.dc.html?program=' + encodeURIComponent(preview.id) : '',
-  primaryAction: !previewEnrolled && (() => openCo({ id: preview.id, title: preview.name, who: educator.name + ' · review program', format: programCatalog.formatLabel(preview),
-    price: Number(preview.price.replace(/[^0-9]/g, '')), recurring: false, unlocks: 'Full program access: ' + preview.meta + '.',
+  addToCart: !previewEnrolled && (() => rebyuCart.status(this, 'learner', previewCart)), cartMessage: rs.cartMessage,
+  primaryAction: !previewEnrolled && (fromCart => openCo({ id: preview.id, title: preview.name, who: educator.name + ' · review program', format: programCatalog.formatLabel(preview),
+    price: previewCart.price, cartId: previewCart.id, fromCart: fromCart === true, recurring: false, unlocks: 'Full program access: ' + preview.meta + '.',
     doneHref: 'MyPrograms.dc.html?program=' + encodeURIComponent(preview.id), doneLabel: 'Open learning path' })),
   steps: [
     { n: 1, t: 'Take the diagnostic', d: 'Check where to start before opening your learning path.' },

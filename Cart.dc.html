@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rebyu — Cart</title>
+<script src="./support.js"></script>
+<script src="./rebyu-cart.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F7FB}
+.cart-app{display:flex;flex-wrap:wrap;min-height:100vh;background:#F5F7FB;color:#10162F;font-family:Inter,system-ui,sans-serif}
+.cart-shell{flex:1 1 248px;max-width:248px}
+.cart-main{box-sizing:border-box;flex:999 1 500px;min-width:0;padding:24px clamp(16px,4vw,32px);display:grid;gap:22px;align-content:start}
+.cart-heading h1{font:800 clamp(32px,4vw,42px)/1.1 "Bricolage Grotesque",Inter,sans-serif;margin:0 0 10px}
+.cart-heading p,.cart-line p,.cart-empty p,.cart-total p{margin:0;color:#4A5270;font-size:14px;line-height:1.5}
+.cart-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,290px);gap:16px;align-items:start;max-width:1120px}
+.cart-items{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.cart-line,.cart-total,.cart-empty{display:grid;gap:8px;background:#FFF;border:1px solid #E3E7F0;border-radius:18px;padding:16px}
+.cart-line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.cart-line h2,.cart-total h2,.cart-empty h2{margin:0;font-size:18px}
+.cart-line strong,.cart-total strong{font-size:18px}
+.cart-line p{margin-top:4px}
+.cart-line-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.cart-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:4px 12px;box-sizing:border-box;border:1px solid #E3E7F0;border-radius:10px;background:#FFF;color:#10162F;font:700 14px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.cart-btn--purchase{background:#3B3FD8;color:#FFF;border-color:#3B3FD8}
+.cart-btn:focus-visible{outline:2px solid #3B3FD8;outline-offset:2px}
+.cart-empty{max-width:600px;justify-items:start}
+.cart-status:empty{display:none}
+.cart-status{margin:0;color:#4A5270;font-size:14px}
+@media(max-width:940px){.cart-content{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:800px){.cart-main{flex-basis:100%}}
+</style>
+</helmet>
+<div class="cart-app">
+  <div class="app-sidebar-column cart-shell">
+    <sc-if value="{{ learner }}"><dc-import name="Sidebar"></dc-import></sc-if>
+    <sc-if value="{{ staff }}"><dc-import name="PortalNav" role="{{ role }}"></dc-import></sc-if>
+  </div>
+  <main class="cart-main">
+    <dc-import name="AppToolbar" role="{{ role }}"></dc-import>
+    <header class="cart-heading"><h1>Cart</h1><p>{{ countLabel }}</p></header>
+    <p class="cart-status" role="status">{{ message }}</p>
+    <sc-if value="{{ empty }}">
+      <div class="cart-empty"><h2>Your cart is empty</h2><p>Add a purchase to check out later.</p><a href="{{ browseHref }}" class="cart-btn">{{ browseLabel }}</a></div>
+    </sc-if>
+    <sc-if value="{{ hasItems }}">
+      <div class="cart-content">
+      <ul class="cart-items">
+        <sc-for list="{{ items }}" as="item" hint-placeholder-count="2">
+          <li class="cart-line">
+            <div><h2>{{ item.title }}</h2><p>{{ item.description }}</p></div>
+            <div class="cart-line-actions"><strong>{{ item.priceLabel }}</strong><button type="button" class="cart-btn" aria-label="{{ item.removeLabel }}" onClick="{{ item.remove }}">Remove</button><a href="{{ item.href }}" class="cart-btn cart-btn--purchase" aria-label="{{ item.checkoutLabel }}">Checkout</a></div>
+          </li>
+        </sc-for>
+      </ul>
+      <aside class="cart-total"><h2>Cart total</h2><strong>{{ subtotal }}</strong><p>Items are paid for separately at checkout.</p><a href="{{ browseHref }}" class="cart-btn">{{ browseLabel }}</a></aside>
+      </div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.role = rebyuCart.roleOf(new URLSearchParams(location.search).get('role'));
+    this.state = { message: '' };
+    this.refresh = () => this.setState({});
+  }
+  componentDidMount() { window.addEventListener('storage', this.refresh); }
+  componentWillUnmount() { window.removeEventListener('storage', this.refresh); }
+  renderVals() {
+    const role = this.role;
+    const learner = role === 'learner';
+    const entries = rebyuCart.items(role);
+    const items = entries.map(item => ({
+      ...item, priceLabel: rebyuCart.money(item.price),
+      href: rebyuCart.checkoutHref(item), checkoutLabel: 'Checkout ' + item.title, removeLabel: 'Remove ' + item.title,
+      remove: () => {
+        try {
+          rebyuCart.remove(role, item.id);
+          this.setState({ message: item.title + ' removed.' });
+        } catch {
+          this.setState({ message: 'Couldn’t remove this item. Try again.' });
+        }
+      },
+    }));
+    return { role, learner, staff: !learner, items, hasItems: !!items.length, empty: !items.length,
+      countLabel: items.length + (items.length === 1 ? ' item' : ' items'), message: this.state.message,
+      subtotal: rebyuCart.money(entries.reduce((total, item) => total + item.price, 0)),
+      browseHref: learner ? 'Upgrade.dc.html' : 'AICredits.dc.html?role=' + role,
+      browseLabel: learner ? 'Browse upgrade options' : 'Browse AI credit packs',
+    };
+  }
+}
+</script>
+</body>
+</html>

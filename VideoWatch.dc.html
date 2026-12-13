@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebyu — Video lesson</title>
 <script src="./support.js?v=7"></script>
 <script src="./video-bookmarks.js"></script>
@@ -19,6 +20,23 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 .video-action[aria-pressed="true"] svg{fill:currentColor}
 .video-save-status{margin:0;color:#4A5270;font-size:13px}
 .video-comments-box input{min-width:0}
+.video-watch-grid{display:grid;grid-template-columns:minmax(0,2.28fr) minmax(300px,1fr);grid-template-areas:"watch side" "comments side";align-items:start;gap:18px 22px;width:100%;max-width:2048px;margin:0 auto;padding:20px clamp(14px,1.6vw,30px);box-sizing:border-box}
+.video-watch-main{grid-area:watch;min-width:0;display:flex;flex-direction:column;gap:14px}
+.video-watch-player{aspect-ratio:16/9;border-radius:22px;background:#10162F;position:relative;display:grid;place-items:center;overflow:hidden}
+.video-watch-side{grid-area:side;position:sticky;top:16px;max-height:calc(100vh - 32px);min-width:0;display:flex;flex-direction:column;background:#FFF;border:1px solid #E3E7F0;border-radius:22px;overflow:hidden}
+.video-watch-side [role=tablist]{flex:none}
+.video-side-scroll{overflow:auto;min-height:0}
+.video-comments-box{grid-area:comments;min-width:0}
+@media(max-width:960px){
+  .video-watch-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"watch" "side" "comments"}
+  .video-watch-side{position:static;max-height:none}
+}
+@media(max-width:480px){
+  .video-watch-player{border-radius:16px}
+  .video-watch-player button{width:58px!important;height:58px!important}
+  .video-watch-main h1{font-size:24px!important}
+  .video-comments-box{padding:14px!important}
+}
 </style>
 </helmet>
 <div style="width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F; display: flex; flex-direction: column">
@@ -26,9 +44,9 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <a href="{{ backHref }}" style="padding: 10px 14px; border-radius: 12px; background: #F5F7FB; color: #10162F; text-decoration: none; font-weight: 600; font-size: 14px">‹ Videos</a>
 <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px">Rebyu</span>
 </header>
-<div style="max-width: 1400px; width: 100%; margin: 0 auto; padding: 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
-<section style="flex: 3 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<div style="aspect-ratio: 16 / 9; border-radius: 22px; background: #10162F; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden">
+<div class="video-watch-grid">
+<section class="video-watch-main">
+<div class="video-watch-player">
 <svg width="100%" height="100%" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; inset: 0"><circle cx="120" cy="30" r="40" fill="#3B3FD8" opacity="0.5"></circle><circle cx="30" cy="80" r="30" fill="#FFC93C" opacity="0.25"></circle></svg>
 <button type="button" aria-label="Play video" style="position: relative; width: 84px; height: 84px; border-radius: 50%; border: 0; background: #FFC93C; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="#10162F" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></button>
 <div style="position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; flex-direction: column; gap: 8px"><div style="height: 5px; border-radius: 99px; background: rgba(255,255,255,0.25)"><div style="width: 34%; height: 5px; border-radius: 99px; background: #FFC93C"></div></div><div style="display: flex; justify-content: space-between; color: #FFFFFF; font-size: 12px; font-weight: 600"><span>{{ timecode }} / {{ video.len }}</span><span>CC · 1x · HD</span></div></div>
@@ -41,19 +59,19 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <dc-import name="GiftAction" target="{{ giftTarget }}"></dc-import>
 </div>
 <sc-if value="{{ saveNotice }}"><p class="video-save-status" role="status">{{ saveNotice }} <sc-if value="{{ showSavedLink }}"><a href="Videos.dc.html?tab=saved">View saved videos</a></sc-if></p></sc-if>
+</section>
 <div class="video-comments-box" style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
 <h2 style="margin: 0; font-size: 18px">{{ commentCount }} comments</h2>
 <div style="display: flex; gap: 10px"><label style="flex: 1; display: flex"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Add a comment</span><input type="text" placeholder="Add a comment…" style="flex: 1; height: 44px; border-radius: 12px; border: 1px solid #E3E7F0; padding: 0 14px; font: inherit; color: #10162F"></label><button type="button" style="padding: 0 18px; border-radius: 12px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Post</button></div>
 <sc-for list="{{ comments }}" as="c" hint-placeholder-count="3"><div style="display: flex; gap: 12px"><span style="width: 36px; height: 36px; flex: 0 0 36px; border-radius: 50%; background: {{ c.bg }}; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">{{ c.ini }}</span><div><div style="font-size: 13px"><b>{{ c.n }}</b> <span style="color: #4A5270">· {{ c.w }}</span></div><div style="font-size: 14px; line-height: 1.5; margin-top: 2px">{{ c.t }}</div></div></div></sc-for>
 </div>
-</section>
-<aside style="flex: 2 1 360px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; display: flex; flex-direction: column; min-height: 720px">
+<aside class="video-watch-side" aria-label="Video study resources">
 <div role="tablist" style="display: flex; gap: 4px; padding: 8px 8px 0; border-bottom: 1px solid #E3E7F0">
 <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
 </div>
 <sc-if value="{{ noAssessments }}"><p style="padding:0 18px;color:#4A5270;font-size:14px">No study resources are attached to this video.</p></sc-if>
 <sc-if value="{{ tabNotes }}" hint-placeholder-val="{{ false }}">
-<div style="flex: 1; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<div class="video-side-scroll" style="flex:1;padding:18px;display:flex;flex-direction:column;gap:12px">
 <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 700">Study resources from {{ video.by }}</span><span style="font-size: 12px; color: #4A5270">{{ doneCount }} of {{ asmtCount }} assessments done</span></div>
 <p style="margin: 0; color: #4A5270; font-size: 13px">Included with College Prep or Board Exam Prep.</p>
 <sc-for list="{{ assessments }}" as="a" hint-placeholder-count="6">
@@ -67,7 +85,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </sc-if>
 <sc-if value="{{ tabNext }}" hint-placeholder-val="{{ false }}">
-<div style="flex: 1; padding: 18px; display: flex; flex-direction: column; gap: 12px"><sc-for list="{{ next }}" as="n" hint-placeholder-count="3"><a href="{{ n.href }}" style="display: flex; gap: 12px; text-decoration: none; color: #10162F"><span style="width: 120px; height: 68px; flex: 0 0 120px; border-radius: 12px; background: {{ n.bg }}"></span><span style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 14px">{{ n.t }}</b><span style="font-size: 12px; color: #4A5270">{{ n.by }}</span></span></a></sc-for></div>
+<div class="video-side-scroll" style="flex:1;padding:18px;display:flex;flex-direction:column;gap:12px"><sc-for list="{{ next }}" as="n" hint-placeholder-count="3"><a href="{{ n.href }}" style="display:flex;gap:12px;text-decoration:none;color:#10162F"><span style="width:120px;height:68px;flex:0 0 120px;border-radius:12px;background:{{ n.bg }}"></span><span style="display:flex;flex-direction:column;gap:2px"><b style="font-size:14px">{{ n.t }}</b><span style="font-size:12px;color:#4A5270">{{ n.by }}</span></span></a></sc-for></div>
 </sc-if>
 </aside>
 </div>

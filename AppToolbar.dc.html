@@ -15,9 +15,11 @@
 .app-search-field svg{flex:none}
 .app-search-field:focus-within{border-color:#3B3FD8;box-shadow:0 0 0 2px #E4E5FF}
 .app-tools .app-search-field input{box-sizing:border-box;width:100%;min-width:0;min-height:0;height:100%;padding:0;border:0;outline:0;background:transparent;color:#10162F;font:inherit;font-size:14px}
+.app-toolbar-actions{display:flex;flex:none;align-items:center;gap:8px}
 .app-notifications{flex:none;position:relative}
 .app-bell{border:1px solid #E3E7F0;border-radius:14px;background:#fff;color:#10162F;font:inherit;font-weight:700;cursor:pointer}
 .app-bell{position:relative;width:46px;height:46px;display:grid;place-items:center;padding:0}
+.app-cart-link{box-sizing:border-box;text-decoration:none}
 .app-bell[aria-expanded="true"]{background:#ECEDFF;color:#3B3FD8;border-color:#D5D7FF}
 .app-bell-count{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;box-sizing:border-box;display:grid;place-items:center;padding:0 4px;border:2px solid #F5F7FB;border-radius:99px;background:#3B3FD8;color:#fff;font-size:10px}
 .app-tool-panel{position:absolute;top:calc(100% + 8px);box-sizing:border-box;padding:8px;border:1px solid #E3E7F0;border-radius:18px;background:#fff;box-shadow:0 14px 32px rgba(16,22,47,.14)}
@@ -67,6 +69,11 @@
       <sc-if value="{{ noSearchResults }}"><p class="app-search-empty" role="status">No matches for “{{ searchQuery }}”.</p></sc-if>
     </div>
   </form>
+  <div class="app-toolbar-actions">
+    <a class="app-bell app-cart-link" href="{{ cartHref }}" aria-label="{{ cartLabel }}" title="Cart">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 10.4a1 1 0 0 0 1 .8H19a1 1 0 0 0 1-.8l1.2-6.9H6.1"></path><circle cx="9" cy="19" r="1.5"></circle><circle cx="18" cy="19" r="1.5"></circle></svg>
+      <sc-if value="{{ hasCartItems }}"><span class="app-bell-count" aria-hidden="true">{{ cartCount }}</span></sc-if>
+    </a>
   <div class="app-notifications" onKeyDown="{{ notificationKeys }}">
     <button id="app-bell" class="app-bell" type="button" aria-label="{{ notificationLabel }}" aria-controls="app-notification-panel" aria-expanded="{{ notificationExpanded }}" onClick="{{ toggleNotifications }}">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4zM10 21h4"></path></svg>
@@ -84,6 +91,7 @@
       </ul>
     </section>
   </div>
+  </div>
 </header>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"role":{"editor":"enum","options":["learner","instructor","educator"],"default":"learner"},"spaced":{"editor":"boolean","default":false},"$preview":{"width":1024,"height":64}}'>
@@ -91,6 +99,7 @@ const learnerTools = [
   { title: 'Calendar', kind: 'Study plan', href: 'Calendar.dc.html' },
   { title: 'Workspace', kind: 'Organize reviewers and study activities', href: 'Workspace.dc.html' },
   { title: 'College Prep', kind: 'Lessons and mock exams', href: 'CollegePrep.dc.html' },
+  { title: 'Mock exams', kind: 'Saved practice exams and drafts', href: 'MockSetup.dc.html' },
   { title: 'My programs', kind: 'Review programs', href: 'MyPrograms.dc.html' },
   { title: 'Mistake bank', kind: 'Review missed questions', href: 'MistakeBank.dc.html' },
   { title: 'Library', kind: 'Saved study materials', href: 'Library.dc.html' },
@@ -123,6 +132,7 @@ const roleSearch = {
       { title: 'LET Full Review 2027', kind: 'Assigned course', href: 'InstCourses.dc.html?course=0' },
       { title: 'LET Secondary Math Major', kind: 'Assigned course', href: 'InstCourses.dc.html?course=1' },
       { title: 'My profile', kind: 'Instructor account', href: 'InstProfile.dc.html' },
+      { title: 'AI credit packs', kind: 'Instructor purchases', href: 'AICredits.dc.html?role=instructor' },
     ],
     notices: [
       { id: 'grading', title: '5 answers to grade', detail: 'Review written submissions in the grading inbox.', href: 'InstStudents.dc.html?tab=grade' },
@@ -173,6 +183,7 @@ class Component extends DCLogic {
     }, options);
     window.addEventListener('storage', event => {
       if (event.key === this.storageKey || event.key === null) this.setState({ readNotices: this.storedReadNotices() });
+      if (event.key === window.rebyuCart?.storageKey(this.role)) this.setState({});
     }, options);
     window.addEventListener('pageshow', event => {
       if (event.persisted) this.setState({ readNotices: this.storedReadNotices(), openTool: null });
@@ -180,6 +191,8 @@ class Component extends DCLogic {
     window.addEventListener('pagehide', event => {
       if (!event.persisted) listener.abort();
     }, options);
+    if (!window.rebyuCart) import('./rebyu-cart.js').then(() => this.setState({})).catch(() => {});
+    window.addEventListener('rebyu-cart-changed', () => this.setState({}), options);
     if (this.role === 'learner') {
       const load = [];
       if (!window.rebyuLearnerStudyTasks) load.push(import('./learner-study-tasks.js'));
@@ -218,8 +231,11 @@ class Component extends DCLogic {
     });
     const unreadCount = notifications.filter(notice => notice.isUnread).length;
     const notificationsOpen = st.openTool === 'notifications';
+    const cartCount = window.rebyuCart?.items(this.role).length || 0;
     return {
       role: this.role, spaced: String(this.props.spaced ?? false),
+      cartHref: 'Cart.dc.html?role=' + this.role,
+      cartCount, hasCartItems: cartCount > 0, cartLabel: cartCount ? 'Cart, ' + cartCount + (cartCount === 1 ? ' item' : ' items') : 'Cart',
       searchRegion: region, searchLabel: label, searchPlaceholder: placeholder,
       searchQuery: st.searchQuery,
       searchResults, hideSearchResults: st.openTool !== 'search' || !searchText,

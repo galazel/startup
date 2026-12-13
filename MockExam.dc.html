@@ -2,9 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebyu — Mock exam in progress</title>
 <script src="./gift-ledger.js?v=2"></script>
 <script src="./support.js?v=6"></script>
+<script src="./college-question-bank.js"></script>
 </head>
 <body>
 <x-dc>
@@ -17,23 +19,25 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </helmet>
 <div style="width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F; display: flex; flex-direction: column; position: relative; user-select: none">
 
+<sc-if value="{{ invalidAdaptive }}"><section style="padding:24px"><h1>Adaptive mock exam unavailable</h1><p>Choose subjects and an item count to create another exam.</p><a href="CollegePrep.dc.html">Back to College Prep</a></section></sc-if>
+<sc-if value="{{ validAttempt }}" hint-placeholder-val="{{ true }}">
 <!-- Header -->
 <header style="display: flex; align-items: center; gap: 18px; padding: 14px 24px; background: #FFFFFF; border-bottom: 1px solid #E3E7F0; flex-wrap: wrap">
 <a href="{{ backHref }}" aria-label="Exit attempt" style="width: 40px; height: 40px; border-radius: 12px; border: 1px solid #E3E7F0; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #10162F; font-size: 18px">✕</a>
 <div style="display: flex; flex-direction: column; gap: 2px; min-width: 220px"><span style="font-weight: 800">{{ examTitle }}</span><span style="font-size: 12px; color: #4A5270">{{ sectionLabel }}</span></div>
 <div aria-label="Attempt progress" style="flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #4A5270"><span>Progress</span><span>{{ answeredCount }} of {{ total }} answered</span></div><div style="height: 8px; border-radius: 99px; background: #F0F2F7"><div style="height: 8px; border-radius: 99px; width: {{ progressPct }}%; background: #3B3FD8"></div></div></div>
-<span title="Copy, paste and shortcuts are off. Leaving the tab pauses the exam." style="padding: 7px 12px; border-radius: 999px; background: {{ integrityBg }}; color: {{ integrityInk }}; font-size: 12px; font-weight: 800">🔒 {{ exitsLabel }}</span>
+<sc-if value="{{ previewControls }}"><span title="Copy, paste and shortcuts are off. Leaving the tab pauses the exam." style="padding: 7px 12px; border-radius: 999px; background: {{ integrityBg }}; color: {{ integrityInk }}; font-size: 12px; font-weight: 800">🔒 {{ exitsLabel }}</span></sc-if>
 <div style="display: flex; flex-direction: column; align-items: flex-end"><span style="font-size: 11px; font-weight: 700; color: #4A5270; text-transform: uppercase; letter-spacing: 0.06em">Time remaining</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 800; color: {{ timeInk }}">{{ clock }}</span></div>
 </header>
 
 <sc-if value="{{ warn }}" hint-placeholder-val="{{ false }}"><div role="status" style="background: #FFEDDF; color: #8A3608; padding: 10px 24px; font-size: 14px"><b>Time warning:</b> 5 minutes left. Unanswered questions score nothing.</div></sc-if>
 
 <!-- Designer-only preview controls -->
-<div style="display: flex; gap: 8px; align-items: center; padding: 8px 24px; font-size: 12px; color: #5A6280; border-bottom: 1px dashed #C4CAD9; background: #FFFFFF">
+<sc-if value="{{ previewControls }}"><div style="display: flex; gap: 8px; align-items: center; padding: 8px 24px; font-size: 12px; color: #5A6280; border-bottom: 1px dashed #C4CAD9; background: #FFFFFF">
 <b>Preview</b>
 <button type="button" onClick="{{ leaveTab }}" style="padding: 5px 10px; border-radius: 8px; border: 1px dashed #C4CAD9; background: #FFFFFF; font: inherit; cursor: pointer">Leave the tab</button>
 <button type="button" onClick="{{ toWarn }}" style="padding: 5px 10px; border-radius: 8px; border: 1px dashed #C4CAD9; background: #FFFFFF; font: inherit; cursor: pointer">Jump to 5 minutes left</button>
-</div>
+</div></sc-if>
 
 <div style="flex: 1; display: flex; gap: 24px; padding: 24px; flex-wrap: wrap; align-items: flex-start">
 
@@ -85,7 +89,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <span style="display: flex; gap: 6px; align-items: center"><span style="width: 12px; height: 12px; border-radius: 3px; border: 1.5px solid #C4CAD9"></span>Unanswered · {{ unansweredCount }}</span>
 </div>
 </section>
-<section style="background: #FFF4D1; border-radius: 18px; padding: 14px 16px; display: flex; justify-content: space-between; font-size: 14px"><span>XP on completion</span><b>+100 XP</b></section>
+<sc-if value="{{ previewControls }}"><section style="background: #FFF4D1; border-radius: 18px; padding: 14px 16px; display: flex; justify-content: space-between; font-size: 14px"><span>XP on completion</span><b>+100 XP</b></section></sc-if>
 <button type="button" onClick="{{ askSubmit }}" style="padding: 15px; border-radius: 14px; border: 0; background: #10162F; color: #FFFFFF; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer">Submit exam</button>
 </aside>
 </div>
@@ -131,11 +135,11 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div style="background: #FFFFFF; border-radius: 18px; padding: 24px">
 <h2 style="margin-top: 0">Exam complete</h2>
 <p>{{ sharedScore }} of {{ total }} correct</p>
-<a href="{{ backHref }}">Back to resources</a>
+<a href="{{ backHref }}">{{ completedAction }}</a>
 </div>
 </div>
 </sc-if>
-
+</sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
@@ -143,13 +147,43 @@ class Component extends DCLogic {
 constructor(props) {
 super(props);
 this.resource = sharedResources.requested();
+const params = new URLSearchParams(location.search);
+this.requestedAdaptive = params.get('adaptive') === '1' && !this.resource;
+const mockId = params.get('mock');
+this.mock = !this.resource && mockId ? collegeQuestionBank.mocks().find(mock => mock.id === mockId) : null;
+const attemptParams = this.mock?.difficulty === 'Adaptive'
+  ? new URL(collegeQuestionBank.attemptHref(this.mock), location.href).searchParams : params;
+this.adaptive = this.requestedAdaptive ? collegeQuestionBank.specFrom(attemptParams) : null;
 this.state = { idx: 10, secs: 47 * 60 + 12, answers: { 0: 1, 1: 1, 2: 2, 3: 1, 4: 0, 5: 2, 6: 1, 7: 0, 8: 1 }, texts: {}, multi: {}, flags: { 2: true, 9: true }, exits: 0, paused: false, confirm: false };
 if (this.resource) Object.assign(this.state, { idx: 0, secs: 6 * 60, answers: {}, flags: {} });
+if (this.adaptive) Object.assign(this.state, {
+  idx: 0, secs: this.adaptive.minutes * 60, answers: {}, flags: {},
+  adaptiveQuestions: [collegeQuestionBank.nextQuestion(this.adaptive.pool, [], {})],
+});
+if (this.mock && !this.requestedAdaptive) Object.assign(this.state, { idx: 0, answers: {}, flags: {} });
 }
-componentDidMount() { this.timer = setInterval(() => { if (!this.state.paused && !this.state.forfeited && !this.state.completed) this.setState({ secs: Math.max(0, this.state.secs - 1) }); }, 1000); }
+componentDidMount() {
+  if (this.requestedAdaptive && !this.adaptive?.minutes) return;
+  this.timer = setInterval(() => {
+    const state = this.state;
+    if (state.paused || state.forfeited || state.completed) return;
+    if (this.adaptive && state.secs <= 1) { this.finishAttempt(); return; }
+    this.setState({ secs: Math.max(0, state.secs - 1) });
+  }, 1000);
+}
+finishAttempt() {
+  if (this.state.completed) return;
+  if (this.adaptive && this.mock?.difficulty === 'Adaptive') {
+    const correct = this.state.adaptiveQuestions.filter((question, index) => this.state.answers[index] === question.answer).length;
+    try { collegeQuestionBank.recordScore(this.mock.id, Math.round(100 * correct / this.adaptive.count)); }
+    catch { /* The result is still visible if local storage is unavailable. */ }
+  }
+  this.setState({ completed: true, confirm: false });
+}
 componentWillUnmount() { clearInterval(this.timer); }
 renderVals() {
 const st = this.state;
+if (this.requestedAdaptive && !this.adaptive) return { invalidAdaptive: true, validAttempt: false };
 const FULL_SECTIONS = [['Language Proficiency', 10], ['Mathematics', 10], ['Science', 10], ['Reading Comprehension', 10]];
 const POOLS = [
 [{ type: 'Multiple choice', stem: 'Choose the word closest in meaning to “meticulous”.', choices: ['Careless', 'Very careful about detail', 'Quick-tempered', 'Generous'] },
@@ -174,15 +208,31 @@ const reading = [
   { stem: '“The last bus had left, so Lina called her brother for a ride.” Why did Lina call?', choices: ['She missed her stop.', 'She needed another way home.', 'She wanted directions.', 'She was driving the bus.'], answer: 1 }
 ];
 const sharedQuestions = this.resource && (this.resource.id === 'geometry-mock' ? geometry : reading);
-const total = sharedQuestions ? sharedQuestions.length : 40;
-const SECTIONS = sharedQuestions ? [[this.resource.type, total]] : FULL_SECTIONS;
+const adaptiveQuestions = st.adaptiveQuestions;
+const total = this.adaptive?.count ?? (sharedQuestions ? sharedQuestions.length : 40);
+const SECTIONS = adaptiveQuestions ? [['Rebyu question bank', adaptiveQuestions.length]]
+  : sharedQuestions ? [[this.resource.type, total]] : FULL_SECTIONS;
 const qAt = i => {
+  if (adaptiveQuestions) return adaptiveQuestions[i];
   if (sharedQuestions) return { type: 'Multiple choice', ...sharedQuestions[i] };
   const pool = POOLS[Math.floor(i / 10)];
   return pool[(i % 10) % pool.length];
 };
 const secOf = i => SECTIONS[Math.floor(i / 10)][0];
-const q = { ...qAt(st.idx), section: secOf(st.idx) };
+const q = { ...qAt(st.idx), section: adaptiveQuestions ? adaptiveQuestions[st.idx].subject : secOf(st.idx) };
+const goNext = (finish = false) => {
+  const { idx, adaptiveQuestions, answers } = this.state;
+  if (idx === total - 1) {
+    if (finish) this.setState({ confirm: true });
+    return;
+  }
+  if (adaptiveQuestions?.length === idx + 1) {
+    const question = collegeQuestionBank.nextQuestion(this.adaptive.pool, adaptiveQuestions, answers);
+    this.setState({ adaptiveQuestions: [...adaptiveQuestions, question], idx: idx + 1 });
+    return;
+  }
+  this.setState({ idx: idx + 1 });
+};
 const isAnswered = i => st.answers[i] !== undefined || (st.texts[i] || '').trim() !== '' || Object.values(st.multi[i] || {}).some(Boolean);
 let answeredCount = 0; for (let i = 0; i < total; i++) if (isAnswered(i)) answeredCount++;
 const flaggedCount = Object.values(st.flags).filter(Boolean).length;
@@ -202,12 +252,14 @@ const m = Math.floor(st.secs / 60), s = st.secs % 60;
 const flaggedNow = !!st.flags[st.idx];
 const exitDots = [0, 1, 2].map(i => 'width: 14px; height: 14px; border-radius: 50%; ' + (i < st.exits ? 'background: #B4480C;' : 'background: #E3E7F0;'));
 return {
-backHref: this.resource?.source || 'MockSetup.dc.html', examTitle: this.resource?.title || 'UPCAT Mock Exam 3',
-sharedAttempt: !!sharedQuestions, defaultAttempt: !sharedQuestions, completed: st.completed,
+validAttempt: true, previewControls: !this.adaptive,
+backHref: this.resource?.source || 'MockSetup.dc.html', examTitle: this.resource?.title || this.adaptive?.name || this.mock?.name || 'UPCAT Mock Exam 3',
+sharedAttempt: !!(sharedQuestions || adaptiveQuestions), defaultAttempt: !sharedQuestions && !adaptiveQuestions, completed: st.completed,
+completedAction: adaptiveQuestions ? 'View mock exams' : 'Back to resources',
 forfeitHref: this.resource?.source || 'MockResults.dc.html?state=forfeited',
-sharedScore: sharedQuestions?.filter((question, index) => st.answers[index] === question.answer).length,
-submitShared: () => this.setState({ completed: true, confirm: false }),
-q, num: st.idx + 1, total, sectionLabel: 'Section ' + (Math.floor(st.idx / 10) + 1) + ' of ' + SECTIONS.length + ' · ' + secOf(st.idx),
+sharedScore: (adaptiveQuestions || sharedQuestions)?.filter((question, index) => st.answers[index] === question.answer).length,
+submitShared: () => this.finishAttempt(),
+q, num: st.idx + 1, total, sectionLabel: adaptiveQuestions ? 'Adaptive · ' + ['Easy', 'Mixed', 'Exam-level'][q.difficulty - 1] : 'Section ' + (Math.floor(st.idx / 10) + 1) + ' of ' + SECTIONS.length + ' · ' + secOf(st.idx),
 isChoice: !!q.choices, isShort: !!q.short, isSolve: !!q.solve, choices,
 text: st.texts[st.idx] || '', onText: e => this.setState({ texts: { ...this.state.texts, [this.state.idx]: e.target.value } }),
 symbols: ['×', '÷', '√', 'x²', 'π', '≤', '≥', '='],
@@ -215,11 +267,12 @@ answeredCount, flaggedCount, unansweredCount: total - answeredCount, progressPct
 flaggedNow: flaggedNow ? 'true' : 'false', flagLabel: flaggedNow ? 'Flagged for review' : 'Flag for review',
 flagStyle: 'padding: 9px 14px; border-radius: 12px; font: inherit; font-weight: 700; cursor: pointer; ' + (flaggedNow ? 'background: #FFF4D1; border: 1.5px solid #C89A00; color: #6B4A00;' : 'background: #FFFFFF; border: 1px solid #E3E7F0; color: #10162F;'),
 toggleFlag: () => this.setState({ flags: { ...this.state.flags, [this.state.idx]: !this.state.flags[this.state.idx] } }),
-skip: () => this.setState({ idx: Math.min(total - 1, this.state.idx + 1) }),
+skip: () => goNext(),
 prev: () => this.setState({ idx: Math.max(0, this.state.idx - 1) }),
-next: () => { if (this.state.idx === total - 1) this.setState({ confirm: true }); else this.setState({ idx: this.state.idx + 1 }); },
+next: () => goNext(true),
 nextLabel: st.idx === total - 1 ? 'Finish' : 'Next question →',
-clock: String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0'), timeInk: st.secs <= 300 ? '#B4480C' : '#10162F', warn: st.secs <= 300,
+clock: this.adaptive?.minutes === 0 ? 'Untimed' : String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0'),
+timeInk: this.adaptive?.minutes !== 0 && st.secs <= 300 ? '#B4480C' : '#10162F', warn: this.adaptive?.minutes !== 0 && st.secs <= 300,
 toWarn: () => this.setState({ secs: 299 }),
 exitsLabel: st.exits + ' of 3 exits', integrityBg: st.exits ? '#FFEDDF' : '#F0F2F7', integrityInk: st.exits ? '#B4480C' : '#4A5270',
 leaveTab: () => { const e = this.state.exits + 1; if (e >= 3) this.setState({ exits: 3, forfeited: true, paused: false }); else this.setState({ exits: e, paused: true }); },

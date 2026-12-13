@@ -9,6 +9,7 @@
 <script src="./workspace-reviewers.js"></script>
 <script src="./reviewer-tools.js"></script>
 <script src="./cheat-sheets.js"></script>
+<script src="./college-question-bank.js"></script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -152,7 +153,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </sc-if>
 <sc-if value="{{ hasSettings }}" hint-placeholder-val="{{ true }}">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px">
-<sc-for list="{{ cur.settings }}" as="s" hint-placeholder-count="3"><label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">{{ s.label }}<select style="height: 44px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 10px; font: inherit; font-weight: 600; color: #10162F; background: #FFFFFF"><sc-for list="{{ s.opts }}" as="o" hint-placeholder-count="3"><option>{{ o }}</option></sc-for></select></label></sc-for>
+<sc-for list="{{ settings }}" as="s" hint-placeholder-count="3"><label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">{{ s.label }}<select value="{{ s.value }}" onChange="{{ s.change }}" style="height: 44px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 10px; font: inherit; font-weight: 600; color: #10162F; background: #FFFFFF"><sc-for list="{{ s.opts }}" as="o" hint-placeholder-count="3"><option>{{ o }}</option></sc-for></select></label></sc-for>
 </div>
 </sc-if>
 </sc-if>
@@ -218,12 +219,13 @@ this.state = { credits: c0, nwStep: 1, nwFiles: [], nwOff: {}, ws: 'all', wsAdde
 setReviewerPicks(workspace, names) {
   this.setState(state => ({ reviewerPicks: new Map(state.reviewerPicks).set(workspace, names), launchError: '' }));
 }
-async launchTool(tool, workspace, reviewerNames) {
+async launchTool(tool, workspace, reviewerNames, mockSetup) {
   if (this.preparing) return;
   this.preparing = true;
   this.setState({ launchError: '' });
   try {
     await window.rebyuReviewerTools.prepare(tool.id, workspace, tool.label, reviewerNames);
+    if (mockSetup) collegeQuestionBank.saveMock(mockSetup);
     location.href = tool.href;
   } catch (error) {
     if (error.name !== 'AbortError') this.setState({ launchError: error.name === 'ReviewerSelectionError' ? error.message : 'Could not prepare ' + tool.label + '. Try again.' });
@@ -341,6 +343,20 @@ const fileRows = list.map((f, i) => { const key = f[4] === 'new' ? 'new' : (this
 return {  name: f[0], isNew: f[4] === 'new', on,
 toggle: () => this.setState({ picked: single ? { [key]: true } : { ...this.state.picked, [key]: !this.state.picked[key] } }) }; });
 const pickedCount = fileRows.filter(f => f.on).length;
+const settings = cur.settings.map(setting => {
+  const values = st0.toolSettings?.[cur.id] || {};
+  return {
+    ...setting, value: values[setting.label] || setting.opts[0],
+    change: event => this.setState({ toolSettings: { ...this.state.toolSettings,
+      [cur.id]: { ...this.state.toolSettings?.[cur.id], [setting.label]: event.target.value },
+    } }),
+  };
+});
+const mockSetup = cur.id === 'mock' ? {
+  name: st0.toolWs + ' mock exam', files: fileRows.filter(file => file.on).map(file => file.name),
+  count: Number(settings[0].value), minutes: { '45 min': 45, '1 hour': 60, '2 hours': 120, Untimed: 0 }[settings[1].value],
+  difficulty: settings[2].value, status: 'ready',
+} : null;
 const isCheat = cur.id === 'cheat';
 const usesFileTools = cur.id !== 'guided' && !isCheat;
 const toolAvailable = st0.credits > 0;
@@ -379,12 +395,12 @@ reviewerCount: selectedReviewers.length, reviewerSelectLabel: allReviewersSelect
 selectReviewers: () => this.setReviewerPicks(st0.toolWs, allReviewersSelected ? [] : reviewerNames),
 addReviewersHref: 'WorkspaceFolder.dc.html?' + new URLSearchParams({ ws: st0.toolWs, add: '1', tool: cur.id }),
 savedCheatHref: isCheat && workspaceReady && window.rebyuCheatSheets.read(st0.toolWs) ? window.rebyuCheatSheets.url(st0.toolWs) : '',
-launchTool: () => this.launchTool(cur, st0.toolWs, selectedReviewers), launchError: st0.launchError, noToolWsYet: !workspaceReady,
+launchTool: () => this.launchTool(cur, st0.toolWs, selectedReviewers, mockSetup), launchError: st0.launchError, noToolWsYet: !workspaceReady,
 pickWorkspaceNote: usesFileTools ? 'Then choose your files and settings. Everything you make here is saved in that workspace.' : 'Then use its reviewers to prepare your study material.',
 ctaLabel: this.state.tool === 'game' ? 'Create ' + gameName : cur.cta, tools, toolTabs, cur, modal: curId !== null, close: () => this.setState({ tool: null }),
 addUpload: () => this.setState({ uploaded: true, picked: single ? { new: true } : { ...this.state.picked, new: true } }),
 uploadTitle: st0.toolWs ? 'Upload files to ' + st0.toolWs : 'Upload files', uploadNote: this.state.uploaded && st0.toolWs ? 'Saved to ' + st0.toolWs + ' and matched to its topics' : 'Drop PDFs, Word files or slides · [SIZE LIMIT]', fileRows, pickedCount, filesLabel: st0.toolWs ? 'Files in ' + st0.toolWs : 'Or pick from your uploads', inputType: single ? 'radio' : 'checkbox', singleNote: single ? ' (one file)' : '',
-hasSettings: cur.settings.length > 0, canCreate, cannotCreate: !canCreate, blockLabel: !toolAvailable ? 'Locked · no AI credits' : !workspaceReady ? 'Pick a workspace' : reviewersMissing ? 'Add reviewers first' : usesFileTools ? 'Upload or pick a file' : 'Select at least one reviewer',
+settings, hasSettings: settings.length > 0, canCreate, cannotCreate: !canCreate, blockLabel: !toolAvailable ? 'Locked · no AI credits' : !workspaceReady ? 'Pick a workspace' : reviewersMissing ? 'Add reviewers first' : usesFileTools ? 'Upload or pick a file' : 'Select at least one reviewer',
   availableCredits: st0.credits.toLocaleString(),
   aiLocked: !toolAvailable, lockText: cur.label + ' uses AI, so it needs AI credits. Top up your AI credits to use the AI tools.',
   creditHref: st0.credits > 0 ? 'Profile.dc.html?tab=ai' : learnerPackages.packagesHref(null, 'credits'),
