@@ -288,9 +288,9 @@ const howData = [
 const hd = howData[this.state.how];
 const howVals = {
 aboutStats: [
-  { v: 'Learners', l: 'Plan your review, take timed mock exams, and get AI help with difficult topics.', c: '#FFC93C' },
+  { v: 'Learners', l: 'Plan your review, take timed mock exams, and get help from an AI tutor.', c: '#FFC93C' },
   { v: 'Review centers and creators', l: 'Publish review programs, manage enrollments, and assign instructors.', c: '#8E91FF' },
-  { v: 'Instructors', l: 'Teach assigned classes, create assessments, and give feedback on learner progress.', c: '#7FD8C4' }
+  { v: 'Instructors', l: 'Teach assigned classes, create assessments, and give learner feedback.', c: '#7FD8C4' }
 ],
 
 howTabs: howData.map((h, i) => ({ label: h.label, sel: i === this.state.how ? 'true' : 'false', pick: () => this.setState({ how: i }),
