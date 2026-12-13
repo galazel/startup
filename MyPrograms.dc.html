@@ -108,7 +108,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <sc-for list="{{ invites }}" as="v" hint-placeholder-count="1">
 <div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: 18px 20px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap">
 <span style="width: 48px; height: 48px; border-radius: 14px; background: #10162F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800">{{ v.ini }}</span>
-<div style="flex: 1; min-width: 240px; display: flex; flex-direction: column; gap: 3px"><b style="font-size: 16px">{{ v.name }}</b><span style="font-size: 13px; color: #4A5270">{{ v.educator }} invited you to {{ v.section }} · sent {{ v.sent }}</span><span style="font-size: 12px; color: #4A5270">Seat paid by the review center. Your account and progress stay yours.</span></div>
+<div style="flex: 1; min-width: 240px; display: flex; flex-direction: column; gap: 3px"><b style="font-size: 16px">{{ v.name }}</b><span style="font-size: 13px; color: #4A5270">{{ v.format }} · {{ v.educator }} invited you to {{ v.section }} · sent {{ v.sent }}</span><span style="font-size: 12px; color: #4A5270">Seat paid by the review center. Your account and progress stay yours.</span></div>
 <div style="display: flex; gap: 8px"><button type="button" onClick="{{ v.decline }}" style="padding: 10px 16px; border-radius: 10px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Decline</button><button type="button" onClick="{{ v.accept }}" style="padding: 10px 16px; border-radius: 10px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Accept &amp; join</button></div>
 </div>
 </sc-for>
@@ -222,30 +222,30 @@ constructor(props) {
 renderVals() {
 const st = this.state;
 const PROGRAMS = [
-{ name: 'Nursing Board Exam Review', educator: 'Bituin Review Hub', kind: 'Review Center', exam: 'Nursing', section: 'Section A · Weekday', instructor: 'Ma’am Joy Santos', done: 7, total: 15, format: 'live', cover: 'program-covers/nursing.webp', until: 'Mar 30, 2027', status: 'active',
+{ name: 'Nursing Board Exam Review', educator: 'Bituin Review Hub', kind: 'Review Center', exam: 'Nursing', section: 'Section A · Weekday', instructor: 'Ma’am Joy Santos', done: 7, total: 15, format: 'Online', scheduleType: 'live', cover: 'program-covers/nursing.webp', until: 'Mar 30, 2027', status: 'active',
   majors: [{ name: 'Nursing Fundamentals', done: 4, topics: ["Foundations of nursing", "Professional responsibilities", "Patient dignity and privacy", "Communication basics", "Documentation principles"] }, { name: 'Community Health Nursing', done: 3, topics: ["Community health concepts", "Health education", "Community assessment", "Therapeutic communication", "Community case review"] }, { name: 'Medical-Surgical Nursing', done: 0, topics: ["Reviewing case questions", "Organizing patient information", "Prioritization scenarios", "Continuity of care concepts", "Case review"] }],
   lesson: { title: 'Therapeutic communication', summary: 'In written review scenarios, look for responses that acknowledge the person’s concern and invite them to share more. Compare open-ended questions with responses that change the subject or assume what the person means.', example: 'In a role-play, the learner hears “I have a lot on my mind.” An open-ended reply is “What would you like to talk about first?”' },
   dues: [], classTitle: 'Community Health Nursing review', classWhen: 'Thu, Dec 10 · 7:00–8:30 PM', news: [{ t: 'New lesson: Therapeutic communication', when: 'This week' }] },
-{ name: 'Civil Engineering Board Exam Review', educator: 'Bituin Review Hub', kind: 'Review Center', exam: 'Civil Engineering', section: 'Self-paced', instructor: 'Engr. Miguel Reyes', done: 9, total: 12, format: 'self-paced', cover: 'program-covers/civil-engineering.webp', until: 'Lifetime', status: 'active',
+{ name: 'Civil Engineering Board Exam Review', educator: 'Bituin Review Hub', kind: 'Review Center', exam: 'Civil Engineering', section: 'Self-paced', instructor: 'Engr. Miguel Reyes', done: 9, total: 12, format: 'Online', cover: 'program-covers/civil-engineering.webp', until: 'Lifetime', status: 'active',
   majors: [{ name: 'Mathematics and Surveying', done: 4, topics: ["Unit conversions", "Trigonometry review", "Coordinate geometry", "Surveying concepts"] }, { name: 'Structural Analysis', done: 3, topics: ["Forces and moments", "Support types", "Free-body diagrams", "Reading scales on engineering drawings"] }, { name: 'Hydraulics and Geotechnical Engineering', done: 2, topics: ["Fluid properties", "Pressure and head", "Soil classification", "Hydraulics practice problems"] }],
   lesson: { title: 'Reading scales on engineering drawings', summary: 'A drawing scale compares distance on paper with the corresponding distance in the same units. At 1:100, each centimeter on the drawing represents 100 centimeters in the example.', example: 'A line measures 4 cm on a practice drawing at 1:100. Multiply by 100 to get 400 cm, or 4 m.' },
   dues: [], classTitle: 'Self-paced', classWhen: 'Study whenever it fits your schedule', news: [{ t: 'New lesson: Reading scales on engineering drawings', when: 'This week' }] },
-{ name: 'UPCAT Crash Course 2026', educator: 'Agham Academy', kind: 'Review Center', exam: 'UPCAT', section: 'Batch 2', instructor: 'Sir Leo Cruz', done: 18, total: 18, format: 'completed', cover: 'program-covers/upcat.webp', until: 'Ended Aug 2026', status: 'done',
+{ name: 'UPCAT Crash Course 2026', educator: 'Agham Academy', kind: 'Review Center', exam: 'UPCAT', section: 'Batch 2', instructor: 'Sir Leo Cruz', done: 18, total: 18, format: 'Online', cover: 'program-covers/upcat.webp', until: 'Ended Aug 2026', status: 'done',
   majors: [{ name: 'Language Proficiency', done: 6, topics: ["Reading comprehension recap", "Vocabulary in context", "Main ideas", "Supporting details", "Inference", "Language review"] }, { name: 'Science', done: 6, topics: ["Scientific method", "Cells", "Matter", "Energy", "Earth science", "Science review"] }, { name: 'Mathematics', done: 6, topics: ["Number sense", "Algebra", "Geometry", "Data interpretation", "Probability", "Mathematics review"] }],
   lesson: { title: 'Reading comprehension recap', summary: 'Find the main idea by looking for the claim that connects the supporting details. For an inference question, choose the answer with the clearest evidence in the text.', example: 'If a paragraph describes how shade trees cool schoolyards and reduce air-conditioning use, both details support the idea that trees reduce heat around schools.' },
   dues: [], classTitle: 'Program completed', classWhen: 'Your review materials are available here', news: [] }
 ];
-const INVITES = [{ name: 'LET Secondary Math Major', educator: 'Bituin Review Hub', ini: 'BR', section: 'Section A', sent: 'Dec 1' }];
+const INVITES = [{ name: 'LET Secondary Math Major', educator: 'Bituin Review Hub', ini: 'BR', section: 'Section A', sent: 'Dec 1', format: 'Online' }];
 const invites = INVITES.map((v, i) => ({ ...v, i })).filter(v => !st.accepted.includes(v.i) && !st.declined.includes(v.i)).map(v => ({ ...v,
   accept: () => this.setState({ accepted: [...st.accepted, v.i], toast: 'You joined ' + v.name + '. It is now in Active.' }),
   decline: () => this.setState({ declined: [...st.declined, v.i], toast: 'Invitation declined.' }) }));
-const joined = INVITES.filter((v, i) => st.accepted.includes(i)).map(v => ({ name: v.name, educator: v.educator, kind: 'Review Center', exam: 'LET', section: v.section, instructor: 'Sir Paolo Lim', done: 0, total: 14, format: 'live', cover: 'program-covers/let-math.webp', until: 'Mar 30, 2027', status: 'active',
+const joined = INVITES.filter((v, i) => st.accepted.includes(i)).map(v => ({ ...v, kind: 'Review Center', exam: 'LET', instructor: 'Sir Paolo Lim', done: 0, total: 14, scheduleType: 'live', cover: 'program-covers/let-math.webp', until: 'Mar 30, 2027', status: 'active',
   majors: [{ name: 'Algebra and Trigonometry', done: 0, topics: ["Linear equations refresher", "Inequalities", "Functions", "Polynomials", "Right-triangle trigonometry"] }, { name: 'Geometry and Calculus', done: 0, topics: ["Plane geometry", "Coordinate geometry", "Limits", "Derivatives", "Applications of derivatives"] }, { name: 'Statistics', done: 0, topics: ["Data displays", "Measures of center", "Measures of spread", "Probability review"] }],
   lesson: { title: 'Linear equations refresher', summary: 'Solve an equation by isolating the variable. Apply the same operation to both sides to keep the equation balanced.', example: 'For 3x + 5 = 20, subtract 5 from both sides to get 3x = 15. Divide both sides by 3 to get x = 5.' },
   dues: [{ t: 'Diagnostic · Math Major', meta: 'Take this first · 30 items', href: 'Diagnostic.dc.html' }], classTitle: 'Orientation', classWhen: 'Mon, Dec 7 · 9:00–10:00 AM', news: [{ t: 'Welcome to Section A!', when: 'Today' }] }));
 const purchased = this.purchasedPrograms.map(p => ({
   ...p, educator: 'Bituin Review Hub', kind: 'Review Center', exam: p.tag, section: p.meta.split(' · ')[0],
-  done: 0, total: p.units.reduce((n, unit) => n + unit.count, 0), status: 'active', format: 'self-paced', until: 'Lifetime',
+  done: 0, total: p.units.reduce((n, unit) => n + unit.count, 0), status: 'active', until: 'Lifetime',
   majors: p.units.map(unit => ({ ...unit, done: 0 })),
   lesson: { title: p.units[0].topics[0], summary: p.sample[0], example: p.sample[1] },
   question: p.sample.slice(2), dues: [], classTitle: 'Course schedule', classWhen: p.meta, news: []
@@ -258,7 +258,7 @@ const sampleChecks = {
 };
 const all = [...PROGRAMS, ...purchased, ...joined].map((p, i) => {
   const completed = p.status === 'done';
-  const isLive = p.format === 'live';
+  const isLive = p.scheduleType === 'live';
   const question = p.question || sampleChecks[p.exam];
   const result = st.results[i] ?? (p.id ? programCatalog.diagnostic(p.id) : null);
   const needsDiagnostic = !completed && !p.done && result == null;
@@ -281,7 +281,7 @@ const tabStyle = on => 'padding: 8px 14px; min-height: 36px; border: 0; border-r
 const tabs = [['active', 'Active', active.length], ['invites', 'Invitations', invites.length], ['done', 'Completed', done.length]].map(([id, label, n]) => ({ label, n, sel: st.tab === id ? 'true' : 'false', style: tabStyle(st.tab === id), go: () => this.setState({ tab: id, toast: '' }) }));
 const list = st.tab === 'done' ? done : active;
 const cards = list.map(p => ({
-  title: p.name, cover: p.cover, attribution: p.educator, meta: p.kind, badge: p.exam,
+  title: p.name, cover: p.cover, attribution: p.educator, meta: p.kind, badge: p.exam, format: p.format,
   description: p.section + ' · ' + p.instructor, progressText: p.done + ' of ' + p.total + ' lessons',
   pct: Math.round(p.done / p.total * 100), noteLabel: p.lessonLabel, noteTitle: p.lesson.title,
   details: p.open, action: p.study, cta: p.cta,
@@ -303,7 +303,7 @@ const unitsFor = p => (p?.majors ?? []).map((unit, index) => ({
 }));
 const d = { ...sel,
   header: sel && { title: sel.name, kicker: sel.exam + ' · ' + sel.educator, description: sel.section + ' · ' + sel.instructor,
-    color: sel.bg || '#ECEDFF', stats: [sel.majors.length + ' units', sel.total + ' lessons', sel.status === 'done' ? 'Completed' : 'Enrolled'],
+    color: sel.bg || '#ECEDFF', stats: [programCatalog.formatLabel(sel), sel.majors.length + ' units', sel.total + ' lessons', sel.status === 'done' ? 'Completed' : 'Enrolled'],
     progress: sel.needsDiagnostic ? null : pct, progressNote: sel.done + ' of ' + sel.total + ' lessons completed' },
   units: unitsFor(sel), pathOpen: Boolean(sel && !sel.needsDiagnostic),
   showDiagnosticIntro: !st.diagnosticOpen,

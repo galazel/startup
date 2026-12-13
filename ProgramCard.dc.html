@@ -18,6 +18,8 @@
 .program-card-meta{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;color:#4A5270}
 .program-card-badge{padding:3px 9px;border-radius:999px;background:#ECEDFF;color:#3035AA;font-size:11px;font-weight:800}
 .program-card-badge--locked{background:#F0F2F7;color:#4A5270}
+.program-card-badges{display:flex;flex-wrap:wrap;gap:4px}
+.program-card-badge--hybrid{background:#DDF5EF;color:#0F6254}
 .program-card-description{font-size:13px;color:#4A5270}
 .program-card-progress-label{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:12px;font-weight:700}
 .program-card-progress-track{height:8px;border-radius:999px;background:#EEF0F5;overflow:hidden}
@@ -40,7 +42,10 @@
     <sc-if value="{{ program }}"><h2 class="program-card-title">{{ card.title }}</h2></sc-if>
     <div class="program-card-meta">
       <span><sc-if value="{{ card.attribution }}"><b>{{ card.attribution }}</b> · </sc-if>{{ card.meta }}</span>
-      <sc-if value="{{ card.badge }}"><span class="{{ badgeClass }}">{{ card.badge }}</span></sc-if>
+      <sc-if value="{{ hasBadges }}"><div class="program-card-badges">
+        <sc-if value="{{ card.badge }}"><span class="{{ badgeClass }}">{{ card.badge }}</span></sc-if>
+        <sc-if value="{{ card.format }}"><span class="{{ formatClass }}">{{ card.format }}</span></sc-if>
+      </div></sc-if>
     </div>
     <sc-if value="{{ card.description }}"><span class="program-card-description">{{ card.description }}</span></sc-if>
     <div>
@@ -71,6 +76,8 @@ class Component extends DCLogic {
       program: !card.subject,
       coverBackground: card.coverBackground || '#ECEDFF',
       badgeClass: card.locked ? 'program-card-badge program-card-badge--locked' : 'program-card-badge',
+      hasBadges: !!(card.badge || card.format),
+      formatClass: card.format === 'Hybrid' ? 'program-card-badge program-card-badge--hybrid' : 'program-card-badge',
       progressLabel: card.title + ' progress',
     };
   }

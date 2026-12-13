@@ -6,6 +6,7 @@
 <title>Rebyu — Educators</title>
 <script src="./support.js"></script>
 <script src="./educator-directory.js"></script>
+<script src="./program-catalog.js"></script>
 </head>
 <body>
 <x-dc>
@@ -31,7 +32,7 @@
       <option value="">All educators</option><option value="Review Center">Review Centers</option><option value="Independent Creator">Independent Creators</option>
     </select>
   </label>
-  <label class="edu-field">Format
+  <label class="edu-field">Program format
     <select value="{{ format }}" onChange="{{ selectFormat }}">
       <option value="">All formats</option><option>Online</option><option>Hybrid</option>
     </select>
@@ -70,9 +71,6 @@
         <div class="edu-card-details">
           <span class="edu-type-badge">{{ c.kind }}</span>
           <sc-if value="{{ c.place }}"><span class="edu-meta">{{ c.place }}</span></sc-if>
-          <div class="edu-chips" aria-label="Teaching formats" role="group">
-            <sc-for list="{{ c.formatBadges }}" as="f"><span class="{{ f.className }}">{{ f.label }}</span></sc-for>
-          </div>
         </div>
         <p class="edu-copy">{{ c.description }}</p>
         <div class="edu-chips" aria-label="Exams and subjects" role="group">
@@ -107,10 +105,14 @@ class Component extends DCLogic {
     const terms = query.toLowerCase().trim().split(/\s+/);
     const cards = educatorDirectory.list.filter(educator => {
       if (type && educator.kind !== type) return false;
-      if (format && !educator.formats.includes(format)) return false;
+      if (format && !programCatalog.forEducator(educator.id).some(program => program.format === format)) return false;
       const searchable = [educator.name, educator.kind, educator.place, ...educator.tags].join(' ').toLowerCase();
       return terms.every(term => searchable.includes(term));
-    }).sort(sortBy[sort]);
+    }).sort(sortBy[sort]).map(educator => {
+      const query = new URLSearchParams(educator.href.split('?')[1]);
+      if (format) query.set('format', format);
+      return { ...educator, href: 'EducatorProfile.dc.html' + (query.size ? '?' + query : '') };
+    });
 
     return {
       cards, type, format, sort, query, noResults: cards.length === 0,

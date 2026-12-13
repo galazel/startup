@@ -39,6 +39,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 .educator-profile-program-tag{display:grid;place-items:center;flex:0 0 120px;height:84px;border-radius:16px;font:800 18px "Bricolage Grotesque",Inter,sans-serif}
 .educator-profile-program-copy{display:grid;gap:4px;flex:1 1 245px;min-width:0;font-size:13px;color:#4A5270}
 .educator-profile-program-copy h2{margin:0;color:#10162F;font-size:18px}
+.educator-profile-program-heading{display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px}
 .educator-profile-program-price{display:grid;justify-items:end;gap:8px;margin-left:auto}
 .educator-profile-program-price strong{font:800 22px "Bricolage Grotesque",Inter,sans-serif}
 .educator-profile-program-price a{padding:11px 18px;border-radius:12px;background:#3B3FD8;color:#FFF;font-size:14px;font-weight:700;text-decoration:none}
@@ -105,13 +106,23 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div class="educator-profile-layout">
 <div style="flex:3 1 480px;min-width:0;display:flex;flex-direction:column;gap:16px">
 <sc-if value="{{ showPrograms }}" hint-placeholder-val="{{ true }}">
+  <sc-if value="{{ hasPrograms }}">
+    <label class="edu-field">Program format
+      <select value="{{ programFormat }}" onChange="{{ selectProgramFormat }}">
+        <option value="">All formats</option><option>Online</option><option>Hybrid</option>
+      </select>
+    </label>
+  </sc-if>
   <sc-if value="{{ noPrograms }}">
-    <div class="edu-empty"><p class="edu-copy">Program details for this educator are unavailable in the prototype.</p></div>
+    <div class="edu-empty"><p class="edu-copy">{{ emptyPrograms }}</p></div>
   </sc-if>
   <sc-for list="{{ programs }}" as="p" hint-placeholder-count="4">
     <article class="educator-profile-program">
       <div class="educator-profile-program-tag" style="background:{{ p.bg }}">{{ p.tag }}</div>
-      <div class="educator-profile-program-copy"><h2>{{ p.name }}</h2><span>{{ p.meta }}</span><span>Provided by Bituin Review Hub</span></div>
+      <div class="educator-profile-program-copy">
+        <div class="educator-profile-program-heading"><h2>{{ p.name }}</h2><span class="{{ p.formatClass }}">{{ p.format }}</span><sc-if value="{{ p.venue }}"><span>{{ p.venue }}</span></sc-if></div>
+        <span>{{ p.meta }}</span><span>Provided by {{ educator.name }}</span>
+      </div>
       <div class="educator-profile-program-price"><strong>{{ p.price }}</strong><a href="{{ p.detailsHref }}" aria-label="{{ p.detailsLabel }}">View details</a></div>
     </article>
   </sc-for>
@@ -119,7 +130,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
     <h2 style="margin:10px 0 0;font-size:20px">More review centers</h2>
     <div class="educator-profile-more">
       <sc-for list="{{ moreCenters }}" as="m" hint-placeholder-count="2">
-        <a href="{{ m.href }}"><span class="educator-profile-more-initials" style="background:{{ m.color }}" aria-hidden="true">{{ m.initials }}</span><b>{{ m.name }}</b><span class="edu-meta">{{ m.place }} · {{ m.formats.join(' · ') }}</span></a>
+        <a href="{{ m.href }}"><span class="educator-profile-more-initials" style="background:{{ m.color }}" aria-hidden="true">{{ m.initials }}</span><b>{{ m.name }}</b><span class="edu-meta">{{ m.place }}</span></a>
       </sc-for>
     </div>
   </sc-if>
@@ -193,7 +204,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <sc-if value="{{ programPreviewOpen }}">
 <main style="flex:999 1 560px;min-width:0;box-sizing:border-box;padding:clamp(16px,3vw,32px);display:grid;align-content:start;gap:22px">
 <dc-import name="AppToolbar" hint-size="100%,46px"></dc-import>
-<a href="EducatorProfile.dc.html" style="justify-self:start;font-size:14px;font-weight:700;text-decoration:none">← Bituin Review Hub programs</a>
+<a href="{{ programsHref }}" style="justify-self:start;font-size:14px;font-weight:700;text-decoration:none">← {{ educator.name }} programs</a>
 <dc-import name="CourseHeader" course="{{ previewHeader }}"></dc-import>
 <dc-import name="CoursePreview" config="{{ previewConfig }}"></dc-import>
 </main>
@@ -223,7 +234,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <!-- order summary -->
 <div style="flex: 1 1 280px; background: #F5F7FB; padding: 24px; display: flex; flex-direction: column; gap: 14px">
 <span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: #5A6280">ORDER SUMMARY</span>
-<div style="display: flex; flex-direction: column; gap: 4px"><b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; line-height: 1.15">{{ coTitle }}</b><span style="font-size: 13px; color: #4A5270">{{ coWho }}</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; line-height: 1.15">{{ coTitle }}</b><span style="font-size: 13px; color: #4A5270">{{ coWho }}</span><span style="font-size: 13px; color: #4A5270">{{ coFormat }}</span></div>
 <div style="background: #FFFFFF; border-radius: 14px; padding: 12px 14px; font-size: 13px; line-height: 1.5; color: #4A5270"><b style="color: #10162F">What you get:</b> {{ coUnlocks }}</div>
 <div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; border-top: 1px solid #E3E7F0; padding-top: 12px">
 <div style="display: flex; justify-content: space-between"><span>Price</span><b>{{ coPrice }}</b></div>
@@ -269,7 +280,12 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { tab: 'Programs', rateOpen: false, stars: 0, myStars: 0, review: '', rec: false, saved: false, copyLabel: 'Copy link', draft: '', helpful: {}, posted: [] }; }
+constructor(props) {
+  super(props);
+  const format = new URLSearchParams(location.search).get('format');
+  const programFormat = ['Online', 'Hybrid'].includes(format) ? format : '';
+  this.state = { tab: 'Programs', programFormat, rateOpen: false, stars: 0, myStars: 0, review: '', rec: false, saved: false, copyLabel: 'Copy link', draft: '', helpful: {}, posted: [] };
+}
 renderVals() {
 const tab = this.state.tab, rs = this.state;
 const params = new URLSearchParams(location.search);
@@ -280,15 +296,18 @@ const tabLabels = ['Programs', 'About'];
 if (isBituin) tabLabels.push('Reviews');
 if (vids.length) tabLabels.push('Videos');
 const tabs = tabLabels.map(label => ({ label, sel: String(label === tab), pick: () => this.setState({ tab: label }) }));
-const programs = isBituin ? programCatalog.list.map(program => ({
-  ...program,
-  detailsHref: 'EducatorProfile.dc.html?program=' + encodeURIComponent(program.id),
-  detailsLabel: 'View details for ' + program.name,
-})) : [];
+const offering = programCatalog.forEducator(educator.id);
+const programFormat = rs.programFormat;
+const programsUrl = new URL(educator.href, location.href);
+if (programFormat) programsUrl.searchParams.set('format', programFormat);
+const programs = offering.filter(program => !programFormat || program.format === programFormat).map(program => {
+  const detailsUrl = new URL(programsUrl);
+  detailsUrl.searchParams.set('program', program.id);
+  return { ...program, formatClass: programCatalog.formatBadge(program.format), detailsHref: detailsUrl.href, detailsLabel: 'View details for ' + program.name };
+});
 const details = [
   ['Type', educator.kind],
   ['Exams and subjects', educator.tags.join(', ')],
-  ['Formats', educator.formats.join(' · ')],
   ['Location', educator.place],
   ['Learners', educator.learnerLabel],
 ];
@@ -296,7 +315,7 @@ if (isBituin) details.push(['Price range', '₱950 – ₱4,500'], ['Branches', 
 const profileUrl = new URL(educator.href, location.href).href;
 const co = this.state.co || null;
 const programId = params.get('program');
-const preview = isBituin && programCatalog.list.find(p => p.id === programId);
+const preview = offering.find(program => program.id === programId);
 const previewEnrolled = !!preview && programCatalog.enrolled().some(p => p.id === preview.id);
 const coStep = this.state.coStep || 'form';
 const coMethod = this.state.coMethod || 'gcash';
@@ -312,7 +331,7 @@ const paying = coStep === 'paying';
 const mLabel = (METHODS.find(m => m[0] === coMethod) || METHODS[0])[1];
 const coVals = {
   coOpen: !!co, coForm: !!co && coStep !== 'done', coDone: !!co && coStep === 'done',
-  coTitle: co ? co.title : '', coWho: co ? co.who : '', coUnlocks: co ? co.unlocks : '',
+  coTitle: co?.title || '', coWho: co?.who || '', coFormat: co?.format || '', coUnlocks: co?.unlocks || '',
   coPrice: peso(coBase), coHasPromo: promo, coDiscount: peso(coDisc), coVat: peso(coTot * 12 / 112), coTotal: peso(coTot),
   coBilling: co ? (co.recurring ? (renew ? 'Renews ' + co.period + ' until you cancel.' : 'One ' + co.period.replace('every ', '') + ' of access. Does not renew.') : 'One-time payment.') : '',
   coPromoText: this.state.coPromoText || '', onPromo: e => this.setState({ coPromoText: e.target.value, coPromoErr: false }),
@@ -340,6 +359,9 @@ const coVals = {
 const openCo = (o) => this.setState({ co: o, coStep: 'form', coAgree: false, coPromo: false, coPromoText: '', coRenew: undefined });
 return { ...coVals,
 educator, isBituin, programs, vids, noPrograms: programs.length === 0,
+hasPrograms: offering.length > 0, programFormat, programsHref: programsUrl.href,
+emptyPrograms: offering.length ? 'No programs match this format.' : 'Program details for this educator are unavailable in the prototype.',
+selectProgramFormat: event => this.setState({ programFormat: event.target.value }),
 bannerColor: isBituin ? '#8E91FF' : educator.color,
 profileSubtitle: isBituin ? 'UPCAT, DOST-SEI and ACET review since 2019' : educator.description,
 moreCenters: educatorDirectory.list.filter(item => item.kind === 'Review Center' && item.id !== educator.id),
@@ -384,16 +406,16 @@ submitStyle: 'padding: 14px; border-radius: 14px; border: 0; font: inherit; font
 submitRate: () => { if (this.state.stars) this.setState({ myStars: this.state.stars, rateOpen: false }); },
 showProgramCatalog: !preview,
 programPreviewOpen: !!preview,
-previewHeader: preview && { title: preview.name, kicker: preview.tag + ' · Bituin Review Hub', description: preview.description, color: preview.bg, stats: [preview.format, ...preview.meta.split(' · ')] },
+previewHeader: preview && { title: preview.name, kicker: preview.tag + ' · ' + educator.name, description: preview.description, color: preview.bg, stats: [preview.format, ...preview.meta.split(' · ')] },
 previewConfig: preview && {
   units: preview.units.map(unit => ({ title: unit.name, meta: unit.count + ' lessons', lessons: unit.topics.map(title => ({ title })) })),
   summary: preview.units.length + ' units · ' + preview.units.reduce((total, unit) => total + unit.count, 0) + ' lessons',
   namespace: 'educator-preview',
   accessTitle: previewEnrolled ? 'Enrolled' : preview.price,
-  accessDescription: previewEnrolled ? 'Your program is available in My Programs.' : 'One-time payment to Bituin Review Hub',
+  accessDescription: previewEnrolled ? 'Your program is available in My Programs.' : 'One-time payment to ' + educator.name,
   primaryLabel: previewEnrolled ? 'Open learning path' : 'Enroll',
   primaryHref: previewEnrolled ? 'MyPrograms.dc.html?program=' + encodeURIComponent(preview.id) : '',
-  primaryAction: !previewEnrolled && (() => openCo({ id: preview.id, title: preview.name, who: 'Bituin Review Hub · review program',
+  primaryAction: !previewEnrolled && (() => openCo({ id: preview.id, title: preview.name, who: educator.name + ' · review program', format: programCatalog.formatLabel(preview),
     price: Number(preview.price.replace(/[^0-9]/g, '')), recurring: false, unlocks: 'Full program access: ' + preview.meta + '.',
     doneHref: 'MyPrograms.dc.html?program=' + encodeURIComponent(preview.id), doneLabel: 'Open learning path' })),
   steps: [
@@ -403,12 +425,12 @@ previewConfig: preview && {
   ],
   facts: [
     { label: 'Course content', value: preview.units.reduce((total, unit) => total + unit.count, 0) + ' lessons' },
-    { label: 'Format', value: preview.format },
+    ...(preview.venue ? [{ label: 'In-person venue', value: preview.venue }] : []),
     { label: 'Schedule', value: preview.meta.split(' · ').filter(part => !/lessons|mock exams|live Q/.test(part)).join(' · ') },
     { label: 'Instructor', value: preview.instructor },
     { label: 'Includes', value: preview.meta.split(' · ').filter(part => /mock exams|live Q/.test(part)).join(' · ') || 'Lessons and practice' }
   ],
-  footer: 'Review program offered by Bituin Review Hub.'
+  footer: 'Review program offered by ' + educator.name + '.'
 }
 };
 }

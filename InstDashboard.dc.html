@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebyu — Instructor dashboard</title>
 <script src="./support.js"></script>
+<script src="./program-catalog.js"></script>
 </head>
 <body>
 <x-dc>
@@ -49,6 +50,7 @@ body{margin:0;background:#F5F7FB}
 <a href="{{ c.href }}" style="border: 1px solid #E3E7F0; border-radius: 18px; overflow: hidden; text-decoration: none; color: #10162F; display: flex; flex-direction: column">
 <div style="height: 64px; background: {{ c.banner }}; padding: 12px 14px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: flex-start"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 800; color: rgba(16,22,47,0.85)">{{ c.tag }}</span><span style="padding: 3px 9px; border-radius: 999px; background: #10162F; color: #FFFFFF; font-size: 11px; font-weight: 700">{{ c.section }}</span></div>
 <div style="padding: 12px 14px; display: flex; flex-direction: column; gap: 8px"><b>{{ c.name }}</b>
+<span style="font-size:12px;color:#4A5270">{{ c.delivery }}</span>
 <div style="height: 6px; border-radius: 99px; background: #EEF0F5"><div style="height: 6px; width: {{ c.pct }}%; border-radius: 99px; background: #0F6B5A"></div></div>
 <span style="font-size: 12px; color: #4A5270">{{ c.students }} students · {{ c.pct }}% progress · <b style="color: #B4480C">{{ c.due }} due</b></span></div>
 </a>
@@ -102,7 +104,8 @@ kpis: [
 { l: 'Average class progress', v: '42%', d: '+5 points this week', ink: '#0F6B5A', bg: '#FFFFFF', bd: '#E3E7F0', href: 'InstCourses.dc.html' },
 { l: 'Answers to grade', v: 5, d: 'Oldest: 2 days ago', ink: '#B4480C', bg: '#FFEDDF', bd: '#FFEDDF', href: 'InstStudents.dc.html?tab=grade' },
 { l: 'Unanswered questions', v: 8, d: 'Oldest: 2 days ago', ink: '#3B3FD8', bg: '#ECEDFF', bd: '#ECEDFF', href: 'InstStudents.dc.html?tab=qa' }],
-courses: [{ href: 'InstCourses.dc.html?course=0', name: 'LET Full Review 2027', section: 'Section A · Weekday', tag: 'LET', students: 212, pct: 46, due: 13, banner: 'linear-gradient(135deg, #DDF5EF, #7FD8C4)' }, { href: 'InstCourses.dc.html?course=1', name: 'LET Secondary Math Major', section: 'Section A', tag: 'MATH', students: 64, pct: 31, due: 6, banner: 'linear-gradient(135deg, #FFF4D1, #FFC93C)' }],
+courses: [{ portalCourse: 0, href: 'InstCourses.dc.html?course=0', name: 'LET Full Review 2027', section: 'Section A · Weekday', tag: 'LET', students: 212, pct: 46, due: 13, banner: 'linear-gradient(135deg, #DDF5EF, #7FD8C4)' }, { portalCourse: 3, href: 'InstCourses.dc.html?course=1', name: 'LET Secondary Math Major', section: 'Section A', tag: 'MATH', students: 64, pct: 31, due: 6, banner: 'linear-gradient(135deg, #FFF4D1, #FFC93C)' }]
+  .map(course => ({ ...course, delivery: programCatalog.formatLabel(programCatalog.portalDelivery(course.portalCourse)) })),
 atRisk: [['Paolo Reyes', 'PR', '#FFEDDF', 'Mock scores falling: 58% → 49% · Section A', 'At risk', ['Test construction', 'Grading']], ['Kim Santos', 'KS', '#F0F2F7', 'No study in 9 days · missed 2 quizzes', 'Inactive', ['Quadratic functions']], ['Liza Mendoza', 'LM', '#FFF4D1', 'Left the Module 2 mock 3 times · forfeited', 'Integrity', ['Circles and arcs']], ['Jon Dela Paz', 'JD', '#FFEDDF', 'Below 40% in Assessment of Learning', 'At risk', ['Item analysis', 'Norm vs criterion']]]
 .map(([name, ini, bg, why, status, weak]) => { const nd = !!st.nudged[name]; return { name, ini, bg, why, status, weak, chip: chip(status), nudged: nd, btnLabel: nd ? '✓ Nudged' : 'Nudge',
 nudge: () => this.setState({ nudged: { ...this.state.nudged, [name]: true } }),
