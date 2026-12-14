@@ -30,7 +30,7 @@
 <header class="line">
 <div><h2>{{ heading }}</h2><small>{{ hint }}</small></div>
 <sc-if value="{{ editingList }}"><button class="primary" onClick="{{ create }}">{{ newLabel }}</button></sc-if>
-<sc-if value="{{ canExport }}"><button onClick="{{ download }}">Export CSV ↓</button></sc-if>
+<sc-if value="{{ gradebook }}"><div class="line"><a href="#grading">Go to grading ↓</a><sc-if value="{{ canExport }}"><button onClick="{{ download }}">Export CSV ↓</button></sc-if></div></sc-if>
 </header>
 <sc-if value="{{ editor }}">
 <div class="editor">

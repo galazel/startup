@@ -1,0 +1,74 @@
+<!doctype html><html><body>
+<x-dc>
+<section id="grading" style="scroll-margin-top:16px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr);margin-top:12px">
+<div><h2 style="margin:0">Grading</h2><p class="teach-note">Review sample assessment answers and give rubric feedback. Grades stay in this browser.</p></div>
+<div role="status">{{ notice }}</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ gFilters }}" as="f" hint-placeholder-count="2"><button type="button" onClick="{{ f.pick }}" style="{{ f.style }}">{{ f.label }}</button></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
+<div style="flex: 2 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<sc-if value="{{ gEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding: 20px; text-align: center; color: #4A5270; background: #FFFFFF; border-radius: 16px; border: 1px solid #E3E7F0">No submissions in this view.</div></sc-if>
+<sc-for list="{{ subs }}" as="g" hint-placeholder-count="5"><button type="button" onClick="{{ g.pick }}" style="{{ g.style }}"><div style="display: flex; justify-content: space-between; gap: 8px"><b style="font-size: 14px; text-align: left">{{ g.who }}</b><span style="{{ g.chip }}">{{ g.state }}</span></div><span style="font-size: 12px; color: #4A5270; text-align: left">{{ g.asmt }} · {{ g.kind }}</span><span style="font-size: 12px; color: #5A6280; text-align: left">{{ g.section }} · {{ g.when }}</span></button></sc-for>
+</div>
+<sc-if value="{{ hasSelection }}"><section style="flex: 3 1 460px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 12px; font-weight: 700; color: #0F6B5A">{{ gs.asmt }} · {{ gs.kind }} · {{ gs.section }}</span>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">{{ gs.who }}</h2>
+<div style="background: #F5F7FB; border-radius: 14px; padding: 12px 14px; font-size: 14px"><b>Question</b><div style="margin-top: 4px; color: #4A5270">{{ gs.q }}</div></div>
+<div style="border: 1.5px solid #E3E7F0; border-radius: 14px; padding: 12px 14px; font-size: 14px; line-height: 1.55"><b>Their answer</b><div style="margin-top: 4px">{{ gs.a }}</div></div>
+<b style="font-size: 14px">Rubric</b>
+<sc-for list="{{ rubric }}" as="r" hint-placeholder-count="3"><label style="display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; border: 1px solid #E3E7F0; font-size: 14px; cursor: pointer"><input type="checkbox" checked="{{ r.on }}" onChange="{{ r.toggle }}" disabled="{{ gs.done }}" style="width: 18px; height: 18px; accent-color: #0F6B5A"><span style="flex: 1">{{ r.label }}</span><b>{{ r.pts }} pt</b></label></sc-for>
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 15px"><span>Score</span><b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px">{{ score }} / {{ maxScore }}</b></div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Feedback to the learner<textarea rows="3" value="{{ fb }}" onChange="{{ onFb }}" disabled="{{ gs.done }}" placeholder="What they did well, and one thing to fix next time." style="border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 10px; font: inherit; font-weight: 500; resize: vertical"></textarea></label>
+<sc-if value="{{ gs.notDone }}" hint-placeholder-val="{{ true }}"><div style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" onClick="{{ returnGrade }}" style="padding: 11px 16px; border-radius: 12px; border: 0; background: #0F6B5A; color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer">Return grade</button><button type="button" onClick="{{ nextSub }}" style="padding: 11px 16px; border-radius: 12px; border: 1.5px solid #C4CAD9; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Skip for now</button></div></sc-if>
+<sc-if value="{{ gs.done }}" hint-placeholder-val="{{ false }}"><div role="status" style="background: #DDF5EF; border-radius: 12px; padding: 10px 14px; font-size: 14px">Grade and feedback saved in this browser.</div></sc-if>
+</section></sc-if>
+</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+class Component extends DCLogic {
+constructor(props){super(props);this.state={programs:{}};}
+renderVals(){
+const program=String(this.props.program);
+const key='rebyu-assessment-grades-ana-'+program;
+let st=this.state.programs[program];
+if(!st){
+  st={gFilter:'wait',graded:{},rub:{},fbs:{}};
+  try {Object.assign(st,JSON.parse(localStorage.getItem(key)));} catch {}
+}
+const patch=delta=>this.setState({programs:{...this.state.programs,[program]:{...st,notice:'',...delta}}});
+const samples = { '0': [
+['Paolo Reyes', 'Module 2 mock', 'Written answer', 'LET Full Review · Batch A', '2 hours ago', 'Explain why a table of specifications improves the validity of a teacher-made test.', 'A table of specifications makes sure the test covers what was taught. It lists the topics and how many items each gets, so the test is not just about one topic.'],
+['Bea Ramos', 'Module 2 mock', 'Written answer', 'LET Full Review · Batch A', '3 hours ago', 'Explain why a table of specifications improves the validity of a teacher-made test.', 'It improves content validity because items are distributed according to the time spent on each objective and the cognitive level, from remembering to evaluating. Without it, easy recall items crowd out higher-order ones.'],
+['Jon Dela Paz', 'Assessment of Learning quiz', 'Written answer', 'LET Full Review · Batch B', 'Yesterday', 'Give one difference between norm-referenced and criterion-referenced grading.', 'Norm referenced compares you to classmates, criterion referenced compares you to a standard.'],
+], '3': [
+['Kim Santos', 'Geometry exam', 'Problem solving', 'LET Secondary Math Major · Batch A', 'Yesterday', 'Find the length of a 60° arc in a circle with radius 6. Show your solution.', 'Arc = θ/360 × 2πr = 60/360 × 2π(6) = 1/6 × 12π = 2π. So the arc is 2π units, about 6.28.'],
+['Mara Villanueva', 'Geometry exam', 'Problem solving', 'LET Secondary Math Major · Batch A', '2 days ago', 'Find the length of a 60° arc in a circle with radius 6. Show your solution.', '60 × 6 = 360, so the arc is 360.']] };
+const SUBS = samples[program] || [];
+const RUB = [['States the main idea correctly', 2], ['Explains why, with a reason or solution steps', 2], ['Uses correct terms or units', 1]];
+const vis = SUBS.map((x, i) => ({ x, i })).filter(({ i }) => st.gFilter === 'all' || (st.gFilter === 'wait' ? !st.graded[i] : !!st.graded[i]));
+const gi = vis.find(v=>v.i===st.g)?.i ?? vis[0]?.i, gx = SUBS[gi] || [], gDone = !!st.graded[gi];
+const rOn = st.rub[gi] || {};
+const score = RUB.reduce((a, [, p], k) => a + (rOn[k] ? p : 0), 0), maxScore = RUB.reduce((a, [, p]) => a + p, 0);
+const waitN = SUBS.filter((_, i) => !st.graded[i]).length;
+return { hasSelection:!!vis.length, notice:st.notice,
+gFilters: [['wait', 'Waiting (' + waitN + ')'], ['done', 'Graded'], ['all', 'All']].map(([id, label]) => ({ label, pick: () => patch({ gFilter: id }),
+style: 'padding: 7px 14px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; ' + (st.gFilter === id ? 'background: #0F6B5A; color: #FFFFFF; border: 1px solid #0F6B5A;' : 'background: #FFFFFF; color: #10162F; border: 1px solid #E3E7F0;') })),
+gEmpty: !vis.length,
+subs: vis.map(({ x, i }) => { const on = i === gi, done = !!st.graded[i]; return { who: x[0], asmt: x[1], kind: x[2], section: x[3], when: x[4], state: done ? 'Graded' : 'Waiting', pick: () => patch({ g: i }),
+chip: 'font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; flex: none; ' + (done ? 'background: #DDF5EF; color: #0F6B5A;' : 'background: #FFEDDF; color: #B4480C;'),
+style: 'display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border-radius: 16px; font: inherit; color: #10162F; cursor: pointer; text-align: left; ' + (on ? 'background: #F2FBF8; border: 2px solid #0F6B5A;' : 'background: #FFFFFF; border: 1px solid #E3E7F0;') }; }),
+gs: { who: gx[0], first: gx[0]?.split(' ')[0], asmt: gx[1], kind: gx[2], section: gx[3], q: gx[5], a: gx[6], done: gDone, notDone: !gDone },
+rubric: RUB.map(([label, pts], k) => ({ label, pts, on: !!rOn[k], toggle: () => { if (!gDone) patch({ rub: { ...st.rub, [gi]: { ...rOn, [k]: !rOn[k] } } }); } })),
+score, maxScore, fb: st.fbs[gi] || '', onFb: e => patch({ fbs: { ...st.fbs, [gi]: e.target.value } }),
+returnGrade: () => {
+  const graded={...st.graded,[gi]:true};
+  try {
+    localStorage.setItem(key,JSON.stringify({graded,rub:st.rub,fbs:st.fbs}));
+    patch({graded,notice:'Grade saved for '+gx[0]+'.'});
+  } catch { patch({notice:'Unable to save. Check browser storage.'}); }
+},
+nextSub:()=>patch({g:vis[(vis.findIndex(v=>v.i===gi)+1)%vis.length].i})
+};
+}
+}
+</script></body></html>

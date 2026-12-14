@@ -126,11 +126,10 @@ const roleSearch = {
     tools: [
       { title: 'Assigned programs', kind: 'Programs and assessments', href: 'InstCourses.dc.html' },
       { title: 'Live classes', kind: 'Teaching schedule and meeting links', href: 'InstSchedule.dc.html' },
-      { title: 'Answers to grade', kind: 'Grading inbox', href: 'InstStudents.dc.html?tab=grade' },
       { title: 'Unanswered questions', kind: 'Student Q&A', href: 'InstStudents.dc.html?tab=qa' },
       { title:'Announcements', kind:'Class inbox', href:'InstStudents.dc.html?tab=ann' },
       ...['LET Full Review 2027','LET Secondary Math Major'].flatMap((kind,i) =>
-        ['Learner progress','Assignments','Gradebook','Resources'].map(title => ({title,kind,href:'InstCourses.dc.html?course='+i+'&tab='+(title==='Learner progress'?'progress':title.toLowerCase())}))),
+        ['Learner progress','Assignments','Gradebook','Resources'].map(title => ({title:title==='Gradebook'?'Gradebook & grading':title,kind,href:'InstCourses.dc.html?course='+i+'&tab='+(title==='Learner progress'?'progress':title.toLowerCase())}))),
       { title:'Hybrid analytics', kind:'LET Full Review 2027', href:'InstCourses.dc.html?course=0&tab=results' },
       { title: 'LET Full Review 2027', kind: 'Assigned program', href: 'InstCourses.dc.html?course=0' },
       { title: 'LET Secondary Math Major', kind: 'Assigned program', href: 'InstCourses.dc.html?course=1' },
@@ -138,7 +137,6 @@ const roleSearch = {
       { title: 'AI credit packs', kind: 'Instructor purchases', href: 'AICredits.dc.html?role=instructor' },
     ],
     notices: [
-      { id: 'grading', title: '5 answers to grade', detail: 'Review written submissions in the grading inbox.', href: 'InstStudents.dc.html?tab=grade' },
       { id: 'live-class', title: 'The LET Math Q&A needs a meeting link', detail: 'Open your schedule to add the link.', href: 'InstSchedule.dc.html' },
     ],
   },

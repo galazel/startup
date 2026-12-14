@@ -285,6 +285,7 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 
 <sc-if value="{{ showProgress }}"><dc-import name="LearnerProgress" program="{{ toolKey }}" roster="{{ toolRoster }}"></dc-import></sc-if>
 <sc-if value="{{ showTools }}"><dc-import name="InstructorTools" program="{{ toolKey }}" ended="{{ dates.ended }}" mode="{{ toolMode }}" roster="{{ toolRoster }}" navigate="{{ navigateTool }}"></dc-import></sc-if>
+<sc-if value="{{ isGradebook }}"><dc-import name="ProgramGrading" program="{{ toolKey }}"></dc-import></sc-if>
 <sc-if value="{{ isResults }}">
 <dc-import name="ProgramAnalytics" role="instructor" course="{{ analyticsCourse }}"></dc-import>
 </sc-if>
@@ -653,7 +654,7 @@ lbl: 'display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-wei
 field: 'height: 40px; border-radius: 10px; border: 1.5px solid #C4CAD9; padding: 0 10px; font: inherit; font-weight: 500; color: #10162F; background: #FFFFFF; box-sizing: border-box; width: 100%;'
 };
 return { ...peopleVals,
-showProgress:st.tab==='progress',showTools:['assignments','gradebook','resources'].includes(st.tab), toolMode:st.tab,toolKey:String(cur.portalCourse)+courses[st.c].dates.run,
+isGradebook:st.tab==='gradebook',showProgress:st.tab==='progress',showTools:['assignments','gradebook','resources'].includes(st.tab), toolMode:st.tab,toolKey:String(cur.portalCourse)+courses[st.c].dates.run,
 toolRoster:allLearners.map(({l,sec})=>hybridWork.person(l,sections.includes(sec)?sec:'Unassigned')),
 navigateTool:tab => this.setState({tab}), analyticsCourse: String(cur.portalCourse),
 isList: st.view !== 'course', isCourse: st.view === 'course', curDesc: DESC[st.c], notCurr: st.tab !== 'curr', goCurr: () => this.setState({ tab: 'curr' }), goAsmt: () => this.setState({ tab: 'asmt' }), goResults: () => this.setState({ tab: 'results' }), dueBadge: missing ? missing + ' due' : '', majorCount: majors.length, middleCount: majors.reduce((a, m) => a + m.middles.length, 0), lessonCount: majors.reduce((a, m) => a + m.middles.reduce((b, md) => b + md.lessons.length, 0), 0), heroIcon: 'width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,0.15); color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 18px;', backToList: () => this.setState({ view: 'list' }), countLabel:st.archived?'Ended programs from Bituin Review Hub.':courses.filter(c=>!c.dates.ended).length+' current · Bituin Review Hub', curName: cur.name, curSection: cur.section, curStudents: cur.students, curScope: cur.scope,
