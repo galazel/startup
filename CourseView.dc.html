@@ -216,7 +216,7 @@ const pub = c.status === 'Published';
 const delivery = programCatalog.portalDelivery(st.c);
 const prices = programCatalog.portalPrices(st.c, educatorId);
 return {
-c, onlinePrice: money(prices.online), hybridPrice: money(prices.hybrid), saved: st.saved, toast: st.toast, formatLabel: programCatalog.formatLabel(delivery), venue: delivery.venue, isHybrid: true,
+c, onlinePrice: educatorRecords.money(prices.online), hybridPrice: educatorRecords.money(prices.hybrid), saved: st.saved, toast: st.toast, formatLabel: programCatalog.formatLabel(delivery), venue: delivery.venue, isHybrid: true,
 assigned, noInst: !assigned.length, assignOpen: st.assignOpen,
 openAssign: () => this.setState({ assignOpen: true, toast: '' }), closeAssign: () => this.setState({ assignOpen: false }),
 instCount: assigned.length, formOpen: st.formOpen, formBtn: st.formOpen ? 'Cancel' : '🛡 Manage / Invite',
