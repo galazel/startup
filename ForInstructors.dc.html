@@ -98,14 +98,14 @@ const features = [
   ['Assessment builder', 'Create practice and scored assessments for your assigned batches.', 'InstCourses.dc.html'],
   ['Grading & feedback', 'Review written answers with rubrics and give students specific feedback.', 'InstCourses.dc.html?course=0&tab=gradebook'],
   ['Batch announcements', 'Share reminders and answer questions from your assigned learners.', 'InstCourses.dc.html?choose=ann'],
-  ['Class schedule', 'Plan live sessions and keep meeting links, attendance, and replays together.', 'InstSchedule.dc.html']
+  ['Class schedule', 'Plan live sessions and keep meeting links, attendance, and replays together.', 'InstCourses.dc.html?choose=schedule']
 ];
 return {
 features: features.map(([t, d, href]) => ({ t, d, href })),
 tools: [
   { title: 'Check understanding in class', description: 'Run a Live Race or Quiz Show during review, or share a Question of the Day between sessions.', href: 'InstCourses.dc.html', label: 'Preview class games', background: '#E0F3EB' },
   { title: 'Reteach a weak topic', description: 'Use learner results to find a topic your batch missed, then prepare a short follow-up assessment.', href: 'InstCourses.dc.html?course=0&tab=results', label: 'Preview Hybrid analytics', background: '#EEF0FC' },
-  { title: 'Schedule a live review', description: 'Add a meeting link and plan a session around the questions learners have raised.', href: 'InstSchedule.dc.html', label: 'Preview live scheduling', background: '#FFF2D5' }
+  { title: 'Schedule a live review', description: 'Add a meeting link and plan a session around the questions learners have raised.', href: 'InstCourses.dc.html?choose=schedule', label: 'Preview live scheduling', background: '#FFF2D5' }
 ],
 steps: ['Accept the invitation from your review center.', 'Open an assigned program and review its curriculum.', 'Prepare an assessment or live review session.', 'Teach your batch and review learner results.', 'Use feedback to plan the next session.'].map((t, i) => ({ t, n: i + 1 })),
 faq: [

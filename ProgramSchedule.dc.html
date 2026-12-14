@@ -1,0 +1,106 @@
+<!doctype html><html><body><x-dc>
+<helmet><style>
+.live-plan{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);font-size:14px}
+.live-plan .bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.live-plan .fill{flex:1 1 240px;overflow-wrap:anywhere}
+.live-plan article,.live-plan .edit{background:white;border:1px solid #dfe5ef;border-radius:18px;padding:18px}
+.live-plan .edit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px}
+.live-plan label{display:grid;gap:6px;font-weight:600}
+.live-plan .wide{grid-column:1/-1}
+.live-plan h2,.live-plan h3{margin:0}
+.live-plan small{display:block;color:#52607a;font-size:13px;margin:5px 0;line-height:1.5}
+.live-plan input,.live-plan select,.live-plan button,.live-plan a{box-sizing:border-box;max-width:100%;min-width:0;font:inherit;border:1px solid #c7d2e2;border-radius:10px;background:white;color:#10162f;padding:10px 12px}
+.live-plan button,.live-plan a{font-weight:700;color:#0f6b5a;cursor:pointer;text-decoration:none}
+.live-plan .solid{background:#0f6b5a;border-color:#0f6b5a;color:white}
+.live-plan .date{padding:9px 14px;background:#ddf5ef;border-radius:12px;text-align:center;color:#0f6b5a}
+.live-plan .date b{display:block;font-size:21px}
+.live-plan summary{cursor:pointer;font-weight:700;color:#0f6b5a;padding:10px 0}
+</style></helmet>
+<section class="live-plan">
+<header class="bar"><div class="fill"><h2>Live classes</h2><small>{{ name }} · Philippine time · Saved in this browser</small></div><button class="solid" onClick="{{ create }}">+ Schedule a class</button></header>
+<sc-if value="{{ editing }}">
+<div class="edit">
+<h3 class="wide">{{ editHeading }}</h3>
+<label class="wide">Session title<input value="{{ draft.title }}" onInput="{{ title }}" maxlength="150"></label>
+<label>Batch<select value="{{ draft.batch }}" onChange="{{ batch }}"><sc-for list="{{ targets }}" as="b"><option value="{{ b }}">{{ b }}</option></sc-for></select></label>
+<label>Linked lesson<select value="{{ draft.lesson }}" onChange="{{ lesson }}"><option value="">None</option><sc-for list="{{ lessons }}" as="l"><option value="{{ l }}">{{ l }}</option></sc-for></select></label>
+<label>Date<input type="date" value="{{ draft.date }}" onChange="{{ date }}"></label>
+<label>Start time<input type="time" value="{{ draft.start }}" onChange="{{ start }}"></label>
+<label>End time<input type="time" value="{{ draft.end }}" onChange="{{ end }}"></label>
+<label>Platform<select value="{{ draft.platform }}" onChange="{{ platform }}"><option>Zoom</option><option>Google Meet</option><option>In person</option></select></label>
+<sc-if value="{{ remote }}"><label class="wide">Meeting link (optional)<input type="url" placeholder="https://" value="{{ draft.meeting }}" onInput="{{ meeting }}"></label></sc-if>
+<sc-if value="{{ onsite }}"><label class="wide">Venue<input value="{{ draft.venue }}" onInput="{{ venue }}"></label></sc-if>
+<div class="wide bar"><button class="solid" onClick="{{ save }}">Save class</button><button onClick="{{ cancel }}">Cancel</button></div>
+</div></sc-if>
+<sc-if value="{{ message }}"><b role="status">{{ message }}</b></sc-if>
+<div class="bar"><h3 class="fill">Upcoming sessions</h3>
+<select aria-label="Filter by batch" value="{{ filter }}" onChange="{{ filterBy }}"><option value="">All batches</option><sc-for list="{{ batches }}" as="b"><option value="{{ b }}">{{ b }}</option></sc-for></select>
+<input aria-label="Filter by date" type="date" value="{{ day }}" onChange="{{ filterDate }}"><button onClick="{{ clear }}">Reset</button></div>
+<sc-if value="{{ empty }}"><small>No upcoming classes for this selection.</small></sc-if>
+<sc-for list="{{ upcoming }}" as="s">
+<article class="bar"><div class="date">{{ s.day }}<b>{{ s.number }}</b></div>
+<div class="fill"><b>{{ s.title }}</b><small>{{ s.when }} · {{ s.batch }}</small>{{ s.place }}<sc-if value="{{ s.lesson }}"> · {{ s.lesson }}</sc-if></div>
+<sc-if value="{{ s.meeting }}"><a class="solid" href="{{ s.meeting }}" target="_blank" rel="noopener noreferrer">Open meeting ↗</a></sc-if>
+<button onClick="{{ s.edit }}">Edit class</button></article></sc-for>
+<h3>Past sessions and replays</h3>
+<sc-if value="{{ noPast }}"><small>No past sessions for this selection.</small></sc-if>
+<sc-for list="{{ past }}" as="s">
+<article><div class="bar"><div class="fill"><b>{{ s.title }}</b><small>{{ s.when }} · {{ s.batch }}</small></div>
+<sc-if value="{{ s.replay }}"><a href="{{ s.replay }}" target="_blank" rel="noopener noreferrer">View replay ↗</a></sc-if><button onClick="{{ s.editReplay }}">{{ s.replayLabel }}</button></div>
+<details><summary>Attendance · {{ s.count }}</summary>
+<sc-for list="{{ s.people }}" as="p"><label class="bar"><input type="checkbox" checked="{{ p.here }}" onChange="{{ p.toggle }}">{{ p.name }}</label></sc-for></details>
+</article></sc-for>
+<div class="bar"><button onClick="{{ assessments }}">View assessments →</button><button onClick="{{ announce }}">Post a class announcement →</button></div>
+</section></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+class Component extends DCLogic {
+constructor(props){super(props);this.state={byProgram:{}};}
+renderVals(){
+ const {program,roster,batches,lessons,navigate,dates}=this.props;
+ const st=this.state.byProgram[program]||{};
+ const patch=changes=>this.setState({byProgram:{...this.state.byProgram,[program]:{...st,message:'',...changes}}});
+ const draft=st.draft||{};
+ const controls={};
+ for(const key of ['title','batch','lesson','date','start','end','platform','meeting','venue'])
+   controls[key]=e=>patch({draft:{...draft,[key]:e.target.value}});
+ const targets=['All batches',...batches];
+ const create=()=>patch({draft:{title:'',batch:st.filter||targets[0],lesson:'',date:dates.startDate>dates.today?dates.startDate:dates.today,start:'18:00',end:'19:00',platform:'Zoom',meeting:'',venue:''}});
+ const store=(item,changes)=>{
+   try{
+     programSchedule.save(program,item);
+     patch(changes);
+   }catch{patch({message:'Unable to save. Check browser storage.'});}
+ };
+ const onsite=draft.platform==='In person';
+ const save=()=>{
+   const message=!draft.title.trim()?'Enter a session title.':
+     !draft.date||!draft.start||!draft.end||draft.end<=draft.start?'Select a date and an end time after the start time.':
+     !targets.includes(draft.batch)?'Choose an available batch.':
+     onsite&&!draft.venue?.trim()?'Enter the venue.':
+     !onsite&&draft.meeting&&!hybridWork.safeLink(draft.meeting)?'Enter an HTTPS meeting link.':'';
+   if(message)return patch({message});
+   store({...draft,title:draft.title.trim(),id:draft.id||String(Date.now()),venue:onsite?draft.venue.trim():'',meeting:onsite?'':hybridWork.safeLink(draft.meeting)},
+     {draft:null,filter:'',day:'',message:'Class saved.'});
+ };
+ const rows=programSchedule.sessions(program).filter(s=>(!st.day||s.date===st.day)&&(!st.filter||s.batch===st.filter||s.batch==='All batches'));
+ const upcoming=rows.filter(s=>!s.past).map(s=>({...s,place:s.platform==='In person'?s.venue:s.platform+(s.meeting?'':' · Link pending'),
+   edit:()=>patch({draft:s})}));
+ const past=rows.filter(s=>s.past).reverse().map(s=>{
+   const present=s.present||[];
+   const people=roster.filter(p=>s.batch==='All batches'||p.batch===s.batch).map(p=>({...p,here:present.includes(p.id),
+     toggle:e=>store({...s,present:e.target.checked?[...present,p.id]:present.filter(id=>id!==p.id)},{message:'Attendance saved.'})}));
+   return {...s,people,count:people.filter(p=>p.here).length+' of '+people.length+' present',
+    replayLabel:s.replay?'Edit replay':'Add replay',editReplay:()=>{
+      const url=window.prompt('HTTPS replay link',s.replay||'');
+      if(url===null)return;
+      if(!hybridWork.safeLink(url))return patch({message:'Enter an HTTPS replay link.'});
+      store({...s,replay:hybridWork.safeLink(url)},{message:'Replay saved.'});
+    }};
+ });
+ return {...controls,targets,lessons,batches,name:this.props.programname,upcoming,past,empty:!upcoming.length,noPast:!past.length,
+   editing:!!st.draft,draft,onsite,remote:!onsite,editHeading:draft.id?'Edit class':'Schedule a class',create,save,cancel:()=>patch({draft:null}),
+   message:st.message,filter:st.filter||'',day:st.day||'',filterBy:e=>patch({filter:e.target.value}),filterDate:e=>patch({day:e.target.value}),
+   clear:()=>patch({filter:'',day:''}),assessments:()=>navigate('asmt'),announce:()=>navigate('ann')};
+}
+}
+</script></body></html>

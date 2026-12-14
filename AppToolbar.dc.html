@@ -125,9 +125,8 @@ const roleSearch = {
     region: 'Instructor', label: 'Search programs, classes, and teaching tools', placeholder: 'Search programs, classes, and tools',
     tools: [
       { title: 'Assigned programs', kind: 'Programs and assessments', href: 'InstCourses.dc.html' },
-      { title: 'Live classes', kind: 'Teaching schedule and meeting links', href: 'InstSchedule.dc.html' },
       ...['LET Full Review 2027','LET Secondary Math Major'].flatMap((kind,i) =>
-        ['Learner progress','Assignments','Gradebook','Resources','Q&A','Announcements'].map(title => ({title:title==='Gradebook'?'Gradebook & grading':title,kind,href:'InstCourses.dc.html?course='+i+'&tab='+(({'Learner progress':'progress','Q&A':'qa',Announcements:'ann'})[title]||title.toLowerCase())}))),
+        ['Live classes','Learner progress','Assignments','Gradebook','Resources','Q&A','Announcements'].map(title => ({title:title==='Gradebook'?'Gradebook & grading':title,kind,href:'InstCourses.dc.html?course='+i+'&tab='+(({'Live classes':'schedule','Learner progress':'progress','Q&A':'qa',Announcements:'ann'})[title]||title.toLowerCase())}))),
       { title:'Hybrid analytics', kind:'LET Full Review 2027', href:'InstCourses.dc.html?course=0&tab=results' },
       { title: 'LET Full Review 2027', kind: 'Assigned program', href: 'InstCourses.dc.html?course=0' },
       { title: 'LET Secondary Math Major', kind: 'Assigned program', href: 'InstCourses.dc.html?course=1' },
@@ -135,7 +134,6 @@ const roleSearch = {
       { title: 'AI credit packs', kind: 'Instructor purchases', href: 'AICredits.dc.html?role=instructor' },
     ],
     notices: [
-      { id: 'live-class', title: 'The LET Math Q&A needs a meeting link', detail: 'Open your schedule to add the link.', href: 'InstSchedule.dc.html' },
     ],
   },
   educator: {
@@ -208,7 +206,11 @@ class Component extends DCLogic {
 
   renderVals() {
     const st = this.state;
-    const { region, label, placeholder, tools, notices } = roleSearch[this.role];
+    const { region, label, placeholder, tools, notices:defaults } = roleSearch[this.role];
+    const notices = this.role==='instructor' && window.programSchedule
+      ? programSchedule.upcoming().filter(s=>s.platform!=='In person'&&!s.meeting).map(s=>({
+          id:'meeting-'+s.index+'-'+s.id, title:s.title+' needs a meeting link',detail:s.name+' · '+s.when,href:s.href
+        })) : defaults;
     const searchText = st.searchQuery.trim().toLowerCase();
     const searchWords = searchText.split(/\s+/);
     const entries = this.role === 'learner' && searchText

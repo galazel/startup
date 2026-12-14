@@ -34,6 +34,10 @@
 <sc-for list="{{ t.marks }}" as="mark"><p>{{ mark }}</p></sc-for></div></sc-for></details>
 <details><summary>Resources · {{ a.links.length }}</summary><sc-for list="{{ a.links }}" as="l"><div class="arentry"><a href="{{ l.url }}" target="_blank" rel="noopener noreferrer">{{ l.title }} ↗</a></div></sc-for></details>
 <sc-if value="{{ instructor }}">
+<details><summary>Live classes · {{ a.classes.length }}</summary>
+<sc-for list="{{ a.classes }}" as="session"><div class="arentry"><b>{{ session.title }}</b> · {{ session.batch }} · {{ session.when }}<p>{{ session.attendance }}</p>
+<sc-if value="{{ session.replay }}"><a href="{{ session.replay }}" target="_blank" rel="noopener noreferrer">View replay ↗</a></sc-if></div></sc-for>
+</details>
 <details><summary>Q&amp;A · {{ a.questions.length }}</summary>
 <sc-for list="{{ a.questions }}" as="q"><div class="arentry"><b>{{ q.title }}</b> · {{ q.who }}<p>{{ q.body }}</p><sc-for list="{{ q.replies }}" as="reply"><p>Instructor · {{ reply }}</p></sc-for></div></sc-for>
 </details>
@@ -61,7 +65,8 @@ renderVals(){
    const canRenew=!instructor&&programCatalog.portalDates(a.index).ended&&a.id===String(a.index)+programCatalog.portalDates(a.index).run;
    const messages=instructor?programInbox.read(a.id):null;
    const questions=messages?.threads.map((q,i)=>({title:q[0],who:q[1],body:q[6],replies:messages.replies[i]||[]}));
-   return {...a,questions,announcements:messages?.announcements,hasRoster:!!a.roster?.length,open,rows,canRenew,form:canRenew&&st.form===a.id,
+   const classes=instructor?programSchedule.sessions(a.id).map(s=>({...s,attendance:s.present?s.present.length+' present':'Attendance not recorded'})):[];
+   return {...a,classes,questions,announcements:messages?.announcements,hasRoster:!!a.roster?.length,open,rows,canRenew,form:canRenew&&st.form===a.id,
      count:instructor?rows.length+' Hybrid sample records':a.enrolled+' enrolled overall',
      revenue:'Recorded payments · Online '+educatorRecords.money(totals.online)+' · Hybrid '+educatorRecords.money(totals.hybrid),
      tasks:a.tasks.map(t=>({...t,marks:Object.entries(t.grades).map(([id,g])=>[id,g.score===''?'Ungraded':g.score+' / '+t.points,g.comment].filter(Boolean).join(' · '))})),
