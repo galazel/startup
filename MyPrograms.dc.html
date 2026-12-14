@@ -66,6 +66,12 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 @media(max-width:850px){.program-lesson-shell,.program-lesson-shell[data-tutor="false"]{grid-template-columns:minmax(0,1fr)}.program-lesson-center{grid-row:1}.program-lesson-tutor{grid-row:2;border-left:0;border-top:1px solid #E3E7F0}.program-lesson-shell .lesson-outline{border-right:0;border-top:1px solid #E3E7F0}}
 .program-action:focus-visible{outline:2px solid #3B3FD8;outline-offset:3px}
 @media(max-width:640px){.programs-main{padding-inline:16px!important}}
+.program-return[data-hybrid]{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.program-return[data-hybrid]>button{align-self:center!important}
+.program-return[data-hybrid] .program-update-dock{position:relative;bottom:auto;right:auto}
+.program-return[data-hybrid] .program-update-controls{flex-direction:row}
+.program-return[data-hybrid] .program-update-panel{position:absolute;top:calc(100% + 10px);right:0;width:min(340px,calc(100vw - 40px))}
+@media(max-width:540px){.program-return[data-hybrid] .program-update-trigger{width:38px;height:38px}}
 </style>
 </helmet>
 <div style="display: flex; flex-wrap: wrap; width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F; position: relative">
@@ -122,7 +128,37 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 
 <!-- ===== DETAIL ===== -->
 <sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+<div class="program-return" data-hybrid="{{ d.hybrid }}">
 <button type="button" onClick="{{ back }}" style="align-self: flex-start; border: 0; background: transparent; padding: 0; font: inherit; font-size: 14px; font-weight: 700; color: #3B3FD8; cursor: pointer">‹ My programs</button>
+<aside class="program-update-dock" aria-label="Program updates" onKeyDown="{{ onUpdatesKey }}">
+<div class="program-update-controls">
+<sc-for list="{{ updateControls }}" as="item" hint-placeholder-count="3">
+<button id="{{ item.id }}" type="button" class="program-update-trigger" aria-label="{{ item.label }}" title="{{ item.label }}" aria-expanded="{{ item.expanded }}" aria-controls="program-update-card" onClick="{{ item.toggle }}">
+<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ item.icon }}"></path></svg>
+<sc-if value="{{ item.count }}"><span class="program-update-badge" aria-hidden="true">{{ item.count }}</span></sc-if>
+</button>
+</sc-for>
+</div>
+<div id="program-update-card" style="{{ updatePanelStyle }}">
+<sc-if value="{{ activeUpdate }}" hint-placeholder-val="{{ false }}">
+<section class="program-update-panel" aria-labelledby="program-update-title">
+<header><h2 id="program-update-title">{{ updateTitle }}</h2><button type="button" class="program-update-close" aria-label="Close program update" onClick="{{ closeUpdate }}">×</button></header>
+<sc-if value="{{ showSchedule }}">
+<sc-if value="{{ d.hasSchedule }}"><sc-if value="{{ d.emptySchedule }}">No classes scheduled yet.</sc-if>
+<sc-for list="{{ d.classes }}" as="s"><div style="display:grid;gap:6px;padding:10px 0"><b>{{ s.title }}</b><span class="program-next-meta">{{ s.when }} · {{ s.platform }} {{ s.venue }}</span>
+<sc-if value="{{ s.href }}"><a class="program-action" href="{{ s.href }}" target="_blank" rel="noopener noreferrer">{{ s.action }} ↗</a></sc-if></div></sc-for></sc-if>
+<sc-if value="{{ d.legacySchedule }}"><b>{{ d.classTitle }}</b><span class="program-next-meta">{{ d.classWhen }}</span>
+<sc-if value="{{ d.isLive }}"><button type="button" class="program-action" style="background:#FFC93C;color:#10162F">Join class</button></sc-if></sc-if></sc-if>
+<sc-if value="{{ showNews }}">
+<sc-for list="{{ d.news }}" as="n"><div style="font-size:13px;border-left:3px solid #3B3FD8;padding-left:10px"><b>{{ n.t }}</b><br><span class="program-next-meta">{{ n.when }}</span><sc-if value="{{ n.body }}"><p style="white-space:pre-wrap;overflow-wrap:anywhere">{{ n.body }}</p></sc-if></div></sc-for>
+<sc-if value="{{ noNews }}"><p class="program-next-meta" style="margin:0">No announcements yet.</p></sc-if>
+</sc-if>
+<sc-if value="{{ showInstructor }}"><b>{{ d.instructor }}</b><button type="button" class="program-answer">Ask a question</button></sc-if>
+</section>
+</sc-if>
+</div>
+</aside>
+</div>
 <dc-import name="CourseHeader" course="{{ d.header }}"></dc-import>
 <sc-if value="{{ d.hybrid }}"><dc-import name="LearnerWork" program="{{ d.toolProgram }}"></dc-import></sc-if>
 <sc-if value="{{ d.needsDiagnostic }}">
@@ -155,34 +191,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </section>
 </sc-if>
 
-<aside class="program-update-dock" aria-label="Program updates" onKeyDown="{{ onUpdatesKey }}">
-<div class="program-update-controls">
-<sc-for list="{{ updateControls }}" as="item" hint-placeholder-count="3">
-<button id="{{ item.id }}" type="button" class="program-update-trigger" aria-label="{{ item.label }}" title="{{ item.label }}" aria-expanded="{{ item.expanded }}" aria-controls="program-update-card" onClick="{{ item.toggle }}">
-<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ item.icon }}"></path></svg>
-<sc-if value="{{ item.count }}"><span class="program-update-badge" aria-hidden="true">{{ item.count }}</span></sc-if>
-</button>
-</sc-for>
-</div>
-<div id="program-update-card" style="{{ updatePanelStyle }}">
-<sc-if value="{{ activeUpdate }}" hint-placeholder-val="{{ false }}">
-<section class="program-update-panel" aria-labelledby="program-update-title">
-<header><h2 id="program-update-title">{{ updateTitle }}</h2><button type="button" class="program-update-close" aria-label="Close program update" onClick="{{ closeUpdate }}">×</button></header>
-<sc-if value="{{ showSchedule }}">
-<sc-if value="{{ d.hasSchedule }}"><sc-if value="{{ d.emptySchedule }}">No classes scheduled yet.</sc-if>
-<sc-for list="{{ d.classes }}" as="s"><div style="display:grid;gap:6px;padding:10px 0"><b>{{ s.title }}</b><span class="program-next-meta">{{ s.when }} · {{ s.platform }} {{ s.venue }}</span>
-<sc-if value="{{ s.href }}"><a class="program-action" href="{{ s.href }}" target="_blank" rel="noopener noreferrer">{{ s.action }} ↗</a></sc-if></div></sc-for></sc-if>
-<sc-if value="{{ d.legacySchedule }}"><b>{{ d.classTitle }}</b><span class="program-next-meta">{{ d.classWhen }}</span>
-<sc-if value="{{ d.isLive }}"><button type="button" class="program-action" style="background:#FFC93C;color:#10162F">Join class</button></sc-if></sc-if></sc-if>
-<sc-if value="{{ showNews }}">
-<sc-for list="{{ d.news }}" as="n"><div style="font-size:13px;border-left:3px solid #3B3FD8;padding-left:10px"><b>{{ n.t }}</b><br><span class="program-next-meta">{{ n.when }}</span><sc-if value="{{ n.body }}"><p style="white-space:pre-wrap;overflow-wrap:anywhere">{{ n.body }}</p></sc-if></div></sc-for>
-<sc-if value="{{ noNews }}"><p class="program-next-meta" style="margin:0">No announcements yet.</p></sc-if>
-</sc-if>
-<sc-if value="{{ showInstructor }}"><b>{{ d.instructor }}</b><button type="button" class="program-answer">Ask a question</button></sc-if>
-</section>
-</sc-if>
-</div>
-</aside>
+
 </sc-if>
 <sc-if value="{{ isStudy }}" hint-placeholder-val="{{ false }}">
 <dc-import name="LessonToolbar" options="{{ lessonToolbar }}"></dc-import>

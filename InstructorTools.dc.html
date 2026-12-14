@@ -72,6 +72,11 @@
 .itools .actions button{flex:auto}
 .itools .numbers{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+.itools .material-editor{display:grid;gap:10px;font-size:13px;min-width:0}
+.itools .attach{display:inline-flex;position:relative;overflow:hidden;border:1px solid #c7d2e2;border-radius:10px;padding:10px 12px;color:#096554;cursor:pointer}
+.itools .attach:focus-within,.itools .attach:hover{outline:2px solid #93d7c8}
+.itools .attach input{position:absolute;inset:0;opacity:0;cursor:pointer;height:100%;padding:0}
+.itools .material-editor small{margin:0}
 </style>
 </helmet>
 <section class="itools">
@@ -87,11 +92,32 @@
 <label class="full">Title<input value="{{ draft.title }}" placeholder="{{ titleHint }}" onInput="{{ title }}" maxlength="160"></label>
 <sc-if value="{{ assignments }}">
 <label class="full">Instructions<textarea rows="5" placeholder="Describe the task, what to submit and how you’ll grade it." value="{{ draft.note }}" onInput="{{ note }}"></textarea></label>
+<div class="full material-editor">
+<b>Assignment materials</b>
+<div class="actions">
+<label class="attach">＋ Image<input type="file" accept="image/png,image/jpeg,image/webp" onChange="{{ imageFile }}" disabled="{{ uploading }}"></label>
+<button type="button" onClick="{{ videoLink }}">▷ Video link</button>
+<label class="attach">＋ PDF<input type="file" accept="application/pdf" onChange="{{ pdfFile }}" disabled="{{ uploading }}"></label>
+<button type="button" onClick="{{ webLink }}">＋ Web link</button>
+</div>
+<small>PNG, JPG, WebP or PDF · Up to 1 MB per file in this browser preview.</small>
+<sc-if value="{{ uploading }}"><small role="status">Reading file…</small></sc-if>
+<sc-if value="{{ addingLink }}">
+<div class="paper">
+<div class="toolbar">
+<label>{{ linkLabel }}<input type="url" placeholder="https://" value="{{ attachment.url }}" onInput="{{ linkUrl }}"></label>
+<label>Display name (optional)<input maxlength="100" value="{{ attachment.name }}" onInput="{{ linkName }}"></label>
+</div>
+<div class="actions" style="margin-top:12px"><button onClick="{{ addLink }}" class="primary">Add link</button><button onClick="{{ cancelLink }}">Cancel link</button></div>
+</div>
+</sc-if>
+<dc-import name="AssignmentMaterials" items="{{ draft.materials }}" remove="{{ removeMaterial }}"></dc-import>
+</div>
 <label>Due date<input type="date" value="{{ draft.due }}" onChange="{{ due }}"></label>
 <label>Points possible<input type="number" min="1" value="{{ draft.points }}" onInput="{{ points }}"></label>
 </sc-if>
 <sc-if value="{{ resources }}"><label class="full">Resource URL<input type="url" placeholder="https://" value="{{ draft.url }}" onInput="{{ url }}"></label></sc-if>
-<div class="actions full" style="justify-content:flex-end"><button onClick="{{ cancel }}">Cancel</button><button class="primary" onClick="{{ save }}">Save {{ kind }}</button></div>
+<div class="actions full" style="justify-content:flex-end"><button onClick="{{ cancel }}">Cancel</button><button class="primary" onClick="{{ save }}" disabled="{{ uploading }}">Save {{ kind }}</button></div>
 </div>
 </sc-if>
 <sc-if value="{{ empty }}"><div class="paper">No assignments yet. Create one to start recording grades.</div>
@@ -104,6 +130,7 @@
 <div class="line"><div class="task-meta"><div class="calendar">{{ task.month }}<b>{{ task.day }}</b></div><div><h3>{{ task.title }}</h3><small>Due {{ task.date }} · {{ task.points }} points</small></div></div>
 <div class="actions"><sc-if value="{{ editable }}"><button onClick="{{ task.edit }}">Edit</button></sc-if><button class="primary" onClick="{{ task.grade }}">Grade submissions →</button></div></div>
 <sc-if value="{{ task.note }}"><small style="margin:0">{{ task.note }}</small></sc-if>
+<dc-import name="AssignmentMaterials" items="{{ task.materials }}"></dc-import>
 <div><div class="line muted"><span>{{ task.submitted }} submitted · {{ task.pending }} awaiting grading</span><b>{{ task.count }} graded</b></div><div class="bar"><div style="width:{{ task.percent }}%"></div></div></div>
 </section>
 </sc-for>
@@ -133,7 +160,7 @@
 </sc-for></div>
 <section class="task">
 <div class="line"><div><h3>{{ active.name }}</h3><small>{{ active.batch }}</small></div><span class="pill">{{ active.label }}</span></div>
-<details><summary style="cursor:pointer;color:#096554;font-weight:700">Assignment instructions</summary><small>{{ instructions }}</small></details>
+<details><summary style="cursor:pointer;color:#096554;font-weight:700">Assignment instructions</summary><small>{{ instructions }}</small><dc-import name="AssignmentMaterials" items="{{ gradeMaterials }}"></dc-import></details>
 <div class="paper"><div class="eyebrow">Learner submission</div>
 <sc-if value="{{ active.missing }}"><p>No work submitted yet.</p><small>You can still grade work handed in offline.</small></sc-if>
 <sc-if value="{{ active.work }}"><small>{{ active.work.stamp }}</small><p>{{ active.work.text }}</p><sc-if value="{{ active.work.url }}"><a href="{{ active.work.url }}" target="_blank" rel="noopener noreferrer">Open submitted link ↗</a></sc-if></sc-if>
@@ -181,13 +208,46 @@ renderVals() {
     const next = {...data,warning:'',...patch};
     if (persist) {
       try { localStorage.setItem(key, JSON.stringify({tasks:next.tasks,links:next.links})); }
-      catch { next.warning = 'Storage unavailable. Changes are temporary.'; }
+      catch { return change({warning:'Could not save to this browser. Check storage or use a smaller attachment.'}); }
     }
     this.setState({byProgram:{...this.state.byProgram,[program]:next}});
   };
   const draft = data[mode] || {};
   const update = field => e => change({[mode]:{...draft,[field]:e.target.value}});
+  const materials=draft.materials || [];
+  const attachment=data.attachment;
+  const beginLink=kind=>()=>change({attachment:{kind,name:'',url:''}});
+  const editLink=field=>e=>change({attachment:{...attachment,[field]:e.target.value}});
+  const addLink=()=>{
+    const src=hybridWork.safeLink(attachment.url.trim());
+    if(!src) return change({warning:'Enter a valid HTTPS link.'});
+    const name=attachment.name.trim() || new URL(src).hostname;
+    change({attachment:null,assignments:{...draft,materials:[...materials,{kind:attachment.kind,name,src}]}});
+  };
+  const upload=kind=>e=>{
+    const file=e.target.files[0];
+    e.target.value='';
+    if(!file) return;
+    const allowed=kind==='PDF'?['application/pdf']:['image/png','image/jpeg','image/webp'];
+    if(!allowed.includes(file.type)||!file.size||file.size>1024*1024)
+      return change({warning:'Choose a valid '+kind.toLowerCase()+' file up to 1 MB.'});
+    const reader=new FileReader();
+    change({uploading:reader});
+    reader.onloadend=()=>{
+      const latest=this.state.byProgram[program];
+      if(latest?.uploading!==reader||!latest.assignments) return;
+      const updated={...latest,uploading:false};
+      if(reader.error) updated.warning='Could not read that file.';
+      else {
+        const item={kind,name:file.name,src:reader.result};
+        updated.assignments={...latest.assignments,materials:[...(latest.assignments.materials||[]),item]};
+      }
+      this.setState({byProgram:{...this.state.byProgram,[program]:updated}});
+    };
+    reader.readAsDataURL(file);
+  };
   const save = () => {
+    if (assignments && data.attachment) return change({warning:'Add or cancel the pending link before saving.'});
     const title = draft.title.trim();
     if (!title) return change({warning:'Enter a title.'});
     const id = draft.id || String(Date.now());
@@ -278,7 +338,7 @@ renderVals() {
     submitted:rows.filter(r=>r.work).length,total:rows.length,pending:rows.filter(r=>r.kind==='pending').length,graded:graded.length,
     average:graded.length?Math.round(100*graded.reduce((sum,r)=>sum+r.score,0)/graded.length/current.points)+'%':'—',
     learnerQuery,status,findLearner:e=>change({learnerQuery:e.target.value,focus:null}),filterStatus:e=>change({status:e.target.value,focus:null}),
-    visible,noRows:!visible.length,active,instructions:current?.note || 'No instructions provided.',
+    gradeMaterials:current?.materials,visible,noRows:!visible.length,active,instructions:current?.note || 'No instructions provided.',
     score,comment,grade:score===''||!valid?'—':Math.round(+score/current.points*100)+'%',
     mark:e=>editGrade({score:e.target.value,badInput:e.target.validity.badInput}),feedback:e=>editGrade({comment:e.target.value}),
     saveState:pendingEdit?'Unsaved changes':active && active.editKey===data.saved && !data.warning?'Saved':'',
@@ -287,8 +347,12 @@ renderVals() {
     heading:assignments?'Assignments':resources?'Resources':'Gradebook',
     hint:assignments?'Manage coursework for Hybrid learners.':resources?'Share links with Hybrid learners.':rubric?'Review sample assessment answers and give rubric feedback.':'Review submissions and return scores and feedback.',
     newLabel:resources?'+ Add link':'+ New assignment',kind:resources?'link':'assignment',
+    addingLink:!!attachment,attachment,linkLabel:attachment?.kind+' URL',uploading:assignments&&!!data.uploading,
+    imageFile:upload('Image'),pdfFile:upload('PDF'),videoLink:beginLink('Video'),webLink:beginLink('Web'),
+    linkUrl:editLink('url'),linkName:editLink('name'),addLink,cancelLink:()=>change({attachment:null}),
+    removeMaterial:index=>change({assignments:{...draft,materials:materials.filter((_,i)=>i!==index)}}),
     editor:!!data[mode],draft,title:update('title'),due:update('due'),points:update('points'),note:update('note'),url:update('url'),
-    create:()=>change({[mode]:{title:'',points:100,due:'',note:'',url:'',grades:{}}}),cancel:()=>change({[mode]:null}),save,
+    create:()=>change({[mode]:{title:'',points:100,due:'',note:'',url:'',grades:{}}}),cancel:()=>change({[mode]:null,attachment:null,uploading:false}),save,
     tasks,empty:!resources && !rubric && !data.assignments && !tasks.length,toAssignments:()=>navigate('assignments'),
     noLinks:!data.links.length,links:data.links.map(l=>({...l,remove:()=>change({links:data.links.filter(v=>v.id!==l.id)},true)})),
     selected:current?.id,max:current?.points,select:e=>change({selected:e.target.value,focus:null,status:'',learnerQuery:''}),batch,batches,filter:e=>change({batch:e.target.value}),

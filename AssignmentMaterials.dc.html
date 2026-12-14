@@ -1,0 +1,39 @@
+<!doctype html><html><body><x-dc>
+<helmet><style>
+.materials{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);min-width:0}
+.materials .material{min-width:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px;border:1px solid #dfe5ef;border-radius:12px;background:white}
+.materials .material img{display:block;width:min(160px,100%);max-height:120px;object-fit:contain;background:#f6f8fc;border-radius:8px}
+.materials .material .caption{flex:1 1 100px;min-width:0;overflow-wrap:anywhere}
+.materials .caption b{font-size:13px}
+.materials .caption small{display:block;font-size:12px;color:#52607a;margin-top:4px}
+.materials .material a,.materials .material button{display:inline-block;max-width:100%;overflow-wrap:anywhere;padding:7px 9px;font:700 13px Inter,sans-serif;background:#f0f2fc;color:#3238a5;border:0;border-radius:8px;cursor:pointer;text-decoration:none}
+.materials .material button{background:#fff2e7;color:#a63c0c}
+</style></helmet>
+<sc-if value="{{ any }}"><div class="materials">
+<sc-for list="{{ list }}" as="m">
+<div class="material">
+<sc-if value="{{ m.image }}"><img src="{{ m.src }}" alt="{{ m.name }}"></sc-if>
+<div class="caption"><b>{{ m.name }}</b><small>{{ m.detail }}</small></div>
+<sc-if value="{{ m.file }}"><a href="{{ m.src }}" download="{{ m.name }}">Download</a></sc-if>
+<sc-if value="{{ m.link }}"><a href="{{ m.src }}" target="_blank" rel="noopener noreferrer">{{ m.action }} ↗</a></sc-if>
+<sc-if value="{{ editable }}"><button type="button" onClick="{{ m.remove }}" aria-label="Remove {{ m.name }}">Remove</button></sc-if>
+</div>
+</sc-for>
+</div></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+class Component extends DCLogic {
+ renderVals(){
+   const {items=[],remove}=this.props;
+   const list=(items||[]).flatMap((item,i)=>{
+     const {name,src,kind}=item;
+     const image=kind==='Image' && /^data:image\/(png|jpeg|webp);base64,/.test(src);
+     const file=image || (kind==='PDF' && src.startsWith('data:application/pdf;base64,'));
+     if(!file && !hybridWork.safeLink(src)) return [];
+     return [{name,src,image,file,link:!file,detail:file?kind:kind+' · '+new URL(src).hostname,
+       action:kind==='Video'?'Watch video':'Open link',remove:()=>remove(i)}];
+   });
+   return {list,any:!!list.length,editable:typeof remove==='function'};
+ }
+}
+</script></body></html>
