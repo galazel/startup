@@ -11,6 +11,7 @@
 <script src="./educator-records.js?v=3"></script>
 <script src="./hybrid-work.js"></script>
 <script src="./program-history.js"></script>
+<script src="./program-inbox.js"></script>
 </head>
 <body>
 <x-dc>
@@ -283,6 +284,7 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 </div>
 </sc-if>
 
+<sc-if value="{{ showInbox }}"><dc-import name="ProgramInbox" program="{{ toolKey }}" name-label="{{ curName }}" mode="{{ toolMode }}" batches="{{ sectionOptions }}"></dc-import></sc-if>
 <sc-if value="{{ showProgress }}"><dc-import name="LearnerProgress" program="{{ toolKey }}" roster="{{ toolRoster }}"></dc-import></sc-if>
 <sc-if value="{{ showTools }}"><dc-import name="InstructorTools" program="{{ toolKey }}" ended="{{ dates.ended }}" mode="{{ toolMode }}" roster="{{ toolRoster }}" navigate="{{ navigateTool }}"></dc-import></sc-if>
 <sc-if value="{{ isGradebook }}"><dc-import name="ProgramGrading" program="{{ toolKey }}"></dc-import></sc-if>
@@ -359,7 +361,8 @@ let c0 = 0; try { const cq = new URLSearchParams(location.search).get('course');
 if (![0,1].includes(c0)) c0=0;
 const archived=view==='course' && programCatalog.portalDates(c0===0?0:3).ended;
 if(archived) view='list';
-this.state = { view, archived, c: c0, tab, filter: 'all', q: '', open: { '0-0-0': true, '1-2-1': true }, added: {}, built: {}, editing: null, ans: 1, qn: 1, items: '25', published: false };
+const target=new URLSearchParams(location.search).get('choose');
+this.state = { target:['qa','ann'].includes(target)?target:null,view, archived, c: c0, tab, filter: 'all', q: '', open: { '0-0-0': true, '1-2-1': true }, added: {}, built: {}, editing: null, ans: 1, qn: 1, items: '25', published: false };
 }
 renderVals() {
 const st = this.state;
@@ -380,6 +383,7 @@ const TREE = [
 ];
 for(const item of COURSES) {
   const dates=programCatalog.portalDates(item.portalCourse);
+  item.qa=programInbox.read(String(item.portalCourse)+dates.run).openCount;
   if(dates.run) Object.assign(item,{students:0,qa:0,pct:0,next:'No session scheduled',section:'New batch'});
 }
 const cur = COURSES[st.c];
@@ -436,9 +440,9 @@ btn: 'padding: 5px 12px; border-radius: 8px; font: inherit; font-size: 12px; fon
 const missing = reqTotal - reqBuilt;
 const courses = COURSES.map((c, i) => { const on = st.c === i; return { ...c, cover:i === 0 ? 'program-covers/let.webp' : 'program-covers/let-math.webp', dates:programCatalog.portalDates(c.portalCourse), delivery: programCatalog.formatLabel(programCatalog.portalDelivery(c.portalCourse)), isOn: on, on: on ? 'true' : 'false', published: i === 0 ? 10 : 2, missing: i === st.c ? missing : (i === 0 ? 11 : 6),
 missStyle: 'padding: 4px 10px; border-radius: 999px; ' + ((i === st.c ? missing : 1) ? 'background: #FFEDDF; color: #B4480C;' : 'background: #DDF5EF; color: #0F6B5A;'),
-pick: () => this.setState({ c: i, editing: null }), open: () => this.setState({ c: i, view: 'course', editing: null, tab: 'curr' }), tag: i === 0 ? 'LET' : 'MATH', banner: i === 0 ? 'linear-gradient(135deg, #DDF5EF, #7FD8C4)' : 'linear-gradient(135deg, #FFF4D1, #FFC93C)',
+pick: () => this.setState({ c: i, editing: null }), open: () => this.setState({ c: i, view: 'course', editing: null, tab: st.target||'curr',target:null }), tag: i === 0 ? 'LET' : 'MATH', banner: i === 0 ? 'linear-gradient(135deg, #DDF5EF, #7FD8C4)' : 'linear-gradient(135deg, #FFF4D1, #FFC93C)',
 style: 'text-align: left; display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 20px; font: inherit; color: #10162F; cursor: pointer; background: #FFFFFF; ' + (on ? 'border: 2px solid #0F6B5A; box-shadow: 0 8px 22px rgba(15,107,90,0.12);' : 'border: 2px solid #E3E7F0;') }; });
-const tabDefs = [['curr', 'Curriculum', ''], ['people','Batches & learners',''], ['progress','Learner progress',''], ['asmt', 'Assessments', missing ? missing + ' due' : ''], ['assignments','Assignments',''], ['gradebook','Gradebook',''], ['resources','Resources',''], ['results', 'Hybrid analytics', '']];
+const tabDefs = [['curr', 'Curriculum', ''], ['people','Batches & learners',''], ['progress','Learner progress',''], ['asmt', 'Assessments', missing ? missing + ' due' : ''], ['assignments','Assignments',''], ['gradebook','Gradebook',''], ['resources','Resources',''], ['qa','Q&A',cur.qa||''], ['ann','Announcements',''], ['results', 'Hybrid analytics', '']];
 const tabs = tabDefs.map(([id, label, badge]) => ({ label, badge, cur: st.tab === id ? 'page' : 'false', go: () => this.setState({ tab: id }),
 style: 'flex: 1; padding: 10px 12px; border-radius: 10px; border: 0; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; ' + (st.tab === id ? 'background: #DDF5EF; color: #0F6B5A;' : 'background: transparent; color: #4A5270;') }));
 const filters = [['all', 'All'], ['quiz', 'Needs quiz'], ['draft', 'Drafts']].map(([id, label]) => ({ label, pick: () => this.setState({ filter: id }),
@@ -654,10 +658,10 @@ lbl: 'display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-wei
 field: 'height: 40px; border-radius: 10px; border: 1.5px solid #C4CAD9; padding: 0 10px; font: inherit; font-weight: 500; color: #10162F; background: #FFFFFF; box-sizing: border-box; width: 100%;'
 };
 return { ...peopleVals,
-isGradebook:st.tab==='gradebook',showProgress:st.tab==='progress',showTools:['assignments','gradebook','resources'].includes(st.tab), toolMode:st.tab,toolKey:String(cur.portalCourse)+courses[st.c].dates.run,
+showInbox:['qa','ann'].includes(st.tab),isGradebook:st.tab==='gradebook',showProgress:st.tab==='progress',showTools:['assignments','gradebook','resources'].includes(st.tab), toolMode:st.tab,toolKey:String(cur.portalCourse)+courses[st.c].dates.run,
 toolRoster:allLearners.map(({l,sec})=>hybridWork.person(l,sections.includes(sec)?sec:'Unassigned')),
 navigateTool:tab => this.setState({tab}), analyticsCourse: String(cur.portalCourse),
-isList: st.view !== 'course', isCourse: st.view === 'course', curDesc: DESC[st.c], notCurr: st.tab !== 'curr', goCurr: () => this.setState({ tab: 'curr' }), goAsmt: () => this.setState({ tab: 'asmt' }), goResults: () => this.setState({ tab: 'results' }), dueBadge: missing ? missing + ' due' : '', majorCount: majors.length, middleCount: majors.reduce((a, m) => a + m.middles.length, 0), lessonCount: majors.reduce((a, m) => a + m.middles.reduce((b, md) => b + md.lessons.length, 0), 0), heroIcon: 'width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,0.15); color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 18px;', backToList: () => this.setState({ view: 'list' }), countLabel:st.archived?'Ended programs from Bituin Review Hub.':courses.filter(c=>!c.dates.ended).length+' current · Bituin Review Hub', curName: cur.name, curSection: cur.section, curStudents: cur.students, curScope: cur.scope,
+isList: st.view !== 'course', isCourse: st.view === 'course', curDesc: DESC[st.c], notCurr: st.tab !== 'curr', goCurr: () => this.setState({ tab: 'curr' }), goAsmt: () => this.setState({ tab: 'asmt' }), goResults: () => this.setState({ tab: 'results' }), dueBadge: missing ? missing + ' due' : '', majorCount: majors.length, middleCount: majors.reduce((a, m) => a + m.middles.length, 0), lessonCount: majors.reduce((a, m) => a + m.middles.reduce((b, md) => b + md.lessons.length, 0), 0), heroIcon: 'width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,0.15); color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 18px;', backToList: () => this.setState({ view: 'list' }), countLabel:st.target&&!st.archived?(st.target==='ann'?'Choose a program to post an announcement.':'Choose a program to review questions.'):st.archived?'Ended programs from Bituin Review Hub.':courses.filter(c=>!c.dates.ended).length+' current · Bituin Review Hub', curName: cur.name, curSection: cur.section, curStudents: cur.students, curScope: cur.scope,
 courses:st.archived?[]:courses.filter(c=>!c.dates.ended), dates:courses[st.c].dates,
 archived:!!st.archived,emptyList:!st.archived&&courses.every(c=>c.dates.ended),
 activeList:()=>this.setState({archived:false}),archiveList:()=>this.setState({archived:true}),
@@ -698,7 +702,7 @@ onBuilderTitle: e => this.setState({ editing: { ...ed, title: e.target.value } }
 publishLabel: 'Publish', justPublished: st.justPublished || '',
 items: st.items, onItems: e => this.setState({ items: e.target.value }), aiCost: Number(st.items) * 4,
 genAi: () => this.setState({ qs: [...(this.state.qs || ['mcq', 'multi', 'short', 'desc']), 'mcq', 'mcq', 'multi', 'short'], aiDone: true, picker: false }), aiNote: st.aiDone ? '✓ Added AI drafts to the builder. Each is labeled AI-generated; review every item before you publish.' : 'Drafts are labeled AI-generated; review every item before you publish.', cost: { '10': 15, '25': 30, '50': 60 }[st.items],
-todo: [{ icon: '📝', t: missing + ' required assessments missing', d: 'Use Build quiz on a lesson, or Create assessment', href: '#', bg: '#FFEDDF' }, { icon: '💬', t: cur.qa + ' student questions unanswered', d: 'Class inbox', href: 'InstStudents.dc.html?tab=qa', bg: '#F5F7FB' }, { icon: '📅', t: 'Live class · ' + cur.next, d: 'Add the meeting link', href: 'InstSchedule.dc.html', bg: '#F5F7FB' }, { icon: '✏️', t: '3 lessons still in draft', d: 'Finish and ask the admin to publish', href: '#', bg: '#F5F7FB' }],
+todo: [{ icon: '📝', t: missing + ' required assessments missing', d: 'Use Build quiz on a lesson, or Create assessment', href: '#', bg: '#FFEDDF' }, { icon: '💬', t: cur.qa + ' student questions unanswered', d: 'Q&A', href: 'InstCourses.dc.html?course='+st.c+'&tab=qa', bg: '#F5F7FB' }, { icon: '📅', t: 'Live class · ' + cur.next, d: 'Add the meeting link', href: 'InstSchedule.dc.html', bg: '#F5F7FB' }, { icon: '✏️', t: '3 lessons still in draft', d: 'Finish and ask the admin to publish', href: '#', bg: '#F5F7FB' }],
 facts: [{ k: 'Batch', v: cur.section }, { k: 'Students', v: cur.students }, { k: 'Schedule', v: cur.schedule }, { k: 'Runs', v: courses[st.c].dates.start + ' – ' + courses[st.c].dates.end }],
 reqChip: 'font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; ' + (missing === 0 ? 'background: #DDF5EF; color: #0F6B5A;' : 'background: #FFEDDF; color: #B4480C;'),
 card: 'background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 12px;',

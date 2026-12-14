@@ -33,6 +33,14 @@
 <sc-if value="{{ t.work }}"><p>Juan Dela Cruz · {{ t.work.stamp }}</p><p>{{ t.work.text }}</p><sc-if value="{{ t.work.url }}"><a href="{{ t.work.url }}" target="_blank" rel="noopener noreferrer">View submission ↗</a></sc-if></sc-if>
 <sc-for list="{{ t.marks }}" as="mark"><p>{{ mark }}</p></sc-for></div></sc-for></details>
 <details><summary>Resources · {{ a.links.length }}</summary><sc-for list="{{ a.links }}" as="l"><div class="arentry"><a href="{{ l.url }}" target="_blank" rel="noopener noreferrer">{{ l.title }} ↗</a></div></sc-for></details>
+<sc-if value="{{ instructor }}">
+<details><summary>Q&amp;A · {{ a.questions.length }}</summary>
+<sc-for list="{{ a.questions }}" as="q"><div class="arentry"><b>{{ q.title }}</b> · {{ q.who }}<p>{{ q.body }}</p><sc-for list="{{ q.replies }}" as="reply"><p>Instructor · {{ reply }}</p></sc-for></div></sc-for>
+</details>
+<details><summary>Announcements · {{ a.announcements.length }}</summary>
+<sc-for list="{{ a.announcements }}" as="post"><div class="arentry"><b>{{ post.t }}</b> · {{ post.to }} · {{ post.when }}<p>{{ post.body }}</p></div></sc-for>
+</details>
+</sc-if>
 <dc-import name="ProgramAnalytics" role="{{ role }}" course="{{ a.index }}" enrolled="{{ a.enrolled }}" records="{{ a.rows }}"></dc-import>
 </sc-if>
 </article>
@@ -51,7 +59,9 @@ renderVals(){
    const open=st.open===a.id, totals=educatorRecords.summary(a.records);
    const rows=a.records.filter(r=>!instructor||r.format==='Hybrid').map(r=>({...r,payment:r.status+' · '+educatorRecords.money(r.status==='Paid'?r.amount:0)}));
    const canRenew=!instructor&&programCatalog.portalDates(a.index).ended&&a.id===String(a.index)+programCatalog.portalDates(a.index).run;
-   return {...a,hasRoster:!!a.roster?.length,open,rows,canRenew,form:canRenew&&st.form===a.id,
+   const messages=instructor?programInbox.read(a.id):null;
+   const questions=messages?.threads.map((q,i)=>({title:q[0],who:q[1],body:q[6],replies:messages.replies[i]||[]}));
+   return {...a,questions,announcements:messages?.announcements,hasRoster:!!a.roster?.length,open,rows,canRenew,form:canRenew&&st.form===a.id,
      count:instructor?rows.length+' Hybrid sample records':a.enrolled+' enrolled overall',
      revenue:'Recorded payments · Online '+educatorRecords.money(totals.online)+' · Hybrid '+educatorRecords.money(totals.hybrid),
      tasks:a.tasks.map(t=>({...t,marks:Object.entries(t.grades).map(([id,g])=>[id,g.score===''?'Ungraded':g.score+' / '+t.points,g.comment].filter(Boolean).join(' · '))})),

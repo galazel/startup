@@ -6,6 +6,7 @@
 <title>Rebyu — Instructor dashboard</title>
 <script src="./support.js"></script>
 <script src="./program-catalog.js?v=4"></script>
+<script src="./program-inbox.js"></script>
 </head>
 <body>
 <x-dc>
@@ -22,7 +23,7 @@ body{margin:0;background:#F5F7FB}
 
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap">
 <div><h1 style="font:800 34px 'Bricolage Grotesque',sans-serif;margin:0">Teaching dashboard</h1><p class="teach-note">Ana Santos · Bituin Review Hub</p></div>
-<div style="display:flex;flex-wrap:wrap;gap:10px"><a class="teach-link" href="InstStudents.dc.html?tab=ann">Post announcement</a><a class="teach-link" style="background:#0f6b5a;color:white" href="InstSchedule.dc.html?new=1">+ Schedule class</a></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><a class="teach-link" href="InstCourses.dc.html?choose=ann">Post announcement</a><a class="teach-link" style="background:#0f6b5a;color:white" href="InstSchedule.dc.html?new=1">+ Schedule class</a></div>
 </div>
 
 <!-- Today -->
@@ -98,12 +99,16 @@ constructor(props) { super(props); this.state = { done: { 3: true }, nudged: {} 
 renderVals() {
 const st = this.state;
 const chip = (s) => 'font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; ' + (s === 'At risk' ? 'background: #FFEDDF; color: #B4480C;' : s === 'Inactive' ? 'background: #F0F2F7; color: #4A5270;' : 'background: #FFF4D1; color: #6B4A00;');
-const TODO = [['Publish 3 draft assessments', 'Literature quiz, English exam, reteach quiz'], ['Answer 8 student questions', 'Oldest is 2 days old'], ['Add the Zoom link for Thursday', 'LET Math Q&A · Batch A'], ['Review written answers', 'Assigned programs → Gradebook → Grading'], ['Build 2 reteach quizzes', 'For your at-risk learners’ weakest lessons']];
+const unanswered=[0,3].reduce((sum,index)=>{
+  const dates=programCatalog.portalDates(index);
+  return sum+(dates.ended?0:programInbox.read(String(index)+dates.run).openCount);
+},0);
+const TODO = [['Publish 3 draft assessments', 'Literature quiz, English exam, reteach quiz'], ['Review learner questions', unanswered+' unanswered'], ['Add the Zoom link for Thursday', 'LET Math Q&A · Batch A'], ['Review written answers', 'Assigned programs → Gradebook → Grading'], ['Build 2 reteach quizzes', 'For your at-risk learners’ weakest lessons']];
 return {
 kpis: [
 { l: 'My students', v: 276, d: '2 batches · 18 joined this week', ink: '#10162F', bg: '#FFFFFF', bd: '#E3E7F0', href: 'InstCourses.dc.html' },
 { l: 'Average class progress', v: '42%', d: '+5 points this week', ink: '#0F6B5A', bg: '#FFFFFF', bd: '#E3E7F0', href: 'InstCourses.dc.html' },
-{ l: 'Unanswered questions', v: 8, d: 'Oldest: 2 days ago', ink: '#3B3FD8', bg: '#ECEDFF', bd: '#ECEDFF', href: 'InstStudents.dc.html?tab=qa' }],
+{ l: 'Unanswered questions', v: unanswered, d: 'Across current programs', ink: '#3B3FD8', bg: '#ECEDFF', bd: '#ECEDFF', href: 'InstCourses.dc.html?choose=qa' }],
 courses: [{ portalCourse: 0, href: 'InstCourses.dc.html?course=0', name: 'LET Full Review 2027', section: 'Batch A · Weekday', tag: 'LET', students: 212, pct: 46, due: 13, banner: 'linear-gradient(135deg, #DDF5EF, #7FD8C4)' }, { portalCourse: 3, href: 'InstCourses.dc.html?course=1', name: 'LET Secondary Math Major', section: 'Batch A', tag: 'MATH', students: 64, pct: 31, due: 6, banner: 'linear-gradient(135deg, #FFF4D1, #FFC93C)' }]
   .filter(course=>!programCatalog.portalDates(course.portalCourse).ended).map(course => ({ ...course, ...(programCatalog.portalDates(course.portalCourse).run?{students:0,pct:0,section:'New batch'}:{}), cover: course.portalCourse === 0 ? "program-covers/let.webp" : "program-covers/let-math.webp", delivery: programCatalog.formatLabel(programCatalog.portalDelivery(course.portalCourse)) })),
 atRisk: [['Paolo Reyes', 'PR', '#FFEDDF', 'Mock scores falling: 58% → 49% · Batch A', 'At risk', ['Test construction', 'Grading']], ['Kim Santos', 'KS', '#F0F2F7', 'No study in 9 days · missed 2 quizzes', 'Inactive', ['Quadratic functions']], ['Liza Mendoza', 'LM', '#FFF4D1', 'Left the Module 2 mock 3 times · forfeited', 'Integrity', ['Circles and arcs']], ['Jon Dela Paz', 'JD', '#FFEDDF', 'Below 40% in Assessment of Learning', 'At risk', ['Item analysis', 'Norm vs criterion']]]

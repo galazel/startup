@@ -7,6 +7,7 @@
 <script src="./support.js"></script>
 <script src="./program-catalog.js?v=4"></script>
 <script src="./hybrid-work.js"></script>
+<script src="./program-inbox.js"></script>
 </head>
 <body>
 <x-dc>
@@ -169,7 +170,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <sc-if value="{{ showSchedule }}"><b>{{ d.classTitle }}</b><span class="program-next-meta">{{ d.classWhen }}</span>
 <sc-if value="{{ d.isLive }}"><button type="button" class="program-action" style="background:#FFC93C;color:#10162F">Join class</button></sc-if></sc-if>
 <sc-if value="{{ showNews }}">
-<sc-for list="{{ d.news }}" as="n"><div style="font-size:13px;border-left:3px solid #3B3FD8;padding-left:10px"><b>{{ n.t }}</b><br><span class="program-next-meta">{{ n.when }}</span></div></sc-for>
+<sc-for list="{{ d.news }}" as="n"><div style="font-size:13px;border-left:3px solid #3B3FD8;padding-left:10px"><b>{{ n.t }}</b><br><span class="program-next-meta">{{ n.when }}</span><sc-if value="{{ n.body }}"><p style="white-space:pre-wrap;overflow-wrap:anywhere">{{ n.body }}</p></sc-if></div></sc-for>
 <sc-if value="{{ noNews }}"><p class="program-next-meta" style="margin:0">No announcements yet.</p></sc-if>
 </sc-if>
 <sc-if value="{{ showInstructor }}"><b>{{ d.instructor }}</b><button type="button" class="program-answer">Ask a question</button></sc-if>
@@ -307,7 +308,11 @@ const unitsFor = p => (p?.majors ?? []).map((unit, index) => ({
       status: index < unit.done ? 'Completed' : isSample ? 'Next lesson' : '' };
   })
 }));
-const d = { ...sel,
+const notices = sel?.portal == null ? [] : programInbox.read(String(sel.portal)).announcements
+  .filter(a=>a.to==='All batches'||a.to===sel.section||a.to.endsWith(' · '+sel.section.split(' · ')[0]))
+  .map(a=>({...a,t:a.pin+a.t}));
+const news=notices.concat(sel?.news||[]);
+const d = { ...sel,news,
   header: sel && { title: sel.name, kicker: sel.exam + ' · ' + sel.educator, description: sel.section + ' · ' + sel.instructor,
     color: sel.bg || '#ECEDFF', stats: [programCatalog.formatLabel(sel), sel.majors.length + ' units', sel.total + ' lessons', sel.status === 'done' ? 'Completed' : 'Enrolled'],
     progress: sel.needsDiagnostic ? null : pct, progressNote: sel.done + ' of ' + sel.total + ' lessons completed' },
@@ -324,7 +329,7 @@ const studyPosition = studyUnit ? 'Unit ' + (studyUnitIndex + 1) + ' · ' + stud
 const updateItems = [
   { key: 'schedule', label: sel?.isLive ? 'Live class' : 'Schedule', heading: sel?.scheduleLabel,
     icon: sel?.isLive ? 'M4 5h16v14H4zM10 9l5 3-5 3z' : 'M4 6h16v15H4zM4 10h16M9 3v4M15 3v4' },
-  { key: 'news', label: 'Announcements', heading: 'Announcements', count: sel?.news.length,
+  { key: 'news', label: 'Announcements', heading: 'Announcements', count: news.length,
     icon: 'M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4' },
   { key: 'instructor', label: 'Instructor', heading: 'Your instructor',
     icon: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0z' }
@@ -345,7 +350,7 @@ return {
   updatePanelStyle: st.update ? 'display:contents' : 'display:none',
   updateTitle: updateItems.find(item => item.key === st.update)?.heading,
   showSchedule: st.update === 'schedule', showNews: st.update === 'news', showInstructor: st.update === 'instructor',
-  noNews: !sel?.news.length, closeUpdate,
+  noNews: !news.length, closeUpdate,
   onUpdatesKey: event => { if (event.key === 'Escape' && st.update) closeUpdate(); },
   diagnosticOpen: st.diagnosticOpen, diagnosticUnanswered: st.diagnosticPick === null,
   startDiagnostic: () => this.setState({ diagnosticOpen: true, diagnosticPick: null }),
