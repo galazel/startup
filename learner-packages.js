@@ -52,21 +52,19 @@
       totalCredits: current.totalCredits + tier.credits,
       ...(passKey && { [passKey]: Math.max(Date.now(), current[passKey]) + tier.days * 86400000 }),
     });
-    if (passKey) {
-      const workspaceName = product === 'access' ? 'College Prep' : 'Board Prep';
-      const workspaceKey = 'rebyu_ws_' + workspaceName;
-      try {
-        if (!localStorage.getItem(workspaceKey)) {
-          localStorage.setItem(workspaceKey, JSON.stringify({
-            for: workspaceName,
-            color: product === 'access' ? '#3B3FD8' : '#0F6B5A',
-            files: [],
-          }));
-        }
-      } catch {
-        // Keep the pass purchase intact if workspace storage is unavailable.
-      }
-    }
+    if (passKey) ensureWorkspace(product);
+  }
+
+  function ensureWorkspace(product) {
+    if (!products[product]?.balanceKey) return '';
+    const workspaceName = product === 'access' ? 'College Prep' : 'Board Prep';
+    const workspaceKey = 'rebyu_ws_' + workspaceName;
+    try {
+      if (!localStorage.getItem(workspaceKey)) localStorage.setItem(workspaceKey, JSON.stringify({
+        for: workspaceName, color: product === 'access' ? '#3B3FD8' : '#0F6B5A', files: [],
+      }));
+    } catch { /* Keep enrollment intact if workspace storage is unavailable. */ }
+    return workspaceName;
   }
 
   function purchaseQuery(tier, product = 'credits') {
@@ -98,6 +96,6 @@
 
   window.learnerPackages = {
     tiers, productsList, passProducts, balance, buy, packagesHref, signInHref, requestedTier, requestedProduct, hasStudyAccess,
-    hasCollegePrep: () => hasPass(products.access),
+    hasCollegePrep: () => hasPass(products.access), ensureWorkspace,
   };
 })();
