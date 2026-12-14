@@ -52,6 +52,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </div>
 <p style="margin: 0; font-size: 19px; line-height: 1.55; font-weight: 600; white-space:pre-wrap">{{ q.stem }}</p>
+<sc-if value="{{ isMultipart }}"><div style="display:flex;flex-direction:column;gap:16px"><sc-for list="{{ multipartItems }}" as="part"><section style="padding:14px;border:1px solid #E3E7F0;border-radius:14px"><b style="display:block;margin-bottom:10px">{{ part.label }} · {{ part.stem }}</b><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px"><sc-for list="{{ part.choices }}" as="choice"><label style="display:flex;align-items:center;gap:8px;padding:10px;border:1px solid #E3E7F0;border-radius:10px;cursor:pointer"><input type="radio" name="{{ part.group }}" checked="{{ choice.checked }}" onChange="{{ choice.select }}"><span>{{ choice.text }}</span></label></sc-for></div></section></sc-for></div></sc-if>
 <sc-if value="{{ q.hint }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; font-weight: 700; color: #B4480C">{{ q.hint }}</span></sc-if>
 
 <sc-if value="{{ isChoice }}" hint-placeholder-val="{{ true }}">
@@ -156,7 +157,7 @@ const mockId = params.get('mock');
 this.mock = !this.resource && mockId ? collegeQuestionBank.mocks().find(mock => mock.id === mockId) : null;
 this.attempt = this.configured && (this.mock ? this.mock.status !== 'draft' : params.get('bank') !== '1')
   ? collegeQuestionBank.specFrom(params, this.mock) : null;
-this.state = { idx: 10, secs: 47 * 60 + 12, answers: { 0: 1, 1: 1, 2: 2, 3: 1, 4: 0, 5: 2, 6: 1, 7: 0, 8: 1 }, texts: {}, multi: {}, blanks: {}, flags: { 2: true, 9: true }, exits: 0, paused: false, confirm: false };
+this.state = { idx: 10, secs: 47 * 60 + 12, answers: { 0: 1, 1: 1, 2: 2, 3: 1, 4: 0, 5: 2, 6: 1, 7: 0, 8: 1 }, texts: {}, multi: {}, blanks: {}, subanswers: {}, flags: { 2: true, 9: true }, exits: 0, paused: false, confirm: false };
 if (this.resource) Object.assign(this.state, { idx: 0, secs: 6 * 60, answers: {}, flags: {} });
 if (this.attempt) Object.assign(this.state, {
   idx: 0, secs: this.attempt.minutes * 60, answers: {}, flags: {},
@@ -233,7 +234,8 @@ if (this.attempt?.lessonQuotas[q.subject]) q.section += ' · ' + q.lesson;
 const written = collegeQuestionBank.written.has(q.kind);
 const multi = q.kind === 'ma' || q.multi;
 const answered = (state, index) => state.answers[index] !== undefined || !!state.texts[index]?.trim()
-  || Object.values(state.multi[index] || {}).some(Boolean) || Object.values(state.blanks[index] || {}).some(value => value.trim());
+  || Object.values(state.multi[index] || {}).some(Boolean) || Object.values(state.blanks[index] || {}).some(value => value.trim())
+  || (!!state.questions?.[index]?.items?.length && state.questions[index].items.every((_, itemIndex) => state.subanswers[index]?.[itemIndex] !== undefined));
 const goNext = (finish = false) => {
   const { idx, questions } = this.state;
   if (idx === total - 1) {
@@ -259,6 +261,10 @@ pick: () => { if (multi) { const m = { ...(this.state.multi[this.state.idx] || {
 style: 'display: flex; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 16px; font: inherit; font-size: 16px; color: #10162F; cursor: pointer; ' + (on ? 'background: #ECEDFF; border: 2px solid #3B3FD8;' : 'background: #FFFFFF; border: 1.5px solid #E3E7F0;'),
 badge: 'width: 32px; height: 32px; flex: none; border-radius: ' + (multi ? '8px' : '50%') + '; display: flex; align-items: center; justify-content: center; font-weight: 800; ' + (on ? 'background: #3B3FD8; color: #FFFFFF;' : 'background: #F0F2F7; color: #4A5270;') };
 });
+const isMultipart = q.kind === 'mp';
+const multipartItems = isMultipart ? q.items.map((part, itemIndex) => ({ label: 'Item ' + (itemIndex + 1), stem: part.stem, group: 'multipart-' + st.idx + '-' + itemIndex,
+  choices: part.choices.map((text, choiceIndex) => ({ text, checked: st.subanswers[st.idx]?.[itemIndex] === choiceIndex ? 'true' : 'false',
+    select: () => this.setState({ subanswers: { ...this.state.subanswers, [st.idx]: { ...(this.state.subanswers[st.idx] || {}), [itemIndex]: choiceIndex } } }) })) })) : [];
 const sections = SECTIONS.map(([name, count], si) => ({ name, count, items: Array.from({ length: count }, (_, k) => {
 const i = si * 10 + k; const cur = i === st.idx, fl = !!st.flags[i], an = isAnswered(i);
 return { n: i + 1, aria: 'Question ' + (i + 1) + (an ? ', answered' : ', unanswered') + (fl ? ', flagged' : ''), go: () => this.setState({ idx: i }),
@@ -281,6 +287,7 @@ const writtenReview = st.completed && questions ? questions.flatMap((question, i
 if (multi && !q.hint) q.hint = 'Select all that apply.';
 return {
 validAttempt: true, previewControls: !this.attempt,
+isMultipart, multipartItems,
 backHref: this.resource?.source || 'MockSetup.dc.html', examTitle: this.resource?.title || this.attempt?.name || this.mock?.name || 'UPCAT Mock Exam 3',
 sharedAttempt: !!(sharedQuestions || questions), defaultAttempt: !sharedQuestions && !questions, completed: st.completed,
 completedAction: questions ? 'View mock exams' : 'Back to resources',

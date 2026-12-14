@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebyu — Enrolled students</title>
 <script src="./support.js"></script>
+<script src="./educator-records.js"></script>
 </head>
 <body>
 <x-dc>
@@ -19,22 +20,26 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div class="app-sidebar-column" style="flex: 1 1 248px; max-width: 280px; min-width: 220px"><dc-import name="PortalNav" role="{{ role }}" active="students" hint-size="100%,1000px"></dc-import></div>
 <main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
 <dc-import name="AppToolbar" role="{{ role }}" hint-size="100%,46px"></dc-import>
-<div><h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 36px">Enrolled students</h1><p style="margin: 6px 0 0; color: #4A5270">2,418 learners across 3 published programs.</p></div>
+<div><h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 36px">Enrolled students</h1><p style="margin: 6px 0 0; color: #4A5270">{{ totalRecordCount }} sample enrollment records across 3 published programs.</p></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px"><div style="background:#FFF;border:1px solid #E3E7F0;border-radius:16px;padding:14px 16px"><span style="font-size:12px;color:#4A5270">Online paid</span><div style="font-size:22px;font-weight:800">{{ onlinePaidTotal }}</div></div><div style="background:#FFF;border:1px solid #E3E7F0;border-radius:16px;padding:14px 16px"><span style="font-size:12px;color:#4A5270">Hybrid paid</span><div style="font-size:22px;font-weight:800">{{ hybridPaidTotal }}</div></div><div style="background:#FFF;border:1px solid #E3E7F0;border-radius:16px;padding:14px 16px"><span style="font-size:12px;color:#4A5270">Refunded</span><div style="font-size:22px;font-weight:800">{{ refundTotal }}</div></div><div style="background:#FFF;border:1px solid #E3E7F0;border-radius:16px;padding:14px 16px"><span style="font-size:12px;color:#4A5270">Records shown</span><div style="font-size:22px;font-weight:800">{{ visibleCount }}</div></div></div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
 <label style="display: flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 12px; padding: 0 12px; height: 46px; flex: 1 1 280px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A5270" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"></path></svg><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search students</span><input type="search" value="{{ q }}" onChange="{{ onQ }}" placeholder="Search by name or email" style="border: 0; outline: 0; font: inherit; flex: 1; background: transparent; color: #10162F"></label>
-<label style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600">Program<select value="{{ prog }}" onChange="{{ onProg }}" style="height: 46px; border-radius: 12px; border: 1px solid #E3E7F0; padding: 0 12px; font: inherit; color: #10162F; background: #FFFFFF"><option value="All">All programs</option><option value="LET Full Review 2027">LET Full Review 2027</option><option value="Nursing Licensure (NLE) Review">Nursing Licensure (NLE) Review</option><option value="Criminologist Licensure (CLE) Review">Criminologist Licensure (CLE) Review</option></select></label>
-<button type="button" style="height: 46px; padding: 0 16px; border-radius: 12px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer; color: #10162F">Export CSV</button>
+<label style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600">Program<select value="{{ prog }}" onChange="{{ onProg }}" style="height: 46px; border-radius: 12px; border: 1px solid #E3E7F0; padding: 0 12px; font: inherit; color: #10162F; background: #FFFFFF"><option value="All">All programs</option><sc-for list="{{ programOptions }}" as="option"><option value="{{ option }}">{{ option }}</option></sc-for></select></label>
+<label style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600">Format<select value="{{ format }}" onChange="{{ onFormat }}" style="height: 46px; border-radius: 12px; border: 1px solid #E3E7F0; padding: 0 12px; font: inherit; color: #10162F; background: #FFFFFF"><option value="All">All formats</option><option>Online</option><option>Hybrid</option></select></label>
+<button type="button" onClick="{{ exportCsv }}" style="height: 46px; padding: 0 16px; border-radius: 12px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer; color: #10162F">Export CSV</button>
 </div>
 <div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 8px 20px; overflow-x: auto">
 <table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 760px">
-<thead><tr style="text-align: left; color: #4A5270; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em"><th style="padding: 12px 8px">Student</th><th style="padding: 12px 8px">Program</th><th style="padding: 12px 8px">Enrolled</th><th style="padding: 12px 8px">Payment</th><th style="padding: 12px 8px; width: 200px">Progress</th></tr></thead>
+<thead><tr style="text-align: left; color: #4A5270; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em"><th style="padding: 12px 8px">Student</th><th style="padding: 12px 8px">Program</th><th style="padding: 12px 8px">Enrolled</th><th style="padding: 12px 8px">Format</th><th style="padding: 12px 8px">Payment</th><th style="padding: 12px 8px">Amount paid</th><th style="padding: 12px 8px; width: 200px">Progress</th></tr></thead>
 <tbody>
 <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
 <tr style="border-top: 1px solid #EEF0F5">
 <td style="padding: 12px 8px"><div style="display: flex; gap: 10px; align-items: center"><span style="width: 36px; height: 36px; border-radius: 50%; background: {{ r.bg }}; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">{{ r.ini }}</span><div><div style="font-weight: 600">{{ r.name }}</div><div style="font-size: 12px; color: #4A5270">{{ r.email }}</div></div></div></td>
 <td style="padding: 12px 8px">{{ r.prog }}</td>
 <td style="padding: 12px 8px; color: #4A5270">{{ r.date }}</td>
+<td style="padding: 12px 8px">{{ r.format }}</td>
 <td style="padding: 12px 8px"><span style="{{ r.payStyle }}">{{ r.pay }}</span></td>
+<td style="padding: 12px 8px; font-weight:700">{{ r.totalPaid }}</td>
 <td style="padding: 12px 8px"><div style="display: flex; gap: 8px; align-items: center"><div style="flex: 1; height: 8px; border-radius: 99px; background: #F0F2F7"><div style="height: 8px; border-radius: 99px; background: #3B3FD8; width: {{ r.pct }}%"></div></div><span style="font-size: 12px; font-weight: 700; width: 34px">{{ r.pct }}%</span></div></td>
 </tr>
 </sc-for>
@@ -47,21 +52,18 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"role":{"editor":"enum","options":["educator","instructor"],"default":"educator"},"$preview":{"width":1440,"height":1080}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { q: '', prog: 'All' }; }
+constructor(props) { super(props); this.state = { q: '', prog: new URLSearchParams(location.search).get('program') || 'All', format: 'All' }; }
 renderVals() {
 const pill = 'display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; ';
 const bgs = ['#ECEDFF', '#FFF4D1', '#DDF5EF', '#FFEDDF'];
-const all = [
-['Juan Dela Cruz', 'juan.dc@email.ph', 'LET Full Review 2027', 'Nov 3', 'Paid', 42], ['Bea Ramos', 'bea.r@email.ph', 'LET Full Review 2027', 'Nov 5', 'Paid', 67],
-['Marco Villanueva', 'marco.v@email.ph', 'Criminologist Licensure (CLE) Review', 'Oct 28', 'Paid', 88], ['Ana Lim', 'ana.lim@email.ph', 'Nursing Licensure (NLE) Review', 'Nov 12', 'Paid', 21],
-['Paolo Reyes', 'paolo.r@email.ph', 'LET Full Review 2027', 'Nov 14', 'Refunded', 5], ['Kim Santos', 'kim.s@email.ph', 'Criminologist Licensure (CLE) Review', 'Nov 18', 'Paid', 54],
-['Lia Mendoza', 'lia.m@email.ph', 'Nursing Licensure (NLE) Review', 'Nov 20', 'Paid', 33], ['Rico Bautista', 'rico.b@email.ph', 'LET Full Review 2027', 'Nov 25', 'Paid', 12]
-].map(([name, email, prog, date, pay, pct], i) => ({ name, email, prog, date: date + ', 2026', pay, pct, ini: name.split(' ').map(w => w[0]).join('').slice(0, 2), bg: bgs[i % 4],
-payStyle: pill + (pay === 'Paid' ? 'background: #ECEDFF; color: #3B3FD8;' : 'background: #FFEDDF; color: #B4480C;') }));
-const q = this.state.q.toLowerCase(), prog = this.state.prog;
-const rows = all.filter(r => (prog === 'All' || r.prog === prog) && (!q || r.name.toLowerCase().includes(q) || r.email.includes(q)));
-return { role: this.props.role ?? 'educator', rows, empty: rows.length === 0, q: this.state.q, prog,
-onQ: (e) => this.setState({ q: e.target.value }), onProg: (e) => this.setState({ prog: e.target.value }) };
+const all = educatorRecords.all().map((record, i) => { const prog = educatorRecords.courseNames()[record.course] || 'Review program'; const pay = record.status; return { ...record, prog, date: new Date(record.enrolled + 'T12:00:00').toLocaleDateString('en-PH', { month: 'short', day: 'numeric', year: 'numeric' }), pay, pct: record.progress, totalPaid: educatorRecords.money(pay === 'Paid' ? record.amount : 0), ini: record.name.split(' ').map(w => w[0]).join('').slice(0, 2), bg: bgs[i % 4], payStyle: pill + (pay === 'Paid' ? 'background: #ECEDFF; color: #3B3FD8;' : 'background: #FFEDDF; color: #B4480C;') }; });
+const q = this.state.q.toLowerCase(), prog = this.state.prog, format = this.state.format;
+const rows = all.filter(r => (prog === 'All' || r.prog === prog) && (format === 'All' || r.format === format) && (!q || r.name.toLowerCase().includes(q) || r.email.includes(q)));
+const summary = educatorRecords.summary(rows);
+const csvCell = value => '"' + String(value ?? '').replaceAll('"', '""') + '"';
+const exportCsv = () => { const lines = [['Student ID','Student','Email','Program','Enrolled','Format','Payment status','Amount paid','Progress'], ...rows.map(r => [r.id,r.name,r.email,r.prog,r.date,r.format,r.pay,r.totalPaid,r.pct + '%'])].map(row => row.map(csvCell).join(',')); const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }); const url = URL.createObjectURL(blob); const link = document.createElement('a'); link.href = url; link.download = 'rebyu-enrolled-students.csv'; document.body.appendChild(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); };
+return { role: this.props.role ?? 'educator', rows, empty: rows.length === 0, q: this.state.q, prog, format, programOptions: educatorRecords.courseNames(), totalRecordCount: all.length, onlinePaidTotal: educatorRecords.money(summary.online), hybridPaidTotal: educatorRecords.money(summary.hybrid), refundTotal: educatorRecords.money(summary.refunds), visibleCount: rows.length, exportCsv,
+onQ: (e) => this.setState({ q: e.target.value }), onProg: (e) => this.setState({ prog: e.target.value }), onFormat: (e) => this.setState({ format: e.target.value }) };
 }
 }
 </script>

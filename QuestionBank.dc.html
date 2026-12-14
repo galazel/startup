@@ -54,7 +54,12 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </div>
 <sc-if value="{{ c.isNewTool }}"><rebyu-content-tool kind="question" mode="edit" tool="{{ c.tool }}" payload="{{ c.payload }}" ontoolchange="{{ c.update }}"></rebyu-content-tool></sc-if>
-<sc-if value="{{ !c.isNewTool }}">
+<sc-if value="{{ c.multiPart }}">
+<label style="{{ lbl }}">Shared situation / passage<textarea rows="4" onInput="{{ c.onPassage }}" placeholder="Describe the shared case, diagram, or situation that the following items refer to…" value="{{ c.data.passage }}" style="{{ field }} height:auto;padding:10px 12px;resize:vertical"></textarea></label>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>Related items</b><button type="button" onClick="{{ c.addPart }}" style="padding:8px 11px;border:1px solid #C4CAD9;border-radius:10px;background:#FFF;font-weight:700;cursor:pointer">＋ Add item</button></div>
+<sc-for list="{{ c.parts }}" as="part"><div style="border:1px solid #E3E7F0;border-radius:14px;padding:12px;display:grid;grid-template-columns:1fr;gap:8px"><div style="display:flex;justify-content:space-between;align-items:center"><b>Item {{ part.number }}</b><button type="button" onClick="{{ part.remove }}" aria-label="Remove item {{ part.number }}" style="border:0;background:transparent;color:#8990A8;cursor:pointer">Remove</button></div><textarea rows="2" value="{{ part.prompt }}" onInput="{{ part.onPrompt }}" placeholder="Write this item’s question…" style="{{ field }}height:auto;padding:10px 12px;resize:vertical"></textarea><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><label style="{{ lbl }}">Response type<select value="{{ part.kind }}" onChange="{{ part.onKind }}" style="{{ field }}"><option value="sa">Short answer</option><option value="mc">Multiple choice</option></select></label><sc-if value="{{ !part.isChoice }}"><label style="{{ lbl }}">Correct answer<input type="text" value="{{ part.answer }}" onInput="{{ part.onAnswer }}" placeholder="Enter the answer" style="{{ field }}"></label></sc-if></div><sc-if value="{{ part.isChoice }}"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><sc-for list="{{ part.options }}" as="option"><label style="display:flex;gap:7px;align-items:center;padding:7px 9px;border:1px solid #E3E7F0;border-radius:10px"><input type="radio" name="{{ part.group }}" checked="{{ option.correct }}" onChange="{{ option.select }}"><span>{{ option.label }}.</span><input value="{{ option.value }}" onInput="{{ option.change }}" placeholder="Choice" style="width:100%;border:0;outline:0;font:inherit"></label></sc-for></div><span style="font-size:12px;color:#4A5270">Select the correct choice.</span></sc-if></div></sc-for>
+</sc-if>
+<sc-if value="{{ !c.isNewTool && !c.multiPart }}">
 <textarea rows="2" onInput="{{ c.onPrompt }}" placeholder="{{ c.stemPh }}" value="{{ c.stem }}" style="{{ field }} height: auto; padding: 10px 12px; resize: vertical"></textarea>
 <sc-if value="{{ c.choice }}" hint-placeholder-val="{{ true }}">
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px"><sc-for list="{{ c.options }}" as="o" hint-placeholder-count="4"><label style="display: flex; gap: 8px; align-items: center; padding: 8px 10px; border-radius: 10px; border: 1px solid #E3E7F0; font-size: 14px"><input type="{{ c.inputType }}" name="{{ c.group }}" checked="{{ o.key }}" onChange="{{ o.onKey }}" style="accent-color: #0F6B5A"><b>{{ o.l }}.</b><input type="text" placeholder="Choice" value="{{ o.value }}" onInput="{{ o.onValue }}" style="flex: 1; border: 0; outline: 0; font: inherit"></label></sc-for></div>
@@ -104,13 +109,15 @@ class Component extends DCLogic {
 constructor(props) { super(props); this.state = { tab: 'builder', cards: [], bank: window.RebyuContent.read('question-bank', []), saved: 0, q: '', typeF: 'all', typeQuery: '' }; }
 renderVals() {
 const st = this.state;
-const TYPES = [['mc', 'Multiple Choice', '☰'], ['ma', 'Multiple Answer', '✓'], ['sa', 'Short Answer', '▭'], ['fb', 'Fill in the Blanks', '✎'], ['de', 'Descriptive', '¶'], ['ps', 'Problem Solving', '√x'], ['pr', 'Programming', '</>'], ['dg', 'Diagram', '⧉']];
+const TYPES = [['mc', 'Multiple Choice', '☰'], ['ma', 'Multiple Answer', '✓'], ['sa', 'Short Answer', '▭'], ['fb', 'Fill in the Blanks', '✎'], ['de', 'Descriptive', '¶'], ['ps', 'Problem Solving', '√x'], ['pr', 'Programming', '</>'], ['dg', 'Diagram', '⧉'], ['mp', 'Shared situation · multiple items', '▤']];
 const content = window.RebyuContent;
 const nameOf = k => NAME[k] || content.questions[k]?.name || k;
 const NAME = {}; const ICON = {}; TYPES.forEach(([k, n, i]) => { NAME[k] = n; ICON[k] = i; });
+NAME.mp = 'Shared situation · multiple items';
 const tile = (k, label, icon) => ({ label, icon, add: () => {
 const id = crypto.randomUUID();
-this.setState({ cards: [...this.state.cards, { k, id, data: { ...content.questions[k]?.defaults }, lesson: '', diff: 'Medium' }], saved: 0, bankError: '' });
+const data = k === 'mp' ? { passage: '', items: [{ prompt: '', kind: 'sa', answer: '' }, { prompt: '', kind: 'sa', answer: '' }, { prompt: '', kind: 'sa', answer: '' }] } : { ...content.questions[k]?.defaults };
+this.setState({ cards: [...this.state.cards, { k, id, data, lesson: '', diff: 'Medium' }], saved: 0, bankError: '' });
 } });
 const typeGroups = [['Core question types', TYPES.map(([k, label, icon]) => tile(k, label, icon))],
 ...content.groups(content.questions).map(([label, list]) => [label, list.map(tool => tile(tool.id, tool.name, '◇'))])]
@@ -122,10 +129,18 @@ const cards = st.cards.map((c, i) => {
 const k = c.k;
 const data = c.data;
 const change = key => event => setCard(c.id, { data: { ...data, [key]: event.target.value } });
+const updatePart = (index, patch) => setCard(c.id, { data: { ...data, items: (data.items || []).map((part, i) => i === index ? { ...part, ...patch } : part) } });
 return { n: i + 1, type: nameOf(k), icon: ICON[k] || '◇',
 isNewTool: !!content.questions[k], tool: k, payload: JSON.stringify(c.data), update: event => setCard(c.id, { data: event.detail }),
 onLesson: event => setCard(c.id, { lesson: event.target.value }), onDifficulty: event => setCard(c.id, { diff: event.target.value }),
 data, onPrompt: change('prompt'), onAccepted: change('accepted'), onPassage: change('passage'), onCandidates: change('candidates'),
+multiPart: k === 'mp', addPart: () => setCard(c.id, { data: { ...data, items: [...(data.items || []), { prompt: '', kind: 'sa', answer: '' }] } }),
+parts: (data.items || []).map((part, index) => ({ number: index + 1, ...part, isChoice: part.kind === 'mc', group: 'part-' + c.id + '-' + index,
+onPrompt: event => updatePart(index, { prompt: event.target.value }), onKind: event => updatePart(index, { kind: event.target.value }), onAnswer: event => updatePart(index, { answer: event.target.value }),
+remove: () => setCard(c.id, { data: { ...data, items: data.items.filter((_, i) => i !== index) } }),
+options: ['A','B','C','D'].map((label, optionIndex) => ({ label, value: part.choices?.[optionIndex] || '', correct: String(part.answer) === String(optionIndex),
+change: event => updatePart(index, { choices: ['A','B','C','D'].map((_, i) => i === optionIndex ? event.target.value : part.choices?.[i] || '') }),
+select: () => updatePart(index, { answer: String(optionIndex) }) })) })),
 onModel: change('model'), onLanguage: change('language'), onOutput: change('output'),
 onExplanation: change('explanation'), onMistake: change('mistake'),
 languages: ['Python', 'JavaScript', 'Java', 'C#', 'C', 'C++', 'SQL'].map(name => ({ name, selected: (data.language || 'Python') === name })),
@@ -151,7 +166,7 @@ const tab = (on) => 'padding: 10px 16px; border-radius: 11px; border: 0; font: i
 const ALL = [[101, 'Simplify 3/4 + 5/8.', 'Numbers and operations', 'Multiple Choice', 'Easy', 'Written here'], [102, 'Solve 3x − 7 = 11 and show your working.', 'Linear equations', 'Problem Solving', 'Medium', 'Written here'], [103, 'An inscribed angle cuts off a 130° arc. What is the angle?', 'Circles: arcs and inscribed angles', 'Multiple Choice', 'Medium', 'Written here'], [104, 'LET 2019 Q14 · ratio of boys to girls in a class…', 'Numbers and operations', 'Multiple Choice', 'Easy', 'Imported'], [105, 'What do you call an angle whose vertex lies on the circle?', 'Circles: arcs and inscribed angles', 'Short Answer', 'Easy', 'Written here'], [106, 'Find the vertex of y = x² − 4x + 1.', 'Quadratic functions', 'Problem Solving', 'Hard', 'Imported']];
 const q = st.q.trim().toLowerCase();
 const rows = [...st.bank.map(card => ({
-id: card.id.slice(0, 6), t: card.data.prompt || nameOf(card.k), lesson: card.lesson || 'No lesson', type: nameOf(card.k), diff: card.diff, src: 'Written here',
+id: card.id.slice(0, 6), t: card.k === 'mp' ? card.data.passage || nameOf(card.k) : card.data.prompt || nameOf(card.k), lesson: card.lesson || 'No lesson', type: nameOf(card.k), diff: card.diff, src: 'Written here',
 preview: content.questions[card.k] ? 'Quiz.dc.html?' + new URLSearchParams({ bank: card.id }) : '',
 edit: () => this.setState({ tab: 'builder', cards: st.cards.some(item => item.id === card.id) ? st.cards : [...st.cards, { ...card, data: { ...card.data } }] })
 })), ...ALL.map(([id, t, lesson, type, diff, src]) => ({ id, t, lesson, type, diff, src }))]
@@ -169,7 +184,7 @@ const bank = content.read('question-bank', []);
 if (!cards.length) return;
 for (const [i, card] of cards.entries()) {
 const tool = content.questions[card.k];
-const issue = !card.data.prompt?.trim() ? 'Enter a question or instructions.' : tool ? content.questionProblem(tool, card.data) : '';
+const issue = card.k === 'mp' ? (!card.data.passage?.trim() ? 'Enter the shared situation or passage.' : !card.data.items?.length ? 'Add at least one related item.' : card.data.items.some(item => !item.prompt?.trim() || !item.answer?.trim() || (item.kind === 'mc' && (item.choices || []).filter(Boolean).length < 2)) ? 'Complete every related item and its answer. Multiple choice items need at least two choices.' : '') : !card.data.prompt?.trim() ? 'Enter a question or instructions.' : tool ? content.questionProblem(tool, card.data) : '';
 if (issue) { this.setState({ bankError: 'Question ' + (i + 1) + ': ' + issue }); return; }
 }
 const next = [...bank.filter(card => !cards.some(item => item.id === card.id)), ...cards];

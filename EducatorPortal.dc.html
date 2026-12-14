@@ -9,6 +9,7 @@
 <script src="./educator-billing.js"></script>
 <script src="./program-catalog.js?v=3"></script>
 <script src="./rebyu-cart.js"></script>
+<script src="./educator-records.js"></script>
 </head>
 <body>
 <x-dc>
@@ -45,6 +46,13 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div style="background: #3B3FD8; color: #FFFFFF; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; color: #E4E5FF; font-weight: 600">AI credits</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; font-weight: 800">{{ creditBalance }}</span></div>
 </div>
 
+<section style="background:#FFFFFF;border:1px solid #E3E7F0;border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:22px">Enrollment performance</h2><p style="margin:5px 0 0;color:#4A5270;font-size:13px">Revenue, refunds, and format split for the selected period.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><label style="font-size:12px;font-weight:700;color:#4A5270">Program<select value="{{ reportProgram }}" onChange="{{ chooseReportProgram }}" style="display:block;height:40px;margin-top:4px;border:1px solid #C4CAD9;border-radius:10px;padding:0 10px;background:#FFF;font:inherit;color:#10162F"><option value="All">All programs</option><sc-for list="{{ reportPrograms }}" as="p"><option value="{{ p.value }}">{{ p.label }}</option></sc-for></select></label><label style="font-size:12px;font-weight:700;color:#4A5270">Period<select value="{{ reportPeriod }}" onChange="{{ chooseReportPeriod }}" style="display:block;height:40px;margin-top:4px;border:1px solid #C4CAD9;border-radius:10px;padding:0 10px;background:#FFF;font:inherit;color:#10162F"><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="all">All time</option></select></label></div></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px"><div style="padding:12px;border-radius:14px;background:#F5F7FB"><span style="font-size:12px;color:#4A5270">Paid enrollments</span><div style="font-size:20px;font-weight:800">{{ reportPaidCount }}</div></div><div style="padding:12px;border-radius:14px;background:#F5F7FB"><span style="font-size:12px;color:#4A5270">Online revenue</span><div style="font-size:20px;font-weight:800">{{ reportOnline }}</div></div><div style="padding:12px;border-radius:14px;background:#F5F7FB"><span style="font-size:12px;color:#4A5270">Hybrid revenue</span><div style="font-size:20px;font-weight:800">{{ reportHybrid }}</div></div><div style="padding:12px;border-radius:14px;background:#FFF4D1"><span style="font-size:12px;color:#6B4A00">Refunded</span><div style="font-size:20px;font-weight:800">{{ reportRefunds }}</div></div><div style="padding:12px;border-radius:14px;background:#F5F7FB"><span style="font-size:12px;color:#4A5270">Avg. learner progress</span><div style="font-size:20px;font-weight:800">{{ avgProgress }}%</div></div><div style="padding:12px;border-radius:14px;background:#F5F7FB"><span style="font-size:12px;color:#4A5270">Completion rate</span><div style="font-size:20px;font-weight:800">{{ completionRate }}%</div></div><div style="padding:12px;border-radius:14px;background:#F5F7FB"><span style="font-size:12px;color:#4A5270">Recorded attendance</span><div style="font-size:20px;font-weight:800">{{ attendanceLabel }}</div></div><div style="padding:12px;border-radius:14px;background:#F5F7FB"><span style="font-size:12px;color:#4A5270">Avg. assessment score</span><div style="font-size:20px;font-weight:800">{{ avgAssessment }}%</div></div></div>
+<div style="overflow-x:auto"><table style="width:100%;min-width:900px;border-collapse:collapse;font-size:13px"><thead><tr style="color:#4A5270;text-align:left;font-size:11px;text-transform:uppercase"><th style="padding:8px">Program</th><th style="padding:8px">Paid</th><th style="padding:8px">Online</th><th style="padding:8px">Hybrid</th><th style="padding:8px">Refunded</th><th style="padding:8px">Avg progress</th><th style="padding:8px">Complete</th><th style="padding:8px">Attendance</th><th style="padding:8px">Avg score</th></tr></thead><tbody><sc-for list="{{ reportRows }}" as="row"><tr style="border-top:1px solid #EEF0F5"><td style="padding:9px 8px;font-weight:700">{{ row.name }}</td><td style="padding:9px 8px">{{ row.paidCount }}</td><td style="padding:9px 8px">{{ row.online }}</td><td style="padding:9px 8px">{{ row.hybrid }}</td><td style="padding:9px 8px">{{ row.refunds }}</td><td style="padding:9px 8px">{{ row.avgProgress }}%</td><td style="padding:9px 8px">{{ row.completionRate }}%</td><td style="padding:9px 8px">{{ row.attendanceLabel }}</td><td style="padding:9px 8px">{{ row.avgAssessment }}%</td></tr></sc-for></tbody></table></div>
+<div style="font-size:12px;color:#7A8299">Prototype report calculated from {{ reportRecordCount }} sample enrollment records; connect a live enrollment source for production totals.</div>
+</section>
+
 <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start">
 <section style="flex: 3 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700">Review programs</h2><a href="Courses.dc.html" style="font-size: 14px; font-weight: 600">View all</a></div>
@@ -75,7 +83,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { alert: true }; }
+constructor(props) { super(props); this.state = { alert: true, reportProgram: 'All', reportPeriod: '90' }; }
 renderVals() {
 const pill = 'display: inline-block; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; ';
 const courses = [
@@ -86,14 +94,17 @@ const courses = [
 { name: 'Psychometrician Board Review', batch: '10 weeks', price: '₱7,500', enrolled: 0, status: 'Draft' }
 ].map((c, index) => { const prices = programCatalog.portalPrices(index); const details = programCatalog.portalCourseDetails(index, 'bituin', {}); const money = value => '₱' + Number(value).toLocaleString('en-PH'); return { ...c, name: details.programTitle || c.name, ...programCatalog.portalDelivery(index), onlinePrice: money(prices.online), hybridPrice: money(prices.hybrid), href: 'CourseView.dc.html?c=' + index,
   statusStyle: pill + (c.status === 'Published' ? 'background: #ECEDFF; color: #3B3FD8;' : 'background: #F0F2F7; color: #4A5270;') }; });
-const paymentRecords = [
-  { course: 0, format: 'online', payment: 'Paid' }, { course: 0, format: 'hybrid', payment: 'Paid' }, { course: 0, format: 'hybrid', payment: 'Refunded' }, { course: 0, format: 'online', payment: 'Paid' },
-  { course: 1, format: 'online', payment: 'Paid' }, { course: 1, format: 'hybrid', payment: 'Paid' },
-  { course: 2, format: 'online', payment: 'Paid' }, { course: 2, format: 'hybrid', payment: 'Paid' }
-];
-const onlinePaidTotal = paymentRecords.filter(record => record.format === 'online' && record.payment === 'Paid').reduce((total, record) => total + Number(programCatalog.portalPrices(record.course).online), 0);
-const hybridPaidTotal = paymentRecords.filter(record => record.format === 'hybrid' && record.payment === 'Paid').reduce((total, record) => total + Number(programCatalog.portalPrices(record.course).hybrid), 0);
-const money = value => '₱' + Number(value).toLocaleString('en-PH');
+const allRecords = educatorRecords.all();
+const overall = educatorRecords.summary(allRecords);
+const days = this.state.reportPeriod === 'all' ? Infinity : Number(this.state.reportPeriod);
+const since = days === Infinity ? 0 : Date.now() - days * 86400000;
+const reportRecords = allRecords.filter(record => (this.state.reportProgram === 'All' || record.course === Number(this.state.reportProgram)) && new Date(record.enrolled + 'T23:59:59').getTime() >= since);
+const report = educatorRecords.summary(reportRecords);
+const averages = educatorRecords.averages(report);
+const programNames = educatorRecords.courseNames();
+let sessions = []; try { const saved = JSON.parse(localStorage.getItem('rebyu-educator-schedule-v1') || '[]'); if (Array.isArray(saved)) sessions = saved; } catch {}
+const attendanceFor = course => { const relevant = sessions.filter(row => row.attendanceTaken && (course === null || row.program === programNames[course]) && new Date(row.date + 'T23:59:59').getTime() >= since); const present = relevant.reduce((sum, row) => sum + (row.attendanceIds || []).length, 0); const listed = relevant.reduce((sum, row) => sum + allRecords.filter(record => record.course === programNames.indexOf(row.program)).length, 0); return listed ? Math.round(100 * present / listed) + '%' : '—'; };
+const reportRows = programNames.map((name, course) => { const rows = reportRecords.filter(record => record.course === course); const sums = educatorRecords.summary(rows); return { name, paidCount: sums.paidCount, online: educatorRecords.money(sums.online), hybrid: educatorRecords.money(sums.hybrid), refunds: educatorRecords.money(sums.refunds), attendanceLabel: attendanceFor(course), ...educatorRecords.averages(sums) }; }).filter(row => this.state.reportProgram === 'All' || programNames[Number(this.state.reportProgram)] === row.name);
 const activity = [
 { text: '14 new enrollments in LET Full Review 2027', when: '12 min ago', tint: '#ECEDFF', d: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c1-4 4-6 7-6s6 2 7 6' },
 { text: 'Instructor Ana generated a 50-item LET Professional Education mock exam · 60 credits', when: '1 hr ago', tint: '#FFF4D1', d: 'M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.5-.8z' },
@@ -103,7 +114,9 @@ const activity = [
 return {
   creditBalance: rebyuCart.staffBalance('educator').toLocaleString('en-PH'),
   creatorAvailable: giftLedger.format(giftLedger.summary('creator:Bituin Review Hub').available),
-  centerDue: educatorBilling.peso(educatorBilling.paid() ? 0 : educatorBilling.amount()), onlinePaidTotal: money(onlinePaidTotal), hybridPaidTotal: money(hybridPaidTotal), courses, activity, showAlert: this.state.alert, dismiss: () => this.setState({ alert: false }) };
+  centerDue: educatorBilling.peso(educatorBilling.paid() ? 0 : educatorBilling.amount()), onlinePaidTotal: educatorRecords.money(overall.online), hybridPaidTotal: educatorRecords.money(overall.hybrid), courses, activity,
+  reportProgram: this.state.reportProgram, reportPeriod: this.state.reportPeriod, reportPrograms: programNames.map((label, value) => ({ label, value: String(value) })), reportPaidCount: report.paidCount, reportOnline: educatorRecords.money(report.online), reportHybrid: educatorRecords.money(report.hybrid), reportRefunds: educatorRecords.money(report.refunds), reportRecordCount: report.count, attendanceLabel: attendanceFor(this.state.reportProgram === 'All' ? null : Number(this.state.reportProgram)), reportRows, ...averages,
+  chooseReportProgram: event => this.setState({ reportProgram: event.target.value }), chooseReportPeriod: event => this.setState({ reportPeriod: event.target.value }), showAlert: this.state.alert, dismiss: () => this.setState({ alert: false }) };
 }
 }
 </script>

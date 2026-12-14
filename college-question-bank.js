@@ -45,7 +45,7 @@
   };
   const subjects = Object.keys(bank);
   const types = {
-    mc: 'Multiple Choice', ma: 'Multiple Answer', tf: 'True or False', sa: 'Short Answer',
+    mc: 'Multiple Choice', ma: 'Multiple Answer', tf: 'True or False', sa: 'Short Answer', mp: 'Shared situation · multiple items',
     fb: 'Fill in the Blanks', de: 'Descriptive', ps: 'Problem Solving', pr: 'Programming', dg: 'Diagram',
   };
   const written = new Set(['de', 'ps', 'pr', 'dg']);
@@ -76,6 +76,11 @@
     ['Filipino', 'fb', 'Common question types', 'Kumpletuhin ang salawikain: “Kung may tiyaga, may ___.”', { blanks: [['nilaga']] }],
     ['Abstract Reasoning', 'pr', 'Common question types', 'Write a function that returns the next number in the sequence 2, 4, 8, 16, … given the current number.', { model: 'Return the current number times two. For example: return current * 2.' }],
     ['Abstract Reasoning', 'dg', 'Core concepts', 'Represent the repeating pattern circle, square, triangle with two full cycles.', { model: '○ → □ → △ → ○ → □ → △' }],
+    ['Mathematics', 'mp', 'Soil mechanics', 'A triaxial test is performed on a cohesionless soil. The sample fails under a confining pressure σ₃ = 250 kPa and an axial deviator stress Δσd = 400 kPa.', { items: [
+      { stem: 'Determine the soil’s angle of internal friction.', choices: ['20°', '26°', '35°', '45°'], answer: 1 },
+      { stem: 'Determine the shear stress, in kPa, at the failure plane.', choices: ['179 kPa', '200 kPa', '361 kPa', '450 kPa'], answer: 0 },
+      { stem: 'Determine the normal stress, in kPa, on the failure plane.', choices: ['200 kPa', '361 kPa', '450 kPa', '650 kPa'], answer: 1 },
+    ] }],
   ];
   const durations = [0, 30, 45, 60, 90, 120];
   const mocksKey = 'rebyu-college-mock-exams';
@@ -122,6 +127,7 @@
   function isCorrect(question, state, index) {
     if (written.has(question.kind)) return null;
     const normal = value => String(value ?? '').trim().replace(/\s+/g, ' ').normalize('NFC').toLowerCase();
+    if (question.kind === 'mp') return question.items.every((item, itemIndex) => state.subanswers?.[index]?.[itemIndex] === item.answer);
     if (question.kind === 'sa') return question.accepted.some(answer => normal(answer) === normal(state.texts[index]));
     if (question.kind === 'fb') return question.blanks.every((answers, i) =>
       answers.some(answer => normal(answer) === normal(state.blanks?.[index]?.[i])));
