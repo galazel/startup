@@ -73,13 +73,19 @@ body{margin:0;background:#F5F7FB}
 .ca th,.ca td{padding:13px 12px;border-bottom:1px solid #edf0f7}
 .ca thead{background:#f5f7fb;color:#515a76;font-size:12px}
 .ca-empty{text-align:center;color:#515a76}
-@media(max-width:1020px){.ca-charts{grid-template-columns:1fr}}
-@media(max-width:620px){.ca-stats{grid-template-columns:1fr}.ca .cv-panel{padding:14px}}
-.cv-roster header{padding:14px 18px;background:#eff0ff;color:#3035aa}
-.cv-roster[data-format="Hybrid"] header{background:#ddf5ef;color:#0f6b5a}
-.cv-roster header small{color:inherit}
-.cv-roster .cv-row h3{padding:0}
-.cv-roster .cv-row strong{font-size:18px}
+.ca-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,530px),1fr));gap:20px;align-items:start}
+.ca-group{container-type:inline-size}
+.ca-group header{padding:15px 18px;border-radius:14px;background:#eff0ff;color:#3035aa}
+.ca-group[data-format="Hybrid"] header{background:#ddf5ef;color:#0f6b5a}
+.ca-group header small{color:inherit}
+.ca-stat{grid-template-rows:1fr auto auto}
+.ca-stats,.ca-charts{gap:10px}
+.ca .cv-panel{padding:16px}
+.ca .ca-stat{padding:14px}
+.ca table{font-size:13px}
+.ca th,.ca td{padding:12px 7px}
+@container(max-width:760px){.ca-charts{grid-template-columns:1fr}}
+@container(max-width:450px){.ca-stats{grid-template-columns:1fr}.ca-stat{grid-template-columns:1fr auto;grid-template-rows:auto auto;align-items:center}.ca-track{grid-column:1/-1}.ca-band .ca-track{grid-column:auto}}
 .cv-roster-body{overflow-x:auto;padding:4px 12px}
 .cv-roster-body p{margin:14px 6px;color:#525e7a}
 </style>
@@ -155,32 +161,32 @@ body{margin:0;background:#F5F7FB}
 <div><h2>Students</h2><small aria-live="polite">{{ visibleStudents }} sample records shown · {{ c.enrolled }} enrolled overall</small></div>
 <div>Total paid for shown records &nbsp; <b>{{ allPaidTotal }}</b></div>
 </div>
-<label style="display:flex;align-items:center;gap:10px;background:white;padding:0 14px;height:46px;border:1px solid #C4CAD9;border-radius:12px;color:#4A5270"><span aria-hidden="true">⌕</span><input type="search" value="{{ studentQuery }}" onInput="{{ searchStudents }}" placeholder="Search both rosters by name or email" aria-label="Search students in this program" style="border:0;outline:0;flex:1;background:transparent;font:inherit"></label>
-<sc-for list="{{ rosters }}" as="group">
-<section class="cv-panel cv-roster" data-format="{{ group.format }}">
-<header class="cv-row">
-<div class="cv-person"><h3>{{ group.format }}</h3><small>{{ group.countLabel }}</small></div>
-<div class="cv-person"><small>Paid</small><strong>{{ group.total }}</strong></div>
-</header>
-<div class="cv-roster-body">
-<sc-if value="{{ group.hasRows }}">
-<table aria-label="{{ group.title }}" style="width:100%;min-width:820px;border-collapse:collapse;font-size:14px">
+<div class="cv-row">
+<label style="flex:1 1 250px;min-width:0;display:flex;align-items:center;gap:10px;background:white;padding:0 14px;height:46px;border:1px solid #C4CAD9;border-radius:12px;color:#4A5270"><span aria-hidden="true">⌕</span><input type="search" value="{{ studentQuery }}" onInput="{{ searchStudents }}" placeholder="Search by name or email" aria-label="Search students in this program" style="border:0;min-width:0;flex:1;background:transparent;font:inherit"></label>
+<div class="ca-filters" role="group" aria-label="Enrollment format">
+<sc-for list="{{ studentFilters }}" as="f"><button type="button" aria-pressed="{{ f.active }}" onClick="{{ f.pick }}">{{ f.label }}</button></sc-for>
+</div>
+</div>
+<div class="cv-panel cv-roster-body">
+<table aria-label="Program students" style="width:100%;min-width:820px;border-collapse:collapse;font-size:14px">
 <thead>
 <tr style="text-align:left;color:#4A5270;font-size:12px;text-transform:uppercase;letter-spacing:.05em">
 <th style="padding:10px 8px">Student</th>
 <th style="padding:10px 8px">Email</th>
 <th style="padding:10px 8px">Last activity</th>
+<th style="padding:10px 8px">Format</th>
 <th style="padding:10px 8px">Payment</th>
 <th style="padding:10px 8px">Total paid</th>
 <th style="padding:10px 8px">Progress</th>
 </tr>
 </thead>
 <tbody>
-<sc-for list="{{ group.rows }}" as="student" hint-placeholder-count="3">
+<sc-for list="{{ students }}" as="student" hint-placeholder-count="3">
 <tr style="border-top:1px solid #EEF0F5">
 <td style="padding:12px 8px;font-weight:700">{{ student.name }}</td>
 <td style="padding:12px 8px;color:#4A5270">{{ student.email }}</td>
 <td style="padding:12px 8px">{{ student.activity }}</td>
+<td style="padding:12px 8px">{{ student.format }}</td>
 <td style="padding:12px 8px">
 <span style="{{ student.paymentStyle }}">{{ student.payment }}</span>
 </td>
@@ -198,11 +204,8 @@ body{margin:0;background:#F5F7FB}
 </sc-for>
 </tbody>
 </table>
-</sc-if>
-<sc-if value="{{ group.empty }}"><p>{{ group.message }}</p></sc-if>
+<sc-if value="{{ noStudents }}"><p role="status">No students to show for this selection.</p></sc-if>
 </div>
-</section>
-</sc-for>
 </section>
 </sc-if>
 
@@ -217,12 +220,11 @@ body{margin:0;background:#F5F7FB}
 <!-- Program analytics -->
 <sc-if value="{{ isAnalytics }}">
 <section class="cv-stack ca">
-<div class="cv-row">
-<div><h2>Analytics</h2><p aria-live="polite">{{ report.coverage }}</p></div>
-<div class="ca-filters" role="group" aria-label="Enrollment format">
-<sc-for list="{{ report.filters }}" as="f"><button type="button" aria-pressed="{{ f.active }}" onClick="{{ f.pick }}">{{ f.label }}</button></sc-for>
-</div>
-</div>
+<div><h2>Analytics</h2><p>Based on paid sample records · {{ c.enrolled }} enrolled overall</p></div>
+<div class="ca-compare">
+<sc-for list="{{ reports }}" as="report">
+<section class="cv-stack ca-group" data-format="{{ report.format }}">
+<header class="cv-row"><h2>{{ report.format }}</h2><small>{{ report.coverage }}</small></header>
 <sc-if value="{{ report.empty }}"><div class="cv-panel ca-empty">{{ report.message }}</div></sc-if>
 <sc-if value="{{ report.hasData }}">
 <div class="ca-stats">
@@ -247,14 +249,17 @@ body{margin:0;background:#F5F7FB}
 <section class="cv-panel">
 <div class="cv-row"><h3>Learner performance</h3><button type="button" onClick="{{ report.toggle }}" aria-pressed="{{ report.onlyBelow }}">{{ report.toggleLabel }}</button></div>
 <div style="overflow-x:auto">
-<table><thead><tr><th>Learner</th><th>Format</th><th>Assessment score</th><th>Progress</th><th>Attendance</th><th>Last activity</th></tr></thead>
+<table><thead><tr><th>Learner</th><th>Score</th><th>Progress</th><th>Attendance</th><th>Activity</th></tr></thead>
 <tbody><sc-for list="{{ report.rows }}" as="r">
-<tr><th scope="row">{{ r.name }}</th><td>{{ r.format }}</td><td><b style="{{ r.color }}">{{ r.score }}</b></td><td>{{ r.progress }}</td><td>{{ r.attendance }}</td><td>{{ r.activity }}</td></tr>
+<tr><th scope="row">{{ r.name }}</th><td><b style="{{ r.color }}">{{ r.score }}</b></td><td>{{ r.progress }}</td><td>{{ r.attendance }}</td><td>{{ r.activity }}</td></tr>
 </sc-for></tbody></table>
 </div>
 <sc-if value="{{ report.noRows }}"><p>No recorded scores below 75%.</p></sc-if>
 </section>
 </sc-if>
+</section>
+</sc-for>
+</div>
 </section>
 </sc-if>
 </div>
@@ -290,11 +295,11 @@ super(props);
 let c = 3, saved = false;
 try { const sp = new URLSearchParams(location.search); if (sp.get('c')) c = Number(sp.get('c')) || 0; saved = sp.get('saved') === '1'; } catch (e) {}
 const DEF = { 0: [['Ana', 'Santos', 'ana.santos@bituinreview.ph'], ['Mark', 'Reyes', 'mark.reyes@bituinreview.ph']], 2: [['Paolo', 'Cruz', 'paolo.cruz@bituinreview.ph']] };
-this.state = { c, saved, tab: 'curr', format: 'All', onlyBelow: false, studentQuery: '', open: { '0-0': true }, inst: (DEF[c] || []).map(([fn, ln, em]) => ({ fn, ln, em })), assignOpen: false, formOpen: false, fn: '', ln: '', em: '', toast: '' };
+this.state = { c, saved, tab: 'curr', studentFormat: 'All', onlyBelow: {}, studentQuery: '', open: { '0-0': true }, inst: (DEF[c] || []).map(([fn, ln, em]) => ({ fn, ln, em })), assignOpen: false, formOpen: false, fn: '', ln: '', em: '', toast: '' };
 }
-analytics(students, enrolled) {
-  const { format, onlyBelow } = this.state;
-  const records = students.filter(s => s.status === 'Paid' && (format === 'All' || s.format === format));
+analytics(students, format) {
+  const onlyBelow = !!this.state.onlyBelow[format];
+  const records = students.filter(s => s.status === 'Paid' && s.format === format);
   const valid = n => Number.isFinite(n) && n >= 0 && n <= 100;
   const percent = n => valid(n) ? Math.round(n) + '%' : '—';
   const values = key => records.map(s => s[key]).filter(valid);
@@ -305,15 +310,14 @@ analytics(students, enrolled) {
   const rows = records.filter(s => !onlyBelow || (valid(s.assessmentScore) && s.assessmentScore < 75))
     .sort((a,b) => (valid(a.assessmentScore) ? a.assessmentScore : 101) - (valid(b.assessmentScore) ? b.assessmentScore : 101))
     .map(s => ({
-      name:s.name, format:s.format, activity:s.activity || '—', score:percent(s.assessmentScore),
+      name:s.name, activity:s.activity || '—', score:percent(s.assessmentScore),
       color: !valid(s.assessmentScore) ? '' : s.assessmentScore < 75 ? 'color:#a34208' : 'color:#087262',
       progress:percent(s.progress), attendance:percent(s.attendancePercent)
     }));
   return {
-    coverage: records.length + ' paid sample ' + (records.length === 1 ? 'record' : 'records') + ' in this view · ' + enrolled + ' enrolled overall',
-    filters: ['All','Online','Hybrid'].map(label => ({ label, active:String(label === format), pick:() => this.setState({ format:label, onlyBelow:false }) })),
+    format, coverage: records.length + (records.length === 1 ? ' paid learner' : ' paid learners'),
     empty: !records.length, hasData: !!records.length,
-    message: enrolled ? 'No paid records for this selection.' : 'Analytics will appear when learners enroll.',
+    message: 'No paid ' + format.toLowerCase() + ' records yet.',
     metrics: [['assessmentScore','Average assessment score','#3b3fd8'],['progress','Average program progress','#7860c8'],['attendancePercent','Average attendance','#0b8976']].map(([key,label,color]) => {
       const data = values(key);
       const avg = data.length ? data.reduce((a,b) => a+b, 0) / data.length : null;
@@ -327,7 +331,7 @@ analytics(students, enrolled) {
     }),
     rows, noRows:!rows.length, onlyBelow:String(onlyBelow),
     toggleLabel: onlyBelow ? 'Show all learners' : 'Show scores below 75%',
-    toggle:() => this.setState({ onlyBelow:!onlyBelow })
+    toggle:() => this.setState({ onlyBelow:{ ...this.state.onlyBelow, [format]:!onlyBelow } })
   };
 }
 renderVals() {
@@ -388,18 +392,10 @@ const assigned = st.inst.map((x, i) => ({ name: x.fn + ' ' + x.ln, email: x.em, 
 remove: () => this.setState({ inst: this.state.inst.filter(y => y.em !== x.em), toast: x.fn + ' ' + x.ln + ' was removed from this course.' }) }));
 const studentQuery = st.studentQuery.trim().toLowerCase();
 const programStudents = educatorRecords.all().filter(student => student.course === st.c);
-const students = programStudents.filter(student => (!studentQuery || student.name.toLowerCase().includes(studentQuery) || student.email.toLowerCase().includes(studentQuery))).map(student => ({
+const students = programStudents.filter(student => (st.studentFormat === 'All' || student.format === st.studentFormat) && (!studentQuery || student.name.toLowerCase().includes(studentQuery) || student.email.toLowerCase().includes(studentQuery))).map(student => ({
   ...student, payment: student.status, date: student.enrolled, totalPaid: educatorRecords.money(student.status === 'Paid' ? student.amount : 0), paymentStyle: 'padding:4px 9px;border-radius:999px;font-size:12px;font-weight:700;' + (student.status === 'Paid' ? 'background:#ECEDFF;color:#3035AA;' : 'background:#FFEDDF;color:#B4480C;'),
 }));
-const rosters = ['Online', 'Hybrid'].map(format => {
-  const rows = students.filter(student => student.format === format);
-  return {
-    format, title: format + ' students', rows, hasRows: rows.length > 0, empty: !rows.length,
-    countLabel: rows.length + (rows.length === 1 ? ' student' : ' students'),
-    total: educatorRecords.money(educatorRecords.summary(rows).gross),
-    message: studentQuery ? 'No matching students in this roster.' : 'No ' + format.toLowerCase() + ' students listed yet.'
-  };
-});
+const formats = ['Online', 'Hybrid'];
 const pub = c.status === 'Published';
 const delivery = programCatalog.portalDelivery(st.c);
 const prices = programCatalog.portalPrices(st.c, educatorId);
@@ -429,14 +425,17 @@ field: 'height: 42px; border-radius: 10px; border: 1.5px solid #C4CAD9; padding:
 majors, majorCount: tree.length, middleCount, lessonCount,
 statusChip: 'padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; ' + (pub ? 'background: #DDF5EF; color: #0F6B5A;' : 'background: #FFC93C; color: #10162F;'),
 editCourseHref: "CourseEditor.dc.html?" + new URLSearchParams({ c: st.c, program: c.name, educator: educatorId }),
-isCurr: st.tab === 'curr', isStudents: st.tab === 'students', rosters, visibleStudents: students.length, studentQuery: st.studentQuery,
+isCurr: st.tab === 'curr', isStudents: st.tab === 'students', students, noStudents: !students.length, visibleStudents: students.length, studentQuery: st.studentQuery,
+studentFilters: ['All', ...formats].map(label => ({
+  label, active:String(label === st.studentFormat), pick:() => this.setState({ studentFormat:label })
+})),
 allPaidTotal: educatorRecords.money(educatorRecords.summary(students).gross),
 searchStudents: event => this.setState({ studentQuery: event.target.value }),
 isAsmt: st.tab === 'asmt', isAnalytics: st.tab === 'analytics',
 reqCount: reqs.length, builtCount: built,
 reqs: reqs.slice().sort((a, b) => a.ok - b.ok).map(r => ({ ...r, status: r.ok ? 'Built' : 'Missing', cta: r.ok ? 'Edit' : 'Build',
 chip: 'font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; ' + (r.ok ? 'background: #DDF5EF; color: #0F6B5A;' : 'background: #FFEDDF; color: #B4480C;') })),
-report: st.tab === 'analytics' ? this.analytics(programStudents, c.enrolled) : null
+reports: st.tab === 'analytics' ? formats.map(format => this.analytics(programStudents, format)) : []
 };
 }
 }
