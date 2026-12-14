@@ -67,9 +67,8 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <label style="{{ lbl }}">Exam category<select style="{{ field }}"><option>Board exam · Teachers (LET)</option><option>Board exam · Nursing (NLE)</option><option>Board exam · Criminology (CLE)</option><option>Board exam · Psychometrician</option><option>Board exam · Civil Engineering</option><option>Board exam · Accountancy (CPALE)</option></select></label>
 <label style="{{ lbl }}">Online price (₱)<input type="number" min="0" step="1" value="{{ onlinePrice }}" onInput="{{ editOnlinePrice }}" style="{{ field }}"></label>
 <label style="{{ lbl }}">Hybrid price (₱)<input type="number" min="0" step="1" value="{{ hybridPrice }}" onInput="{{ editHybridPrice }}" style="{{ field }}"></label>
-<label style="grid-column:span 2; {{ lbl }}">Program format<select value="{{ programFormat }}" onChange="{{ selectFormat }}" aria-describedby="program-format-help" style="{{ field }}"><option>Online</option><option>Hybrid</option></select></label>
-<p id="program-format-help" style="grid-column:span 2;margin:-8px 0 0;font-size:13px;color:#4A5270">Hybrid programs combine online learning with in-person sessions.</p>
-<sc-if value="{{ isHybrid }}"><label style="grid-column:span 2; {{ lbl }}">In-person venue<input type="text" value="{{ venue }}" onInput="{{ editVenue }}" placeholder="Branch or venue name" style="{{ field }}"></label></sc-if>
+<div style="grid-column:span 2;padding:12px 14px;border-radius:12px;background:#F5F7FB;color:#4A5270;font-size:13px"><b style="color:#10162F">Available formats</b><div style="margin-top:4px">Learners can choose Online or Hybrid when they enroll.</div></div>
+<label style="grid-column:span 2; {{ lbl }}">Hybrid in-person venue (optional)<input type="text" value="{{ venue }}" onInput="{{ editVenue }}" placeholder="Branch or venue name" style="{{ field }}"></label>
 <label style="{{ lbl }}">Start date<input type="date" value="2027-01-11" style="{{ field }}"></label>
 <label style="{{ lbl }}">End date<input type="date" value="2027-02-21" style="{{ field }}"></label>
 </section>
@@ -215,7 +214,7 @@ this.courseIndex = /^[0-4]$/.test(requestedIndex ?? '') ? Number(requestedIndex)
 this.educatorId = this.props.educatorId || params.get('educator') || 'bituin';
 const delivery = programCatalog.portalDelivery(this.courseIndex);
 const prices = programCatalog.portalPrices(this.courseIndex, this.educatorId);
-this.state = { mode: start, tab: 'curr', open: { 0: true, 2: true }, extra: 0, added: {}, edit: null, blocks: [], bm: 'manual', gen: false, waiting: true, decision: '', feedback: '', published: false, aiModules: {}, programFormat: delivery.format, venue: delivery.venue, onlinePrice: prices.online, hybridPrice: prices.hybrid, saveError: '' };
+this.state = { mode: start, tab: 'curr', open: { 0: true, 2: true }, extra: 0, added: {}, edit: null, blocks: [], bm: 'manual', gen: false, waiting: true, decision: '', feedback: '', published: false, aiModules: {}, venue: delivery.venue, onlinePrice: prices.online, hybridPrice: prices.hybrid, saveError: '' };
 }
 renderVals() {
 const st = this.state;
@@ -317,8 +316,7 @@ const cantPublish = st.published || checks.some(c => !c.ok);
 const lbl = 'display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700;';
 return {
 programTitle: params.get('program') || 'LET Secondary Math Major',
-programFormat: st.programFormat, isHybrid: st.programFormat === 'Hybrid', venue: st.venue,
-selectFormat: event => this.setState({ programFormat: event.target.value, saveError: '' }),
+venue: st.venue,
 editVenue: event => this.setState({ venue: event.target.value, saveError: '' }),
 editOnlinePrice: event => this.setState({ onlinePrice: event.target.value, saveError: '' }),
 editHybridPrice: event => this.setState({ hybridPrice: event.target.value, saveError: '' }),
@@ -340,7 +338,7 @@ isChoose: st.mode === 'choose', isEdit: st.mode !== 'choose', chooseManual: () =
 noBadge: !this.state.badge, hasBadge: !!this.state.badge, addBadge: () => this.setState({ badge: true }), removeBadge: () => this.setState({ badge: false }),
 saveDraft: () => {
   try {
-    programCatalog.savePortalDelivery(this.courseIndex, st.programFormat, st.venue);
+    programCatalog.savePortalDelivery(this.courseIndex, 'Both', st.venue);
     programCatalog.savePortalPrices(this.courseIndex, st.onlinePrice, st.hybridPrice, this.educatorId);
     location.href = 'CourseView.dc.html?' + new URLSearchParams({ c: this.courseIndex, saved: '1' });
   } catch {

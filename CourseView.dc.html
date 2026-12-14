@@ -32,8 +32,8 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1.05">{{ c.name }}</h1>
 <p style="margin: 0; font-size: 15px; color: #E4E5FF; line-height: 1.55">{{ c.desc }}</p>
 <span style="font-size: 12px; color: #DADBFF">Online {{ onlinePrice }} · Hybrid {{ hybridPrice }} · {{ c.batch }} · {{ c.enrolled }} enrolled</span>
-<span style="font-size:13px;color:#FFF;font-weight:700">Program format · {{ formatLabel }}</span>
-<sc-if value="{{ !isHybrid }}"><span style="font-size:12px;color:#E4E5FF">Set this program to Hybrid to invite instructors for its in-person sessions.</span></sc-if>
+<span style="font-size:13px;color:#FFF;font-weight:700">Available formats · Online or Hybrid</span>
+<sc-if value="{{ venue }}"><span style="font-size:12px;color:#E4E5FF">Hybrid sessions · {{ venue }}</span></sc-if>
 <sc-if value="{{ isHybrid }}">
 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 4px">
 <span style="font-size: 12px; font-weight: 800; color: #DADBFF; text-transform: uppercase; letter-spacing: 0.05em">Instructors</span>
@@ -197,7 +197,7 @@ const delivery = programCatalog.portalDelivery(COURSES.indexOf(c));
 const prices = programCatalog.portalPrices(COURSES.indexOf(c));
 const money = value => '₱' + Number(value).toLocaleString('en-PH');
 return {
-c, onlinePrice: money(prices.online), hybridPrice: money(prices.hybrid), saved: st.saved, toast: st.toast, formatLabel: programCatalog.formatLabel(delivery), isHybrid: delivery.format === 'Hybrid',
+c, onlinePrice: money(prices.online), hybridPrice: money(prices.hybrid), saved: st.saved, toast: st.toast, formatLabel: programCatalog.formatLabel(delivery), venue: delivery.venue, isHybrid: true,
 assigned, noInst: !assigned.length, assignOpen: st.assignOpen,
 openAssign: () => this.setState({ assignOpen: true, toast: '' }), closeAssign: () => this.setState({ assignOpen: false }),
 instCount: assigned.length, formOpen: st.formOpen, formBtn: st.formOpen ? 'Cancel' : '🛡 Manage / Invite',

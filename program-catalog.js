@@ -64,18 +64,16 @@
     const fallback = portalDefaults[courseIndex] ?? portalDefaults[3];
     try {
       const saved = JSON.parse(localStorage.getItem('rebyu-course-delivery-' + courseIndex));
-      if (saved?.format === 'Online') return { format: 'Online', venue: '' };
-      if (saved?.format === 'Hybrid') return { format: 'Hybrid', venue: typeof saved.venue === 'string' ? saved.venue : '' };
+      if (saved && typeof saved.venue === 'string') return { format: 'Online or Hybrid', venue: saved.venue };
     } catch {
       // Unavailable storage or an invalid draft falls back to the sample program.
     }
-    return { ...fallback };
+    return { format: 'Online or Hybrid', venue: fallback.format === 'Hybrid' ? fallback.venue : '' };
   }
 
-  function savePortalDelivery(courseIndex, format, venue) {
-    if (format !== 'Online' && format !== 'Hybrid') return;
+  function savePortalDelivery(courseIndex, _format, venue) {
     localStorage.setItem('rebyu-course-delivery-' + courseIndex, JSON.stringify({
-      format, venue: format === 'Hybrid' ? venue.trim() : '',
+      format: 'Both', venue: typeof venue === 'string' ? venue.trim() : '',
     }));
   }
 
