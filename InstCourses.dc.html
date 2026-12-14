@@ -30,6 +30,23 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 .home-stats a:hover{text-decoration:underline}
 @media(max-width:1020px){.home-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.home-stats{justify-content:start;gap:10px 18px;padding:14px}.home-stats b{font-size:19px}.home-stats :is(span,a){font-size:13px}}
+.program-layout{display:grid;grid-template-columns:244px minmax(0,1fr);gap:24px;align-items:start}
+.program-sidebar{position:sticky;top:16px;max-height:calc(100dvh - 32px);overflow:auto;background:white;border:1px solid #dde4f4;border-radius:18px;padding:8px;box-sizing:border-box}
+.program-sidebar h2{margin:10px 12px 8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#606b82}
+.program-sidebar button{display:flex;align-items:center;gap:10px;text-align:left;width:100%;min-height:43px;padding:10px 11px;background:transparent;color:#46526c;border:0;border-radius:10px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.program-sidebar button:hover{background:#f3f6fa}
+.program-sidebar button[aria-current="page"]{background:#ddf5ef;color:#096152;font-weight:750}
+.program-sidebar button:focus-visible{outline:2px solid #0f6b5a;outline-offset:-2px}
+.program-sidebar small{margin-left:auto;white-space:nowrap;border-radius:12px;padding:3px 7px;background:#ffeddc;color:#993d08;font-weight:700}
+.program-sidebar .program-toggle{display:none}
+@media(max-width:960px){
+.program-layout{grid-template-columns:minmax(0,1fr);gap:16px}
+.program-sidebar{position:static;padding:5px;border-radius:14px;max-height:none}
+.program-sidebar h2,.program-sidebar [data-open="false"]{display:none}
+.program-sidebar .program-toggle{display:flex;color:#0f6b5a}
+.program-toggle span{margin-left:auto}
+.program-toggle[aria-expanded="true"] span{transform:rotate(180deg)}
+}
 </style>
 </helmet>
 <div style="display: flex; flex-wrap: wrap; width: 100%; min-height: 100vh; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F; position: relative">
@@ -134,8 +151,22 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 <button type="button" onClick="{{ createAsmt }}" style="display: flex; gap: 8px; align-items: center; padding: 12px 20px; border-radius: 14px; border: 0; background: #FFFFFF; color: #0F6B5A; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer">＋ Create assessment</button>
 </div>
 </section>
-<nav class="teach-nav" aria-label="Program tools"><sc-for list="{{ tabs }}" as="t"><button type="button" aria-current="{{ t.cur }}" onClick="{{ t.go }}" style="{{ t.style }}">{{ t.label }} <sc-if value="{{ t.badge }}"><small>· {{ t.badge }}</small></sc-if></button></sc-for></nav>
-<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div class="program-layout">
+<nav class="program-sidebar" aria-label="Program tools">
+<h2>Program tools</h2>
+<button class="program-toggle" type="button" aria-expanded="{{ menuExpanded }}" aria-controls="program-tools" onClick="{{ toggleProgramMenu }}">
+<svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+{{ activeTool }}<span aria-hidden="true">⌄</span>
+</button>
+<div id="program-tools" data-open="{{ menuExpanded }}">
+<sc-for list="{{ tabs }}" as="t">
+<button type="button" aria-current="{{ t.cur }}" onClick="{{ t.go }}">
+<svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ t.icon }}"/></svg>
+{{ t.label }}<sc-if value="{{ t.badge }}"><small>{{ t.badge }}</small></sc-if>
+</button>
+</sc-for>
+</div>
+</nav>
 <div style="flex: 1 1 100%; min-width: 0; max-width: 1360px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; gap: 14px">
 
 
@@ -528,8 +559,27 @@ missStyle: 'padding: 4px 10px; border-radius: 999px; ' + ((i === st.c ? missing 
 pick: () => this.setState({ c: i, editing: null }), open: () => {this.setState({ c:i, view:'course', editing:null, tab:st.target||'curr',target:null });window.scrollTo(0,0);}, tag: i === 0 ? 'LET' : 'MATH', banner: i === 0 ? 'linear-gradient(135deg, #DDF5EF, #7FD8C4)' : 'linear-gradient(135deg, #FFF4D1, #FFC93C)',
 style: 'text-align: left; display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 20px; font: inherit; color: #10162F; cursor: pointer; background: #FFFFFF; ' + (on ? 'border: 2px solid #0F6B5A; box-shadow: 0 8px 22px rgba(15,107,90,0.12);' : 'border: 2px solid #E3E7F0;') }; });
 const tabDefs = [['curr', 'Curriculum', ''], ['schedule','Live classes',''], ['people','Batches & learners',''], ['progress','Learner progress',''], ['asmt', 'Assessments', missing ? missing + ' due' : ''], ['assignments','Assignments',''], ['gradebook','Gradebook',''], ['resources','Resources',''], ['qa','Q&A',cur.qa||''], ['ann','Announcements',''], ['results', 'Hybrid analytics', '']];
-const tabs = tabDefs.map(([id, label, badge]) => ({ label, badge, cur: st.tab === id ? 'page' : 'false', go: () => this.setState({ tab: id }),
-style: 'flex: 1; padding: 10px 12px; border-radius: 10px; border: 0; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; ' + (st.tab === id ? 'background: #DDF5EF; color: #0F6B5A;' : 'background: transparent; color: #4A5270;') }));
+const toolIcons = {
+curr:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+schedule:'M3 5h18v16H3zM7 3v4m10-4v4M3 10h18M8 15h3',
+people:'M15 21v-2a6 5 0 0 0-12 0v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17 4q6 3 0 7m1 4q4 1 4 6',
+progress:'M3 18l7-7 4 4 7-9M15 6h6v6',
+asmt:'M9 4H4v17h16V4h-5M9 2h6v4H9zM8 13l3 3 5-6',
+assignments:'M14 4H4v16h16V10M9 15l1-4L19 2l3 3-9 9z',
+gradebook:'M3 4h18v16H3zM3 10h18M3 15h18M10 10v10',
+resources:'M2 5h8l2 3h10v12H2z',
+qa:'M3 4h18v13H9l-6 4zM8 9h8m-8 4h5',
+ann:'M3 9h5l12-5v16L8 15H3zM8 9v6l2 6H6l-2-6',
+results:'M3 3v18h18M8 16v-5m5 5V5m5 11V9'
+};
+const tabs = tabDefs.map(([id, label, badge]) => ({
+label, badge, icon:toolIcons[id], cur: st.tab === id ? 'page' : 'false',
+go: () => {
+const layout = document.querySelector('.program-layout');
+if (layout && layout.getBoundingClientRect().top < 0) layout.scrollIntoView();
+this.setState({ tab:id, programMenu:false });
+}
+}));
 const filters = [['all', 'All'], ['quiz', 'Needs quiz'], ['draft', 'Drafts']].map(([id, label]) => ({ label, pick: () => this.setState({ filter: id }),
 style: 'padding: 6px 12px; border-radius: 8px; border: 0; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; ' + (st.filter === id ? 'background: #FFFFFF; color: #0F6B5A; box-shadow: 0 1px 3px rgba(16,22,47,0.1);' : 'background: transparent; color: #4A5270;') }));
 const firstMissing = reqList.find(r => !r.ok);
@@ -743,6 +793,7 @@ lbl: 'display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-wei
 field: 'height: 40px; border-radius: 10px; border: 1.5px solid #C4CAD9; padding: 0 10px; font: inherit; font-weight: 500; color: #10162F; background: #FFFFFF; box-sizing: border-box; width: 100%;'
 };
 return { ...peopleVals,currentHome:!st.archived, home:this.homeOverview(courses,upcoming),
+menuExpanded:String(!!st.programMenu), toggleProgramMenu:()=>this.setState({programMenu:!st.programMenu}), activeTool:tabs.find(t=>t.cur==='page')?.label || 'Program tools',
 showSchedule:st.tab==='schedule',
 scheduleLessons:majors.filter(m=>!m.locked).flatMap(m=>m.middles.flatMap(md=>md.lessons.map(l=>l.t))),
 showInbox:['qa','ann'].includes(st.tab),isGradebook:st.tab==='gradebook',showProgress:st.tab==='progress',showTools:['assignments','gradebook','resources'].includes(st.tab), toolMode:st.tab,toolKey:String(cur.portalCourse)+courses[st.c].dates.run,
