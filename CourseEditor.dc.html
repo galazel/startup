@@ -56,7 +56,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </div>
 
-<sc-if value="{{ generating }}" hint-placeholder-val="{{ false }}"><div role="status" style="flex: 1 1 100%; background: #DDF5EF; border-radius: 16px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap"><span style="font-size: 14px"><b>✨ AI is building this course.</b> New categories, lessons and questions appear here as drafts as they are written. You can keep editing.</span><button type="button" onClick="{{ stopGen }}" style="padding: 9px 14px; border-radius: 10px; border: 1px solid #0F6B5A; background: #FFFFFF; color: #0F6B5A; font: inherit; font-weight: 700; cursor: pointer">Stop</button></div></sc-if>
+<sc-if value="{{ generating }}" hint-placeholder-val="{{ false }}"><div role="status" style="flex: 1 1 100%; background: #DDF5EF; border-radius: 16px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap"><span style="font-size: 14px"><b>✨ AI is building this course.</b> {{ generationMessage }} New categories, lessons and questions appear here as drafts as they are written. You can keep editing.</span><button type="button" onClick="{{ stopGen }}" style="padding: 9px 14px; border-radius: 10px; border: 1px solid #0F6B5A; background: #FFFFFF; color: #0F6B5A; font: inherit; font-weight: 700; cursor: pointer">Stop</button></div></sc-if>
 <div style="flex: 3 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 
 <!-- Program details -->
@@ -215,7 +215,7 @@ this.educatorId = this.props.educatorId || params.get('educator') || 'bituin';
 const delivery = programCatalog.portalDelivery(this.courseIndex);
 const prices = programCatalog.portalPrices(this.courseIndex, this.educatorId);
 const details = programCatalog.portalCourseDetails(this.courseIndex, this.educatorId, { programTitle: params.get('program') || 'LET Secondary Math Major', description: 'Eight weeks of focused review for the Mathematics major of the Licensure Examination for Teachers (LET), with weekly mock board exams and live Q&A.', category: 'Board exam · Teachers (LET)', startDate: '2027-01-11', endDate: '2027-02-21' });
-this.state = { mode: start, tab: 'curr', open: { 0: true, 2: true }, extra: 0, added: {}, edit: null, blocks: [], bm: 'manual', gen: false, waiting: true, decision: '', feedback: '', published: false, aiModules: {}, venue: delivery.venue, onlinePrice: prices.online, hybridPrice: prices.hybrid, ...details, saveError: '' };
+this.state = { mode: start, tab: 'curr', open: { 0: true, 2: true }, extra: 0, added: {}, edit: null, blocks: [], bm: 'manual', gen: false, waiting: true, decision: '', feedback: '', published: false, aiModules: {}, usesCaseQuestions:false, caseItems:3, venue: delivery.venue, onlinePrice: prices.online, hybridPrice: prices.hybrid, ...details, saveError: '' };
 }
 renderVals() {
 const st = this.state;
@@ -343,9 +343,9 @@ gen: st.gen, openGen: () => this.setState({ gen: true }), closeGen: () => this.s
 startGen: () => {
   let draft = {};
   try { draft = JSON.parse(localStorage.getItem('rebyu-course-ai-draft-' + this.educatorId + '-' + this.courseIndex) || '{}'); } catch {}
-  this.setState({ gen: false, generating: true, mode: 'edit', programTitle: draft.name || st.programTitle, description: draft.desc || st.description, category: draft.category || st.category, onlinePrice: draft.onlinePrice ?? st.onlinePrice, hybridPrice: draft.hybridPrice ?? st.hybridPrice, venue: draft.venue ?? st.venue, startDate: draft.startDate || st.startDate, endDate: draft.endDate || st.endDate });
+  this.setState({ gen: false, generating: true, mode: 'edit', programTitle: draft.name || st.programTitle, description: draft.desc || st.description, category: draft.category || st.category, onlinePrice: draft.onlinePrice ?? st.onlinePrice, hybridPrice: draft.hybridPrice ?? st.hybridPrice, venue: draft.venue ?? st.venue, startDate: draft.startDate || st.startDate, endDate: draft.endDate || st.endDate, usesCaseQuestions: !!draft.formats?.[7], caseItems: Number(draft.caseItems || 3) });
 },
-isChoose: st.mode === 'choose', isEdit: st.mode !== 'choose', chooseManual: () => this.setState({ mode: 'edit' }), chooseAi: () => this.setState({ gen: true }), generating: !!st.generating, stopGen: () => this.setState({ generating: false }),
+isChoose: st.mode === 'choose', isEdit: st.mode !== 'choose', chooseManual: () => this.setState({ mode: 'edit' }), chooseAi: () => this.setState({ gen: true }), generating: !!st.generating, generationMessage: st.usesCaseQuestions ? 'Case-based questions will use ' + st.caseItems + ' linked items per shared situation.' : '', stopGen: () => this.setState({ generating: false }),
 noBadge: !this.state.badge, hasBadge: !!this.state.badge, addBadge: () => this.setState({ badge: true }), removeBadge: () => this.setState({ badge: false }),
 saveDraft: () => {
   try {

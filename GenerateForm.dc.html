@@ -70,6 +70,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
 <sc-for list="{{ formats }}" as="f" hint-placeholder-count="8"><label style="{{ f.style }}"><input type="checkbox" checked="{{ f.on }}" onChange="{{ f.toggle }}" style="width: 20px; height: 20px; accent-color: #3B3FD8; flex: none; margin-top: 2px"><span style="display: flex; flex-direction: column; gap: 4px"><b style="font-size: 15px">{{ f.t }}</b><span style="font-size: 13px; color: #4A5270; line-height: 1.45">{{ f.d }}</span></span></label></sc-for>
 </div>
+<sc-if value="{{ caseSelected }}"><div style="padding:14px 16px;border:1px solid #B9BEF5;border-radius:14px;background:#F5F5FF;display:flex;flex-wrap:wrap;gap:12px;align-items:center"><div style="flex:1 1 260px"><b>Case-based question structure</b><div style="margin-top:4px;color:#4A5270;font-size:13px;line-height:1.45">Each set starts with one shared case or situation, followed by related questions. The AI keeps the case, subquestions, answer keys, and explanations together.</div></div><label style="font-size:13px;font-weight:700">Items per case<select value="{{ caseItems }}" onChange="{{ onCaseItems }}" style="display:block;height:40px;margin-top:4px;border:1px solid #C4CAD9;border-radius:10px;padding:0 10px;background:#FFF;font:inherit"><option value="2">2 related items</option><option value="3">3 related items</option><option value="4">4 related items</option><option value="5">5 related items</option></select></label></div></sc-if>
 </section>
 
 <hr style="border: 0; border-top: 1px solid #E3E7F0; margin: 0">
@@ -120,7 +121,7 @@ this.courseIndex = props?.courseindex ?? '3';
 this.draftKey = 'rebyu-course-ai-draft-' + this.educatorId + '-' + this.courseIndex;
 let draft = {};
 try { draft = JSON.parse(localStorage.getItem(this.draftKey) || '{}'); } catch {}
-this.state = { name: draft.name || props?.coursename || '', desc: draft.desc || props?.coursedescription || '', category: draft.category || props?.category || 'Board exam · Teachers (LET)', onlinePrice: draft.onlinePrice ?? props?.onlineprice ?? '3500', hybridPrice: draft.hybridPrice ?? props?.hybridprice ?? '3500', venue: draft.venue ?? props?.venue ?? '', startDate: draft.startDate || props?.startdate || '2027-01-11', endDate: draft.endDate || props?.enddate || '2027-02-21', formats: { 0: true }, lessons: edu0 ? '40' : '10', bank: edu0 ? '300' : '100', mode: 'all', breakOpen: false, docs: 0 };
+this.state = { name: draft.name || props?.coursename || '', desc: draft.desc || props?.coursedescription || '', category: draft.category || props?.category || 'Board exam · Teachers (LET)', onlinePrice: draft.onlinePrice ?? props?.onlineprice ?? '3500', hybridPrice: draft.hybridPrice ?? props?.hybridprice ?? '3500', venue: draft.venue ?? props?.venue ?? '', startDate: draft.startDate || props?.startdate || '2027-01-11', endDate: draft.endDate || props?.enddate || '2027-02-21', formats: draft.formats || { 0: true }, caseItems: draft.caseItems || '3', lessons: edu0 ? '40' : '10', bank: edu0 ? '300' : '100', mode: 'all', breakOpen: false, docs: 0 };
 }
 updateDraft(field, value) {
   this.setState({ [field]: value });
@@ -144,14 +145,14 @@ const card = on => 'display: flex; gap: 12px; align-items: flex-start; padding: 
 const F = [
 ['Multiple choice', 'Four options, one right answer. Marked automatically.'],
 ['Multiple answer', 'Several right options — "Select 2 choices". Marked only when every right one is ticked.'],
+['True or false', 'Judge a clear statement as true or false. Useful for checking concepts, rules, and common misconceptions.'],
 ['Short answer', 'One exact term, value or acronym. Marked by exact match.'],
 ['Fill in the blanks', 'A passage with its key terms blanked, answered from a candidate list. Marked by exact match.'],
 ['Descriptive', 'Explain, compare or justify in writing. Marked on meaning.'],
 ['Problem solving', 'Work out a quantity and show the steps. Answers in equations; marked on the mathematics, with method marks.'],
-['True or false', 'Judge a clear statement as true or false. Useful for checking concepts, rules, and common misconceptions.'],
 ['Case-based · multiple items', 'Read one shared case or situation, then answer several related questions about it.']
 ];
-const formats = F.map(([t, d], i) => { const on = !!st.formats[i]; return { t, d, on, style: card(on), toggle: () => this.setState({ formats: { ...this.state.formats, [i]: !this.state.formats[i] } }) }; });
+const formats = F.map(([t, d], i) => { const on = !!st.formats[i]; return { t, d, on, style: card(on), toggle: () => this.updateDraft('formats', { ...this.state.formats, [i]: !this.state.formats[i] }) }; });
 const M = [['all', 'Generate everything', 'Builds the whole ' + offering + ' without stopping — curriculum, lessons, quizzes, exams, and the question bank. Everything is saved as drafts for you to edit afterwards.'],
 ['review', 'Review each step', 'Pauses after each part and waits for you to approve, edit, or regenerate it. The run holds until you come back to it.']];
 const modes = M.map(([id, t, d]) => ({ t, d, on: st.mode === id, style: card(st.mode === id), pick: () => this.setState({ mode: id }) }));
@@ -167,6 +168,7 @@ name: st.name, onName: e => this.updateDraft('name', e.target.value),
 desc: st.desc, onDesc: e => this.updateDraft('desc', e.target.value), descCount: st.desc.length,
 category: st.category, onlinePrice: st.onlinePrice, hybridPrice: st.hybridPrice, venue: st.venue, startDate: st.startDate, endDate: st.endDate,
 onCategory: e => this.updateDraft('category', e.target.value), onOnlinePrice: e => this.updateDraft('onlinePrice', e.target.value), onHybridPrice: e => this.updateDraft('hybridPrice', e.target.value), onVenue: e => this.updateDraft('venue', e.target.value), onStartDate: e => this.updateDraft('startDate', e.target.value), onEndDate: e => this.updateDraft('endDate', e.target.value), formats, modes,
+caseSelected: !!st.formats[7], caseItems: st.caseItems, onCaseItems: e => this.updateDraft('caseItems', e.target.value),
 lessons: st.lessons, onLessons: e => this.setState({ lessons: e.target.value }),
 bank: st.bank, onBank: e => this.setState({ bank: e.target.value }),
 cost: cost.toLocaleString(), mins, tokens: (L * 0.3 + B * 0.017).toFixed(1),
