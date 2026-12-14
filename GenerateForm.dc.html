@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Rebyu — Generate course form</title>
 <script src="./support.js"></script>
+<script src="./content-catalog.js"></script>
 </head>
 <body>
 <x-dc>
@@ -66,9 +67,12 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 
 <!-- Question formats -->
 <section style="{{ sec }}">
-<div><h3 style="{{ h3 }}">Question formats <span style="font-weight: 500; color: #4A5270">(optional)</span></h3><p style="{{ sub }}">Tick what the real exam contains. Everything generated — lesson quizzes, unit exams, the diagnostic, the mock and the question bank — uses only these. Leave all unticked and the planner researches the real paper and decides.</p></div>
+<div><h3 style="{{ h3 }}">Question formats <span style="font-weight: 500; color: #4A5270">(optional)</span></h3><p style="{{ sub }}">Choose the formats used by the real exam. These guide generated lesson quizzes, assessments and the question bank. Leave them unticked and the planner researches the paper and decides.</p></div>
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
 <sc-for list="{{ formats }}" as="f" hint-placeholder-count="8"><label style="{{ f.style }}"><input type="checkbox" checked="{{ f.on }}" onChange="{{ f.toggle }}" style="width: 20px; height: 20px; accent-color: #3B3FD8; flex: none; margin-top: 2px"><span style="display: flex; flex-direction: column; gap: 4px"><b style="font-size: 15px">{{ f.t }}</b><span style="font-size: 13px; color: #4A5270; line-height: 1.45">{{ f.d }}</span></span></label></sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px"><b style="font-size:14px">More Question Builder types</b><span style="font-size:13px;color:#4A5270">Optional specialist formats, grouped by topic. Choose any that match the exam.</span>
+<sc-for list="{{ specialtyGroups }}" as="g"><details style="border:1px solid #E3E7F0;border-radius:12px;background:#FFFFFF;padding:12px 14px"><summary style="cursor:pointer;font-weight:700;color:#10162F">{{ g.label }} <span style="font-weight:500;color:#4A5270">· {{ g.count }}</span></summary><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px"><sc-for list="{{ g.types }}" as="f"><label style="{{ f.style }};padding:11px"><input type="checkbox" checked="{{ f.on }}" onChange="{{ f.toggle }}" style="width:18px;height:18px;accent-color:#3B3FD8;flex:none;margin-top:1px"><span style="display:flex;flex-direction:column;gap:3px"><b style="font-size:13px">{{ f.t }}</b><span style="font-size:12px;color:#4A5270;line-height:1.4">{{ f.d }}</span></span></label></sc-for></div></details></sc-for>
 </div>
 <sc-if value="{{ caseSelected }}"><div style="padding:14px 16px;border:1px solid #B9BEF5;border-radius:14px;background:#F5F5FF;display:flex;flex-wrap:wrap;gap:12px;align-items:center"><div style="flex:1 1 260px"><b>Case-based question structure</b><div style="margin-top:4px;color:#4A5270;font-size:13px;line-height:1.45">Each set starts with one shared case or situation, followed by related questions. The AI keeps the case, subquestions, answer keys, and explanations together.</div></div><label style="font-size:13px;font-weight:700">Items per case<select value="{{ caseItems }}" onChange="{{ onCaseItems }}" style="display:block;height:40px;margin-top:4px;border:1px solid #C4CAD9;border-radius:10px;padding:0 10px;background:#FFF;font:inherit"><option value="2">2 related items</option><option value="3">3 related items</option><option value="4">4 related items</option><option value="5">5 related items</option></select></label></div></sc-if>
 </section>
@@ -152,13 +156,38 @@ const F = [
 ['Problem solving', 'Work out a quantity and show the steps. Answers in equations; marked on the mathematics, with method marks.'],
 ['Case-based · multiple items', 'Read one shared case or situation, then answer several related questions about it.']
 ];
-const formats = F.map(([t, d], i) => { const on = !!st.formats[i]; return { t, d, on, style: card(on), toggle: () => this.updateDraft('formats', { ...this.state.formats, [i]: !this.state.formats[i] }) }; });
+const catalog = window.RebyuCatalog?.questions || {};
+const toggleFormat = key => {
+  const formats = { ...this.state.formats, [key]: !this.state.formats[key] };
+  const caseQuestionSelected = Object.values(catalog).some(q => q.layout === 'case' && q.id !== 'case-based' && !!formats['type:' + q.id]);
+  const next = { ...this.state, formats, caseQuestionSelected };
+  this.setState({ formats, caseQuestionSelected });
+  if ((this.props.role || 'learner') === 'educator') { try { localStorage.setItem(this.draftKey, JSON.stringify(next)); } catch {} }
+};
+const formats = F.map(([t, d], i) => { const on = !!st.formats[i]; return { t, d, on, style: card(on), toggle: () => toggleFormat(i) }; });
+const specialtyGroups = (() => {
+  const groups = new Map();
+  for (const q of Object.values(catalog)) {
+    if (q.id === 'case-based') continue; // represented by the shared multi-item case format above
+    const label = q.program ? q.group + ' · ' + q.program : q.group;
+    if (!groups.has(label)) groups.set(label, []);
+    groups.get(label).push(q);
+  }
+  return [...groups].map(([label, qs]) => ({
+    label, count: qs.length,
+    types: qs.map(q => {
+      const key = 'type:' + q.id, on = !!st.formats[key];
+      const d = q.layout === 'case' ? 'Shared case or situation with related items.' : q.layout === 'manual' ? 'Structured response assessed with a model answer or rubric.' : 'Specialist format available in Question Builder.';
+      return { t: q.name, d, on, style: card(on), toggle: () => toggleFormat(key) };
+    })
+  }));
+})();
 const M = [['all', 'Generate everything', 'Builds the whole ' + offering + ' without stopping — curriculum, lessons, quizzes, exams, and the question bank. Everything is saved as drafts for you to edit afterwards.'],
 ['review', 'Review each step', 'Pauses after each part and waits for you to approve, edit, or regenerate it. The run holds until you come back to it.']];
 const modes = M.map(([id, t, d]) => ({ t, d, on: st.mode === id, style: card(st.mode === id), pick: () => this.setState({ mode: id }) }));
 const docNames = [['CSE Reviewer 2026.pdf', '4.2 MB'], ['Past paper set.docx', '1.1 MB'], ['Syllabus.pdf', '0.6 MB']];
 return {
-isEducator: edu, offering, showDocs: (this.props.docs || 'show') !== 'hide',
+isEducator: edu, offering, showDocs: (this.props.docs || 'show') !== 'hide', specialtyGroups,
 detailsSub: edu ? 'What learners see on the course page when they browse your programs.' : 'What you see on the learning path page in your Workspace.',
 nameLabel: edu ? 'Course name' : 'Learning path name', namePh: edu ? 'Example: LET Full Review 2027' : 'Example: UPCAT Geometry Review',
 descPh: 'Write a short description about this ' + offering + '.',
@@ -168,7 +197,7 @@ name: st.name, onName: e => this.updateDraft('name', e.target.value),
 desc: st.desc, onDesc: e => this.updateDraft('desc', e.target.value), descCount: st.desc.length,
 category: st.category, onlinePrice: st.onlinePrice, hybridPrice: st.hybridPrice, venue: st.venue, startDate: st.startDate, endDate: st.endDate,
 onCategory: e => this.updateDraft('category', e.target.value), onOnlinePrice: e => this.updateDraft('onlinePrice', e.target.value), onHybridPrice: e => this.updateDraft('hybridPrice', e.target.value), onVenue: e => this.updateDraft('venue', e.target.value), onStartDate: e => this.updateDraft('startDate', e.target.value), onEndDate: e => this.updateDraft('endDate', e.target.value), formats, modes,
-caseSelected: !!st.formats[7], caseItems: st.caseItems, onCaseItems: e => this.updateDraft('caseItems', e.target.value),
+caseSelected: !!st.formats[7] || !!st.caseQuestionSelected, caseItems: st.caseItems, onCaseItems: e => this.updateDraft('caseItems', e.target.value),
 lessons: st.lessons, onLessons: e => this.setState({ lessons: e.target.value }),
 bank: st.bank, onBank: e => this.setState({ bank: e.target.value }),
 cost: cost.toLocaleString(), mins, tokens: (L * 0.3 + B * 0.017).toFixed(1),
