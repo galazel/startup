@@ -51,6 +51,10 @@
 .lwork .footer button{flex:auto}
 .lwork .date{width:44px}
 }
+.lwork .attach-work{display:grid;gap:8px;background:#f8f9ff;border:1px dashed #b2bbe8;padding:15px;border-radius:12px}
+.lwork .attach-work input{padding:0;margin:0;border:none}
+.lwork .attach-work input::file-selector-button{background:white;font:700 13px Inter,sans-serif;color:#383ac9;border:1px solid #c7cee1;padding:10px 14px;border-radius:9px;margin-right:10px;cursor:pointer}
+.lwork button:disabled{opacity:.55;cursor:wait}
 </style></helmet>
 <section class="lwork" aria-label="Hybrid classwork">
 <header class="row"><h2>Classwork</h2>
@@ -77,15 +81,22 @@
 <sc-if value="{{ grades }}"><div class="panel"><b>Instructor feedback</b><p>{{ t.feedback }}</p></div></sc-if>
 <sc-if value="{{ t.review }}"><details>
 <summary>View submitted work · {{ t.work.stamp }}</summary>
-<div class="panel"><p>{{ t.work.text }}</p><sc-if value="{{ t.work.url }}"><a href="{{ t.work.url }}" target="_blank" rel="noopener noreferrer">Open submitted link ↗</a></sc-if></div>
+<div class="panel"><p>{{ t.work.text }}</p><dc-import name="SubmissionFiles" items="{{ t.work.files }}"></dc-import><sc-if value="{{ t.work.url }}"><a href="{{ t.work.url }}" target="_blank" rel="noopener noreferrer">Open submitted link ↗</a></sc-if></div>
 </details></sc-if>
 <sc-if value="{{ t.edit }}">
 <label>Your answer<textarea rows="6" placeholder="Write your response here" value="{{ text }}" onInput="{{ changeText }}"></textarea></label>
 <label>Link to your work<input type="url" placeholder="https://" value="{{ url }}" onInput="{{ changeUrl }}"></label>
-<small>Enter an answer, share an HTTPS link, or both. Make sure your instructor can open the link.</small>
+<div class="attach-work">
+<label for="work-files">Attach files</label>
+<input id="work-files" type="file" multiple accept="{{ accept }}" disabled="{{ busy }}" onChange="{{ upload }}">
+<small>Images, PDFs, documents, spreadsheets, presentations, audio, video or ZIP · 25 MB per file</small>
+<sc-if value="{{ busy }}"><small role="status">Adding files…</small></sc-if>
+<dc-import name="SubmissionFiles" items="{{ files }}" remove="{{ removeFile }}"></dc-import>
+</div>
+<small>Submit an answer, a link, files or any combination of the three.</small>
 <sc-if value="{{ t.work }}"><small>Submitting again will replace your previous work.</small></sc-if>
 <div role="alert" class="notice error">{{ error }}</div>
-<div class="row footer"><small>{{ draftStatus }}</small><div class="group"><button onClick="{{ close }}">Back to list</button><button class="send" onClick="{{ t.submit }}">Submit work</button></div></div>
+<div class="row footer"><small>{{ draftStatus }}</small><div class="group"><button onClick="{{ close }}">Back to list</button><button class="send" disabled="{{ busy }}" onClick="{{ t.submit }}">Submit work</button></div></div>
 </sc-if>
 <sc-if value="{{ t.actions }}">
 <div class="row footer"><small>{{ t.info }}</small>
@@ -146,17 +157,19 @@ class Component extends DCLogic {
          dueLabel:due.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),
          actions:assignments&&!edit,canEdit:!closed&&!graded&&!edit,
          action:draft?'Resume draft':work?'Update submission':'Start assignment',
-         info:graded?'Score · '+g.score+' / '+t.points:closed?'This batch has ended.':draft?'Draft saved on this device':work?'Awaiting review':late?'Late submissions are accepted.':'Submit a written answer or a link.',
+         info:graded?'Score · '+g.score+' / '+t.points:closed?'This batch has ended.':draft?'Draft saved on this device':work?'Awaiting review':late?'Late submissions are accepted.':'Submit an answer, link or files.',
          feedback:g?.comment || (graded?'No feedback added.':work?'Awaiting review.':'No submission yet.'),
          seeGrade:()=>go('Grades & feedback',t.id),
-         open:()=>patch({edit:t.id,text:draft?.text??work?.text??'',url:draft?.url??work?.url??'',draftStatus:draft?'Draft restored':'Drafts save as you type.'}),
+         open:()=>patch({edit:t.id,busy:false,files:draft?.files??work?.files??[],text:draft?.text??work?.text??'',url:draft?.url??work?.url??'',draftStatus:draft?'Draft restored':'Drafts save as you type.'}),
          submit:()=>{
            const text=st.text.trim(),url=st.url.trim();
-           if(!text&&!url) return patch({error:'Enter your answer or a link before submitting.'});
+           if(st.busy) return;
+           if(!text&&!url&&!st.files.length) return patch({error:'Add an answer, a link or a file before submitting.'});
            if(url&&!hybridWork.safeLink(url)) return patch({error:'Use a valid link beginning with https://.'});
-           try {hybridWork.submit(program,t.id,text,url);}
+           try {hybridWork.submit(program,t.id,text,url,st.files);}
            catch {return patch({error:'Could not submit. Check the assignment status and browser storage.'});}
            try {localStorage.removeItem(key);} catch {}
+           submissionFiles.discard((work?.files||[]).filter(old=>!st.files.some(file=>file.id===old.id)));
            patch({edit:null,filter:'all',message:'Submitted successfully · '+t.title});
          }
        };
@@ -170,14 +183,39 @@ class Component extends DCLogic {
      const scored=records.filter(t=>t.graded);
      const earned=scored.reduce((sum,t)=>sum+t.score,0),possible=scored.reduce((sum,t)=>sum+Number(t.points),0);
      const links=assignments||grades?[]:data.links.filter(l=>hybridWork.safeLink(l.url)).map(l=>({...l,host:new URL(l.url).hostname}));
-     const update=field=>e=>{
-       const draft={text:st.text,url:st.url,[field]:e.target.value};
+     const saveDraft=changes=>{
+       const latest=this.state;
+       const draft={text:latest.text,url:latest.url,files:latest.files,...changes};
        let draftStatus='Draft saved on this device';
        try {localStorage.setItem(current.key,JSON.stringify(draft));}
        catch {draftStatus='Draft could not be saved. Keep this form open.';}
-       patch({...draft,draftStatus});
+       this.setState({...draft,draftStatus,error:'',message:''});
      };
-     return {...st,tabs,tasks,links,assignments,grades,filters,list:assignments&&!current&&records.length>0,
+     const update=field=>e=>saveDraft({[field]:e.target.value});
+     const upload=async e=>{
+       const chosen=Array.from(e.target.files);
+       e.target.value='';
+       if(!chosen.length) return;
+       const token={};
+       patch({busy:token});
+       try {
+         const added=await submissionFiles.add(chosen);
+         if(this.state.busy!==token || this.state.edit!==current.id || this.state.program!==program){
+           submissionFiles.discard(added);
+           return;
+         }
+         saveDraft({files:[...this.state.files,...added]});
+       } catch(err){
+         if(this.state.busy===token) this.setState({error:err.message});
+       } finally {
+         if(this.state.busy===token) this.setState({busy:false});
+       }
+     };
+     const removeFile=id=>{
+       saveDraft({files:st.files.filter(f=>f.id!==id)});
+       if(!current.work?.files?.some(f=>f.id===id)) submissionFiles.discard([{id}]);
+     };
+     return {...st,busy:!!st.busy,upload,accept:submissionFiles.accept,removeFile,tabs,tasks,links,assignments,grades,filters,list:assignments&&!current&&records.length>0,
        gradedCount:scored.length,waitingCount:records.filter(t=>t.group==='submitted').length,
        total:possible?Number(earned.toFixed(2))+' of '+possible+' points':'No scores yet',
        average:possible?Math.round(earned*100/possible)+'%':'—',

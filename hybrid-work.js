@@ -18,14 +18,14 @@ window.hybridWork = (() => {
     const saved = JSON.parse(localStorage.getItem(submissionKey(program,task,id)) || 'null');
     return saved && {...saved,url:safeLink(saved.url),stamp:new Date(saved.time).toLocaleString('en-PH',{dateStyle:'medium',timeStyle:'short'})};
   }
-  function submit(program,task,text,url) {
+  function submit(program,task,text,url,files=[]) {
     if (/^\d+$/.test(program)) {
       const dates=programCatalog.portalDates(Number(program));
       if(dates.ended || dates.run) throw Error('Ended');
     }
     const current = read(program).tasks.find(t=>t.id===task);
     if (!current || Number.isFinite(current.grades[learner]?.score)) throw Error('Assignment closed');
-    localStorage.setItem(submissionKey(program,task,learner),JSON.stringify({text,url:safeLink(url),time:Date.now()}));
+    localStorage.setItem(submissionKey(program,task,learner),JSON.stringify({text,url:safeLink(url),files,time:Date.now()}));
   }
 const samples = [
 ['Bea Ramos', 'BR', '#ECEDFF', 'LET', 78, '82%', 'today', 'Item analysis', 'On track', 96, 'Nov 12'],

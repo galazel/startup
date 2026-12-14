@@ -1,0 +1,47 @@
+<!doctype html><html><body><x-dc>
+<helmet><style>
+.submission-files{display:grid;gap:8px;min-width:0;margin:8px 0}
+.submission-files .file-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px;background:white;border:1px solid #dfe5ef;border-radius:12px}
+.submission-files .file-info{min-width:0;flex:1 1 140px;overflow-wrap:anywhere;font-size:13px}
+.submission-files .file-info small{display:block;color:#53637b;font-size:12px;margin:3px 0 0}
+.submission-files .file-row button,.submission-preview button{cursor:pointer;padding:8px 10px;border-radius:9px;color:#383ac9;background:#eff1ff;border:0;font:700 13px Inter,sans-serif}
+.itools .submission-files button{color:#096554;background:#e4f5f0}
+.submission-files .file-row button.remove-file{background:#fff2e7;color:#a63c0c}
+.submission-files .file-error{color:#a63c0c}
+.submission-preview{border:0;border-radius:16px;padding:16px;width:min(900px,90vw);max-height:90dvh;box-sizing:border-box;color:#10162f;font:14px Inter,sans-serif}
+.submission-preview::backdrop{background:#10162fa6}
+.submission-preview header{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
+.submission-preview header b{flex:1 1 160px;overflow-wrap:anywhere}
+.submission-preview :is(img,audio,video,iframe){display:block;width:100%;max-height:70dvh;object-fit:contain;border:0}
+.submission-preview iframe{height:70dvh}
+.submission-preview pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+</style></helmet>
+<sc-if value="{{ any }}"><div class="submission-files">
+<sc-for list="{{ files }}" as="f">
+<div class="file-row"><div class="file-info"><b>{{ f.name }}</b><small>{{ f.info }}</small></div>
+<sc-if value="{{ f.previewable }}"><button type="button" onClick="{{ f.preview }}">Preview</button></sc-if>
+<button type="button" onClick="{{ f.download }}">Download</button>
+<sc-if value="{{ editable }}"><button class="remove-file" type="button" aria-label="Remove {{ f.name }}" onClick="{{ f.remove }}">Remove</button></sc-if>
+<sc-if value="{{ f.error }}"><small class="file-error" role="alert">File unavailable in this browser.</small></sc-if>
+</div>
+</sc-for>
+</div></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+class Component extends DCLogic {
+ renderVals(){
+   const {items=[],remove}=this.props;
+   const files=(items||[]).map(item=>{
+     const open=preview=>async()=>{
+       this.setState({failed:null});
+       try {await submissionFiles.open(item,preview);}
+       catch {this.setState({failed:item.id});}
+     };
+     const size=item.size>=1048576?(item.size/1048576).toFixed(1)+' MB':Math.ceil(item.size/1024)+' KB';
+     return {name:item.name,info:item.name.split('.').pop().toUpperCase()+' · '+size,
+       previewable:!!item.mime,preview:open(true),download:open(false),remove:()=>remove(item.id),error:this.state.failed===item.id};
+   });
+   return {files,any:files.length>0,editable:typeof remove==='function'};
+ }
+}
+</script></body></html>

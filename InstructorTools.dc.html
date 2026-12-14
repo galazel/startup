@@ -163,7 +163,7 @@
 <details><summary style="cursor:pointer;color:#096554;font-weight:700">Assignment instructions</summary><small>{{ instructions }}</small><dc-import name="AssignmentMaterials" items="{{ gradeMaterials }}"></dc-import></details>
 <div class="paper"><div class="eyebrow">Learner submission</div>
 <sc-if value="{{ active.missing }}"><p>No work submitted yet.</p><small>You can still grade work handed in offline.</small></sc-if>
-<sc-if value="{{ active.work }}"><small>{{ active.work.stamp }}</small><p>{{ active.work.text }}</p><sc-if value="{{ active.work.url }}"><a href="{{ active.work.url }}" target="_blank" rel="noopener noreferrer">Open submitted link ↗</a></sc-if></sc-if>
+<sc-if value="{{ active.work }}"><small>{{ active.work.stamp }}</small><p>{{ active.work.text }}</p><dc-import name="SubmissionFiles" items="{{ active.work.files }}"></dc-import><sc-if value="{{ active.work.url }}"><a href="{{ active.work.url }}" target="_blank" rel="noopener noreferrer">Open submitted link ↗</a></sc-if></sc-if>
 </div>
 <div class="mark"><label for="work-score">Score</label><input id="work-score" type="number" min="0" max="{{ max }}" step="any" value="{{ score }}" onInput="{{ mark }}" disabled="{{ locked }}"><span>/ {{ max }}</span><b>{{ grade }}</b></div>
 <label>Feedback<textarea rows="4" value="{{ comment }}" onInput="{{ feedback }}" placeholder="What went well? What should the learner work on next?" disabled="{{ locked }}"></textarea></label>
