@@ -70,10 +70,10 @@
     </div>
   </form>
   <div class="app-toolbar-actions">
-    <a class="app-bell app-cart-link" href="{{ cartHref }}" aria-label="{{ cartLabel }}" title="Cart">
+    <sc-if value="{{ showCart }}"><a class="app-bell app-cart-link" href="{{ cartHref }}" aria-label="{{ cartLabel }}" title="Cart">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 10.4a1 1 0 0 0 1 .8H19a1 1 0 0 0 1-.8l1.2-6.9H6.1"></path><circle cx="9" cy="19" r="1.5"></circle><circle cx="18" cy="19" r="1.5"></circle></svg>
       <sc-if value="{{ hasCartItems }}"><span class="app-bell-count" aria-hidden="true">{{ cartCount }}</span></sc-if>
-    </a>
+    </a></sc-if>
   <div class="app-notifications" onKeyDown="{{ notificationKeys }}">
     <button id="app-bell" class="app-bell" type="button" aria-label="{{ notificationLabel }}" aria-controls="app-notification-panel" aria-expanded="{{ notificationExpanded }}" onClick="{{ toggleNotifications }}">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4zM10 21h4"></path></svg>
@@ -235,7 +235,7 @@ class Component extends DCLogic {
     return {
       role: this.role, spaced: String(this.props.spaced ?? false),
       cartHref: 'Cart.dc.html?role=' + this.role,
-      cartCount, hasCartItems: cartCount > 0, cartLabel: cartCount ? 'Cart, ' + cartCount + (cartCount === 1 ? ' item' : ' items') : 'Cart',
+      cartCount, hasCartItems: cartCount > 0, showCart: this.role === 'learner', cartLabel: cartCount ? 'Cart, ' + cartCount + (cartCount === 1 ? ' item' : ' items') : 'Cart',
       searchRegion: region, searchLabel: label, searchPlaceholder: placeholder,
       searchQuery: st.searchQuery,
       searchResults, hideSearchResults: st.openTool !== 'search' || !searchText,

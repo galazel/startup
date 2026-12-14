@@ -79,5 +79,23 @@
     }));
   }
 
-  window.programCatalog = { list, forEducator, formatLabel, formatBadge, enrolled, enroll, diagnostic, saveDiagnostic, portalDelivery, savePortalDelivery };
+  const portalBasePrices = [6500, 12000, 8000, 3500, 7500];
+  function portalPrices(courseIndex, educatorId = 'bituin') {
+    const fallback = portalBasePrices[courseIndex] ?? portalBasePrices[3];
+    try {
+      const saved = JSON.parse(localStorage.getItem('rebyu-course-prices-' + educatorId + '-' + courseIndex));
+      if (saved && Number.isFinite(Number(saved.online)) && Number.isFinite(Number(saved.hybrid))) {
+        return { online: Number(saved.online), hybrid: Number(saved.hybrid) };
+      }
+    } catch { /* Use the sample course price when storage is unavailable. */ }
+    return { online: fallback, hybrid: fallback };
+  }
+
+  function savePortalPrices(courseIndex, online, hybrid, educatorId = 'bituin') {
+    const prices = { online: Number(online), hybrid: Number(hybrid) };
+    if (!Object.values(prices).every(value => Number.isFinite(value) && value >= 0)) return;
+    localStorage.setItem('rebyu-course-prices-' + educatorId + '-' + courseIndex, JSON.stringify(prices));
+  }
+
+  window.programCatalog = { list, forEducator, formatLabel, formatBadge, enrolled, enroll, diagnostic, saveDiagnostic, portalDelivery, savePortalDelivery, portalPrices, savePortalPrices };
 })();
