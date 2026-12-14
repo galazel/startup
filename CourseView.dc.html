@@ -75,6 +75,13 @@ body{margin:0;background:#F5F7FB}
 .ca-empty{text-align:center;color:#515a76}
 @media(max-width:1020px){.ca-charts{grid-template-columns:1fr}}
 @media(max-width:620px){.ca-stats{grid-template-columns:1fr}.ca .cv-panel{padding:14px}}
+.cv-roster header{padding:14px 18px;background:#eff0ff;color:#3035aa}
+.cv-roster[data-format="Hybrid"] header{background:#ddf5ef;color:#0f6b5a}
+.cv-roster header small{color:inherit}
+.cv-roster .cv-row h3{padding:0}
+.cv-roster .cv-row strong{font-size:18px}
+.cv-roster-body{overflow-x:auto;padding:4px 12px}
+.cv-roster-body p{margin:14px 6px;color:#525e7a}
 </style>
 </helmet>
 <div style="position: relative; display: flex; flex-wrap: wrap; width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F">
@@ -143,11 +150,59 @@ body{margin:0;background:#F5F7FB}
 
 <!-- Enrolled students for this program -->
 <sc-if value="{{ isStudents }}" hint-placeholder-val="{{ false }}">
-<section style="background:#FFFFFF;border:1px solid #E3E7F0;border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px">
-<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap"><div><h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:800">Students</h2><p style="margin:4px 0 0;color:#4A5270">Enrolled in {{ c.name }} · {{ visibleStudents }} sample records shown, {{ c.enrolled }} learners overall</p></div><span style="padding:6px 10px;border-radius:999px;background:#ECEDFF;color:#3035AA;font-size:12px;font-weight:800">{{ visibleStudents }} shown</span></div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px"><div style="padding:12px 14px;border-radius:14px;background:#F5F7FB"><div style="font-size:12px;color:#4A5270">Online paid · listed students</div><b style="font-size:18px">{{ onlinePaidTotal }}</b></div><div style="padding:12px 14px;border-radius:14px;background:#F5F7FB"><div style="font-size:12px;color:#4A5270">Hybrid paid · listed students</div><b style="font-size:18px">{{ hybridPaidTotal }}</b></div><div style="padding:12px 14px;border-radius:14px;background:#ECEDFF"><div style="font-size:12px;color:#3035AA">Total paid · listed students</div><b style="font-size:18px">{{ allPaidTotal }}</b></div></div>
-<label style="display:flex;align-items:center;gap:10px;padding:0 14px;height:46px;border:1px solid #C4CAD9;border-radius:12px;color:#4A5270"><span aria-hidden="true">⌕</span><input type="search" value="{{ studentQuery }}" onInput="{{ searchStudents }}" placeholder="Search this program's students" aria-label="Search students in this program" style="border:0;outline:0;flex:1;background:transparent;font:inherit"></label>
-<div style="overflow-x:auto"><table style="width:100%;min-width:820px;border-collapse:collapse;font-size:14px"><thead><tr style="text-align:left;color:#4A5270;font-size:12px;text-transform:uppercase;letter-spacing:.05em"><th style="padding:10px 8px">Student</th><th style="padding:10px 8px">Email</th><th style="padding:10px 8px">Last activity</th><th style="padding:10px 8px">Format</th><th style="padding:10px 8px">Payment</th><th style="padding:10px 8px">Total paid</th><th style="padding:10px 8px">Progress</th></tr></thead><tbody><sc-for list="{{ students }}" as="student" hint-placeholder-count="3"><tr style="border-top:1px solid #EEF0F5"><td style="padding:12px 8px;font-weight:700">{{ student.name }}</td><td style="padding:12px 8px;color:#4A5270">{{ student.email }}</td><td style="padding:12px 8px">{{ student.activity }}</td><td style="padding:12px 8px">{{ student.format }}</td><td style="padding:12px 8px"><span style="{{ student.paymentStyle }}">{{ student.payment }}</span></td><td style="padding:12px 8px;font-weight:700">{{ student.totalPaid }}</td><td style="padding:12px 8px"><div style="display:flex;align-items:center;gap:8px"><div style="height:7px;flex:1;background:#EEF0F5;border-radius:99px;overflow:hidden"><div style="height:100%;width:{{ student.progress }}%;background:#3B3FD8"></div></div><b style="font-size:12px">{{ student.progress }}%</b></div></td></tr></sc-for></tbody></table><sc-if value="{{ noStudents }}"><p role="status" style="padding:20px 8px;margin:0;color:#4A5270">{{ studentEmptyMessage }}</p></sc-if></div>
+<section class="cv-stack">
+<div class="cv-row">
+<div><h2>Students</h2><small aria-live="polite">{{ visibleStudents }} sample records shown · {{ c.enrolled }} enrolled overall</small></div>
+<div>Total paid for shown records &nbsp; <b>{{ allPaidTotal }}</b></div>
+</div>
+<label style="display:flex;align-items:center;gap:10px;background:white;padding:0 14px;height:46px;border:1px solid #C4CAD9;border-radius:12px;color:#4A5270"><span aria-hidden="true">⌕</span><input type="search" value="{{ studentQuery }}" onInput="{{ searchStudents }}" placeholder="Search both rosters by name or email" aria-label="Search students in this program" style="border:0;outline:0;flex:1;background:transparent;font:inherit"></label>
+<sc-for list="{{ rosters }}" as="group">
+<section class="cv-panel cv-roster" data-format="{{ group.format }}">
+<header class="cv-row">
+<div class="cv-person"><h3>{{ group.format }}</h3><small>{{ group.countLabel }}</small></div>
+<div class="cv-person"><small>Paid</small><strong>{{ group.total }}</strong></div>
+</header>
+<div class="cv-roster-body">
+<sc-if value="{{ group.hasRows }}">
+<table aria-label="{{ group.title }}" style="width:100%;min-width:820px;border-collapse:collapse;font-size:14px">
+<thead>
+<tr style="text-align:left;color:#4A5270;font-size:12px;text-transform:uppercase;letter-spacing:.05em">
+<th style="padding:10px 8px">Student</th>
+<th style="padding:10px 8px">Email</th>
+<th style="padding:10px 8px">Last activity</th>
+<th style="padding:10px 8px">Payment</th>
+<th style="padding:10px 8px">Total paid</th>
+<th style="padding:10px 8px">Progress</th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{ group.rows }}" as="student" hint-placeholder-count="3">
+<tr style="border-top:1px solid #EEF0F5">
+<td style="padding:12px 8px;font-weight:700">{{ student.name }}</td>
+<td style="padding:12px 8px;color:#4A5270">{{ student.email }}</td>
+<td style="padding:12px 8px">{{ student.activity }}</td>
+<td style="padding:12px 8px">
+<span style="{{ student.paymentStyle }}">{{ student.payment }}</span>
+</td>
+<td style="padding:12px 8px;font-weight:700">{{ student.totalPaid }}</td>
+<td style="padding:12px 8px">
+<div style="display:flex;align-items:center;gap:8px">
+<div style="height:7px;flex:1;background:#EEF0F5;border-radius:99px;overflow:hidden">
+<div style="height:100%;width:{{ student.progress }}%;background:#3B3FD8">
+</div>
+</div>
+<b style="font-size:12px">{{ student.progress }}%</b>
+</div>
+</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</sc-if>
+<sc-if value="{{ group.empty }}"><p>{{ group.message }}</p></sc-if>
+</div>
+</section>
+</sc-for>
 </section>
 </sc-if>
 
@@ -336,7 +391,15 @@ const programStudents = educatorRecords.all().filter(student => student.course =
 const students = programStudents.filter(student => (!studentQuery || student.name.toLowerCase().includes(studentQuery) || student.email.toLowerCase().includes(studentQuery))).map(student => ({
   ...student, payment: student.status, date: student.enrolled, totalPaid: educatorRecords.money(student.status === 'Paid' ? student.amount : 0), paymentStyle: 'padding:4px 9px;border-radius:999px;font-size:12px;font-weight:700;' + (student.status === 'Paid' ? 'background:#ECEDFF;color:#3035AA;' : 'background:#FFEDDF;color:#B4480C;'),
 }));
-const studentSummary = educatorRecords.summary(students);
+const rosters = ['Online', 'Hybrid'].map(format => {
+  const rows = students.filter(student => student.format === format);
+  return {
+    format, title: format + ' students', rows, hasRows: rows.length > 0, empty: !rows.length,
+    countLabel: rows.length + (rows.length === 1 ? ' student' : ' students'),
+    total: educatorRecords.money(educatorRecords.summary(rows).gross),
+    message: studentQuery ? 'No matching students in this roster.' : 'No ' + format.toLowerCase() + ' students listed yet.'
+  };
+});
 const pub = c.status === 'Published';
 const delivery = programCatalog.portalDelivery(st.c);
 const prices = programCatalog.portalPrices(st.c, educatorId);
@@ -366,9 +429,8 @@ field: 'height: 42px; border-radius: 10px; border: 1.5px solid #C4CAD9; padding:
 majors, majorCount: tree.length, middleCount, lessonCount,
 statusChip: 'padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; ' + (pub ? 'background: #DDF5EF; color: #0F6B5A;' : 'background: #FFC93C; color: #10162F;'),
 editCourseHref: "CourseEditor.dc.html?" + new URLSearchParams({ c: st.c, program: c.name, educator: educatorId }),
-isCurr: st.tab === 'curr', isStudents: st.tab === 'students', students, visibleStudents: students.length, noStudents: students.length === 0, studentQuery: st.studentQuery,
-onlinePaidTotal: educatorRecords.money(studentSummary.online), hybridPaidTotal: educatorRecords.money(studentSummary.hybrid), allPaidTotal: educatorRecords.money(studentSummary.gross),
-studentEmptyMessage: c.enrolled ? 'No students match your search.' : 'No students are enrolled in this program yet.',
+isCurr: st.tab === 'curr', isStudents: st.tab === 'students', rosters, visibleStudents: students.length, studentQuery: st.studentQuery,
+allPaidTotal: educatorRecords.money(educatorRecords.summary(students).gross),
 searchStudents: event => this.setState({ studentQuery: event.target.value }),
 isAsmt: st.tab === 'asmt', isAnalytics: st.tab === 'analytics',
 reqCount: reqs.length, builtCount: built,
