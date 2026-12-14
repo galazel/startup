@@ -58,34 +58,38 @@ body{margin:0;background:#F5F7FB}
 .ca-filters{display:flex;padding:4px;background:white;border:1px solid #dfe4f1;border-radius:13px}
 .ca-filters button{padding:9px 14px;border-radius:9px;color:#515a76;font-size:13px}
 .ca-filters button[aria-pressed=true]{color:white;background:#393ed0}
-.ca-stats,.ca-charts{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
-.ca-charts{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
-.ca-stat{display:grid;gap:10px;color:#515a76;font-weight:600}
-.ca strong{font:800 32px 'Bricolage Grotesque',sans-serif;color:#10162f}
-.ca-track{height:7px;border-radius:10px;background:#edf0f7;overflow:hidden}
-.ca-track div{height:100%;border-radius:inherit}
-.ca-pass{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:18px}
-.ca-ring,.ca-ring strong{display:grid;place-items:center;width:118px;height:118px;border-radius:50%;background:#edf0f7}
-.ca-ring strong{width:92px;height:92px;background:white;font-size:26px}
-.ca-band{display:grid;grid-template-columns:88px 1fr 32px;align-items:center;gap:12px;margin-top:16px;font-size:13px}
-.ca-band .ca-track{height:12px}
-.ca table{border-collapse:collapse;width:100%;margin-top:14px;white-space:nowrap;text-align:left}
-.ca th,.ca td{padding:13px 12px;border-bottom:1px solid #edf0f7}
-.ca thead{background:#f5f7fb;color:#515a76;font-size:12px}
-.ca-empty{text-align:center;color:#515a76}
-.ca-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,530px),1fr));gap:20px;align-items:start}
-.ca-group{container-type:inline-size}
-.ca-group header{padding:15px 18px;border-radius:14px;background:#eff0ff;color:#3035aa}
-.ca-group[data-format="Hybrid"] header{background:#ddf5ef;color:#0f6b5a}
-.ca-group header small{color:inherit}
-.ca-stat{grid-template-rows:1fr auto auto}
-.ca-stats,.ca-charts{gap:10px}
-.ca .cv-panel{padding:16px}
-.ca .ca-stat{padding:14px}
-.ca table{font-size:13px}
-.ca th,.ca td{padding:12px 7px}
-@container(max-width:760px){.ca-charts{grid-template-columns:1fr}}
-@container(max-width:450px){.ca-stats{grid-template-columns:1fr}.ca-stat{grid-template-columns:1fr auto;grid-template-rows:auto auto;align-items:center}.ca-track{grid-column:1/-1}.ca-band .ca-track{grid-column:auto}}
+.cv-banner[data-compact="true"] .cv-copy{padding:18px 26px;gap:8px}
+.cv-banner[data-compact="true"] .cv-copy h1{font-size:26px}
+.cv-banner[data-compact="true"] .cv-copy p{display:none}
+.ca{container-type:inline-size;font-variant-numeric:tabular-nums}
+.ca-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px}
+.ca-legend,.ca-key{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ca-legend{gap:18px;font-size:13px}
+.ca-key:before{content:'';width:10px;height:10px;border-radius:3px;background:#494de2}
+.ca-key[data-kind="Hybrid"]:before{background:#098777}
+.ca-metric{display:grid;grid-template-columns:135px minmax(0,1fr);align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid #edf0f7}
+.ca-metric:last-child{border:0;padding-bottom:0}
+.ca-line{display:grid;grid-template-columns:1fr 48px;gap:10px;align-items:center;text-align:right;font-size:13px}
+.ca-line+.ca-line{margin-top:5px}
+.ca-track{display:flex;height:10px;border-radius:4px;background:#eff1f7;overflow:hidden}
+.ca-track span{background:#494de2}
+.ca-track span[data-kind="Hybrid"]{background:#098777}
+.ca .ca-band{display:grid;grid-template-columns:82px 1fr 28px;align-items:center;gap:8px;width:100%;padding:12px 8px;text-align:left;color:#313955;border-radius:8px;font-size:13px;font-weight:500}
+.ca-band b{text-align:right}
+.ca .ca-band:hover,.ca .ca-band[aria-pressed="true"]{background:#eef0ff;text-decoration:none}
+.ca-band .ca-track{height:15px}
+.ca-note{margin:15px 0 6px;padding:12px 14px;border-radius:10px;background:#f5f7fb;line-height:1.5}
+.ca table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left;font-size:13px}
+.ca th,.ca td{padding:14px 12px;border-bottom:1px solid #edf0f7}
+.ca thead{color:#515a76;font-size:12px}
+.ca tbody tr:last-child>*{border:0}
+.ca tbody tr:hover{background:#fafbff}
+.ca select{padding:10px 12px;border:1px solid #d3d9eb;border-radius:10px;background:white;color:#202945;font:inherit;font-size:13px}
+.ca-status{padding:5px 9px;border-radius:7px;font-size:12px;font-weight:700;color:#515a76;background:#eff1f7}
+.ca-status[data-state="Below target"]{color:#98400b;background:#fff0df}
+.ca-status[data-state="Passing"]{color:#066354;background:#def6ef}
+@container(max-width:880px){.ca-grid{grid-template-columns:1fr}}
+@container(max-width:460px){.ca-metric{grid-template-columns:1fr;gap:6px}.ca .cv-panel{padding:14px}}
 .cv-roster-body{overflow-x:auto;padding:4px 12px}
 .cv-roster-body p{margin:14px 6px;color:#525e7a}
 </style>
@@ -99,7 +103,7 @@ body{margin:0;background:#F5F7FB}
 <sc-if value="{{ saved }}" hint-placeholder-val="{{ false }}"><div role="status" style="background: #DDF5EF; border-radius: 12px; padding: 10px 14px; font-size: 14px"><b>Draft saved.</b> This is how your program looks. Learners see it once you publish.</div></sc-if>
 
 <div class="cv-row"><a href="Courses.dc.html">← All programs</a><a class="cv-edit" href="{{ editCourseHref }}">Edit program</a></div>
-<section class="cv-banner">
+<section class="cv-banner" data-compact="{{ compactBanner }}">
 <img src="{{ cover }}" alt="">
 <div class="cv-copy">
 <div class="cv-person"><span style="{{ statusChip }};width:auto;height:auto">{{ c.status }}</span>{{ c.cat }}</div>
@@ -221,50 +225,49 @@ body{margin:0;background:#F5F7FB}
 <sc-if value="{{ isAnalytics }}">
 <section class="cv-stack ca">
 <div class="cv-row">
-<div><h2>Analytics</h2><p>Based on paid sample records · {{ c.enrolled }} enrolled overall</p></div>
+<div><h2>Analytics</h2><p aria-live="polite">{{ report.coverage }} · {{ c.enrolled }} enrolled overall</p></div>
 <div class="ca-filters" role="group" aria-label="Analytics enrollment format">
 <sc-for list="{{ analyticsFilters }}" as="f"><button type="button" aria-pressed="{{ f.active }}" onClick="{{ f.pick }}">{{ f.label }}</button></sc-for>
 </div>
 </div>
-<div class="ca-compare">
-<sc-for list="{{ reports }}" as="report">
-<section class="cv-stack ca-group" data-format="{{ report.format }}">
-<header class="cv-row"><h2>{{ report.format }}</h2><small>{{ report.coverage }}</small></header>
-<sc-if value="{{ report.empty }}"><div class="cv-panel ca-empty">{{ report.message }}</div></sc-if>
+<sc-if value="{{ report.empty }}"><div class="cv-panel">No paid enrollments recorded for this selection.</div></sc-if>
 <sc-if value="{{ report.hasData }}">
-<div class="ca-stats">
+<div class="ca-grid">
+<section class="cv-panel">
+<div class="cv-row"><h3>Performance by format</h3>
+<div class="ca-legend"><sc-for list="{{ report.groups }}" as="g"><b class="ca-key" data-kind="{{ g.format }}">{{ g.format }} · {{ g.count }}</b></sc-for></div></div>
 <sc-for list="{{ report.metrics }}" as="m">
-<div class="cv-panel ca-stat"><span>{{ m.label }}</span><strong>{{ m.value }}</strong>
-<div class="ca-track"><div style="{{ m.bar }}"></div></div></div>
+<div class="ca-metric"><b>{{ m.label }}</b><div>
+<sc-for list="{{ m.points }}" as="point"><div class="ca-line" title="{{ point.detail }}">
+<div class="ca-track"><span data-kind="{{ point.format }}" style="{{ point.width }}"></span></div>
+<b aria-label="{{ point.detail }}">{{ point.value }}</b></div></sc-for>
+</div></div>
 </sc-for>
-</div>
-<div class="ca-charts">
-<section class="cv-panel"><h3>Pass rate</h3>
-<div class="ca-pass">
-<div class="ca-ring" style="{{ report.ring }}"><strong>{{ report.rate }}</strong></div>
-<div class="cv-stack"><b>{{ report.passed }} at or above 75%</b><span>{{ report.below }} below 75%</span><small>{{ report.unscored }} without a score</small></div>
-</div>
 </section>
-<section class="cv-panel"><h3>Assessment score distribution</h3>
+<section class="cv-panel">
+<h3>Score distribution</h3>
+<div class="ca-note">{{ report.summary }}</div>
 <sc-for list="{{ report.bands }}" as="band">
-<div class="ca-band"><span>{{ band.label }}</span><div class="ca-track"><div style="{{ band.bar }}"></div></div><b>{{ band.count }}</b></div>
+<button type="button" class="ca-band" aria-pressed="{{ band.active }}" onClick="{{ band.pick }}" title="{{ band.detail }}" aria-label="{{ band.detail }}">
+<span>{{ band.label }}</span><span class="ca-track"><sc-for list="{{ band.parts }}" as="part"><span data-kind="{{ part.format }}" style="{{ part.width }}"></span></sc-for></span><b>{{ band.count }}</b></button>
 </sc-for>
+<p>Select a score range to filter the learner list.</p>
 </section>
 </div>
 <section class="cv-panel">
-<div class="cv-row"><h3>Learner performance</h3><button type="button" onClick="{{ report.toggle }}" aria-pressed="{{ report.onlyBelow }}">{{ report.toggleLabel }}</button></div>
+<div class="cv-row"><h3>Learner performance · {{ report.rowCount }}</h3>
+<select aria-label="Filter learners by assessment score" value="{{ report.selection }}" onChange="{{ report.change }}">
+<sc-for list="{{ report.options }}" as="opt"><option value="{{ opt.id }}" selected="{{ opt.selected }}">{{ opt.label }}</option></sc-for>
+</select></div>
 <div style="overflow-x:auto">
-<table><thead><tr><th>Learner</th><th>Score</th><th>Progress</th><th>Attendance</th><th>Activity</th></tr></thead>
+<table><thead><tr><th>Learner</th><th>Format</th><th>Assessment score</th><th>Progress</th><th>Attendance</th><th>Last activity</th><th>Status</th></tr></thead>
 <tbody><sc-for list="{{ report.rows }}" as="r">
-<tr><th scope="row">{{ r.name }}</th><td><b style="{{ r.color }}">{{ r.score }}</b></td><td>{{ r.progress }}</td><td>{{ r.attendance }}</td><td>{{ r.activity }}</td></tr>
+<tr><th scope="row">{{ r.name }}</th><td><span class="ca-key" data-kind="{{ r.format }}">{{ r.format }}</span></td><td><b>{{ r.score }}</b></td><td>{{ r.progress }}</td><td>{{ r.attendance }}</td><td>{{ r.activity }}</td><td><span class="ca-status" data-state="{{ r.status }}">{{ r.status }}</span></td></tr>
 </sc-for></tbody></table>
 </div>
-<sc-if value="{{ report.noRows }}"><p>No recorded scores below 75%.</p></sc-if>
+<sc-if value="{{ report.noRows }}"><p>No learners match this score filter. <button type="button" onClick="{{ report.reset }}">Show all scores</button></p></sc-if>
 </section>
 </sc-if>
-</section>
-</sc-for>
-</div>
 </section>
 </sc-if>
 </div>
@@ -300,43 +303,65 @@ super(props);
 let c = 3, saved = false;
 try { const sp = new URLSearchParams(location.search); if (sp.get('c')) c = Number(sp.get('c')) || 0; saved = sp.get('saved') === '1'; } catch (e) {}
 const DEF = { 0: [['Ana', 'Santos', 'ana.santos@bituinreview.ph'], ['Mark', 'Reyes', 'mark.reyes@bituinreview.ph']], 2: [['Paolo', 'Cruz', 'paolo.cruz@bituinreview.ph']] };
-this.state = { c, saved, tab: 'curr', studentFormat: 'All', analyticsFormat: 'All', onlyBelow: {}, studentQuery: '', open: { '0-0': true }, inst: (DEF[c] || []).map(([fn, ln, em]) => ({ fn, ln, em })), assignOpen: false, formOpen: false, fn: '', ln: '', em: '', toast: '' };
+this.state = { c, saved, tab: 'curr', studentFormat: 'All', analyticsFormat: 'All', scoreFilter: 'all', studentQuery: '', open: { '0-0': true }, inst: (DEF[c] || []).map(([fn, ln, em]) => ({ fn, ln, em })), assignOpen: false, formOpen: false, fn: '', ln: '', em: '', toast: '' };
 }
-analytics(students, format) {
-  const onlyBelow = !!this.state.onlyBelow[format];
-  const records = students.filter(s => s.status === 'Paid' && s.format === format);
+analytics(students, formats) {
+  const records = students.filter(s => s.status === 'Paid' && formats.includes(s.format));
   const valid = n => Number.isFinite(n) && n >= 0 && n <= 100;
   const percent = n => valid(n) ? Math.round(n) + '%' : '—';
-  const values = key => records.map(s => s[key]).filter(valid);
-  const scores = values('assessmentScore');
-  const passed = scores.filter(n => n >= 75).length;
-  const rate = scores.length ? passed * 100 / scores.length : null;
-  const bar = (n, color) => 'width:' + (n || 0) + '%;background:' + color;
-  const rows = records.filter(s => !onlyBelow || (valid(s.assessmentScore) && s.assessmentScore < 75))
-    .sort((a,b) => (valid(a.assessmentScore) ? a.assessmentScore : 101) - (valid(b.assessmentScore) ? b.assessmentScore : 101))
+  const scored = s => valid(s.assessmentScore);
+  const below = s => scored(s) && s.assessmentScore < 75;
+  const groups = formats.map(format => {
+    const members = records.filter(s => s.format === format);
+    return { format, members, count:members.length };
+  });
+  const metrics = [
+    ['Average score','assessmentScore'], ['Pass rate','assessmentScore'],
+    ['Avg. progress','progress'], ['Avg. attendance','attendancePercent']
+  ].map(([label,key], index) => ({
+    label, points:groups.map(({ format, members }) => {
+      const data = members.map(s => s[key]).filter(valid);
+      const sum = index === 1 ? data.filter(n => n >= 75).length * 100 : data.reduce((a,b) => a+b,0);
+      const avg = data.length ? sum / data.length : null;
+      const value = percent(avg);
+      return { format, value, width:'width:' + (avg || 0) + '%', detail:format + ' · ' + label + ' · ' + value + ' (' + data.length + ' recorded)' };
+    })
+  }));
+  const selection = this.state.scoreFilter;
+  const pick = scoreFilter => this.setState({ scoreFilter });
+  const total = records.filter(scored).length;
+  const missing = records.length - total;
+  const bands = [[90,101,'90–100%'],[75,90,'75–89%'],[60,75,'60–74%'],[0,60,'Below 60%']].map(([min,max,label]) => {
+    const id = 'band' + min;
+    const match = s => scored(s) && s.assessmentScore >= min && s.assessmentScore < max;
+    const parts = groups.map(({ format, members }) => {
+      const count = members.filter(match).length;
+      return { format, count, width:'width:' + (100 * count / (total || 1)) + '%' };
+    });
+    return { id, label, match, parts, count:records.filter(match).length,
+      detail:label + ' · ' + parts.map(p => p.format + ' ' + p.count).join(' · '),
+      active:String(selection === id), pick:() => pick(selection === id ? 'all' : id) };
+  });
+  const options = [
+    {id:'all',label:'All scores',match:() => true},
+    {id:'below',label:'Below 75%',match:below},
+    {id:'pass',label:'Passing (75%+)',match:s => scored(s) && !below(s)},
+    ...bands, {id:'missing',label:'No score',match:s => !scored(s)}
+  ];
+  const rows = records.filter(options.find(o => o.id === selection).match)
+    .sort((a,b) => (scored(a) ? a.assessmentScore : 101) - (scored(b) ? b.assessmentScore : 101))
     .map(s => ({
-      name:s.name, activity:s.activity || '—', score:percent(s.assessmentScore),
-      color: !valid(s.assessmentScore) ? '' : s.assessmentScore < 75 ? 'color:#a34208' : 'color:#087262',
+      name:s.name, format:s.format, activity:s.activity || '—', score:percent(s.assessmentScore),
+      status:!scored(s) ? 'No score' : below(s) ? 'Below target' : 'Passing',
       progress:percent(s.progress), attendance:percent(s.attendancePercent)
     }));
   return {
-    format, coverage: records.length + (records.length === 1 ? ' paid learner' : ' paid learners'),
-    empty: !records.length, hasData: !!records.length,
-    message: 'No paid ' + format.toLowerCase() + ' records yet.',
-    metrics: [['assessmentScore','Average assessment score','#3b3fd8'],['progress','Average program progress','#7860c8'],['attendancePercent','Average attendance','#0b8976']].map(([key,label,color]) => {
-      const data = values(key);
-      const avg = data.length ? data.reduce((a,b) => a+b, 0) / data.length : null;
-      return { label, value:percent(avg), bar:bar(avg,color) };
-    }),
-    passed, below:scores.length-passed, unscored:records.length-scores.length, rate:percent(rate),
-    ring:rate === null ? '' : 'background:conic-gradient(#0b8976 ' + rate + '%,#ffdfc5 0)',
-    bands: [[90,101,'90–100%'],[75,90,'75–89%'],[60,75,'60–74%'],[0,60,'Below 60%']].map(([min,max,label]) => {
-      const count = scores.filter(n => n >= min && n < max).length;
-      return { label, count, bar:bar(count * 100 / (scores.length || 1), min >= 75 ? '#0b8976' : '#ec914c') };
-    }),
-    rows, noRows:!rows.length, onlyBelow:String(onlyBelow),
-    toggleLabel: onlyBelow ? 'Show all learners' : 'Show scores below 75%',
-    toggle:() => this.setState({ onlyBelow:{ ...this.state.onlyBelow, [format]:!onlyBelow } })
+    empty:!records.length, hasData:!!records.length, groups, metrics, bands,
+    coverage:records.length + (records.length === 1 ? ' paid sample record' : ' paid sample records'),
+    summary:(total ? records.filter(below).length + ' of ' + total + ' scored below the 75% pass mark.' : 'No scores recorded yet.') + (missing && total ? ' Unscored learners · ' + missing : ''),
+    rows, rowCount:rows.length, noRows:!rows.length, selection,
+    options:options.map(({id,label}) => ({ id, label, selected:id === selection })),
+    change:event => pick(event.target.value), reset:() => pick('all')
   };
 }
 renderVals() {
@@ -443,7 +468,8 @@ isAsmt: st.tab === 'asmt', isAnalytics: st.tab === 'analytics',
 reqCount: reqs.length, builtCount: built,
 reqs: reqs.slice().sort((a, b) => a.ok - b.ok).map(r => ({ ...r, status: r.ok ? 'Built' : 'Missing', cta: r.ok ? 'Edit' : 'Build',
 chip: 'font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; ' + (r.ok ? 'background: #DDF5EF; color: #0F6B5A;' : 'background: #FFEDDF; color: #B4480C;') })),
-reports: st.tab === 'analytics' ? reportFormats.map(format => this.analytics(programStudents, format)) : []
+compactBanner: String(st.tab === 'analytics'),
+report: st.tab === 'analytics' ? this.analytics(programStudents, reportFormats) : null
 };
 }
 }
