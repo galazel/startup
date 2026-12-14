@@ -35,6 +35,10 @@
 .mock-create-content legend,.mock-create-label{font-size:14px;font-weight:700}
 .mock-create-content legend{padding:0;margin-bottom:8px}
 .mock-create-label{display:grid;gap:6px;min-width:0}
+.mock-create-upload{position:relative;display:flex;align-items:center;gap:14px;min-height:88px;padding:18px;border:2px dashed #B9BEF5;border-radius:18px;background:#ECEDFF;color:#10162F;cursor:pointer;box-sizing:border-box}
+.mock-create-upload:hover,.mock-create-upload:focus-within{border-color:#6467E6;outline:2px solid #6467E6;outline-offset:2px}
+.mock-create-upload input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.mock-create-upload-icon{display:flex;flex:none;align-items:center;justify-content:center;width:48px;height:48px;border-radius:14px;background:#FFF;color:#3B3FD8;font-size:24px}
 .mock-create-field{box-sizing:border-box;min-width:0;max-width:100%;padding:10px 12px;border:1px solid #C4CAD9;border-radius:12px;background:#FFF;color:#10162F;font:inherit}
 .mock-create-content input:is([type=checkbox],[type=radio]){width:18px;height:18px;flex:none;margin:0;accent-color:#3B3FD8}
 .mock-create-row,.mock-create-options label{display:flex;gap:8px;align-items:center}
@@ -99,8 +103,8 @@
 <sc-if value="{{ fromFiles }}" hint-placeholder-val="{{ false }}">
 <div class="mock-create-panel">
 <sc-if value="{{ hasReviewers }}"><button type="button" class="mock-create-secondary" onClick="{{ useReviewers }}" disabled="{{ busy }}" style="justify-self:start;padding:8px 12px">Use workspace reviewers</button></sc-if>
-<label class="mock-create-label">Upload reviewer files<input type="file" class="mock-create-field" multiple accept=".txt,.md,.csv,.json" disabled="{{ busy }}" onChange="{{ upload }}"></label>
-<p class="mock-create-note">Use one “Term: definition” per line in TXT, Markdown or CSV, or upload a prepared JSON question bank. Up to 2 MB per file.</p>
+<label class="mock-create-upload"><input type="file" multiple accept=".txt,.md,.markdown,.csv,.json" disabled="{{ busy }}" onChange="{{ upload }}" aria-label="Choose reviewer or question bank files"><span class="mock-create-upload-icon" aria-hidden="true">⇧</span><span><strong style="display:block;font-size:15px">Choose files to upload</strong><span class="mock-create-note">TXT, Markdown, CSV, or JSON · up to 2 MB per file</span></span></label>
+<p class="mock-create-note">Use one “Term: definition” per line, or upload a prepared JSON question bank.</p>
 <sc-if value="{{ filesLabel }}"><p class="mock-create-note" role="status">{{ filesLabel }}</p></sc-if>
 </div>
 </sc-if>
