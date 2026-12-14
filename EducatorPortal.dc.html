@@ -40,6 +40,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
 <div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; color: #4A5270; font-weight: 600">Active courses</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; font-weight: 800">6</span><span style="font-size: 13px; color: #4A5270">2 drafts</span></div>
+<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; color: #4A5270; font-weight: 600">Paid by enrollment format</span><div style="display:flex;justify-content:space-between;gap:12px"><span style="font-size:13px;color:#4A5270">Online</span><b>{{ onlinePaidTotal }}</b></div><div style="display:flex;justify-content:space-between;gap:12px"><span style="font-size:13px;color:#4A5270">Hybrid</span><b>{{ hybridPaidTotal }}</b></div><span style="font-size:12px;color:#7A8299">Based on recorded paid enrollments</span></div>
 <div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 14px; color: #4A5270; font-weight: 600">Available balance</span><span style="font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 999px; background: #FFF4D1; color: #6B4A00">Planned</span></div><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; font-weight: 800">₱48,250</span><span style="font-size: 13px; color: #4A5270">₱12,900 pending</span><a href="Wallet.dc.html#creator-earnings" style="font-size:13px;font-weight:700">Creator earnings · {{ creatorAvailable }} available →</a><a href="Wallet.dc.html#center-bill" style="font-size:13px;font-weight:700">Monthly center bill · {{ centerDue }} due →</a></div>
 <div style="background: #3B3FD8; color: #FFFFFF; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; color: #E4E5FF; font-weight: 600">AI credits</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; font-weight: 800">{{ creditBalance }}</span></div>
 </div>
@@ -85,6 +86,14 @@ const courses = [
 { name: 'Psychometrician Board Review', batch: '10 weeks', price: '₱7,500', enrolled: 0, status: 'Draft' }
 ].map((c, index) => { const prices = programCatalog.portalPrices(index); const details = programCatalog.portalCourseDetails(index, 'bituin', {}); const money = value => '₱' + Number(value).toLocaleString('en-PH'); return { ...c, name: details.programTitle || c.name, ...programCatalog.portalDelivery(index), onlinePrice: money(prices.online), hybridPrice: money(prices.hybrid), href: 'CourseView.dc.html?c=' + index,
   statusStyle: pill + (c.status === 'Published' ? 'background: #ECEDFF; color: #3B3FD8;' : 'background: #F0F2F7; color: #4A5270;') }; });
+const paymentRecords = [
+  { course: 0, format: 'online', payment: 'Paid' }, { course: 0, format: 'hybrid', payment: 'Paid' }, { course: 0, format: 'hybrid', payment: 'Refunded' }, { course: 0, format: 'online', payment: 'Paid' },
+  { course: 1, format: 'online', payment: 'Paid' }, { course: 1, format: 'hybrid', payment: 'Paid' },
+  { course: 2, format: 'online', payment: 'Paid' }, { course: 2, format: 'hybrid', payment: 'Paid' }
+];
+const onlinePaidTotal = paymentRecords.filter(record => record.format === 'online' && record.payment === 'Paid').reduce((total, record) => total + Number(programCatalog.portalPrices(record.course).online), 0);
+const hybridPaidTotal = paymentRecords.filter(record => record.format === 'hybrid' && record.payment === 'Paid').reduce((total, record) => total + Number(programCatalog.portalPrices(record.course).hybrid), 0);
+const money = value => '₱' + Number(value).toLocaleString('en-PH');
 const activity = [
 { text: '14 new enrollments in LET Full Review 2027', when: '12 min ago', tint: '#ECEDFF', d: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c1-4 4-6 7-6s6 2 7 6' },
 { text: 'Instructor Ana generated a 50-item LET Professional Education mock exam · 60 credits', when: '1 hr ago', tint: '#FFF4D1', d: 'M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.5-.8z' },
@@ -94,7 +103,7 @@ const activity = [
 return {
   creditBalance: rebyuCart.staffBalance('educator').toLocaleString('en-PH'),
   creatorAvailable: giftLedger.format(giftLedger.summary('creator:Bituin Review Hub').available),
-  centerDue: educatorBilling.peso(educatorBilling.paid() ? 0 : educatorBilling.amount()), courses, activity, showAlert: this.state.alert, dismiss: () => this.setState({ alert: false }) };
+  centerDue: educatorBilling.peso(educatorBilling.paid() ? 0 : educatorBilling.amount()), onlinePaidTotal: money(onlinePaidTotal), hybridPaidTotal: money(hybridPaidTotal), courses, activity, showAlert: this.state.alert, dismiss: () => this.setState({ alert: false }) };
 }
 }
 </script>
