@@ -1,0 +1,37 @@
+<!doctype html><html><body><x-dc>
+<helmet><style>
+.instructor-main{width:100%;max-width:1680px;margin-inline:auto;--teal:#0f6b5a}
+.instructor-main :is(a,button,input,select,textarea):focus-visible{outline:3px solid #da950c;outline-offset:3px}
+.instructor-main :is(button,a):hover{filter:brightness(.95)}
+.instructor-main h1{letter-spacing:-.025em}
+.instructor-main .teach-nav{display:flex;flex-wrap:wrap;gap:6px;background:white;border:1px solid #dfe5ef;padding:5px;border-radius:16px}
+.instructor-main .teach-nav button{min-width:130px}
+.instructor-main .teach-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#fff;color:#0f6b5a;font-size:14px;font-weight:700;padding:11px 15px;border:1px solid #cedbd9;text-decoration:none;border-radius:12px}
+.instructor-main .teach-note{color:#53617c;line-height:1.5;margin:6px 0 0;font-size:14px}
+.instructor-main .teach-photo{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center 38%}
+.instructor-main .teach-card{transition:box-shadow .15s ease}
+.instructor-main .teach-card:hover{box-shadow:0 6px 20px #16284f14!important}
+@media(max-width:720px){main.instructor-main{padding:16px!important}.instructor-main h1{font-size:28px!important}.instructor-main .teach-nav button{flex:1}.instructor-main .teach-preview{position:static!important}}
+
+.instructor-main{max-width:1520px}
+.inst-head{display:flex;align-items:center;gap:20px;padding-bottom:18px;border-bottom:1px solid #dce2ec}
+.inst-brand{display:flex;gap:10px;align-items:center;color:#10162f!important;text-decoration:none;font:800 23px 'Bricolage Grotesque',sans-serif}
+.inst-brand span,.inst-account summary b{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:#0f6b5a;color:white;font-size:21px}
+.inst-brand small{display:block;font:600 12px Inter,sans-serif;color:#526079;white-space:nowrap}
+.inst-head .app-tools{flex:1;min-width:0;margin-left:14px}
+.inst-account{position:relative}
+.inst-account summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.inst-account summary::-webkit-details-marker{display:none}
+.inst-account summary b{background:#d3f1ea;color:#085e50;border-radius:50%;font-size:14px}
+.inst-account nav{position:absolute;z-index:10;right:0;top:calc(100% + 10px);width:190px;background:white;box-shadow:0 12px 32px #10162f18;border:1px solid #dfe5ef;padding:6px;display:grid;border-radius:14px}
+.inst-account a{padding:12px;border-radius:9px;font-size:14px;font-weight:600;text-decoration:none;color:#10162f}
+.inst-account a:hover{background:#eef7f5}
+@media(max-width:720px){.inst-head{gap:12px;flex-wrap:wrap;justify-content:space-between}.inst-head .app-tools{order:3;flex-basis:100%;margin:0}.inst-account summary span{display:none}}
+</style></helmet>
+<header class="inst-head">
+<a class="inst-brand" href="InstCourses.dc.html" aria-label="Instructor home"><span>R</span><div>Rebyu<small>Instructor workspace</small></div></a>
+<dc-import name="AppToolbar" role="instructor"></dc-import>
+<details class="inst-account"><summary aria-label="Instructor account"><b>AS</b><span>Ana Santos</span>⌄</summary>
+<nav aria-label="Account"><a href="InstProfile.dc.html">My profile</a><a href="Contact.dc.html">Help &amp; support</a><a href="SignIn.dc.html" style="color:#ad3421">Log out</a></nav></details>
+</header>
+</x-dc></body></html>
