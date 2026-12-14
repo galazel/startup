@@ -31,10 +31,50 @@
       ['Forensic science', 95, 70]
     ]]
   ];
+  // Each sample item has one graded response per enrollment, in the order above.
+  // A missing response is excluded from the item's denominator.
+  const sampleItems = {
+    'Test construction and item analysis': [
+      ['Which index measures how well an item separates high and low scorers?', 'Discrimination index', false,false,false],
+      ['What does a difficulty index of 0.80 mean?', '80% answered correctly.', false,true,false]],
+    'Circles: arcs and inscribed angles': [
+      ['An inscribed angle intercepts a 130° arc. What is its measure?', '65°', false,true,false],
+      ['What angle does a diameter subtend at the circumference?', '90°', true,false,true]],
+    'Literature: Philippine and world': [
+      ['Who wrote Florante at Laura?', 'Francisco Balagtas', true,false,false],
+      ['What literary device gives human traits to objects?', 'Personification', false,true,true]],
+    'Quadratic functions': [
+      ['Where is the vertex of y = (x − 2)² + 3?', '(2, 3)', false,true,false],
+      ['What are the roots of x² − 9 = 0?', '−3 and 3', true,true,false]],
+    'Reading comprehension strategies': [
+      ['Which strategy locates a specific date in a text?', 'Scanning', true,true,false],
+      ['What is the main purpose of skimming?', 'To identify the main idea quickly.', true,false,true]],
+    'Medication calculations': [
+      ['How many micrograms are in 0.5 mg?', '500 micrograms', false,false],
+      ['How many milliliters are in 0.25 L?', '250 mL', false,true]],
+    'Patient prioritization': [
+      ['What does the A in ABC stand for?', 'Airway', false,true],
+      ['What term describes sorting patients by urgency?', 'Triage', true,false]],
+    'Vital signs interpretation': [
+      ['What does SpO₂ estimate?', 'Peripheral oxygen saturation', true,false],
+      ['Which vital sign is measured in breaths per minute?', 'Respiratory rate', false,true]],
+    'Evidence classification': [
+      ['Which category includes a written contract offered for its contents?', 'Documentary evidence', false,false],
+      ['Which type of evidence requires an inference to establish a fact?', 'Circumstantial evidence', true,false]],
+    'Criminal procedure': [
+      ['At what stage does an accused enter a plea?', 'Arraignment', true,false],
+      ['Which party bears the burden of proving guilt?', 'The prosecution', false,true]],
+    'Forensic science': [
+      ['What records the transfer and handling of an exhibit?', 'Chain of custody', true,false],
+      ['What is the scientific study of fingerprints called?', 'Dactyloscopy', true,true]]
+  };
   for (const [ids, topics] of sampleTopics) {
     ids.forEach((id, index) => {
       const row = seed.find(s => s.id === id);
       row.topicScores = Object.fromEntries(topics.map(([topic, ...scores]) => [topic, scores[index]]));
+      row.questionResponses = topics.flatMap(([topic]) => sampleItems[topic].map(([prompt, answer, ...graded], i) => ({
+        topic, id: topic + '-' + i, prompt, answer, correct: graded[index]
+      })));
     });
   }
   function all() {

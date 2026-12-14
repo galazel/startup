@@ -41,7 +41,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 
 <section style="background: #FFFFFF; border-top: 1px solid #E3E7F0; border-bottom: 1px solid #E3E7F0">
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 28px">
-<div style="max-width: 760px; display: flex; flex-direction: column; gap: 12px"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(30px, 4.7vw, 44px)">Your teaching workspace</h2><p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A5270">Open your assigned courses, find upcoming sessions, and see which learners need follow-up.</p></div>
+<div style="max-width: 760px; display: flex; flex-direction: column; gap: 12px"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(30px, 4.7vw, 44px)">Your teaching workspace</h2><p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A5270">Open your assigned programs, find upcoming sessions, and see which learners need follow-up.</p></div>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 14px">
 <sc-for list="{{ features }}" as="f" hint-placeholder-count="6"><a href="{{ f.href }}" style="border: 1px solid #E3E7F0; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #10162F"><span style="font-weight: 700">{{ f.t }}</span><span style="font-size: 14px; color: #4A5270; line-height: 1.5">{{ f.d }}</span></a></sc-for>
 </div>
@@ -60,7 +60,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <section style="max-width: 1240px; margin: 0 auto; padding: 0 24px 72px" aria-labelledby="role-guidance-title">
 <div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: clamp(18px, 3vw, 32px)">
 <h2 id="role-guidance-title" style="margin: 0 0 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px">How you work with a review center</h2>
-<p style="margin: 0; color: #4A5270; line-height: 1.6">Your center manages the curriculum, program pricing, and enrollments. As an instructor, you teach the sections assigned to you and manage their assessments and feedback.</p>
+<p style="margin: 0; color: #4A5270; line-height: 1.6">Your center manages the curriculum, program pricing, and enrollments. As an instructor, you teach the batches assigned to you and manage their assessments and feedback.</p>
 </div>
 </section>
 
@@ -95,25 +95,25 @@ renderVals() {
 const features = [
   ['Instructor dashboard', 'See your upcoming sessions, grading queue, and learners who need support.', 'InstDashboard.dc.html'],
   ['Assigned curriculum', 'Preview lessons as learners see them and use them to plan your next class.', 'InstCourses.dc.html'],
-  ['Assessment builder', 'Create practice and scored assessments for your assigned sections.', 'InstCourses.dc.html'],
+  ['Assessment builder', 'Create practice and scored assessments for your assigned batches.', 'InstCourses.dc.html'],
   ['Grading & feedback', 'Review written answers with rubrics and give students specific feedback.', 'InstStudents.dc.html?tab=grade'],
-  ['Section announcements', 'Share reminders and answer questions from your assigned learners.', 'InstStudents.dc.html'],
+  ['Batch announcements', 'Share reminders and answer questions from your assigned learners.', 'InstStudents.dc.html?tab=ann'],
   ['Class schedule', 'Plan live sessions and keep meeting links, attendance, and replays together.', 'InstSchedule.dc.html']
 ];
 return {
 features: features.map(([t, d, href]) => ({ t, d, href })),
 tools: [
   { title: 'Check understanding in class', description: 'Run a Live Race or Quiz Show during review, or share a Question of the Day between sessions.', href: 'InstCourses.dc.html', label: 'Preview class games', background: '#E0F3EB' },
-  { title: 'Reteach a weak topic', description: 'Use learner results to find a topic your section missed, then prepare a short follow-up assessment.', href: 'InstStudents.dc.html?tab=grade', label: 'Preview learner progress', background: '#EEF0FC' },
+  { title: 'Reteach a weak topic', description: 'Use learner results to find a topic your batch missed, then prepare a short follow-up assessment.', href: 'InstCourses.dc.html?course=0&tab=results', label: 'Preview Hybrid analytics', background: '#EEF0FC' },
   { title: 'Schedule a live review', description: 'Add a meeting link and plan a session around the questions learners have raised.', href: 'InstSchedule.dc.html', label: 'Preview live scheduling', background: '#FFF2D5' }
 ],
-steps: ['Accept the invitation from your review center.', 'Open an assigned course and review its curriculum.', 'Prepare an assessment or live review session.', 'Teach your section and review learner results.', 'Use feedback to plan the next session.'].map((t, i) => ({ t, n: i + 1 })),
+steps: ['Accept the invitation from your review center.', 'Open an assigned program and review its curriculum.', 'Prepare an assessment or live review session.', 'Teach your batch and review learner results.', 'Use feedback to plan the next session.'].map((t, i) => ({ t, n: i + 1 })),
 faq: [
-{ q: 'How do I get instructor access?', a: 'A review center invites you to teach a course. Your dashboard shows the courses and sections assigned to you.' },
-{ q: 'Who manages the curriculum?', a: 'The review center manages lessons. Instructors can preview those lessons and create assessments for their assigned sections.' },
-{ q: 'Which learners can I see?', a: 'You can see learners in the courses and sections your center assigns to you.' },
+{ q: 'How do I get instructor access?', a: 'A review center invites you to teach a program. Your dashboard shows the programs and batches assigned to you.' },
+{ q: 'Who manages the curriculum?', a: 'The review center manages lessons. Instructors can preview those lessons and create assessments for their assigned batches.' },
+{ q: 'Which learners can I see?', a: 'You can see learners in the programs and batches your center assigns to you.' },
 { q: 'Can I use AI to draft questions?', a: 'If your center enables AI, you can draft questions using the center’s credit balance and review them before sharing.' },
-{ q: 'How do I run a live session?', a: 'When live classes are enabled for your course, add a meeting link and session time to your class schedule.' }
+{ q: 'How do I run a live session?', a: 'When live classes are enabled for your program, add a meeting link and session time to your class schedule.' }
 ]
 };
 }

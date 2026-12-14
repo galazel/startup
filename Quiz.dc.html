@@ -74,7 +74,7 @@ return {
 isContentPreview: true, noContent: cards.length === 0,
 previewTitle: assessment?.title || 'Question preview',
 previewBack: bankId ? 'QuestionBank.dc.html' : 'InstCourses.dc.html?course=' + encodeURIComponent(assessment?.course ?? course),
-previewBackLabel: bankId ? 'Back to question bank' : 'Back to assigned course',
+previewBackLabel: bankId ? 'Back to question bank' : 'Back to assigned program',
 previewItems: cards.map((card, i) => ({ label: (i + 1) + '. ' + content.questions[card.k].name, type: card.k, payload: JSON.stringify(card.data) }))
 };
 }

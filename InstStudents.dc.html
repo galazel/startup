@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rebyu — Students and Q&amp;A</title>
+<title>Rebyu — Learner workspace</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -15,19 +15,19 @@ body{margin:0;background:#F5F7FB}
 </style>
 </helmet>
 <div style="position: relative; display: flex; flex-wrap: wrap; width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F">
-<div class="app-sidebar-column" style="flex: 1 1 248px; max-width: 280px; min-width: 220px"><dc-import name="PortalNav" role="instructor" active="students" hint-size="100%,1000px"></dc-import></div>
-<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<div class="app-sidebar-column" style="flex: 1 1 248px; max-width: 280px; min-width: 220px"><dc-import name="PortalNav" role="instructor" active="{{ navKey }}" hint-size="100%,1000px"></dc-import></div>
+<main class="instructor-main" style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
 <dc-import name="AppToolbar" role="instructor" hint-size="100%,46px"></dc-import>
 
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap">
-<div><h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px">Students &amp; Q&amp;A</h1><p style="margin: 6px 0 0; color: #4A5270">Only learners in your sections. Progress, grading, questions and announcements in one place.</p></div>
-<nav style="display: flex; gap: 4px; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 14px; padding: 4px"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2"><button type="button" onClick="{{ t.go }}" aria-current="{{ t.cur }}" style="{{ t.style }}">{{ t.label }}<sc-if value="{{ t.badge }}" hint-placeholder-val="{{ false }}"> <span style="padding: 1px 7px; border-radius: 999px; background: #ECEDFF; color: #3B3FD8; font-size: 11px">{{ t.badge }}</span></sc-if></button></sc-for></nav>
+<div><h1 style="margin:0;font:800 34px 'Bricolage Grotesque',sans-serif">{{ pageTitle }}</h1><p class="teach-note">{{ pageHint }}</p></div>
+<sc-if value="{{ inbox }}"><nav class="teach-nav" aria-label="Class inbox"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2"><button type="button" onClick="{{ t.go }}" aria-current="{{ t.cur }}" style="{{ t.style }}">{{ t.label }}<sc-if value="{{ t.badge }}" hint-placeholder-val="{{ false }}"> <span style="padding: 1px 7px; border-radius: 999px; background: #ECEDFF; color: #3B3FD8; font-size: 11px">{{ t.badge }}</span></sc-if></button></sc-for></nav></sc-if>
 </div>
 
 <!-- ===== ROSTER ===== -->
 <sc-if value="{{ isRoster }}" hint-placeholder-val="{{ true }}">
 <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px"><sc-for list="{{ stats }}" as="s" hint-placeholder-count="4"><button type="button" onClick="{{ s.pick }}" style="{{ s.style }}"><span style="font-size: 12px; color: #4A5270; font-weight: 600">{{ s.l }}</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800; color: {{ s.ink }}">{{ s.n }}</span></button></sc-for></div>
-<div style="display: flex; gap: 8px; flex-wrap: wrap"><input type="search" value="{{ q }}" onChange="{{ onQ }}" placeholder="Search a learner" style="{{ field }} flex: 1; min-width: 220px"><select value="{{ course }}" onChange="{{ onCourse }}" style="{{ field }} width: auto"><option value="all">Both sections</option><option value="LET">LET Full Review · Section A</option><option value="MATH">LET Math Major · Section A</option></select></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><input type="search" value="{{ q }}" onChange="{{ onQ }}" placeholder="Search a learner" style="{{ field }} flex: 1; min-width: 220px"><select value="{{ course }}" onChange="{{ onCourse }}" style="{{ field }} width: auto"><option value="all">Both batches</option><option value="LET">LET Full Review · Batch A</option><option value="MATH">LET Math Major · Batch A</option></select></div>
 
 <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
 <div style="flex: 3 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; overflow: hidden">
@@ -118,9 +118,9 @@ body{margin:0;background:#F5F7FB}
 <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">New announcement</h2>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Send to<select onChange="{{ onAnnTo }}" style="{{ field }}"><sc-for list="{{ annTargets }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for></select></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Title<input type="text" value="{{ annTitle }}" onChange="{{ onAnnTitle }}" placeholder="e.g. Mock exam moved to Saturday" style="{{ field }}"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Message<textarea rows="5" value="{{ annBody }}" onChange="{{ onAnnBody }}" placeholder="Keep it short. Learners see this on their course page." style="border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 10px; font: inherit; font-weight: 500; resize: vertical"></textarea></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Message<textarea rows="5" value="{{ annBody }}" onChange="{{ onAnnBody }}" placeholder="Keep it short. Learners see this on their program page." style="border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 10px; font: inherit; font-weight: 500; resize: vertical"></textarea></label>
 <label style="display: flex; gap: 8px; align-items: center; font-size: 14px; cursor: pointer"><input type="checkbox" checked="{{ annEmail }}" onChange="{{ toggleAnnEmail }}" style="width: 18px; height: 18px; accent-color: #0F6B5A">Also send by email</label>
-<label style="display: flex; gap: 8px; align-items: center; font-size: 14px; cursor: pointer"><input type="checkbox" checked="{{ annPin }}" onChange="{{ toggleAnnPin }}" style="width: 18px; height: 18px; accent-color: #0F6B5A">Pin to the top of the course page</label>
+<label style="display: flex; gap: 8px; align-items: center; font-size: 14px; cursor: pointer"><input type="checkbox" checked="{{ annPin }}" onChange="{{ toggleAnnPin }}" style="width: 18px; height: 18px; accent-color: #0F6B5A">Pin to the top of the program page</label>
 <button type="button" onClick="{{ postAnn }}" disabled="{{ cantAnn }}" style="{{ annBtn }}">Post announcement</button>
 </section>
 <section style="flex: 3 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
@@ -141,8 +141,8 @@ body{margin:0;background:#F5F7FB}
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-let tab = props.tab || 'roster'; try { const t = new URLSearchParams(location.search).get('tab'); if (t) tab = t; } catch (e) {}
-this.state = { tab, sel: 2, q: '', course: 'all', status: 'all', thread: 0, qaFilter: 'open', draft: '', replies: {}, resolved: {}, g: 0, gFilter: 'wait', graded: {}, rub: {}, fbs: {}, annTo: 'LET Full Review 2027 · Section A', annTitle: '', annBody: '', annEmail: true, annPin: false, posted: [] };
+let tab = props.tab || 'roster'; try { const t = new URLSearchParams(location.search).get('tab'); if (['grade','roster','qa','ann'].includes(t)) tab = t; } catch (e) {}
+this.state = { tab, sel: 2, q: '', course: 'all', status: 'all', thread: 0, qaFilter: 'open', draft: '', replies: {}, resolved: {}, g: 0, gFilter: 'wait', graded: {}, rub: {}, fbs: {}, annTo: 'LET Full Review 2027 · Batch A', annTitle: '', annBody: '', annEmail: true, annPin: false, posted: [] };
 }
 renderVals() {
 const st = this.state;
@@ -159,7 +159,7 @@ const q = st.q.trim().toLowerCase();
 const rowsAll = S.map((r, i) => ({ r, i }));
 const rows = rowsAll.filter(({ r }) => (!q || r[0].toLowerCase().includes(q)) && (st.course === 'all' || r[3] === st.course) && (st.status === 'all' || r[8] === st.status)).map(({ r, i }) => {
 const [name, ini, bg, c, prog, mock, active, weak, status] = r; const on = st.sel === i;
-return { name, ini, bg, sec: c === 'LET' ? 'LET Full Review · Section A' : 'LET Math Major · Section A', prog, mock, active, weak, status, chip: chip(status),
+return { name, ini, bg, sec: c === 'LET' ? 'LET Full Review · Batch A' : 'LET Math Major · Batch A', prog, mock, active, weak, status, chip: chip(status),
 mockInk: mock.startsWith('0') ? '#B4480C' : parseInt(mock) < 60 ? '#B4480C' : '#0F6B5A', pick: () => this.setState({ sel: i }),
 style: 'width: 100%; display: grid; grid-template-columns: 2fr 1.2fr 1fr 1fr 1.4fr 1fr; gap: 8px; align-items: center; padding: 12px 16px; border: 0; border-top: 1px solid #EEF0F5; font: inherit; color: #10162F; cursor: pointer; text-align: left; ' + (on ? 'background: #F2FBF8;' : 'background: #FFFFFF;') };
 });
@@ -168,16 +168,16 @@ const stats = [['all', 'All learners', '276', '#10162F'], ['On track', 'On track
 style: 'text-align: left; display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 16px; font: inherit; cursor: pointer; background: #FFFFFF; ' + (st.status === id ? 'border: 2px solid #0F6B5A;' : 'border: 2px solid #E3E7F0;') }));
 const r = S[st.sel];
 const mk = (t, p) => ({ t, p, ink: p < 50 ? '#B4480C' : p < 70 ? '#3B3FD8' : '#0F6B5A' });
-const sel = { name: r[0], ini: r[1], bg: r[2], sec: r[3] === 'LET' ? 'LET Full Review · Section A' : 'LET Math Major · Section A', since: r[10], prog: r[4], mock: r[5], att: r[9], status: r[8], chip: chip(r[8]),
+const sel = { name: r[0], ini: r[1], bg: r[2], sec: r[3] === 'LET' ? 'LET Full Review · Batch A' : 'LET Math Major · Batch A', since: r[10], prog: r[4], mock: r[5], att: r[9], status: r[8], chip: chip(r[8]),
 mastery: [mk('General Education', Math.min(95, r[4] + 14)), mk('Professional Education', Math.max(20, r[4] - 8)), mk('Specialization · Mathematics', Math.max(15, r[4] - 3))],
 attempts: [['Module 2 mock board', r[5]], ['Module 1 check', r[4] > 40 ? '80%' : '53%'], ['Diagnostic', '41%']].map(([t, s]) => ({ t, s, style: 'font-weight: 700; color: ' + (String(s).startsWith('0') || parseInt(s) < 60 ? '#B4480C' : '#0F6B5A') + ';' })),
 hasIntegrity: r[8] === 'Integrity', integrity: [['Left the exam tab (1 of 3)', '7:42 PM'], ['Tried to paste text', '7:44 PM'], ['Left the exam tab (2 of 3)', '7:51 PM'], ['Left the exam tab (3 of 3) · forfeited', '7:58 PM']].map(([t, when]) => ({ t, when })) };
 // Q&A
 const T = [
-['How do I find the inscribed angle if only the arc is given?', 'bea_r', 'BR', 'Circles: arcs and inscribed angles', 'LET Math Major · Section A', '1 hr ago', 'In the practice set, Q4 gives a 130° arc. Is the inscribed angle 130° or 65°? The lesson example only shows the central angle.'],
-['Difference between item difficulty and discrimination?', 'paolo.r', 'PR', 'Test construction and item analysis', 'LET Full Review · Section A', '5 hrs ago', 'I keep mixing up p-value and D-index. Which one tells me if a question is too easy?'],
-['Is the vertex form required in the LET?', 'mara.v', 'MV', 'Quadratic functions', 'LET Math Major · Section A', 'yesterday', 'Will they ask us to convert standard form to vertex form, or just find the vertex?'],
-['Where is the Literature reviewer PDF?', 'liza.m', 'LM', 'Literature: Philippine and world', 'LET Full Review · Section A', '2 days ago', 'The lesson says download the reviewer, but I can’t find the file.']
+['How do I find the inscribed angle if only the arc is given?', 'bea_r', 'BR', 'Circles: arcs and inscribed angles', 'LET Math Major · Batch A', '1 hr ago', 'In the practice set, Q4 gives a 130° arc. Is the inscribed angle 130° or 65°? The lesson example only shows the central angle.'],
+['Difference between item difficulty and discrimination?', 'paolo.r', 'PR', 'Test construction and item analysis', 'LET Full Review · Batch A', '5 hrs ago', 'I keep mixing up p-value and D-index. Which one tells me if a question is too easy?'],
+['Is the vertex form required in the LET?', 'mara.v', 'MV', 'Quadratic functions', 'LET Math Major · Batch A', 'yesterday', 'Will they ask us to convert standard form to vertex form, or just find the vertex?'],
+['Where is the Literature reviewer PDF?', 'liza.m', 'LM', 'Literature: Philippine and world', 'LET Full Review · Batch A', '2 days ago', 'The lesson says download the reviewer, but I can’t find the file.']
 ];
 const isOpen = (i) => !st.resolved[i] && !(st.replies[i] || []).length;
 const threadsAll = T.map((t, i) => ({ t, i }));
@@ -190,11 +190,11 @@ const openCount = T.filter((_, i) => isOpen(i)).length;
 const qaFilters = [['open', 'Unanswered'], ['done', 'Answered'], ['all', 'All']].map(([id, label]) => ({ label, pick: () => this.setState({ qaFilter: id }),
 style: 'padding: 7px 14px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; ' + (st.qaFilter === id ? 'background: #0F6B5A; color: #FFFFFF; border: 1px solid #0F6B5A;' : 'background: #FFFFFF; color: #10162F; border: 1px solid #E3E7F0;') }));
 const SUBS = [
-['Paolo Reyes', 'Module 2 mock', 'Written answer', 'LET Full Review · Section A', '2 hours ago', 'Explain why a table of specifications improves the validity of a teacher-made test.', 'A table of specifications makes sure the test covers what was taught. It lists the topics and how many items each gets, so the test is not just about one topic.'],
-['Bea Ramos', 'Module 2 mock', 'Written answer', 'LET Full Review · Section A', '3 hours ago', 'Explain why a table of specifications improves the validity of a teacher-made test.', 'It improves content validity because items are distributed according to the time spent on each objective and the cognitive level, from remembering to evaluating. Without it, easy recall items crowd out higher-order ones.'],
-['Kim Santos', 'Geometry exam', 'Problem solving', 'LET Secondary Math Major · Section A', 'Yesterday', 'Find the length of a 60° arc in a circle with radius 6. Show your solution.', 'Arc = θ/360 × 2πr = 60/360 × 2π(6) = 1/6 × 12π = 2π. So the arc is 2π units, about 6.28.'],
-['Jon Dela Paz', 'Assessment of Learning quiz', 'Written answer', 'LET Full Review · Section A', 'Yesterday', 'Give one difference between norm-referenced and criterion-referenced grading.', 'Norm referenced compares you to classmates, criterion referenced compares you to a standard.'],
-['Liza Mendoza', 'Geometry exam', 'Problem solving', 'LET Secondary Math Major · Section A', '2 days ago', 'Find the length of a 60° arc in a circle with radius 6. Show your solution.', '60 × 6 = 360, so the arc is 360.']];
+['Paolo Reyes', 'Module 2 mock', 'Written answer', 'LET Full Review · Batch A', '2 hours ago', 'Explain why a table of specifications improves the validity of a teacher-made test.', 'A table of specifications makes sure the test covers what was taught. It lists the topics and how many items each gets, so the test is not just about one topic.'],
+['Bea Ramos', 'Module 2 mock', 'Written answer', 'LET Full Review · Batch A', '3 hours ago', 'Explain why a table of specifications improves the validity of a teacher-made test.', 'It improves content validity because items are distributed according to the time spent on each objective and the cognitive level, from remembering to evaluating. Without it, easy recall items crowd out higher-order ones.'],
+['Kim Santos', 'Geometry exam', 'Problem solving', 'LET Secondary Math Major · Batch A', 'Yesterday', 'Find the length of a 60° arc in a circle with radius 6. Show your solution.', 'Arc = θ/360 × 2πr = 60/360 × 2π(6) = 1/6 × 12π = 2π. So the arc is 2π units, about 6.28.'],
+['Jon Dela Paz', 'Assessment of Learning quiz', 'Written answer', 'LET Full Review · Batch A', 'Yesterday', 'Give one difference between norm-referenced and criterion-referenced grading.', 'Norm referenced compares you to classmates, criterion referenced compares you to a standard.'],
+['Liza Mendoza', 'Geometry exam', 'Problem solving', 'LET Secondary Math Major · Batch A', '2 days ago', 'Find the length of a 60° arc in a circle with radius 6. Show your solution.', '60 × 6 = 360, so the arc is 360.']];
 const RUB = [['States the main idea correctly', 2], ['Explains why, with a reason or solution steps', 2], ['Uses correct terms or units', 1]];
 const vis = SUBS.map((x, i) => ({ x, i })).filter(({ i }) => st.gFilter === 'all' || (st.gFilter === 'wait' ? !st.graded[i] : !!st.graded[i]));
 const gi = st.g, gx = SUBS[gi], gDone = !!st.graded[gi];
@@ -213,17 +213,21 @@ rubric: RUB.map(([label, pts], k) => ({ label, pts, on: !!rOn[k], toggle: () => 
 score, maxScore, fb: st.fbs[gi] || '', onFb: e => this.setState({ fbs: { ...this.state.fbs, [gi]: e.target.value } }),
 returnGrade: () => { const graded = { ...this.state.graded, [gi]: true }; this.setState({ graded }); },
 nextSub: () => { const nx = SUBS.findIndex((_, i) => i > gi && !this.state.graded[i]); this.setState({ g: nx >= 0 ? nx : gi }); } };
-const ANN0 = [['📌 ', 'Mock board exam moved to Saturday', 'LET Full Review 2027 · Section A', 'Dec 1', 'The Module 2 mock board is now Saturday, Dec 6 at 8 AM. Same link, same 3-hour limit. Review Assessment of Learning first.', '186 of 212', ' · emailed'], ['', 'New replay: Linear equations', 'LET Secondary Math Major · Section A', 'Nov 29', 'Missed Saturday’s class? The replay is up under Algebra. Try the 10 practice items after watching.', '51 of 64', '']];
+const ANN0 = [['📌 ', 'Mock board exam moved to Saturday', 'LET Full Review 2027 · Batch A', 'Dec 1', 'The Module 2 mock board is now Saturday, Dec 6 at 8 AM. Same link, same 3-hour limit. Review Assessment of Learning first.', '186 of 212', ' · emailed'], ['', 'New replay: Linear equations', 'LET Secondary Math Major · Batch A', 'Nov 29', 'Missed Saturday’s class? The replay is up under Algebra. Try the 10 practice items after watching.', '51 of 64', '']];
 const cantAnn = !st.annTitle.trim() || !st.annBody.trim();
-const annVals = { annTargets: ['LET Full Review 2027 · Section A', 'LET Secondary Math Major · Section A', 'All my sections'], onAnnTo: e => this.setState({ annTo: e.target.value }),
+const annVals = { annTargets: ['LET Full Review 2027 · Batch A', 'LET Secondary Math Major · Batch A', 'All my batches'], onAnnTo: e => this.setState({ annTo: e.target.value }),
 annTitle: st.annTitle, annBody: st.annBody, onAnnTitle: e => this.setState({ annTitle: e.target.value }), onAnnBody: e => this.setState({ annBody: e.target.value }),
 annEmail: st.annEmail, annPin: st.annPin, toggleAnnEmail: () => this.setState({ annEmail: !this.state.annEmail }), toggleAnnPin: () => this.setState({ annPin: !this.state.annPin }),
 cantAnn, annBtn: 'align-self: flex-start; padding: 12px 18px; border-radius: 12px; border: 0; font: inherit; font-weight: 800; ' + (cantAnn ? 'background: #E3E7F0; color: #5A6280;' : 'background: #0F6B5A; color: #FFFFFF; cursor: pointer;'),
 postAnn: () => { if (cantAnn) return; this.setState({ posted: [[this.state.annPin ? '📌 ' : '', this.state.annTitle.trim(), this.state.annTo, 'Just now', this.state.annBody.trim(), '0', this.state.annEmail ? ' · emailed' : ''], ...this.state.posted], annTitle: '', annBody: '', annPin: false }); },
 anns: st.posted.concat(ANN0).map(([pin, t, to, when, body, seen, mail]) => ({ pin, t, to, when, body, seen, mail })) };
-const tabs = [['roster', 'Roster', ''], ['grade', 'To grade', waitN ? String(waitN) : ''], ['qa', 'Q&A', openCount ? openCount + ' open' : ''], ['ann', 'Announcements', '']].map(([id, label, badge]) => ({ label, badge, cur: st.tab === id ? 'page' : 'false', go: () => this.setState({ tab: id }),
+const inbox = st.tab === 'qa' || st.tab === 'ann';
+const tabs = [['qa', 'Q&A', openCount ? openCount + ' open' : ''], ['ann', 'Announcements', '']].map(([id, label, badge]) => ({ label, badge, cur: st.tab === id ? 'page' : 'false', go: () => this.setState({ tab: id }),
 style: 'padding: 9px 16px; border-radius: 10px; border: 0; font: inherit; font-weight: 700; cursor: pointer; ' + (st.tab === id ? 'background: #DDF5EF; color: #0F6B5A;' : 'background: transparent; color: #4A5270;') }));
 return { ...gradeVals, ...annVals, tabs, isRoster: st.tab === 'roster', isQa: st.tab === 'qa', stats, rows, noRows: rows.length === 0, sel,
+inbox, navKey:inbox ? 'inbox' : st.tab === 'grade' ? 'grade' : 'students',
+pageTitle:inbox ? 'Class inbox' : st.tab === 'grade' ? 'Grading' : 'Learner progress',
+pageHint:inbox ? 'Answer learner questions and share updates with your batches.' : st.tab === 'grade' ? waitN + ' submissions awaiting review' : 'Track mock scores, progress and topics to revisit across your batches.',
 q: st.q, onQ: e => this.setState({ q: e.target.value }), course: st.course, onCourse: e => this.setState({ course: e.target.value }),
 qaFilters, threads, cur: { title: c[0], who: c[1], ini: c[2], lesson: c[3], section: c[4], when: c[5], body: c[6], replies: st.replies[st.thread] || [] },
 draft: st.draft, onDraft: e => this.setState({ draft: e.target.value }),

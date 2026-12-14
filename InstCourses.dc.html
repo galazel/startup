@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rebyu — Assigned courses</title>
+<title>Rebyu — Assigned programs</title>
 <script src="./support.js"></script>
 <script src="./program-catalog.js?v=2"></script>
 <script src="./content-catalog.js"></script>
 <script src="./content-tools.js"></script>
+<script src="./educator-records.js?v=3"></script>
 </head>
 <body>
 <x-dc>
@@ -20,21 +21,20 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 </helmet>
 <div style="display: flex; flex-wrap: wrap; width: 100%; min-height: 1080px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F; position: relative">
 <div class="app-sidebar-column" style="flex: 1 1 248px; max-width: 280px; min-width: 220px"><dc-import name="PortalNav" role="instructor" active="courses" hint-size="100%,1000px"></dc-import></div>
-<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<main class="instructor-main" style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
 <dc-import name="AppToolbar" role="instructor" hint-size="100%,46px"></dc-import>
 
 <!-- LIST VIEW: clean course cards -->
 <sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap">
-<div><h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px">My assigned courses</h1><p style="margin: 6px 0 0; color: #4A5270">{{ courseCount }} programs from Bituin Review Hub. Open one to teach, build assessments and see results.</p></div>
+<div><h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px">Assigned programs</h1><p style="margin: 6px 0 0; color: #4A5270">{{ courseCount }} programs from Bituin Review Hub. Manage batches, build assessments and review Hybrid analytics.</p></div>
 
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,340px), 1fr)); gap: 20px;max-width:1120px">
 <sc-for list="{{ courses }}" as="c" hint-placeholder-count="2">
-<article style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 8px rgba(16,22,47,0.04)">
-<div style="height: 120px; background: {{ c.banner }}; position: relative; padding: 16px 18px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
-<span style="align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.9); font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: #0F6B5A">{{ c.exam }}</span>
-<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; font-weight: 800; color: rgba(16,22,47,0.85); line-height: 1">{{ c.tag }}</span>
+<article class="teach-card" style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 8px rgba(16,22,47,0.04)">
+<div style="height: clamp(160px,16vw,240px); background: {{ c.banner }}; position: relative; padding: 16px 18px; box-sizing: border-box; display: flex; flex-direction: column; justify-content:flex-end"><img class="teach-photo" src="{{ c.cover }}" alt="">
+<span style="position:relative;align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.9); font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: #0F6B5A">{{ c.exam }}</span>
 <span style="position: absolute; right: 16px; top: 16px; padding: 4px 10px; border-radius: 999px; background: #10162F; color: #FFFFFF; font-size: 11px; font-weight: 700">{{ c.section }}</span>
 </div>
 <div style="padding: 18px; display: flex; flex-direction: column; gap: 12px; flex: 1">
@@ -46,9 +46,9 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 <span style="{{ c.missStyle }}">{{ c.missing }} assessments due</span>
 <span style="padding: 4px 10px; border-radius: 999px; background: #F0F2F7">{{ c.qa }} open questions</span>
 </div>
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding-top: 12px; border-top: 1px solid #EEF0F5">
+<div style="display:flex;flex-wrap:wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding-top: 12px; border-top: 1px solid #EEF0F5">
 <span style="font-size: 12px; color: #4A5270">📅 {{ c.next }}</span>
-<button type="button" onClick="{{ c.open }}" style="padding: 10px 16px; border-radius: 12px; border: 0; background: #0F6B5A; color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer">Open course →</button>
+<a class="teach-link" href="{{ c.analyticsHref }}">Hybrid analytics</a><button type="button" onClick="{{ c.open }}" style="padding: 10px 16px; border-radius: 12px; border: 0; background: #0F6B5A; color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer">Open program →</button>
 </div>
 </div>
 </article>
@@ -60,21 +60,20 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 <sc-if value="{{ isCourse }}" hint-placeholder-val="{{ false }}">
 <section style="background: #0F6B5A; color: #FFFFFF; border-radius: 26px; padding: 26px 30px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: flex-end; position: relative; overflow: hidden">
 <div style="display: flex; flex-direction: column; gap: 10px; max-width: 720px; flex: 1 1 380px">
-<button type="button" onClick="{{ backToList }}" style="align-self: flex-start; border: 0; background: transparent; padding: 0; font: inherit; font-size: 13px; font-weight: 700; color: #BFEDE2; cursor: pointer">‹ All assigned courses</button>
+<button type="button" onClick="{{ backToList }}" style="align-self: flex-start; border: 0; background: transparent; padding: 0; font: inherit; font-size: 13px; font-weight: 700; color: #BFEDE2; cursor: pointer">‹ Assigned programs</button>
 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><span style="padding: 5px 12px; border-radius: 999px; background: #FFFFFF; color: #0F6B5A; font-size: 12px; font-weight: 800">{{ curSection }}</span><span style="font-size: 13px; color: #DDF5EF">{{ majorCount }} categories · {{ middleCount }} modules · {{ lessonCount }} lessons</span></div>
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1.05">{{ curName }}</h1>
 <p style="margin: 0; font-size: 15px; color: #DDF5EF; line-height: 1.55">{{ curDesc }}</p>
-<span style="font-size:13px;font-weight:700">Available formats · {{ curDelivery }}</span>
+<span style="font-size:13px;font-weight:700">Hybrid teaching · {{ curVenue }}</span>
 <span style="font-size: 12px; color: #BFEDE2">{{ curStudents }} students · your access: {{ curScope }}</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-end; margin-left: auto">
-<div style="display: flex; flex-direction: column; gap: 8px"><button type="button" onClick="{{ goPeople }}" title="Sections &amp; learners" aria-label="Sections and learners" style="{{ heroIcon }} border: 0; cursor: pointer">👥</button><button type="button" onClick="{{ goCurr }}" title="Curriculum" aria-label="Curriculum" style="{{ heroIcon }} border: 0; cursor: pointer">☰</button><button type="button" onClick="{{ goResults }}" title="Results" aria-label="Results" style="{{ heroIcon }} border: 0; cursor: pointer">📊</button></div>
 <button type="button" onClick="{{ createAsmt }}" style="display: flex; gap: 8px; align-items: center; padding: 12px 20px; border-radius: 14px; border: 0; background: #FFFFFF; color: #0F6B5A; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer">＋ Create assessment</button>
 </div>
 </section>
-<sc-if value="{{ notCurr }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ goCurr }}" style="align-self: flex-start; border: 0; background: transparent; padding: 0; font: inherit; font-size: 14px; font-weight: 700; color: #0F6B5A; cursor: pointer">‹ Back to curriculum</button></sc-if>
+<nav class="teach-nav" aria-label="Program tools"><sc-for list="{{ tabs }}" as="t"><button type="button" aria-current="{{ t.cur }}" onClick="{{ t.go }}" style="{{ t.style }}">{{ t.label }} <sc-if value="{{ t.badge }}"><small>· {{ t.badge }}</small></sc-if></button></sc-for></nav>
 <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
-<div style="flex: 1 1 100%; min-width: 0; max-width: 1100px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; gap: 14px">
+<div style="flex: 1 1 100%; min-width: 0; max-width: 1360px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; gap: 14px">
 
 
 <!-- ===== CURRICULUM ===== -->
@@ -137,7 +136,7 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 <span style="font-size: 12px; color: #4A5270">Struggling: {{ r.who }}</span></div>
 <button type="button" onClick="{{ r.use }}" style="{{ r.btn }}">{{ r.btnLabel }}</button>
 </div></sc-for>
-<sc-if value="{{ recOn }}" hint-placeholder-val="{{ false }}"><label style="display: flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600; cursor: pointer"><input type="checkbox" checked="{{ recOnly }}" onChange="{{ toggleRecOnly }}" style="width: 16px; height: 16px; accent-color: #0F6B5A">Assign only to the at-risk learners ({{ recWho }}) instead of the whole section</label></sc-if>
+<sc-if value="{{ recOn }}" hint-placeholder-val="{{ false }}"><label style="display: flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600; cursor: pointer"><input type="checkbox" checked="{{ recOnly }}" onChange="{{ toggleRecOnly }}" style="width: 16px; height: 16px; accent-color: #0F6B5A">Assign only to the at-risk learners ({{ recWho }}) instead of the whole batch</label></sc-if>
 </div>
 <div style="display: flex; gap: 6px; padding: 4px; background: #F5F7FB; border-radius: 14px; align-self: flex-start"><sc-for list="{{ fmts }}" as="f" hint-placeholder-count="2"><button type="button" onClick="{{ f.pick }}" aria-pressed="{{ f.pressed }}" style="{{ f.style }}">{{ f.label }}</button></sc-for></div>
 <sc-if value="{{ isGame }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 12px; background: #10162F; color: #FFFFFF; border-radius: 18px; padding: 16px 18px">
@@ -165,7 +164,7 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 <label style="{{ lbl }}">Passing score<select style="{{ field }}"><option>60%</option><option>75%</option></select></label>
 </div>
 <div style="display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 10px">
-<label style="{{ lbl }}">Section<select style="{{ field }}"><option>Section A · Weekday</option><option>All my sections</option></select></label>
+<label style="{{ lbl }}">Batch<select style="{{ field }}"><option>Batch A · Weekday</option><option>All my batches</option></select></label>
 <label style="{{ lbl }}">Opens<input type="text" value="Mon, Dec 8 · 8 AM" style="{{ field }}"></label>
 <label style="{{ lbl }}">Closes<input type="text" value="Sun, Dec 14 · 11:59 PM" style="{{ field }}"></label>
 <label style="{{ lbl }}">Attempts<select style="{{ field }}"><option>1</option><option>2</option><option>3</option><option>Unlimited</option></select></label>
@@ -233,19 +232,19 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 </details>
 </sc-if>
 
-<!-- ===== SECTIONS & LEARNERS (capstone sections tab) ===== -->
+<!-- ===== BATCHES & LEARNERS (capstone sections tab) ===== -->
 <sc-if value="{{ isPeople }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">Sections &amp; learners</h2>
-<div style="display: flex; gap: 8px"><button type="button" onClick="{{ openSection }}" style="{{ ghost }}">+ New section</button><button type="button" onClick="{{ openInvite }}" style="{{ primary }}">+ Invite learners</button></div>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">Batches &amp; learners</h2>
+<div style="display: flex; gap: 8px"><button type="button" onClick="{{ openSection }}" style="{{ ghost }}">+ New batch</button><button type="button" onClick="{{ openInvite }}" style="{{ primary }}">+ Invite learners</button></div>
 </div>
 <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div role="status" style="background: #DDF5EF; border-radius: 12px; padding: 10px 14px; font-size: 14px">{{ toast }}</div></sc-if>
 
 
 <div style="display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap">
-<!-- Sections -->
+<!-- Batches -->
 <aside style="flex: 1 1 240px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 18px; padding: 12px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: #5A6280; padding: 4px 6px">SECTIONS</span>
+<span style="font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: #5A6280; padding: 4px 6px">BATCHES</span>
 <sc-for list="{{ sectionList }}" as="x" hint-placeholder-count="4"><div style="{{ x.style }}"><button type="button" onClick="{{ x.pick }}" style="all: unset; cursor: pointer; flex: 1; display: flex; flex-direction: column; gap: 2px"><b style="font-size: 14px">{{ x.name }}</b><span style="font-size: 12px; color: #4A5270">{{ x.meta }}</span></button><sc-if value="{{ x.canEdit }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ x.rename }}" aria-label="{{ x.renameLabel }}" style="border: 0; background: transparent; cursor: pointer; color: #8990A8">✎</button><button type="button" onClick="{{ x.remove }}" aria-label="{{ x.removeLabel }}" style="border: 0; background: transparent; cursor: pointer; color: #8990A8">🗑</button></sc-if></div></sc-for>
 </aside>
 
@@ -253,7 +252,7 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 <section style="flex: 3 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 18px; overflow: hidden">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 14px 16px; border-bottom: 1px solid #EEF0F5">
 <div style="display: flex; gap: 4px; background: #F5F7FB; border-radius: 10px; padding: 3px"><sc-for list="{{ peopleTabs }}" as="t" hint-placeholder-count="3"><button type="button" onClick="{{ t.go }}" style="{{ t.style }}">{{ t.label }} · {{ t.n }}</button></sc-for></div>
-<input type="search" value="{{ pq }}" onChange="{{ onPq }}" placeholder="Search student, email, section..." style="height: 38px; border-radius: 10px; border: 1px solid #E3E7F0; padding: 0 10px; font: inherit; min-width: 240px">
+<input type="search" value="{{ pq }}" onChange="{{ onPq }}" placeholder="Search student, email, batch..." style="height: 38px; border-radius: 10px; border: 1px solid #E3E7F0; padding: 0 10px; font: inherit; min-width: 240px">
 </div>
 
 <sc-if value="{{ showCurrent }}" hint-placeholder-val="{{ true }}">
@@ -279,28 +278,21 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 </div>
 </sc-if>
 
-<!-- ===== RESULTS ===== -->
-<sc-if value="{{ isResults }}" hint-placeholder-val="{{ false }}">
-<section style="{{ card }}">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap"><h2 style="margin: 0; font-size: 18px">Results</h2><select style="{{ field }} width: auto"><option>Module 2 · Algebra mock board</option><option>Module 1 check</option></select></div>
-<div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px"><sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4"><div style="background: #F5F7FB; border-radius: 14px; padding: 12px"><div style="font-size: 12px; color: #4A5270">{{ k.l }}</div><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">{{ k.v }}</div></div></sc-for></div>
-<b style="font-size: 14px">Score distribution</b>
-<div style="display: flex; align-items: flex-end; gap: 10px; height: 130px; border-bottom: 1px solid #E3E7F0"><sc-for list="{{ dist }}" as="d" hint-placeholder-count="5"><div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end"><span style="font-size: 11px; font-weight: 700">{{ d.n }}</span><div style="width: 100%; border-radius: 8px 8px 0 0; height: {{ d.h }}%; background: {{ d.c }}"></div><span style="font-size: 11px; color: #4A5270">{{ d.r }}</span></div></sc-for></div>
-<b style="font-size: 14px">Most-missed questions · teach these next</b>
-<sc-for list="{{ missed }}" as="m" hint-placeholder-count="3"><div style="display: flex; gap: 10px; align-items: center; font-size: 14px"><span style="flex: 1">{{ m.q }}</span><div style="width: 140px; height: 8px; border-radius: 99px; background: #F0F2F7"><div style="height: 8px; border-radius: 99px; width: {{ m.p }}%; background: #B4480C"></div></div><b style="width: 40px; text-align: right; color: #B4480C">{{ m.p }}%</b></div></sc-for>
-</section>
+<sc-if value="{{ showTools }}"><dc-import name="InstructorTools" program="{{ analyticsCourse }}" mode="{{ toolMode }}" roster="{{ toolRoster }}" navigate="{{ navigateTool }}"></dc-import></sc-if>
+<sc-if value="{{ isResults }}">
+<dc-import name="ProgramAnalytics" role="instructor" course="{{ analyticsCourse }}"></dc-import>
 </sc-if>
 </div>
 
 </div>
 </sc-if>
 </main>
-<!-- Create / rename section -->
+<!-- Create / rename batch -->
 <sc-if value="{{ sectionModal }}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0 0 auto 0; min-height: 100%; background: rgba(16,22,47,0.5); z-index: 10; display: flex; justify-content: center; align-items: flex-start; padding-top: 140px">
 <div role="dialog" aria-label="{{ sectionModalTitle }}" style="width: 460px; max-width: calc(100% - 40px); background: #FFFFFF; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">{{ sectionModalTitle }}</h2><button type="button" onClick="{{ closeSection }}" aria-label="Close" style="width: 34px; height: 34px; border-radius: 10px; border: 1px solid #E3E7F0; background: #FFFFFF; cursor: pointer">✕</button></div>
-<label style="{{ lbl }}">Section name<input type="text" value="{{ secName }}" onChange="{{ onSecName }}" placeholder="e.g. Section C · Weekend" style="{{ field }}"><sc-if value="{{ secNameErr }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #B4480C; font-weight: 600">Enter a section name.</span></sc-if></label>
+<label style="{{ lbl }}">Batch name<input type="text" value="{{ secName }}" onChange="{{ onSecName }}" placeholder="e.g. Batch C · Weekend" style="{{ field }}"><sc-if value="{{ secNameErr }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #B4480C; font-weight: 600">Enter a batch name.</span></sc-if></label>
 <label style="{{ lbl }}">Description (optional)<input type="text" placeholder="e.g. Saturday and Sunday mornings" style="{{ field }}"></label>
 <button type="button" onClick="{{ saveSection }}" style="{{ primary }} padding: 13px">{{ sectionModalCta }}</button>
 </div>
@@ -312,7 +304,7 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 <div style="position: absolute; inset: 0 0 auto 0; min-height: 100%; background: rgba(16,22,47,0.5); z-index: 10; display: flex; justify-content: center; align-items: flex-start; padding-top: 180px">
 <div role="alertdialog" aria-label="Remove this learner from the program?" style="width: 440px; background: #FFFFFF; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
 <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">Remove {{ removingName }}?</h2>
-<p style="margin: 0; color: #4A5270; font-size: 14px">They leave this program and section. Their account and progress are unchanged.</p>
+<p style="margin: 0; color: #4A5270; font-size: 14px">They leave this program and batch. Their account and progress are unchanged.</p>
 <label style="{{ lbl }}">Why they left<select style="{{ field }}"><option>Transferred to another review center</option><option>Stopped attending</option><option>Finished early</option><option>Other</option></select></label>
 <div style="display: flex; gap: 10px; justify-content: flex-end"><button type="button" onClick="{{ keepLearner }}" style="{{ ghost }}">Keep</button><button type="button" onClick="{{ confirmRemove }}" style="padding: 10px 16px; border-radius: 10px; border: 0; background: #B4480C; color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer">Remove</button></div>
 </div>
@@ -334,11 +326,11 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 </sc-if>
 <sc-if value="{{ fileMode }}" hint-placeholder-val="{{ false }}">
 <div style="border: 1.5px dashed #C4CAD9; border-radius: 16px; padding: 26px; text-align: center; display: flex; flex-direction: column; gap: 6px; align-items: center"><span style="font-size: 26px">📄</span><b>Drop an Excel or CSV file here</b><span style="font-size: 12px; color: #4A5270">Columns: first name, last name, email</span><button type="button" onClick="{{ useFile }}" style="{{ ghost }} margin-top: 4px">⇪ Upload a file</button></div>
-<sc-if value="{{ fileLoaded }}" hint-placeholder-val="{{ false }}"><div style="background: #DDF5EF; border-radius: 12px; padding: 10px 14px; font-size: 13px"><b>LET-SectionC-classlist.xlsx</b> · 24 learners found · 1 email already in the list was skipped</div></sc-if>
+<sc-if value="{{ fileLoaded }}" hint-placeholder-val="{{ false }}"><div style="background: #DDF5EF; border-radius: 12px; padding: 10px 14px; font-size: 13px"><b>LET-BatchC-classlist.xlsx</b> · 24 learners found · 1 email already in the list was skipped</div></sc-if>
 </sc-if>
 
 <div style="display: grid; grid-template-columns: 1fr; gap: 12px">
-<label style="{{ lbl }}">Section<select value="{{ inviteSection }}" onChange="{{ onInviteSection }}" style="{{ field }}"><sc-for list="{{ sectionOptions }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for></select></label>
+<label style="{{ lbl }}">Batch<select value="{{ inviteSection }}" onChange="{{ onInviteSection }}" style="{{ field }}"><sc-for list="{{ sectionOptions }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for></select></label>
 
 </div>
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid #EEF0F5; padding-top: 12px"><span style="font-size: 13px; color: #4A5270">{{ inviteSummary }}</span><button type="button" onClick="{{ sendInvites }}" disabled="{{ cantInvite }}" style="{{ sendStyle }}">Send invitations</button></div>
@@ -362,8 +354,8 @@ this.state = { view, c: c0, tab, filter: 'all', q: '', open: { '0-0-0': true, '1
 renderVals() {
 const st = this.state;
 const COURSES = [
-{ portalCourse: 0, name: 'LET Full Review 2027', exam: 'BOARD EXAM · TEACHERS', section: 'Section A · Weekday', students: 212, scope: 'Whole program', scopeIdx: null, schedule: 'Mon, Wed, Fri · 6–8 PM', runs: 'Jan 11 – Sep 26, 2027', pct: 46, qa: 6, next: 'Thu, Dec 4 · 7 PM' },
-{ portalCourse: 3, name: 'LET Secondary Math Major', exam: 'BOARD EXAM · TEACHERS', section: 'Section A', students: 64, scope: 'Specialization', scopeIdx: 2, schedule: 'Saturdays · 9 AM–12 PM', runs: 'Jan 11 – Mar 7, 2027', pct: 31, qa: 2, next: 'Sat, Dec 6 · 9 AM' }
+{ portalCourse: 0, name: 'LET Full Review 2027', exam: 'BOARD EXAM · TEACHERS', section: 'Batch A · Weekday', students: 212, scope: 'Whole program', scopeIdx: null, schedule: 'Mon, Wed, Fri · 6–8 PM', runs: 'Jan 11 – Sep 26, 2027', pct: 46, qa: 6, next: 'Fri, Dec 4 · 7 PM' },
+{ portalCourse: 3, name: 'LET Secondary Math Major', exam: 'BOARD EXAM · TEACHERS', section: 'Batch A', students: 64, scope: 'Specialization', scopeIdx: 2, schedule: 'Saturdays · 9 AM–12 PM', runs: 'Jan 11 – Mar 7, 2027', pct: 31, qa: 2, next: 'Sun, Dec 6 · 9 AM' }
 ];
 // [title, meta, quizBuilt, state, edited]
 const TREE = [
@@ -428,11 +420,11 @@ const reqList = required.sort((a, b) => a.ok - b.ok).map(r => ({ ...r, status: r
 chip: 'font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; ' + (r.ok ? 'background: #DDF5EF; color: #0F6B5A;' : 'background: #FFEDDF; color: #B4480C;'),
 btn: 'padding: 5px 12px; border-radius: 8px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; ' + (r.ok ? 'background: #FFFFFF; border: 1px solid #C4CAD9; color: #10162F;' : 'background: #0F6B5A; border: 1px solid #0F6B5A; color: #FFFFFF;') }));
 const missing = reqTotal - reqBuilt;
-const courses = COURSES.map((c, i) => { const on = st.c === i; return { ...c, delivery: programCatalog.formatLabel(programCatalog.portalDelivery(c.portalCourse)), isOn: on, on: on ? 'true' : 'false', published: i === 0 ? 10 : 2, missing: i === st.c ? missing : (i === 0 ? 11 : 6),
+const courses = COURSES.map((c, i) => { const on = st.c === i; return { ...c, cover:i === 0 ? 'program-covers/let.webp' : 'program-covers/let-math.webp', analyticsHref:'InstCourses.dc.html?course=' + i + '&tab=results', delivery: programCatalog.formatLabel(programCatalog.portalDelivery(c.portalCourse)), isOn: on, on: on ? 'true' : 'false', published: i === 0 ? 10 : 2, missing: i === st.c ? missing : (i === 0 ? 11 : 6),
 missStyle: 'padding: 4px 10px; border-radius: 999px; ' + ((i === st.c ? missing : 1) ? 'background: #FFEDDF; color: #B4480C;' : 'background: #DDF5EF; color: #0F6B5A;'),
 pick: () => this.setState({ c: i, editing: null }), open: () => this.setState({ c: i, view: 'course', editing: null, tab: 'curr' }), tag: i === 0 ? 'LET' : 'MATH', banner: i === 0 ? 'linear-gradient(135deg, #DDF5EF, #7FD8C4)' : 'linear-gradient(135deg, #FFF4D1, #FFC93C)',
 style: 'text-align: left; display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 20px; font: inherit; color: #10162F; cursor: pointer; background: #FFFFFF; ' + (on ? 'border: 2px solid #0F6B5A; box-shadow: 0 8px 22px rgba(15,107,90,0.12);' : 'border: 2px solid #E3E7F0;') }; });
-const tabDefs = [['curr', 'Curriculum', ''], ['asmt', 'Assessments', missing ? missing + ' due' : ''], ['results', 'Results', '']];
+const tabDefs = [['curr', 'Curriculum', ''], ['people','Batches & learners',''], ['asmt', 'Assessments', missing ? missing + ' due' : ''], ['assignments','Assignments',''], ['gradebook','Gradebook',''], ['resources','Resources',''], ['results', 'Hybrid analytics', '']];
 const tabs = tabDefs.map(([id, label, badge]) => ({ label, badge, cur: st.tab === id ? 'page' : 'false', go: () => this.setState({ tab: id }),
 style: 'flex: 1; padding: 10px 12px; border-radius: 10px; border: 0; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; ' + (st.tab === id ? 'background: #DDF5EF; color: #0F6B5A;' : 'background: transparent; color: #4A5270;') }));
 const filters = [['all', 'All'], ['quiz', 'Needs quiz'], ['draft', 'Drafts']].map(([id, label]) => ({ label, pick: () => this.setState({ filter: id }),
@@ -579,40 +571,40 @@ codeNote: lang === 'SQL' ? 'SQL never runs: the learner’s statement is compare
 const choices = ['π', '2π', '6π', '12π'].map((t, i) => { const on = i === st.ans; return { t, l: 'ABCD'[i], on, pick: () => this.setState({ ans: i }),
 style: 'display: flex; gap: 8px; align-items: center; padding: 9px 11px; border-radius: 10px; cursor: pointer; font-size: 14px; ' + (on ? 'background: #DDF5EF; border: 1.5px solid #0F6B5A;' : 'background: #FFFFFF; border: 1.5px solid #E3E7F0;') }; });
 
-// ---- Sections & learners (capstone sections tab) ----
+// ---- Batches & learners (capstone sections tab) ----
 const pe = st.people || null;
-const BASE_SECTIONS = st.c === 0 ? ['Section A · Weekday', 'Section B · Weekend'] : ['Section A'];
+const BASE_SECTIONS = st.c === 0 ? ['Batch A · Weekday', 'Batch B · Weekend'] : ['Batch A'];
 const sections = (st.sections && st.sections[st.c]) || BASE_SECTIONS;
 const BASE_LEARNERS = st.c === 0 ? [
-['Bea Ramos', 'BR', '#ECEDFF', 'bea.ramos@[EMAIL]', 'Section A · Weekday', 'Nov 12', 'today', 12, '82%'],
-['Paolo Reyes', 'PR', '#FFEDDF', 'paolo.reyes@[EMAIL]', 'Section A · Weekday', 'Nov 12', 'yesterday', 6, '49%'],
-['Liza Mendoza', 'LM', '#FFF4D1', 'liza.m@[EMAIL]', 'Section A · Weekday', 'Nov 14', '2 days ago', 8, 'Forfeited'],
-['Jon Dela Paz', 'JD', '#FFEDDF', 'jon.dp@[EMAIL]', 'Section B · Weekend', 'Nov 15', 'today', 5, '52%'],
-['Carla Uy', 'CU', '#DDF5EF', 'carla.uy@[EMAIL]', 'Section B · Weekend', 'Nov 15', '3 days ago', 9, '—']] : [
-['Mara Villanueva', 'MV', '#DDF5EF', 'mara.v@[EMAIL]', 'Section A', 'Nov 20', 'today', 3, '71%'],
-['Kim Santos', 'KS', '#F0F2F7', 'kim.s@[EMAIL]', 'Section A', 'Nov 20', '9 days ago', 1, '—']];
+['Bea Ramos', 'BR', '#ECEDFF', 'bea.ramos@[EMAIL]', 'Batch A · Weekday', 'Nov 12', 'today', 12, '82%'],
+['Paolo Reyes', 'PR', '#FFEDDF', 'paolo.reyes@[EMAIL]', 'Batch A · Weekday', 'Nov 12', 'yesterday', 6, '49%'],
+['Liza Mendoza', 'LM', '#FFF4D1', 'liza.m@[EMAIL]', 'Batch A · Weekday', 'Nov 14', '2 days ago', 8, 'Forfeited'],
+['Jon Dela Paz', 'JD', '#FFEDDF', 'jon.dp@[EMAIL]', 'Batch B · Weekend', 'Nov 15', 'today', 5, '52%'],
+['Carla Uy', 'CU', '#DDF5EF', 'carla.uy@[EMAIL]', 'Batch B · Weekend', 'Nov 15', '3 days ago', 9, '—']] : [
+['Mara Villanueva', 'MV', '#DDF5EF', 'mara.v@[EMAIL]', 'Batch A', 'Nov 20', 'today', 3, '71%'],
+['Kim Santos', 'KS', '#F0F2F7', 'kim.s@[EMAIL]', 'Batch A', 'Nov 20', '9 days ago', 1, '—']];
 const moved = st.moved || {}; const removedL = st.removedL || {};
 const allLearners = BASE_LEARNERS.map((l, i) => ({ l, i })).filter(({ i }) => !removedL[st.c + '-' + i]).map(({ l, i }) => ({ l, i, sec: moved[st.c + '-' + i] || l[4] }));
-const selSec = st.selSec && sections.concat(['All learners', 'Not in a section']).includes(st.selSec) ? st.selSec : 'All learners';
+const selSec = st.selSec && sections.concat(['All learners', 'Not in a batch']).includes(st.selSec) ? st.selSec : 'All learners';
 const pq = (st.pq || '').trim().toLowerCase();
-const inSel = allLearners.filter(x => selSec === 'All learners' || (selSec === 'Not in a section' ? !sections.includes(x.sec) : x.sec === selSec)).filter(x => !pq || (x.l[0] + x.l[3] + x.sec).toLowerCase().includes(pq));
+const inSel = allLearners.filter(x => selSec === 'All learners' || (selSec === 'Not in a batch' ? !sections.includes(x.sec) : x.sec === selSec)).filter(x => !pq || (x.l[0] + x.l[3] + x.sec).toLowerCase().includes(pq));
 const learners = inSel.map(({ l, i, sec }) => ({ name: l[0], ini: l[1], bg: l[2], email: l[3], joined: l[5], active: l[6], lessons: l[7], mock: l[8], section: sec,
 mockStyle: 'font-weight: 700; color: ' + (l[8] === 'Forfeited' || parseInt(l[8]) < 60 ? '#B4480C' : l[8] === '—' ? '#8990A8' : '#0F6B5A') + ';',
-moveLabel: 'Move ' + l[0] + ' to section', removeLabel: 'Remove ' + l[0],
+moveLabel: 'Move ' + l[0] + ' to batch', removeLabel: 'Remove ' + l[0],
 move: (e) => this.setState({ moved: { ...(this.state.moved || {}), [this.state.c + '-' + i]: e.target.value }, toast: l[0] + ' moved to ' + e.target.value + '.' }),
 askRemove: () => this.setState({ removing: { key: this.state.c + '-' + i, name: l[0] } }) }));
-const pendingBase = (st.pending && st.pending[st.c]) || (st.c === 0 ? [{ name: 'Ria Gomez', email: 'ria.g@[EMAIL]', section: 'Section B · Weekend', sent: 'Nov 30' }] : []);
+const pendingBase = (st.pending && st.pending[st.c]) || (st.c === 0 ? [{ name: 'Ria Gomez', email: 'ria.g@[EMAIL]', section: 'Batch B · Weekend', sent: 'Nov 30' }] : []);
 const formerList = st.c === 0 ? [{ name: 'Nico Bautista', left: 'Nov 25', why: 'Transferred to another review center' }].concat(st.formerAdded || []) : (st.formerAdded || []);
 const ptab = st.ptab || 'current';
 const tabStyle = (on) => 'padding: 6px 12px; border-radius: 8px; border: 0; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; ' + (on ? 'background: #FFFFFF; color: #0F6B5A; box-shadow: 0 1px 3px rgba(16,22,47,0.1);' : 'background: transparent; color: #4A5270;');
 const counts = {}; allLearners.forEach(x => { counts[x.sec] = (counts[x.sec] || 0) + 1; });
 const notIn = allLearners.filter(x => !sections.includes(x.sec)).length;
-const sectionList = ['All learners'].concat(sections).concat(['Not in a section']).map(name => { const on = selSec === name; const editable = sections.includes(name);
+const sectionList = ['All learners'].concat(sections).concat(['Not in a batch']).map(name => { const on = selSec === name; const editable = sections.includes(name);
 return { name, canEdit: editable, renameLabel: 'Rename ' + name, removeLabel: 'Delete ' + name,
-meta: name === 'All learners' ? allLearners.length + ' learners' : name === 'Not in a section' ? notIn + ' learners' : (counts[name] || 0) + ' learners',
+meta: name === 'All learners' ? allLearners.length + ' learners' : name === 'Not in a batch' ? notIn + ' learners' : (counts[name] || 0) + ' learners',
 pick: () => this.setState({ selSec: name, ptab: 'current' }),
 rename: () => this.setState({ secModal: { mode: 'rename', from: name, name } }),
-remove: () => { const next = sections.filter(x => x !== name); this.setState({ sections: { ...(this.state.sections || {}), [this.state.c]: next }, selSec: 'All learners', toast: 'Section deleted. Its learners stay in the program.' }); },
+remove: () => { const next = sections.filter(x => x !== name); this.setState({ sections: { ...(this.state.sections || {}), [this.state.c]: next }, selSec: 'All learners', toast: 'Batch deleted. Its learners stay in the program.' }); },
 style: 'display: flex; gap: 6px; align-items: center; padding: 10px 12px; border-radius: 12px; ' + (on ? 'background: #DDF5EF;' : 'background: transparent;') }; });
 // invite modal
 const iv = st.iv || { open: false, mode: 'type', rows: [{ fn: '', ln: '', em: '' }], section: sections[0], progs: { 0: true }, file: false };
@@ -633,12 +625,12 @@ showCurrent: ptab === 'current', showFormer: ptab === 'former', showPending: pta
 former: formerList, pending: pendingBase.map((x, k) => ({ ...x, cancel: () => this.setState({ pending: { ...(this.state.pending || {}), [this.state.c]: pendingBase.filter((_, j) => j !== k) }, toast: 'Invitation cancelled.' }) })), noPending: pendingBase.length === 0,
 pq: st.pq || '', onPq: e => this.setState({ pq: e.target.value }),
 openSection: () => this.setState({ secModal: { mode: 'create', name: '' } }), sectionModal: !!st.secModal,
-sectionModalTitle: st.secModal && st.secModal.mode === 'rename' ? 'Rename section' : 'New section', sectionModalCta: st.secModal && st.secModal.mode === 'rename' ? 'Save' : 'Create section',
+sectionModalTitle: st.secModal && st.secModal.mode === 'rename' ? 'Rename batch' : 'New batch', sectionModalCta: st.secModal && st.secModal.mode === 'rename' ? 'Save' : 'Create batch',
 secName: st.secModal ? st.secModal.name : '', onSecName: e => this.setState({ secModal: { ...this.state.secModal, name: e.target.value, tried: false } }), secNameErr: !!(st.secModal && st.secModal.tried && !st.secModal.name.trim()),
 closeSection: () => this.setState({ secModal: null }),
 saveSection: () => { const m = this.state.secModal; const name = (m.name || '').trim(); if (!name) { this.setState({ secModal: { ...m, tried: true } }); return; }
 const next = m.mode === 'rename' ? sections.map(x => x === m.from ? name : x) : sections.concat([name]);
-this.setState({ sections: { ...(this.state.sections || {}), [this.state.c]: next }, secModal: null, selSec: name, toast: m.mode === 'rename' ? 'Section updated.' : 'Section created.' }); },
+this.setState({ sections: { ...(this.state.sections || {}), [this.state.c]: next }, secModal: null, selSec: name, toast: m.mode === 'rename' ? 'Batch updated.' : 'Batch created.' }); },
 removing: !!st.removing, removingName: st.removing ? st.removing.name : '', keepLearner: () => this.setState({ removing: null }),
 confirmRemove: () => { const r = this.state.removing; this.setState({ removedL: { ...(this.state.removedL || {}), [r.key]: true }, removing: null, formerAdded: [...(this.state.formerAdded || []), { name: r.name, left: 'Dec 2', why: 'Removed by the instructor' }], toast: r.name + ' removed. Their account and progress are unchanged.' }); },
 openInvite: () => this.setState({ iv: { open: true, mode: 'type', rows: [{ fn: '', ln: '', em: '' }], section: sections[0], progs: { 0: true }, file: false } }),
@@ -649,14 +641,17 @@ inviteRows, addRow: () => setIv({ rows: iv.rows.concat([{ fn: '', ln: '', em: ''
 inviteSection: iv.section, onInviteSection: e => setIv({ section: e.target.value }),
 inviteSummary: nInvite + (nInvite === 1 ? ' learner' : ' learners') + ' · ' + iv.section, cantInvite,
 sendStyle: 'padding: 11px 18px; border-radius: 12px; border: 0; font: inherit; font-weight: 800; ' + (cantInvite ? 'background: #E3E7F0; color: #5A6280;' : 'background: #0F6B5A; color: #FFFFFF; cursor: pointer;'),
-sendInvites: () => { if (cantInvite) return; const added = iv.mode === 'file' ? [{ name: '24 learners from class list', email: 'LET-SectionC-classlist.xlsx', section: iv.section, sent: 'Dec 2' }] : validRows.map(r => ({ name: (r.fn + ' ' + r.ln).trim(), email: r.em.trim(), section: iv.section, sent: 'Dec 2' }));
+sendInvites: () => { if (cantInvite) return; const added = iv.mode === 'file' ? [{ name: '24 learners from class list', email: 'LET-BatchC-classlist.xlsx', section: iv.section, sent: 'Dec 2' }] : validRows.map(r => ({ name: (r.fn + ' ' + r.ln).trim(), email: r.em.trim(), section: iv.section, sent: 'Dec 2' }));
 this.setState({ iv: { ...iv, open: false }, pending: { ...(this.state.pending || {}), [this.state.c]: pendingBase.concat(added) }, ptab: 'pending', toast: 'Invitations sent. They appear under Pending invitations until accepted.' }); },
 lbl: 'display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700;',
 field: 'height: 40px; border-radius: 10px; border: 1.5px solid #C4CAD9; padding: 0 10px; font: inherit; font-weight: 500; color: #10162F; background: #FFFFFF; box-sizing: border-box; width: 100%;'
 };
-return { ...peopleVals, 
+return { ...peopleVals,
+showTools:['assignments','gradebook','resources'].includes(st.tab), toolMode:st.tab,
+toolRoster:allLearners.map(({ l,sec }) => ({ id:l[3], name:l[0], batch:sections.includes(sec) ? sec : 'Unassigned' })),
+navigateTool:tab => this.setState({tab}), analyticsCourse: String(cur.portalCourse),
 isList: st.view !== 'course', isCourse: st.view === 'course', curDesc: DESC[st.c], notCurr: st.tab !== 'curr', goCurr: () => this.setState({ tab: 'curr' }), goAsmt: () => this.setState({ tab: 'asmt' }), goResults: () => this.setState({ tab: 'results' }), dueBadge: missing ? missing + ' due' : '', majorCount: majors.length, middleCount: majors.reduce((a, m) => a + m.middles.length, 0), lessonCount: majors.reduce((a, m) => a + m.middles.reduce((b, md) => b + md.lessons.length, 0), 0), heroIcon: 'width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,0.15); color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 18px;', backToList: () => this.setState({ view: 'list' }), courseCount: COURSES.length, curName: cur.name, curSection: cur.section, curStudents: cur.students, curScope: cur.scope,
-courses, curDelivery: courses[st.c].delivery, tabs, filters, majors, required: reqList, reqTotal, reqBuilt,
+courses, curVenue:programCatalog.portalDelivery(cur.portalCourse).venue || cur.schedule, curDelivery: courses[st.c].delivery, tabs, filters, majors, required: reqList, reqTotal, reqBuilt,
 isCurr: st.tab === 'curr', isAsmt: st.tab === 'asmt', isResults: st.tab === 'results',
 allowed: ['View curriculum', 'Build assessments', 'Grade answers', 'See students'], lockedLine: 'Lessons are added and edited by the center admin. Your assessments publish straight to your learners',
 scopeNote: 'The curriculum is view only. The center admin adds and edits lessons; you build assessments and teach' + (cur.scopeIdx === null ? ' the whole program.' : ' ' + TREE[cur.scopeIdx].title + '.'),
@@ -693,11 +688,8 @@ onBuilderTitle: e => this.setState({ editing: { ...ed, title: e.target.value } }
 publishLabel: 'Publish', justPublished: st.justPublished || '',
 items: st.items, onItems: e => this.setState({ items: e.target.value }), aiCost: Number(st.items) * 4,
 genAi: () => this.setState({ qs: [...(this.state.qs || ['mcq', 'multi', 'short', 'desc']), 'mcq', 'mcq', 'multi', 'short'], aiDone: true, picker: false }), aiNote: st.aiDone ? '✓ Added AI drafts to the builder. Each is labeled AI-generated; review every item before you publish.' : 'Drafts are labeled AI-generated; review every item before you publish.', cost: { '10': 15, '25': 30, '50': 60 }[st.items],
-kpis: [{ l: 'Class average', v: '68%' }, { l: 'Passing rate', v: '74%' }, { l: 'Submitted', v: '164 / 212' }, { l: 'Median time', v: '48 min' }],
-dist: [['0–20', 4], ['20–40', 11], ['40–60', 21], ['60–80', 78], ['80–100', 50]].map(([r, n]) => ({ r: r + '%', n, h: Math.round(n / 78 * 100), c: ['0–20', '20–40', '40–60'].includes(r) ? '#FFB48A' : '#0F6B5A' })),
-missed: [['Q14 · Sector area of a 120° sector', 58], ['Q22 · Inscribed angle theorem', 47], ['Q31 · Solving systems by elimination', 39]].map(([q, p]) => ({ q, p })),
 todo: [{ icon: '📝', t: missing + ' required assessments missing', d: 'Use Build quiz on a lesson, or Create assessment', href: '#', bg: '#FFEDDF' }, { icon: '💬', t: cur.qa + ' student questions unanswered', d: 'Students & Q&A', href: 'InstStudents.dc.html', bg: '#F5F7FB' }, { icon: '📅', t: 'Live class · ' + cur.next, d: 'Add the meeting link', href: 'InstSchedule.dc.html', bg: '#F5F7FB' }, { icon: '✏️', t: '3 lessons still in draft', d: 'Finish and ask the admin to publish', href: '#', bg: '#F5F7FB' }],
-facts: [{ k: 'Section', v: cur.section }, { k: 'Students', v: cur.students }, { k: 'Schedule', v: cur.schedule }, { k: 'Runs', v: cur.runs }],
+facts: [{ k: 'Batch', v: cur.section }, { k: 'Students', v: cur.students }, { k: 'Schedule', v: cur.schedule }, { k: 'Runs', v: cur.runs }],
 reqChip: 'font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; ' + (missing === 0 ? 'background: #DDF5EF; color: #0F6B5A;' : 'background: #FFEDDF; color: #B4480C;'),
 card: 'background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 12px;',
 lbl: 'display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700;',

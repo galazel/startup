@@ -259,7 +259,7 @@ return {
   nStu: nS, stuFee: fmt(enrollmentSubtotal), stuDec: () => this.setState({ nStu: Math.max(0, nS - 5) }), stuInc: () => this.setState({ nStu: Math.min(500, nS + 5) }),
   seats: [['Super admin', 'Included', 'The owner. Full access, withdrawals and billing.', 0, null],
     ['Co-admin', fmt(SEAT_FEE) + ' / month', 'Moderates the areas you pick: content, students, finance.', nC, 'nCo'],
-    ['Instructor', fmt(SEAT_FEE) + ' / month', 'Teaches assigned courses, builds assessments, grades.', nI, 'nInst']].map(([name, price, what, cnt, key]) => ({ name, price, what, n: cnt, fixed: !key, adjustable: !!key,
+    ['Instructor', fmt(SEAT_FEE) + ' / month', 'Teaches assigned programs, builds assessments, grades.', nI, 'nInst']].map(([name, price, what, cnt, key]) => ({ name, price, what, n: cnt, fixed: !key, adjustable: !!key,
       dec: () => key && this.setState({ [key]: Math.max(0, cnt - 1) }), inc: () => key && this.setState({ [key]: Math.min(50, cnt + 1) }) })),
   seatTotal: fmt(seatMonthly + enrollmentSubtotal), seatYear: fmt(seatMonthly * 10),
   seatSummary: nC + ' co-admin' + (nC === 1 ? '' : 's') + ' + ' + nI + ' instructor' + (nI === 1 ? '' : 's') + ' + ' + nS + ' new student' + (nS === 1 ? '' : 's') + ' (super admin included)',
