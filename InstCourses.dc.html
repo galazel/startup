@@ -26,8 +26,10 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 .assigned-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .risk-toggle{display:flex;align-items:center;gap:10px;background:none;border:none;padding:2px 0;color:#a33d09;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .risk-stack{display:flex;padding-left:8px}
-.risk-stack span,.risk-face{display:grid;place-items:center;width:34px;height:34px;box-sizing:border-box;border:2px solid white;border-radius:50%;font-size:11px;font-weight:800;color:#151c37}
-.risk-stack span{margin-left:-8px;position:relative}
+.risk-stack span,.risk-face{display:grid;place-items:center;position:relative;overflow:hidden;width:44px;height:44px;box-sizing:border-box;border:2px solid white;border-radius:50%;font-size:11px;font-weight:800;color:#151c37}
+.risk-stack span{margin-left:-8px}
+.risk-face i,.risk-stack i{position:absolute;inset:0;background-repeat:no-repeat;background-size:cover;background-position:center}
+.risk-stack .risk-more{background:#59647a;color:white;font-size:13px}
 .risk-stack span:hover{z-index:1;outline:1px solid #e98b51}
 .risk-arrow{margin-left:auto;font-size:18px}
 .risk-toggle[aria-expanded=true] .risk-arrow{transform:rotate(180deg)}
@@ -109,14 +111,14 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 </div>
 <sc-if value="{{ c.riskCount }}">
 <button class="risk-toggle" type="button" aria-expanded="{{ c.riskExpanded }}" onClick="{{ c.toggleRisk }}">
-<span class="risk-stack"><sc-for list="{{ c.avatars }}" as="a"><span title="{{ a.name }}" style="background:{{ a.bg }}">{{ a.ini }}</span></sc-for></span>
+<span class="risk-stack"><sc-for list="{{ c.avatars }}" as="a"><span title="{{ a.name }}" style="background:{{ a.bg }}">{{ a.ini }}<i aria-hidden="true" style="{{ a.portrait }}"></i></span></sc-for><sc-if value="{{ c.surplus }}"><span class="risk-more">+{{ c.surplus }}</span></sc-if></span>
 <span>{{ c.riskCount }} at risk</span><span class="risk-arrow" aria-hidden="true">⌄</span>
 </button>
 <sc-if value="{{ c.showRisk }}">
 <div class="risk-list">
 <sc-for list="{{ c.risks }}" as="s">
 <div class="risk-row">
-<span class="risk-face" style="background:{{ s.bg }}">{{ s.ini }}</span>
+<span class="risk-face" style="background:{{ s.bg }}">{{ s.ini }}<i aria-hidden="true" style="{{ s.portrait }}"></i></span>
 <div><b>{{ s.name }}</b><div>{{ s.why }}</div><div>Weakest topic · {{ s.weak }}</div></div>
 <button type="button" onClick="{{ s.nudge }}" disabled="{{ s.nudged }}">{{ s.btnLabel }}</button>
 </div>
@@ -580,6 +582,28 @@ const reqList = required.sort((a, b) => a.ok - b.ok).map(r => ({ ...r, status: r
 chip: 'font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; ' + (r.ok ? 'background: #DDF5EF; color: #0F6B5A;' : 'background: #FFEDDF; color: #B4480C;'),
 btn: 'padding: 5px 12px; border-radius: 8px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; ' + (r.ok ? 'background: #FFFFFF; border: 1px solid #C4CAD9; color: #10162F;' : 'background: #0F6B5A; border: 1px solid #0F6B5A; color: #FFFFFF;') }));
 const missing = reqTotal - reqBuilt;
+// Sample portraits use a square window on a 320px-wide version of each local group photo.
+const study='about-study-group.webp', team='careers-team.png', pair='program-covers/upcat.webp';
+const portraits={
+ 'paolo.reyes':[pair,120,52,93], 'liza.m':[study,242,49,54], 'jon.dp':[team,249,54,50],
+ 'kim.s':[pair,210,56,90], 'nina.c':[team,171,77,53],
+ 'eli.r':[study,81,49,53], 'mia.f':[team,222,109,55],
+ 'jade.t':[study,125,25,49], 'leo.g':[team,284,97,56], 'ana.y':['program-covers/let.webp',164,41,78]
+};
+function portraitFor(person,photo){
+if(photo){
+  try {
+    const url=new URL(photo,location.href);
+    if(url.protocol==='https:' || url.origin===location.origin)
+      return 'background-image:url("'+url.href+'")';
+  } catch { return ''; }
+}
+if(!person.id.endsWith('@[EMAIL]')) return '';
+const crop=portraits[person.id.split('@')[0]];
+if(!crop) return '';
+const [file,x,y,size]=crop, scale=40/size;
+return 'background-image:url('+file+');background-size:'+320*scale+'px auto;background-position:'+(20-x*scale)+'px '+(20-y*scale)+'px';
+}
 const courses = COURSES.map((c, i) => {
 const on = st.c === i;
 const modules = TREE.filter((m,j)=>c.scopeIdx===null || c.scopeIdx===j).flatMap(m=>m.middles);
@@ -593,12 +617,12 @@ if(!sample || !['At risk','Inactive','Integrity'].includes(sample[8])) return []
 const key=c.portalCourse+':'+person.id;
 const nudged=!!st.nudged[key];
 const why=sample[8]==='Inactive'?'Last active '+person.active:sample[8]==='Integrity'?'Mock assessment forfeited':person.name==='Paolo Reyes'?'Mock score fell from 58% to 49%':'Mock score · '+person.mock;
-return [{...person,why,weak:sample[7],nudged,btnLabel:nudged?'✓ Nudged':'Nudge',
+return [{...person,portrait:portraitFor(person,row[9]),why,weak:sample[7],nudged,btnLabel:nudged?'✓ Nudged':'Nudge',
 nudge:()=>this.setState({nudged:{...this.state.nudged,[key]:true}})}];
 });
 const showRisk=st.riskProgram===i;
 const due = on ? missing : modules.filter(m=>!m.exam).length + lessons.filter(l=>!l[2]).length + (c.scopeIdx===null ? TREE.length-1 : 0);
- return { ...c, risks,avatars:risks.slice(0,5),riskCount:risks.length,showRisk,riskExpanded:String(showRisk),toggleRisk:()=>this.setState({riskProgram:showRisk?null:i}), exam:c.exam || 'BOARD EXAM · TEACHERS', cover:'program-covers/'+(c.cover || (i===0?'let':'let-math'))+'.webp', dates:programCatalog.portalDates(c.portalCourse), delivery: programCatalog.formatLabel(programCatalog.portalDelivery(c.portalCourse)), isOn: on, on: on ? 'true' : 'false', liveLabel:published+(published===1?' lesson live':' lessons live'), missing:due,
+ return { ...c, risks,avatars:risks.slice(0,4),surplus:Math.max(0,risks.length-4),riskCount:risks.length,showRisk,riskExpanded:String(showRisk),toggleRisk:()=>this.setState({riskProgram:showRisk?null:i}), exam:c.exam || 'BOARD EXAM · TEACHERS', cover:'program-covers/'+(c.cover || (i===0?'let':'let-math'))+'.webp', dates:programCatalog.portalDates(c.portalCourse), delivery: programCatalog.formatLabel(programCatalog.portalDelivery(c.portalCourse)), isOn: on, on: on ? 'true' : 'false', liveLabel:published+(published===1?' lesson live':' lessons live'), missing:due,
 missStyle: 'padding: 4px 10px; border-radius: 999px; ' + (due ? 'background: #FFEDDF; color: #B4480C;' : 'background: #DDF5EF; color: #0F6B5A;'),
 pick: () => this.setState({ c: i, editing: null }), open: () => {this.setState({ c:i, view:'course', editing:null, tab:st.target||'curr',target:null });window.scrollTo(0,0);}, tag: i === 0 ? 'LET' : 'MATH', banner: i === 0 ? 'linear-gradient(135deg, #DDF5EF, #7FD8C4)' : 'linear-gradient(135deg, #FFF4D1, #FFC93C)',
 style: 'text-align: left; display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 20px; font: inherit; color: #10162F; cursor: pointer; background: #FFFFFF; ' + (on ? 'border: 2px solid #0F6B5A; box-shadow: 0 8px 22px rgba(15,107,90,0.12);' : 'border: 2px solid #E3E7F0;') }; });
