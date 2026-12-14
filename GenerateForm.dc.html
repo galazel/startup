@@ -148,8 +148,8 @@ const F = [
 ['Fill in the blanks', 'A passage with its key terms blanked, answered from a candidate list. Marked by exact match.'],
 ['Descriptive', 'Explain, compare or justify in writing. Marked on meaning.'],
 ['Problem solving', 'Work out a quantity and show the steps. Answers in equations; marked on the mathematics, with method marks.'],
-['Programming', 'The learner writes a program; it runs and its output is checked. Saved as a critical-thinking item.'],
-['Diagram', 'The learner builds a model — ERD, UML class, flowchart and more — marked against a model answer.']
+['True or false', 'Judge a clear statement as true or false. Useful for checking concepts, rules, and common misconceptions.'],
+['Case-based · multiple items', 'Read one shared case or situation, then answer several related questions about it.']
 ];
 const formats = F.map(([t, d], i) => { const on = !!st.formats[i]; return { t, d, on, style: card(on), toggle: () => this.setState({ formats: { ...this.state.formats, [i]: !this.state.formats[i] } }) }; });
 const M = [['all', 'Generate everything', 'Builds the whole ' + offering + ' without stopping — curriculum, lessons, quizzes, exams, and the question bank. Everything is saved as drafts for you to edit afterwards.'],

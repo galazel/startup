@@ -109,14 +109,14 @@ class Component extends DCLogic {
 constructor(props) { super(props); this.state = { tab: 'builder', cards: [], bank: window.RebyuContent.read('question-bank', []), saved: 0, q: '', typeF: 'all', typeQuery: '' }; }
 renderVals() {
 const st = this.state;
-const TYPES = [['mc', 'Multiple Choice', '☰'], ['ma', 'Multiple Answer', '✓'], ['sa', 'Short Answer', '▭'], ['fb', 'Fill in the Blanks', '✎'], ['de', 'Descriptive', '¶'], ['ps', 'Problem Solving', '√x'], ['pr', 'Programming', '</>'], ['dg', 'Diagram', '⧉'], ['mp', 'Shared situation · multiple items', '▤']];
+const TYPES = [['mc', 'Multiple Choice', '☰'], ['ma', 'Multiple Answer', '✓'], ['tf', 'True or False', '◉'], ['sa', 'Short Answer', '▭'], ['fb', 'Fill in the Blanks', '✎'], ['de', 'Descriptive', '¶'], ['ps', 'Problem Solving', '√x'], ['mp', 'Case-based · multiple items', '▤']];
 const content = window.RebyuContent;
 const nameOf = k => NAME[k] || content.questions[k]?.name || k;
 const NAME = {}; const ICON = {}; TYPES.forEach(([k, n, i]) => { NAME[k] = n; ICON[k] = i; });
-NAME.mp = 'Shared situation · multiple items';
+NAME.mp = 'Case-based · multiple items';
 const tile = (k, label, icon) => ({ label, icon, add: () => {
 const id = crypto.randomUUID();
-const data = k === 'mp' ? { passage: '', items: [{ prompt: '', kind: 'sa', answer: '' }, { prompt: '', kind: 'sa', answer: '' }, { prompt: '', kind: 'sa', answer: '' }] } : { ...content.questions[k]?.defaults };
+const data = k === 'mp' ? { passage: '', items: [{ prompt: '', kind: 'sa', answer: '' }, { prompt: '', kind: 'sa', answer: '' }, { prompt: '', kind: 'sa', answer: '' }] } : k === 'tf' ? { prompt:'', choices:['True','False'], keys:[0], explanation:'', mistake:'' } : { ...content.questions[k]?.defaults };
 this.setState({ cards: [...this.state.cards, { k, id, data, lesson: '', diff: 'Medium' }], saved: 0, bankError: '' });
 } });
 const typeGroups = [['Core question types', TYPES.map(([k, label, icon]) => tile(k, label, icon))],
@@ -147,9 +147,9 @@ languages: ['Python', 'JavaScript', 'Java', 'C#', 'C', 'C++', 'SQL'].map(name =>
 lessons: ['Linear equations', 'Quadratic functions', 'Circles: arcs and inscribed angles', 'Area and perimeter'].map(name => ({ name, selected: c.lesson === name })),
 difficulties: ['Medium', 'Easy', 'Hard'].map(name => ({ name, selected: c.diff === name })), removeLabel: 'Remove question ' + (i + 1), group: 'q' + c.id,
 remove: () => this.setState({ cards: this.state.cards.filter(x => x.id !== c.id) }),
-stem: c.data.prompt || "", choice: k === 'mc' || k === 'ma', inputType: k === 'ma' ? 'checkbox' : 'radio',
-options: ['A', 'B', 'C', 'D'].map((l, j) => ({
-l, key: (data.keys || [0]).includes(j), value: data.choices?.[j] || '',
+stem: c.data.prompt || "", choice: k === 'mc' || k === 'ma' || k === 'tf', inputType: k === 'ma' ? 'checkbox' : 'radio',
+options: (k === 'tf' ? ['A','B'] : ['A', 'B', 'C', 'D']).map((l, j) => ({
+l: k === 'tf' ? ['True','False'][j] : l, key: (data.keys || [0]).includes(j), value: k === 'tf' ? ['True','False'][j] : data.choices?.[j] || '',
 onKey: event => {
 const keys = k === 'ma' ? [...(data.keys || [0]).filter(key => key !== j), ...(event.target.checked ? [j] : [])] : [j];
 setCard(c.id, { data: { ...data, keys } });
@@ -158,8 +158,8 @@ onValue: event => {
 const choices = ['A', 'B', 'C', 'D'].map((_, i) => i === j ? event.target.value : data.choices?.[i] || '');
 setCard(c.id, { data: { ...data, choices } });
 }
-})), keyHint: k === 'ma' ? 'Tick every right option. Marked right only when all are ticked.' : 'Tick the one right answer.',
-short: k === 'sa', blanks: k === 'fb', written: k === 'de' || k === 'ps', code: k === 'pr', diagram: k === 'dg',
+})), keyHint: k === 'ma' ? 'Tick every right option. Marked right only when all are ticked.' : k === 'tf' ? 'Tick the correct True or False response.' : 'Tick the one right answer.',
+short: k === 'sa', blanks: k === 'fb', written: k === 'de' || k === 'ps', code: false, diagram: false,
 answerLabel: k === 'ps' ? 'Model solution with steps' : 'Model answer', answerPh: k === 'ps' ? '3x − 7 = 11\n3x = 18\nx = 6' : 'What a full-marks answer says. Marked on meaning.', font: k === 'ps' ? 'Georgia, serif' : 'inherit',
 stemPh: k === 'pr' ? 'Describe the program the learner must write…' : k === 'dg' ? 'Describe the model to draw…' : 'Write the question…' }; });
 const tab = (on) => 'padding: 10px 16px; border-radius: 11px; border: 0; font: inherit; font-weight: 700; cursor: pointer; ' + (on ? 'background: #FFFFFF; color: #3B3FD8; box-shadow: 0 1px 3px rgba(16,22,47,0.12);' : 'background: transparent; color: #4A5270;');

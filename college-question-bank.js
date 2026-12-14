@@ -45,10 +45,10 @@
   };
   const subjects = Object.keys(bank);
   const types = {
-    mc: 'Multiple Choice', ma: 'Multiple Answer', tf: 'True or False', sa: 'Short Answer', mp: 'Shared situation · multiple items',
-    fb: 'Fill in the Blanks', de: 'Descriptive', ps: 'Problem Solving', pr: 'Programming', dg: 'Diagram',
+    mc: 'Multiple Choice', ma: 'Multiple Answer', tf: 'True or False', sa: 'Short Answer', mp: 'Case-based · multiple items',
+    fb: 'Fill in the Blanks', de: 'Descriptive', ps: 'Problem Solving',
   };
-  const written = new Set(['de', 'ps', 'pr', 'dg']);
+  const written = new Set(['de', 'ps']);
   const initialKinds = ['mc'];
   const supplements = [
     ['English', 'ma', 'Core concepts', 'Which words are verbs?', { choices: ['Think', 'Quiet', 'Write', 'Notebook'], keys: [0, 2] }],
@@ -61,21 +61,20 @@
     ['Mathematics', 'sa', 'Functions & graphs', 'What is the slope of y = 3x − 2?', { accepted: ['3', '+3'] }],
     ['Mathematics', 'fb', 'Fractions, decimals & percents', 'Complete the two blanks: 0.25 = ___/100 = ___%.', { blanks: [['25'], ['25', '25%']] }],
     ['Mathematics', 'ps', 'Circles: arcs and inscribed angles', 'Find the area of a circle with radius 6 cm. Show your steps.', { model: 'Use A = πr². With r = 6 cm, the area is 36π cm².' }],
-    ['Mathematics', 'pr', 'Word problems', 'Write a function that returns the average of two numbers.', { model: 'Example in Python:\ndef average(a, b):\n    return (a + b) / 2' }],
-    ['Mathematics', 'dg', 'Angles and triangles', 'Sketch or describe a triangle and label its three vertices and one exterior angle.', { model: 'Draw triangle ABC, extend BC to D, and label angle ACD as the exterior angle at C.' }],
+    ['Mathematics', 'tf', 'Circles: arcs and inscribed angles', 'An inscribed angle is half the measure of its intercepted arc.', { choices: ['True', 'False'], answer: 0 }],
+    ['Mathematics', 'tf', 'Fractions, decimals & percents', 'A ratio remains equivalent when both terms are multiplied by the same nonzero number.', { choices: ['True', 'False'], answer: 0 }],
     ['Science', 'ma', 'Energy and work', 'Which of these are renewable energy sources?', { choices: ['Sunlight', 'Coal', 'Wind', 'Natural gas'], keys: [0, 2] }],
     ['Science', 'tf', 'Waves and light', 'Sound can travel through a vacuum.', { choices: ['True', 'False'], answer: 1 }],
     ['Science', 'sa', 'Cells', 'Name the process in which plants use light energy to make sugars.', { accepted: ['photosynthesis'] }],
     ['Science', 'fb', 'Matter and atoms', 'Complete the statement: A solid becomes a liquid through ___.', { blanks: [['melting', 'fusion']] }],
     ['Science', 'de', 'Motion', 'Explain how a controlled experiment can test how the angle of a ramp affects the speed of a toy car.', { model: 'Change the ramp angle while using the same toy car and surface. Measure its speed over the same distance at each angle.' }],
     ['Science', 'ps', 'Motion', 'A runner travels 100 meters in 20 seconds. Find the average speed and show your work.', { model: 'Average speed = distance ÷ time = 100 m ÷ 20 s = 5 m/s.' }],
-    ['Science', 'dg', 'Weather and climate', 'Represent the water cycle with labeled arrows between at least three stages.', { model: 'Surface water → evaporation → condensation in clouds → precipitation → collection at the surface.' }],
+    ['Science', 'tf', 'Cells', 'The cell membrane helps regulate what enters and leaves a cell.', { choices: ['True', 'False'], answer: 0 }],
     ['Reading Comprehension', 'tf', 'Core concepts', 'A passage’s supporting details can help identify its main idea.', { choices: ['True', 'False'], answer: 0 }],
     ['Reading Comprehension', 'de', 'Past-style questions', 'A school opened its library on Saturdays after surveying students. What evidence would help determine whether the longer hours met students’ needs?', { model: 'Compare weekend visits and student feedback before and after the change, while taking the previous opening schedule into account.' }],
     ['Filipino', 'sa', 'Key terms', 'Ano ang kasingkahulugan ng “mabilis”?', { accepted: ['matulin', 'maliksi'] }],
     ['Filipino', 'fb', 'Common question types', 'Kumpletuhin ang salawikain: “Kung may tiyaga, may ___.”', { blanks: [['nilaga']] }],
-    ['Abstract Reasoning', 'pr', 'Common question types', 'Write a function that returns the next number in the sequence 2, 4, 8, 16, … given the current number.', { model: 'Return the current number times two. For example: return current * 2.' }],
-    ['Abstract Reasoning', 'dg', 'Core concepts', 'Represent the repeating pattern circle, square, triangle with two full cycles.', { model: '○ → □ → △ → ○ → □ → △' }],
+    ['Abstract Reasoning', 'tf', 'Core concepts', 'A sequence that doubles each term grows by a constant difference.', { choices: ['True', 'False'], answer: 1 }],
     ['Mathematics', 'mp', 'Soil mechanics', 'A triaxial test is performed on a cohesionless soil. The sample fails under a confining pressure σ₃ = 250 kPa and an axial deviator stress Δσd = 400 kPa.', { items: [
       { stem: 'Determine the soil’s angle of internal friction.', choices: ['20°', '26°', '35°', '45°'], answer: 1 },
       { stem: 'Determine the shear stress, in kPa, at the failure plane.', choices: ['179 kPa', '200 kPa', '361 kPa', '450 kPa'], answer: 0 },
