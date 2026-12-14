@@ -11,6 +11,32 @@
     { id: 'ENR-3002', course: 2, name: 'Kim Santos', email: 'kim.s@email.ph', enrolled: '2026-11-18', activity: 'Nov 18', format: 'Hybrid', status: 'Paid', amount: 8000, progress: 54, attendancePercent: 90, assessmentScore: 79 }
   ];
   const labels = ['LET Full Review 2027', 'Nursing Licensure (NLE) Review', 'Criminologist Licensure (CLE) Review', 'LET Secondary Math Major', 'Psychometrician Board Review'];
+  // Demo assessment percentages by enrollment. Keep these independent of overall scores.
+  const sampleTopics = [
+    [['ENR-1001', 'ENR-1002', 'ENR-1004'], [
+      ['Test construction and item analysis', 38, 52, 24],
+      ['Circles: arcs and inscribed angles', 44, 78, 10],
+      ['Literature: Philippine and world', 80, 48, 25],
+      ['Quadratic functions', 63, 81, 27],
+      ['Reading comprehension strategies', 88, 94, 71]
+    ]],
+    [['ENR-2001', 'ENR-2002'], [
+      ['Medication calculations', 55, 65],
+      ['Patient prioritization', 60, 85],
+      ['Vital signs interpretation', 80, 70]
+    ]],
+    [['ENR-3001', 'ENR-3002'], [
+      ['Evidence classification', 70, 55],
+      ['Criminal procedure', 85, 65],
+      ['Forensic science', 95, 70]
+    ]]
+  ];
+  for (const [ids, topics] of sampleTopics) {
+    ids.forEach((id, index) => {
+      const row = seed.find(s => s.id === id);
+      row.topicScores = Object.fromEntries(topics.map(([topic, ...scores]) => [topic, scores[index]]));
+    });
+  }
   function all() {
     try {
       const stored = JSON.parse(localStorage.getItem(KEY) || 'null');

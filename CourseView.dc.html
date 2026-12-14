@@ -6,7 +6,7 @@
 <title>Rebyu — Course (educator)</title>
 <script src="./support.js"></script>
 <script src="./program-catalog.js?v=3"></script>
-<script src="./educator-records.js"></script>
+<script src="./educator-records.js?v=2"></script>
 </head>
 <body>
 <x-dc>
@@ -90,6 +90,16 @@ body{margin:0;background:#F5F7FB}
 .ca-status[data-state="Passing"]{color:#066354;background:#def6ef}
 @container(max-width:880px){.ca-grid{grid-template-columns:1fr}}
 @container(max-width:460px){.ca-metric{grid-template-columns:1fr;gap:6px}.ca .cv-panel{padding:14px}}
+.ca-topics details{border-top:1px solid #e6eaf4}
+.ca-topics p{margin-bottom:16px}
+.ca-topics summary{cursor:pointer;padding:16px 0}
+.ca-topics summary::marker{color:#494de2}
+.ca-topic{display:inline-grid;width:calc(100% - 24px);grid-template-columns:minmax(180px,1.5fr) minmax(120px,1fr) 145px 125px;align-items:center;gap:18px;vertical-align:middle}
+.ca-topic .ca-track span{background:#df7735}
+.ca-topic-list{background:#f6f8fc;border-radius:12px;padding:6px 16px;margin-bottom:12px}
+.ca-topic-list div{display:flex;align-items:center;gap:12px;padding:10px 0}
+.ca-topic-list strong{margin-left:auto;color:#98400b}
+@container(max-width:760px){.ca-topic{grid-template-columns:1fr auto;gap:10px}.ca-topic b,.ca-topic .ca-track{grid-column:1/-1}}
 .cv-roster-body{overflow-x:auto;padding:4px 12px}
 .cv-roster-body p{margin:14px 6px;color:#525e7a}
 </style>
@@ -232,6 +242,25 @@ body{margin:0;background:#F5F7FB}
 </div>
 <sc-if value="{{ report.empty }}"><div class="cv-panel">No paid enrollments recorded for this selection.</div></sc-if>
 <sc-if value="{{ report.hasData }}">
+<section class="cv-panel ca-topics">
+<h3>Topics to review</h3>
+<p>{{ report.topicNote }}</p>
+<sc-for list="{{ report.topics }}" as="topic">
+<details>
+<summary><span class="ca-topic">
+<b>{{ topic.name }}</b>
+<span class="ca-track" aria-hidden="true"><span style="{{ topic.width }}"></span></span>
+<span>{{ topic.count }} below 75%</span>
+<small>Avg. score · {{ topic.average }}</small>
+</span></summary>
+<div class="ca-topic-list">
+<sc-for list="{{ topic.learners }}" as="learner">
+<div><b>{{ learner.name }}</b><small class="ca-key" data-kind="{{ learner.format }}">{{ learner.format }}</small><strong>{{ learner.score }}</strong></div>
+</sc-for>
+</div>
+</details>
+</sc-for>
+</section>
 <div class="ca-grid">
 <section class="cv-panel">
 <div class="cv-row"><h3>Performance by format</h3>
@@ -310,6 +339,27 @@ analytics(students, formats) {
   const valid = n => Number.isFinite(n) && n >= 0 && n <= 100;
   const percent = n => valid(n) ? Math.round(n) + '%' : '—';
   const scored = s => valid(s.assessmentScore);
+  const byTopic = new Map();
+  for (const student of records) {
+    for (const [name, score] of Object.entries(student.topicScores || {})) {
+      if (!valid(score)) continue;
+      if (!byTopic.has(name)) byTopic.set(name, []);
+      byTopic.get(name).push({ name:student.name, format:student.format, score });
+    }
+  }
+  const topics = Array.from(byTopic, ([name, attempts]) => {
+    const struggling = attempts.filter(a => a.score < 75).sort((a,b) => a.score-b.score);
+    const share = struggling.length / attempts.length;
+    const mean = attempts.reduce((sum,a) => sum + a.score, 0) / attempts.length;
+    return {
+      name, share, mean, average:percent(mean), width:'width:' + share*100 + '%',
+      count: struggling.length + ' of ' + attempts.length,
+      learners: struggling.map(a => ({ ...a, score:a.score + '%' }))
+    };
+  }).filter(t => t.share > 0).sort((a,b) => b.share-a.share || a.mean-b.mean);
+  const topicNote = !byTopic.size ? 'No topic scores recorded yet.'
+    : !topics.length ? 'All recorded topic scores meet the 75% target.'
+    : 'Sample topic scores, ranked by the share of learners below 75%. Expand a topic to see who needs review.';
   const below = s => scored(s) && s.assessmentScore < 75;
   const groups = formats.map(format => {
     const members = records.filter(s => s.format === format);
@@ -356,7 +406,7 @@ analytics(students, formats) {
       progress:percent(s.progress), attendance:percent(s.attendancePercent)
     }));
   return {
-    empty:!records.length, hasData:!!records.length, groups, metrics, bands,
+    empty:!records.length, hasData:!!records.length, groups, metrics, bands, topics, topicNote,
     coverage:records.length + (records.length === 1 ? ' paid sample record' : ' paid sample records'),
     summary:(total ? records.filter(below).length + ' of ' + total + ' scored below the 75% pass mark.' : 'No scores recorded yet.') + (missing && total ? ' Unscored learners · ' + missing : ''),
     rows, rowCount:rows.length, noRows:!rows.length, selection,
