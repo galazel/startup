@@ -63,13 +63,14 @@
 <div><b>{{ summary }}</b><small>Blank scores are ungraded.</small></div>
 </div>
 <div style="overflow:auto"><table>
-<thead><tr><th>Learner</th><th>Score / {{ max }}</th><th>Grade</th><th>Feedback</th></tr></thead>
+<thead><tr><th>Learner</th><th>Submission</th><th>Score / {{ max }}</th><th>Grade</th><th>Feedback</th></tr></thead>
 <tbody><sc-for list="{{ rows }}" as="r"><tr><td><b>{{ r.name }}</b><small>{{ r.batch }}</small></td>
+<td style="min-width:170px;max-width:350px"><sc-if value="{{ r.missing }}">No submission</sc-if><sc-if value="{{ r.work }}"><details><summary style="cursor:pointer;color:#096554">View work</summary><small>{{ r.work.stamp }}</small><small>{{ r.work.text }}</small><sc-if value="{{ r.work.url }}"><a style="display:inline-block;margin-top:8px" href="{{ r.work.url }}" target="_blank" rel="noopener noreferrer">Open link ↗</a></sc-if></details></sc-if></td>
 <td><input aria-label="Score for {{ r.name }}" type="number" min="0" max="{{ max }}" step="any" value="{{ r.score }}" onChange="{{ r.mark }}"></td>
 <td>{{ r.grade }}</td><td><input type="text" aria-label="Feedback for {{ r.name }}" placeholder="Add feedback" value="{{ r.comment }}" onChange="{{ r.feedback }}"></td></tr></sc-for></tbody>
 </table></div>
 </sc-if>
-<footer class="line"><small>Instructor preview · Saved in this browser only. Learners won’t receive these updates.</small><b role="status" style="color:#a64010">{{ warning }}</b></footer>
+<footer class="line"><small>Instructor preview · Saved in this browser only. Hybrid learners can access this work in My programs on this device.</small><b role="status" style="color:#a64010">{{ warning }}</b></footer>
 </section>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{}'>
@@ -78,19 +79,28 @@ constructor(props) {
   super(props);
   this.state = { byProgram:{} };
 }
+componentDidMount() {
+  this.refresh = e => {
+    if (e.key === hybridWork.key(this.props.program)) this.setState({byProgram:{}});
+    else if (e.key?.startsWith('rebyu-work-')) this.setState({});
+  };
+  window.addEventListener('storage',this.refresh);
+}
+componentWillUnmount(){ window.removeEventListener('storage',this.refresh); }
 renderVals() {
   const {program,mode,roster=[],navigate} = this.props;
-  const key = 'rebyu-instructor-tools-ana-' + program;
+  const key = hybridWork.key(program);
   const assignments = mode === 'assignments', resources = mode === 'resources', gradebook = mode === 'gradebook';
   let data = this.state.byProgram[program];
   if (!data) {
     data = { tasks:[], links:[], batch:'', warning:'' };
     try {
-      const saved = JSON.parse(localStorage.getItem(key));
+      const saved = hybridWork.read(program);
       if (Array.isArray(saved?.tasks) && Array.isArray(saved?.links)) Object.assign(data,{tasks:saved.tasks,links:saved.links});
     } catch { data.warning = 'Could not load local records.'; }
   }
   const change = (patch,persist=false) => {
+    if (persist && this.props.ended) return this.setState({byProgram:{...this.state.byProgram,[program]:{...data,warning:'This batch has ended. Its records are read-only.'}}});
     const next = {...data,warning:'',...patch};
     if (persist) {
       try { localStorage.setItem(key, JSON.stringify({tasks:next.tasks,links:next.links})); }
@@ -131,7 +141,9 @@ renderVals() {
       change({tasks:data.tasks.map(t=>t.id===current.id ? {...t,grades}:t),
         assignments:data.assignments?.id===current.id ? {...data.assignments,grades} : data.assignments},true);
     };
-    return {...r,score,comment,grade:score===''?'—':Math.round(score/current.points*100)+'%',
+    let work;
+    try { work=hybridWork.work(program,current.id,r.id); } catch {}
+    return {...r,work,missing:!work,score,comment,grade:score===''?'—':Math.round(score/current.points*100)+'%',
       feedback:e=>record({comment:e.target.value}),
       mark:e=>{
         const value=e.target.value, n=Number(value);
@@ -148,9 +160,9 @@ renderVals() {
     a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv.map(row=>row.map(escape).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
     a.download='grades-'+current.id+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
   };
-  return {assignments,resources,gradebook,editingList:!gradebook,canExport:gradebook && !!current,
+  return {assignments,resources,gradebook,editingList:!gradebook&&!this.props.ended,canExport:gradebook && !!current,
     heading:assignments?'Assignments':resources?'Resources':'Gradebook',
-    hint:assignments?'Plan work for the program and track grading.':resources?'Keep teaching materials together.':'Record assignment scores and feedback for your current learners.',
+    hint:assignments?'Plan work for the program and track grading.':resources?'Share links with Hybrid learners.':'Record assignment scores and feedback for your current learners.',
     newLabel:resources?'+ Add link':'+ New assignment',kind:resources?'link':'assignment',
     editor:!!data[mode],draft,title:update('title'),due:update('due'),points:update('points'),note:update('note'),url:update('url'),
     create:()=>change({[mode]:{title:'',points:100,due:'',note:'',url:'',grades:{}}}),cancel:()=>change({[mode]:null}),save,

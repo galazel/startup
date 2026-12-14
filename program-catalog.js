@@ -103,8 +103,21 @@
   }
 
   function savePortalCourseDetails(courseIndex, details, educatorId = 'bituin') {
-    localStorage.setItem('rebyu-course-details-' + educatorId + '-' + courseIndex, JSON.stringify(details));
+    const previous = portalCourseDetails(courseIndex,educatorId);
+    localStorage.setItem('rebyu-course-details-' + educatorId + '-' + courseIndex, JSON.stringify({...previous,...details}));
   }
 
-  window.programCatalog = { list, forEducator, formatLabel, formatBadge, enrolled, enroll, diagnostic, saveDiagnostic, portalDelivery, savePortalDelivery, portalPrices, savePortalPrices, portalCourseDetails, savePortalCourseDetails };
+  function portalDates(index, educator = 'bituin') {
+    const defaults = {0:['2027-01-11','2027-09-26'],3:['2027-01-11','2027-03-07']};
+    const [startDate='',endDate=''] = defaults[index] || [];
+    const dates = portalCourseDetails(index,educator,{startDate,endDate});
+    const display = value => {
+      const date = new Date(value+'T12:00:00');
+      return Number.isFinite(+date) ? date.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) : 'Not set';
+    };
+    const today = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Manila'}).format(new Date());
+    const ended = !!dates.endDate && dates.endDate < today;
+    return {ended,run:dates.run || '',today,startDate:dates.startDate,endDate:dates.endDate,start:display(dates.startDate),end:display(dates.endDate)};
+  }
+  window.programCatalog = { portalDates, list, forEducator, formatLabel, formatBadge, enrolled, enroll, diagnostic, saveDiagnostic, portalDelivery, savePortalDelivery, portalPrices, savePortalPrices, portalCourseDetails, savePortalCourseDetails };
 })();

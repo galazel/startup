@@ -7,7 +7,7 @@
 <script src="./support.js"></script>
 <script src="./gift-ledger.js?v=3"></script>
 <script src="./educator-billing.js"></script>
-<script src="./program-catalog.js?v=3"></script>
+<script src="./program-catalog.js?v=4"></script>
 <script src="./rebyu-cart.js"></script>
 <script src="./educator-records.js"></script>
 </head>
@@ -91,9 +91,12 @@ const courses = [
 { name: 'Criminologist Licensure (CLE) Review', batch: 'Rolling', price: '₱8,000', enrolled: 655, status: 'Published' },
 { name: 'LET Secondary Math Major', batch: '8 weeks', price: '₱3,500', enrolled: 0, status: 'Draft' },
 { name: 'Psychometrician Board Review', batch: '10 weeks', price: '₱7,500', enrolled: 0, status: 'Draft' }
-].map((c, index) => { const prices = programCatalog.portalPrices(index); const details = programCatalog.portalCourseDetails(index, 'bituin', {}); const money = value => '₱' + Number(value).toLocaleString('en-PH'); return { ...c, name: details.programTitle || c.name, ...programCatalog.portalDelivery(index), onlinePrice: money(prices.online), hybridPrice: money(prices.hybrid), href: 'CourseView.dc.html?c=' + index,
+].map((c, index) => { const prices = programCatalog.portalPrices(index); const details = programCatalog.portalCourseDetails(index, 'bituin', {}); const money = value => '₱' + Number(value).toLocaleString('en-PH'); const dates=programCatalog.portalDates(index);
+if(dates.run) Object.assign(c,{batch:'New batch',enrolled:0});
+if(dates.ended) c.status='Ended';
+return { ...c, name: details.programTitle || c.name, ...programCatalog.portalDelivery(index), onlinePrice: money(prices.online), hybridPrice: money(prices.hybrid), href: 'CourseView.dc.html?c=' + index,
   statusStyle: pill + (c.status === 'Published' ? 'background: #ECEDFF; color: #3B3FD8;' : 'background: #F0F2F7; color: #4A5270;') }; });
-const allRecords = educatorRecords.all();
+const allRecords = educatorRecords.all().filter(r=>(r.run||'')===programCatalog.portalDates(r.course).run);
 const days = this.state.reportPeriod === 'all' ? Infinity : Number(this.state.reportPeriod);
 const since = days === Infinity ? 0 : Date.now() - days * 86400000;
 const reportRecords = allRecords.filter(record => (this.state.reportProgram === 'All' || record.course === Number(this.state.reportProgram)) && new Date(record.enrolled + 'T23:59:59').getTime() >= since);

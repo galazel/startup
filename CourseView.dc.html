@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebyu — Course (educator)</title>
 <script src="./support.js"></script>
-<script src="./program-catalog.js?v=3"></script>
+<script src="./program-catalog.js?v=4"></script>
 <script src="./educator-records.js?v=3"></script>
 </head>
 <body>
@@ -70,14 +70,14 @@ body{margin:0;background:#F5F7FB}
 <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div role="status" style="background: #DDF5EF; border-radius: 12px; padding: 10px 14px; font-size: 14px">✓ {{ toast }}</div></sc-if>
 <sc-if value="{{ saved }}" hint-placeholder-val="{{ false }}"><div role="status" style="background: #DDF5EF; border-radius: 12px; padding: 10px 14px; font-size: 14px"><b>Draft saved.</b> This is how your program looks. Learners see it once you publish.</div></sc-if>
 
-<div class="cv-row"><a href="Courses.dc.html">← All programs</a><a class="cv-edit" href="{{ editCourseHref }}">Edit program</a></div>
+<div class="cv-row"><a href="Courses.dc.html">← All programs</a><a class="cv-edit" href="{{ editCourseHref }}">{{ editLabel }}</a></div>
 <section class="cv-banner" data-compact="{{ compactBanner }}">
 <img src="{{ cover }}" alt="">
 <div class="cv-copy">
 <div class="cv-person"><span style="{{ statusChip }};width:auto;height:auto">{{ c.status }}</span>{{ c.cat }}</div>
 <h1>{{ c.name }}</h1>
 <p>{{ c.desc }}</p>
-<b>{{ c.batch }} · {{ c.enrolled }} enrolled</b>
+<b>{{ c.batch }} · {{ c.enrolled }} enrolled</b><span>Start date · {{ c.dates.start }}　 End date · {{ c.dates.end }}</span>
 </div>
 </section>
 <nav class="cv-tabs" aria-label="Program sections">
@@ -258,7 +258,7 @@ const baseCourse = COURSES[st.c] || COURSES[3];
 const params = new URLSearchParams(location.search);
 const educatorId = params.get('educator') || 'bituin';
 const savedDetails = programCatalog.portalCourseDetails(st.c, educatorId, {});
-const c = { ...baseCourse, name: savedDetails.programTitle || baseCourse.name, desc: savedDetails.description || baseCourse.desc, cat: savedDetails.category || baseCourse.cat };
+const c = { ...baseCourse, dates:programCatalog.portalDates(st.c,educatorId), name: savedDetails.programTitle || baseCourse.name, desc: savedDetails.description || baseCourse.desc, cat: savedDetails.category || baseCourse.cat };
 const tree = c.name.startsWith('LET') ? LET : GENERIC;
 const reqs = [];
 let middleCount = 0, lessonCount = 0;
@@ -285,7 +285,9 @@ const cantSend = !st.fn.trim() || !st.ln.trim() || !emailOk || dupEmail;
 const assigned = st.inst.map((x, i) => ({ name: x.fn + ' ' + x.ln, email: x.em, ini: (x.fn[0] + x.ln[0]).toUpperCase(), bg: COL[i % COL.length], pending: !!x.pending,
 remove: () => this.setState({ inst: this.state.inst.filter(y => y.em !== x.em), toast: x.fn + ' ' + x.ln + ' was removed from this course.' }) }));
 const studentQuery = st.studentQuery.trim().toLowerCase();
-const programStudents = educatorRecords.all().filter(student => student.course === st.c);
+const programStudents = educatorRecords.all().filter(student => student.course === st.c && (student.run||'')===c.dates.run);
+if (c.dates.run) { c.enrolled=programStudents.length; c.batch='New batch'; }
+if (c.dates.ended) c.status='Ended';
 const students = programStudents.filter(student => (st.studentFormat === 'All' || student.format === st.studentFormat) && (!studentQuery || student.name.toLowerCase().includes(studentQuery) || student.email.toLowerCase().includes(studentQuery))).map(student => ({
   ...student, payment: student.status, date: student.enrolled, totalPaid: educatorRecords.money(student.status === 'Paid' ? student.amount : 0), paymentStyle: 'padding:4px 9px;border-radius:999px;font-size:12px;font-weight:700;' + (student.status === 'Paid' ? 'background:#ECEDFF;color:#3035AA;' : 'background:#FFEDDF;color:#B4480C;'),
 }));
@@ -321,7 +323,7 @@ lbl: 'display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-wei
 field: 'height: 42px; border-radius: 10px; border: 1.5px solid #C4CAD9; padding: 0 10px; font: inherit; font-weight: 500; color: #10162F; background: #FFFFFF; box-sizing: border-box; width: 100%;',
 majors, majorCount: tree.length, middleCount, lessonCount,
 statusChip: 'padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; ' + (pub ? 'background: #DDF5EF; color: #0F6B5A;' : 'background: #FFC93C; color: #10162F;'),
-editCourseHref: "CourseEditor.dc.html?" + new URLSearchParams({ c: st.c, program: c.name, educator: educatorId }),
+editLabel:c.dates.ended?'Schedule next batch':'Edit program', editCourseHref: "CourseEditor.dc.html?" + new URLSearchParams({ c: st.c, program: c.name, educator: educatorId }),
 isCurr: st.tab === 'curr', isStudents: st.tab === 'students', students, noStudents: !students.length, visibleStudents: students.length, studentQuery: st.studentQuery,
 studentFilters: formatFilters('studentFormat'),
 courseId: String(st.c),

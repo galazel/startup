@@ -24,46 +24,6 @@ body{margin:0;background:#F5F7FB}
 <sc-if value="{{ inbox }}"><nav class="teach-nav" aria-label="Class inbox"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2"><button type="button" onClick="{{ t.go }}" aria-current="{{ t.cur }}" style="{{ t.style }}">{{ t.label }}<sc-if value="{{ t.badge }}" hint-placeholder-val="{{ false }}"> <span style="padding: 1px 7px; border-radius: 999px; background: #ECEDFF; color: #3B3FD8; font-size: 11px">{{ t.badge }}</span></sc-if></button></sc-for></nav></sc-if>
 </div>
 
-<!-- ===== ROSTER ===== -->
-<sc-if value="{{ isRoster }}" hint-placeholder-val="{{ true }}">
-<div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px"><sc-for list="{{ stats }}" as="s" hint-placeholder-count="4"><button type="button" onClick="{{ s.pick }}" style="{{ s.style }}"><span style="font-size: 12px; color: #4A5270; font-weight: 600">{{ s.l }}</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800; color: {{ s.ink }}">{{ s.n }}</span></button></sc-for></div>
-<div style="display: flex; gap: 8px; flex-wrap: wrap"><input type="search" value="{{ q }}" onChange="{{ onQ }}" placeholder="Search a learner" style="{{ field }} flex: 1; min-width: 220px"><select value="{{ course }}" onChange="{{ onCourse }}" style="{{ field }} width: auto"><option value="all">Both batches</option><option value="LET">LET Full Review · Batch A</option><option value="MATH">LET Math Major · Batch A</option></select></div>
-
-<div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
-<div style="flex: 3 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; overflow: hidden">
-<div style="display: grid; grid-template-columns: 2fr 1.2fr 1fr 1fr 1.4fr 1fr; gap: 8px; padding: 12px 16px; font-size: 11px; font-weight: 800; letter-spacing: 0.05em; color: #5A6280; text-transform: uppercase; background: #F9FAFC"><span>Learner</span><span>Progress</span><span>Last mock</span><span>Last active</span><span>Weakest topic</span><span>Status</span></div>
-<sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
-<button type="button" onClick="{{ r.pick }}" style="{{ r.style }}">
-<span style="display: flex; gap: 10px; align-items: center"><span style="width: 32px; height: 32px; border-radius: 50%; background: {{ r.bg }}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11px; flex: none">{{ r.ini }}</span><span style="text-align: left"><b style="font-size: 14px">{{ r.name }}</b><br><span style="font-size: 11px; color: #4A5270">{{ r.sec }}</span></span></span>
-<span style="display: flex; gap: 6px; align-items: center"><span style="flex: 1; height: 6px; border-radius: 99px; background: #EEF0F5"><span style="display: block; height: 6px; border-radius: 99px; width: {{ r.prog }}%; background: #0F6B5A"></span></span><span style="font-size: 12px; font-weight: 700">{{ r.prog }}%</span></span>
-<span style="font-weight: 700; color: {{ r.mockInk }}">{{ r.mock }}</span>
-<span style="font-size: 13px; color: #4A5270">{{ r.active }}</span>
-<span style="font-size: 12px; color: #4A5270; text-align: left">{{ r.weak }}</span>
-<span><span style="{{ r.chip }}">{{ r.status }}</span></span>
-</button>
-</sc-for>
-<sc-if value="{{ noRows }}" hint-placeholder-val="{{ false }}"><div style="padding: 20px; text-align: center; color: #4A5270">No learners match.</div></sc-if>
-</div>
-
-<!-- Learner detail -->
-<aside style="flex: 2 1 320px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; gap: 12px; align-items: center"><span style="width: 48px; height: 48px; border-radius: 50%; background: {{ sel.bg }}; display: flex; align-items: center; justify-content: center; font-weight: 800">{{ sel.ini }}</span><div style="flex: 1"><b style="font-size: 18px">{{ sel.name }}</b><div style="font-size: 12px; color: #4A5270">{{ sel.sec }} · enrolled {{ sel.since }}</div></div><span style="{{ sel.chip }}">{{ sel.status }}</span></div>
-<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px"><div style="{{ mini }}"><span style="font-size: 11px; color: #4A5270">Progress</span><b>{{ sel.prog }}%</b></div><div style="{{ mini }}"><span style="font-size: 11px; color: #4A5270">Last mock</span><b>{{ sel.mock }}</b></div><div style="{{ mini }}"><span style="font-size: 11px; color: #4A5270">Attendance</span><b>{{ sel.att }}%</b></div></div>
-<b style="font-size: 14px">Mastery by major category</b>
-<sc-for list="{{ sel.mastery }}" as="m" hint-placeholder-count="3"><div style="display: flex; flex-direction: column; gap: 3px"><div style="display: flex; justify-content: space-between; font-size: 13px"><span>{{ m.t }}</span><b style="color: {{ m.ink }}">{{ m.p }}%</b></div><div style="height: 6px; border-radius: 99px; background: #F0F2F7"><div style="height: 6px; border-radius: 99px; width: {{ m.p }}%; background: {{ m.ink }}"></div></div></div></sc-for>
-<b style="font-size: 14px">Recent attempts</b>
-<sc-for list="{{ sel.attempts }}" as="a" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; gap: 10px; font-size: 13px"><span>{{ a.t }}</span><span style="{{ a.style }}">{{ a.s }}</span></div></sc-for>
-<sc-if value="{{ sel.hasIntegrity }}" hint-placeholder-val="{{ false }}">
-<div style="background: #FFEDDF; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 13px">
-<b style="color: #B4480C">Integrity log · high risk</b>
-<sc-for list="{{ sel.integrity }}" as="e" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; gap: 8px"><span>{{ e.t }}</span><span style="color: #5A6280">{{ e.when }}</span></div></sc-for>
-<span style="font-size: 12px; color: #8A3608">A forfeited attempt scores 0% and gives no XP or mastery.</span>
-</div>
-</sc-if>
-<div style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" disabled="true" title="Messaging is turned off for this section" style="padding: 10px 14px; border-radius: 10px; border: 1px solid #E3E7F0; background: #F5F7FB; color: #8990A8; font: inherit; font-weight: 700">🔒 Message</button></div>
-</aside>
-</div>
-</sc-if>
 
 <!-- ===== Q&A ===== -->
 <sc-if value="{{ isQa }}" hint-placeholder-val="{{ false }}">
@@ -141,37 +101,12 @@ body{margin:0;background:#F5F7FB}
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-let tab = props.tab || 'roster'; try { const t = new URLSearchParams(location.search).get('tab'); if (['grade','roster','qa','ann'].includes(t)) tab = t; } catch (e) {}
-this.state = { tab, sel: 2, q: '', course: 'all', status: 'all', thread: 0, qaFilter: 'open', draft: '', replies: {}, resolved: {}, g: 0, gFilter: 'wait', graded: {}, rub: {}, fbs: {}, annTo: 'LET Full Review 2027 · Batch A', annTitle: '', annBody: '', annEmail: true, annPin: false, posted: [] };
+let tab = props.tab || 'qa'; try { const t = new URLSearchParams(location.search).get('tab'); if (['grade','qa','ann'].includes(t)) tab = t; else location.replace('InstCourses.dc.html'); } catch (e) {}
+this.state = { tab, thread: 0, qaFilter: 'open', draft: '', replies: {}, resolved: {}, g: 0, gFilter: 'wait', graded: {}, rub: {}, fbs: {}, annTo: 'LET Full Review 2027 · Batch A', annTitle: '', annBody: '', annEmail: true, annPin: false, posted: [] };
 }
 renderVals() {
 const st = this.state;
-const S = [
-['Bea Ramos', 'BR', '#ECEDFF', 'LET', 78, '82%', 'today', 'Item analysis', 'On track', 96, 'Nov 12'],
-['Paolo Reyes', 'PR', '#FFEDDF', 'LET', 41, '49%', 'yesterday', 'Test construction and item analysis', 'At risk', 70, 'Nov 12'],
-['Liza Mendoza', 'LM', '#FFF4D1', 'LET', 55, '0% · forfeited', '2 days ago', 'Literature: Philippine and world', 'Integrity', 81, 'Nov 14'],
-['Kim Santos', 'KS', '#F0F2F7', 'MATH', 22, '—', '9 days ago', 'Quadratic functions', 'Inactive', 40, 'Nov 20'],
-['Jon Dela Paz', 'JD', '#FFEDDF', 'LET', 36, '52%', 'today', 'Assessment of Learning', 'At risk', 88, 'Nov 12'],
-['Mara Villanueva', 'MV', '#DDF5EF', 'MATH', 64, '71%', 'today', 'Circles: arcs and inscribed angles', 'On track', 92, 'Nov 20']
-];
 const chip = (s) => 'font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; white-space: nowrap; ' + (s === 'On track' ? 'background: #DDF5EF; color: #0F6B5A;' : s === 'At risk' ? 'background: #FFEDDF; color: #B4480C;' : s === 'Integrity' ? 'background: #FFF4D1; color: #6B4A00;' : 'background: #F0F2F7; color: #4A5270;');
-const q = st.q.trim().toLowerCase();
-const rowsAll = S.map((r, i) => ({ r, i }));
-const rows = rowsAll.filter(({ r }) => (!q || r[0].toLowerCase().includes(q)) && (st.course === 'all' || r[3] === st.course) && (st.status === 'all' || r[8] === st.status)).map(({ r, i }) => {
-const [name, ini, bg, c, prog, mock, active, weak, status] = r; const on = st.sel === i;
-return { name, ini, bg, sec: c === 'LET' ? 'LET Full Review · Batch A' : 'LET Math Major · Batch A', prog, mock, active, weak, status, chip: chip(status),
-mockInk: mock.startsWith('0') ? '#B4480C' : parseInt(mock) < 60 ? '#B4480C' : '#0F6B5A', pick: () => this.setState({ sel: i }),
-style: 'width: 100%; display: grid; grid-template-columns: 2fr 1.2fr 1fr 1fr 1.4fr 1fr; gap: 8px; align-items: center; padding: 12px 16px; border: 0; border-top: 1px solid #EEF0F5; font: inherit; color: #10162F; cursor: pointer; text-align: left; ' + (on ? 'background: #F2FBF8;' : 'background: #FFFFFF;') };
-});
-const counts = { all: S.length, 'On track': 0, 'At risk': 0, Inactive: 0, Integrity: 0 }; S.forEach(r => counts[r[8]]++);
-const stats = [['all', 'All learners', '276', '#10162F'], ['On track', 'On track', '198', '#0F6B5A'], ['At risk', 'At risk', '41', '#B4480C'], ['Inactive', 'Inactive 7+ days', '37', '#4A5270']].map(([id, l, n, ink]) => ({ l, n, ink, pick: () => this.setState({ status: id }),
-style: 'text-align: left; display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 16px; font: inherit; cursor: pointer; background: #FFFFFF; ' + (st.status === id ? 'border: 2px solid #0F6B5A;' : 'border: 2px solid #E3E7F0;') }));
-const r = S[st.sel];
-const mk = (t, p) => ({ t, p, ink: p < 50 ? '#B4480C' : p < 70 ? '#3B3FD8' : '#0F6B5A' });
-const sel = { name: r[0], ini: r[1], bg: r[2], sec: r[3] === 'LET' ? 'LET Full Review · Batch A' : 'LET Math Major · Batch A', since: r[10], prog: r[4], mock: r[5], att: r[9], status: r[8], chip: chip(r[8]),
-mastery: [mk('General Education', Math.min(95, r[4] + 14)), mk('Professional Education', Math.max(20, r[4] - 8)), mk('Specialization · Mathematics', Math.max(15, r[4] - 3))],
-attempts: [['Module 2 mock board', r[5]], ['Module 1 check', r[4] > 40 ? '80%' : '53%'], ['Diagnostic', '41%']].map(([t, s]) => ({ t, s, style: 'font-weight: 700; color: ' + (String(s).startsWith('0') || parseInt(s) < 60 ? '#B4480C' : '#0F6B5A') + ';' })),
-hasIntegrity: r[8] === 'Integrity', integrity: [['Left the exam tab (1 of 3)', '7:42 PM'], ['Tried to paste text', '7:44 PM'], ['Left the exam tab (2 of 3)', '7:51 PM'], ['Left the exam tab (3 of 3) · forfeited', '7:58 PM']].map(([t, when]) => ({ t, when })) };
 // Q&A
 const T = [
 ['How do I find the inscribed angle if only the arc is given?', 'bea_r', 'BR', 'Circles: arcs and inscribed angles', 'LET Math Major · Batch A', '1 hr ago', 'In the practice set, Q4 gives a 130° arc. Is the inscribed angle 130° or 65°? The lesson example only shows the central angle.'],
@@ -224,11 +159,10 @@ anns: st.posted.concat(ANN0).map(([pin, t, to, when, body, seen, mail]) => ({ pi
 const inbox = st.tab === 'qa' || st.tab === 'ann';
 const tabs = [['qa', 'Q&A', openCount ? openCount + ' open' : ''], ['ann', 'Announcements', '']].map(([id, label, badge]) => ({ label, badge, cur: st.tab === id ? 'page' : 'false', go: () => this.setState({ tab: id }),
 style: 'padding: 9px 16px; border-radius: 10px; border: 0; font: inherit; font-weight: 700; cursor: pointer; ' + (st.tab === id ? 'background: #DDF5EF; color: #0F6B5A;' : 'background: transparent; color: #4A5270;') }));
-return { ...gradeVals, ...annVals, tabs, isRoster: st.tab === 'roster', isQa: st.tab === 'qa', stats, rows, noRows: rows.length === 0, sel,
-inbox, navKey:inbox ? 'inbox' : st.tab === 'grade' ? 'grade' : 'students',
-pageTitle:inbox ? 'Class inbox' : st.tab === 'grade' ? 'Grading' : 'Learner progress',
-pageHint:inbox ? 'Answer learner questions and share updates with your batches.' : st.tab === 'grade' ? waitN + ' submissions awaiting review' : 'Track mock scores, progress and topics to revisit across your batches.',
-q: st.q, onQ: e => this.setState({ q: e.target.value }), course: st.course, onCourse: e => this.setState({ course: e.target.value }),
+return { ...gradeVals, ...annVals, tabs, isQa: st.tab === 'qa',
+inbox, navKey:inbox ? 'inbox' : 'grade',
+pageTitle:inbox ? 'Class inbox' : 'Grading',
+pageHint:inbox ? 'Answer learner questions and share updates with your batches.' : waitN + ' submissions awaiting review',
 qaFilters, threads, cur: { title: c[0], who: c[1], ini: c[2], lesson: c[3], section: c[4], when: c[5], body: c[6], replies: st.replies[st.thread] || [] },
 draft: st.draft, onDraft: e => this.setState({ draft: e.target.value }),
 post: () => { const d = this.state.draft.trim(); if (d) this.setState({ replies: { ...this.state.replies, [this.state.thread]: [...(this.state.replies[this.state.thread] || []), d] }, draft: '' }); },

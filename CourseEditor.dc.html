@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebyu — Create or edit course</title>
 <script src="./support.js"></script>
-<script src="./program-catalog.js?v=3"></script>
+<script src="./program-catalog.js?v=4"></script>
+<script src="./educator-records.js?v=4"></script>
+<script src="./hybrid-work.js"></script>
+<script src="./program-history.js"></script>
 </head>
 <body>
 <x-dc>
@@ -213,7 +216,7 @@ this.courseIndex = /^[0-4]$/.test(requestedIndex ?? '') ? Number(requestedIndex)
 this.educatorId = this.props.educatorId || params.get('educator') || 'bituin';
 const delivery = programCatalog.portalDelivery(this.courseIndex);
 const prices = programCatalog.portalPrices(this.courseIndex, this.educatorId);
-const details = programCatalog.portalCourseDetails(this.courseIndex, this.educatorId, { programTitle: params.get('program') || 'LET Secondary Math Major', description: 'Eight weeks of focused review for the Mathematics major of the Licensure Examination for Teachers (LET), with weekly mock board exams and live Q&A.', category: 'Board exam · Teachers (LET)', startDate: '2027-01-11', endDate: '2027-02-21' });
+const details = programCatalog.portalCourseDetails(this.courseIndex, this.educatorId, { programTitle: params.get('program') || 'LET Secondary Math Major', description: 'Eight weeks of focused review for the Mathematics major of the Licensure Examination for Teachers (LET), with weekly mock board exams and live Q&A.', category: 'Board exam · Teachers (LET)', ...programCatalog.portalDates(this.courseIndex,this.educatorId) });
 this.state = { mode: start, tab: params.get('tab') === 'asmt' ? 'asmt' : 'curr', open: { 0: true, 2: true }, extra: 0, added: {}, edit: null, blocks: [], bm: 'manual', gen: false, waiting: true, decision: '', feedback: '', published: false, aiModules: {}, usesCaseQuestions:false, caseItems:3, venue: delivery.venue, onlinePrice: prices.online, hybridPrice: prices.hybrid, ...details, saveError: '' };
 }
 renderVals() {
@@ -347,7 +350,16 @@ startGen: () => {
 isChoose: st.mode === 'choose', isEdit: st.mode !== 'choose', chooseManual: () => this.setState({ mode: 'edit' }), chooseAi: () => this.setState({ gen: true }), generating: !!st.generating, generationMessage: st.usesCaseQuestions ? 'Case-based questions will use ' + st.caseItems + ' linked items per shared situation.' : '', stopGen: () => this.setState({ generating: false }),
 noBadge: !this.state.badge, hasBadge: !!this.state.badge, addBadge: () => this.setState({ badge: true }), removeBadge: () => this.setState({ badge: false }),
 saveDraft: () => {
+  const dates = programCatalog.portalDates(this.courseIndex,this.educatorId);
+  const changed = st.startDate !== dates.startDate || st.endDate !== dates.endDate;
+  if ((st.startDate || st.endDate) && (!st.startDate || !st.endDate || st.endDate < st.startDate))
+    return this.setState({saveError:'Enter both dates with the end on or after the start.'});
   try {
+    if (dates.ended && changed) {
+      if (!st.startDate || st.startDate <= dates.endDate || st.endDate < dates.today)
+        return this.setState({saveError:'Choose dates after the ended batch and an end date of today or later.'});
+      programHistory.renew(this.courseIndex,st.startDate,st.endDate,this.educatorId);
+    }
     programCatalog.savePortalDelivery(this.courseIndex, 'Both', st.venue);
     programCatalog.savePortalPrices(this.courseIndex, st.onlinePrice, st.hybridPrice, this.educatorId);
     programCatalog.savePortalCourseDetails(this.courseIndex, { programTitle: st.programTitle, description: st.description, category: st.category, startDate: st.startDate, endDate: st.endDate }, this.educatorId);

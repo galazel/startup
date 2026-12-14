@@ -1,0 +1,70 @@
+<!doctype html>
+<html><head><script src="./support.js"></script></head><body><x-dc>
+<helmet><style>
+.lwork{display:grid;gap:16px;padding:20px;border:1px solid #dee4f1;background:white;border-radius:20px;font-size:14px;overflow-wrap:anywhere}
+.lwork header,.lwork nav,.lwork article>div{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.lwork nav{background:#f3f5fa;border-radius:12px;padding:4px;gap:3px;justify-content:start}
+.lwork button,.lwork a{font:inherit;font-weight:700;border:0;border-radius:9px;padding:10px 12px;cursor:pointer;background:transparent;color:#383ac9;text-decoration:none}
+.lwork button[aria-pressed=true],.lwork .send{color:white;background:#393cd0}
+.lwork article{display:grid;gap:10px;border-top:1px solid #e4e8f2;padding-top:16px}
+.lwork small{font-size:13px;color:#54607b}
+.lwork strong{background:#e4f6ef;color:#096754;padding:6px 10px;border-radius:10px}
+.lwork input,.lwork textarea{width:100%;box-sizing:border-box;border:1px solid #c7cee1;padding:12px;border-radius:10px;font:inherit;margin-top:6px}
+.lwork p{margin:0;line-height:1.55;white-space:pre-wrap}
+</style></helmet>
+<section class="lwork">
+<header><b style="font-size:21px">Classwork</b><nav aria-label="Classwork"><sc-for list="{{ tabs }}" as="t"><button aria-pressed="{{ t.active }}" onClick="{{ t.go }}">{{ t.label }}</button></sc-for></nav></header>
+<sc-if value="{{ empty }}">{{ empty }}</sc-if>
+<sc-for list="{{ tasks }}" as="t"><article>
+<div><b>{{ t.title }}</b><strong>{{ t.status }}</strong></div>
+<small>Due {{ t.due }} · {{ t.points }} points</small>
+<sc-if value="{{ assignments }}">
+<p>{{ t.note }}</p>
+<sc-if value="{{ t.work }}"><small>Submitted {{ t.work.stamp }}</small><p>{{ t.work.text }}</p><sc-if value="{{ t.work.url }}"><a href="{{ t.work.url }}" target="_blank" rel="noopener noreferrer">View submitted link ↗</a></sc-if></sc-if>
+<sc-if value="{{ t.canEdit }}"><div><button class="send" onClick="{{ t.open }}">{{ t.action }}</button></div></sc-if>
+<sc-if value="{{ t.edit }}"><label>Your answer<textarea rows="4" value="{{ text }}" onInput="{{ changeText }}"></textarea></label>
+<label>Link to your work<input type="url" placeholder="https://" value="{{ url }}" onInput="{{ changeUrl }}"></label>
+<small>Enter an answer or share a link your instructor can open.</small>
+<div><button onClick="{{ cancel }}">Cancel</button><button class="send" onClick="{{ t.submit }}">Submit work</button></div></sc-if>
+</sc-if>
+<sc-if value="{{ grades }}"><p>{{ t.feedback }}</p></sc-if>
+</article></sc-for>
+<sc-for list="{{ links }}" as="l"><article><div><b>{{ l.title }}</b><a href="{{ l.url }}" target="_blank" rel="noopener noreferrer">Open resource ↗</a></div></article></sc-for>
+<b role="status">{{ message }}</b><small>Preview · Submissions and feedback are shared within this browser only.</small>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+class Component extends DCLogic {
+constructor(props){super(props);this.state={tab:'Assignments'};}
+componentDidMount(){this.refresh=()=>this.setState({});window.addEventListener('storage',this.refresh);}
+componentWillUnmount(){window.removeEventListener('storage',this.refresh);}
+renderVals(){
+ const program=this.props.program, st=this.state, assignments=st.tab==='Assignments', grades=st.tab==='Grades & feedback';
+ const tabs=['Assignments','Grades & feedback','Resources'].map(label=>({label,active:String(st.tab===label),go:()=>this.setState({tab:label,message:''})}));
+ const cancel=()=>this.setState({edit:null,message:''});
+ try {
+ const data=hybridWork.read(program);
+ const tasks=assignments||grades?data.tasks.map(t=>{
+   const work=hybridWork.work(program,t.id,hybridWork.learner), g=t.grades?.[hybridWork.learner], graded=Number.isFinite(g?.score);
+   const late=new Date(t.due+'T23:59:59')<new Date(work?.time || Date.now());
+   const dates=/^\d+$/.test(program)?programCatalog.portalDates(Number(program)):{};
+   const closed=dates.ended||dates.run;
+   const edit=!closed&&!graded && st.edit===program+'/'+t.id;
+   return {...t,work,edit,canEdit:!closed&&!graded&&!edit,action:work?'Update submission':'Start assignment',
+     status:graded?g.score+' / '+t.points:work?(late?'Submitted late':'Submitted'):closed?'Ended':late?'Past due':'To do',
+     feedback:g?.comment || (graded?'No feedback added.':work?'Awaiting review.':'No submission yet.'),
+     open:()=>this.setState({edit:program+'/'+t.id,text:work?.text||'',url:work?.url||'',message:''}),
+     submit:()=>{
+       const text=st.text.trim(),url=st.url.trim();
+       if ((!text&&!url)||(url&&!hybridWork.safeLink(url))) return this.setState({message:'Enter an answer or provide a valid HTTPS link.'});
+       try { hybridWork.submit(program,t.id,text,url);this.setState({edit:null,message:'Work submitted.'}); }
+       catch {this.setState({message:'Could not save. Check the assignment status and browser storage.'});}
+     }};
+ }):[];
+ const links=assignments||grades?[]:data.links.filter(l=>hybridWork.safeLink(l.url));
+ return {...st,tabs,tasks,links,assignments,grades,cancel,empty:tasks.length||links.length?'':assignments||grades?'No assignments yet.':'No resources shared yet.',
+ changeText:e=>this.setState({text:e.target.value}),changeUrl:e=>this.setState({url:e.target.value})};
+ } catch {return {tabs,tasks:[],links:[],message:'Classwork is unavailable in this browser.'};}
+}
+}
+</script></body></html>

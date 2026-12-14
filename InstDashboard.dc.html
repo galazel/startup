@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebyu — Instructor dashboard</title>
 <script src="./support.js"></script>
-<script src="./program-catalog.js?v=2"></script>
+<script src="./program-catalog.js?v=4"></script>
 </head>
 <body>
 <x-dc>
@@ -61,14 +61,14 @@ body{margin:0;background:#F5F7FB}
 
 <!-- Students needing attention -->
 <section style="{{ card }}">
-<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="{{ h2 }}">At-risk learners</h2><a href="InstStudents.dc.html" style="font-size: 14px; font-weight: 700; color: #0F6B5A">Roster →</a></div>
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="{{ h2 }}">At-risk learners</h2><a href="InstCourses.dc.html" style="font-size: 14px; font-weight: 700; color: #0F6B5A">Assigned programs →</a></div>
 <span style="font-size: 13px; color: #4A5270; margin-top: -4px">Missed assessments, falling scores or no study in 7+ days. Nudge sends them a reminder with their weakest topic.</span>
 <sc-for list="{{ atRisk }}" as="s" hint-placeholder-count="4"><div style="display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 14px; border: 1px solid #EEF0F5; flex-wrap: wrap"><span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: {{ s.bg }}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px">{{ s.ini }}</span><div style="flex: 1; min-width: 180px"><div style="display: flex; gap: 8px; align-items: center"><b style="font-size: 14px">{{ s.name }}</b><span style="{{ s.chip }}">{{ s.status }}</span></div><div style="font-size: 12px; color: #4A5270">{{ s.why }}</div><div style="display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px"><span style="font-size: 11px; color: #5A6280">Weakest:</span><sc-for list="{{ s.weak }}" as="w" hint-placeholder-count="2"><span style="font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: #FFEDDF; color: #B4480C">{{ w }}</span></sc-for></div></div><button type="button" onClick="{{ s.nudge }}" disabled="{{ s.nudged }}" style="{{ s.btn }}">{{ s.btnLabel }}</button></div></sc-for>
 </section>
 
 <!-- Topics to reteach -->
 <section style="{{ card }}">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><h2 style="{{ h2 }}">Topics to reteach</h2><a class="teach-link" href="InstCourses.dc.html?course=0&amp;tab=results">Hybrid analytics →</a></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><h2 style="{{ h2 }}">Topics to reteach</h2></div>
 <span style="font-size: 13px; color: #4A5270; margin-top: -6px">Lowest mastery across batches. Open Hybrid analytics for missed questions by topic.</span>
 <sc-for list="{{ topics }}" as="t" hint-placeholder-count="4"><div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between; font-size: 14px"><span><b>{{ t.t }}</b> <span style="color: #4A5270; font-size: 12px">· {{ t.where }}</span></span><b style="color: {{ t.ink }}">{{ t.p }}%</b></div><div style="height: 8px; border-radius: 99px; background: #F0F2F7"><div style="height: 8px; border-radius: 99px; width: {{ t.p }}%; background: {{ t.ink }}"></div></div></div></sc-for>
 </section>
@@ -101,12 +101,12 @@ const chip = (s) => 'font-size: 11px; font-weight: 800; padding: 3px 9px; border
 const TODO = [['Publish 3 draft assessments', 'Literature quiz, English exam, reteach quiz'], ['Answer 8 student questions', 'Oldest is 2 days old'], ['Add the Zoom link for Thursday', 'LET Math Q&A · Batch A'], ['Grade 5 written answers', 'Module 2 mock and Geometry exam'], ['Build 2 reteach quizzes', 'For your at-risk learners’ weakest lessons']];
 return {
 kpis: [
-{ l: 'My students', v: 276, d: '2 batches · 18 joined this week', ink: '#10162F', bg: '#FFFFFF', bd: '#E3E7F0', href: 'InstStudents.dc.html' },
+{ l: 'My students', v: 276, d: '2 batches · 18 joined this week', ink: '#10162F', bg: '#FFFFFF', bd: '#E3E7F0', href: 'InstCourses.dc.html' },
 { l: 'Average class progress', v: '42%', d: '+5 points this week', ink: '#0F6B5A', bg: '#FFFFFF', bd: '#E3E7F0', href: 'InstCourses.dc.html' },
 { l: 'Answers to grade', v: 5, d: 'Oldest: 2 days ago', ink: '#B4480C', bg: '#FFEDDF', bd: '#FFEDDF', href: 'InstStudents.dc.html?tab=grade' },
 { l: 'Unanswered questions', v: 8, d: 'Oldest: 2 days ago', ink: '#3B3FD8', bg: '#ECEDFF', bd: '#ECEDFF', href: 'InstStudents.dc.html?tab=qa' }],
 courses: [{ portalCourse: 0, href: 'InstCourses.dc.html?course=0', name: 'LET Full Review 2027', section: 'Batch A · Weekday', tag: 'LET', students: 212, pct: 46, due: 13, banner: 'linear-gradient(135deg, #DDF5EF, #7FD8C4)' }, { portalCourse: 3, href: 'InstCourses.dc.html?course=1', name: 'LET Secondary Math Major', section: 'Batch A', tag: 'MATH', students: 64, pct: 31, due: 6, banner: 'linear-gradient(135deg, #FFF4D1, #FFC93C)' }]
-  .map(course => ({ ...course, cover: course.portalCourse === 0 ? "program-covers/let.webp" : "program-covers/let-math.webp", delivery: programCatalog.formatLabel(programCatalog.portalDelivery(course.portalCourse)) })),
+  .filter(course=>!programCatalog.portalDates(course.portalCourse).ended).map(course => ({ ...course, ...(programCatalog.portalDates(course.portalCourse).run?{students:0,pct:0,section:'New batch'}:{}), cover: course.portalCourse === 0 ? "program-covers/let.webp" : "program-covers/let-math.webp", delivery: programCatalog.formatLabel(programCatalog.portalDelivery(course.portalCourse)) })),
 atRisk: [['Paolo Reyes', 'PR', '#FFEDDF', 'Mock scores falling: 58% → 49% · Batch A', 'At risk', ['Test construction', 'Grading']], ['Kim Santos', 'KS', '#F0F2F7', 'No study in 9 days · missed 2 quizzes', 'Inactive', ['Quadratic functions']], ['Liza Mendoza', 'LM', '#FFF4D1', 'Left the Module 2 mock 3 times · forfeited', 'Integrity', ['Circles and arcs']], ['Jon Dela Paz', 'JD', '#FFEDDF', 'Below 40% in Assessment of Learning', 'At risk', ['Item analysis', 'Norm vs criterion']]]
 .map(([name, ini, bg, why, status, weak]) => { const nd = !!st.nudged[name]; return { name, ini, bg, why, status, weak, chip: chip(status), nudged: nd, btnLabel: nd ? '✓ Nudged' : 'Nudge',
 nudge: () => this.setState({ nudged: { ...this.state.nudged, [name]: true } }),

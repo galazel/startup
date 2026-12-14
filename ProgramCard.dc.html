@@ -58,7 +58,7 @@
       <div class="program-card-note"><span>{{ card.noteLabel }}</span><b>{{ card.noteTitle }}</b></div>
     </sc-if>
     <div class="program-card-actions">
-      <sc-if value="{{ card.details }}"><button class="program-card-button" type="button" onClick="{{ card.details }}">Details</button></sc-if>
+      <sc-if value="{{ card.details }}"><button class="program-card-button" type="button" onClick="{{ card.details }}">{{ detailsLabel }}</button></sc-if>
       <sc-if value="{{ card.detailsHref }}"><a class="program-card-button" href="{{ card.detailsHref }}">Details</a></sc-if>
       <sc-if value="{{ card.action }}"><button class="program-card-button program-card-button--primary" type="button" onClick="{{ card.action }}">{{ card.cta }}</button></sc-if>
       <sc-if value="{{ card.href }}"><a class="program-card-button program-card-button--primary" href="{{ card.href }}">{{ card.cta }}</a></sc-if>
@@ -76,7 +76,7 @@ class Component extends DCLogic {
       program: !card.subject,
       coverBackground: card.coverBackground || '#ECEDFF',
       badgeClass: card.locked ? 'program-card-badge program-card-badge--locked' : 'program-card-badge',
-      hasBadges: !!(card.badge || card.format),
+      detailsLabel:card.detailsLabel || "Details", hasBadges: !!(card.badge || card.format),
       formatClass: card.format === 'Hybrid' ? 'program-card-badge program-card-badge--hybrid' : 'program-card-badge',
       progressLabel: card.title + ' progress',
     };

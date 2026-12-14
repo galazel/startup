@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebyu — My programs</title>
 <script src="./support.js"></script>
-<script src="./program-catalog.js?v=2"></script>
+<script src="./program-catalog.js?v=4"></script>
+<script src="./hybrid-work.js"></script>
 </head>
 <body>
 <x-dc>
@@ -121,6 +122,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
 <button type="button" onClick="{{ back }}" style="align-self: flex-start; border: 0; background: transparent; padding: 0; font: inherit; font-size: 14px; font-weight: 700; color: #3B3FD8; cursor: pointer">‹ My programs</button>
 <dc-import name="CourseHeader" course="{{ d.header }}"></dc-import>
+<sc-if value="{{ d.hybrid }}"><dc-import name="LearnerWork" program="{{ d.toolProgram }}"></dc-import></sc-if>
 <sc-if value="{{ d.needsDiagnostic }}">
 <sc-if value="{{ d.showDiagnosticIntro }}">
 <section class="program-banner">
@@ -208,7 +210,7 @@ constructor(props) {
   super(props);
   const requested = new URLSearchParams(location.search).get('program');
   this.purchasedPrograms = programCatalog.enrolled();
-  this.state = { tab: 'active', open: -1, requested, study: -1, accepted: [], declined: [], update: null, toast: '',
+  this.state = { tab: 'active', open: -1, requested, study: -1, accepted: localStorage.getItem('rebyu-let-math-joined')==='yes' ? [0] : [], declined: [], update: null, toast: '',
     diagnosticOpen: false, diagnosticPick: null, results: {}, tutorOpen: true, explain: false, checkPick: null, readPercent: 0 };
   this.measureReading = () => {
     const article = document.getElementById('program-reading-content');
@@ -222,6 +224,10 @@ constructor(props) {
 renderVals() {
 const st = this.state;
 const PROGRAMS = [
+{ id:'let-full',portal:0,name:'LET Full Review 2027', educator:'Bituin Review Hub',kind:'Review Center',exam:'LET',section:'Batch A · Weekday',instructor:'Ana Santos',done:0,total:11,format:'Hybrid',scheduleType:'live',cover:'program-covers/let.webp',until:programCatalog.portalDates(0).end,status:'active',
+  majors:[{name:'General Education',count:5,done:0,topics:['Reading comprehension strategies','Grammar and usage','Literature','Numbers and operations','Algebra essentials']},{name:'Professional Education',count:2,done:0,topics:['Principles of assessment','Test construction and item analysis']},{name:'Specialization',count:4,done:0,topics:['Linear equations','Quadratic functions','Circles','Area and perimeter']}],
+  lesson:{title:'Reading comprehension strategies',summary:'Identify the main claim and the details that support it.',example:'Write a one-sentence summary and compare it with the opening paragraph.'},
+  dues:[],classTitle:'LET review',classWhen:'Mon, Wed, Fri · 6–8 PM',news:[] },
 { name: 'Nursing Board Exam Review', educator: 'Bituin Review Hub', kind: 'Review Center', exam: 'Nursing', section: 'Section A · Weekday', instructor: 'Ma’am Joy Santos', done: 7, total: 15, format: 'Online', scheduleType: 'live', cover: 'program-covers/nursing.webp', until: 'Mar 30, 2027', status: 'active',
   majors: [{ name: 'Nursing Fundamentals', done: 4, topics: ["Foundations of nursing", "Professional responsibilities", "Patient dignity and privacy", "Communication basics", "Documentation principles"] }, { name: 'Community Health Nursing', done: 3, topics: ["Community health concepts", "Health education", "Community assessment", "Therapeutic communication", "Community case review"] }, { name: 'Medical-Surgical Nursing', done: 0, topics: ["Reviewing case questions", "Organizing patient information", "Prioritization scenarios", "Continuity of care concepts", "Case review"] }],
   lesson: { title: 'Therapeutic communication', summary: 'In written review scenarios, look for responses that acknowledge the person’s concern and invite them to share more. Compare open-ended questions with responses that change the subject or assume what the person means.', example: 'In a role-play, the learner hears “I have a lot on my mind.” An open-ended reply is “What would you like to talk about first?”' },
@@ -235,14 +241,14 @@ const PROGRAMS = [
   lesson: { title: 'Reading comprehension recap', summary: 'Find the main idea by looking for the claim that connects the supporting details. For an inference question, choose the answer with the clearest evidence in the text.', example: 'If a paragraph describes how shade trees cool schoolyards and reduce air-conditioning use, both details support the idea that trees reduce heat around schools.' },
   dues: [], classTitle: 'Program completed', classWhen: 'Your review materials are available here', news: [] }
 ];
-const INVITES = [{ name: 'LET Secondary Math Major', educator: 'Bituin Review Hub', ini: 'BR', section: 'Section A', sent: 'Dec 1', format: 'Online' }];
+const INVITES = [{ name: 'LET Secondary Math Major', educator: 'Bituin Review Hub', ini: 'BR', section: 'Batch A', sent: 'Dec 1', format: 'Hybrid', portal:3, id:'let-math' }];
 const invites = INVITES.map((v, i) => ({ ...v, i })).filter(v => !st.accepted.includes(v.i) && !st.declined.includes(v.i)).map(v => ({ ...v,
-  accept: () => this.setState({ accepted: [...st.accepted, v.i], toast: 'You joined ' + v.name + '. It is now in Active.' }),
+  accept: () => { localStorage.setItem('rebyu-let-math-joined','yes'); this.setState({ accepted: [...st.accepted, v.i], toast: 'You joined ' + v.name + '. It is now in Active.' }); },
   decline: () => this.setState({ declined: [...st.declined, v.i], toast: 'Invitation declined.' }) }));
-const joined = INVITES.filter((v, i) => st.accepted.includes(i)).map(v => ({ ...v, kind: 'Review Center', exam: 'LET', instructor: 'Sir Paolo Lim', done: 0, total: 14, scheduleType: 'live', cover: 'program-covers/let-math.webp', until: 'Mar 30, 2027', status: 'active',
+const joined = INVITES.filter((v, i) => st.accepted.includes(i)).map(v => ({ ...v, kind: 'Review Center', exam: 'LET', instructor: 'Ana Santos', done: 0, total: 14, scheduleType: 'live', cover: 'program-covers/let-math.webp', until: 'Mar 30, 2027', status: 'active',
   majors: [{ name: 'Algebra and Trigonometry', done: 0, topics: ["Linear equations refresher", "Inequalities", "Functions", "Polynomials", "Right-triangle trigonometry"] }, { name: 'Geometry and Calculus', done: 0, topics: ["Plane geometry", "Coordinate geometry", "Limits", "Derivatives", "Applications of derivatives"] }, { name: 'Statistics', done: 0, topics: ["Data displays", "Measures of center", "Measures of spread", "Probability review"] }],
   lesson: { title: 'Linear equations refresher', summary: 'Solve an equation by isolating the variable. Apply the same operation to both sides to keep the equation balanced.', example: 'For 3x + 5 = 20, subtract 5 from both sides to get 3x = 15. Divide both sides by 3 to get x = 5.' },
-  dues: [{ t: 'Diagnostic · Math Major', meta: 'Take this first · 30 items', href: 'Diagnostic.dc.html' }], classTitle: 'Orientation', classWhen: 'Mon, Dec 7 · 9:00–10:00 AM', news: [{ t: 'Welcome to Section A!', when: 'Today' }] }));
+  dues: [{ t: 'Diagnostic · Math Major', meta: 'Take this first · 30 items', href: 'Diagnostic.dc.html' }], classTitle: 'Orientation', classWhen: 'Mon, Dec 7 · 9:00–10:00 AM', news: [{ t: 'Welcome to Batch A!', when: 'Today' }] }));
 const purchased = this.purchasedPrograms.map(p => ({
   ...p, educator: 'Bituin Review Hub', kind: 'Review Center', exam: p.tag, section: p.meta.split(' · ')[0],
   done: 0, total: p.units.reduce((n, unit) => n + unit.count, 0), status: 'active', until: 'Lifetime',
@@ -263,7 +269,7 @@ const all = [...PROGRAMS, ...purchased, ...joined].map((p, i) => {
   const result = st.results[i] ?? (p.id ? programCatalog.diagnostic(p.id) : null);
   const needsDiagnostic = !completed && !p.done && result == null;
   const openProgram = () => this.setState({ open: i, requested: null, diagnosticOpen: false, diagnosticPick: null, update: null, toast: '' });
-  return { ...p, i, isLive, question, result, needsDiagnostic, hasDues: p.dues.length > 0,
+  return { ...p, i, hybrid:p.format==="Hybrid", toolProgram:String(p.portal ?? p.id), isLive, question, result, needsDiagnostic, hasDues: p.dues.length > 0,
     scheduleLabel: isLive ? 'Next live class' : 'Program schedule',
     lessonLabel: completed ? 'Review material' : 'Next lesson',
     cta: needsDiagnostic ? 'Learning path' : completed ? 'Review materials' : p.done ? 'Continue' : 'Start lesson',
@@ -284,7 +290,7 @@ const cards = list.map(p => ({
   title: p.name, cover: p.cover, attribution: p.educator, meta: p.kind, badge: p.exam, format: p.format,
   description: p.section + ' · ' + p.instructor, progressText: p.done + ' of ' + p.total + ' lessons',
   pct: Math.round(p.done / p.total * 100), noteLabel: p.lessonLabel, noteTitle: p.lesson.title,
-  details: p.open, action: p.study, cta: p.cta,
+  detailsLabel:p.hybrid?'Classwork':'Details', details: p.open, action: p.study, cta: p.cta,
 }));
 const sel = all.find(p => p.i === st.open || (st.requested && p.id === st.requested));
 const study = all.find(p => p.i === st.study);

@@ -1,0 +1,75 @@
+<!doctype html>
+<html><head><script src="./support.js"></script></head><body><x-dc>
+<helmet><style>
+.archive-list{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.archive-list article{padding:20px;border:1px solid #dee4ef;background:white;border-radius:18px;font-size:14px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+.archive-list .arline{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.archive-list button,.archive-list a{border:1px solid #ccd4e6;color:#3036ad;background:white;padding:10px 14px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.archive-list label{display:grid;gap:6px;font-weight:600}
+.archive-list input{font:inherit;padding:9px;border:1px solid #ccd4e6;border-radius:8px}
+.archive-list summary{cursor:pointer;color:#3438bf;font-weight:700}
+.archive-list .arentry{padding:12px 0;border-top:1px solid #e2e6ef;line-height:1.7}
+</style></helmet>
+<section class="archive-list">
+<div role="status">{{ message }}</div>
+<sc-for list="{{ items }}" as="a">
+<article>
+<div class="arline"><b style="background:#ffeddf;color:#983910;padding:5px 10px;border-radius:20px">Ended</b><b style="font-size:19px;margin-right:auto">{{ a.name }}</b>
+<button onClick="{{ a.toggle }}">{{ a.label }}</button>
+<sc-if value="{{ instructor }}"><button style="color:#ad3223" onClick="{{ a.remove }}">Delete from archive</button></sc-if>
+<sc-if value="{{ a.canRenew }}"><button style="background:#3438bf;color:white" onClick="{{ a.schedule }}">Schedule next batch</button></sc-if>
+</div>
+<div class="arline"><span>Start date · <b>{{ a.dates.start }}</b></span><span>End date · <b>{{ a.dates.end }}</b></span><span>{{ a.count }}</span></div>
+<sc-if value="{{ a.form }}"><div class="arline"><label>New start date<input type="date" value="{{ start }}" onChange="{{ setStart }}"></label><label>New end date<input type="date" value="{{ end }}" onChange="{{ setEnd }}"></label><button onClick="{{ a.save }}">Save new batch</button><button onClick="{{ cancel }}">Cancel</button></div><span>This batch stays archived. The new batch starts with an empty roster and gradebook.</span></sc-if>
+<sc-if value="{{ a.open }}">
+<sc-if value="{{ educator }}"><b>{{ a.revenue }}</b></sc-if>
+<details open><summary>Enrollment records · {{ a.rows.length }}</summary>
+<sc-for list="{{ a.rows }}" as="r"><div class="arentry">{{ r.name }} · {{ r.format }} · {{ r.progress }}% complete <sc-if value="{{ educator }}"> · {{ r.payment }}</sc-if></div></sc-for>
+</details>
+<sc-if value="{{ a.hasRoster }}"><details><summary>Learner progress</summary><dc-import name="LearnerProgress" embedded="true" program="{{ a.id }}" roster="{{ a.roster }}"></dc-import></details></sc-if>
+<details><summary>Assignments and grades · {{ a.tasks.length }}</summary>
+<sc-for list="{{ a.tasks }}" as="t"><div class="arentry"><b>{{ t.title }}</b> · Due {{ t.due }} · {{ t.points }} points
+<p>{{ t.note }}</p>
+<sc-if value="{{ t.work }}"><p>Juan Dela Cruz · {{ t.work.stamp }}</p><p>{{ t.work.text }}</p><sc-if value="{{ t.work.url }}"><a href="{{ t.work.url }}" target="_blank" rel="noopener noreferrer">View submission ↗</a></sc-if></sc-if>
+<sc-for list="{{ t.marks }}" as="mark"><p>{{ mark }}</p></sc-for></div></sc-for></details>
+<details><summary>Resources · {{ a.links.length }}</summary><sc-for list="{{ a.links }}" as="l"><div class="arentry"><a href="{{ l.url }}" target="_blank" rel="noopener noreferrer">{{ l.title }} ↗</a></div></sc-for></details>
+<dc-import name="ProgramAnalytics" role="{{ role }}" course="{{ a.index }}" enrolled="{{ a.enrolled }}" records="{{ a.rows }}"></dc-import>
+</sc-if>
+</article>
+</sc-for>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+class Component extends DCLogic {
+constructor(props){super(props);this.state={};}
+renderVals(){
+ const role=this.props.role,instructor=role==='instructor',st=this.state;
+ const fail=()=>this.setState({message:'Unable to update the archive. Check browser storage.'});
+ let list;
+ try{list=programHistory.list(instructor);}catch{return {items:[],message:'Could not load archived programs.'};}
+ const items=list.map(a=>{
+   const open=st.open===a.id, totals=educatorRecords.summary(a.records);
+   const rows=a.records.filter(r=>!instructor||r.format==='Hybrid').map(r=>({...r,payment:r.status+' · '+educatorRecords.money(r.status==='Paid'?r.amount:0)}));
+   const canRenew=!instructor&&programCatalog.portalDates(a.index).ended&&a.id===String(a.index)+programCatalog.portalDates(a.index).run;
+   return {...a,hasRoster:!!a.roster?.length,open,rows,canRenew,form:canRenew&&st.form===a.id,
+     count:instructor?rows.length+' Hybrid sample records':a.enrolled+' enrolled overall',
+     revenue:'Recorded payments · Online '+educatorRecords.money(totals.online)+' · Hybrid '+educatorRecords.money(totals.hybrid),
+     tasks:a.tasks.map(t=>({...t,marks:Object.entries(t.grades).map(([id,g])=>[id,g.score===''?'Ungraded':g.score+' / '+t.points,g.comment].filter(Boolean).join(' · '))})),
+     label:open?'Close records':'View records',toggle:()=>this.setState({open:open?null:a.id}),
+     schedule:()=>this.setState({form:a.id,start:'',end:'',message:''}),
+     remove:()=>{
+       if(instructor && window.confirm('Delete '+a.name+' ending '+a.dates.end+' from your instructor archive? The educator keeps the records.')){
+         try{programHistory.remove(a.id);this.setState({message:'Removed from your archive.'});}catch{fail();}
+       }
+     },
+     save:()=>{
+       if(!st.start||!st.end||st.start<=a.dates.endDate||st.end<st.start||st.end<a.dates.today)
+         return this.setState({message:'Start after the previous batch ends. The end date must be on or after both today and the new start date.'});
+       try{programHistory.renew(a.index,st.start,st.end);location.href='Courses.dc.html';}catch{fail();}
+     }};
+ });
+ return {...st,items,role,instructor,educator:!instructor,message:st.message||(items.length?'Archived batches · Read-only records':'No ended programs in your archive.'),
+ setStart:e=>this.setState({start:e.target.value}),setEnd:e=>this.setState({end:e.target.value}),cancel:()=>this.setState({form:null,message:''})};
+}
+}
+</script></body></html>

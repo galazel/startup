@@ -163,7 +163,8 @@ renderVals() {
   const instructor = this.props.role === 'instructor';
   const selected = instructor ? 'Hybrid' : this.state.format;
   const formats = selected === 'All' ? ['Online','Hybrid'] : [selected];
-  const students = educatorRecords.all().filter(s => s.course === Number(this.props.course));
+  const run = window.programCatalog?.portalDates(Number(this.props.course)).run || '';
+  const students = this.props.records || educatorRecords.all().filter(s => s.course === Number(this.props.course) && (s.run||'')===run);
   return {
     title: instructor ? 'Hybrid analytics' : 'Analytics',
     enrollment: instructor ? '' : ' · ' + this.props.enrolled + ' enrolled overall',
