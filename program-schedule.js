@@ -30,10 +30,10 @@ window.programSchedule = (() => {
         day:day.toLocaleDateString('en-US',{month:'short'}),number:day.getDate()};
     }).sort((a,b)=>a.sort.localeCompare(b.sort));
   }
-  function upcoming() {
-    return [0,3].flatMap((index,i)=>{
+  function upcoming(programs) {
+    return (programs ? programs.map(p=>p.portalCourse) : [0,3]).flatMap((index,i)=>{
       const dates=programCatalog.portalDates(index);
-      const name=programCatalog.portalCourseDetails(index).programTitle || ['LET Full Review 2027','LET Secondary Math Major'][i];
+      const name=programCatalog.portalCourseDetails(index).programTitle || programs?.[i]?.name || ['LET Full Review 2027','LET Secondary Math Major'][i];
       return dates.ended?[]:sessions(String(index)+dates.run).filter(s=>!s.past).map(s=>({
         ...s,index,name,href:'InstCourses.dc.html?course='+i+'&tab=schedule'
       }));

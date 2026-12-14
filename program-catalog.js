@@ -108,7 +108,7 @@
   }
 
   function portalDates(index, educator = 'bituin') {
-    const defaults = {0:['2027-01-11','2027-09-26'],3:['2027-01-11','2027-03-07']};
+    const defaults = {0:['2027-01-11','2027-09-26'],3:['2027-01-11','2027-03-07'],100:['2027-02-01','2027-04-30'],101:['2027-03-06','2027-06-26']};
     const [startDate='',endDate=''] = defaults[index] || [];
     const dates = portalCourseDetails(index,educator,{startDate,endDate});
     const display = value => {

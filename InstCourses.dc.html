@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebyu — Instructor home</title>
 <script src="./support.js"></script>
-<script src="./program-catalog.js?v=4"></script>
+<script src="./program-catalog.js?v=5"></script>
 <script src="./content-catalog.js"></script>
 <script src="./content-tools.js"></script>
 <script src="./educator-records.js?v=3"></script>
 <script src="./hybrid-work.js"></script>
 <script src="./program-history.js"></script>
 <script src="./program-inbox.js"></script>
-<script src="./program-schedule.js"></script>
+<script src="./program-schedule.js?v=2"></script>
 </head>
 <body>
 <x-dc>
@@ -78,7 +78,7 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 <div class="home-stack">
 <sc-if value="{{ emptyList }}">No current assignments.</sc-if>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,310px), 1fr)); gap: 20px;align-items:stretch">
-<sc-for list="{{ courses }}" as="c" hint-placeholder-count="2">
+<sc-for list="{{ courses }}" as="c" hint-placeholder-count="4">
 <article class="teach-card" style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 8px rgba(16,22,47,0.04)">
 <div style="height: clamp(154px,13vw,205px); background: {{ c.banner }}; position: relative; padding: 16px 18px; box-sizing: border-box; display: flex; flex-direction: column; justify-content:flex-end"><img class="teach-photo" src="{{ c.cover }}" alt="">
 <span style="position:relative;align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.9); font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: #0F6B5A">{{ c.exam }}</span>
@@ -89,7 +89,7 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 <span style="font-size:13px;color:#4A5270">{{ c.delivery }}</span><div style="display:flex;gap:12px 24px;flex-wrap:wrap;font-size:13px;color:#4a5270"><span>Start date <b style="display:block;color:#10162f;margin-top:3px">{{ c.dates.start }}</b></span><span>End date <b style="display:block;color:#10162f;margin-top:3px">{{ c.dates.end }}</b></span></div>
 <div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #4A5270"><span>Class progress</span><span>{{ c.pct }}%</span></div><div style="height: 7px; border-radius: 99px; background: #EEF0F5"><div style="height: 7px; width: {{ c.pct }}%; border-radius: 99px; background: #0F6B5A"></div></div></div>
 <div style="display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px; font-weight: 700">
-<span style="padding: 4px 10px; border-radius: 999px; background: #F0F2F7">{{ c.published }} lessons live</span>
+<span style="padding: 4px 10px; border-radius: 999px; background: #F0F2F7">{{ c.liveLabel }}</span>
 <span style="{{ c.missStyle }}">{{ c.missing }} assessments due</span>
 <span style="padding: 4px 10px; border-radius: 999px; background: #F0F2F7">{{ c.qa }} open questions</span>
 </div>
@@ -445,6 +445,14 @@ Back to programs
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"view":{"editor":"enum","options":["list","course"],"default":"list"},"tab":{"editor":"enum","options":["curr","asmt","results"],"default":"curr"},"$preview":{"width":1440,"height":1300}}'>
 class Component extends DCLogic {
+assignedPrograms() {
+return [
+{ portalCourse: 0, name: 'LET Full Review 2027', exam: 'BOARD EXAM · TEACHERS', section: 'Batch A · Weekday', students: 212, scope: 'Whole program', scopeIdx: null, schedule: 'Mon, Wed, Fri · 6–8 PM', pct: 46, qa: 6 },
+{ portalCourse: 3, name: 'LET Secondary Math Major', exam: 'BOARD EXAM · TEACHERS', section: 'Batch A', students: 64, scope: 'Specialization', scopeIdx: 2, schedule: 'Saturdays · 9 AM–12 PM', pct: 31, qa: 2 },
+{ portalCourse:100, name:'LET General Education Review', section:'Batch A', students:85, scope:'General Education', scopeIdx:0, schedule:'Weekdays', pct:58, cover:'upcat', description:'Practice reading comprehension, grammar, algebra and number operations for the LET.' },
+{ portalCourse:101, name:'LET Professional Education Review', section:'Batch A', students:48, scope:'Professional Education', scopeIdx:1, schedule:'Weekends', pct:24, cover:'civil-service', description:'Review classroom assessment, test construction and item analysis for the LET.' }
+];
+}
 constructor(props) {
 super(props);
 let tab = props.tab || 'curr';
@@ -452,8 +460,9 @@ try { const t = new URLSearchParams(location.search).get('tab'); if (t) tab = t;
 let view = props.view || 'list';
 try { const sp = new URLSearchParams(location.search); if (sp.get('tab') || sp.get('course')) view = 'course'; } catch (e) {}
 let c0 = 0; try { const cq = new URLSearchParams(location.search).get('course'); if (cq) c0 = Number(cq) || 0; } catch (e) {}
-if (![0,1].includes(c0)) c0=0;
-const archived=view==='course' && programCatalog.portalDates(c0===0?0:3).ended;
+const assigned=this.assignedPrograms();
+if (!Number.isInteger(c0) || !assigned[c0]) c0=0;
+const archived=view==='course' && programCatalog.portalDates(assigned[c0].portalCourse).ended;
 if(archived) view='list';
 const target=new URLSearchParams(location.search).get('choose');
 this.state = {done:{},nudged:{}, target:['qa','ann','schedule'].includes(target)?target:null,view, archived, c: c0, tab, filter: 'all', q: '', open: { '0-0-0': true, '1-2-1': true }, added: {}, built: {}, editing: null, ans: 1, qn: 1, items: '25', published: false };
@@ -482,10 +491,7 @@ h2: "margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px;
 }
 renderVals() {
 const st = this.state;
-const COURSES = [
-{ portalCourse: 0, name: 'LET Full Review 2027', exam: 'BOARD EXAM · TEACHERS', section: 'Batch A · Weekday', students: 212, scope: 'Whole program', scopeIdx: null, schedule: 'Mon, Wed, Fri · 6–8 PM', pct: 46, qa: 6 },
-{ portalCourse: 3, name: 'LET Secondary Math Major', exam: 'BOARD EXAM · TEACHERS', section: 'Batch A', students: 64, scope: 'Specialization', scopeIdx: 2, schedule: 'Saturdays · 9 AM–12 PM', pct: 31, qa: 2 }
-];
+const COURSES = this.assignedPrograms();
 // [title, meta, quizBuilt, state, edited]
 const TREE = [
 { title: 'General Education', middles: [
@@ -502,7 +508,7 @@ for(const item of COURSES) {
   item.qa=programInbox.read(String(item.portalCourse)+dates.run).openCount;
   if(dates.run) Object.assign(item,{students:0,pct:0,section:'New batch'});
 }
-const upcoming=programSchedule.upcoming();
+const upcoming=programSchedule.upcoming(COURSES);
 for(const item of COURSES){
   const session=upcoming.find(s=>s.index===item.portalCourse);
   item.next=session?.when || 'No session scheduled';
@@ -559,8 +565,14 @@ const reqList = required.sort((a, b) => a.ok - b.ok).map(r => ({ ...r, status: r
 chip: 'font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; ' + (r.ok ? 'background: #DDF5EF; color: #0F6B5A;' : 'background: #FFEDDF; color: #B4480C;'),
 btn: 'padding: 5px 12px; border-radius: 8px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; ' + (r.ok ? 'background: #FFFFFF; border: 1px solid #C4CAD9; color: #10162F;' : 'background: #0F6B5A; border: 1px solid #0F6B5A; color: #FFFFFF;') }));
 const missing = reqTotal - reqBuilt;
-const courses = COURSES.map((c, i) => { const on = st.c === i; return { ...c, cover:i === 0 ? 'program-covers/let.webp' : 'program-covers/let-math.webp', dates:programCatalog.portalDates(c.portalCourse), delivery: programCatalog.formatLabel(programCatalog.portalDelivery(c.portalCourse)), isOn: on, on: on ? 'true' : 'false', published: i === 0 ? 10 : 2, missing: i === st.c ? missing : (i === 0 ? 11 : 6),
-missStyle: 'padding: 4px 10px; border-radius: 999px; ' + ((i === st.c ? missing : 1) ? 'background: #FFEDDF; color: #B4480C;' : 'background: #DDF5EF; color: #0F6B5A;'),
+const courses = COURSES.map((c, i) => {
+const on = st.c === i;
+const modules = TREE.filter((m,j)=>c.scopeIdx===null || c.scopeIdx===j).flatMap(m=>m.middles);
+const lessons = modules.flatMap(m=>m.lessons);
+const published = lessons.filter(l=>l[3]==='Published').length;
+const due = on ? missing : modules.filter(m=>!m.exam).length + lessons.filter(l=>!l[2]).length + (c.scopeIdx===null ? TREE.length-1 : 0);
+ return { ...c, exam:c.exam || 'BOARD EXAM · TEACHERS', cover:'program-covers/'+(c.cover || (i===0?'let':'let-math'))+'.webp', dates:programCatalog.portalDates(c.portalCourse), delivery: programCatalog.formatLabel(programCatalog.portalDelivery(c.portalCourse)), isOn: on, on: on ? 'true' : 'false', liveLabel:published+(published===1?' lesson live':' lessons live'), missing:due,
+missStyle: 'padding: 4px 10px; border-radius: 999px; ' + (due ? 'background: #FFEDDF; color: #B4480C;' : 'background: #DDF5EF; color: #0F6B5A;'),
 pick: () => this.setState({ c: i, editing: null }), open: () => {this.setState({ c:i, view:'course', editing:null, tab:st.target||'curr',target:null });window.scrollTo(0,0);}, tag: i === 0 ? 'LET' : 'MATH', banner: i === 0 ? 'linear-gradient(135deg, #DDF5EF, #7FD8C4)' : 'linear-gradient(135deg, #FFF4D1, #FFC93C)',
 style: 'text-align: left; display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 20px; font: inherit; color: #10162F; cursor: pointer; background: #FFFFFF; ' + (on ? 'border: 2px solid #0F6B5A; box-shadow: 0 8px 22px rgba(15,107,90,0.12);' : 'border: 2px solid #E3E7F0;') }; });
 const tabDefs = [['curr', 'Curriculum', ''], ['schedule','Live classes',''], ['people','Batches & learners',''], ['progress','Learner progress',''], ['asmt', 'Assessments', missing ? missing + ' due' : ''], ['assignments','Assignments',''], ['gradebook','Gradebook',''], ['resources','Resources',''], ['qa','Q&A',cur.qa||''], ['ann','Announcements',''], ['results', 'Hybrid analytics', '']];
@@ -804,7 +816,7 @@ scheduleLessons:majors.filter(m=>!m.locked).flatMap(m=>m.middles.flatMap(md=>md.
 showInbox:['qa','ann'].includes(st.tab),isGradebook:st.tab==='gradebook',showProgress:st.tab==='progress',showTools:['assignments','gradebook','resources'].includes(st.tab), toolMode:st.tab,toolKey:String(cur.portalCourse)+courses[st.c].dates.run,
 toolRoster:allLearners.map(({l,sec})=>hybridWork.person(l,sections.includes(sec)?sec:'Unassigned')),
 navigateTool:tab => this.setState({tab}), analyticsCourse: String(cur.portalCourse),
-isList: st.view !== 'course', isCourse: st.view === 'course', curDesc: DESC[st.c], notCurr: st.tab !== 'curr', goCurr: () => this.setState({ tab: 'curr' }), goAsmt: () => this.setState({ tab: 'asmt' }), goResults: () => this.setState({ tab: 'results' }), dueBadge: missing ? missing + ' due' : '', majorCount: majors.length, middleCount: majors.reduce((a, m) => a + m.middles.length, 0), lessonCount: majors.reduce((a, m) => a + m.middles.reduce((b, md) => b + md.lessons.length, 0), 0), heroIcon: 'width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,0.15); color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 18px;', backToList: () => {
+isList: st.view !== 'course', isCourse: st.view === 'course', curDesc: cur.description || DESC[st.c], notCurr: st.tab !== 'curr', goCurr: () => this.setState({ tab: 'curr' }), goAsmt: () => this.setState({ tab: 'asmt' }), goResults: () => this.setState({ tab: 'results' }), dueBadge: missing ? missing + ' due' : '', majorCount: majors.length, middleCount: majors.reduce((a, m) => a + m.middles.length, 0), lessonCount: majors.reduce((a, m) => a + m.middles.reduce((b, md) => b + md.lessons.length, 0), 0), heroIcon: 'width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,0.15); color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 18px;', backToList: () => {
 const url = new URL(location.href);
 ['course','tab','choose'].forEach(key => url.searchParams.delete(key));
 if (url.href !== location.href) history.replaceState(history.state, '', url);
