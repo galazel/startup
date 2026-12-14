@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rebyu — Educator courses</title>
+<title>Rebyu — Educator programs</title>
 <script src="./support.js"></script>
 <script src="./program-catalog.js?v=2"></script>
 </head>
@@ -21,8 +21,8 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
 <dc-import name="AppToolbar" role="educator" hint-size="100%,46px"></dc-import>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between">
-<div><h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 36px">Courses</h1><p style="margin: 6px 0 0; color: #4A5270">All your review programs, drafts and published.</p></div>
-<a href="CourseEditor.dc.html?new=1" style="padding: 14px 20px; border-radius: 14px; background: #3B3FD8; color: #FFFFFF; font-weight: 700; text-decoration: none">+ Create review program</a>
+<div><h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 36px">Programs</h1><p style="margin: 6px 0 0; color: #4A5270">All your review programs, drafts and published.</p></div>
+<a href="CourseEditor.dc.html?new=1" style="padding: 14px 20px; border-radius: 14px; background: #3B3FD8; color: #FFFFFF; font-weight: 700; text-decoration: none">+ Create program</a>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
 <div role="tablist" style="display: flex; gap: 4px; background: #FFFFFF; border: 1px solid #E3E7F0; padding: 4px; border-radius: 12px">
@@ -67,9 +67,10 @@ const all = [
 ].map(([name, cat, batch, price, enrolled, status, bg], i) => {
   const delivery = programCatalog.portalDelivery(i);
   const prices = programCatalog.portalPrices(i);
+  const details = programCatalog.portalCourseDetails(i, 'bituin', {});
   const covers = ['program-covers/let.webp','program-covers/nursing.webp','program-covers/civil-service.webp','program-covers/let-math.webp','program-covers/nursing.webp'];
   const money = value => '₱' + Number(value).toLocaleString('en-PH');
-  return { href: 'CourseView.dc.html?c=' + i, name, cat, batch, enrolled, status, bg, format: delivery.format,
+  return { href: 'CourseView.dc.html?c=' + i, name: details.programTitle || name, cat: details.category || cat, batch, enrolled, status, bg, format: delivery.format,
     cover: covers[i], onlinePrice: money(prices.online), hybridPrice: money(prices.hybrid),
     delivery: programCatalog.formatLabel(delivery), statusStyle: pill + (status === 'Published' ? 'background: #3B3FD8; color: #FFFFFF;' : 'background: #FFFFFF; color: #4A5270;') };
 });

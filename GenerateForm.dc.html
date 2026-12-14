@@ -23,15 +23,15 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div><h3 style="{{ h3 }}">Details</h3><p style="{{ sub }}">{{ detailsSub }}</p></div>
 <label style="{{ lbl }}">{{ nameLabel }}<input type="text" value="{{ name }}" onChange="{{ onName }}" placeholder="{{ namePh }}" style="{{ field }}"></label>
 <span style="{{ hint }}">Use at least 3 characters and no more than 150 characters.</span>
-<sc-if value="{{ isEducator }}" hint-placeholder-val="{{ true }}">
-<span style="font-size: 14px; font-weight: 700">Board exams</span>
-<div style="border: 1px solid #E3E7F0; border-radius: 16px; padding: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
-<sc-for list="{{ tracks }}" as="t" hint-placeholder-count="6"><label style="display: flex; gap: 10px; align-items: center; font-size: 14px; cursor: pointer"><input type="checkbox" checked="{{ t.on }}" onChange="{{ t.toggle }}" style="width: 20px; height: 20px; accent-color: #3B3FD8">{{ t.name }}</label></sc-for>
-</div>
-<span style="{{ hint }}">Pick every PRC board exam this course prepares for. The first one you pick is its main exam.</span>
-</sc-if>
 <label style="{{ lbl }}">Description<textarea rows="4" value="{{ desc }}" onChange="{{ onDesc }}" placeholder="{{ descPh }}" style="{{ field }} height: auto; padding: 12px 14px; resize: vertical"></textarea></label>
 <div style="display: flex; justify-content: space-between; {{ hint }}"><span>{{ descHint }}</span><span>{{ descCount }}/2000</span></div>
+<sc-if value="{{ isEducator }}" hint-placeholder-val="{{ true }}">
+<label style="{{ lbl }}">Exam category<select value="{{ category }}" onChange="{{ onCategory }}" style="{{ field }}"><option>Board exam · Teachers (LET)</option><option>Board exam · Nursing (NLE)</option><option>Board exam · Criminology (CLE)</option><option>Board exam · Psychometrician</option><option>Board exam · Civil Engineering</option><option>Board exam · Accountancy (CPALE)</option></select></label>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><label style="{{ lbl }}">Online price (₱)<input type="number" min="0" step="1" value="{{ onlinePrice }}" onChange="{{ onOnlinePrice }}" style="{{ field }}"></label><label style="{{ lbl }}">Hybrid price (₱)<input type="number" min="0" step="1" value="{{ hybridPrice }}" onChange="{{ onHybridPrice }}" style="{{ field }}"></label></div>
+<div style="border-radius:12px;background:#F5F7FB;padding:12px 14px;font-size:13px;color:#4A5270"><b style="color:#10162F">Available formats</b><div style="margin-top:4px">Learners can choose Online or Hybrid when they enroll.</div></div>
+<label style="{{ lbl }}">Hybrid in-person venue (optional)<input type="text" value="{{ venue }}" onChange="{{ onVenue }}" placeholder="Branch or venue name" style="{{ field }}"></label>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><label style="{{ lbl }}">Start date<input type="date" value="{{ startDate }}" onChange="{{ onStartDate }}" style="{{ field }}"></label><label style="{{ lbl }}">End date<input type="date" value="{{ endDate }}" onChange="{{ onEndDate }}" style="{{ field }}"></label></div>
+</sc-if>
 </section>
 
 <hr style="border: 0; border-top: 1px solid #E3E7F0; margin: 0">
@@ -110,12 +110,22 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </section>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"role":{"editor":"enum","options":["learner","educator"],"default":"learner"},"docs":{"editor":"enum","options":["show","hide"],"default":"show"},"$preview":{"width":900,"height":2200}}'>
+<script type="text/x-dc" data-dc-script data-props='{"role":{"editor":"enum","options":["learner","educator"],"default":"learner"},"docs":{"editor":"enum","options":["show","hide"],"default":"show"},"courseindex":{"editor":"text","default":"3"},"educatorid":{"editor":"text","default":"bituin"},"coursename":{"editor":"text","default":""},"coursedescription":{"editor":"text","default":""},"category":{"editor":"text","default":"Board exam · Teachers (LET)"},"onlineprice":{"editor":"text","default":"3500"},"hybridprice":{"editor":"text","default":"3500"},"venue":{"editor":"text","default":""},"startdate":{"editor":"text","default":"2027-01-11"},"enddate":{"editor":"text","default":"2027-02-21"},"$preview":{"width":900,"height":2200}}'>
 class Component extends DCLogic {
 constructor(props) {
 super(props);
 const edu0 = (props && props.role) === 'educator';
-this.state = { name: '', desc: '', tracks: { 0: true }, formats: { 0: true }, lessons: edu0 ? '40' : '10', bank: edu0 ? '300' : '100', mode: 'all', breakOpen: false, docs: 0 };
+this.educatorId = props?.educatorid || 'bituin';
+this.courseIndex = props?.courseindex ?? '3';
+this.draftKey = 'rebyu-course-ai-draft-' + this.educatorId + '-' + this.courseIndex;
+let draft = {};
+try { draft = JSON.parse(localStorage.getItem(this.draftKey) || '{}'); } catch {}
+this.state = { name: draft.name || props?.coursename || '', desc: draft.desc || props?.coursedescription || '', category: draft.category || props?.category || 'Board exam · Teachers (LET)', onlinePrice: draft.onlinePrice ?? props?.onlineprice ?? '3500', hybridPrice: draft.hybridPrice ?? props?.hybridprice ?? '3500', venue: draft.venue ?? props?.venue ?? '', startDate: draft.startDate || props?.startdate || '2027-01-11', endDate: draft.endDate || props?.enddate || '2027-02-21', formats: { 0: true }, lessons: edu0 ? '40' : '10', bank: edu0 ? '300' : '100', mode: 'all', breakOpen: false, docs: 0 };
+}
+updateDraft(field, value) {
+  this.setState({ [field]: value });
+  if ((this.props.role || 'learner') !== 'educator') return;
+  try { localStorage.setItem(this.draftKey, JSON.stringify({ ...this.state, [field]: value })); } catch {}
 }
 renderVals() {
 const st = this.state;
@@ -142,8 +152,6 @@ const F = [
 ['Diagram', 'The learner builds a model — ERD, UML class, flowchart and more — marked against a model answer.']
 ];
 const formats = F.map(([t, d], i) => { const on = !!st.formats[i]; return { t, d, on, style: card(on), toggle: () => this.setState({ formats: { ...this.state.formats, [i]: !this.state.formats[i] } }) }; });
-const T = edu ? ['LET · Teachers', 'NLE · Nursing', 'CLE · Criminology', 'CPALE · Accountancy', 'Civil Engineering', 'Psychometrician'] : ['UPCAT', 'DOST-SEI Scholarship', 'ACET', 'Civil Service Exam', 'LET', 'NMAT'];
-const tracks = T.map((name, i) => ({ name, on: !!st.tracks[i], toggle: () => this.setState({ tracks: { ...this.state.tracks, [i]: !this.state.tracks[i] } }) }));
 const M = [['all', 'Generate everything', 'Builds the whole ' + offering + ' without stopping — curriculum, lessons, quizzes, exams, and the question bank. Everything is saved as drafts for you to edit afterwards.'],
 ['review', 'Review each step', 'Pauses after each part and waits for you to approve, edit, or regenerate it. The run holds until you come back to it.']];
 const modes = M.map(([id, t, d]) => ({ t, d, on: st.mode === id, style: card(st.mode === id), pick: () => this.setState({ mode: id }) }));
@@ -155,9 +163,10 @@ nameLabel: edu ? 'Course name' : 'Learning path name', namePh: edu ? 'Example: L
 descPh: 'Write a short description about this ' + offering + '.',
 descHint: edu ? 'Explain what learners will study in this course. Minimum: 20 characters.' : 'Explain what you’ll study in this learning path. Minimum: 20 characters.',
 badgeTitle: 'Badge image', badgeSub: edu ? 'The emblem learners earn when they complete this course. Square artwork looks best.' : 'Shown on the learning path card and earned when you finish it. Square artwork looks best.',
-name: st.name, onName: e => this.setState({ name: e.target.value }),
-desc: st.desc, onDesc: e => this.setState({ desc: e.target.value }), descCount: st.desc.length,
-tracks, formats, modes,
+name: st.name, onName: e => this.updateDraft('name', e.target.value),
+desc: st.desc, onDesc: e => this.updateDraft('desc', e.target.value), descCount: st.desc.length,
+category: st.category, onlinePrice: st.onlinePrice, hybridPrice: st.hybridPrice, venue: st.venue, startDate: st.startDate, endDate: st.endDate,
+onCategory: e => this.updateDraft('category', e.target.value), onOnlinePrice: e => this.updateDraft('onlinePrice', e.target.value), onHybridPrice: e => this.updateDraft('hybridPrice', e.target.value), onVenue: e => this.updateDraft('venue', e.target.value), onStartDate: e => this.updateDraft('startDate', e.target.value), onEndDate: e => this.updateDraft('endDate', e.target.value), formats, modes,
 lessons: st.lessons, onLessons: e => this.setState({ lessons: e.target.value }),
 bank: st.bank, onBank: e => this.setState({ bank: e.target.value }),
 cost: cost.toLocaleString(), mins, tokens: (L * 0.3 + B * 0.017).toFixed(1),

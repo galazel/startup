@@ -95,5 +95,16 @@
     localStorage.setItem('rebyu-course-prices-' + educatorId + '-' + courseIndex, JSON.stringify(prices));
   }
 
-  window.programCatalog = { list, forEducator, formatLabel, formatBadge, enrolled, enroll, diagnostic, saveDiagnostic, portalDelivery, savePortalDelivery, portalPrices, savePortalPrices };
+  function portalCourseDetails(courseIndex, educatorId = 'bituin', fallback = {}) {
+    try {
+      const saved = JSON.parse(localStorage.getItem('rebyu-course-details-' + educatorId + '-' + courseIndex) || '{}');
+      return { ...fallback, ...saved };
+    } catch { return { ...fallback }; }
+  }
+
+  function savePortalCourseDetails(courseIndex, details, educatorId = 'bituin') {
+    localStorage.setItem('rebyu-course-details-' + educatorId + '-' + courseIndex, JSON.stringify(details));
+  }
+
+  window.programCatalog = { list, forEducator, formatLabel, formatBadge, enrolled, enroll, diagnostic, saveDiagnostic, portalDelivery, savePortalDelivery, portalPrices, savePortalPrices, portalCourseDetails, savePortalCourseDetails };
 })();
