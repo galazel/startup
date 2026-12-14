@@ -32,6 +32,8 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 @media(max-width:640px){.home-stats{justify-content:start;gap:10px 18px;padding:14px}.home-stats b{font-size:19px}.home-stats :is(span,a){font-size:13px}}
 .program-layout{display:grid;grid-template-columns:244px minmax(0,1fr);gap:24px;align-items:start}
 .program-sidebar{position:sticky;top:16px;max-height:calc(100dvh - 32px);overflow:auto;background:white;border:1px solid #dde4f4;border-radius:18px;padding:8px;box-sizing:border-box}
+.program-sidebar .program-back{position:relative;color:#0f6b5a;font-weight:700}
+.program-sidebar .program-back::before{content:"";position:absolute;bottom:0;left:10px;right:10px;border-bottom:1px solid #e4eaf3}
 .program-sidebar h2{margin:10px 12px 8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#606b82}
 .program-sidebar button{display:flex;align-items:center;gap:10px;text-align:left;width:100%;min-height:43px;padding:10px 11px;background:transparent;color:#46526c;border:0;border-radius:10px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .program-sidebar button:hover{background:#f3f6fa}
@@ -140,7 +142,6 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 <sc-if value="{{ isCourse }}" hint-placeholder-val="{{ false }}">
 <section style="background: #0F6B5A; color: #FFFFFF; border-radius: 26px; padding: 26px 30px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: flex-end; position: relative; overflow: hidden">
 <div style="display: flex; flex-direction: column; gap: 10px; max-width: 720px; flex: 1 1 380px">
-<button type="button" onClick="{{ backToList }}" style="align-self: flex-start; border: 0; background: transparent; padding: 0; font: inherit; font-size: 13px; font-weight: 700; color: #BFEDE2; cursor: pointer">‹ Assigned programs</button>
 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><span style="padding: 5px 12px; border-radius: 999px; background: #FFFFFF; color: #0F6B5A; font-size: 12px; font-weight: 800">{{ curSection }}</span><span style="font-size: 13px; color: #DDF5EF">{{ majorCount }} categories · {{ middleCount }} modules · {{ lessonCount }} lessons</span></div>
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1.05">{{ curName }} <sc-if value="{{ dates.ended }}">· Ended</sc-if></h1>
 <p style="margin: 0; font-size: 15px; color: #DDF5EF; line-height: 1.55">{{ curDesc }}</p>
@@ -153,6 +154,10 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 </section>
 <div class="program-layout">
 <nav class="program-sidebar" aria-label="Program tools">
+<button type="button" class="program-back" onClick="{{ backToList }}">
+<svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+Back to programs
+</button>
 <h2>Program tools</h2>
 <button class="program-toggle" type="button" aria-expanded="{{ menuExpanded }}" aria-controls="program-tools" onClick="{{ toggleProgramMenu }}">
 <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
@@ -799,7 +804,13 @@ scheduleLessons:majors.filter(m=>!m.locked).flatMap(m=>m.middles.flatMap(md=>md.
 showInbox:['qa','ann'].includes(st.tab),isGradebook:st.tab==='gradebook',showProgress:st.tab==='progress',showTools:['assignments','gradebook','resources'].includes(st.tab), toolMode:st.tab,toolKey:String(cur.portalCourse)+courses[st.c].dates.run,
 toolRoster:allLearners.map(({l,sec})=>hybridWork.person(l,sections.includes(sec)?sec:'Unassigned')),
 navigateTool:tab => this.setState({tab}), analyticsCourse: String(cur.portalCourse),
-isList: st.view !== 'course', isCourse: st.view === 'course', curDesc: DESC[st.c], notCurr: st.tab !== 'curr', goCurr: () => this.setState({ tab: 'curr' }), goAsmt: () => this.setState({ tab: 'asmt' }), goResults: () => this.setState({ tab: 'results' }), dueBadge: missing ? missing + ' due' : '', majorCount: majors.length, middleCount: majors.reduce((a, m) => a + m.middles.length, 0), lessonCount: majors.reduce((a, m) => a + m.middles.reduce((b, md) => b + md.lessons.length, 0), 0), heroIcon: 'width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,0.15); color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 18px;', backToList: () => {this.setState({view:'list'});window.scrollTo(0,0);}, countLabel:st.target&&!st.archived?(st.target==='schedule'?'Choose a program to manage live classes.':st.target==='ann'?'Choose a program to post an announcement.':'Choose a program to review questions.'):st.archived?'Ended programs and batch records.':courses.filter(c=>!c.dates.ended).length+' current', curName: cur.name, curSection: cur.section, curStudents: cur.students, curScope: cur.scope,
+isList: st.view !== 'course', isCourse: st.view === 'course', curDesc: DESC[st.c], notCurr: st.tab !== 'curr', goCurr: () => this.setState({ tab: 'curr' }), goAsmt: () => this.setState({ tab: 'asmt' }), goResults: () => this.setState({ tab: 'results' }), dueBadge: missing ? missing + ' due' : '', majorCount: majors.length, middleCount: majors.reduce((a, m) => a + m.middles.length, 0), lessonCount: majors.reduce((a, m) => a + m.middles.reduce((b, md) => b + md.lessons.length, 0), 0), heroIcon: 'width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,0.15); color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 18px;', backToList: () => {
+const url = new URL(location.href);
+['course','tab','choose'].forEach(key => url.searchParams.delete(key));
+if (url.href !== location.href) history.replaceState(history.state, '', url);
+this.setState({view:'list',programMenu:false,target:null});
+window.scrollTo(0,0);
+}, countLabel:st.target&&!st.archived?(st.target==='schedule'?'Choose a program to manage live classes.':st.target==='ann'?'Choose a program to post an announcement.':'Choose a program to review questions.'):st.archived?'Ended programs and batch records.':courses.filter(c=>!c.dates.ended).length+' current', curName: cur.name, curSection: cur.section, curStudents: cur.students, curScope: cur.scope,
 courses:st.archived?[]:courses.filter(c=>!c.dates.ended), dates:courses[st.c].dates,
 archived:!!st.archived,emptyList:!st.archived&&courses.every(c=>c.dates.ended),
 activeList:()=>this.setState({archived:false}),archiveList:()=>this.setState({archived:true}),
