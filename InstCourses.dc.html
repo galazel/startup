@@ -9,7 +9,7 @@
 <script src="./content-catalog.js"></script>
 <script src="./content-tools.js"></script>
 <script src="./educator-records.js?v=3"></script>
-<script src="./hybrid-work.js"></script>
+<script src="./hybrid-work.js?v=2"></script>
 <script src="./program-history.js"></script>
 <script src="./program-inbox.js"></script>
 <script src="./program-schedule.js?v=2"></script>
@@ -24,22 +24,19 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 .home-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .home-grid{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(300px,1fr);gap:20px;align-items:start}
 .assigned-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.assignment-card{display:flex;flex-direction:column;gap:14px;padding:18px;min-width:0;border:1px solid #dfe5f2;border-radius:18px;background:white;color:#4a5270;font-size:13px;line-height:1.4}
-.assignment-card header{display:flex;gap:14px;align-items:center}
-.assignment-card img{width:82px;height:82px;object-fit:cover;border-radius:12px}
-.assignment-card h3{margin:3px 0;color:#10162f;font-size:18px;line-height:1.2;letter-spacing:-.35px}
-.assignment-card strong{color:#0f6b5a;font-size:12px}
-.assignment-card b{color:#10162f}
-.assignment-card .dates,.assignment-card footer,.assignment-card .progress{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
-.assignment-card .dates{justify-content:flex-start;column-gap:22px;margin-top:4px}
-.assignment-card .track{height:6px;background:#edf1f7;border-radius:6px;overflow:hidden;margin-top:6px}
-.assignment-card .track div{background:#0f7968;height:100%;border-radius:6px}
-.assignment-card .counts{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;font-weight:600}
-.assignment-card footer{margin-top:auto;border-top:1px solid #e9edf5;padding-top:12px;font-size:12px}
-.assignment-card button{font:inherit;font-size:13px;font-weight:700;cursor:pointer;background:#0f6b5a;color:white;border:0;border-radius:10px;padding:10px 14px}
-.assignment-card button:hover{background:#094f43}
+.risk-toggle{display:flex;align-items:center;gap:10px;background:none;border:none;padding:2px 0;color:#a33d09;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.risk-stack{display:flex;padding-left:8px}
+.risk-stack span,.risk-face{display:grid;place-items:center;width:34px;height:34px;box-sizing:border-box;border:2px solid white;border-radius:50%;font-size:11px;font-weight:800;color:#151c37}
+.risk-stack span{margin-left:-8px;position:relative}
+.risk-stack span:hover{z-index:1;outline:1px solid #e98b51}
+.risk-arrow{margin-left:auto;font-size:18px}
+.risk-toggle[aria-expanded=true] .risk-arrow{transform:rotate(180deg)}
+.risk-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;border-top:1px solid #e7ebf4;padding:10px 0;font-size:12px;line-height:1.5;color:#4a5270}
+.risk-row b{color:#10162f;font-size:14px}
+.risk-row button{background:#0f6b5a;color:white;border:none;border-radius:9px;padding:8px;font:inherit;font-weight:700;cursor:pointer}
+.risk-row button:disabled{background:#ddf5ef;color:#0f6b5a;cursor:default}
 @media(max-width:820px){.assigned-grid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){.assignment-card{padding:14px}.assignment-card img{width:65px;height:72px}.assignment-card h3{font-size:16px}.assignment-card footer button{width:100%}}
+
 .home-stack{display:grid;min-width:0;grid-template-columns:minmax(0,1fr);gap:18px}
 .home-stats{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-around;gap:16px 40px;background:#10162f;border-radius:18px;padding:18px 24px}
 .home-stats :is(span,a){display:flex;align-items:center;gap:10px;color:#eef3ff;text-decoration:none;font-size:14px}
@@ -94,31 +91,47 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 <div class="home-grid">
 <div class="home-stack">
 <sc-if value="{{ emptyList }}">No current assignments.</sc-if>
-<div class="assigned-grid">
+<div class="assigned-grid" style="display: grid;  gap: 20px;align-items:stretch">
 <sc-for list="{{ courses }}" as="c" hint-placeholder-count="4">
-<article class="teach-card assignment-card">
-<header>
-<img src="{{ c.cover }}" alt="">
-<div><strong>{{ c.section }}</strong>
-<h3>{{ c.name }}</h3>
-{{ c.students }} students · {{ c.scope }}</div>
-</header>
-<div>{{ c.delivery }}
-<div class="dates"><span>Start <b>{{ c.dates.start }}</b></span><span>End <b>{{ c.dates.end }}</b></span></div>
+<article class="teach-card" style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 8px rgba(16,22,47,0.04)">
+<div style="height: clamp(154px,13vw,205px); background: {{ c.banner }}; position: relative; padding: 16px 18px; box-sizing: border-box; display: flex; flex-direction: column; justify-content:flex-end"><img class="teach-photo" src="{{ c.cover }}" alt="">
+<span style="position:relative;align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.9); font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: #0F6B5A">{{ c.exam }}</span>
+<span style="position: absolute; right: 16px; top: 16px; padding: 4px 10px; border-radius: 999px; background: #10162F; color: #FFFFFF; font-size: 11px; font-weight: 700">{{ c.section }}</span>
 </div>
-<div><div class="progress"><span>Class progress</span><b>{{ c.pct }}%</b></div>
-<div class="track"><div style="width:{{ c.pct }}%"></div></div></div>
-<div class="counts"><span>{{ c.liveLabel }}</span><span style="color:#a43e06">{{ c.missing }} assessments due</span><span>{{ c.qa }} open questions</span></div>
-<footer><span>{{ c.next }}</span><button type="button" onClick="{{ c.open }}">Open program →</button></footer>
+<div style="padding: 18px; display: flex; flex-direction: column; gap: 12px; flex: 1">
+<div><b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px">{{ c.name }} <sc-if value="{{ c.dates.ended }}"><small style="color:#a53f10">Ended</small></sc-if></b><div style="font-size: 13px; color: #4A5270; margin-top: 2px">{{ c.students }} students · access: {{ c.scope }}</div></div>
+<span style="font-size:13px;color:#4A5270">{{ c.delivery }}</span><div style="display:flex;gap:12px 24px;flex-wrap:wrap;font-size:13px;color:#4a5270"><span>Start date <b style="display:block;color:#10162f;margin-top:3px">{{ c.dates.start }}</b></span><span>End date <b style="display:block;color:#10162f;margin-top:3px">{{ c.dates.end }}</b></span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #4A5270"><span>Class progress</span><span>{{ c.pct }}%</span></div><div style="height: 7px; border-radius: 99px; background: #EEF0F5"><div style="height: 7px; width: {{ c.pct }}%; border-radius: 99px; background: #0F6B5A"></div></div></div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px; font-weight: 700">
+<span style="padding: 4px 10px; border-radius: 999px; background: #F0F2F7">{{ c.liveLabel }}</span>
+<span style="{{ c.missStyle }}">{{ c.missing }} assessments due</span>
+<span style="padding: 4px 10px; border-radius: 999px; background: #F0F2F7">{{ c.qa }} open questions</span>
+</div>
+<sc-if value="{{ c.riskCount }}">
+<button class="risk-toggle" type="button" aria-expanded="{{ c.riskExpanded }}" onClick="{{ c.toggleRisk }}">
+<span class="risk-stack"><sc-for list="{{ c.avatars }}" as="a"><span title="{{ a.name }}" style="background:{{ a.bg }}">{{ a.ini }}</span></sc-for></span>
+<span>{{ c.riskCount }} at risk</span><span class="risk-arrow" aria-hidden="true">⌄</span>
+</button>
+<sc-if value="{{ c.showRisk }}">
+<div class="risk-list">
+<sc-for list="{{ c.risks }}" as="s">
+<div class="risk-row">
+<span class="risk-face" style="background:{{ s.bg }}">{{ s.ini }}</span>
+<div><b>{{ s.name }}</b><div>{{ s.why }}</div><div>Weakest topic · {{ s.weak }}</div></div>
+<button type="button" onClick="{{ s.nudge }}" disabled="{{ s.nudged }}">{{ s.btnLabel }}</button>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</sc-if>
+<div style="display:flex;flex-wrap:wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding-top: 12px; border-top: 1px solid #EEF0F5">
+<span style="font-size: 12px; color: #4A5270">{{ c.next }}</span>
+<button type="button" onClick="{{ c.open }}" style="padding: 10px 16px; border-radius: 12px; border: 0; background: #0F6B5A; color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer">Open program →</button>
+</div>
+</div>
 </article>
 </sc-for>
 </div>
-<!-- Students needing attention -->
-<section style="{{ home.card }}">
-<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="{{ home.h2 }}">At-risk learners</h2></div>
-<span style="font-size: 13px; color: #4A5270; margin-top: -4px">Missed assessments, falling scores or no study in 7+ days. Nudge sends them a reminder with their weakest topic.</span>
-<sc-for list="{{ home.atRisk }}" as="s" hint-placeholder-count="4"><div style="display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 14px; border: 1px solid #EEF0F5; flex-wrap: wrap"><span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: {{ s.bg }}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px">{{ s.ini }}</span><div style="flex: 1; min-width: 180px"><div style="display: flex; gap: 8px; align-items: center"><b style="font-size: 14px">{{ s.name }}</b><span style="{{ s.chip }}">{{ s.status }}</span></div><div style="font-size: 12px; color: #4A5270">{{ s.why }}</div><div style="display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px"><span style="font-size: 11px; color: #5A6280">Weakest:</span><sc-for list="{{ s.weak }}" as="w" hint-placeholder-count="2"><span style="font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: #FFEDDF; color: #B4480C">{{ w }}</span></sc-for></div></div><button type="button" onClick="{{ s.nudge }}" disabled="{{ s.nudged }}" style="{{ s.btn }}">{{ s.btnLabel }}</button></div></sc-for>
-</section>
 </div>
 <aside class="home-stack">
 <section style="{{ home.card }}">
@@ -479,13 +492,9 @@ const current=courses.filter(c=>!c.dates.ended);
 const students=current.reduce((sum,c)=>sum+c.students,0);
 const progress=students?Math.round(current.reduce((sum,c)=>sum+c.students*c.pct,0)/students)+'%':'—';
 const unanswered=current.reduce((sum,c)=>sum+c.qa,0);
-const chip = (s) => 'font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; ' + (s === 'At risk' ? 'background: #FFEDDF; color: #B4480C;' : s === 'Inactive' ? 'background: #F0F2F7; color: #4A5270;' : 'background: #FFF4D1; color: #6B4A00;');
+
 const TODO = [['Publish 3 draft assessments', 'Literature quiz, English exam, reteach quiz'], ['Review learner questions', unanswered+' unanswered'],  ['Review written answers', 'Assigned programs → Gradebook → Grading'], ['Build 2 reteach quizzes', 'For your at-risk learners’ weakest lessons']];
 return {students,progress,unanswered,noClasses:!sessions.length,
-atRisk: [['Paolo Reyes', 'PR', '#FFEDDF', 'Mock scores falling: 58% → 49% · Batch A', 'At risk', ['Test construction', 'Grading']], ['Kim Santos', 'KS', '#F0F2F7', 'No study in 9 days · missed 2 quizzes', 'Inactive', ['Quadratic functions']], ['Liza Mendoza', 'LM', '#FFF4D1', 'Left the Module 2 mock 3 times · forfeited', 'Integrity', ['Circles and arcs']], ['Jon Dela Paz', 'JD', '#FFEDDF', 'Below 40% in Assessment of Learning', 'At risk', ['Item analysis', 'Norm vs criterion']]]
-.map(([name, ini, bg, why, status, weak]) => { const nd = !!st.nudged[name]; return { name, ini, bg, why, status, weak, chip: chip(status), nudged: nd, btnLabel: nd ? '✓ Nudged' : 'Nudge',
-nudge: () => this.setState({ nudged: { ...this.state.nudged, [name]: true } }),
-btn: 'flex: none; padding: 8px 14px; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 800; ' + (nd ? 'background: #DDF5EF; color: #0F6B5A; border: 1px solid #DDF5EF;' : 'background: #0F6B5A; color: #FFFFFF; border: 1px solid #0F6B5A; cursor: pointer;') }; }),
 topics: [['Test construction and item analysis', 'Prof Ed', 38], ['Circles: arcs and inscribed angles', 'Math Major', 44], ['Literature: Philippine and world', 'Gen Ed', 51], ['Quadratic functions', 'Math Major', 57]]
 .map(([t, where, p]) => ({ t, where, p, ink: p < 50 ? '#B4480C' : '#3B3FD8' })),
 todo: TODO.map(([t, d], i) => { const on = !!st.done[i]; return { t, d, on, toggle: () => this.setState({ done: { ...this.state.done, [i]: !this.state.done[i] } }), style: on ? 'text-decoration: line-through; color: #8990A8;' : 'font-weight: 600;' }; }),
@@ -576,8 +585,20 @@ const on = st.c === i;
 const modules = TREE.filter((m,j)=>c.scopeIdx===null || c.scopeIdx===j).flatMap(m=>m.middles);
 const lessons = modules.flatMap(m=>m.lessons);
 const published = lessons.filter(l=>l[3]==='Published').length;
+const risks=hybridWork.roster(c.portalCourse).flatMap((row,j)=>{
+if(st.removedL?.[i+'-'+j]) return [];
+const person=hybridWork.person(row);
+const sample=hybridWork.progressSample(person);
+if(!sample || !['At risk','Inactive','Integrity'].includes(sample[8])) return [];
+const key=c.portalCourse+':'+person.id;
+const nudged=!!st.nudged[key];
+const why=sample[8]==='Inactive'?'Last active '+person.active:sample[8]==='Integrity'?'Mock assessment forfeited':person.name==='Paolo Reyes'?'Mock score fell from 58% to 49%':'Mock score · '+person.mock;
+return [{...person,why,weak:sample[7],nudged,btnLabel:nudged?'✓ Nudged':'Nudge',
+nudge:()=>this.setState({nudged:{...this.state.nudged,[key]:true}})}];
+});
+const showRisk=st.riskProgram===i;
 const due = on ? missing : modules.filter(m=>!m.exam).length + lessons.filter(l=>!l[2]).length + (c.scopeIdx===null ? TREE.length-1 : 0);
- return { ...c, exam:c.exam || 'BOARD EXAM · TEACHERS', cover:'program-covers/'+(c.cover || (i===0?'let':'let-math'))+'.webp', dates:programCatalog.portalDates(c.portalCourse), delivery: programCatalog.formatLabel(programCatalog.portalDelivery(c.portalCourse)), isOn: on, on: on ? 'true' : 'false', liveLabel:published+(published===1?' lesson live':' lessons live'), missing:due,
+ return { ...c, risks,avatars:risks.slice(0,5),riskCount:risks.length,showRisk,riskExpanded:String(showRisk),toggleRisk:()=>this.setState({riskProgram:showRisk?null:i}), exam:c.exam || 'BOARD EXAM · TEACHERS', cover:'program-covers/'+(c.cover || (i===0?'let':'let-math'))+'.webp', dates:programCatalog.portalDates(c.portalCourse), delivery: programCatalog.formatLabel(programCatalog.portalDelivery(c.portalCourse)), isOn: on, on: on ? 'true' : 'false', liveLabel:published+(published===1?' lesson live':' lessons live'), missing:due,
 missStyle: 'padding: 4px 10px; border-radius: 999px; ' + (due ? 'background: #FFEDDF; color: #B4480C;' : 'background: #DDF5EF; color: #0F6B5A;'),
 pick: () => this.setState({ c: i, editing: null }), open: () => {this.setState({ c:i, view:'course', editing:null, tab:st.target||'curr',target:null });window.scrollTo(0,0);}, tag: i === 0 ? 'LET' : 'MATH', banner: i === 0 ? 'linear-gradient(135deg, #DDF5EF, #7FD8C4)' : 'linear-gradient(135deg, #FFF4D1, #FFC93C)',
 style: 'text-align: left; display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 20px; font: inherit; color: #10162F; cursor: pointer; background: #FFFFFF; ' + (on ? 'border: 2px solid #0F6B5A; box-shadow: 0 8px 22px rgba(15,107,90,0.12);' : 'border: 2px solid #E3E7F0;') }; });

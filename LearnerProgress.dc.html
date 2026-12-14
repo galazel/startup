@@ -44,20 +44,12 @@ class Component extends DCLogic {
 constructor(props){super(props);this.state={};}
 renderVals(){
 const patch=delta=>this.setState({...st,program:this.props.program,...delta});
-const samples = [
-['Bea Ramos', 'BR', '#ECEDFF', 'LET', 78, '82%', 'today', 'Item analysis', 'On track', 96, 'Nov 12'],
-['Paolo Reyes', 'PR', '#FFEDDF', 'LET', 41, '49%', 'yesterday', 'Test construction and item analysis', 'At risk', 70, 'Nov 12'],
-['Liza Mendoza', 'LM', '#FFF4D1', 'LET', 55, '0% · forfeited', '2 days ago', 'Literature: Philippine and world', 'Integrity', 81, 'Nov 14'],
-['Kim Santos', 'KS', '#F0F2F7', 'MATH', 22, '—', '9 days ago', 'Quadratic functions', 'Inactive', 40, 'Nov 20'],
-['Jon Dela Paz', 'JD', '#FFEDDF', 'LET', 36, '52%', 'today', 'Assessment of Learning', 'At risk', 88, 'Nov 12'],
-['Mara Villanueva', 'MV', '#DDF5EF', 'MATH', 64, '71%', 'today', 'Circles: arcs and inscribed angles', 'On track', 92, 'Nov 20']
-];
 const chip = (s) => 'font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; white-space: nowrap; ' + (s === 'On track' ? 'background: #DDF5EF; color: #0F6B5A;' : s === 'At risk' ? 'background: #FFEDDF; color: #B4480C;' : s === 'Integrity' ? 'background: #FFF4D1; color: #6B4A00;' : 'background: #F0F2F7; color: #4A5270;');
 const roster=this.props.roster||[];
 const batches=[...new Set(roster.map(r=>r.batch))];
 const st=this.state.program===this.props.program?this.state:{status:'all',course:'all',q:''};
 const S=roster.map(person=>{
- const row=samples.find(r=>r[0]===person.name)||[person.name,person.ini,person.bg,'',person.progress,person.mock,person.active,'—','No data','—',person.joined];
+ const row=hybridWork.progressSample(person)||[person.name,person.ini,person.bg,'',person.progress,person.mock,person.active,'—','No data','—',person.joined];
  return [...row.slice(0,3),person.batch,...row.slice(4)];
 });
 const q = st.q.trim().toLowerCase();
