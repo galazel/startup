@@ -214,7 +214,7 @@ this.educatorId = this.props.educatorId || params.get('educator') || 'bituin';
 const delivery = programCatalog.portalDelivery(this.courseIndex);
 const prices = programCatalog.portalPrices(this.courseIndex, this.educatorId);
 const details = programCatalog.portalCourseDetails(this.courseIndex, this.educatorId, { programTitle: params.get('program') || 'LET Secondary Math Major', description: 'Eight weeks of focused review for the Mathematics major of the Licensure Examination for Teachers (LET), with weekly mock board exams and live Q&A.', category: 'Board exam · Teachers (LET)', startDate: '2027-01-11', endDate: '2027-02-21' });
-this.state = { mode: start, tab: 'curr', open: { 0: true, 2: true }, extra: 0, added: {}, edit: null, blocks: [], bm: 'manual', gen: false, waiting: true, decision: '', feedback: '', published: false, aiModules: {}, usesCaseQuestions:false, caseItems:3, venue: delivery.venue, onlinePrice: prices.online, hybridPrice: prices.hybrid, ...details, saveError: '' };
+this.state = { mode: start, tab: params.get('tab') === 'asmt' ? 'asmt' : 'curr', open: { 0: true, 2: true }, extra: 0, added: {}, edit: null, blocks: [], bm: 'manual', gen: false, waiting: true, decision: '', feedback: '', published: false, aiModules: {}, usesCaseQuestions:false, caseItems:3, venue: delivery.venue, onlinePrice: prices.online, hybridPrice: prices.hybrid, ...details, saveError: '' };
 }
 renderVals() {
 const st = this.state;
