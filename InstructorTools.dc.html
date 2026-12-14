@@ -19,37 +19,93 @@
 .itools .full{grid-column:1/-1}
 .itools article{padding:16px 0 0;border-top:1px solid #e7ecf4;overflow-wrap:anywhere}
 .itools article>div:first-child{flex:1;min-width:min(220px,100%)}
-.itools table{width:100%;text-align:left;border-collapse:collapse}
-.itools th,.itools td{padding:12px 8px;border-bottom:1px solid #e7ecf4}
-.itools th{background:#f5f8fc;font-size:13px;color:#465572}
-.itools td input[type=number]{width:88px}
-.itools td input[type=text]{width:100%;min-width:170px}
+.itools .toolbar,.itools .actions,.itools .who{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.itools .toolbar>*{flex:1 1 140px;min-width:0}
+.itools .toolbar>:first-child{flex:2 1 230px}
+.itools .editor{background:white;border:1px solid #dfe5ef;padding:20px;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.itools h3{font-size:18px;line-height:1.35;margin:0;overflow-wrap:anywhere}
+.itools label{font-size:13px;min-width:0}
+.itools :is(input,select,textarea){min-width:0;font-size:14px;line-height:1.45}
+.itools :is(input,select,textarea):focus{outline:2px solid #0f7968;outline-offset:1px}
+.itools textarea{resize:vertical}
+.itools .eyebrow{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#53627a}
+.itools .task{border:1px solid #dce4ef;border-radius:16px;padding:18px;display:grid;gap:16px;overflow-wrap:anywhere}
+.itools .task-meta{display:flex;align-items:center;gap:16px}
+.itools .calendar{border-radius:12px;background:#e1f6f0;color:#096554;padding:9px 12px;text-align:center;font-size:11px;font-weight:800;text-transform:uppercase}
+.itools .calendar b{font-size:21px;display:block}
+.itools .numbers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));border:1px solid #e3e9f1;border-radius:14px;overflow:hidden;background:#f6f8fc}
+.itools .numbers div{display:grid;gap:5px;padding:14px 16px;font-size:12px;color:#50607b}
+.itools .numbers b{font-size:21px;color:#10162f}
+.itools .numbers .pending b{color:#ae490c}
+.itools .numbers .complete b{color:#096554}
+.itools .bar{height:6px;background:#e8eef4;border-radius:8px;overflow:hidden;margin-top:7px}
+.itools .bar div{height:100%;background:#118473}
+.itools .tabs{display:flex;gap:4px;background:#f2f5fa;border-radius:12px;padding:4px;flex-wrap:wrap}
+.itools .tabs button{background:transparent;border:0;color:#485573;font-size:13px;flex:auto}
+.itools .tabs button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #12244822;color:#096554}
+.itools .review{display:grid;grid-template-columns:minmax(235px,1fr) minmax(0,1.85fr);align-items:start;gap:18px}
+.itools .queue{display:grid;gap:6px;max-height:530px;overflow:auto;padding:2px;min-width:0}
+.itools .queue button{display:flex;align-items:center;gap:10px;text-align:left;color:#10162f;border-color:transparent;padding:12px 10px;min-width:0;overflow-wrap:anywhere}
+.itools .queue button[aria-pressed=true]{border-color:#63b6a6;background:#eaf8f5}
+.itools .queue small{margin:2px 0 0;font-weight:500;font-size:12px}
+.itools .avatar{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;font-size:12px;font-weight:800}
+.itools .paper{background:#f5f8fc;padding:16px;border-radius:12px;line-height:1.6;overflow-wrap:anywhere}
+.itools .paper p{white-space:pre-wrap;margin:8px 0}
+.itools .paper a{display:inline-block;margin-top:8px}
+.itools .mark{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.itools .mark input{width:95px}
+.itools .mark b{color:#096554;font-size:18px}
+.itools .pill{color:#096554;background:#def5ef;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:700}
+.itools .notice{color:#a63c0c;font-weight:600}
+.itools .notice:empty{display:none}
+.itools .muted{color:#526078;font-size:13px;line-height:1.5}
+.itools .saved{font-size:13px;color:#096554}
+.itools .task .line{gap:14px}
+.itools button:disabled{opacity:.6;cursor:default}
+@media(max-width:1100px){
+.itools .review{grid-template-columns:minmax(0,1fr)}
+.itools .queue{max-height:205px}
+}
+@media(max-width:580px){
+.itools .editor{grid-template-columns:minmax(0,1fr)}
+.itools .task,.itools .editor{padding:12px}
+.itools .actions button{flex:auto}
+.itools .numbers{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style>
 </helmet>
 <section class="itools">
 <header class="line">
 <div><h2>{{ heading }}</h2><small>{{ hint }}</small></div>
 <sc-if value="{{ editingList }}"><button class="primary" onClick="{{ create }}">{{ newLabel }}</button></sc-if>
-<sc-if value="{{ gradebook }}"><div class="line"><a href="#grading">Go to grading ↓</a><sc-if value="{{ canExport }}"><button onClick="{{ download }}">Export CSV ↓</button></sc-if></div></sc-if>
+<sc-if value="{{ gradebook }}"><div class="tabs"><button aria-pressed="{{ workActive }}" onClick="{{ showWork }}">Assignments</button><button aria-pressed="{{ rubricActive }}" onClick="{{ showRubric }}">Assessment grading</button></div></sc-if>
 </header>
+<sc-if value="{{ rubric }}"><dc-import name="ProgramGrading" program="{{ program }}"></dc-import></sc-if>
 <sc-if value="{{ editor }}">
 <div class="editor">
-<label class="full">Title<input value="{{ draft.title }}" onInput="{{ title }}" maxlength="160"></label>
+<div class="full"><h3>{{ editorHeading }}</h3><sc-if value="{{ assignments }}"><small>Saving makes this assignment available to Hybrid learners in this program.</small></sc-if></div>
+<label class="full">Title<input value="{{ draft.title }}" placeholder="{{ titleHint }}" onInput="{{ title }}" maxlength="160"></label>
 <sc-if value="{{ assignments }}">
+<label class="full">Instructions<textarea rows="5" placeholder="Describe the task, what to submit and how you’ll grade it." value="{{ draft.note }}" onInput="{{ note }}"></textarea></label>
 <label>Due date<input type="date" value="{{ draft.due }}" onChange="{{ due }}"></label>
 <label>Points possible<input type="number" min="1" value="{{ draft.points }}" onInput="{{ points }}"></label>
-<label class="full">Instructions<textarea rows="3" value="{{ draft.note }}" onInput="{{ note }}"></textarea></label>
 </sc-if>
 <sc-if value="{{ resources }}"><label class="full">Resource URL<input type="url" placeholder="https://" value="{{ draft.url }}" onInput="{{ url }}"></label></sc-if>
-<div class="line full"><button onClick="{{ cancel }}">Cancel</button><button class="primary" onClick="{{ save }}">Save {{ kind }}</button></div>
+<div class="actions full" style="justify-content:flex-end"><button onClick="{{ cancel }}">Cancel</button><button class="primary" onClick="{{ save }}">Save {{ kind }}</button></div>
 </div>
 </sc-if>
-<sc-if value="{{ empty }}"><div>No assignments yet. Create one to start recording grades.</div>
+<sc-if value="{{ empty }}"><div class="paper">No assignments yet. Create one to start recording grades.</div>
 <sc-if value="{{ gradebook }}"><div><button onClick="{{ toAssignments }}">Go to assignments →</button></div></sc-if></sc-if>
-<sc-if value="{{ assignments }}">
-<sc-for list="{{ tasks }}" as="task">
-<article class="line"><div><b>{{ task.title }}</b><small>Due {{ task.due }} · {{ task.points }} points · {{ task.count }} graded</small><small>{{ task.note }}</small></div>
-<div class="line"><button onClick="{{ task.edit }}">Edit</button><button onClick="{{ task.grade }}">Open gradebook →</button></div></article>
+<sc-if value="{{ taskList }}">
+<div class="toolbar"><input type="search" aria-label="Search assignments" placeholder="Search assignments" value="{{ query }}" onInput="{{ search }}"><select aria-label="Filter assignments" value="{{ taskFilter }}" onChange="{{ filterTasks }}"><option value="">All assignments</option><option value="pending">Needs grading</option><option value="done">Fully graded</option></select></div>
+<sc-if value="{{ noTasks }}"><div class="paper">No assignments match these filters.</div></sc-if>
+<sc-for list="{{ visibleTasks }}" as="task">
+<section class="task">
+<div class="line"><div class="task-meta"><div class="calendar">{{ task.month }}<b>{{ task.day }}</b></div><div><h3>{{ task.title }}</h3><small>Due {{ task.date }} · {{ task.points }} points</small></div></div>
+<div class="actions"><sc-if value="{{ editable }}"><button onClick="{{ task.edit }}">Edit</button></sc-if><button class="primary" onClick="{{ task.grade }}">Grade submissions →</button></div></div>
+<sc-if value="{{ task.note }}"><small style="margin:0">{{ task.note }}</small></sc-if>
+<div><div class="line muted"><span>{{ task.submitted }} submitted · {{ task.pending }} awaiting grading</span><b>{{ task.count }} graded</b></div><div class="bar"><div style="width:{{ task.percent }}%"></div></div></div>
+</section>
 </sc-for>
 </sc-if>
 <sc-if value="{{ resources }}">
@@ -57,20 +113,41 @@
 <sc-for list="{{ links }}" as="link"><article class="line"><div><b>{{ link.title }}</b><small>{{ link.url }}</small></div><div class="line"><button onClick="{{ link.remove }}">Remove</button><a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">Open ↗</a></div></article></sc-for>
 </sc-if>
 <sc-if value="{{ canExport }}">
-<div class="line">
+<div class="toolbar">
 <label>Assignment<select value="{{ selected }}" onChange="{{ select }}"><sc-for list="{{ tasks }}" as="task"><option value="{{ task.id }}">{{ task.title }}</option></sc-for></select></label>
 <label>Batch<select value="{{ batch }}" onChange="{{ filter }}"><option value="">All batches</option><sc-for list="{{ batches }}" as="b"><option value="{{ b }}">{{ b }}</option></sc-for></select></label>
-<div><b>{{ summary }}</b><small>Blank scores are ungraded.</small></div>
+<div style="align-self:end;flex:0 0 auto"><button onClick="{{ download }}">Export CSV ↓</button></div>
 </div>
-<div style="overflow:auto"><table>
-<thead><tr><th>Learner</th><th>Submission</th><th>Score / {{ max }}</th><th>Grade</th><th>Feedback</th></tr></thead>
-<tbody><sc-for list="{{ rows }}" as="r"><tr><td><b>{{ r.name }}</b><small>{{ r.batch }}</small></td>
-<td style="min-width:170px;max-width:350px"><sc-if value="{{ r.missing }}">No submission</sc-if><sc-if value="{{ r.work }}"><details><summary style="cursor:pointer;color:#096554">View work</summary><small>{{ r.work.stamp }}</small><small>{{ r.work.text }}</small><sc-if value="{{ r.work.url }}"><a style="display:inline-block;margin-top:8px" href="{{ r.work.url }}" target="_blank" rel="noopener noreferrer">Open link ↗</a></sc-if></details></sc-if></td>
-<td><input aria-label="Score for {{ r.name }}" type="number" min="0" max="{{ max }}" step="any" value="{{ r.score }}" onChange="{{ r.mark }}"></td>
-<td>{{ r.grade }}</td><td><input type="text" aria-label="Feedback for {{ r.name }}" placeholder="Add feedback" value="{{ r.comment }}" onChange="{{ r.feedback }}"></td></tr></sc-for></tbody>
-</table></div>
+<div class="numbers">
+<div>Submitted<b>{{ submitted }} / {{ total }}</b></div><div class="pending">Needs grading<b>{{ pending }}</b></div><div class="complete">Graded<b>{{ graded }} / {{ total }}</b></div><div>Average grade<b>{{ average }}</b></div>
+</div>
+<div class="toolbar">
+<input type="search" value="{{ learnerQuery }}" onInput="{{ findLearner }}" placeholder="Search learners" aria-label="Search learners">
+<select aria-label="Filter submissions" value="{{ status }}" onChange="{{ filterStatus }}"><option value="">All learners</option><option value="pending">Needs grading</option><option value="missing">No submission</option><option value="graded">Graded</option></select>
+</div>
+<sc-if value="{{ noRows }}"><div class="paper">No learners match this selection.</div></sc-if>
+<sc-if value="{{ active }}">
+<div class="review">
+<div class="queue"><sc-for list="{{ visible }}" as="r">
+<button aria-pressed="{{ r.active }}" onClick="{{ r.pick }}"><span class="avatar" style="background:{{ r.bg }}">{{ r.ini }}</span><span>{{ r.name }}<small>{{ r.queueLabel }}</small></span></button>
+</sc-for></div>
+<section class="task">
+<div class="line"><div><h3>{{ active.name }}</h3><small>{{ active.batch }}</small></div><span class="pill">{{ active.label }}</span></div>
+<details><summary style="cursor:pointer;color:#096554;font-weight:700">Assignment instructions</summary><small>{{ instructions }}</small></details>
+<div class="paper"><div class="eyebrow">Learner submission</div>
+<sc-if value="{{ active.missing }}"><p>No work submitted yet.</p><small>You can still grade work handed in offline.</small></sc-if>
+<sc-if value="{{ active.work }}"><small>{{ active.work.stamp }}</small><p>{{ active.work.text }}</p><sc-if value="{{ active.work.url }}"><a href="{{ active.work.url }}" target="_blank" rel="noopener noreferrer">Open submitted link ↗</a></sc-if></sc-if>
+</div>
+<div class="mark"><label for="work-score">Score</label><input id="work-score" type="number" min="0" max="{{ max }}" step="any" value="{{ score }}" onInput="{{ mark }}" disabled="{{ locked }}"><span>/ {{ max }}</span><b>{{ grade }}</b></div>
+<label>Feedback<textarea rows="4" value="{{ comment }}" onInput="{{ feedback }}" placeholder="What went well? What should the learner work on next?" disabled="{{ locked }}"></textarea></label>
+<div class="muted">A blank score leaves this work ungraded. Saved feedback is visible to the learner.</div>
+<sc-if value="{{ editable }}"><div class="line"><span role="status" class="saved">{{ saveState }}</span><div class="actions"><button class="{{ saveStyle }}" onClick="{{ saveGrade }}">Save grade</button><sc-if value="{{ hasNext }}"><button class="primary" onClick="{{ saveNext }}">Save &amp; next →</button></sc-if></div></div></sc-if>
+</section>
+</div>
 </sc-if>
-<footer class="line"><small>Instructor preview · Saved in this browser only. Hybrid learners can access this work in My programs on this device.</small><b role="status" style="color:#a64010">{{ warning }}</b></footer>
+</sc-if>
+<div role="alert" class="notice">{{ warning }}</div>
+<sc-if value="{{ showFooter }}"><small>Preview · Records are saved in this browser only.</small></sc-if>
 </section>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{}'>
@@ -124,52 +201,98 @@ renderVals() {
     if (!draft.due || !Number.isInteger(points) || points < 1) return change({warning:'Choose a due date and a positive whole number of points.'});
     if (Object.values(draft.grades).some(g => Number(g.score)>points)) return change({warning:'A recorded score exceeds these points.'});
     const tasks = [...data.tasks.filter(t=>t.id!==id),{...draft,id,title,points}].sort((a,b)=>a.due.localeCompare(b.due));
-    change({tasks,selected:id,assignments:null},true);
+    change({tasks,selected:id,assignments:null,query:'',taskFilter:''},true);
   };
-  const tasks = data.tasks.map(t=>({...t,
-    count:roster.filter(r=>Number.isFinite(t.grades[r.id]?.score)).length + ' of ' + roster.length,
-    edit:()=>change({assignments:t}),
-    grade:()=>{change({selected:t.id,batch:''});navigate('gradebook');}
-  }));
+  const rubric=gradebook && !!data.rubric;
+  const editable=!this.props.ended;
+  const query=data.query || '', taskFilter=data.taskFilter || '';
+  const readWork=(task,id)=>{
+    try { return hybridWork.work(program,task,id); } catch { return null; }
+  };
+  const tasks=data.tasks.map(t=>{
+    const dueDate=new Date(t.due+'T12:00:00');
+    let graded=0,submitted=0,pending=0;
+    if(assignments) for(const r of roster){
+      const scored=Number.isFinite(t.grades[r.id]?.score);
+      if(scored) graded++;
+      if(readWork(t.id,r.id)){submitted++;if(!scored) pending++;}
+    }
+    return {...t,submitted,pending,done:roster.length>0 && graded===roster.length,
+      day:dueDate.getDate(),month:dueDate.toLocaleDateString('en-US',{month:'short'}),
+      date:dueDate.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),
+      percent:roster.length?100*graded/roster.length:0,count:graded+' of '+roster.length,
+      edit:()=>change({assignments:t}),
+      grade:()=>{change({selected:t.id,batch:'',learnerQuery:'',status:'',focus:null,rubric:false});navigate('gradebook');}
+    };
+  });
+  const visibleTasks=tasks.filter(t=>t.title.toLowerCase().includes(query.trim().toLowerCase()) && (!taskFilter || t[taskFilter]));
   const current = tasks.find(t=>t.id===data.selected) || tasks[0];
   const batches = [...new Set(roster.map(r=>r.batch))];
   const batch = batches.includes(data.batch) ? data.batch : '';
-  const rows = !current ? [] : roster.filter(r=>!batch || r.batch===batch).map(r=>{
+  const status=data.status || '', learnerQuery=data.learnerQuery || '';
+  const rows = !gradebook || !current ? [] : roster.filter(r=>!batch || r.batch===batch).map(r=>{
     const {score='',comment=''} = current.grades[r.id] || {};
-    const record = patch => {
-      const grades = {...current.grades,[r.id]:{score,comment,...patch}};
-      change({tasks:data.tasks.map(t=>t.id===current.id ? {...t,grades}:t),
-        assignments:data.assignments?.id===current.id ? {...data.assignments,grades} : data.assignments},true);
-    };
-    let work;
-    try { work=hybridWork.work(program,current.id,r.id); } catch {}
-    return {...r,work,missing:!work,score,comment,grade:score===''?'—':Math.round(score/current.points*100)+'%',
-      feedback:e=>record({comment:e.target.value}),
-      mark:e=>{
-        const value=e.target.value, n=Number(value);
-        if (!Number.isFinite(n) || n<0 || n>current.points) return change({warning:'Enter a score from 0 to '+current.points+'.'});
-        record({score:value===''?'':n});
-      }};
+    const work=readWork(current.id,r.id);
+    const kind=score!==''?'graded':work?'pending':'missing';
+    const grade=score===''?'—':Math.round(score/current.points*100)+'%';
+    const editKey=JSON.stringify([current.id,r.id]);
+    const label=kind==='graded'?'Graded · '+grade:work?'Needs grading':'No submission';
+    return {...r,kind,work,missing:!work,score,comment,grade,editKey,
+      label,queueLabel:data.edits?.[editKey]?'Unsaved changes':label,pick:()=>change({focus:r.id})};
   });
-  const graded=rows.filter(r=>r.score!=='');
+  const graded=rows.filter(r=>r.kind==='graded');
+  const order={pending:0,missing:1,graded:2};
+  rows.sort((a,b)=>order[a.kind]-order[b.kind]);
+  const visible=rows.filter(r=>(!status || status===r.kind) && r.name.toLowerCase().includes(learnerQuery.trim().toLowerCase()));
+  const active=visible.find(r=>r.id===data.focus)||visible.find(r=>r.kind==='pending')||visible[0];
+  for(const row of visible) row.active=String(row===active);
+  const next=visible[visible.indexOf(active)+1];
+  const edits=data.edits || {};
+  const pendingEdit=active && edits[active.editKey];
+  const {score='',comment=''}=pendingEdit || active || {};
+  const editGrade=patch=>change({edits:{...edits,[active.editKey]:{score,comment,...pendingEdit,...patch}}});
+  const valid=!pendingEdit?.badInput && (score==='' || (Number.isFinite(+score) && +score>=0 && +score<=current.points));
+  const saveGrade=advance=>{
+    if(!valid) return change({warning:'Enter a score from 0 to '+current.points+'.'});
+    const grades={...current.grades,[active.id]:{score:score===''?'':+score,comment}};
+    const remaining={...edits};
+    delete remaining[active.editKey];
+    change({tasks:data.tasks.map(t=>t.id===current.id?{...t,grades}:t),
+      assignments:data.assignments?.id===current.id?{...data.assignments,grades}:data.assignments,
+      edits:remaining,focus:advance && next?next.id:active.id,saved:active.editKey},true);
+  };
   const download=()=>{
     const escape=value=>'"'+String(value).replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"';
     const csv=[['Assignment','Learner','Batch','Score','Points possible','Grade','Feedback'],
-      ...rows.map(r=>[current.title,r.name,r.batch,r.score,current.points,r.grade,r.comment])];
+      ...visible.map(r=>[current.title,r.name,r.batch,r.score,current.points,r.grade,r.comment])];
     const a=document.createElement('a');
     a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv.map(row=>row.map(escape).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
     a.download='grades-'+current.id+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
   };
-  return {assignments,resources,gradebook,editingList:!gradebook&&!this.props.ended,canExport:gradebook && !!current,
+  return {assignments,resources,gradebook,program,editable,locked:!editable,editingList:!gradebook&&editable&&!data[mode],canExport:gradebook && !rubric && !!current,
+    rubric,workActive:String(!rubric),rubricActive:String(rubric),showRubric:()=>change({rubric:true}),showWork:()=>change({rubric:false}),showFooter:!rubric,
+    taskList:assignments&&!data.assignments&&!!tasks.length,visibleTasks,noTasks:!visibleTasks.length,
+    query,taskFilter,search:e=>change({query:e.target.value}),filterTasks:e=>change({taskFilter:e.target.value}),
+    editorHeading:resources?'Add resource':draft.id?'Edit assignment':'New assignment',
+    titleHint:resources?'Resource title':'e.g. Design a reading check',
+    submitted:rows.filter(r=>r.work).length,total:rows.length,pending:rows.filter(r=>r.kind==='pending').length,graded:graded.length,
+    average:graded.length?Math.round(100*graded.reduce((sum,r)=>sum+r.score,0)/graded.length/current.points)+'%':'—',
+    learnerQuery,status,findLearner:e=>change({learnerQuery:e.target.value,focus:null}),filterStatus:e=>change({status:e.target.value,focus:null}),
+    visible,noRows:!visible.length,active,instructions:current?.note || 'No instructions provided.',
+    score,comment,grade:score===''||!valid?'—':Math.round(+score/current.points*100)+'%',
+    mark:e=>editGrade({score:e.target.value,badInput:e.target.validity.badInput}),feedback:e=>editGrade({comment:e.target.value}),
+    saveState:pendingEdit?'Unsaved changes':active && active.editKey===data.saved && !data.warning?'Saved':'',
+    saveStyle:next?'':'primary',hasNext:!!next,saveGrade:()=>saveGrade(false),saveNext:()=>saveGrade(true),
+
     heading:assignments?'Assignments':resources?'Resources':'Gradebook',
-    hint:assignments?'Plan work for the program and track grading.':resources?'Share links with Hybrid learners.':'Record assignment scores and feedback for your current learners.',
+    hint:assignments?'Manage coursework for Hybrid learners.':resources?'Share links with Hybrid learners.':rubric?'Review sample assessment answers and give rubric feedback.':'Review submissions and return scores and feedback.',
     newLabel:resources?'+ Add link':'+ New assignment',kind:resources?'link':'assignment',
     editor:!!data[mode],draft,title:update('title'),due:update('due'),points:update('points'),note:update('note'),url:update('url'),
     create:()=>change({[mode]:{title:'',points:100,due:'',note:'',url:'',grades:{}}}),cancel:()=>change({[mode]:null}),save,
-    tasks,empty:!resources && !tasks.length,toAssignments:()=>navigate('assignments'),
+    tasks,empty:!resources && !rubric && !data.assignments && !tasks.length,toAssignments:()=>navigate('assignments'),
     noLinks:!data.links.length,links:data.links.map(l=>({...l,remove:()=>change({links:data.links.filter(v=>v.id!==l.id)},true)})),
-    selected:current?.id,max:current?.points,select:e=>change({selected:e.target.value}),batch,batches,filter:e=>change({batch:e.target.value}),
-    rows,download,warning:data.warning,summary:graded.length+' of '+rows.length+' graded'+(graded.length?' · '+Math.round(100*graded.reduce((sum,r)=>sum+r.score,0)/graded.length/current.points)+'% average':'')
+    selected:current?.id,max:current?.points,select:e=>change({selected:e.target.value,focus:null,status:'',learnerQuery:''}),batch,batches,filter:e=>change({batch:e.target.value}),
+    download,warning:data.warning
   };
 }
 }

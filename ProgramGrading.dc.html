@@ -1,8 +1,7 @@
 <!doctype html><html><body>
 <x-dc>
 <section id="grading" style="scroll-margin-top:16px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr);margin-top:12px">
-<div><h2 style="margin:0">Grading</h2><p class="teach-note">Review sample assessment answers and give rubric feedback. Grades stay in this browser.</p></div>
-<div role="status">{{ notice }}</div>
+<sc-if value="{{ notice }}"><div role="status">{{ notice }}</div></sc-if>
 <div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ gFilters }}" as="f" hint-placeholder-count="2"><button type="button" onClick="{{ f.pick }}" style="{{ f.style }}">{{ f.label }}</button></sc-for></div>
 <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
 <div style="flex: 2 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 8px">

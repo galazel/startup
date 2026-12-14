@@ -69,6 +69,11 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 .program-toggle span{margin-left:auto}
 .program-toggle[aria-expanded="true"] span{transform:rotate(180deg)}
 }
+.assessment-settings{display:grid;gap:15px;background:#f6f8fc;border:1px solid #e3e9f1;padding:16px;border-radius:14px}
+.assessment-fields{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,1fr));gap:12px}
+.assessment-fields label{min-width:0}
+@media(max-width:1160px){.assessment-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.assessment-fields{grid-template-columns:minmax(0,1fr)}.assessment-editor>div[style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}}
 </style>
 </helmet>
 <div style="display: flex; flex-wrap: wrap; width: 100%; min-height: 100vh; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F; position: relative">
@@ -252,10 +257,11 @@ Back to programs
 <!-- ===== ASSESSMENTS ===== -->
 <sc-if value="{{ isAsmt }}" hint-placeholder-val="{{ false }}">
 
-<section style="{{ card }} border: 2px solid #0F6B5A">
+<section class="assessment-editor" style="{{ card }} gap:18px">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap"><div><span style="font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: #0F6B5A">ASSESSMENT BUILDER</span><h2 style="margin: 2px 0 0; font-size: 20px">{{ builderHeading }}</h2></div><div style="display: flex; gap: 8px"><button type="button" onClick="{{ saveContentDraft }}" style="{{ ghost }}">Save draft</button><button type="button" onClick="{{ publish }}" style="{{ primary }}">{{ publishLabel }}</button></div></div>
-<div style="background: #FFF8E1; border: 1.5px solid #FFC93C; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap"><b style="font-size: 15px">💡 Recommended for your at-risk learners</b><span style="font-size: 12px; color: #6B4A00">Lessons where your 4 at-risk learners score lowest, from their quiz and mock answers.</span></div>
+<details style="background:#f5f8fc;border-radius:12px;padding:14px">
+<summary style="cursor:pointer;color:#096554;font-weight:700;font-size:14px">Suggested lessons for at-risk learners</summary>
+<div style="display:grid;gap:10px;margin-top:14px">
 <sc-for list="{{ recs }}" as="r" hint-placeholder-count="3"><div style="{{ r.box }}">
 <div style="flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 4px"><b style="font-size: 14px">{{ r.lesson }}</b><span style="font-size: 12px; color: #4A5270">{{ r.where }} · at-risk average {{ r.pct }}% · class {{ r.cls }}%</span>
 <div style="height: 6px; border-radius: 99px; background: #F0E4C0; max-width: 260px"><div style="height: 6px; border-radius: 99px; width: {{ r.pct }}%; background: #B4480C"></div></div>
@@ -263,8 +269,8 @@ Back to programs
 <button type="button" onClick="{{ r.use }}" style="{{ r.btn }}">{{ r.btnLabel }}</button>
 </div></sc-for>
 <sc-if value="{{ recOn }}" hint-placeholder-val="{{ false }}"><label style="display: flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600; cursor: pointer"><input type="checkbox" checked="{{ recOnly }}" onChange="{{ toggleRecOnly }}" style="width: 16px; height: 16px; accent-color: #0F6B5A">Assign only to the at-risk learners ({{ recWho }}) instead of the whole batch</label></sc-if>
-</div>
-<div style="display: flex; gap: 6px; padding: 4px; background: #F5F7FB; border-radius: 14px; align-self: flex-start"><sc-for list="{{ fmts }}" as="f" hint-placeholder-count="2"><button type="button" onClick="{{ f.pick }}" aria-pressed="{{ f.pressed }}" style="{{ f.style }}">{{ f.label }}</button></sc-for></div>
+</div></details>
+<div style="display: flex; flex-wrap:wrap; gap: 6px; padding: 4px; background: #F5F7FB; border-radius: 14px; align-self: flex-start"><sc-for list="{{ fmts }}" as="f" hint-placeholder-count="2"><button type="button" onClick="{{ f.pick }}" aria-pressed="{{ f.pressed }}" style="{{ f.style }}">{{ f.label }}</button></sc-for></div>
 <sc-if value="{{ isGame }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 12px; background: #10162F; color: #FFFFFF; border-radius: 18px; padding: 16px 18px">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap"><b style="font-size: 16px">🎮 Game type</b><span style="font-size: 12px; color: #C9CEE0">Competitive modes use only auto-marked questions, so scores appear instantly.</span></div>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px"><sc-for list="{{ games }}" as="g" hint-placeholder-count="5"><button type="button" onClick="{{ g.pick }}" aria-pressed="{{ g.pressed }}" style="{{ g.style }}"><span style="font-size: 26px">{{ g.icon }}</span><b style="font-size: 14px">{{ g.name }}</b><span style="font-size: 12px; line-height: 1.4; opacity: 0.85">{{ g.desc }}</span><span style="font-size: 11px; font-weight: 800; color: #FFC93C">{{ g.how }}</span></button></sc-for></div>
@@ -283,19 +289,19 @@ Back to programs
 <sc-if value="{{ gameLive }}" hint-placeholder-val="{{ true }}"><div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: rgba(255,255,255,0.08); border-radius: 12px; padding: 10px 12px"><span style="font-size: 13px">{{ hostNote }}</span><button type="button" onClick="{{ hostGame }}" style="padding: 9px 14px; border-radius: 10px; border: 0; background: #FFC93C; color: #10162F; font: inherit; font-weight: 800; cursor: pointer">{{ hostLabel }}</button></div></sc-if>
 <sc-if value="{{ isDaily }}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: rgba(255,255,255,0.08); border-radius: 12px; padding: 10px 12px"><span style="font-size: 13px">📅 Your {{ dailyDays }} questions run one a day, from Dec 8 to {{ dailyEnd }}, in the order below. Learners get a notification and have until midnight to answer. Add more questions to fill the month.</span><span style="padding: 6px 10px; border-radius: 10px; background: #FFC93C; color: #10162F; font-size: 12px; font-weight: 800">{{ dailyDays }} days queued</span></div></sc-if>
 </div></sc-if>
-<div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 10px">
+<div class="assessment-settings"><b>Assessment details</b><div class="assessment-fields">
 <label style="{{ lbl }}">Title<input type="text" value="{{ builderTitle }}" onChange="{{ onBuilderTitle }}" placeholder="e.g. English module exam" style="{{ field }}"></label>
 <label style="{{ lbl }}">Type<select style="{{ field }}"><option>{{ builderType }}</option><option>Lesson quiz</option><option>Module exam</option><option>Timed mock exam</option><option>Practice set</option></select></label>
 <label style="{{ lbl }}">Time limit<select style="{{ field }}"><option>20 min</option><option>45 min</option><option>1 hour</option><option>Untimed</option></select></label>
 <label style="{{ lbl }}">Passing score<select style="{{ field }}"><option>60%</option><option>75%</option></select></label>
 </div>
-<div style="display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 10px">
+<div class="assessment-fields">
 <label style="{{ lbl }}">Batch<select style="{{ field }}"><option>Batch A · Weekday</option><option>All my batches</option></select></label>
 <label style="{{ lbl }}">Opens<input type="text" value="Mon, Dec 8 · 8 AM" style="{{ field }}"></label>
 <label style="{{ lbl }}">Closes<input type="text" value="Sun, Dec 14 · 11:59 PM" style="{{ field }}"></label>
 <label style="{{ lbl }}">Attempts<select style="{{ field }}"><option>1</option><option>2</option><option>3</option><option>Unlimited</option></select></label>
 </div>
-<span style="font-size: 12px; color: #4A5270; margin-top: -4px">The deadline shows on learners’ calendars and in your Live Classes schedule.</span>
+<span style="font-size: 12px; color: #4A5270; margin-top: -4px">The deadline shows on learners’ calendars and in your Live Classes schedule.</span></div>
 <div style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; align-items: start; background: #F5F7FB; border-radius: 14px; padding: 12px 14px">
 <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 700">Checking</span>
 <div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{ chkModes }}" as="m" hint-placeholder-count="3"><button type="button" onClick="{{ m.pick }}" disabled="{{ m.off }}" aria-pressed="{{ m.pressed }}" style="{{ m.style }}">{{ m.label }}</button></sc-for></div>
@@ -408,7 +414,6 @@ Back to programs
 <sc-if value="{{ showInbox }}"><dc-import name="ProgramInbox" program="{{ toolKey }}" name-label="{{ curName }}" mode="{{ toolMode }}" batches="{{ sectionOptions }}"></dc-import></sc-if>
 <sc-if value="{{ showProgress }}"><dc-import name="LearnerProgress" entry="{{ progressEntry }}" program="{{ toolKey }}" roster="{{ toolRoster }}"></dc-import></sc-if>
 <sc-if value="{{ showTools }}"><dc-import name="InstructorTools" program="{{ toolKey }}" ended="{{ dates.ended }}" mode="{{ toolMode }}" roster="{{ toolRoster }}" navigate="{{ navigateTool }}"></dc-import></sc-if>
-<sc-if value="{{ isGradebook }}"><dc-import name="ProgramGrading" program="{{ toolKey }}"></dc-import></sc-if>
 <sc-if value="{{ isResults }}">
 <dc-import name="ProgramAnalytics" role="instructor" course="{{ analyticsCourse }}"></dc-import>
 </sc-if>
@@ -501,7 +506,7 @@ const students=current.reduce((sum,c)=>sum+c.students,0);
 const progress=students?Math.round(current.reduce((sum,c)=>sum+c.students*c.pct,0)/students)+'%':'—';
 const unanswered=current.reduce((sum,c)=>sum+c.qa,0);
 
-const TODO = [['Publish 3 draft assessments', 'Literature quiz, English exam, reteach quiz'], ['Review learner questions', unanswered+' unanswered'],  ['Review written answers', 'Assigned programs → Gradebook → Grading'], ['Build 2 reteach quizzes', 'For your at-risk learners’ weakest lessons']];
+const TODO = [['Publish 3 draft assessments', 'Literature quiz, English exam, reteach quiz'], ['Review learner questions', unanswered+' unanswered'],  ['Review written answers', 'Gradebook → Assessment grading'], ['Build 2 reteach quizzes', 'For your at-risk learners’ weakest lessons']];
 return {students,progress,unanswered,noClasses:!sessions.length,
 topics: [['Test construction and item analysis', 'Prof Ed', 38], ['Circles: arcs and inscribed angles', 'Math Major', 44], ['Literature: Philippine and world', 'Gen Ed', 51], ['Quadratic functions', 'Math Major', 57]]
 .map(([t, where, p]) => ({ t, where, p, ink: p < 50 ? '#B4480C' : '#3B3FD8' })),
@@ -878,7 +883,7 @@ return { ...peopleVals,currentHome:!st.archived, home:this.homeOverview(courses,
 menuExpanded:String(!!st.programMenu), toggleProgramMenu:()=>this.setState({programMenu:!st.programMenu}), activeTool:tabs.find(t=>t.cur==='page')?.label || 'Program tools',
 showSchedule:st.tab==='schedule',
 scheduleLessons:majors.filter(m=>!m.locked).flatMap(m=>m.middles.flatMap(md=>md.lessons.map(l=>l.t))),
-showInbox:['qa','ann'].includes(st.tab),isGradebook:st.tab==='gradebook',progressEntry:st.progressEntry,showProgress:st.tab==='progress',showTools:['assignments','gradebook','resources'].includes(st.tab), toolMode:st.tab,toolKey:String(cur.portalCourse)+courses[st.c].dates.run,
+showInbox:['qa','ann'].includes(st.tab),progressEntry:st.progressEntry,showProgress:st.tab==='progress',showTools:['assignments','gradebook','resources'].includes(st.tab), toolMode:st.tab,toolKey:String(cur.portalCourse)+courses[st.c].dates.run,
 toolRoster:allLearners.map(({l,sec})=>hybridWork.person(l,sections.includes(sec)?sec:'Unassigned')),
 navigateTool:tab => this.setState({tab}), analyticsCourse: String(cur.portalCourse),
 isList: st.view !== 'course', isCourse: st.view === 'course', curDesc: cur.description || DESC[st.c], notCurr: st.tab !== 'curr', goCurr: () => this.setState({ tab: 'curr' }), goAsmt: () => this.setState({ tab: 'asmt' }), goResults: () => this.setState({ tab: 'results' }), dueBadge: missing ? missing + ' due' : '', majorCount: majors.length, middleCount: majors.reduce((a, m) => a + m.middles.length, 0), lessonCount: majors.reduce((a, m) => a + m.middles.reduce((b, md) => b + md.lessons.length, 0), 0), heroIcon: 'width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,0.15); color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 18px;', backToList: () => {
