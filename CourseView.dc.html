@@ -220,7 +220,12 @@ body{margin:0;background:#F5F7FB}
 <!-- Program analytics -->
 <sc-if value="{{ isAnalytics }}">
 <section class="cv-stack ca">
+<div class="cv-row">
 <div><h2>Analytics</h2><p>Based on paid sample records · {{ c.enrolled }} enrolled overall</p></div>
+<div class="ca-filters" role="group" aria-label="Analytics enrollment format">
+<sc-for list="{{ analyticsFilters }}" as="f"><button type="button" aria-pressed="{{ f.active }}" onClick="{{ f.pick }}">{{ f.label }}</button></sc-for>
+</div>
+</div>
 <div class="ca-compare">
 <sc-for list="{{ reports }}" as="report">
 <section class="cv-stack ca-group" data-format="{{ report.format }}">
@@ -295,7 +300,7 @@ super(props);
 let c = 3, saved = false;
 try { const sp = new URLSearchParams(location.search); if (sp.get('c')) c = Number(sp.get('c')) || 0; saved = sp.get('saved') === '1'; } catch (e) {}
 const DEF = { 0: [['Ana', 'Santos', 'ana.santos@bituinreview.ph'], ['Mark', 'Reyes', 'mark.reyes@bituinreview.ph']], 2: [['Paolo', 'Cruz', 'paolo.cruz@bituinreview.ph']] };
-this.state = { c, saved, tab: 'curr', studentFormat: 'All', onlyBelow: {}, studentQuery: '', open: { '0-0': true }, inst: (DEF[c] || []).map(([fn, ln, em]) => ({ fn, ln, em })), assignOpen: false, formOpen: false, fn: '', ln: '', em: '', toast: '' };
+this.state = { c, saved, tab: 'curr', studentFormat: 'All', analyticsFormat: 'All', onlyBelow: {}, studentQuery: '', open: { '0-0': true }, inst: (DEF[c] || []).map(([fn, ln, em]) => ({ fn, ln, em })), assignOpen: false, formOpen: false, fn: '', ln: '', em: '', toast: '' };
 }
 analytics(students, format) {
   const onlyBelow = !!this.state.onlyBelow[format];
@@ -396,6 +401,10 @@ const students = programStudents.filter(student => (st.studentFormat === 'All' |
   ...student, payment: student.status, date: student.enrolled, totalPaid: educatorRecords.money(student.status === 'Paid' ? student.amount : 0), paymentStyle: 'padding:4px 9px;border-radius:999px;font-size:12px;font-weight:700;' + (student.status === 'Paid' ? 'background:#ECEDFF;color:#3035AA;' : 'background:#FFEDDF;color:#B4480C;'),
 }));
 const formats = ['Online', 'Hybrid'];
+const formatFilters = field => ['All', ...formats].map(label => ({
+  label, active: String(label === st[field]), pick: () => this.setState({ [field]: label })
+}));
+const reportFormats = st.analyticsFormat === 'All' ? formats : [st.analyticsFormat];
 const pub = c.status === 'Published';
 const delivery = programCatalog.portalDelivery(st.c);
 const prices = programCatalog.portalPrices(st.c, educatorId);
@@ -426,16 +435,15 @@ majors, majorCount: tree.length, middleCount, lessonCount,
 statusChip: 'padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; ' + (pub ? 'background: #DDF5EF; color: #0F6B5A;' : 'background: #FFC93C; color: #10162F;'),
 editCourseHref: "CourseEditor.dc.html?" + new URLSearchParams({ c: st.c, program: c.name, educator: educatorId }),
 isCurr: st.tab === 'curr', isStudents: st.tab === 'students', students, noStudents: !students.length, visibleStudents: students.length, studentQuery: st.studentQuery,
-studentFilters: ['All', ...formats].map(label => ({
-  label, active:String(label === st.studentFormat), pick:() => this.setState({ studentFormat:label })
-})),
+studentFilters: formatFilters('studentFormat'),
+analyticsFilters: formatFilters('analyticsFormat'),
 allPaidTotal: educatorRecords.money(educatorRecords.summary(students).gross),
 searchStudents: event => this.setState({ studentQuery: event.target.value }),
 isAsmt: st.tab === 'asmt', isAnalytics: st.tab === 'analytics',
 reqCount: reqs.length, builtCount: built,
 reqs: reqs.slice().sort((a, b) => a.ok - b.ok).map(r => ({ ...r, status: r.ok ? 'Built' : 'Missing', cta: r.ok ? 'Edit' : 'Build',
 chip: 'font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; ' + (r.ok ? 'background: #DDF5EF; color: #0F6B5A;' : 'background: #FFEDDF; color: #B4480C;') })),
-reports: st.tab === 'analytics' ? formats.map(format => this.analytics(programStudents, format)) : []
+reports: st.tab === 'analytics' ? reportFormats.map(format => this.analytics(programStudents, format)) : []
 };
 }
 }
