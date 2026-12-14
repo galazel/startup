@@ -106,7 +106,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { tab: 'builder', cards: [], bank: window.RebyuContent.read('question-bank', []), saved: 0, q: '', typeF: 'all', typeQuery: '' }; }
+constructor(props) { super(props); const initialTab = new URLSearchParams(location.search).get('tab') === 'all' ? 'all' : 'builder'; this.state = { tab: initialTab, cards: [], bank: window.RebyuContent.read('question-bank', []), saved: 0, q: '', typeF: 'all', typeQuery: '' }; }
 renderVals() {
 const st = this.state;
 const TYPES = [['mc', 'Multiple Choice', '☰'], ['ma', 'Multiple Answer', '✓'], ['tf', 'True or False', '◉'], ['sa', 'Short Answer', '▭'], ['fb', 'Fill in the Blanks', '✎'], ['de', 'Descriptive', '¶'], ['ps', 'Problem Solving', '√x'], ['mp', 'Case-based · multiple items', '▤']];
