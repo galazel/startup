@@ -33,12 +33,15 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <p style="margin: 0; font-size: 15px; color: #E4E5FF; line-height: 1.55">{{ c.desc }}</p>
 <span style="font-size: 12px; color: #DADBFF">{{ c.price }} · {{ c.batch }} · {{ c.enrolled }} enrolled</span>
 <span style="font-size:13px;color:#FFF;font-weight:700">Program format · {{ formatLabel }}</span>
+<sc-if value="{{ !isHybrid }}"><span style="font-size:12px;color:#E4E5FF">Set this program to Hybrid to invite instructors for its in-person sessions.</span></sc-if>
+<sc-if value="{{ isHybrid }}">
 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 4px">
 <span style="font-size: 12px; font-weight: 800; color: #DADBFF; text-transform: uppercase; letter-spacing: 0.05em">Instructors</span>
 <sc-if value="{{ noInst }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #FFE08A; font-weight: 600">None assigned yet</span></sc-if>
 <sc-for list="{{ assigned }}" as="a" hint-placeholder-count="2"><span style="display: flex; gap: 8px; align-items: center; padding: 4px 12px 4px 4px; border-radius: 999px; background: rgba(255,255,255,0.15); font-size: 13px; font-weight: 700"><span style="width: 26px; height: 26px; border-radius: 50%; background: {{ a.bg }}; color: #10162F; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800">{{ a.ini }}</span>{{ a.name }}<sc-if value="{{ a.pending }}" hint-placeholder-val="{{ false }}"><span style="font-weight: 500; color: #FFE08A">· invited</span></sc-if></span></sc-for>
 <button type="button" onClick="{{ openAssign }}" style="padding: 6px 14px; border-radius: 999px; border: 1px dashed rgba(255,255,255,0.7); background: transparent; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer">＋ Manage instructors</button>
 </div>
+</sc-if>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-end; margin-left: auto">
 <div style="display: flex; flex-direction: column; gap: 8px">
@@ -104,7 +107,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </sc-if>
 </div>
 </main>
-<sc-if value="{{ assignOpen }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ isHybrid }}"><sc-if value="{{ assignOpen }}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0 0 auto 0; min-height: 100%; background: rgba(16,22,47,0.5); z-index: 10; display: flex; justify-content: center; align-items: flex-start; padding: 60px 20px">
 <div role="dialog" aria-label="Course instructors" style="width: 660px; max-width: 100%; background: #FFFFFF; border-radius: 26px; border-top: 6px solid #3B3FD8; display: flex; flex-direction: column; gap: 16px; padding: 22px 26px 26px; box-sizing: border-box; box-shadow: 0 30px 80px rgba(16,22,47,0.3)">
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px"><div><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 800">{{ c.name }}</h2><p style="margin: 4px 0 0; font-size: 14px; color: #4A5270">Assign and manage this course's instructors.</p></div><button type="button" onClick="{{ closeAssign }}" aria-label="Close" style="flex: none; width: 38px; height: 38px; border-radius: 10px; border: 1px solid #E3E7F0; background: #FFFFFF; cursor: pointer">✕</button></div>
@@ -125,7 +128,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div></sc-for>
 </div>
 </div>
-</sc-if>
+</sc-if></sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
@@ -190,8 +193,9 @@ const cantSend = !st.fn.trim() || !st.ln.trim() || !emailOk || dupEmail;
 const assigned = st.inst.map((x, i) => ({ name: x.fn + ' ' + x.ln, email: x.em, ini: (x.fn[0] + x.ln[0]).toUpperCase(), bg: COL[i % COL.length], pending: !!x.pending,
 remove: () => this.setState({ inst: this.state.inst.filter(y => y.em !== x.em), toast: x.fn + ' ' + x.ln + ' was removed from this course.' }) }));
 const pub = c.status === 'Published';
+const delivery = programCatalog.portalDelivery(COURSES.indexOf(c));
 return {
-c, saved: st.saved, toast: st.toast, formatLabel: programCatalog.formatLabel(programCatalog.portalDelivery(COURSES.indexOf(c))),
+c, saved: st.saved, toast: st.toast, formatLabel: programCatalog.formatLabel(delivery), isHybrid: delivery.format === 'Hybrid',
 assigned, noInst: !assigned.length, assignOpen: st.assignOpen,
 openAssign: () => this.setState({ assignOpen: true, toast: '' }), closeAssign: () => this.setState({ assignOpen: false }),
 instCount: assigned.length, formOpen: st.formOpen, formBtn: st.formOpen ? 'Cancel' : '🛡 Manage / Invite',
