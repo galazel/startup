@@ -26,17 +26,21 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 .assigned-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .risk-toggle{display:flex;align-items:center;gap:10px;background:none;border:none;padding:2px 0;color:#a33d09;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .risk-stack{display:flex;padding-left:8px}
-.risk-stack span,.risk-face{display:grid;place-items:center;position:relative;overflow:hidden;width:44px;height:44px;box-sizing:border-box;border:2px solid white;border-radius:50%;font-size:11px;font-weight:800;color:#151c37}
-.risk-stack span{margin-left:-8px}
+.risk-toggle button,.risk-link{background:none;border:0;cursor:pointer;font:inherit;color:inherit;padding:0;text-align:left}
+.risk-stack button,.risk-face{display:grid;place-items:center;position:relative;overflow:hidden;width:44px;height:44px;box-sizing:border-box;border:2px solid white;border-radius:50%;font-size:11px;font-weight:800;color:#151c37}
+.risk-stack button{margin-left:-8px}
 .risk-face i,.risk-stack i{position:absolute;inset:0;background-repeat:no-repeat;background-size:cover;background-position:center}
 .risk-stack .risk-more{background:#59647a;color:white;font-size:13px}
-.risk-stack span:hover{z-index:1;outline:1px solid #e98b51}
-.risk-arrow{margin-left:auto;font-size:18px}
-.risk-toggle[aria-expanded=true] .risk-arrow{transform:rotate(180deg)}
-.risk-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;border-top:1px solid #e7ebf4;padding:10px 0;font-size:12px;line-height:1.5;color:#4a5270}
+.risk-stack button:hover{z-index:1;outline:1px solid #e98b51}
+
+.risk-toggle .risk-arrow{margin-left:auto;text-align:center;font-size:18px;width:40px;height:40px}
+.risk-count:hover,.risk-link:hover b{text-decoration:underline}
+.risk-arrow[aria-expanded=true]{transform:rotate(180deg)}
+.risk-link{display:flex;align-items:center;gap:8px}.risk-face{flex:none}
+.risk-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;border-top:1px solid #e7ebf4;padding:10px 0;font-size:12px;line-height:1.5;color:#4a5270}
 .risk-row b{color:#10162f;font-size:14px}
-.risk-row button{background:#0f6b5a;color:white;border:none;border-radius:9px;padding:8px;font:inherit;font-weight:700;cursor:pointer}
-.risk-row button:disabled{background:#ddf5ef;color:#0f6b5a;cursor:default}
+.risk-row .nudge{background:#0f6b5a;color:white;border:none;border-radius:9px;padding:8px;font:inherit;font-weight:700;cursor:pointer}
+.risk-row .nudge:disabled{background:#ddf5ef;color:#0f6b5a;cursor:default}
 @media(max-width:820px){.assigned-grid{grid-template-columns:minmax(0,1fr)}}
 
 .home-stack{display:grid;min-width:0;grid-template-columns:minmax(0,1fr);gap:18px}
@@ -110,17 +114,19 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 <span style="padding: 4px 10px; border-radius: 999px; background: #F0F2F7">{{ c.qa }} open questions</span>
 </div>
 <sc-if value="{{ c.riskCount }}">
-<button class="risk-toggle" type="button" aria-expanded="{{ c.riskExpanded }}" onClick="{{ c.toggleRisk }}">
-<span class="risk-stack"><sc-for list="{{ c.avatars }}" as="a"><span title="{{ a.name }}" style="background:{{ a.bg }}">{{ a.ini }}<i aria-hidden="true" style="{{ a.portrait }}"></i></span></sc-for><sc-if value="{{ c.surplus }}"><span class="risk-more">+{{ c.surplus }}</span></sc-if></span>
-<span>{{ c.riskCount }} at risk</span><span class="risk-arrow" aria-hidden="true">⌄</span>
-</button>
+<div class="risk-toggle">
+<span class="risk-stack"><sc-for list="{{ c.avatars }}" as="a"><button type="button" title="{{ a.name }}" aria-label="{{ a.progressLabel }}" onClick="{{ a.openProgress }}" style="background:{{ a.bg }}">{{ a.ini }}<i aria-hidden="true" style="{{ a.portrait }}"></i></button></sc-for><sc-if value="{{ c.surplus }}"><button type="button" class="risk-more" onClick="{{ c.openRisks }}">+{{ c.surplus }}</button></sc-if></span>
+<button type="button" class="risk-count" onClick="{{ c.openRisks }}">{{ c.riskCount }} at risk</button>
+<button type="button" class="risk-arrow" aria-label="Quick view of at-risk learners" aria-expanded="{{ c.riskExpanded }}" onClick="{{ c.toggleRisk }}">⌄</button>
+</div>
 <sc-if value="{{ c.showRisk }}">
 <div class="risk-list">
 <sc-for list="{{ c.risks }}" as="s">
 <div class="risk-row">
+<button type="button" class="risk-link" onClick="{{ s.openProgress }}" aria-label="{{ s.progressLabel }}">
 <span class="risk-face" style="background:{{ s.bg }}">{{ s.ini }}<i aria-hidden="true" style="{{ s.portrait }}"></i></span>
-<div><b>{{ s.name }}</b><div>{{ s.why }}</div><div>Weakest topic · {{ s.weak }}</div></div>
-<button type="button" onClick="{{ s.nudge }}" disabled="{{ s.nudged }}">{{ s.btnLabel }}</button>
+<span><b>{{ s.name }}</b><br>{{ s.why }}<br>Weakest topic · {{ s.weak }}</span></button>
+<button type="button" class="nudge" onClick="{{ s.nudge }}" disabled="{{ s.nudged }}">{{ s.btnLabel }}</button>
 </div>
 </sc-for>
 </div>
@@ -400,7 +406,7 @@ Back to programs
 
 <sc-if value="{{ showSchedule }}"><dc-import name="ProgramSchedule" program="{{ toolKey }}" programname="{{ curName }}" dates="{{ dates }}" roster="{{ toolRoster }}" batches="{{ sectionOptions }}" lessons="{{ scheduleLessons }}" navigate="{{ navigateTool }}"></dc-import></sc-if>
 <sc-if value="{{ showInbox }}"><dc-import name="ProgramInbox" program="{{ toolKey }}" name-label="{{ curName }}" mode="{{ toolMode }}" batches="{{ sectionOptions }}"></dc-import></sc-if>
-<sc-if value="{{ showProgress }}"><dc-import name="LearnerProgress" program="{{ toolKey }}" roster="{{ toolRoster }}"></dc-import></sc-if>
+<sc-if value="{{ showProgress }}"><dc-import name="LearnerProgress" entry="{{ progressEntry }}" program="{{ toolKey }}" roster="{{ toolRoster }}"></dc-import></sc-if>
 <sc-if value="{{ showTools }}"><dc-import name="InstructorTools" program="{{ toolKey }}" ended="{{ dates.ended }}" mode="{{ toolMode }}" roster="{{ toolRoster }}" navigate="{{ navigateTool }}"></dc-import></sc-if>
 <sc-if value="{{ isGradebook }}"><dc-import name="ProgramGrading" program="{{ toolKey }}"></dc-import></sc-if>
 <sc-if value="{{ isResults }}">
@@ -609,6 +615,14 @@ const on = st.c === i;
 const modules = TREE.filter((m,j)=>c.scopeIdx===null || c.scopeIdx===j).flatMap(m=>m.middles);
 const lessons = modules.flatMap(m=>m.lessons);
 const published = lessons.filter(l=>l[3]==='Published').length;
+const openProgress=learner=>{
+this.setState({c:i,view:'course',tab:'progress',editing:null,target:null,programMenu:false,progressEntry:{visit:Date.now(),learner,ids:risks.map(r=>r.id)}});
+requestAnimationFrame(()=>{
+const target=learner && document.querySelector('.program-layout .learner-detail');
+if(target) target.focus({preventScroll:true});
+(target || document.querySelector('.program-layout'))?.scrollIntoView({block:target?'nearest':'start'});
+});
+};
 const risks=hybridWork.roster(c.portalCourse).flatMap((row,j)=>{
 if(st.removedL?.[i+'-'+j]) return [];
 const person=hybridWork.person(row);
@@ -617,12 +631,12 @@ if(!sample || !['At risk','Inactive','Integrity'].includes(sample[8])) return []
 const key=c.portalCourse+':'+person.id;
 const nudged=!!st.nudged[key];
 const why=sample[8]==='Inactive'?'Last active '+person.active:sample[8]==='Integrity'?'Mock assessment forfeited':person.name==='Paolo Reyes'?'Mock score fell from 58% to 49%':'Mock score · '+person.mock;
-return [{...person,portrait:portraitFor(person,row[9]),why,weak:sample[7],nudged,btnLabel:nudged?'✓ Nudged':'Nudge',
+return [{...person,progressLabel:'View learner progress for '+person.name,openProgress:()=>openProgress(person.id),portrait:portraitFor(person,row[9]),why,weak:sample[7],nudged,btnLabel:nudged?'✓ Nudged':'Nudge',
 nudge:()=>this.setState({nudged:{...this.state.nudged,[key]:true}})}];
 });
 const showRisk=st.riskProgram===i;
 const due = on ? missing : modules.filter(m=>!m.exam).length + lessons.filter(l=>!l[2]).length + (c.scopeIdx===null ? TREE.length-1 : 0);
- return { ...c, risks,avatars:risks.slice(0,4),surplus:Math.max(0,risks.length-4),riskCount:risks.length,showRisk,riskExpanded:String(showRisk),toggleRisk:()=>this.setState({riskProgram:showRisk?null:i}), exam:c.exam || 'BOARD EXAM · TEACHERS', cover:'program-covers/'+(c.cover || (i===0?'let':'let-math'))+'.webp', dates:programCatalog.portalDates(c.portalCourse), delivery: programCatalog.formatLabel(programCatalog.portalDelivery(c.portalCourse)), isOn: on, on: on ? 'true' : 'false', liveLabel:published+(published===1?' lesson live':' lessons live'), missing:due,
+ return { ...c, risks,openRisks:()=>openProgress(null),avatars:risks.slice(0,4),surplus:Math.max(0,risks.length-4),riskCount:risks.length,showRisk,riskExpanded:String(showRisk),toggleRisk:()=>this.setState({riskProgram:showRisk?null:i}), exam:c.exam || 'BOARD EXAM · TEACHERS', cover:'program-covers/'+(c.cover || (i===0?'let':'let-math'))+'.webp', dates:programCatalog.portalDates(c.portalCourse), delivery: programCatalog.formatLabel(programCatalog.portalDelivery(c.portalCourse)), isOn: on, on: on ? 'true' : 'false', liveLabel:published+(published===1?' lesson live':' lessons live'), missing:due,
 missStyle: 'padding: 4px 10px; border-radius: 999px; ' + (due ? 'background: #FFEDDF; color: #B4480C;' : 'background: #DDF5EF; color: #0F6B5A;'),
 pick: () => this.setState({ c: i, editing: null }), open: () => {this.setState({ c:i, view:'course', editing:null, tab:st.target||'curr',target:null });window.scrollTo(0,0);}, tag: i === 0 ? 'LET' : 'MATH', banner: i === 0 ? 'linear-gradient(135deg, #DDF5EF, #7FD8C4)' : 'linear-gradient(135deg, #FFF4D1, #FFC93C)',
 style: 'text-align: left; display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 20px; font: inherit; color: #10162F; cursor: pointer; background: #FFFFFF; ' + (on ? 'border: 2px solid #0F6B5A; box-shadow: 0 8px 22px rgba(15,107,90,0.12);' : 'border: 2px solid #E3E7F0;') }; });
@@ -645,7 +659,7 @@ label, badge, icon:toolIcons[id], cur: st.tab === id ? 'page' : 'false',
 go: () => {
 const layout = document.querySelector('.program-layout');
 if (layout && layout.getBoundingClientRect().top < 0) layout.scrollIntoView();
-this.setState({ tab:id, programMenu:false });
+this.setState({ tab:id, progressEntry:null, programMenu:false });
 }
 }));
 const filters = [['all', 'All'], ['quiz', 'Needs quiz'], ['draft', 'Drafts']].map(([id, label]) => ({ label, pick: () => this.setState({ filter: id }),
@@ -864,14 +878,14 @@ return { ...peopleVals,currentHome:!st.archived, home:this.homeOverview(courses,
 menuExpanded:String(!!st.programMenu), toggleProgramMenu:()=>this.setState({programMenu:!st.programMenu}), activeTool:tabs.find(t=>t.cur==='page')?.label || 'Program tools',
 showSchedule:st.tab==='schedule',
 scheduleLessons:majors.filter(m=>!m.locked).flatMap(m=>m.middles.flatMap(md=>md.lessons.map(l=>l.t))),
-showInbox:['qa','ann'].includes(st.tab),isGradebook:st.tab==='gradebook',showProgress:st.tab==='progress',showTools:['assignments','gradebook','resources'].includes(st.tab), toolMode:st.tab,toolKey:String(cur.portalCourse)+courses[st.c].dates.run,
+showInbox:['qa','ann'].includes(st.tab),isGradebook:st.tab==='gradebook',progressEntry:st.progressEntry,showProgress:st.tab==='progress',showTools:['assignments','gradebook','resources'].includes(st.tab), toolMode:st.tab,toolKey:String(cur.portalCourse)+courses[st.c].dates.run,
 toolRoster:allLearners.map(({l,sec})=>hybridWork.person(l,sections.includes(sec)?sec:'Unassigned')),
 navigateTool:tab => this.setState({tab}), analyticsCourse: String(cur.portalCourse),
 isList: st.view !== 'course', isCourse: st.view === 'course', curDesc: cur.description || DESC[st.c], notCurr: st.tab !== 'curr', goCurr: () => this.setState({ tab: 'curr' }), goAsmt: () => this.setState({ tab: 'asmt' }), goResults: () => this.setState({ tab: 'results' }), dueBadge: missing ? missing + ' due' : '', majorCount: majors.length, middleCount: majors.reduce((a, m) => a + m.middles.length, 0), lessonCount: majors.reduce((a, m) => a + m.middles.reduce((b, md) => b + md.lessons.length, 0), 0), heroIcon: 'width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,0.15); color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 18px;', backToList: () => {
 const url = new URL(location.href);
 ['course','tab','choose'].forEach(key => url.searchParams.delete(key));
 if (url.href !== location.href) history.replaceState(history.state, '', url);
-this.setState({view:'list',programMenu:false,target:null});
+this.setState({view:'list',progressEntry:null,programMenu:false,target:null});
 window.scrollTo(0,0);
 }, countLabel:st.target&&!st.archived?(st.target==='schedule'?'Choose a program to manage live classes.':st.target==='ann'?'Choose a program to post an announcement.':'Choose a program to review questions.'):st.archived?'Ended programs and batch records.':courses.filter(c=>!c.dates.ended).length+' current', curName: cur.name, curSection: cur.section, curStudents: cur.students, curScope: cur.scope,
 courses:st.archived?[]:courses.filter(c=>!c.dates.ended), dates:courses[st.c].dates,
