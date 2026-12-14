@@ -93,8 +93,9 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <sc-if value="{{ isStudents }}" hint-placeholder-val="{{ false }}">
 <section style="background:#FFFFFF;border:1px solid #E3E7F0;border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px">
 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap"><div><h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:800">Students</h2><p style="margin:4px 0 0;color:#4A5270">Enrolled in {{ c.name }} · {{ c.enrolled }} total</p></div><span style="padding:6px 10px;border-radius:999px;background:#ECEDFF;color:#3035AA;font-size:12px;font-weight:800">{{ visibleStudents }} shown</span></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px"><div style="padding:12px 14px;border-radius:14px;background:#F5F7FB"><div style="font-size:12px;color:#4A5270">Online paid · listed students</div><b style="font-size:18px">{{ onlinePaidTotal }}</b></div><div style="padding:12px 14px;border-radius:14px;background:#F5F7FB"><div style="font-size:12px;color:#4A5270">Hybrid paid · listed students</div><b style="font-size:18px">{{ hybridPaidTotal }}</b></div><div style="padding:12px 14px;border-radius:14px;background:#ECEDFF"><div style="font-size:12px;color:#3035AA">Total paid · listed students</div><b style="font-size:18px">{{ allPaidTotal }}</b></div></div>
 <label style="display:flex;align-items:center;gap:10px;padding:0 14px;height:46px;border:1px solid #C4CAD9;border-radius:12px;color:#4A5270"><span aria-hidden="true">⌕</span><input type="search" value="{{ studentQuery }}" onInput="{{ searchStudents }}" placeholder="Search this program's students" aria-label="Search students in this program" style="border:0;outline:0;flex:1;background:transparent;font:inherit"></label>
-<div style="overflow-x:auto"><table style="width:100%;min-width:650px;border-collapse:collapse;font-size:14px"><thead><tr style="text-align:left;color:#4A5270;font-size:12px;text-transform:uppercase;letter-spacing:.05em"><th style="padding:10px 8px">Student</th><th style="padding:10px 8px">Email</th><th style="padding:10px 8px">Last activity</th><th style="padding:10px 8px">Payment</th><th style="padding:10px 8px">Progress</th></tr></thead><tbody><sc-for list="{{ students }}" as="student" hint-placeholder-count="3"><tr style="border-top:1px solid #EEF0F5"><td style="padding:12px 8px;font-weight:700">{{ student.name }}</td><td style="padding:12px 8px;color:#4A5270">{{ student.email }}</td><td style="padding:12px 8px">{{ student.activity }}</td><td style="padding:12px 8px"><span style="{{ student.paymentStyle }}">{{ student.payment }}</span></td><td style="padding:12px 8px"><div style="display:flex;align-items:center;gap:8px"><div style="height:7px;flex:1;background:#EEF0F5;border-radius:99px;overflow:hidden"><div style="height:100%;width:{{ student.progress }}%;background:#3B3FD8"></div></div><b style="font-size:12px">{{ student.progress }}%</b></div></td></tr></sc-for></tbody></table><sc-if value="{{ noStudents }}"><p role="status" style="padding:20px 8px;margin:0;color:#4A5270">{{ studentEmptyMessage }}</p></sc-if></div>
+<div style="overflow-x:auto"><table style="width:100%;min-width:820px;border-collapse:collapse;font-size:14px"><thead><tr style="text-align:left;color:#4A5270;font-size:12px;text-transform:uppercase;letter-spacing:.05em"><th style="padding:10px 8px">Student</th><th style="padding:10px 8px">Email</th><th style="padding:10px 8px">Last activity</th><th style="padding:10px 8px">Format</th><th style="padding:10px 8px">Payment</th><th style="padding:10px 8px">Total paid</th><th style="padding:10px 8px">Progress</th></tr></thead><tbody><sc-for list="{{ students }}" as="student" hint-placeholder-count="3"><tr style="border-top:1px solid #EEF0F5"><td style="padding:12px 8px;font-weight:700">{{ student.name }}</td><td style="padding:12px 8px;color:#4A5270">{{ student.email }}</td><td style="padding:12px 8px">{{ student.activity }}</td><td style="padding:12px 8px">{{ student.format }}</td><td style="padding:12px 8px"><span style="{{ student.paymentStyle }}">{{ student.payment }}</span></td><td style="padding:12px 8px;font-weight:700">{{ student.totalPaid }}</td><td style="padding:12px 8px"><div style="display:flex;align-items:center;gap:8px"><div style="height:7px;flex:1;background:#EEF0F5;border-radius:99px;overflow:hidden"><div style="height:100%;width:{{ student.progress }}%;background:#3B3FD8"></div></div><b style="font-size:12px">{{ student.progress }}%</b></div></td></tr></sc-for></tbody></table><sc-if value="{{ noStudents }}"><p role="status" style="padding:20px 8px;margin:0;color:#4A5270">{{ studentEmptyMessage }}</p></sc-if></div>
 </section>
 </sc-if>
 
@@ -206,23 +207,26 @@ const cantSend = !st.fn.trim() || !st.ln.trim() || !emailOk || dupEmail;
 const assigned = st.inst.map((x, i) => ({ name: x.fn + ' ' + x.ln, email: x.em, ini: (x.fn[0] + x.ln[0]).toUpperCase(), bg: COL[i % COL.length], pending: !!x.pending,
 remove: () => this.setState({ inst: this.state.inst.filter(y => y.em !== x.em), toast: x.fn + ' ' + x.ln + ' was removed from this course.' }) }));
 const studentSeed = [
-  { course: 0, name: 'Juan Dela Cruz', email: 'juan.dc@email.ph', activity: 'Today', payment: 'Paid', progress: 42 },
-  { course: 0, name: 'Bea Ramos', email: 'bea.r@email.ph', activity: 'Yesterday', payment: 'Paid', progress: 67 },
-  { course: 0, name: 'Paolo Reyes', email: 'paolo.r@email.ph', activity: 'Nov 14', payment: 'Refunded', progress: 5 },
-  { course: 0, name: 'Rico Bautista', email: 'rico.b@email.ph', activity: 'Nov 25', payment: 'Paid', progress: 12 },
-  { course: 1, name: 'Ana Lim', email: 'ana.lim@email.ph', activity: 'Nov 12', payment: 'Paid', progress: 21 },
-  { course: 1, name: 'Lia Mendoza', email: 'lia.m@email.ph', activity: 'Nov 20', payment: 'Paid', progress: 33 },
-  { course: 2, name: 'Marco Villanueva', email: 'marco.v@email.ph', activity: 'Oct 28', payment: 'Paid', progress: 88 },
-  { course: 2, name: 'Kim Santos', email: 'kim.s@email.ph', activity: 'Nov 18', payment: 'Paid', progress: 54 },
+  { course: 0, name: 'Juan Dela Cruz', email: 'juan.dc@email.ph', activity: 'Today', format: 'Online', payment: 'Paid', progress: 42 },
+  { course: 0, name: 'Bea Ramos', email: 'bea.r@email.ph', activity: 'Yesterday', format: 'Hybrid', payment: 'Paid', progress: 67 },
+  { course: 0, name: 'Paolo Reyes', email: 'paolo.r@email.ph', activity: 'Nov 14', format: 'Hybrid', payment: 'Refunded', progress: 5 },
+  { course: 0, name: 'Rico Bautista', email: 'rico.b@email.ph', activity: 'Nov 25', format: 'Online', payment: 'Paid', progress: 12 },
+  { course: 1, name: 'Ana Lim', email: 'ana.lim@email.ph', activity: 'Nov 12', format: 'Online', payment: 'Paid', progress: 21 },
+  { course: 1, name: 'Lia Mendoza', email: 'lia.m@email.ph', activity: 'Nov 20', format: 'Hybrid', payment: 'Paid', progress: 33 },
+  { course: 2, name: 'Marco Villanueva', email: 'marco.v@email.ph', activity: 'Oct 28', format: 'Online', payment: 'Paid', progress: 88 },
+  { course: 2, name: 'Kim Santos', email: 'kim.s@email.ph', activity: 'Nov 18', format: 'Hybrid', payment: 'Paid', progress: 54 },
 ];
 const studentQuery = st.studentQuery.trim().toLowerCase();
+const studentCoursePrices = programCatalog.portalPrices(st.c, educatorId);
+const money = value => '₱' + Number(value).toLocaleString('en-PH');
 const students = studentSeed.filter(student => student.course === st.c && (!studentQuery || student.name.toLowerCase().includes(studentQuery) || student.email.toLowerCase().includes(studentQuery))).map(student => ({
-  ...student, paymentStyle: 'padding:4px 9px;border-radius:999px;font-size:12px;font-weight:700;' + (student.payment === 'Paid' ? 'background:#ECEDFF;color:#3035AA;' : 'background:#FFEDDF;color:#B4480C;'),
+  ...student, totalPaid: money(student.payment === 'Paid' ? studentCoursePrices[student.format.toLowerCase()] : 0), paymentStyle: 'padding:4px 9px;border-radius:999px;font-size:12px;font-weight:700;' + (student.payment === 'Paid' ? 'background:#ECEDFF;color:#3035AA;' : 'background:#FFEDDF;color:#B4480C;'),
 }));
+const onlinePaidTotal = students.filter(student => student.format === 'Online' && student.payment === 'Paid').reduce((total, student) => total + Number(studentCoursePrices.online), 0);
+const hybridPaidTotal = students.filter(student => student.format === 'Hybrid' && student.payment === 'Paid').reduce((total, student) => total + Number(studentCoursePrices.hybrid), 0);
 const pub = c.status === 'Published';
 const delivery = programCatalog.portalDelivery(st.c);
 const prices = programCatalog.portalPrices(st.c, educatorId);
-const money = value => '₱' + Number(value).toLocaleString('en-PH');
 return {
 c, onlinePrice: money(prices.online), hybridPrice: money(prices.hybrid), saved: st.saved, toast: st.toast, formatLabel: programCatalog.formatLabel(delivery), venue: delivery.venue, isHybrid: true,
 assigned, noInst: !assigned.length, assignOpen: st.assignOpen,
@@ -241,6 +245,7 @@ heroIcon: 'width: 42px; height: 42px; border-radius: 12px; background: rgba(255,
 missingBadge: missing ? missing + ' missing' : '',
 editCourseHref: "CourseEditor.dc.html?" + new URLSearchParams({ c: st.c, program: c.name, educator: educatorId }),
 isCurr: st.tab === 'curr', isStudents: st.tab === 'students', students, visibleStudents: students.length, noStudents: students.length === 0, studentQuery: st.studentQuery,
+onlinePaidTotal: money(onlinePaidTotal), hybridPaidTotal: money(hybridPaidTotal), allPaidTotal: money(onlinePaidTotal + hybridPaidTotal),
 studentEmptyMessage: c.enrolled ? 'No students match your search.' : 'No students are enrolled in this program yet.',
 searchStudents: event => this.setState({ studentQuery: event.target.value }), goStudents: () => this.setState({ tab: 'students', studentQuery: '' }),
 isAsmt: st.tab === 'asmt', isResults: st.tab === 'results', notCurr: st.tab !== 'curr',
