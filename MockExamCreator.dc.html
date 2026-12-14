@@ -102,8 +102,8 @@
 </sc-if>
 <sc-if value="{{ fromFiles }}" hint-placeholder-val="{{ false }}">
 <div class="mock-create-panel">
-<sc-if value="{{ hasReviewers }}"><button type="button" class="mock-create-secondary" onClick="{{ useReviewers }}" disabled="{{ busy }}" style="justify-self:start;padding:8px 12px">Use workspace reviewers</button></sc-if>
-<label class="mock-create-upload"><input type="file" multiple accept=".txt,.md,.markdown,.csv,.json" disabled="{{ busy }}" onChange="{{ upload }}" aria-label="Choose reviewer or question bank files"><span class="mock-create-upload-icon" aria-hidden="true">⇧</span><span><strong style="display:block;font-size:15px">Choose files to upload</strong><span class="mock-create-note">TXT, Markdown, CSV, or JSON · up to 2 MB per file</span></span></label>
+<sc-if value="{{ hasReviewers }}"><fieldset class="mock-create-panel" style="display:grid;gap:8px"><legend>Choose reviewers in {{ workspace }}</legend><sc-for list="{{ reviewerRows }}" as="r"><label class="mock-create-choice mock-create-row"><input type="checkbox" checked="{{ r.checked }}" disabled="{{ busy }}" onChange="{{ r.toggle }}"><span style="flex:1">{{ r.name }}</span><span class="mock-create-note">{{ r.sample ? 'Sample' : 'Saved' }}</span></label></sc-for></fieldset></sc-if>
+<label class="mock-create-upload"><input type="file" multiple accept=".txt,.md,.markdown,.csv,.json" disabled="{{ busy }}" onChange="{{ upload }}" aria-label="Choose files to add to this workspace"><span class="mock-create-upload-icon" aria-hidden="true">⇧</span><span><strong style="display:block;font-size:15px">Upload reviewers to {{ workspace }}</strong><span class="mock-create-note">TXT, Markdown, CSV, or JSON · up to 2 MB per file</span></span></label>
 <p class="mock-create-note">Use one “Term: definition” per line, or upload a prepared JSON question bank.</p>
 <sc-if value="{{ filesLabel }}"><p class="mock-create-note" role="status">{{ filesLabel }}</p></sc-if>
 </div>
@@ -198,7 +198,7 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     const { draft, workspace } = props;
-    const reviewers = props.prefill && workspace ? rebyuWorkspaceReviewers.list(workspace) : [];
+    const reviewers = workspace ? rebyuWorkspaceReviewers.list(workspace) : [];
     const workspaceQuestions = reviewers.flatMap(reviewer => mockQuestionSources.fromText(reviewer.text));
     const choices = draft?.choices;
     this.state = {
@@ -216,6 +216,8 @@ class Component extends DCLogic {
         subjects: draft?.method === 'files' ? collegeQuestionBank.initialKinds : draft?.kinds ?? collegeQuestionBank.initialKinds,
       },
       topic: draft?.topic ?? '',
+      selectedReviewerWorkspace: workspace,
+      selectedReviewerNames: draft?.files ?? choices?.files ?? reviewers.map(reviewer => reviewer.name),
       files: draft?.files ?? choices?.files ?? (workspaceQuestions.length ? reviewers.map(reviewer => reviewer.name) : []),
       uploads: draft?.uploads ?? choices?.uploads ?? workspaceQuestions,
       fileWorkspace: draft?.fileWorkspace ?? choices?.fileWorkspace ?? (workspaceQuestions.length ? workspace : ''),
@@ -237,7 +239,12 @@ class Component extends DCLogic {
     this.setBusy('Reading files…', { error: '' });
     try {
       const uploads = await mockQuestionSources.readFiles(files);
-      this.setBusy('', { error: '', uploads, files: files.map(file => file.name), fileWorkspace: '', count: null });
+      const textReviewers = await Promise.all(files.map(async file => ({ name: file.name, text: await file.text() })));
+      rebyuWorkspaceReviewers.save(this.props.workspace, textReviewers);
+      const names = [...new Set([...(this.state.selectedReviewerNames || []), ...files.map(file => file.name)])];
+      const reviewers = rebyuWorkspaceReviewers.list(this.props.workspace).filter(reviewer => names.includes(reviewer.name));
+      const questions = reviewers.flatMap(reviewer => mockQuestionSources.fromText(reviewer.text));
+      this.setBusy('', { error: '', uploads: questions.length ? questions : uploads, files: names, selectedReviewerWorkspace: this.props.workspace, selectedReviewerNames: names, fileWorkspace: this.props.workspace, count: null });
     } catch (error) {
       this.setBusy('', { error: error.message });
     }
@@ -290,7 +297,13 @@ class Component extends DCLogic {
     const { aiLimit, prepared } = mockQuestionSources;
     const workspace = this.props.workspace;
     const reviewers = workspace ? rebyuWorkspaceReviewers.list(workspace) : [];
-    const reviewerQuestions = reviewers.flatMap(file => mockQuestionSources.fromText(file.text));
+    const reviewerNames = st.selectedReviewerWorkspace === workspace ? st.selectedReviewerNames : reviewers.map(file => file.name);
+    const reviewerRows = reviewers.map(file => ({ name: file.name, sample: file.sample, checked: reviewerNames.includes(file.name), toggle: event => {
+      const names = event.target.checked ? [...reviewerNames, file.name] : reviewerNames.filter(name => name !== file.name);
+      const questions = reviewers.filter(reviewer => names.includes(reviewer.name)).flatMap(reviewer => mockQuestionSources.fromText(reviewer.text));
+      this.update({ selectedReviewerWorkspace: workspace, selectedReviewerNames: names, files: names, uploads: questions, fileWorkspace: workspace, count: null });
+    }}));
+    const reviewerQuestions = reviewers.filter(file => reviewerNames.includes(file.name)).flatMap(file => mockQuestionSources.fromText(file.text));
     const reviewerKinds = st.kindsByPath.files.filter(kind => reviewerQuestions.some(question => question.kind === kind));
     const currentFiles = !st.fileWorkspace || st.fileWorkspace === workspace;
     const files = currentFiles ? st.files : [];
@@ -406,12 +419,8 @@ class Component extends DCLogic {
       fromFiles, fromAI, showSubjects: !fromFiles, subRows, available, countInput,
       name: st.name, onName: event => this.update({ name: event.target.value }),
       topic: st.topic, onTopic: event => this.update({ topic: event.target.value }),
-      filesLabel: files.join(', '), upload: event => this.upload(Array.from(event.target.files)),
-      hasReviewers: reviewerQuestions.length > 0,
-      useReviewers: () => this.update({
-        files: reviewers.map(reviewer => reviewer.name), uploads: reviewerQuestions, fileWorkspace: workspace, count: null,
-        kindsByPath: { ...st.kindsByPath, files: reviewerKinds.length ? reviewerKinds : ['sa'] },
-      }),
+      filesLabel: files.join(', '), upload: event => { const input = event.target; const selected = Array.from(input.files); input.value = ''; this.upload(selected); },
+      hasReviewers: reviewers.length > 0, reviewerRows,
       showAvailability: !fromAI,
       typeNote: fromAI ? 'Select one or more types to generate.' : 'Counts show the questions available for each type in this bank.',
       typeRows: Object.entries(types).map(([kind, label]) => {
