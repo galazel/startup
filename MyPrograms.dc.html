@@ -362,7 +362,7 @@ return {
   showSidebar: !study, isList: !study && !sel, isDetail: !study && !!sel, toast: st.toast, tabs, cards, noCards: !cards.length,
   showCards: st.tab !== 'invites', showInvites: st.tab === 'invites', invites, noInvites: !invites.length,
   d, back: () => this.setState({ open: -1, requested: null, diagnosticOpen: false, diagnosticPick: null, update: null }),
-  updateControls: updateItems.filter(item => !sel?.hybrid || item.key === 'schedule').map(({ key, label, icon, count }) => ({
+  updateControls: updateItems.filter(item => item.key === 'schedule').map(({ key, label, icon, count }) => ({
     id: 'program-update-' + key, label, icon, count, expanded: String(st.update === key),
     toggle: () => this.setState({ update: st.update === key ? null : key })
   })),
