@@ -16,6 +16,12 @@
 .course-preview-action:hover{color:#FFF;background:#272AA8}
 .course-preview-secondary,.course-preview-secondary:hover{background:#FFC93C;color:#10162F}
 .course-preview-cart,.course-preview-cart:hover{background:#FFF;color:#10162F;border:1px solid #C4CAD9}
+.course-preview-formats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:8px;min-width:0;margin:0;padding:0;border:0}
+.course-preview-formats legend{margin-bottom:8px;padding:0;font-size:14px;font-weight:700}
+.course-preview-format{display:flex;align-items:flex-start;gap:8px;padding:10px;border:1px solid #C4CAD9;border-radius:12px;font-size:14px;cursor:pointer}
+.course-preview-format:has(input:checked){border-color:#3B3FD8;background:#ECEDFF}
+.course-preview-format input{flex:none;margin:2px 0 0;accent-color:#3B3FD8}
+.course-preview-format small{display:block;margin-top:3px;color:#4A5270;font-size:12px}
 .course-preview-facts{display:grid;gap:10px;margin:0;padding-top:14px;border-top:1px solid #E3E7F0;font-size:14px}
 .course-preview-facts div{display:flex;justify-content:space-between;gap:10px}
 .course-preview-facts dt{color:#4A5270}
@@ -38,6 +44,14 @@
 </div>
 <aside class="course-preview-card course-preview-access" aria-label="Course access">
 <h2>{{ config.accessTitle }}</h2><p class="course-preview-muted">{{ config.accessDescription }}</p>
+<sc-if value="{{ config.formatChoices }}">
+<fieldset class="course-preview-formats">
+<legend>Enrollment format</legend>
+<sc-for list="{{ config.formatChoices }}" as="choice">
+<label class="course-preview-format"><input type="radio" name="program-delivery" checked="{{ choice.selected }}" onChange="{{ choice.pick }}" aria-label="{{ choice.format }}"><span><b>{{ choice.format }}</b><small>{{ choice.note }}</small></span></label>
+</sc-for>
+</fieldset>
+</sc-if>
 <sc-if value="{{ config.primaryAction }}"><button type="button" class="course-preview-action" onClick="{{ config.primaryAction }}">{{ config.primaryLabel }}</button></sc-if>
 <sc-if value="{{ config.primaryHref }}"><a href="{{ config.primaryHref }}" class="course-preview-action">{{ config.primaryLabel }}</a></sc-if>
 <sc-if value="{{ config.addToCart }}"><button type="button" class="course-preview-action course-preview-cart" onClick="{{ config.addToCart }}">Add to cart</button></sc-if>

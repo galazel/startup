@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebyu — Educator profile</title>
 <script src="./support.js?v=4"></script>
-<script src="./program-catalog.js?v=2"></script>
+<script src="./program-catalog.js?v=6"></script>
 <script src="./educator-directory.js"></script>
 <script src="./video-bookmarks.js"></script>
-<script src="./rebyu-cart.js"></script>
+<script src="./rebyu-cart.js?v=2"></script>
 </head>
 <body>
 <x-dc>
@@ -121,7 +121,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
     <article class="educator-profile-program">
       <div class="educator-profile-program-tag" style="background:{{ p.bg }}">{{ p.tag }}</div>
       <div class="educator-profile-program-copy">
-        <div class="educator-profile-program-heading"><h2>{{ p.name }}</h2><span class="{{ p.formatClass }}">{{ p.format }}</span><sc-if value="{{ p.venue }}"><span>{{ p.venue }}</span></sc-if></div>
+        <div class="educator-profile-program-heading"><h2>{{ p.name }}</h2><sc-for list="{{ p.badges }}" as="badge"><span class="{{ badge.css }}">{{ badge.label }}</span></sc-for><sc-if value="{{ p.venue }}"><span>{{ p.venue }}</span></sc-if></div>
         <span>{{ p.meta }}</span><span>Provided by {{ educator.name }}</span>
       </div>
       <div class="educator-profile-program-price"><strong>{{ p.price }}</strong><a href="{{ p.detailsHref }}" aria-label="{{ p.detailsLabel }}">View details</a></div>
@@ -265,7 +265,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div style="flex: 1 1 100%; padding: 40px 32px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px">
 <span style="width: 72px; height: 72px; border-radius: 50%; background: #DDF5EF; color: #0F6B5A; display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 800">✓</span>
 <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800">Demo enrollment complete</h2>
-<span style="font-size: 15px; color: #4A5270">{{ coTotal }} · {{ coMethodLabel }}</span>
+<span style="font-size: 15px; color: #4A5270">{{ coTotal }} · {{ coMethodLabel }} · {{ coFormat }}</span>
 <div style="background: #F5F7FB; border-radius: 16px; padding: 14px 18px; font-size: 14px; max-width: 520px; line-height: 1.5"><b>{{ coTitle }}</b><br>{{ coUnlocks }}</div>
 <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center"><button type="button" onClick="{{ closeCo }}" style="padding: 13px 18px; border-radius: 12px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Close</button><a href="{{ coDoneHref }}" style="padding: 13px 20px; border-radius: 12px; background: #3B3FD8; color: #FFFFFF; font-weight: 800; text-decoration: none">{{ coDoneLabel }}</a></div>
 </div>
@@ -282,9 +282,13 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 class Component extends DCLogic {
 constructor(props) {
   super(props);
-  const format = new URLSearchParams(location.search).get('format');
+  const params = new URLSearchParams(location.search);
+  const format = params.get('format');
   const programFormat = ['Online', 'Hybrid'].includes(format) ? format : '';
-  this.state = { tab: 'Programs', programFormat, rateOpen: false, stars: 0, myStars: 0, review: '', rec: false, saved: false, copyLabel: 'Copy link', draft: '', helpful: {}, posted: [] };
+  const cartId = 'program:' + params.get('program');
+  const cartItem = params.get('cart') === cartId && rebyuCart.items('learner').find(item => item.id === cartId);
+  const delivery = cartItem?.delivery || params.get('delivery') || programFormat;
+  this.state = { tab: 'Programs', programFormat, delivery, rateOpen: false, stars: 0, myStars: 0, review: '', rec: false, saved: false, copyLabel: 'Copy link', draft: '', helpful: {}, posted: [] };
 }
 componentDidMount() {
   const { previewCart, previewConfig } = this.renderVals();
@@ -304,10 +308,11 @@ const offering = programCatalog.forEducator(educator.id);
 const programFormat = rs.programFormat;
 const programsUrl = new URL(educator.href, location.href);
 if (programFormat) programsUrl.searchParams.set('format', programFormat);
-const programs = offering.filter(program => !programFormat || program.format === programFormat).map(program => {
+const programs = offering.filter(program => !programFormat || program.formats.includes(programFormat)).map(program => {
   const detailsUrl = new URL(programsUrl);
   detailsUrl.searchParams.set('program', program.id);
-  return { ...program, formatClass: programCatalog.formatBadge(program.format), detailsHref: detailsUrl.href, detailsLabel: 'View details for ' + program.name };
+  const badges = program.formats.map(label => ({ label, css: programCatalog.formatBadge(label) }));
+  return { ...program, badges, detailsHref: detailsUrl.href, detailsLabel: 'View details for ' + program.name };
 });
 const details = [
   ['Type', educator.kind],
@@ -320,11 +325,13 @@ const profileUrl = new URL(educator.href, location.href).href;
 const co = this.state.co || null;
 const programId = params.get('program');
 const preview = offering.find(program => program.id === programId);
-const previewEnrolled = !!preview && programCatalog.enrolled().some(p => p.id === preview.id);
+const previewEnrolled = preview && programCatalog.enrolled().find(p => p.id === preview.id);
+const delivery = preview && (previewEnrolled || programCatalog.delivery(preview, rs.delivery));
 const previewCart = preview && {
   id: 'program:' + preview.id, title: preview.name, price: Number(preview.price.replace(/[^0-9]/g, '')),
-  description: educator.name + ' · ' + programCatalog.formatLabel(preview),
-  href: 'EducatorProfile.dc.html?' + new URLSearchParams({ educator: educator.id, program: preview.id }),
+  delivery: delivery.format,
+  description: educator.name + ' · ' + programCatalog.formatLabel(delivery),
+  href: 'EducatorProfile.dc.html?' + new URLSearchParams({ educator: educator.id, program: preview.id, delivery: delivery.format }),
 };
 const coStep = this.state.coStep || 'form';
 const coMethod = this.state.coMethod || 'gcash';
@@ -357,8 +364,22 @@ const coVals = {
   coPayStyle: 'padding: 15px; border-radius: 14px; border: 0; font: inherit; font-weight: 800; font-size: 16px; ' + (agree && !paying ? 'background: #3B3FD8; color: #FFFFFF; cursor: pointer;' : 'background: #E3E7F0; color: #5A6280;'),
   payNow: () => { if (!agree || paying) return; this.setState({ coStep: 'paying' }); setTimeout(() => {
     if (this.state.co !== co || this.state.coStep !== 'paying') return;
-    if (co.fromCart && !rebyuCart.has('learner', co.cartId)) { this.setState({ co: null, cartMessage: 'This program has already left your cart.' }); return; }
-    programCatalog.enroll(co.id);
+    if (co.fromCart) {
+      const item = rebyuCart.items('learner').find(entry => entry.id === co.cartId);
+      if (!item || (item.delivery && item.delivery !== co.delivery)) {
+        this.setState({ co: null, cartMessage: 'Your cart changed. Open it to review your selection.' });
+        return;
+      }
+    }
+    try {
+      if (!programCatalog.enroll(co.id, co.delivery)) {
+        this.setState({ co: null, cartMessage: 'Your enrollment changed. Check My Programs before trying again.' });
+        return;
+      }
+    } catch {
+      this.setState({ co: null, cartMessage: 'Couldn’t save your enrollment. Try again.' });
+      return;
+    }
     try { rebyuCart.remove('learner', co.cartId); } catch {}
     this.setState({ coStep: 'done' });
   }, 1400); },
@@ -417,17 +438,23 @@ submitStyle: 'padding: 14px; border-radius: 14px; border: 0; font: inherit; font
 submitRate: () => { if (this.state.stars) this.setState({ myStars: this.state.stars, rateOpen: false }); },
 showProgramCatalog: !preview,
 programPreviewOpen: !!preview,
-previewHeader: preview && { title: preview.name, kicker: preview.tag + ' · ' + educator.name, description: preview.description, color: preview.bg, stats: [preview.format, ...preview.meta.split(' · ')] },
+previewHeader: preview && { title: preview.name, kicker: preview.tag + ' · ' + educator.name, description: preview.description, color: preview.bg, stats: [delivery.format, ...preview.meta.split(' · ')] },
 previewConfig: preview && {
   units: preview.units.map(unit => ({ title: unit.name, meta: unit.count + ' lessons', lessons: unit.topics.map(title => ({ title })) })),
   summary: preview.units.length + ' units · ' + preview.units.reduce((total, unit) => total + unit.count, 0) + ' lessons',
   namespace: 'educator-preview',
   accessTitle: previewEnrolled ? 'Enrolled' : preview.price,
   accessDescription: previewEnrolled ? 'Your program is available in My Programs.' : 'One-time payment to ' + educator.name,
+  formatChoices: !previewEnrolled && preview.formats.length > 1 && preview.formats.map(format => ({
+    format,
+    note: format === 'Hybrid' ? 'Online study and in-person sessions' : 'Attend remotely',
+    selected: format === delivery.format,
+    pick: () => this.setState({ delivery: format, cartMessage: '' })
+  })),
   primaryLabel: previewEnrolled ? 'Open learning path' : 'Enroll',
   primaryHref: previewEnrolled ? 'MyPrograms.dc.html?program=' + encodeURIComponent(preview.id) : '',
   addToCart: !previewEnrolled && (() => rebyuCart.status(this, 'learner', previewCart)), cartMessage: rs.cartMessage,
-  primaryAction: !previewEnrolled && (fromCart => openCo({ id: preview.id, title: preview.name, who: educator.name + ' · review program', format: programCatalog.formatLabel(preview),
+  primaryAction: !previewEnrolled && (fromCart => openCo({ id: preview.id, title: preview.name, who: educator.name + ' · review program', format: programCatalog.formatLabel(delivery), delivery: delivery.format,
     price: previewCart.price, cartId: previewCart.id, fromCart: fromCart === true, recurring: false, unlocks: 'Full program access: ' + preview.meta + '.',
     doneHref: 'MyPrograms.dc.html?program=' + encodeURIComponent(preview.id), doneLabel: 'Open learning path' })),
   steps: [
@@ -437,7 +464,7 @@ previewConfig: preview && {
   ],
   facts: [
     { label: 'Course content', value: preview.units.reduce((total, unit) => total + unit.count, 0) + ' lessons' },
-    ...(preview.venue ? [{ label: 'In-person venue', value: preview.venue }] : []),
+    ...(delivery.venue ? [{ label: 'In-person venue', value: delivery.venue }] : []),
     { label: 'Schedule', value: preview.meta.split(' · ').filter(part => !/lessons|mock exams|live Q/.test(part)).join(' · ') },
     { label: 'Instructor', value: preview.instructor },
     { label: 'Includes', value: preview.meta.split(' · ').filter(part => /mock exams|live Q/.test(part)).join(' · ') || 'Lessons and practice' }

@@ -3,7 +3,8 @@
     ['upcat-full','UPCAT Full Review 2027','UPCAT','#ECEDFF','₱4,500','Batch 3 · Jan–Jul · 48 lessons · 8 mock exams · live Q&A','Ma’am Bituin Santos','upcat','Hybrid','Quezon City branch',
       'Review language, mathematics, and science for college entrance exams.',
       [['Language and reading',16,'Main ideas','Vocabulary in context','Inference'],['Mathematics',16,'Ratios','Algebra','Geometry'],['Science',16,'Scientific reasoning','Biology','Physical science']],
-      ['Identify the claim that the details of a passage work together to support.','A passage about buses and trains can make a broader point about public transportation.','Which detail supports the claim that shade cools schoolyards?','Temperatures were lower under the trees.','The school opened in June.']],
+      ['Identify the claim that the details of a passage work together to support.','A passage about buses and trains can make a broader point about public transportation.','Which detail supports the claim that shade cools schoolyards?','Temperatures were lower under the trees.','The school opened in June.'],
+      ['Online', 'Hybrid']],
     ['acet-math','ACET Math Sprint','ACET','#FFF4D1','₱1,200','6 weeks · 18 lessons · 3 mock exams','Sir Migs Reyes','civil-service','Online','',
       'Build speed and confidence in arithmetic, algebra, and timed problem-solving.',
       [['Arithmetic',6,'Ratios and proportions','Percentages','Fractions'],['Algebra',6,'Linear equations','Word problems'],['Timed practice',6,'Estimation','Mixed problems']],
@@ -16,27 +17,43 @@
       'Practise finding main ideas, drawing inferences, and checking evidence.',
       [['Foundations',4,'Main idea and purpose','Supporting details'],['Reading closely',4,'Inference','Tone'],['Exam practice',4,'Timed passages','Answer review']],
       ['Choose the main idea that accounts for the passage as a whole.','A passage about bike lanes and safer crossings may make a broader point about safer streets.','What should a main idea capture?','The point connecting the supporting details','Only the first detail']]
-  ].map(([id, name, tag, bg, price, meta, instructor, cover, format, venue, description, outline, sample]) => ({
+  ].map(([id, name, tag, bg, price, meta, instructor, cover, format, venue, description, outline, sample, formats = [format]]) => ({
     id, name, tag, bg, price, meta, instructor, cover: 'program-covers/' + cover + '.webp', description, sample,
-    educatorId: 'bituin', format, venue,
+    educatorId: 'bituin', format, formats, venue,
     units: outline.map(([name, count, ...topics]) => ({ name, count, topics }))
   }));
 
   const enrollmentKey = 'rebyu-program-enrollments';
-  function enrolled() {
+  function enrollmentRecords() {
     try {
-      const ids = JSON.parse(localStorage.getItem(enrollmentKey) || '[]');
-      return Array.isArray(ids) ? list.filter(program => ids.includes(program.id)) : [];
+      const records = JSON.parse(localStorage.getItem(enrollmentKey) || '[]');
+      return Array.isArray(records) ? records : [];
     } catch {
       return [];
     }
   }
 
-  function enroll(id) {
-    if (!list.some(program => program.id === id)) return;
-    const ids = new Set(enrolled().map(program => program.id));
-    ids.add(id);
-    localStorage.setItem(enrollmentKey, JSON.stringify([...ids]));
+  const enrollmentId = record => typeof record === 'string' ? record : record?.id;
+  const delivery = (program, format) => {
+    const selected = program.formats.includes(format) ? format : program.format;
+    return { format: selected, venue: selected === 'Hybrid' ? program.venue : '' };
+  };
+
+  function enrolled() {
+    const records = enrollmentRecords();
+    return list.flatMap(program => {
+      const record = records.find(entry => enrollmentId(entry) === program.id);
+      return record ? [{ ...program, ...delivery(program, record.format) }] : [];
+    });
+  }
+
+  function enroll(id, format) {
+    const program = list.find(entry => entry.id === id);
+    if (!program || !program.formats.includes(format ?? program.format)) return false;
+    const records = enrollmentRecords();
+    if (records.some(record => enrollmentId(record) === id)) return false;
+    localStorage.setItem(enrollmentKey, JSON.stringify([...records, { id, format: format ?? program.format }]));
+    return true;
   }
 
   function diagnostic(id) {
@@ -119,5 +136,5 @@
     const ended = !!dates.endDate && dates.endDate < today;
     return {ended,run:dates.run || '',today,startDate:dates.startDate,endDate:dates.endDate,start:display(dates.startDate),end:display(dates.endDate)};
   }
-  window.programCatalog = { portalDates, list, forEducator, formatLabel, formatBadge, enrolled, enroll, diagnostic, saveDiagnostic, portalDelivery, savePortalDelivery, portalPrices, savePortalPrices, portalCourseDetails, savePortalCourseDetails };
+  window.programCatalog = { portalDates, list, forEducator, formatLabel, formatBadge, delivery, enrolled, enroll, diagnostic, saveDiagnostic, portalDelivery, savePortalDelivery, portalPrices, savePortalPrices, portalCourseDetails, savePortalCourseDetails };
 })();

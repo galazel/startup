@@ -25,13 +25,6 @@
     window.dispatchEvent(new Event(changed));
   }
 
-  function add(role, item) {
-    const current = items(role);
-    if (current.some(entry => entry.id === item.id)) return false;
-    replace(role, [...current, item]);
-    return true;
-  }
-
   function remove(role, id) {
     const current = items(role);
     const next = current.filter(item => item.id !== id);
@@ -44,8 +37,18 @@
 
   function status(instance, role, item) {
     try {
-      const added = add(role, item);
-      instance.setState({ cartMessage: added ? item.title + ' added to cart.' : item.title + ' is already in your cart.' });
+      const current = items(role);
+      const existing = current.find(entry => entry.id === item.id);
+      const title = item.delivery ? item.title + ' (' + item.delivery + ')' : item.title;
+      let cartMessage = title + ' is already in your cart.';
+      if (!existing) {
+        replace(role, [...current, item]);
+        cartMessage = title + ' added to cart.';
+      } else if (item.delivery && existing.delivery !== item.delivery) {
+        replace(role, current.map(entry => entry.id === item.id ? item : entry));
+        cartMessage = 'Cart updated to ' + title + '.';
+      }
+      instance.setState({ cartMessage });
     } catch {
       instance.setState({ cartMessage: 'Couldn’t save this item to your cart. Try again.' });
     }
