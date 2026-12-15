@@ -309,7 +309,7 @@ const cards = list.map(p => ({
   title: p.name, cover: p.cover, attribution: p.educator, meta: p.kind, badge: p.exam, format: p.format,
   description: p.section + ' · ' + p.instructor, progressText: p.done + ' of ' + p.total + ' lessons',
   pct: Math.round(p.done / p.total * 100), noteLabel: p.lessonLabel, noteTitle: p.lesson.title,
-  detailsLabel:'View details', details: p.open, action: p.needsDiagnostic ? p.openDiagnostic : p.study, cta: p.cta,
+  action: p.needsDiagnostic ? p.openDiagnostic : p.study, cta: p.cta,
 }));
 const sel = all.find(p => p.i === st.open || (st.requested && p.id === st.requested));
 const study = all.find(p => p.i === st.study);
