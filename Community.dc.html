@@ -56,6 +56,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <h2 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35">{{ p.title }}</h2>
 <sc-if value="{{ p.context }}"><span style="font-size: 12px; color: #3B3FD8; font-weight: 700">{{ p.context }}</span></sc-if>
 <p style="margin: 0; font-size: 14px; color: #4A5270; line-height: 1.55">{{ p.body }}</p>
+<sc-if value="{{ p.hasImage }}" hint-placeholder-val="{{ false }}"><figure style="margin: 0; max-width: 520px"><img src="{{ p.image }}" alt="{{ p.imageAlt }}" style="display: block; width: 100%; max-height: 320px; object-fit: cover; border-radius: 14px; border: 1px solid #E3E7F0"><figcaption style="margin-top: 6px; font-size: 12px; color: #5A6280">Attached study image</figcaption></figure></sc-if>
 <sc-if value="{{ p.hasShare }}" hint-placeholder-val="{{ false }}">
 <a id="{{ p.share.anchorId }}" aria-label="{{ p.share.actionLabel }}" href="{{ p.share.href }}" style="display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 14px; border: 1.5px solid #E3E7F0; text-decoration: none; color: #10162F; max-width: 460px">
 <span style="width: 52px; height: 52px; flex: 0 0 52px; border-radius: 12px; background: {{ p.share.bg }}; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10162F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ p.share.d }}"></path></svg></span>
@@ -144,6 +145,7 @@ const base = [
 ,{ id: 5, g: 'DOST', by: 'sam_chem', when: '2d', title: 'My mistake on limiting reactants', body: 'I kept using the larger mole value. The smaller product ratio is the one that runs out first.', score: 29, flair: 'Explanation', comments: [['kuya_jun', '1d', 'That distinction helped me too. Thanks for writing it out.', 11]] }
 ,{ id: 6, g: 'CSE', by: 'ria.review', when: '3d', title: 'How I plan a 30-minute practice session', body: 'Ten minutes for recall, fifteen for timed items, and five minutes to review wrong answers.', score: 24, flair: 'Study tip', comments: [] }
 ,{ id: 7, g: 'UPCAT', by: 'leo_notes', when: '4d', title: 'Geometry formulas I keep forgetting', body: 'Posting a short formula checklist for anyone reviewing circles and arcs.', score: 19, flair: 'Shared notes', share: { t: 'Circle formulas checklist', kind: 'NOTES', meta: '12 formulas · made from my notes', d: D.doc, bg: '#ECEDFF', resource: 'geometry-reviewer' }, comments: [] }
+,{ id: 8, g: 'UPCAT', by: 'nina.solves', when: '5d', title: 'Can someone explain this algebra step?', body: 'I get stuck after moving the constant. Which operation should I apply next?', score: 16, flair: 'Question', image: 'program-covers/upcat.webp', imageAlt: 'Learner reviewing an algebra problem', comments: [['bea_r', '4d', 'Try isolating the variable before simplifying the fraction.', 8]] }
 ];
 const mine = st.mine.map((m, i) => ({ id: 100 + i, g: 'UPCAT', by: 'juan.dc', when: 'just now', title: m.title, body: m.body || (m.lib ? 'Shared from my Library.' : ''), context: m.subject + (m.lesson ? ' · ' + m.lesson : '') + (m.attachment ? ' · 📎 ' + m.attachment : '') + (m.images?.length ? ' · 🖼️ ' + m.images.join(', ') : ''), score: 1, flair: m.type === 'question' ? 'Question' : 'Shared', share: m.lib && { t: m.lib.t, kind: m.lib.kind.toUpperCase(), meta: 'From my Library', d: m.lib.d, bg: m.lib.bg, href: m.lib.href }, comments: [] }));
 let list = mine.concat(base).filter(p => st.group === 'All' || p.g === st.group);
@@ -159,7 +161,7 @@ wrap: 'padding-left: ' + (op ? 28 : 0) + 'px; border-left: ' + (op ? '2px solid 
 upPressed: cv === 1 ? 'true' : 'false', downPressed: cv === -1 ? 'true' : 'false', upFill: cv === 1 ? 'currentColor' : 'none', downFill: cv === -1 ? 'currentColor' : 'none',
 upStyle: vbtn(cv === 1, UP, 28), downStyle: vbtn(cv === -1, DN, 28), up: () => this.vote('cvotes', key, 1), down: () => this.vote('cvotes', key, -1) }; });
 const grp = gMap[p.g];
-return { ...p, giftTarget: p.by === giftLedger.self ? null : { recipient: p.by, name: 'u/' + p.by, source: p.title }, group: grp[1], gi: grp[4], gbg: grp[3], score: p.score + v, hasFlair: !!p.flair, hasShare: !!p.share, share: p.share?.resource
+return { ...p, giftTarget: p.by === giftLedger.self ? null : { recipient: p.by, name: 'u/' + p.by, source: p.title }, group: grp[1], gi: grp[4], gbg: grp[3], score: p.score + v, hasFlair: !!p.flair, hasImage: !!p.image, imageAlt: p.imageAlt || 'Attached study image', hasShare: !!p.share, share: p.share?.resource
   ? { ...p.share, ...sharedResources.link(p.share.resource) }
   : { ...p.share, cta: 'Open', actionLabel: p.share ? 'Open ' + p.share.t : '', anchorId: p.hasShare ? 'personal-share-' + p.id : '' },
 upPressed: v === 1 ? 'true' : 'false', downPressed: v === -1 ? 'true' : 'false', upFill: v === 1 ? 'currentColor' : 'none', downFill: v === -1 ? 'currentColor' : 'none',
