@@ -163,9 +163,9 @@
 <div class="mock-create-controls" style="margin-top:8px">
 <sc-if value="{{ fromFiles }}"><label class="mock-create-label">Number of items
 <input type="number" inputmode="numeric" min="1" max="{{ available }}" step="1" value="{{ countInput }}" onInput="{{ onCount }}" class="mock-create-field" aria-describedby="mock-item-note"></label></sc-if>
-<label class="mock-create-label">Duration<select class="mock-create-field" value="{{ dur }}" onChange="{{ onDur }}">
+<sc-if value="{{ showOverallDuration }}"><label class="mock-create-label">Duration<select class="mock-create-field" value="{{ dur }}" onChange="{{ onDur }}">
 <option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">1 hour</option><option value="90">1 hour 30 minutes</option><option value="120">2 hours</option><option value="0">Untimed</option>
-</select></label>
+</select></label></sc-if><sc-if value="{{ hasSubjectTimers }}"><div class="mock-create-panel" style="padding:10px 12px"><b>Duration</b><br><span class="mock-create-note">Subject timers total {{ subjectDurationTotal }} minutes.</span></div></sc-if>
 </div>
 <p id="mock-item-note" class="mock-create-note">{{ countNote }}</p>
 </fieldset>
@@ -383,6 +383,9 @@ class Component extends DCLogic {
       };
     });
     const count = fromFiles ? Number(countInput) : Object.values(quotas).reduce((sum, value) => sum + value, 0);
+    const selectedSubjectNames = chosenSubjects;
+    const allSubjectTimers = !fromFiles && selectedSubjectNames.length > 0 && selectedSubjectNames.every(name => Number(st.subjectDurations[name]) > 0);
+    const subjectDurationTotal = allSubjectTimers ? selectedSubjectNames.reduce((sum, name) => sum + Number(st.subjectDurations[name]), 0) : 0;
     const scheduleTime = Date.parse(st.whenDate);
     let setupError = '';
     if (!workspace) setupError = 'Pick a workspace first.';
@@ -397,7 +400,7 @@ class Component extends DCLogic {
     const scheduleError = st.when === 'later' && !(scheduleTime > Date.now()) ? 'Choose a future date and time.' : '';
     const write = status => this.save({
       id: st.draftId, name: st.name.trim() || 'My mock exam', workspace, status, when: status === 'scheduled' ? scheduleTime : null,
-      method: st.method, difficulty: 'Adaptive', minutes: Number(st.dur), topic: st.topic.trim(),
+      method: st.method, difficulty: 'Adaptive', minutes: allSubjectTimers ? subjectDurationTotal : Number(st.dur), topic: st.topic.trim(),
       selected, subs: st.subs, counts: st.counts, quotas: fromFiles ? null : quotas, subjectDurations: fromFiles ? null : st.subjectDurations, kinds,
       lessonQuotas: fromFiles ? null : lessonQuotas,
       count, opt: st.opt, files: fromFiles ? files : null, fileWorkspace: fromFiles ? st.fileWorkspace : null,
@@ -441,7 +444,7 @@ class Component extends DCLogic {
       whenNow: st.when === 'now', whenLater: st.when === 'later', whenDate: st.whenDate,
       setNow: () => this.update({ when: 'now' }), setLater: () => this.update({ when: 'later' }),
       onWhenDate: event => this.update({ whenDate: event.target.value }),
-      busy: !!st.busy, totalLabel: (count || 0) + (count === 1 ? ' item' : ' items'), durLabel: durations[st.dur],
+      busy: !!st.busy, totalLabel: (count || 0) + (count === 1 ? ' item' : ' items'), durLabel: allSubjectTimers ? subjectDurationTotal + ' min' : durations[st.dur], showOverallDuration: !allSubjectTimers, hasSubjectTimers: allSubjectTimers, subjectDurationTotal,
       summary: (fromFiles ? files.length + ' files' : selected.length + ' subjects') + ' · ' + kinds.length + (kinds.length === 1 ? ' question type' : ' question types') + ' · Adaptive',
       notice: st.busy || st.error || setupError || scheduleError,
       draftDisabled: !!(st.busy || setupError), createDisabled: !!(st.busy || setupError || scheduleError),
