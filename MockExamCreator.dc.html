@@ -126,6 +126,7 @@
 <sc-if value="{{ r.wholeSubject }}">
 <label class="mock-create-row" style="font-size:13px">Items
 <input type="number" inputmode="numeric" min="1" max="{{ r.max }}" value="{{ r.count }}" aria-label="{{ r.itemsLabel }}" class="mock-create-field" style="width:76px" disabled="{{ r.disabled }}" onInput="{{ r.setCount }}"></label>
+<label class="mock-create-row" style="font-size:13px">Timer<select class="mock-create-field" value="{{ r.duration }}" aria-label="{{ r.durationLabel }}" onChange="{{ r.setDuration }}"><option value="0">Untimed</option><option value="5">5 min</option><option value="10">10 min</option><option value="15">15 min</option><option value="20">20 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">1 hour</option></select></label>
 </sc-if>
 <sc-if value="{{ r.hasLessonPicks }}"><span class="mock-create-lesson-count">{{ r.count }} items</span></sc-if>
 </sc-if>
@@ -206,6 +207,7 @@ class Component extends DCLogic {
       draftId: draft?.id, name: draft?.name ?? (workspace ? workspace + ' mock exam' : 'My Mock Exam 4'),
       subs: draft?.subs ?? { 0: true, 1: true, 2: true, 3: true },
       counts: draft?.counts ?? Object.fromEntries(collegeQuestionBank.subjects.map((name, i) => [i, draft?.quotas?.[name]])),
+      subjectDurations: draft?.subjectDurations ?? {},
       dur: String(draft?.minutes ?? 60), count: choices?.fileCount ?? (draft?.method === 'files' ? String(draft.count) : null),
       method: draft?.method ?? (workspaceQuestions.length ? 'files' : 'bank'),
       subjectMethod: choices?.subjectMethod ?? (draft?.method === 'ai' ? 'ai' : 'bank'),
@@ -370,13 +372,14 @@ class Component extends DCLogic {
         if (!Number.isInteger(count) || count < 1 || count > max) invalidQuota = true;
       }
       return {
-        name, checked, max, count: hasLessonPicks ? count : max ? String(input) : '0',
+        name, checked, max, count: hasLessonPicks ? count : max ? String(input) : '0', duration: String(st.subjectDurations[name] ?? 0), durationLabel: name + ' timer',
         itemsLabel: name + ' items', disabled: !max, wholeSubject: !hasLessonPicks, hasLessonPicks, showLessons, lessons,
         expanded: String(showLessons), lessonLabel: 'Choose ' + name + ' lessons',
         lessonButton: hasLessonPicks ? Object.keys(picks).length + (Object.keys(picks).length === 1 ? ' lesson selected' : ' lessons selected') : 'Choose lessons',
         toggleLessons: () => this.update({ expandedSubjects: { ...st.expandedSubjects, [name]: !showLessons } }),
         toggle: () => this.update({ subs: { ...st.subs, [i]: !checked } }),
         setCount: event => this.update({ counts: { ...st.counts, [i]: event.target.value } }),
+        setDuration: event => this.update({ subjectDurations: { ...st.subjectDurations, [name]: event.target.value } }),
       };
     });
     const count = fromFiles ? Number(countInput) : Object.values(quotas).reduce((sum, value) => sum + value, 0);
@@ -395,7 +398,7 @@ class Component extends DCLogic {
     const write = status => this.save({
       id: st.draftId, name: st.name.trim() || 'My mock exam', workspace, status, when: status === 'scheduled' ? scheduleTime : null,
       method: st.method, difficulty: 'Adaptive', minutes: Number(st.dur), topic: st.topic.trim(),
-      selected, subs: st.subs, counts: st.counts, quotas: fromFiles ? null : quotas, kinds,
+      selected, subs: st.subs, counts: st.counts, quotas: fromFiles ? null : quotas, subjectDurations: fromFiles ? null : st.subjectDurations, kinds,
       lessonQuotas: fromFiles ? null : lessonQuotas,
       count, opt: st.opt, files: fromFiles ? files : null, fileWorkspace: fromFiles ? st.fileWorkspace : null,
       uploads: fromFiles && status === 'draft' ? uploads : null, questions: fromFiles ? usable : null,
