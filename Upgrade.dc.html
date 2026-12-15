@@ -76,7 +76,7 @@ body{margin:0;background:#F5F7FB}
 <sc-if value="{{ hasPerks }}">
 <section class="upgrade-perks" aria-labelledby="upgrade-perks-title">
 <h3 id="upgrade-perks-title">What this pass includes</h3>
-<dc-import name="PrepPassPerks" credits="{{ selectedCredits }}"></dc-import>
+<dc-import name="PrepPassPerks" credits="{{ selectedCredits }}" unlimited="{{ selectedUnlimited }}"></dc-import>
 </section>
 </sc-if>
 <div class="upgrade-summary"><span><b>AI credit balance after purchase</b><br>{{ newBalance }}</span><div class="upgrade-cart-actions"><button class="upgrade-continue upgrade-add-cart" type="button" onClick="{{ addToCart }}">Add to cart</button><button class="upgrade-continue" type="button" onClick="{{ buyPack }}">{{ buyLabel }}</button></div></div>
@@ -199,6 +199,7 @@ const descriptions = {
 };
 const contents = tier => [
   tier.days && tier.days + ' days of ' + product.track,
+  product.id === 'access' && (tier.unlimitedAttempts ? 'Unlimited assessment attempts' : 'Standard assessment attempt limits'),
   tier.days && 'Reviewers and other shared study materials in Videos and Community',
   fmt(tier.credits) + ' AI credits'
 ].filter(Boolean);
@@ -214,6 +215,7 @@ return {
   offerTitle: product.label, description: descriptions[product.id],
   hasPerks: !!product.balanceKey,
   selectedCredits: fmt(selected.credits),
+  selectedUnlimited: !!selected.unlimitedAttempts,
   activePass: activeUntil > Date.now()
     ? new Intl.DateTimeFormat('en-PH', { dateStyle: 'medium', timeZone: 'Asia/Manila' }).format(activeUntil)
     : '',
