@@ -134,6 +134,7 @@ this.state = { sort: 'Hot', group: 'All', votes: {}, cvotes: {}, open: { 1: true
 vote(map, key, dir) { const cur = this.state[map][key] || 0; this.setState({ [map]: { ...this.state[map], [key]: cur === dir ? 0 : dir } }); }
 renderVals() {
 const st = this.state;
+const workspaceNames = window.rebyuWorkspaceReviewers.names();
 const D = { deck: 'M7 4h12v14H7zM4 7v13h12', quiz: 'M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15M12 19h.01', video: 'M4 5h16v14H4zM10 9l5 3-5 3z', map: 'M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM12 10V4M12 14v6M10 12H4M14 12h6', doc: 'M6 3h9l4 4v14H6zM14 3v5h5' };
 const LIB = tutorLibrary.list().map(item => ({
   t: item.title, kind: item.kind, d: { flashcard: D.deck, quiz: D.quiz, mindmap: D.map }[item.cat] || D.doc,
