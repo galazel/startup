@@ -285,11 +285,13 @@ const all = [...PROGRAMS, ...purchased, ...joined].map((p, i) => {
   const result = st.results[i] ?? (p.id ? programCatalog.diagnostic(p.id) : null);
   const needsDiagnostic = !completed && !p.done && result == null;
   const openProgram = () => this.setState({ open: i, requested: null, diagnosticOpen: false, diagnosticPick: null, update: null, toast: '' });
+  const openClass = () => this.setState({ open: i, requested: null, diagnosticOpen: false, diagnosticPick: null, update: 'schedule', toast: '' });
   return { ...p, i, hybrid:p.format==="Hybrid", toolProgram:String(p.portal ?? p.id), isLive, question, result, needsDiagnostic, hasDues: p.dues.length > 0,
     scheduleLabel: isLive ? 'Next live class' : 'Program schedule',
     lessonLabel: completed ? 'Review material' : 'Next lesson',
     cta: needsDiagnostic ? 'Learning path' : completed ? 'Review materials' : p.done ? 'Continue' : 'Start lesson',
     open: openProgram,
+    classOpen: openClass,
     study: needsDiagnostic ? openProgram : () => {
       this.setState({ study: i, tutorOpen: true, explain: false, checkPick: null, readPercent: 0, toast: '' });
       window.scrollTo(0, 0);
@@ -306,7 +308,7 @@ const cards = list.map(p => ({
   title: p.name, cover: p.cover, attribution: p.educator, meta: p.kind, badge: p.exam, format: p.format,
   description: p.section + ' · ' + p.instructor, progressText: p.done + ' of ' + p.total + ' lessons',
   pct: Math.round(p.done / p.total * 100), noteLabel: p.lessonLabel, noteTitle: p.lesson.title,
-  detailsLabel:p.hybrid?'Classwork':'Details', details: p.open, action: p.study, cta: p.cta,
+  detailsLabel:'Learning path', details: p.open, classAction: p.hybrid ? p.classOpen : null, action: p.study, cta: p.cta,
 }));
 const sel = all.find(p => p.i === st.open || (st.requested && p.id === st.requested));
 const study = all.find(p => p.i === st.study);

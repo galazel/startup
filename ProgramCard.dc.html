@@ -58,6 +58,7 @@
       <div class="program-card-note"><span>{{ card.noteLabel }}</span><b>{{ card.noteTitle }}</b></div>
     </sc-if>
     <div class="program-card-actions">
+      <sc-if value="{{ card.classAction }}"><button class="program-card-button" type="button" onClick="{{ card.classAction }}" aria-label="View class">▣ View class</button></sc-if>
       <sc-if value="{{ card.details }}"><button class="program-card-button" type="button" onClick="{{ card.details }}">{{ detailsLabel }}</button></sc-if>
       <sc-if value="{{ card.detailsHref }}"><a class="program-card-button" href="{{ card.detailsHref }}">Details</a></sc-if>
       <sc-if value="{{ card.action }}"><button class="program-card-button program-card-button--primary" type="button" onClick="{{ card.action }}">{{ card.cta }}</button></sc-if>
