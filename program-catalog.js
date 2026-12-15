@@ -52,7 +52,24 @@
     if (!program || !program.formats.includes(format ?? program.format)) return false;
     const records = enrollmentRecords();
     if (records.some(record => enrollmentId(record) === id)) return false;
-    localStorage.setItem(enrollmentKey, JSON.stringify([...records, { id, format: format ?? program.format }]));
+    const selectedFormat = format ?? program.format;
+    localStorage.setItem(enrollmentKey, JSON.stringify([...records, { id, format: selectedFormat }]));
+    const workspaceName = 'Bituin Review Hub · ' + program.name;
+    const workspaceKey = 'rebyu_ws_' + workspaceName;
+    try {
+      if (!localStorage.getItem(workspaceKey)) {
+        localStorage.setItem(workspaceKey, JSON.stringify({
+          for: 'Review program',
+          color: '#3B3FD8',
+          files: [],
+          programId: program.id,
+          programName: program.name,
+          educator: 'Bituin Review Hub',
+          format: selectedFormat,
+          createdFromEnrollment: true
+        }));
+      }
+    } catch {}
     return true;
   }
 
