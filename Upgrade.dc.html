@@ -201,7 +201,7 @@ const contents = tier => [
   tier.days && tier.days + ' days of ' + product.track,
   product.id === 'access' && (tier.unlimitedAttempts ? 'Unlimited assessment attempts' : 'Standard assessment attempt limits'),
   tier.days && 'Reviewers and other shared study materials in Videos and Community',
-  fmt(tier.credits) + ' AI credits'
+  tier.credits > 0 && fmt(tier.credits) + ' AI credits'
 ].filter(Boolean);
 const activeUntil = wallet[product.balanceKey];
 const selectedCart = {

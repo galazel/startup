@@ -8,7 +8,7 @@
 </style></helmet>
 <ul class="prep-perk-list">
 <li><b>{{ assessmentTitle }}</b><span>{{ assessmentDescription }}</span></li>
-<li><b>{{ creditTitle }}</b><span>Use credits with Rebyu Tutor and other AI study tools. Unused credits never expire.</span></li>
+<li><b>{{ creditTitle }}</b><span>{{ creditDescription }}</span></li>
 <li><b>Video study materials</b><span>Unlock reviewers, flashcards, quizzes, practice problems, and mock exams attached to videos.</span></li>
 <li><b>Community study resources</b><span>Unlock shared study materials, including flashcard decks and mock exams.</span></li>
 </ul>
@@ -17,7 +17,8 @@
 class Component extends DCLogic {
   renderVals() {
     const unlimited = this.props.unlimited === true || this.props.unlimited === 'true';
-    return { creditTitle: this.props.credits ? this.props.credits + ' AI credits' : 'Included AI credits', assessmentTitle: unlimited ? 'Unlimited assessment attempts' : 'Assessment attempts', assessmentDescription: unlimited ? 'Retake College Prep quizzes, practice sets, and mock exams as often as you like during your pass.' : 'Practice assessments are included, with standard attempt limits.' };
+    const credits = Number(this.props.credits) || 0;
+    return { creditTitle: credits ? credits + ' AI credits' : 'No AI credits included', creditDescription: credits ? 'Use credits with Rebyu Tutor and other AI study tools. Unused credits never expire.' : 'AI credits are not included with this pass.', assessmentTitle: unlimited ? 'Unlimited assessment attempts' : 'Assessment attempts', assessmentDescription: unlimited ? 'Retake College Prep quizzes, practice sets, and mock exams as often as you like during your pass.' : 'Practice assessments are included, with standard attempt limits.' };
   }
 }
 </script></body></html>

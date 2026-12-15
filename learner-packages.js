@@ -5,10 +5,10 @@
     { id: 'review', name: 'Review', credits: 1200, price: 349 },
     { id: 'exam-season', name: 'Exam season', credits: 3000, price: 749 },
   ];
-  const monthlyPass = { id: 'month', name: 'Monthly access', days: 30, credits: 200, price: 350, unlimitedAttempts: true };
+  const monthlyPass = { id: 'month', name: 'Monthly access', days: 30, credits: 200, price: 350 };
   const collegePasses = [
-    { id: 'week', name: 'Weekly access', days: 7, credits: 50, price: 100, unlimitedAttempts: false },
-    monthlyPass,
+    { id: 'week', name: 'Weekly access', days: 7, credits: 0, price: 100, unlimitedAttempts: false },
+    { ...monthlyPass, unlimitedAttempts: true },
   ];
   const boardPasses = [
     monthlyPass,
