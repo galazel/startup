@@ -7,7 +7,7 @@
 .prep-perk-list li span{font-size:13px;line-height:1.5;color:#4A5270}
 </style></helmet>
 <ul class="prep-perk-list">
-<li><b>{{ assessmentTitle }}</b><span>{{ assessmentDescription }}</span></li>
+<sc-if value="{{ showAssessment }}" hint-placeholder-val="{{ false }}"><li><b>{{ assessmentTitle }}</b><span>{{ assessmentDescription }}</span></li></sc-if>
 <li><b>{{ creditTitle }}</b><span>{{ creditDescription }}</span></li>
 <li><b>Video study materials</b><span>Unlock reviewers, flashcards, quizzes, practice problems, and mock exams attached to videos.</span></li>
 <li><b>Community study resources</b><span>Unlock shared study materials, including flashcard decks and mock exams.</span></li>
@@ -18,7 +18,7 @@ class Component extends DCLogic {
   renderVals() {
     const unlimited = this.props.unlimited === true || this.props.unlimited === 'true';
     const credits = Number(this.props.credits) || 0;
-    return { creditTitle: credits ? credits + ' AI credits' : 'No AI credits included', creditDescription: credits ? 'Use credits with Rebyu Tutor and other AI study tools. Unused credits never expire.' : 'AI credits are not included with this pass.', assessmentTitle: unlimited ? 'Unlimited assessment attempts' : 'Assessment attempts', assessmentDescription: unlimited ? 'Retake College Prep quizzes, practice sets, and mock exams as often as you like during your pass.' : 'Practice assessments are included, with standard attempt limits.' };
+    return { showAssessment: this.props.showAssessment !== false && this.props.showAssessment !== 'false', creditTitle: credits ? credits + ' AI credits' : 'No AI credits included', creditDescription: credits ? 'Use credits with Rebyu Tutor and other AI study tools. Unused credits never expire.' : 'AI credits are not included with this pass.', assessmentTitle: unlimited ? 'Unlimited assessment attempts' : 'Assessment attempts', assessmentDescription: unlimited ? 'Retake College Prep quizzes, practice sets, and mock exams as often as you like during your pass.' : 'Practice assessments are included, with standard attempt limits.' };
   }
 }
 </script></body></html>

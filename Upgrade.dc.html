@@ -76,7 +76,7 @@ body{margin:0;background:#F5F7FB}
 <sc-if value="{{ hasPerks }}">
 <section class="upgrade-perks" aria-labelledby="upgrade-perks-title">
 <h3 id="upgrade-perks-title">What this pass includes</h3>
-<dc-import name="PrepPassPerks" credits="{{ selectedCredits }}" unlimited="{{ selectedUnlimited }}"></dc-import>
+<dc-import name="PrepPassPerks" credits="{{ selectedCredits }}" unlimited="{{ selectedUnlimited }}" show-assessment="{{ showAssessment }}"></dc-import>
 </section>
 </sc-if>
 <div class="upgrade-summary"><span><b>AI credit balance after purchase</b><br>{{ newBalance }}</span><div class="upgrade-cart-actions"><button class="upgrade-continue upgrade-add-cart" type="button" onClick="{{ addToCart }}">Add to cart</button><button class="upgrade-continue" type="button" onClick="{{ buyPack }}">{{ buyLabel }}</button></div></div>
@@ -216,6 +216,7 @@ return {
   hasPerks: !!product.balanceKey,
   selectedCredits: fmt(selected.credits),
   selectedUnlimited: !!selected.unlimitedAttempts,
+  showAssessment: product.id === 'access',
   activePass: activeUntil > Date.now()
     ? new Intl.DateTimeFormat('en-PH', { dateStyle: 'medium', timeZone: 'Asia/Manila' }).format(activeUntil)
     : '',
