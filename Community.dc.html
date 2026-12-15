@@ -10,6 +10,7 @@ if (location.hash === '#passer-showcase') location.replace('Blog.dc.html');
 </script>
 <script src="./support.js?v=4"></script>
 <script src="./gift-ledger.js"></script>
+<script src="./workspace-reviewers.js"></script>
 </head>
 <body>
 <x-dc>
@@ -106,6 +107,8 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Subject<select value="{{ draftSubject }}" onChange="{{ onSubject }}" style="height: 44px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 10px; font: inherit; font-weight: 600; color: #10162F; background: #FFFFFF"><option>English</option><option>Mathematics</option><option>Science</option><option>Reading Comprehension</option><option>Other</option></select></label>
 <sc-if value="{{ isOtherSubject }}"><label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Your subject<input type="text" value="{{ draftCustomSubject }}" onChange="{{ onCustomSubject }}" placeholder="e.g. Filipino or Abstract Reasoning" style="height: 44px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 12px; font: inherit; color: #10162F"></label></sc-if>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Lesson or topic<input type="text" value="{{ draftLesson }}" onChange="{{ onLesson }}" placeholder="e.g. Ratios and proportions" style="height: 44px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 12px; font: inherit; color: #10162F"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Workspace<select value="{{ draftWorkspace }}" onChange="{{ onWorkspace }}" style="height: 44px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 10px; font: inherit; font-weight: 600; color: #10162F; background: #FFFFFF"><sc-for list="{{ workspaceNames }}" as="name"><option value="{{ name }}">{{ name }}</option></sc-for></select></label>
+<sc-if value="{{ workspaceFiles.length }}"><div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 700">Attach a Workspace file</span><sc-for list="{{ workspaceFiles }}" as="file"><button type="button" onClick="{{ file.pick }}" aria-pressed="{{ file.selected }}" style="{{ file.style }}"><span aria-hidden="true">{{ file.icon }}</span><span style="display: flex; flex-direction: column; text-align: left"><b style="font-size: 13px">{{ file.name }}</b><span style="font-size: 11px; color: #4A5270">{{ file.workspace }}</span></span></button></sc-for></div></sc-if>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Title<input type="text" value="{{ draftTitle }}" onChange="{{ onTitle }}" placeholder="What do you need help with?" style="height: 44px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 12px; font: inherit; color: #10162F"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Details<textarea rows="3" value="{{ draftBody }}" onChange="{{ onBody }}" placeholder="Show what you tried or add context for other learners" style="border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 10px 12px; font: inherit; color: #10162F; resize: vertical"></textarea></label>
 <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 700">Attach a Rebyu Tutor item</span>
@@ -125,7 +128,8 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { sort: 'Hot', group: 'All', votes: {}, cvotes: {}, open: { 1: true }, compose: false, lib: 0, title: '', body: '', type: 'question', subject: 'English', customSubject: '', lesson: '', mine: [] };
+const workspaceNames = window.rebyuWorkspaceReviewers.names();
+this.state = { sort: 'Hot', group: 'All', votes: {}, cvotes: {}, open: { 1: true }, compose: false, lib: 0, title: '', body: '', type: 'question', subject: 'English', customSubject: '', lesson: '', workspace: workspaceNames[0] || '', attachment: '', mine: [] };
 }
 vote(map, key, dir) { const cur = this.state[map][key] || 0; this.setState({ [map]: { ...this.state[map], [key]: cur === dir ? 0 : dir } }); }
 renderVals() {
@@ -143,7 +147,7 @@ const base = [
 { id: 2, g: 'CSE', by: 'marco.ph', when: '1d', title: 'Is the numerical section harder than the verbal one?', body: 'Taking the Professional level next month. Which should I prioritize?', score: 54, flair: 'Discussion', comments: [['kim_s', '20h', 'Numerical for me — practice speed drills daily.', 12]] },
 { id: 3, g: 'UPCAT', by: 'bea_r', when: '1d', title: 'Sharing my Reading Comprehension mock — try to beat 86%', body: 'Made it from three reviewers. Explanations included.', score: 41, flair: 'Shared mock', share: { t: 'Reading Comprehension Mock 1', kind: 'MOCK EXAM', meta: '3 questions · 6 min', d: 'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2 2', bg: '#FFF4D1', resource: 'reading-comprehension-mock' }, comments: [] }
 ];
-const mine = st.mine.map((m, i) => ({ id: 100 + i, g: 'UPCAT', by: 'juan.dc', when: 'just now', title: m.title, body: m.body || (m.lib ? 'Shared from my Library.' : ''), context: m.subject + (m.lesson ? ' · ' + m.lesson : ''), score: 1, flair: m.type === 'question' ? 'Question' : 'Shared', share: m.lib && { t: m.lib.t, kind: m.lib.kind.toUpperCase(), meta: 'From my Library', d: m.lib.d, bg: m.lib.bg, href: m.lib.href }, comments: [] }));
+const mine = st.mine.map((m, i) => ({ id: 100 + i, g: 'UPCAT', by: 'juan.dc', when: 'just now', title: m.title, body: m.body || (m.lib ? 'Shared from my Library.' : ''), context: m.subject + (m.lesson ? ' · ' + m.lesson : '') + (m.attachment ? ' · 📎 ' + m.attachment : ''), score: 1, flair: m.type === 'question' ? 'Question' : 'Shared', share: m.lib && { t: m.lib.t, kind: m.lib.kind.toUpperCase(), meta: 'From my Library', d: m.lib.d, bg: m.lib.bg, href: m.lib.href }, comments: [] }));
 let list = mine.concat(base).filter(p => st.group === 'All' || p.g === st.group);
 const scoreOf = (p) => p.score + (st.votes[p.id] || 0);
 if (st.sort === 'Top') list = list.slice().sort((a, b) => scoreOf(b) - scoreOf(a));
@@ -171,14 +175,15 @@ const sorts = [['Hot', 'M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 
 style: 'display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; min-height: 36px; border: 0; border-radius: 9px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; ' + (label === st.sort ? 'background: #10162F; color: #FFFFFF;' : 'background: transparent; color: #4A5270;') }));
 const groups = GROUPS.map(([id, n, m, bg, i]) => ({ n, m, bg, i, sel: id === st.group ? 'true' : 'false', pick: () => this.setState({ group: id }),
 style: 'display: flex; gap: 10px; align-items: center; padding: 8px; border-radius: 12px; border: 0; font: inherit; color: #10162F; cursor: pointer; ' + (id === st.group ? 'background: #ECEDFF;' : 'background: transparent;') }));
+const workspaceFiles = (window.rebyuWorkspaceReviewers.list(st.workspace || workspaceNames[0] || '') || []).map(file => ({ name: file.name, workspace: st.workspace, icon: /\.(png|jpe?g|gif|webp)$/i.test(file.name) ? '🖼️' : '📄', selected: file.name === st.attachment ? 'true' : 'false', pick: () => this.setState({ attachment: file.name }), style: 'display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;font:inherit;color:#10162F;cursor:pointer;text-align:left;border:2px solid ' + (file.name === st.attachment ? '#3B3FD8' : '#E3E7F0') + ';background:' + (file.name === st.attachment ? '#ECEDFF' : '#FFFFFF') + ';' }));
 const libItems = LIB.map((l, i) => ({ ...l, sel: i === st.lib ? 'true' : 'false', pick: () => this.setState({ lib: i }),
 style: 'display: flex; gap: 10px; align-items: center; padding: 10px; border-radius: 12px; font: inherit; color: #10162F; cursor: pointer; ' + (i === st.lib ? 'background: #ECEDFF; border: 2px solid #3B3FD8;' : 'background: #FFFFFF; border: 2px solid #E3E7F0;') }));
 return {
-posts, sorts, groups, groupName: gMap[st.group][1], libItems, libraryEmpty: LIB.length === 0,
+posts, sorts, groups, groupName: gMap[st.group][1], libItems, libraryEmpty: LIB.length === 0, workspaceNames, workspaceFiles,
 compose: st.compose, openCompose: () => this.setState({ compose: true }), closeCompose: () => this.setState({ compose: false }),
-draftTitle: st.title, draftBody: st.body, draftType: st.type, draftSubject: st.subject, draftCustomSubject: st.customSubject, draftLesson: st.lesson, isOtherSubject: st.subject === 'Other',
-onTitle: (e) => this.setState({ title: e.target.value }), onBody: (e) => this.setState({ body: e.target.value }), onType: (e) => this.setState({ type: e.target.value }), onSubject: (e) => this.setState({ subject: e.target.value }), onCustomSubject: (e) => this.setState({ customSubject: e.target.value }), onLesson: (e) => this.setState({ lesson: e.target.value }),
-publish: () => { const lib = LIB[this.state.lib]; const title = this.state.title.trim() || (lib ? 'Sharing my ' + lib.t : ''); const subject = this.state.subject === 'Other' ? this.state.customSubject.trim() : this.state.subject; if (!title || !subject) return; this.setState({ compose: false, title: '', body: '', lesson: '', customSubject: '', mine: [{ title, body: this.state.body, type: this.state.type, subject, lesson: this.state.lesson, lib: this.state.type === 'resource' ? lib : null }].concat(this.state.mine), sort: 'New', group: 'All' }); }
+draftTitle: st.title, draftBody: st.body, draftType: st.type, draftSubject: st.subject, draftCustomSubject: st.customSubject, draftLesson: st.lesson, draftWorkspace: st.workspace, isOtherSubject: st.subject === 'Other',
+onTitle: (e) => this.setState({ title: e.target.value }), onBody: (e) => this.setState({ body: e.target.value }), onType: (e) => this.setState({ type: e.target.value }), onSubject: (e) => this.setState({ subject: e.target.value }), onCustomSubject: (e) => this.setState({ customSubject: e.target.value }), onLesson: (e) => this.setState({ lesson: e.target.value }), onWorkspace: (e) => this.setState({ workspace: e.target.value, attachment: '' }),
+publish: () => { const lib = LIB[this.state.lib]; const title = this.state.title.trim() || (lib ? 'Sharing my ' + lib.t : ''); const subject = this.state.subject === 'Other' ? this.state.customSubject.trim() : this.state.subject; if (!title || !subject) return; this.setState({ compose: false, title: '', body: '', lesson: '', customSubject: '', attachment: '', mine: [{ title, body: this.state.body, type: this.state.type, subject, lesson: this.state.lesson, attachment: this.state.attachment, lib: this.state.type === 'resource' ? lib : null }].concat(this.state.mine), sort: 'New', group: 'All' }); }
 };
 }
 }
