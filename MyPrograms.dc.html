@@ -289,7 +289,7 @@ const all = [...PROGRAMS, ...purchased, ...joined].map((p, i) => {
   return { ...p, i, hybrid:p.format==="Hybrid", toolProgram:String(p.portal ?? p.id), isLive, question, result, needsDiagnostic, hasDues: p.dues.length > 0,
     scheduleLabel: isLive ? 'Next live class' : 'Program schedule',
     lessonLabel: completed ? 'Review material' : 'Next lesson',
-    cta: needsDiagnostic ? 'Learning path' : completed ? 'Review materials' : p.done ? 'Continue' : 'Start lesson',
+    cta: needsDiagnostic ? 'Take diagnostic test' : completed ? 'Review' : p.done ? 'Continue' : 'Review',
     open: openProgram,
     study: needsDiagnostic ? openProgram : () => {
       this.setState({ study: i, tutorOpen: true, explain: false, checkPick: null, readPercent: 0, toast: '' });
@@ -307,7 +307,7 @@ const cards = list.map(p => ({
   title: p.name, cover: p.cover, attribution: p.educator, meta: p.kind, badge: p.exam, format: p.format,
   description: p.section + ' · ' + p.instructor, progressText: p.done + ' of ' + p.total + ' lessons',
   pct: Math.round(p.done / p.total * 100), noteLabel: p.lessonLabel, noteTitle: p.lesson.title,
-  detailsLabel:'Learning path', details: p.open, action: p.study, cta: p.cta,
+  detailsLabel:'View details', details: p.open, action: p.study, cta: p.cta,
 }));
 const sel = all.find(p => p.i === st.open || (st.requested && p.id === st.requested));
 const study = all.find(p => p.i === st.study);
