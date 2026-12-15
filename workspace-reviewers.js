@@ -47,10 +47,10 @@
     const notes = new Map(added(workspace).map(file => [file.name, file]));
     for (const file of files) {
       const name = file.name.trim().slice(0, 140);
-      const text = file.text.trim();
-      if (!name || !text) throw new Error('Add a reviewer name and readable text.');
+      const text = (file.text || '').trim();
+      if (!name || (!text && file.sourceType !== 'media')) throw new Error('Add a reviewer name and readable text.');
       if (text.length > 30000) throw new Error('Use up to 30,000 characters per reviewer.');
-      notes.set(name, { name, text });
+      notes.set(name, { name, text, sourceType: file.sourceType || 'text', mime: file.mime || '', size: Number(file.size) || 0 });
     }
     localStorage.setItem(notesKey(workspace), JSON.stringify([...notes.values()]));
   }

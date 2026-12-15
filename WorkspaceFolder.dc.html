@@ -95,8 +95,9 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <sc-if value="{{ addOpen }}" hint-placeholder-val="{{ false }}">
 <div style="position: fixed; inset: 0; background: rgba(16,22,47,0.55); z-index: 20; display: flex; justify-content: center; align-items: flex-start; padding: 70px 20px; overflow: auto">
 <div role="dialog" aria-modal="true" aria-label="Add files" style="width: 100%; max-width: 620px; background: #FFFFFF; border-radius: 26px; padding: 24px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 32px 64px rgba(16,22,47,0.25)">
-<div style="display: flex; justify-content: space-between; align-items: flex-start"><div><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">Add files to {{ name }}</h2><p style="margin: 4px 0 0; font-size: 14px; color: #4A5270">Add readable text for Cheat sheet and Guided Dialogue.</p></div><button type="button" onClick="{{ closeAdd }}" aria-label="Close" style="width: 36px; height: 36px; border-radius: 10px; border: 1px solid #E3E7F0; background: #FFFFFF; cursor: pointer">✕</button></div>
+<div style="display: flex; justify-content: space-between; align-items: flex-start"><div><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">Add files to {{ name }}</h2><p style="margin: 4px 0 0; font-size: 14px; color: #4A5270">Add reviewers, images, videos, or audio. Use the Workspace tools to turn them into study materials.</p></div><button type="button" onClick="{{ closeAdd }}" aria-label="Close" style="width: 36px; height: 36px; border-radius: 10px; border: 1px solid #E3E7F0; background: #FFFFFF; cursor: pointer">✕</button></div>
 <label style="display: grid; gap: 6px; font-weight: 700">Upload text or Markdown reviewers<input type="file" accept=".txt,.md,.markdown" multiple onChange="{{ importReviewers }}" style="font: inherit; font-size: 14px"></label>
+<label style="display: grid; gap: 6px; font-weight: 700">Upload video or audio<input type="file" accept="video/*,audio/*,.mp4,.webm,.mov,.mp3,.wav,.m4a" multiple onChange="{{ importMedia }}" style="font: inherit; font-size: 14px"></label>
 <form onSubmit="{{ pasteReviewer }}" style="display: grid; gap: 10px; padding: 14px; border-radius: 14px; background: #F5F7FB">
 <b>Paste text from a PDF, document, or slides</b>
 <label style="display: grid; gap: 4px; font-size: 14px">Reviewer name<input name="reviewerName" required maxlength="140" style="padding: 8px; border: 1px solid #C4CAD9; border-radius: 8px; font: inherit"></label>
@@ -155,6 +156,17 @@ async importReviewers(event) {
   } catch {
     this.setState({ reviewerError: 'Could not read these reviewer files. Try again.' });
   }
+}
+importMedia(event) {
+  const input = event.target;
+  const files = [...input.files];
+  input.value = '';
+  if (!files.length) return;
+  if (files.some(file => !file.type.startsWith('video/') && !file.type.startsWith('audio/') && !/\.(mp4|webm|mov|mp3|wav|m4a)$/i.test(file.name))) {
+    this.setState({ reviewerError: 'Choose video or audio files.' });
+    return;
+  }
+  this.saveReviewers(files.map(file => ({ name: file.name, text: 'Media source ready for Workspace tools.', sourceType: 'media', mime: file.type, size: file.size })));
 }
 renderVals() {
 const st = this.state;
@@ -218,7 +230,7 @@ const addedReviewers = window.rebyuWorkspaceReviewers.added(st.ws);
 const fileNames = [...new Set([...w.files, ...(st.added ? up.files.map(f => f[0]) : []), ...addedReviewers.map(file => file.name)])];
 const savedMeta = saved ? Object.fromEntries(saved.files.map(([n, size]) => [n, [n.split('.').pop().slice(0, 3).toUpperCase(), size, '#FFEDDF']])) : {};
 const upMeta = Object.fromEntries(up.files.map(([n, size, unit]) => [n, [n.split('.').pop().slice(0, 3).toUpperCase(), size + ' ' + unit + ' · new', '#DDF5EF']]));
-const files = fileNames.map(n => { const m = addedReviewers.some(file => file.name === n) ? ['TXT', 'Reviewer text saved on this device', '#DDF5EF'] : META[n] || savedMeta[n] || upMeta[n] || ['PDF', 'just uploaded', '#FFEDDF']; return { name: n, ext: m[0], meta: m[1], tint: m[2] }; });
+const files = fileNames.map(n => { const added = addedReviewers.find(file => file.name === n); const media = added && added.sourceType === 'media'; const m = added ? [media ? (/^video\//.test(added.mime) ? 'VIDEO' : 'AUDIO') : 'TXT', media ? 'Ready for Workspace tools' : 'Reviewer text saved on this device', media ? '#E4E5FF' : '#DDF5EF'] : META[n] || savedMeta[n] || upMeta[n] || ['PDF', 'just uploaded', '#FFEDDF']; return { name: n, ext: m[0], meta: m[1], tint: m[2] }; });
 const mine = ITEMS.filter(r => r.ws === st.ws);
 const mocks = collegeQuestionBank.mocks().filter(mock => mock.workspace === st.ws).map(mock => ({
   t: mock.name, kind: 'MOCK EXAM', thumb: 'Adaptive', bg: '#FFEDDF',
