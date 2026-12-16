@@ -638,37 +638,53 @@ const VIEWS = {
     const flag = `<g><circle cx="102" cy="26" r="11" fill="#FFFFFF" stroke="#E3E7F0" stroke-width="1.5"/><path d="M99 33 v-14 h9 l-2 4 l2 4 h-9" fill="#D9361A" stroke="#D9361A" stroke-width="1.5" stroke-linejoin="round"/></g>`;
     const tick = `<g><circle cx="102" cy="26" r="11" fill="#0F6B5A"/><path d="M97 26 l4 4 l7 -8" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/></g>`;
     const STEP = 210;
+    const EXAMS = {
+      middle: { label: 'Middle exam', sub: 'middle exam · 20 questions', href: 'Assessment.dc.html?type=midterm' },
+      major: { label: 'Major exam', sub: 'major exam · 30 questions', href: 'Assessment.dc.html?type=major' },
+      final: { label: 'Final exam', sub: 'final exam · all units · 60 questions', href: 'Assessment.dc.html?type=major' }
+    };
+    const topicDone = u => u.done === u.lessons.length;
     const sections = UNITS.map((unit, si) => {
-      const items = unit.topics.map(u => ({ kind: 'topic', u })).concat([{ kind: 'exam' }]);
-      const allDone = unit.topics.every(u => u.done === u.lessons.length);
+      const unitDone = unit.topics.every(topicDone);
+      const allUnitsDone = UNITS.every(x => x.topics.every(topicDone));
+      const items = [];
+      unit.topics.forEach((u, ti) => {
+        items.push({ kind: 'topic', u });
+        if (ti === 0 && unit.topics.length > 1) items.push({ kind: 'exam', ex: 'middle' });
+      });
+      items.push({ kind: 'exam', ex: 'major' });
+      if (si === UNITS.length - 1) items.push({ kind: 'exam', ex: 'final' });
       const pts = [];
       const nodes = items.map((it, i) => {
         const right = i % 2 === 0, x = right ? 62 : 38, y = 130 + i * STEP;
         pts.push([x, y]);
         const side = right ? `left: calc(${x}% + 72px); text-align: left;` : `right: calc(${100 - x}% + 72px); text-align: right;`;
         const isExam = it.kind === 'exam', u = it.u || {};
+        const ok = !isExam ? true : it.ex === 'middle' ? topicDone(unit.topics[0]) : it.ex === 'major' ? unitDone : allUnitsDone;
         const count = isExam ? 0 : u.lessons.length;
         const current = !!u.current;
         const halo = current ? '<ellipse cx="65" cy="112" rx="62" ry="26" fill="#DCDDFB"/>' : '<ellipse cx="65" cy="112" rx="44" ry="9" fill="rgba(16,22,47,0.08)"/>';
-        const art = isExam ? exam + (allDone ? '' : lock)
+        const art = isExam ? exam + (ok ? '' : lock)
           : book(u.locked ? '#C4CAD9' : '#3B3FD8', u.locked ? '#8990A8' : '#272AA8') + (u.locked ? lock : '') + (u.review ? flag : '') + (u.done === count ? tick : '');
+        const quizRow = `<a href="${u.locked ? '#' : 'Assessment.dc.html?type=lesson'}" class="lp2-row"><span class="lp2-dot" style="background:#FFF4D1;color:#7A5200">?</span><span style="flex:1">Lesson quiz</span><span class="lp2-meta">${u.locked ? 'Locked' : '10 items'}</span></a>`;
         const rows = isExam ? '' : u.lessons.map((l, j) => {
           const done = j < u.done, now = current && j === u.done;
           const dot = done ? 'background:#0F6B5A;color:#FFFFFF' : now ? 'background:#3B3FD8;color:#FFFFFF' : 'background:#F0F2F7;color:#4A5270';
           return `<a href="${u.locked ? '#' : 'Lesson.dc.html'}" class="lp2-row" style="${now ? 'background:#ECEDFF' : ''}"><span class="lp2-dot" style="${dot}">${done ? '✓' : u.locked ? '🔒' : now ? '▶' : j + 1}</span><span style="flex:1">${l}</span><span class="lp2-meta">${done ? 'Done · +20 XP' : u.locked ? 'Locked' : now ? 'Continue · 15 min' : '15 min'}</span></a>`;
-        }).join('');
-        const cta = isExam ? (allDone ? 'Start unit exam' : 'Finish every topic to unlock') : u.locked ? 'Finish earlier topics to unlock' : u.done === count ? 'Review this topic' : current ? 'Continue lesson' : 'Start topic';
-        const href = isExam ? (allDone ? 'Assessment.dc.html?type=major' : '#') : u.locked ? '#' : 'Lesson.dc.html';
+        }).join('') + (isExam ? '' : quizRow);
+        const ex = isExam ? EXAMS[it.ex] : null;
+        const cta = isExam ? (ok ? 'Start ' + ex.label.toLowerCase() : 'Finish the topics before it to unlock') : u.locked ? 'Finish earlier topics to unlock' : topicDone(u) ? 'Review this topic' : current ? 'Continue lesson' : 'Start topic';
+        const href = isExam ? (ok ? ex.href : '#') : u.locked ? '#' : 'Lesson.dc.html';
         const pop = `<div class="lp2-pop" data-pop="${si}-${i}" ${current ? '' : 'hidden'}>${rows}<a href="${href}" class="lp2-cta${href === '#' ? ' off' : ''}">${cta}</a></div>`;
         const pct = count ? Math.round(u.done / count * 100) : 0;
         return `
           <div class="lp2-node" style="left:${x}%; top:${y}px">
             ${current ? '<span class="lp2-start">start</span>' : ''}
-            <button type="button" class="lp2-btn" data-node="${si}-${i}" aria-label="${isExam ? 'Unit exam' : u.t}"><svg width="130" height="130" viewBox="0 0 130 130" aria-hidden="true">${halo}${art}</svg></button>
+            <button type="button" class="lp2-btn" data-node="${si}-${i}" aria-label="${isExam ? ex.label : u.t}"><svg width="130" height="130" viewBox="0 0 130 130" aria-hidden="true">${halo}${art}</svg></button>
           </div>
           <div class="lp2-label" style="top:${y - 34}px; ${side}">
-            <div class="lp2-title">${isExam ? unit.title + ' Exam' : u.t}</div>
-            <div class="lp2-sub">${isExam ? 'unit exam · 30 questions' : u.done + '/' + count + ' lessons'}</div>
+            <div class="lp2-title">${isExam ? ex.label : u.t}</div>
+            <div class="lp2-sub">${isExam ? ex.sub : u.done + '/' + count + ' lessons'}</div>
             ${u.review ? `<div class="lp2-warn">${u.review} to review first</div>` : ''}
             ${!isExam && u.done > 0 && u.done < count ? `<div class="lp2-bar" style="${right ? '' : 'margin-left:auto'}"><i style="width:${pct}%"></i></div>` : ''}
             ${pop}
