@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rebyu — Results</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body { margin: 0; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 24px 56px; display: flex; flex-direction: column; gap: 20px; }
+h1 { margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 34px; font-weight: 800; }
+.kicker { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #5A6280; }
+.card { background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+.stats { display: flex; gap: 12px; flex-wrap: wrap; }
+.stat { flex: 1; min-width: 160px; background: #F5F7FB; border-radius: 16px; padding: 14px; }
+.stat b { display: block; font-family: 'Bricolage Grotesque', sans-serif; font-size: 34px; font-weight: 800; }
+.stat span { font-size: 12px; color: #4A5270; font-weight: 600; }
+.subject { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 600; border-top: 1px solid #EEF0F5; padding-top: 10px; }
+.item { border: 1px solid #EEF0F5; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.badge { align-self: flex-start; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+.correct { background: #DDF5EF; color: #0B5446; }
+.wrong { background: #FFEDDF; color: #8A3608; }
+.written { background: #F0F0FF; color: #272AA8; }
+.feedback { border-radius: 12px; padding: 10px 12px; font-weight: 700; }
+.feedback.correct { background: #DDF5EF; color: #0B5446; }
+.feedback.wrong { background: #FFEDDF; color: #8A3608; }
+.feedback.written { background: #F0F0FF; color: #272AA8; }
+.action { align-self: flex-start; padding: 13px 20px; border-radius: 14px; background: #10162F; color: #FFFFFF; font-weight: 800; text-decoration: none; }
+.empty { font-size: 15px; color: #4A5270; }
+</style>
+</head>
+<body>
+<main id="app">
+  <p class="empty">Loading your results…</p>
+</main>
+<script>
+(function () {
+  const app = document.getElementById('app');
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function statusLabel(s) {
+    return s === 'correct' ? 'Correct' : s === 'wrong' ? 'Not correct' : 'Written';
+  }
+  let r = null;
+  try { r = JSON.parse(localStorage.getItem('rebyu-assessment-result') || 'null'); } catch (e) { r = null; }
+  if (!r) {
+    app.innerHTML = '<p class="empty">No results yet. <a href="Assessment.dc.html">Take an assessment</a> first.</p>';
+    return;
+  }
+  const items = (r.reviewItems || []).map(function (it, i) {
+    const cls = it.status;
+    return '<div class="item">' +
+      '<span class="badge ' + cls + '">' + esc(statusLabel(cls)) + '</span>' +
+      '<b>' + (i + 1) + '. ' + esc(it.stem) + '</b>' +
+      '<span><b>Your answer:</b> ' + esc(it.yours) + '</span>' +
+      '<span><b>' + esc(it.rightLabel) + '</b> ' + esc(it.right) + '</span>' +
+      '<div class="feedback ' + cls + '">' + esc(it.feedback) + '</div>' +
+      '</div>';
+  }).join('');
+  const subjects = (r.subjectScores || []).map(function (s) {
+    return '<div class="subject"><span>' + esc(s.name) + '</span><b>' + esc(s.text) + '</b></div>';
+  }).join('');
+  app.innerHTML =
+    '<span class="kicker">' + esc(r.title) + '</span>' +
+    '<h1>' + esc(r.doneTitle) + '</h1>' +
+    '<p>' + esc(r.doneNote) + '</p>' +
+    '<div class="stats">' +
+      '<div class="stat"><b>' + esc(r.scoreText) + '</b><span>' + esc(r.scoreNote) + '</span></div>' +
+      '<div class="stat"><b>' + esc(r.xpLabel) + '</b><span>' + esc(r.writtenNote) + '</span></div>' +
+    '</div>' +
+    (subjects ? '<div class="card"><span class="kicker">By subject</span>' + subjects + '</div>' : '') +
+    '<div class="card"><span class="kicker">Review and feedback</span>' + items + '</div>' +
+    '<a class="action" href="' + esc(r.backHref) + '">' + esc(r.actionLabel) + '</a>';
+})();
+</script>
+</body>
+</html>

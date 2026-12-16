@@ -152,25 +152,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </sc-if>
 
-<!-- Results -->
-<sc-if value="{{ completed }}" hint-placeholder-val="{{ false }}">
-<div role="dialog" aria-modal="true" aria-label="{{ doneTitle }}" style="position: fixed; inset: 0; z-index: 12; display: grid; place-items: center; padding: 16px; background: rgba(16,22,47,0.5)">
-<div style="background: #FFFFFF; border-radius: 22px; padding: 26px; width: min(100%, 630px); max-height: 85vh; box-sizing: border-box; overflow: auto; display: flex; flex-direction: column; gap: 14px">
-<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #5A6280">{{ title }}</span>
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800">{{ doneTitle }}</h2>
-<p style="margin: 0; color: #4A5270">{{ doneNote }}</p>
-<div style="display: flex; gap: 12px; flex-wrap: wrap">
-<div style="flex: 1; min-width: 160px; background: #F5F7FB; border-radius: 16px; padding: 14px"><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 34px; font-weight: 800">{{ scoreText }}</div><span style="font-size: 12px; color: #4A5270; font-weight: 600">{{ scoreNote }}</span></div>
-<div style="flex: 1; min-width: 160px; background: #F5F7FB; border-radius: 16px; padding: 14px"><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 34px; font-weight: 800">{{ xpLabel }}</div><span style="font-size: 12px; color: #4A5270; font-weight: 600">{{ writtenNote }}</span></div>
-</div>
-<sc-for list="{{ subjectScores }}" as="s" hint-placeholder-count="4"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 600; border-top: 1px solid #EEF0F5; padding-top: 10px"><span>{{ s.name }}</span><b style="text-align: right">{{ s.text }}</b></div></sc-for>
-<sc-if value="{{ hasReview }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #5A6280">Review</span>
-<sc-for list="{{ reviewItems }}" as="r" hint-placeholder-count="3"><div style="border: 1px solid #EEF0F5; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 6px; font-size: 14px"><b>{{ r.stem }}</b><span><span style="color: #B4480C; font-weight: 700">Your answer:</span> {{ r.yours }}</span><span><span style="color: #0F6B5A; font-weight: 700">Correct answer:</span> {{ r.right }}</span></div></sc-for>
-</div></sc-if>
-<a href="{{ backHref }}" style="align-self: flex-start; padding: 13px 20px; border-radius: 14px; background: #10162F; color: #FFFFFF; font-weight: 800; text-decoration: none">{{ actionLabel }}</a>
-</div>
-</div>
-</sc-if>
+
 
 </div>
 </x-dc>
@@ -330,8 +312,19 @@ endSection(reason) {
 advance(ended, note) {
   const st = this.state, groups = this.groups();
   const nextSec = st.sec + 1;
-  if (nextSec >= groups.length) { this.setState({ ended, completed: true, confirm: false, alert: null, secs: null, banner: '' }); return; }
+  if (nextSec >= groups.length) { this.finishAndOpenResults(ended); return; }
   this.setState({ ended, alert: null, sec: nextSec, idx: this.firstIndexOf(nextSec), secs: this.secsFor(groups[nextSec]), confirm: false, banner: note || ('Saved. Now: ' + groups[nextSec] + '.') });
+}
+// Save the results and open the results page.
+finishAndOpenResults(ended) {
+  this.state = { ...this.state, ended, completed: true, confirm: false, alert: null, secs: null, banner: '' };
+  const v = this.renderVals();
+  localStorage.setItem('rebyu-assessment-result', JSON.stringify({
+    title: v.title, doneTitle: v.doneTitle, doneNote: v.doneNote, scoreText: v.scoreText, scoreNote: v.scoreNote,
+    writtenNote: v.writtenNote, xpLabel: v.xpLabel, subjectScores: v.subjectScores, reviewItems: v.reviewItems,
+    backHref: v.backHref, actionLabel: v.actionLabel,
+  }));
+  location.href = 'AssessmentResults.html';
 }
 // Button in the time-up alert.
 proceed() {
@@ -465,9 +458,6 @@ renderVals() {
     const ok = this.isCorrect(q);
     feedbackText = ok ? 'Correct.' : 'Not quite. The answer is ' + this.rightText(q) + '.';
     feedbackStyle = 'padding: 12px 14px; border-radius: 14px; font-size: 14px; font-weight: 700; ' + (ok ? 'background: #DDF5EF; color: #0B5446;' : 'background: #FFEDDF; color: #8A3608;');
-  } else if (cfg.feedback === 'each' && isWritten && this.answered(q)) {
-    feedbackText = 'Written answer. Your teacher reviews it later. Model answer: ' + q.model;
-    feedbackStyle = 'padding: 12px 14px; border-radius: 14px; font-size: 14px; font-weight: 700; background: #F0F0FF; color: #272AA8;';
   }
 
   const flagged = !!st.flags[q.id];
@@ -516,7 +506,19 @@ renderVals() {
     const status = !this.sectioned ? '' : st.ended[g] === 'time' ? ' · time up' : st.ended[g] === 'early' ? ' · finished early' : '';
     return { name: g, text: (its.length ? correct + ' / ' + its.length : 'Written only') + status };
   });
-  const reviewItems = gradable.filter(it => !this.isCorrect(it)).map(it => ({ stem: it.stem, yours: this.yourText(it), right: this.rightText(it) }));
+  // Results review: every question, with its feedback
+  const reviewItems = items.map(it => {
+    const written = WRITTEN.includes(it.kind);
+    const ok = this.isCorrect(it);
+    return {
+      stem: it.stem,
+      yours: this.yourText(it),
+      rightLabel: written ? 'Model answer:' : 'Correct answer:',
+      right: written ? it.model : this.rightText(it),
+      status: written ? 'written' : (ok ? 'correct' : 'wrong'),
+      feedback: written ? 'Written answer. Your teacher reviews it later.' : (ok ? 'Correct.' : 'Not quite.'),
+    };
+  });
 
   return {
     notDone: !st.completed,
