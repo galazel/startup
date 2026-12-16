@@ -263,21 +263,63 @@ main { padding: 24px; display: flex; flex-direction: column; gap: 16px; max-widt
 .gd-rub { background: #F4F5FF; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; margin: 8px 0; }
 .gd-crit .note { font-size: 12px; }
 .gd-lv { display: flex; gap: 4px; margin: 4px 0; } .gd-lv i { flex: 1; height: 6px; border-radius: 99px; }
-.cs-title { margin: 4px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; }
-.cs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-.cs-box { border: 1px solid #E3E7F0; border-top: 5px solid var(--c); border-radius: 16px; padding: 14px 16px; background: #FFFFFF; font-size: 14px; line-height: 1.55; }
-.cs-box.wide { grid-column: span 2; }
-@media (max-width: 700px) { .cs-box.wide { grid-column: auto; } }
-.cs-box h4 { margin: 0 0 10px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; color: var(--c); }
-.cs-box ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
-.cs-box dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; }
-.cs-box dt { font-weight: 700; } .cs-box dd { margin: 0; color: #4A5270; }
-.cs-eq { font-family: 'Cambria Math', Georgia, serif; font-size: 16px; background: #EAF6F2; border-radius: 10px; padding: 8px 12px; margin-top: 6px; }
-.cs-table { width: 100%; border-collapse: collapse; }
-.cs-table th, .cs-table td { text-align: left; padding: 7px 10px; border-bottom: 1px solid #F0F2F7; }
-.cs-table th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #4A5270; background: #F7F4FF; }
-.cs-foot { text-align: right; }
-@media print { header, .tabs { display: none !important; } }
+/* cheat sheet: formal printable review sheet */
+.fs-toggle { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: #4A5270; }
+.fs { background: #FFFFFF; border: 1px solid #D5D9E3; box-shadow: 0 4px 18px rgba(16,22,47,.08); padding: 40px 44px; font-family: Georgia, 'Times New Roman', serif; color: #10162F; font-size: 13.5px; line-height: 1.55; }
+.fs-top { display: flex; justify-content: space-between; gap: 20px; align-items: flex-end; border-bottom: 3px double #10162F; padding-bottom: 12px; }
+.fs-org { font: 700 11px Inter, sans-serif; letter-spacing: .14em; color: #3B3FD8; }
+.fs h1 { margin: 4px 0 2px; font-size: 26px; font-weight: 700; }
+.fs-sub { font-style: italic; color: #4A5270; }
+.fs-meta { border-collapse: collapse; font-size: 11.5px; }
+.fs-meta th { text-align: left; padding: 1px 8px 1px 0; font: 700 10.5px Inter, sans-serif; text-transform: uppercase; letter-spacing: .06em; color: #4A5270; }
+.fs-meta td { padding: 1px 0; }
+.fs-fill { display: flex; gap: 22px; margin: 14px 0; font-size: 13px; }
+.fs-fill span { flex: 1; display: flex; gap: 6px; }
+.fs-fill span:first-child { flex: 2; }
+.fs-fill i { flex: 1; border-bottom: 1px solid #10162F; }
+.fs-obj { border: 1px solid #C4CAD9; background: #F7F8FB; padding: 10px 14px; margin-bottom: 6px; }
+.fs-sec { margin-top: 20px; break-inside: avoid-page; }
+.fs-sec h2 { margin: 0 0 10px; font-size: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; border-bottom: 1px solid #10162F; padding-bottom: 4px; }
+.fs-sec h2 span { color: #3B3FD8; margin-right: 6px; }
+.fs-sec ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.fs-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.fs-table th { background: #10162F; color: #FFFFFF; text-align: left; padding: 6px 8px; font: 700 11px Inter, sans-serif; letter-spacing: .05em; text-transform: uppercase; }
+.fs-table td { border: 1px solid #C4CAD9; padding: 5px 8px; vertical-align: top; }
+.fs-table tbody tr:nth-child(even) td { background: #F7F8FB; }
+.fs-center td:not(:first-child) { text-align: center; }
+.fs-center td:first-child { font-weight: 700; }
+.fs-math { font-family: 'Cambria Math', 'Times New Roman', serif; font-size: 14px; white-space: nowrap; }
+.fs-figs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.fs figure { margin: 0; border: 1px solid #C4CAD9; padding: 8px; text-align: center; }
+.fs figcaption { font-size: 12px; margin-top: 4px; }
+.fs-fig { width: 100%; height: auto; }
+.fs-stages { margin-top: 12px !important; }
+.fs-stages > div { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.fs-stages > div > div { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11.5px; }
+.fs-stages svg { width: 70px; height: 70px; }
+.fs-arrow { font-size: 18px; color: #4A5270; }
+.fs-ex { border-left: 3px solid #3B3FD8; padding: 6px 12px; margin-bottom: 10px; background: #FAFAFE; }
+.fs-ex ol { margin: 6px 0 0; padding-left: 20px; }
+.fs-two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.fs-dir { margin: 6px 0; font-size: 13px; }
+.fs-q { margin: 0 0 8px; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; }
+.fs-ch { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px 12px; margin-top: 3px; }
+.fs-lines { display: flex; flex-direction: column; gap: 18px; margin: 14px 0 4px; }
+.fs-lines i { border-bottom: 1px solid #8990A8; }
+.fs-key { border-top: 2px dashed #8990A8; padding-top: 14px; }
+.fs-foot { display: flex; justify-content: space-between; border-top: 1px solid #10162F; margin-top: 22px; padding-top: 6px; font: 10.5px Inter, sans-serif; color: #4A5270; }
+@media (max-width: 700px) { .fs { padding: 22px 18px; } .fs-top { flex-direction: column; align-items: flex-start; } .fs-figs, .fs-two { grid-template-columns: 1fr; } .fs-ch { grid-template-columns: 1fr 1fr; } .fs-stages > div { flex-wrap: wrap; justify-content: center; } }
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body { background: #FFFFFF !important; }
+  body > header, .tabs, .fs-tools { display: none !important; }
+  main { padding: 0 !important; max-width: none !important; }
+  .fs { border: 0; box-shadow: none; padding: 0; font-size: 11.5px; }
+  .fs-nokey .fs-key { display: none; }
+  .fs-key { break-before: page; border-top: 0; }
+  .fs-table th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .fs-table tbody tr:nth-child(even) td, .fs-obj, .fs-ex { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
 .popover { border: 1px solid #E3E7F0; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 8px 24px rgba(16,22,47,.08); background: #FFFFFF; }
 .pop-row { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
 .pop-row .xp { margin-left: auto; font-size: 12px; color: #4A5270; }
@@ -321,11 +363,6 @@ const QUIZ = [
 const PATH = [
   { t: 'Parts of speech', s: 'done' }, { t: 'Sentence structure', s: 'done' },
   { t: 'Reading for main idea', s: 'now' }, { t: 'Inferences from passages', s: 'lock' }, { t: 'Practice set', s: 'lock' }
-];
-const CHEAT = [
-  { h: 'Circles', l: ['Area = πr²', 'Circumference = 2πr', 'Inscribed angle = half the arc'] },
-  { h: 'Grammar', l: ['Subject-verb agreement', 'Use “a” before consonant sounds', 'Use “an” before vowel sounds'] },
-  { h: 'Cells', l: ['Mitochondria make ATP', 'Nucleus holds DNA', 'Ribosomes make proteins'] }
 ];
 const VIEWS = {
   flashcards() {
@@ -773,34 +810,140 @@ const VIEWS = {
       } };
   },
   cheat() {
-    // One-page review sheet: formulas, key terms, a comparison table, common traps and memory tricks.
+    // Formal, printable review sheet built from the learner's upload.
+    // Sections: terms, labelled diagrams, formulas, worked examples, comparison table,
+    // common errors, memory aids, practice questions and a separate answer key.
+    const TERMS = [
+      ['Cell', 'The basic unit of structure and function in all living things.'],
+      ['Prokaryotic cell', 'A cell without a nucleus or membrane-bound organelles (e.g., bacteria).'],
+      ['Eukaryotic cell', 'A cell whose DNA is enclosed in a nucleus (e.g., plant and animal cells).'],
+      ['Cell membrane', 'A selectively permeable barrier that controls what enters and leaves the cell.'],
+      ['Cytoplasm', 'The jelly-like fluid that holds the organelles; site of many reactions.'],
+      ['Nucleus', 'Contains DNA and directs the cell’s activities.'],
+      ['Mitochondrion', 'Releases energy from glucose as ATP through cellular respiration.'],
+      ['Ribosome', 'Builds proteins from amino acids.'],
+      ['Endoplasmic reticulum', 'Transports materials; rough ER carries ribosomes, smooth ER makes lipids.'],
+      ['Golgi apparatus', 'Modifies, packages and ships proteins.'],
+      ['Chloroplast', 'Carries out photosynthesis; found in plant cells only.'],
+      ['Cell wall', 'A rigid cellulose layer outside the membrane that supports plant cells.'],
+      ['Vacuole', 'Stores water, food and wastes; large and central in plant cells.'],
+      ['Diffusion', 'Movement of particles from high to low concentration.'],
+      ['Osmosis', 'Diffusion of water across a selectively permeable membrane.']
+    ];
+    const MCQ = [
+      ['Which organelle releases energy from glucose?', ['Ribosome', 'Mitochondrion', 'Golgi apparatus', 'Vacuole'], 1, 'Mitochondria carry out cellular respiration and release ATP.'],
+      ['Which structure is found in plant cells but not in animal cells?', ['Cell membrane', 'Nucleus', 'Cell wall', 'Ribosome'], 2, 'Plant cells have a cellulose cell wall; animal cells do not.'],
+      ['Bacteria are classified as prokaryotes because they', ['are very small', 'lack a nucleus', 'have a cell wall', 'contain DNA'], 1, 'Prokaryotes have no nucleus; their DNA lies free in the cytoplasm.'],
+      ['A cell is 0.02 mm wide. What is this in micrometres?', ['2 µm', '20 µm', '200 µm', '2000 µm'], 1, '0.02 mm × 1000 = 20 µm.'],
+      ['A microscope has a 10× eyepiece and a 40× objective. What is the total magnification?', ['50×', '400×', '4×', '30×'], 1, 'Total magnification = eyepiece × objective = 10 × 40 = 400×.'],
+      ['Water moves into a plant cell placed in pure water. This process is called', ['diffusion of salt', 'active transport', 'osmosis', 'respiration'], 2, 'Osmosis is the movement of water across a membrane toward the more concentrated solution.'],
+      ['In which stage of mitosis do chromosomes line up at the centre of the cell?', ['Prophase', 'Metaphase', 'Anaphase', 'Telophase'], 1, 'In metaphase the chromosomes line up along the equator of the cell.'],
+      ['Which organelle packages proteins for export?', ['Golgi apparatus', 'Nucleus', 'Chloroplast', 'Cell wall'], 0, 'The Golgi apparatus modifies and packages proteins.']
+    ];
+    const SHORT = [
+      ['An image of a mitochondrion measures 30 mm. The actual length is 6 µm. Calculate the magnification.', 'Convert 30 mm to 30 000 µm. Magnification = 30 000 ÷ 6 = 5000×.'],
+      ['Explain why a small cell exchanges materials more efficiently than a large cell.', 'A small cell has a larger surface area to volume ratio, so more membrane is available per unit of volume for diffusion.']
+    ];
+    const L = 'ABCD';
+    const cellSvg = (plant) => `
+      <svg viewBox="0 0 330 220" class="fs-fig" role="img" aria-label="Labelled ${plant ? 'plant' : 'animal'} cell">
+        ${plant ? '<rect x="40" y="25" width="170" height="170" rx="8" fill="#fff" stroke="#10162F" stroke-width="5"/><rect x="47" y="32" width="156" height="156" rx="6" fill="#F7F9F2" stroke="#10162F" stroke-width="1.5"/><rect x="95" y="60" width="80" height="95" rx="14" fill="#E6F0FA" stroke="#10162F" stroke-width="1.5"/>'
+                : '<ellipse cx="125" cy="110" rx="95" ry="80" fill="#FBF7F2" stroke="#10162F" stroke-width="1.5"/>'}
+        <circle cx="${plant ? 78 : 115}" cy="${plant ? 70 : 105}" r="20" fill="#EDE9FB" stroke="#10162F" stroke-width="1.5"/><circle cx="${plant ? 78 : 115}" cy="${plant ? 70 : 105}" r="6" fill="#10162F"/>
+        <ellipse cx="${plant ? 75 : 170}" cy="${plant ? 160 : 140}" rx="16" ry="8" fill="#FDE7D9" stroke="#10162F" stroke-width="1.2"/>
+        ${plant ? '<ellipse cx="185" cy="175" rx="12" ry="7" fill="#D7EFD8" stroke="#10162F" stroke-width="1.2"/><ellipse cx="65" cy="120" rx="12" ry="7" fill="#D7EFD8" stroke="#10162F" stroke-width="1.2"/>' : '<circle cx="75" cy="150" r="3" fill="#10162F"/><circle cx="160" cy="70" r="3" fill="#10162F"/><circle cx="85" cy="70" r="3" fill="#10162F"/>'}
+        <g font-size="11" font-family="Georgia, serif" fill="#10162F" stroke="#10162F" stroke-width=".8">
+          ${(plant
+            ? [[78, 70, 'Nucleus', 30], [44, 100, 'Cell wall', 65], [135, 108, 'Vacuole', 100], [203, 140, 'Cell membrane', 135], [65, 120, 'Chloroplast', 170], [75, 160, 'Mitochondrion', 205]]
+            : [[115, 105, 'Nucleus', 50], [170, 140, 'Mitochondrion', 150], [160, 70, 'Ribosome', 80], [205, 150, 'Cell membrane', 190], [60, 120, 'Cytoplasm', 115]]
+          ).map(([x, y, t, ly]) => `<line x1="${x}" y1="${y}" x2="232" y2="${ly}"/><text x="236" y="${ly + 4}" stroke="none">${t}</text>`).join('')}
+        </g>
+      </svg>`;
+    const stages = ['Interphase', 'Prophase', 'Metaphase', 'Anaphase', 'Telophase'];
+    const stageSvg = (k) => `<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" fill="#fff" stroke="#10162F" stroke-width="1.5"/>${[
+      '<circle cx="40" cy="40" r="14" fill="#EDE9FB" stroke="#10162F"/>',
+      '<path d="M30 30l8 8M42 28l-6 10M46 42l-8 6M32 46l6-6" stroke="#10162F" stroke-width="3" stroke-linecap="round"/>',
+      '<line x1="40" y1="12" x2="40" y2="68" stroke="#8990A8" stroke-dasharray="3 3"/><path d="M36 24h8M36 34h8M36 44h8M36 54h8" stroke="#10162F" stroke-width="3" stroke-linecap="round"/>',
+      '<path d="M18 30l6 4M18 46l6-4M62 30l-6 4M62 46l-6-4" stroke="#10162F" stroke-width="3" stroke-linecap="round"/><path d="M24 40H56" stroke="#8990A8" stroke-dasharray="3 3"/>',
+      '<line x1="40" y1="8" x2="40" y2="72" stroke="#10162F" stroke-width="1.5"/><circle cx="24" cy="40" r="9" fill="#EDE9FB" stroke="#10162F"/><circle cx="56" cy="40" r="9" fill="#EDE9FB" stroke="#10162F"/>'][k]}</svg>`;
     return { html: `
-      <div class="card cs">
-        <div class="row"><div><span class="kicker">Cheat sheet · Biology: the cell</span><h3 class="cs-title">Cells at a glance</h3></div><div class="g-btns"><span class="note">From <b>Biology reviewer.pdf</b> · pages 1–12</span><button class="btn" onclick="window.print()">🖨 Print</button></div></div>
-        <div class="cs-grid">
-          <section class="cs-box" style="--c:#3B3FD8"><h4>🔑 Key terms</h4><dl>
-            <dt>Cell membrane</dt><dd>Controls what enters and leaves (selectively permeable).</dd>
-            <dt>Nucleus</dt><dd>Holds DNA; directs the cell.</dd>
-            <dt>Mitochondria</dt><dd>Release energy as ATP.</dd>
-            <dt>Ribosome</dt><dd>Builds proteins.</dd>
-            <dt>Chloroplast</dt><dd>Makes food by photosynthesis (plants only).</dd></dl></section>
-          <section class="cs-box" style="--c:#0F6B5A"><h4>⚗️ Must-know equations</h4>
-            <div class="cs-eq">6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂</div><div class="note">Photosynthesis · in chloroplasts</div>
-            <div class="cs-eq">C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP</div><div class="note">Cellular respiration · in mitochondria</div></section>
-          <section class="cs-box wide" style="--c:#7A3FD8"><h4>🆚 Plant vs animal cell</h4>
-            <table class="cs-table"><thead><tr><th>Part</th><th>Plant</th><th>Animal</th></tr></thead><tbody>
-            <tr><td>Cell wall</td><td>✓</td><td>✗</td></tr><tr><td>Chloroplasts</td><td>✓</td><td>✗</td></tr><tr><td>Vacuole</td><td>One large</td><td>Small, many</td></tr><tr><td>Centrioles</td><td>✗</td><td>✓</td></tr><tr><td>Shape</td><td>Fixed, boxy</td><td>Round, flexible</td></tr></tbody></table></section>
-          <section class="cs-box" style="--c:#D9361A"><h4>⚠️ Common traps</h4><ul>
-            <li>Bacteria have <b>no</b> nucleus, but they still have DNA and ribosomes.</li>
-            <li>Plant cells have mitochondria too, not only chloroplasts.</li>
-            <li>Mitosis makes 2 identical cells; meiosis makes 4 sex cells.</li></ul></section>
-          <section class="cs-box" style="--c:#B07A00"><h4>🧠 Memory tricks</h4><ul>
-            <li><b>PMAT</b>: Prophase, Metaphase, Anaphase, Telophase.</li>
-            <li>"<b>Mighty mitochondria</b>" are the powerhouse.</li>
-            <li>Ribo<b>some</b> makes <b>some</b> proteins.</li></ul></section>
+      <div class="card fs-tools"><div class="row"><span class="kicker">Cheat sheet · printable</span><div class="g-btns"><label class="fs-toggle"><input type="checkbox" id="fsKey"> Include answer key when printing</label><button class="btn primary" id="fsPrint">Print / Save as PDF</button></div></div></div>
+      <article class="fs" id="fsSheet">
+        <div class="fs-top">
+          <div><div class="fs-org">REBYU · REVIEW SHEET</div><h1>General Biology: The Cell</h1><div class="fs-sub">Structure, function and division of cells</div></div>
+          <table class="fs-meta"><tr><th>Source</th><td>Biology reviewer.pdf, pp. 1–12</td></tr><tr><th>Exam</th><td>College entrance · Science</td></tr><tr><th>Prepared</th><td>16 December 2026</td></tr></table>
         </div>
-        <div class="cs-foot note">AI-generated from your upload. Check it against your files.</div>
-      </div>`, init() {} };
+        <div class="fs-fill"><span>Name: <i></i></span><span>Section: <i></i></span><span>Date: <i></i></span></div>
+        <div class="fs-obj"><b>Learning objectives.</b> After this review you should be able to (1) identify cell organelles and their functions, (2) compare plant, animal and bacterial cells, (3) calculate magnification and actual size, and (4) describe the stages of mitosis.</div>
+
+        <section class="fs-sec"><h2><span>I.</span> Key Terms and Definitions</h2>
+          <table class="fs-table fs-terms"><thead><tr><th style="width:28%">Term</th><th>Definition</th></tr></thead><tbody>${TERMS.map(([t, d]) => `<tr><td><b>${t}</b></td><td>${d}</td></tr>`).join('')}</tbody></table></section>
+
+        <section class="fs-sec"><h2><span>II.</span> Labelled Diagrams</h2>
+          <div class="fs-figs"><figure>${cellSvg(false)}<figcaption><b>Figure 1.</b> Animal cell</figcaption></figure><figure>${cellSvg(true)}<figcaption><b>Figure 2.</b> Plant cell</figcaption></figure></div>
+          <figure class="fs-stages"><div>${stages.map((s, k) => `<div>${stageSvg(k)}<span>${k + 1}. ${s}</span></div>`).join('<span class="fs-arrow">→</span>')}</div><figcaption><b>Figure 3.</b> Stages of mitosis (followed by cytokinesis, which divides the cytoplasm).</figcaption></figure></section>
+
+        <section class="fs-sec"><h2><span>III.</span> Formulas and Equations</h2>
+          <table class="fs-table fs-formula"><thead><tr><th style="width:30%">Name</th><th>Formula</th><th style="width:30%">Notes</th></tr></thead><tbody>
+            <tr><td>Magnification</td><td class="fs-math">M = I ÷ A</td><td>I = image size, A = actual size (same units)</td></tr>
+            <tr><td>Actual size</td><td class="fs-math">A = I ÷ M</td><td>Rearranged from the formula above</td></tr>
+            <tr><td>Total magnification</td><td class="fs-math">M<sub>total</sub> = M<sub>eyepiece</sub> × M<sub>objective</sub></td><td>Light microscope</td></tr>
+            <tr><td>Unit conversion</td><td class="fs-math">1 mm = 1000 µm; 1 µm = 1000 nm</td><td>Multiply by 1000 to go to a smaller unit</td></tr>
+            <tr><td>Surface area : volume (cube)</td><td class="fs-math">SA = 6s<sup>2</sup>, &nbsp;V = s<sup>3</sup>, &nbsp;SA:V = 6 ÷ s</td><td>Smaller cells have a larger ratio</td></tr>
+            <tr><td>Photosynthesis</td><td class="fs-math">6CO<sub>2</sub> + 6H<sub>2</sub>O → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6O<sub>2</sub></td><td>In chloroplasts; needs light and chlorophyll</td></tr>
+            <tr><td>Cellular respiration</td><td class="fs-math">C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6O<sub>2</sub> → 6CO<sub>2</sub> + 6H<sub>2</sub>O + energy (ATP)</td><td>In mitochondria</td></tr>
+          </tbody></table></section>
+
+        <section class="fs-sec"><h2><span>IV.</span> Worked Examples</h2>
+          <div class="fs-ex"><b>Example 1 — Magnification.</b> A drawing of a cheek cell is 45 mm wide. The actual cell is 60 µm wide. Find the magnification.
+            <ol><li>Convert to the same unit: 45 mm × 1000 = 45 000 µm.</li><li>Apply M = I ÷ A: 45 000 ÷ 60 = 750.</li><li><b>Answer:</b> the drawing is magnified 750×.</li></ol></div>
+          <div class="fs-ex"><b>Example 2 — Actual size.</b> Under 400× magnification, a cell appears 12 mm long. Find its actual length in micrometres.
+            <ol><li>A = I ÷ M = 12 mm ÷ 400 = 0.03 mm.</li><li>Convert: 0.03 mm × 1000 = 30 µm.</li><li><b>Answer:</b> the cell is 30 µm long.</li></ol></div>
+          <div class="fs-ex"><b>Example 3 — Surface area to volume.</b> Compare cubes with sides of 1 cm and 3 cm.
+            <ol><li>1 cm cube: SA = 6 cm², V = 1 cm³, ratio = 6 : 1.</li><li>3 cm cube: SA = 54 cm², V = 27 cm³, ratio = 2 : 1.</li><li><b>Conclusion:</b> the smaller cube has three times more surface per unit volume, so it exchanges materials faster.</li></ol></div></section>
+
+        <section class="fs-sec"><h2><span>V.</span> Comparison of Cell Types</h2>
+          <table class="fs-table fs-center"><thead><tr><th>Feature</th><th>Animal cell</th><th>Plant cell</th><th>Bacterial cell</th></tr></thead><tbody>
+            <tr><td>Nucleus</td><td>Present</td><td>Present</td><td>Absent</td></tr>
+            <tr><td>Cell wall</td><td>Absent</td><td>Cellulose</td><td>Peptidoglycan</td></tr>
+            <tr><td>Chloroplasts</td><td>Absent</td><td>Present</td><td>Absent</td></tr>
+            <tr><td>Mitochondria</td><td>Present</td><td>Present</td><td>Absent</td></tr>
+            <tr><td>Vacuole</td><td>Small, temporary</td><td>Large, central</td><td>Absent</td></tr>
+            <tr><td>Ribosomes</td><td>Present</td><td>Present</td><td>Present (smaller)</td></tr>
+            <tr><td>Typical size</td><td>10–30 µm</td><td>10–100 µm</td><td>1–5 µm</td></tr></tbody></table></section>
+
+        <div class="fs-two">
+          <section class="fs-sec"><h2><span>VI.</span> Common Errors to Avoid</h2><ul>
+            <li>Plant cells contain mitochondria as well as chloroplasts.</li>
+            <li>Bacteria have no nucleus, but they do contain DNA and ribosomes.</li>
+            <li>Always convert image and actual size to the same unit before dividing.</li>
+            <li>Osmosis refers to the movement of water only, not of dissolved substances.</li>
+            <li>Mitosis produces two identical cells; meiosis produces four sex cells.</li></ul></section>
+          <section class="fs-sec"><h2><span>VII.</span> Memory Aids</h2><ul>
+            <li><b>IPMAT</b> — Interphase, Prophase, Metaphase, Anaphase, Telophase.</li>
+            <li><b>Metaphase = Middle</b>; <b>Anaphase = Away</b>.</li>
+            <li><b>I AM</b> — Image = Actual × Magnification (cover the value you need).</li>
+            <li><b>Mitochondria</b> are the power station; <b>ribosomes</b> are the protein factories.</li></ul></section>
+        </div>
+
+        <section class="fs-sec"><h2><span>VIII.</span> Practice Questions</h2>
+          <p class="fs-dir"><b>Directions:</b> Encircle the letter of the best answer.</p>
+          <ol class="fs-q">${MCQ.map(([q, ch]) => `<li>${q}<div class="fs-ch">${ch.map((c, k) => `<span>${L[k]}. ${c}</span>`).join('')}</div></li>`).join('')}</ol>
+          <p class="fs-dir"><b>Directions:</b> Answer in complete sentences. Show your solution where needed.</p>
+          <ol class="fs-q" start="${MCQ.length + 1}">${SHORT.map(([q]) => `<li>${q}<div class="fs-lines"><i></i><i></i><i></i></div></li>`).join('')}</ol></section>
+
+        <section class="fs-sec fs-key" id="fsKeySec"><h2><span>IX.</span> Answer Key</h2>
+          <table class="fs-table"><thead><tr><th style="width:8%">No.</th><th style="width:12%">Answer</th><th>Explanation</th></tr></thead><tbody>
+            ${MCQ.map(([, , a, why], k) => `<tr><td>${k + 1}</td><td><b>${L[a]}</b></td><td>${why}</td></tr>`).join('')}
+            ${SHORT.map(([, a], k) => `<tr><td>${MCQ.length + k + 1}</td><td>—</td><td>${a}</td></tr>`).join('')}</tbody></table></section>
+
+        <div class="fs-foot"><span>Rebyu · General Biology: The Cell</span><span>AI-generated from your upload. Verify against your reviewer.</span></div>
+      </article>`, init() {
+        const key = document.getElementById('fsKey'), sheet = document.getElementById('fsSheet');
+        const sync = () => sheet.classList.toggle('fs-nokey', !key.checked);
+        key.onchange = sync; sync();
+        document.getElementById('fsPrint').onclick = () => window.print();
+      } };
   },
   mock() {
     return { html: `
