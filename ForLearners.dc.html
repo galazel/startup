@@ -173,14 +173,17 @@ to{transform:translateX(0)}
 </div>
 </section>
 
-<section class="el-section" aria-labelledby="learner-how-title">
+<section class="el-section" aria-labelledby="learner-study-routine-title">
 <div class="el-wrap">
-<div class="el-head"><span class="el-eyebrow" style="color: #3B3FD8">How it works</span><h2 id="learner-how-title">Three steps, every study day</h2><p class="el-lead">Rebyu keeps the loop going so you never wonder what to do next.</p></div>
-<div class="el-day">
-<div><time style="color: #3B3FD8">1 · Find your gaps</time><h3>Take a diagnostic</h3><p>One question per lesson shows where you stand and which topics to study first.</p></div>
-<div><time style="color: #3B3FD8">2 · Study smart</time><h3>Learn and practise</h3><p>Lessons with the AI Tutor beside them, plus flashcards, quizzes and games made from your own reviewers.</p></div>
-<div><time style="color: #3B3FD8">3 · Prove it</time><h3>Take mock exams</h3><p>Timed papers in the real exam format. Every miss goes to your mistake bank to retry.</p></div>
-</div>
+<div class="el-head"><span class="el-eyebrow" style="color: #3B3FD8">How it works</span><h2 id="learner-study-routine-title">Your first week on Rebyu</h2><p class="el-lead">From sign-up to your first mock exam, Rebyu tells you what to do next.</p></div>
+<ol class="wk">
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="6"><li class="wk-step" style="--wk: {{ s.color }}; --wk-bg: {{ s.bg }}">
+<span class="wk-dot" aria-hidden="true">{{ s.icon }}</span>
+<span class="wk-day">{{ s.day }}</span>
+<h3>{{ s.t }}</h3>
+<p>{{ s.d }}</p>
+</li></sc-for>
+</ol>
 </div>
 </section>
 
@@ -265,19 +268,7 @@ to{transform:translateX(0)}
 </div>
 </section>
 
-<section class="el-section" aria-labelledby="learner-study-routine-title">
-<div class="el-wrap">
-<div class="el-head"><span class="el-eyebrow" style="color: #3B3FD8">Getting started</span><h2 id="learner-study-routine-title">Your first week on Rebyu</h2></div>
-<ol class="wk">
-<sc-for list="{{ steps }}" as="s" hint-placeholder-count="6"><li class="wk-step" style="--wk: {{ s.color }}; --wk-bg: {{ s.bg }}">
-<span class="wk-dot" aria-hidden="true">{{ s.icon }}</span>
-<span class="wk-day">{{ s.day }}</span>
-<h3>{{ s.t }}</h3>
-<p>{{ s.d }}</p>
-</li></sc-for>
-</ol>
-</div>
-</section>
+
 
 <section class="el-section" style="padding-top: 0" aria-labelledby="learner-faq-title">
 <div class="el-wrap">
