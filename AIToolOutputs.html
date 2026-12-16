@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rebyu — AI tool outputs</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F; }
+header { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 16px 24px; background: #FFFFFF; border-bottom: 1px solid #E3E7F0; }
+header a { text-decoration: none; color: #10162F; font-weight: 700; }
+h1 { margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800; }
+nav.tabs { display: flex; gap: 8px; flex-wrap: wrap; padding: 12px 24px; background: #FFFFFF; border-bottom: 1px dashed #C4CAD9; }
+.tab { padding: 8px 14px; border-radius: 999px; border: 1px solid #E3E7F0; background: #F5F7FB; font: inherit; font-weight: 700; color: #10162F; cursor: pointer; }
+.tab[aria-selected="true"] { background: #3B3FD8; border-color: #3B3FD8; color: #FFFFFF; }
+main { padding: 24px; display: flex; flex-direction: column; gap: 16px; max-width: 880px; margin: 0 auto; }
+.kicker { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #5A6280; }
+.card { background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+.note { font-size: 13px; color: #4A5270; }
+.btn { padding: 12px 18px; border-radius: 14px; border: 1.5px solid #C4CAD9; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer; color: #10162F; }
+.btn.primary { background: #3B3FD8; border-color: #3B3FD8; color: #FFFFFF; }
+.row { display: flex; gap: 10px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+/* flashcards */
+.flash { min-height: 180px; border-radius: 20px; background: #ECEDFF; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 700; }
+.flash.back { background: #DDF5EF; }
+/* quiz */
+.choice { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 16px; border: 1.5px solid #E3E7F0; background: #FFFFFF; font: inherit; font-size: 16px; text-align: left; cursor: pointer; color: #10162F; }
+.choice.right { background: #DDF5EF; border-color: #0F6B5A; }
+.choice.wrong { background: #FFEDDF; border-color: #B4480C; }
+.explain { padding: 12px 14px; border-radius: 14px; background: #F0F0FF; color: #272AA8; font-weight: 600; font-size: 14px; }
+/* learning path */
+.step { display: flex; gap: 12px; align-items: center; padding: 14px; border-radius: 16px; border: 1px solid #E3E7F0; }
+.dot { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; flex: none; }
+.done { background: #0F6B5A; color: #FFFFFF; }
+.now { background: #3B3FD8; color: #FFFFFF; }
+.lock { background: #F0F2F7; color: #8E95B3; }
+/* chat */
+.bubble { max-width: 80%; padding: 12px 14px; border-radius: 16px; font-size: 15px; line-height: 1.5; }
+.tutor { background: #F5F7FB; align-self: flex-start; }
+.learner { background: #ECEDFF; align-self: flex-end; }
+.chat { display: flex; flex-direction: column; gap: 10px; }
+/* cheat sheet */
+.sheet { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.sheet div { border: 1px solid #E3E7F0; border-radius: 16px; padding: 14px; }
+.sheet h3 { margin: 0 0 8px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; }
+.sheet ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; }
+.lp2-wrap { position: relative; background: radial-gradient(circle at 20% 10%, #ECEDFF 0, transparent 40%), radial-gradient(circle at 90% 60%, #FFF4D1 0, transparent 35%), #F9FAFC; border-radius: 28px; padding: 36px 24px 40px; overflow-x: auto; }
+.lp2-sec { max-width: 820px; min-width: 640px; margin: 0 auto 30px; }
+.lp2-head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #3B3FD8; padding-bottom: 8px; }
+.lp2-kicker { font-size: 12px; font-weight: 800; letter-spacing: .1em; color: #4A5270; }
+.lp2-head h2 { margin: 2px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800; }
+.lp2-count { font-size: 14px; font-weight: 800; color: #3B3FD8; }
+.lp2-track { position: relative; }
+.lp2-line { position: absolute; inset: 0; }
+.lp2-node { position: absolute; transform: translate(-50%, -50%); }
+.lp2-btn { all: unset; cursor: pointer; display: block; }
+.lp2-btn:focus-visible { outline: 3px solid #3B3FD8; border-radius: 16px; }
+.lp2-start { position: absolute; left: 50%; top: -30px; transform: translateX(-50%); padding: 7px 14px; border-radius: 12px; background: #3B3FD8; color: #FFFFFF; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 16px; box-shadow: 0 6px 0 #272AA8; white-space: nowrap; }
+.lp2-label { position: absolute; max-width: 280px; z-index: 2; }
+.lp2-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 19px; font-weight: 800; line-height: 1.15; }
+.lp2-sub { font-size: 13px; font-weight: 700; color: #4A5270; margin-top: 3px; }
+.lp2-warn { font-size: 12px; font-weight: 800; color: #D9361A; margin-top: 3px; }
+.lp2-bar { margin-top: 8px; width: 210px; height: 6px; border-radius: 99px; background: #E3E7F0; }
+.lp2-bar i { display: block; height: 100%; border-radius: 99px; background: #3B3FD8; }
+.lp2-pop { margin-top: 10px; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 16px; padding: 10px; box-shadow: 0 12px 30px rgba(16,22,47,.12); text-align: left; display: flex; flex-direction: column; gap: 4px; min-width: 250px; }
+.lp2-pop[hidden] { display: none; }
+.lp2-row { display: flex; gap: 10px; align-items: center; padding: 8px; border-radius: 10px; text-decoration: none; color: #10162F; font-size: 13px; font-weight: 600; }
+.lp2-dot { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; flex: none; }
+.lp2-meta { font-size: 11px; color: #5A6280; white-space: nowrap; }
+.lp2-cta { margin-top: 4px; text-align: center; padding: 10px; border-radius: 10px; background: #3B3FD8; color: #FFFFFF; font-weight: 700; font-size: 13px; text-decoration: none; }
+.lp2-cta.off { background: #E3E7F0; color: #4A5270; pointer-events: none; }
+.mm-node { cursor: pointer; outline: none; }
+.mm-node:hover rect, .mm-node:focus-visible rect { stroke-width: 3; }
+.mm-node.on rect { stroke: #FFC93C; stroke-width: 4; }
+.mm-detail { border: 1px solid #E3E7F0; border-radius: 16px; padding: 16px 20px; background: #F9FAFC; }
+.mm-detail h3 { margin: 0 0 8px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; }
+.mm-detail ul { margin: 0; padding-left: 20px; line-height: 1.7; }
+.mm-detail p { margin: 0; color: #4A5270; }
+/* games: capstone tutor-games look */
+.tg-cat-recall { --tg: #2f7ee0; --tg-2: #5fb2ff; }
+.tg-cat-organize { --tg: #7c4ddb; --tg-2: #b07cff; }
+.tg-cat-word { --tg: #d98a00; --tg-2: #ffc23d; }
+.tg-cat-decision { --tg: #d6436b; --tg-2: #ff8aa8; }
+[class*="tg-cat-"] { --tg-soft: color-mix(in oklab, var(--tg) 12%, #fff); --tg-softer: color-mix(in oklab, var(--tg) 6%, #fff); --tg-line: color-mix(in oklab, var(--tg) 30%, #E3E7F0); --tg-ink: color-mix(in oklab, var(--tg) 70%, #10162F); }
+.tg-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.tg-pick { position: relative; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: 1.1rem; border: 1px solid var(--tg-line); background: #fff; box-shadow: 0 3px 0 var(--tg-line); transition: transform .15s, box-shadow .15s, background .15s; font-size: 14px; }
+.tg-pick::after { content: ""; position: absolute; right: -28px; top: -28px; width: 84px; height: 84px; border-radius: 999px; background: color-mix(in oklab, var(--tg-2) 22%, transparent); transition: transform .25s; pointer-events: none; }
+.tg-pick:hover { transform: translateY(-3px); box-shadow: 0 6px 0 var(--tg-line); background: var(--tg-softer); }
+.tg-pick:hover::after { transform: scale(1.35); }
+.tg-pick:focus-visible { outline: 2px solid var(--tg); outline-offset: 2px; }
+.tg-pick[aria-pressed="true"] { border: 2px solid var(--tg); background: var(--tg-softer); padding: 13px; }
+.tg-pick > b { font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; }
+.tg-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tg-badge { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; flex: none; border-radius: .8rem; color: #fff; background: linear-gradient(140deg, var(--tg-2), var(--tg)); box-shadow: 0 3px 0 color-mix(in oklab, var(--tg) 55%, #000), inset 0 1px 0 rgb(255 255 255 / .35); transform: rotate(-4deg); transition: transform .2s; }
+.tg-pick:hover .tg-badge { transform: rotate(4deg) scale(1.06); }
+.tg-chip { border-radius: 999px; padding: .1rem .55rem; font-size: 10px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--tg-ink); background: var(--tg-soft); margin-right: auto; }
+.tg-info { position: relative; z-index: 2; width: 2rem !important; height: 2rem !important; box-shadow: none !important; color: var(--tg-ink); }
+.tg-help { border: 1px solid var(--tg-line); background: var(--tg-softer); border-radius: 1rem; padding: 12px 16px; font-size: 14px; }
+.tg-help ol { margin: 8px 0 0; padding-left: 20px; line-height: 1.7; }
+.tg-frame { border: 1px solid var(--tg-line); border-radius: 1.1rem; background: #fff; box-shadow: 0 4px 0 color-mix(in oklab, var(--tg) 18%, transparent), 0 10px 24px -18px color-mix(in oklab, var(--tg) 60%, transparent); overflow: hidden; }
+.tg-head { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--tg-line); background: radial-gradient(circle at 92% -40%, color-mix(in oklab, var(--tg-2) 40%, transparent) 0 70px, transparent 71px), radial-gradient(circle at 78% 140%, color-mix(in oklab, var(--tg) 22%, transparent) 0 40px, transparent 41px), linear-gradient(100deg, var(--tg-soft), var(--tg-softer) 60%, #fff); }
+.tg-head b { display: block; font-size: 15px; }
+.tg-grow { flex: 1; min-width: 0; }
+.tg-kick { display: block; color: var(--tg-ink); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-size: 11px; margin: 0; }
+.tg-pill { border-radius: 999px; padding: .15rem .65rem; font-size: .75rem; font-weight: 800; color: var(--tg-ink); background: #fff; box-shadow: inset 0 0 0 1px var(--tg-line); white-space: nowrap; }
+.tg-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; font-size: 14px; }
+.tg-hint { margin: 0; color: #4A5270; }
+.tg-btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; border-radius: .8rem; padding: .5rem .9rem; font: 700 .875rem Inter, sans-serif; border: 1px solid var(--tg-line); background: #fff; color: #10162F; box-shadow: 0 2px 0 var(--tg-line); cursor: pointer; transition: transform .12s, box-shadow .12s, background .12s; }
+.tg-btn:hover:not(:disabled) { transform: translateY(-1px); background: var(--tg-softer); box-shadow: 0 3px 0 var(--tg-line); }
+.tg-btn:active:not(:disabled) { transform: translateY(1px); box-shadow: 0 1px 0 var(--tg-line); }
+.tg-btn:focus-visible { outline: 2px solid var(--tg); outline-offset: 2px; }
+.tg-btn:disabled { opacity: .4; cursor: not-allowed; }
+.tg-btn.tg-primary { color: #fff; border-color: transparent; background: linear-gradient(140deg, var(--tg-2), var(--tg)); box-shadow: 0 3px 0 color-mix(in oklab, var(--tg) 55%, #000); }
+.tg-btn.tg-primary:hover:not(:disabled) { background: linear-gradient(140deg, var(--tg-2), var(--tg)); filter: brightness(1.05); }
+.tg-icon { width: 2.5rem; height: 2.5rem; padding: 0; border-radius: 999px; }
+.tg-sm { width: 2rem; height: 2rem; }
+.tg-nav { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .75rem; text-align: center; }
+.tg-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; border-top: 1px solid var(--tg-line); padding-top: 12px; margin-top: 4px; }
+.tg-footer .tg-btn:last-child { margin-left: auto; }
+.tg-score { margin: 0; font-size: 14px; font-weight: 600; }
+.tg-card { position: relative; display: flex; align-items: center; gap: .5rem; border-radius: .85rem; padding: .6rem .8rem; border: 1px solid var(--tg-line); background: #fff; color: #10162F; font: 700 .875rem Inter, sans-serif; text-align: left; box-shadow: 0 3px 0 var(--tg-line); cursor: pointer; transition: transform .15s, box-shadow .15s, border-color .15s, background .15s; }
+.tg-card[draggable="true"] { cursor: grab; }
+.tg-card:hover:not(:disabled) { transform: translateY(-2px) rotate(-.4deg); box-shadow: 0 5px 0 var(--tg-line); }
+.tg-card:focus-visible { outline: 2px solid var(--tg); outline-offset: 2px; }
+.tg-card:disabled { cursor: default; }
+.tg-card.is-picked, .tg-cut.is-picked { border-color: var(--tg); border-style: solid; background: var(--tg-soft); box-shadow: 0 0 0 3px color-mix(in oklab, var(--tg) 30%, transparent), 0 4px 0 var(--tg-line); transform: translateY(-2px) rotate(-1deg); }
+.is-dragging { opacity: .45; }
+.tg-card.is-right { border-color: #22a565; background: color-mix(in oklab, #22a565 12%, #fff); box-shadow: 0 3px 0 color-mix(in oklab, #22a565 40%, transparent); }
+.tg-card.is-wrong { border-color: #e0475f; background: color-mix(in oklab, #e0475f 10%, #fff); box-shadow: 0 3px 0 color-mix(in oklab, #e0475f 40%, transparent); animation: tg-shake .3s; }
+@keyframes tg-shake { 25% { translate: -4px 0; } 75% { translate: 4px 0; } }
+.tg-card .fa-grip-vertical { color: color-mix(in oklab, var(--tg) 55%, #8990A8); }
+.tg-num { display: grid; place-items: center; flex: none; width: 1.75rem; height: 1.75rem; border-radius: .6rem; font-size: .75rem; font-weight: 900; color: #fff; background: linear-gradient(140deg, var(--tg-2), var(--tg)); }
+.tg-statement { padding: 22px; border-radius: 1rem; background: var(--tg-softer); border: 1px solid var(--tg-line); font: 700 18px 'Bricolage Grotesque', sans-serif; text-align: center; }
+.tg-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tg-big { justify-content: center; padding: 14px; font-size: 16px; }
+.tg-fb { display: flex; gap: 8px; border-radius: .75rem; padding: 8px 12px; }
+.tg-fb .fa-solid { margin-top: 3px; }
+.tg-fb.ok { background: #ECFDF5; color: #065F46; } .tg-fb.no { background: #FFF1F2; color: #9F1239; }
+.tg-boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 32px 14px; margin-top: 18px; }
+.tg-box { position: relative; display: flex; flex-direction: column; min-height: 170px; border: 2px solid var(--tg-line); border-radius: 1rem; padding: 0 10px 10px; background: #fff; transition: background .15s, border-color .15s; }
+.tg-box.is-target { border-color: color-mix(in oklab, var(--tg) 60%, transparent); cursor: pointer; }
+.tg-box.is-over { border-color: var(--tg); background: var(--tg-softer); }
+.tg-boxhead { align-self: center; margin: -15px 0 10px; display: inline-flex; gap: 8px; align-items: center; padding: 5px 14px; border: 2px solid var(--tg-line); border-radius: 1rem; background: #fff; font-weight: 800; box-shadow: 0 2px 0 var(--tg-line); }
+.tg-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+.tg-chipcard { padding: .4rem .65rem; font-size: 13px; }
+.tg-empty { margin: auto; text-align: center; font-size: 12px; font-weight: 600; color: #8990A8; }
+.tg-dash { border: 2px dashed var(--tg-line); border-radius: .75rem; padding: 16px; width: 100%; box-sizing: border-box; }
+.tg-pool { border-radius: 1rem; padding: 4px; }
+.tg-pool .tg-kick { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+.tg-pool.is-over { background: var(--tg-softer); }
+.tg-poolgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.tg-cut { min-height: 64px; border: 2px dashed var(--tg-line); border-radius: .75rem; background: #fff; font: 700 13px Inter, sans-serif; color: #10162F; cursor: grab; transition: transform .15s, border-color .15s; }
+.tg-cut:hover { transform: translateY(-2px); border-color: var(--tg); }
+.tg-seq { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.tg-bank { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 10px; border-radius: .75rem; background: var(--tg-softer); }
+.tg-bank .tg-kick { margin-right: 6px; } .tg-bank .tg-chip { margin: 0; font-size: 12px; text-transform: none; letter-spacing: 0; }
+.tg-fill { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.tg-fill li { display: flex; gap: 10px; align-items: center; line-height: 2; }
+.tg-blank { font: 700 14px Inter, sans-serif; border: 0; border-bottom: 2px dashed var(--tg); background: var(--tg-softer); padding: 2px 6px; margin: 0 4px; border-radius: 4px 4px 0 0; outline: none; }
+.tg-blank:focus { background: var(--tg-soft); }
+.tg-blank.ok { border-bottom: 2px solid #22a565; background: #ECFDF5; } .tg-blank.no { border-bottom: 2px solid #e0475f; background: #FFF1F2; }
+.tg-ans { font-size: 12px; font-weight: 700; color: #9F1239; }
+.tg-crosswrap { overflow-x: auto; }
+.tg-cross { margin: 0 auto; display: grid; grid-template-columns: repeat(5, 44px); grid-auto-rows: 44px; gap: 2px; width: max-content; padding: 6px; border-radius: .75rem; background: var(--tg-soft); }
+.tg-cell { position: relative; background: #fff; border-radius: 5px; box-shadow: inset 0 0 0 1px var(--tg-line); }
+.tg-cell span { position: absolute; left: 4px; top: 2px; font-size: 10px; font-weight: 700; color: #8990A8; }
+.tg-cell input { width: 100%; height: 100%; box-sizing: border-box; border: 2px solid transparent; border-radius: 5px; background: transparent; text-align: center; font: 800 20px Inter, sans-serif; text-transform: uppercase; padding-top: 4px; outline: none; }
+.tg-cell input:focus { border-color: var(--tg); background: var(--tg-soft); }
+.tg-cell input.ok { border-color: #22a565; } .tg-cell input.no { border-color: #e0475f; }
+.tg-clues { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.tg-clues h4 { margin: 0 0 8px; } .tg-clues ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.tg-clues li { display: flex; gap: 8px; align-items: flex-start; padding: 8px; border-radius: .75rem; background: var(--tg-softer); }
+.tg-len { flex: none; font-size: 11px; font-weight: 700; color: #4A5270; background: var(--tg-soft); border-radius: 99px; padding: 2px 8px; }
+.tg-clue { display: flex; gap: 10px; padding: 12px; border-radius: .75rem; background: var(--tg-softer); }
+.tg-clue .fa-lightbulb, .tg-chose .fa-lightbulb { color: #f59e0b; margin-top: 3px; }
+.tg-gallows { display: block; margin: 0 auto; height: 140px; color: var(--tg-ink); }
+.tg-tiles { margin: 4px 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.tg-tile { display: inline-grid; place-items: center; min-width: 2.2rem; height: 2.5rem; padding: 0 .35rem; border-radius: .6rem; font: 800 1.15rem ui-monospace, Menlo, monospace; color: var(--tg-ink); background: var(--tg-soft); border: 1px solid var(--tg-line); box-shadow: 0 3px 0 var(--tg-line); }
+.tg-tile.is-blank { color: transparent; background: #fff; border-style: dashed; box-shadow: none; }
+.tg-tile.is-reveal { color: #e0475f; }
+.tg-hearts { margin: 0; display: flex; justify-content: center; gap: 4px; font-size: 18px; color: #C4CAD9; }
+.tg-hearts .on { color: #f43f5e; }
+.tg-keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.tg-key { width: 2.1rem; height: 2.3rem; border-radius: .55rem; font: 800 .85rem Inter, sans-serif; border: 1px solid var(--tg-line); background: #fff; color: #10162F; box-shadow: 0 2px 0 var(--tg-line); cursor: pointer; transition: transform .1s, background .1s; }
+.tg-key:hover:not(:disabled) { transform: translateY(-1px); background: var(--tg-softer); }
+.tg-key.is-hit { background: color-mix(in oklab, #22a565 18%, #fff); border-color: #22a565; color: #178a52; }
+.tg-key.is-miss { background: color-mix(in oklab, #e0475f 12%, #fff); border-color: #e0475f; color: #c23a50; opacity: .7; }
+.tg-key:disabled { cursor: default; }
+.tg-status { margin: 0; text-align: center; font-weight: 700; }
+.tg-wide { width: 100%; box-sizing: border-box; border: 2px solid var(--tg-line); border-radius: .75rem; padding: 12px; text-align: center; font: 800 18px ui-monospace, Menlo, monospace; letter-spacing: .3em; text-transform: uppercase; outline: none; }
+.tg-wide:focus { border-color: var(--tg); }
+.tg-match { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.tg-match > div { display: flex; flex-direction: column; gap: 8px; }
+.tg-dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+.tg-role { margin: 0; font-weight: 600; } .tg-role .fa-solid { color: var(--tg); margin-right: 4px; }
+.tg-progcard { border-radius: 1rem; background: var(--tg-soft); padding: 12px; }
+.tg-progcard .fa-solid { color: var(--tg); }
+.tg-bar { position: relative; height: 8px; border-radius: 99px; background: color-mix(in oklab, var(--tg) 15%, transparent); margin-top: 6px; }
+.tg-bar span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--tg-2), var(--tg)); transition: width .5s; }
+.tg-bar.tg-thick { height: 12px; }
+.tg-bar i { position: absolute; top: -3px; bottom: -3px; border-left: 2px dashed #10162F; }
+.tg-path { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; font-size: 11px; font-weight: 700; }
+.tg-path li { display: flex; gap: 6px; align-items: center; }
+.tg-chip2 { background: #fff; border-radius: 99px; padding: 2px 8px; box-shadow: inset 0 0 0 1px var(--tg-line); }
+.tg-chose { border: 1px solid var(--tg-line); border-radius: 1rem; padding: 12px; display: flex; flex-direction: column; gap: 2px; }
+.tg-chose p { margin: 6px 0 0; }
+.tg-scene { margin: 0; line-height: 1.75; }
+.tg-choices { display: flex; flex-direction: column; gap: 8px; }
+.tg-delta { font-size: 12px; font-weight: 800; border-radius: 99px; padding: 2px 8px; white-space: nowrap; }
+.tg-delta.neg { color: #c23a50; background: #FFF1F2; } .tg-delta.pos { color: #178a52; background: #ECFDF5; }
+.tg-res .tg-row span { font-size: 12px; font-weight: 700; color: #4A5270; }
+.tg-explain { border-radius: .75rem; background: #F0F2F7; padding: 12px; }
+.tg-result { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 22px 16px; border-radius: 1rem; border: 1px solid var(--tg-line); background: radial-gradient(circle at 100% 0, color-mix(in oklab, var(--tg-2) 35%, transparent) 0 50px, transparent 51px), linear-gradient(130deg, var(--tg-soft), #fff); }
+.tg-result.tg-left { align-items: stretch; text-align: left; } .tg-result p { margin: 0; line-height: 1.6; }
+.tg-confetti { display: inline-block; font-size: 44px; color: var(--tg); animation: tg-pop .6s cubic-bezier(.3,1.6,.5,1) both; }
+@keyframes tg-pop { 0% { transform: scale(.3) rotate(-30deg); opacity: 0; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+.tg-done { display: block; font-size: 18px; font-weight: 900; }
+.tg-ring { position: relative; width: 96px; height: 96px; display: grid; place-items: center; }
+.tg-ring svg { position: absolute; inset: 0; } .tg-ring span { position: relative; font-size: 20px; font-weight: 900; }
+.tg-stars { display: flex; gap: 4px; font-size: 22px; color: #E3E7F0; } .tg-stars .on { color: #fbbf24; }
+@media (max-width: 600px) { .tg-match, .tg-two { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .tg-card, .tg-pick, .tg-btn, .tg-key { transition: none; } .tg-confetti, .tg-card.is-wrong { animation: none; } }
+.gd-dot { width: 32px; height: 32px; border-radius: 10px; background: #3B3FD8; color: #FFFFFF; display: grid; place-items: center; flex: none; }
+.gd-shell { border: 1px solid #E3E7F0; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; max-height: 680px; }
+.gd-top { padding: 10px 14px; border-bottom: 1px solid #E3E7F0; background: #FFFFFF; }
+.gd-part { display: flex; gap: 6px; font-size: 12px; }
+.gd-bars { display: flex; gap: 4px; margin-top: 6px; }
+.gd-bars i { flex: 1; height: 6px; border-radius: 99px; background: #E3E7F0; }
+.gd-bars i.done { background: #0F6B5A; } .gd-bars i.now { background: #3B3FD8; }
+.gd-body { flex: 1; overflow-y: auto; background: #F4F5FF; padding: 18px 14px; display: flex; flex-direction: column; gap: 16px; min-height: 360px; }
+.gd-msg { display: flex; gap: 10px; align-items: flex-start; }
+.gd-card { flex: 1; background: #FFFFFF; border: 1px solid #DCDDFB; border-radius: 6px 18px 18px 18px; padding: 14px 16px; font-size: 15px; line-height: 1.7; box-shadow: 0 2px 10px rgba(16,22,47,.06); }
+.gd-card p { margin: 0 0 10px; } .gd-card p:last-child { margin: 0; }
+.gd-card strong { color: #272AA8; }
+.gd-cardhead span { font-size: 10px; font-weight: 800; letter-spacing: .12em; color: #3B3FD8; }
+.gd-q { border-left: 4px solid #3B3FD8; background: #F4F5FF; border-radius: 10px; padding: 10px 14px; display: flex; flex-direction: column; gap: 4px; }
+.gd-q span { font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #3B3FD8; }
+.gd-me { align-self: flex-end; max-width: 80%; background: #3B3FD8; color: #FFFFFF; padding: 10px 14px; border-radius: 18px 18px 6px 18px; font-size: 14px; line-height: 1.6; box-shadow: 0 2px 0 #272AA8; white-space: pre-wrap; }
+.gd-compose { border-top: 1px solid #E3E7F0; padding: 12px; background: #FFFFFF; display: flex; flex-direction: column; gap: 8px; }
+.gd-compose[hidden], .gd-top[hidden] { display: none; }
+.gd-compose textarea { font: inherit; border: 1px solid #E3E7F0; border-radius: 14px; padding: 10px 12px; resize: none; min-height: 56px; }
+.gd-tips { display: flex; flex-wrap: wrap; gap: 6px; }
+.gd-tips span { font-size: 11px; font-weight: 700; color: #4A5270; background: #F0F2F7; border-radius: 99px; padding: 3px 10px; }
+.gd-guard { font-size: 12px; font-weight: 600; color: #B4480C; min-height: 0; }
+.gd-row { display: flex; align-items: center; gap: 8px; }
+.gd-row .note { margin-left: auto; font-size: 11px; }
+.gd-pill { border-radius: 99px; font-size: 12px; padding: 6px 12px; }
+.gd-send { border-radius: 50%; width: 38px; height: 38px; padding: 0; }
+.gd-foot { text-align: right; font-size: 10px; }
+.gd-intro { display: flex; flex-direction: column; gap: 14px; font-size: 14px; line-height: 1.6; }
+.gd-introhead { display: flex; gap: 12px; align-items: center; }
+.gd-introhead h3 { margin: 2px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; }
+.gd-big { width: 48px; height: 48px; border-radius: 14px; background: #3B3FD8; display: grid; place-items: center; font-size: 22px; }
+.gd-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.gd-steps li { display: flex; gap: 12px; background: #FFFFFF; border: 2px solid #DCDDFB; border-radius: 14px; padding: 10px 12px; }
+.gd-steps li > span { width: 24px; height: 24px; border-radius: 50%; background: #ECEDFF; color: #3B3FD8; font-weight: 800; font-size: 12px; display: grid; place-items: center; flex: none; }
+.gd-steps li div { display: flex; flex-direction: column; }
+.gd-intro .btn.primary, .gd-sum .btn.primary { align-self: flex-start; }
+.gd-sum { background: #FFFFFF; border: 2px solid #DCDDFB; border-radius: 18px; padding: 16px; font-size: 14px; line-height: 1.6; display: flex; flex-direction: column; gap: 6px; }
+.gd-sum ul { margin: 0; padding-left: 20px; } .gd-sum p { margin: 0; }
+.gd-rub { background: #F4F5FF; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; margin: 8px 0; }
+.gd-crit .note { font-size: 12px; }
+.gd-lv { display: flex; gap: 4px; margin: 4px 0; } .gd-lv i { flex: 1; height: 6px; border-radius: 99px; }
+.cs-title { margin: 4px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; }
+.cs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.cs-box { border: 1px solid #E3E7F0; border-top: 5px solid var(--c); border-radius: 16px; padding: 14px 16px; background: #FFFFFF; font-size: 14px; line-height: 1.55; }
+.cs-box.wide { grid-column: span 2; }
+@media (max-width: 700px) { .cs-box.wide { grid-column: auto; } }
+.cs-box h4 { margin: 0 0 10px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; color: var(--c); }
+.cs-box ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+.cs-box dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; }
+.cs-box dt { font-weight: 700; } .cs-box dd { margin: 0; color: #4A5270; }
+.cs-eq { font-family: 'Cambria Math', Georgia, serif; font-size: 16px; background: #EAF6F2; border-radius: 10px; padding: 8px 12px; margin-top: 6px; }
+.cs-table { width: 100%; border-collapse: collapse; }
+.cs-table th, .cs-table td { text-align: left; padding: 7px 10px; border-bottom: 1px solid #F0F2F7; }
+.cs-table th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #4A5270; background: #F7F4FF; }
+.cs-foot { text-align: right; }
+@media print { header, .tabs { display: none !important; } }
+.popover { border: 1px solid #E3E7F0; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 8px 24px rgba(16,22,47,.08); background: #FFFFFF; }
+.pop-row { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
+.pop-row .xp { margin-left: auto; font-size: 12px; color: #4A5270; }
+.check { width: 26px; height: 26px; border-radius: 8px; background: #0F6B5A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 800; flex: none; }
+.num { width: 26px; height: 26px; border-radius: 8px; background: #F0F2F7; display: flex; align-items: center; justify-content: center; font-weight: 800; flex: none; }
+/* game */
+.letters { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.letter { width: 44px; height: 52px; border-radius: 12px; border: 1.5px solid #C4CAD9; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800; }
+.letter.filled { background: #ECEDFF; border-color: #3B3FD8; }
+.passage { font-size: 16px; line-height: 1.7; }
+mark { background: #FFF4D1; padding: 0 2px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<header>
+  <a href="Workspace.dc.html">← Workspace</a>
+  <h1>AI tool outputs</h1>
+  <span class="note">Sample output of each AI tool in the workspace.</span>
+</header>
+<nav class="tabs" role="tablist" aria-label="AI tools">
+  <button class="tab" role="tab" data-tab="flashcards" aria-selected="true">Flashcards</button>
+  <button class="tab" role="tab" data-tab="quiz" aria-selected="false">Quiz</button>
+  <button class="tab" role="tab" data-tab="path" aria-selected="false">Learning path</button>
+  <button class="tab" role="tab" data-tab="mindmap" aria-selected="false">Mind map</button>
+  <button class="tab" role="tab" data-tab="games" aria-selected="false">Games</button>
+  <button class="tab" role="tab" data-tab="dialogue" aria-selected="false">Guided dialogue</button>
+  <button class="tab" role="tab" data-tab="cheat" aria-selected="false">Cheat sheet</button>
+  <button class="tab" role="tab" data-tab="mock" aria-selected="false">Mock exam</button>
+</nav>
+<main id="app"></main>
+<script>
+const FLASH = [
+  { front: 'What is the area of a circle?', back: 'A = πr², where r is the radius.' },
+  { front: 'What is a metaphor?', back: 'A direct comparison without “like” or “as”.' },
+  { front: 'What does the mitochondrion do?', back: 'It makes most of the cell’s ATP (energy).' }
+];
+const QUIZ = [
+  { q: 'Choose the word closest in meaning to “meticulous”.', c: ['Careless', 'Very careful about detail', 'Quick-tempered', 'Generous'], a: 1, why: '“Meticulous” means paying great attention to detail.' },
+  { q: 'Which is the capital of the Philippines?', c: ['Cebu', 'Manila', 'Davao', 'Iloilo'], a: 1, why: 'Manila is the capital city.' }
+];
+const PATH = [
+  { t: 'Parts of speech', s: 'done' }, { t: 'Sentence structure', s: 'done' },
+  { t: 'Reading for main idea', s: 'now' }, { t: 'Inferences from passages', s: 'lock' }, { t: 'Practice set', s: 'lock' }
+];
+const CHEAT = [
+  { h: 'Circles', l: ['Area = πr²', 'Circumference = 2πr', 'Inscribed angle = half the arc'] },
+  { h: 'Grammar', l: ['Subject-verb agreement', 'Use “a” before consonant sounds', 'Use “an” before vowel sounds'] },
+  { h: 'Cells', l: ['Mitochondria make ATP', 'Nucleus holds DNA', 'Ribosomes make proteins'] }
+];
+const VIEWS = {
+  flashcards() {
+    let i = 0, flipped = false;
+    return { html: `
+      <div class="card">
+        <div class="row"><span class="kicker">Flashcards · Card <span id="n"></span></span><span class="note">Generated from your reviewer</span></div>
+        <div class="flash" id="flash"></div>
+        <div class="row">
+          <button class="btn" id="prev">← Previous</button>
+          <button class="btn primary" id="flip">Flip card</button>
+          <button class="btn" id="next">Next →</button>
+        </div>
+      </div>`,
+      init() {
+        const draw = () => {
+          const c = FLASH[i];
+          const f = document.getElementById('flash');
+          f.className = 'flash' + (flipped ? ' back' : '');
+          f.textContent = flipped ? c.back : c.front;
+          document.getElementById('n').textContent = (i + 1) + ' of ' + FLASH.length;
+        };
+        document.getElementById('flip').onclick = () => { flipped = !flipped; draw(); };
+        document.getElementById('next').onclick = () => { i = (i + 1) % FLASH.length; flipped = false; draw(); };
+        document.getElementById('prev').onclick = () => { i = (i - 1 + FLASH.length) % FLASH.length; flipped = false; draw(); };
+        draw();
+      } };
+  },
+  quiz() {
+    let i = 0, picked = null;
+    return { html: `
+      <div class="card">
+        <div class="row"><span class="kicker">Quiz · Question <span id="n"></span></span><span class="note">Generated from your reviewer</span></div>
+        <div style="font-size:19px;font-weight:600;line-height:1.5" id="q"></div>
+        <div id="choices" style="display:flex;flex-direction:column;gap:10px"></div>
+        <div id="why"></div>
+        <div class="row"><button class="btn" id="prev">← Previous</button><button class="btn" id="next">Next →</button></div>
+      </div>`,
+      init() {
+        const draw = () => {
+          const it = QUIZ[i];
+          document.getElementById('n').textContent = (i + 1) + ' of ' + QUIZ.length;
+          document.getElementById('q').textContent = it.q;
+          const box = document.getElementById('choices');
+          box.innerHTML = '';
+          it.c.forEach((t, k) => {
+            const b = document.createElement('button');
+            b.className = 'choice' + (picked !== null && k === it.a ? ' right' : '') + (picked === k && k !== it.a ? ' wrong' : '');
+            b.textContent = String.fromCharCode(65 + k) + '. ' + t;
+            b.onclick = () => { if (picked === null) { picked = k; draw(); } };
+            box.appendChild(b);
+          });
+          document.getElementById('why').innerHTML = picked === null ? '' : '<div class="explain">' + (picked === it.a ? 'Correct. ' : 'Not quite. ') + it.why + '</div>';
+        };
+        document.getElementById('next').onclick = () => { i = (i + 1) % QUIZ.length; picked = null; draw(); };
+        document.getElementById('prev').onclick = () => { i = (i - 1 + QUIZ.length) % QUIZ.length; picked = null; draw(); };
+        draw();
+      } };
+  },
+  path() {
+    // Same winding path as the Subject page, built from the learner's uploaded reviewer.
+    // Each unit: topic books zig-zag down a dashed line and end in a unit exam. Click a node to open its lessons.
+    const UNITS = [
+      { title: 'Cells and Genetics', topics: [
+        { t: 'Cell structure', lessons: ['Parts of the cell', 'Plant vs animal cells', 'Cell transport'], done: 3 },
+        { t: 'Cell division', lessons: ['Mitosis', 'Meiosis', 'Common question types'], done: 1, current: true, review: 1 }
+      ] },
+      { title: 'Ecology', topics: [
+        { t: 'Food chains and webs', lessons: ['Producers and consumers', 'Energy pyramid', 'Common question types'], done: 0, locked: true },
+        { t: 'Ecosystems', lessons: ['Biotic and abiotic factors', 'Symbiosis', 'Common question types'], done: 0, locked: true }
+      ] }
+    ];
+    const book = (cover, spine) => `<g transform="rotate(-7 65 64)"><rect x="34" y="22" width="62" height="84" rx="6" fill="#FBF7EC" stroke="#10162F" stroke-width="3"/><rect x="28" y="18" width="62" height="86" rx="6" fill="${cover}" stroke="#10162F" stroke-width="3"/><rect x="28" y="18" width="10" height="86" rx="3" fill="${spine}"/><rect x="46" y="34" width="36" height="20" rx="4" fill="#FFFFFF" stroke="#10162F" stroke-width="2.5"/><line x1="51" y1="41" x2="77" y2="41" stroke="#10162F" stroke-width="2"/><line x1="51" y1="47" x2="70" y2="47" stroke="#10162F" stroke-width="2"/><line x1="46" y1="66" x2="80" y2="66" stroke="rgba(255,255,255,0.5)" stroke-width="2.5"/><line x1="46" y1="74" x2="76" y2="74" stroke="rgba(255,255,255,0.5)" stroke-width="2.5"/><path d="M70 100 v16 l6 -5 l6 5 v-16 z" fill="#FFC93C" stroke="#10162F" stroke-width="2.5"/></g>`;
+    const exam = `<g><rect x="30" y="22" width="64" height="86" rx="7" fill="#FFFFFF" stroke="#10162F" stroke-width="3"/><rect x="48" y="14" width="28" height="14" rx="4" fill="#C4CAD9" stroke="#10162F" stroke-width="3"/><rect x="40" y="44" width="10" height="10" rx="2" fill="none" stroke="#10162F" stroke-width="2.5"/><line x1="56" y1="49" x2="82" y2="49" stroke="#10162F" stroke-width="2.5"/><rect x="40" y="62" width="10" height="10" rx="2" fill="none" stroke="#10162F" stroke-width="2.5"/><line x1="56" y1="67" x2="82" y2="67" stroke="#10162F" stroke-width="2.5"/><rect x="40" y="80" width="10" height="10" rx="2" fill="none" stroke="#10162F" stroke-width="2.5"/><line x1="56" y1="85" x2="76" y2="85" stroke="#10162F" stroke-width="2.5"/><path d="M92 50 l10 -6 l4 7 l-24 44 l-9 4 l1 -10 z" fill="#FFC93C" stroke="#10162F" stroke-width="2.5"/></g>`;
+    const lock = `<g><circle cx="65" cy="30" r="14" fill="#FFFFFF" stroke="#C4CAD9" stroke-width="2"/><rect x="58" y="29" width="14" height="10" rx="2" fill="#8990A8"/><path d="M60.5 29 v-3 a4.5 4.5 0 0 1 9 0 v3" fill="none" stroke="#8990A8" stroke-width="2.5"/></g>`;
+    const flag = `<g><circle cx="102" cy="26" r="11" fill="#FFFFFF" stroke="#E3E7F0" stroke-width="1.5"/><path d="M99 33 v-14 h9 l-2 4 l2 4 h-9" fill="#D9361A" stroke="#D9361A" stroke-width="1.5" stroke-linejoin="round"/></g>`;
+    const tick = `<g><circle cx="102" cy="26" r="11" fill="#0F6B5A"/><path d="M97 26 l4 4 l7 -8" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/></g>`;
+    const STEP = 210;
+    const sections = UNITS.map((unit, si) => {
+      const items = unit.topics.map(u => ({ kind: 'topic', u })).concat([{ kind: 'exam' }]);
+      const allDone = unit.topics.every(u => u.done === u.lessons.length);
+      const pts = [];
+      const nodes = items.map((it, i) => {
+        const right = i % 2 === 0, x = right ? 62 : 38, y = 130 + i * STEP;
+        pts.push([x, y]);
+        const side = right ? `left: calc(${x}% + 72px); text-align: left;` : `right: calc(${100 - x}% + 72px); text-align: right;`;
+        const isExam = it.kind === 'exam', u = it.u || {};
+        const count = isExam ? 0 : u.lessons.length;
+        const current = !!u.current;
+        const halo = current ? '<ellipse cx="65" cy="112" rx="62" ry="26" fill="#DCDDFB"/>' : '<ellipse cx="65" cy="112" rx="44" ry="9" fill="rgba(16,22,47,0.08)"/>';
+        const art = isExam ? exam + (allDone ? '' : lock)
+          : book(u.locked ? '#C4CAD9' : '#3B3FD8', u.locked ? '#8990A8' : '#272AA8') + (u.locked ? lock : '') + (u.review ? flag : '') + (u.done === count ? tick : '');
+        const rows = isExam ? '' : u.lessons.map((l, j) => {
+          const done = j < u.done, now = current && j === u.done;
+          const dot = done ? 'background:#0F6B5A;color:#FFFFFF' : now ? 'background:#3B3FD8;color:#FFFFFF' : 'background:#F0F2F7;color:#4A5270';
+          return `<a href="${u.locked ? '#' : 'Lesson.dc.html'}" class="lp2-row" style="${now ? 'background:#ECEDFF' : ''}"><span class="lp2-dot" style="${dot}">${done ? '✓' : u.locked ? '🔒' : now ? '▶' : j + 1}</span><span style="flex:1">${l}</span><span class="lp2-meta">${done ? 'Done · +20 XP' : u.locked ? 'Locked' : now ? 'Continue · 15 min' : '15 min'}</span></a>`;
+        }).join('');
+        const cta = isExam ? (allDone ? 'Start unit exam' : 'Finish every topic to unlock') : u.locked ? 'Finish earlier topics to unlock' : u.done === count ? 'Review this topic' : current ? 'Continue lesson' : 'Start topic';
+        const href = isExam ? (allDone ? 'Assessment.dc.html?type=major' : '#') : u.locked ? '#' : 'Lesson.dc.html';
+        const pop = `<div class="lp2-pop" data-pop="${si}-${i}" ${current ? '' : 'hidden'}>${rows}<a href="${href}" class="lp2-cta${href === '#' ? ' off' : ''}">${cta}</a></div>`;
+        const pct = count ? Math.round(u.done / count * 100) : 0;
+        return `
+          <div class="lp2-node" style="left:${x}%; top:${y}px">
+            ${current ? '<span class="lp2-start">start</span>' : ''}
+            <button type="button" class="lp2-btn" data-node="${si}-${i}" aria-label="${isExam ? 'Unit exam' : u.t}"><svg width="130" height="130" viewBox="0 0 130 130" aria-hidden="true">${halo}${art}</svg></button>
+          </div>
+          <div class="lp2-label" style="top:${y - 34}px; ${side}">
+            <div class="lp2-title">${isExam ? unit.title + ' Exam' : u.t}</div>
+            <div class="lp2-sub">${isExam ? 'unit exam · 30 questions' : u.done + '/' + count + ' lessons'}</div>
+            ${u.review ? `<div class="lp2-warn">${u.review} to review first</div>` : ''}
+            ${!isExam && u.done > 0 && u.done < count ? `<div class="lp2-bar" style="${right ? '' : 'margin-left:auto'}"><i style="width:${pct}%"></i></div>` : ''}
+            ${pop}
+          </div>`;
+      }).join('');
+      let path = '';
+      pts.forEach(([x, y], i) => {
+        if (i === 0) { path = `M ${x} ${y + 40}`; return; }
+        const [px, py] = pts[i - 1], mid = (py + y) / 2;
+        path += ` C ${px} ${mid}, ${x} ${mid}, ${x} ${y - 40}`;
+      });
+      const h = 130 + (items.length - 1) * STEP + 110;
+      const done = unit.topics.reduce((a, u) => a + u.done, 0), total = unit.topics.reduce((a, u) => a + u.lessons.length, 0);
+      return `
+        <section class="lp2-sec">
+          <div class="lp2-head"><div><span class="lp2-kicker">UNIT ${si + 1}</span><h2>${unit.title}</h2></div><span class="lp2-count">${done}/${total} lessons</span></div>
+          <div class="lp2-track" style="height:${h}px">
+            <svg viewBox="0 0 100 ${h}" preserveAspectRatio="none" width="100%" height="${h}" class="lp2-line" aria-hidden="true"><path d="${path}" fill="none" stroke="#B9BEF5" stroke-width="2.5" stroke-dasharray="7 6" vector-effect="non-scaling-stroke"/></svg>
+            ${nodes}
+          </div>
+        </section>`;
+    }).join('');
+    return { html: `
+      <div class="card">
+        <div class="row"><span class="kicker">Learning path · Biology</span><span class="note">Made from your upload: <b>Biology reviewer.pdf</b> · 12 pages</span></div>
+        <div class="lp2-wrap">${sections}</div>
+      </div>`, init(root) {
+        const scope = root || document;
+        scope.querySelectorAll('.lp2-btn').forEach(b => b.onclick = () => {
+          const key = b.dataset.node;
+          scope.querySelectorAll('.lp2-pop').forEach(p => { p.hidden = p.dataset.pop === key ? !p.hidden : true; });
+        });
+      } };
+  },
+  mindmap() {
+    // Click a branch to read its content in the panel under the map.
+    const MAP = [
+      { b: 'Area', x: 120, y: 60, h: 'Area of a circle', pts: ['A = πr²', 'Square the radius first, then multiply by π.', 'r = 7 cm → A = 49π ≈ 153.9 cm²'] },
+      { b: 'Circumference', x: 360, y: 60, h: 'Circumference', pts: ['C = 2πr or C = πd', 'It is the distance around the circle.', 'd = 10 cm → C = 10π ≈ 31.4 cm'] },
+      { b: 'Arcs', x: 120, y: 220, h: 'Arcs and angles', pts: ['A central angle equals its arc.', 'An inscribed angle is half its arc.', 'Arc length = (θ ÷ 360) × 2πr'] },
+      { b: 'Sectors', x: 360, y: 220, h: 'Sectors', pts: ['A sector is a "pizza slice" of the circle.', 'Sector area = (θ ÷ 360) × πr²', 'θ = 90°, r = 4 → area = 4π'] }
+    ];
+    const lines = MAP.map(m => `<line x1="240" y1="140" x2="${m.x}" y2="${m.y}" stroke="#C4CAD9" stroke-width="2"/>`).join('');
+    const nodes = MAP.map((m, k) => `<g class="mm-node" data-k="${k}" tabindex="0" role="button" aria-label="${m.b}"><rect x="${m.x - 66}" y="${m.y - 18}" width="132" height="36" rx="12" fill="#ECEDFF" stroke="#3B3FD8" stroke-width="2"/><text x="${m.x}" y="${m.y + 5}" text-anchor="middle" font-size="14" font-weight="700" fill="#10162F">${m.b}</text></g>`).join('');
+    return { html: `
+      <div class="card">
+        <div class="row"><span class="kicker">Mind map · Circles</span><span class="note">Click a node to see its notes</span></div>
+        <svg viewBox="0 0 480 280" width="100%" style="max-width:640px;align-self:center" role="img" aria-label="Mind map of circles">
+          ${lines}
+          <g class="mm-node" data-k="-1" tabindex="0" role="button" aria-label="Circles"><rect x="170" y="118" width="140" height="44" rx="16" fill="#3B3FD8"/><text x="240" y="146" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF">Circles</text></g>
+          ${nodes}
+        </svg>
+        <div class="mm-detail" id="mmDetail" aria-live="polite"></div>
+      </div>`, init() {
+        const box = document.getElementById('mmDetail');
+        const pick = k => {
+          document.querySelectorAll('.mm-node').forEach(n => n.classList.toggle('on', n.dataset.k === String(k)));
+          if (k < 0) { box.innerHTML = `<h3>Circles</h3><p>Four ideas from your notes: ${MAP.map(m => m.b).join(', ')}. Click a branch for its formulas and an example.</p>`; return; }
+          const m = MAP[k];
+          box.innerHTML = `<h3>${m.h}</h3><ul>${m.pts.map(p => `<li>${p}</li>`).join('')}</ul>`;
+        };
+        document.querySelectorAll('.mm-node').forEach(n => {
+          n.onclick = () => pick(+n.dataset.k);
+          n.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(+n.dataset.k); } };
+        });
+        pick(0);
+      } };
+  },
+  games() {
+    // Same look and flow as the capstone tutor games (tutor-game-kit.jsx + tutor-games.css):
+    // a picker of category-coloured cards, then each game in a frame with a hint, the board,
+    // a footer (Check · score · Restart) and a "Completed!" card with a score ring and stars.
+    const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+    const shuffle = (a, seed = 7) => { const r = a.slice(); let x = seed; for (let i = r.length - 1; i > 0; i--) { x = (x * 9301 + 49297) % 233280; const j = Math.floor(x / 233280 * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+    const ico = n => `<i class="fa-solid fa-${n}" aria-hidden="true"></i>`;
+    const hint = t => `<p class="tg-hint">${t}</p>`;
+    const nav = (i, total, label, nextOff) => `<div class="tg-nav"><button class="tg-btn tg-icon" data-act="prev" aria-label="Previous ${label}" ${i === 0 ? 'disabled' : ''}>${ico('chevron-left')}</button><span><span class="tg-pill">${label[0].toUpperCase() + label.slice(1)} ${i + 1} of ${total}</span></span><button class="tg-btn tg-icon ${nextOff || i === total - 1 ? '' : 'tg-primary'}" data-act="next" aria-label="Next ${label}" ${nextOff || i === total - 1 ? 'disabled' : ''}>${ico('chevron-right')}</button></div>`;
+    const footer = (score, check, checkOff) => `<div class="tg-footer">${check ? `<button class="tg-btn tg-primary" data-act="check" ${checkOff ? 'disabled' : ''}>${ico('check')} ${check}</button>` : ''}<p class="tg-score" role="status">${score}</p><button class="tg-btn" data-act="restart">${ico('rotate-left')} Restart</button></div>`;
+    const celebrate = (right, total, noun) => {
+      const pct = total ? right / total : 0, stars = pct === 1 ? 3 : pct >= .7 ? 2 : pct >= .4 ? 1 : 0, ring = 2 * Math.PI * 34;
+      return `<div class="tg-result" role="status"><span class="tg-confetti">${ico(pct === 1 ? 'trophy' : pct >= .7 ? 'medal' : pct >= .4 ? 'dumbbell' : 'book-open')}</span><b class="tg-done">Completed!</b>
+        <div class="tg-ring"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" fill="none" stroke="var(--tg-soft)" stroke-width="8"/><circle cx="40" cy="40" r="34" fill="none" stroke="var(--tg)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${ring}" stroke-dashoffset="${ring * (1 - pct)}" transform="rotate(-90 40 40)"/></svg><span>${right}/${total}</span></div>
+        <span class="tg-stars" aria-label="${stars} of 3 stars">${[0, 1, 2].map(k => `<i class="fa-solid fa-star ${k < stars ? 'on' : ''}" aria-hidden="true"></i>`).join('')}</span>
+        <span class="note">${right} of ${total} ${noun}</span><button class="tg-btn tg-primary" data-act="restart">${ico('rotate-left')} Play again</button></div>`;
+    };
+    const feedback = (ok, text) => `<div class="tg-fb ${ok ? 'ok' : 'no'}">${ico(ok ? 'circle-check' : 'circle-xmark')}<div><b>${ok ? 'Correct!' : 'Not quite.'}</b> ${text}</div></div>`;
+
+    const G = [
+      { n: 'Myth or fact', c: 'recall', i: 'circle-check', d: 'Spot facts and misconceptions.', how: ['Read the statement.', 'Choose Myth or Fact.', 'Read why, then go to the next one.'],
+        data: [['Plant cells have a cell wall.', true, 'The cell wall is made of cellulose and gives support.'], ['Red blood cells have a nucleus.', false, 'Mature red blood cells lose their nucleus to make room for haemoglobin.'], ['Mitochondria release energy for the cell.', true, 'They release energy from food as ATP.'], ['Only animal cells have mitochondria.', false, 'Plant cells have mitochondria too.']],
+        init: () => ({ i: 0, a: {} }),
+        board(s) { const q = this.data[s.i], pick = s.a[s.i], n = Object.keys(s.a).length, right = this.data.filter((d, k) => s.a[k] === d[1]).length;
+          return hint('Decide whether each statement is a myth or a fact.') + `<div class="tg-statement">“${q[0]}”</div><div class="tg-two">${[['Myth', false, 'xmark'], ['Fact', true, 'check']].map(([l, v, ic]) => `<button class="tg-card tg-big ${pick == null ? '' : v === q[1] ? 'is-right' : pick === v ? 'is-wrong' : ''}" data-act="pick" data-v="${v}" ${pick == null ? '' : 'disabled'}>${ico(ic)} ${l}</button>`).join('')}</div>`
+            + (pick == null ? '' : feedback(pick === q[1], (q[1] ? 'Fact. ' : 'Myth. ') + q[2])) + nav(s.i, this.data.length, 'statement', pick == null) + (n === this.data.length ? celebrate(right, this.data.length, 'correct') : '') + footer(`${right} of ${n} correct · ${n} of ${this.data.length} answered`); },
+        on(act, el, s) { if (act === 'pick') s.a[s.i] = el.dataset.v === 'true'; } },
+
+      { n: 'Sorting & categorizing', c: 'organize', i: 'object-group', d: 'Drag items into the right groups.', how: ['Drag a card into a box, or tap a card and then a box.', 'Place every card.', 'Check your boxes.'],
+        groups: ['Plant cell only', 'Animal cell only', 'Both'], items: [['Cell wall', 0], ['Chloroplast', 0], ['Large central vacuole', 0], ['Centrioles', 1], ['Small vacuoles', 1], ['Nucleus', 2], ['Mitochondria', 2], ['Cell membrane', 2]],
+        init: () => ({ at: {}, pick: null, checked: false }),
+        board(s) { const items = shuffle(this.items, 11), pool = items.filter(it => s.at[it[0]] == null), right = items.filter(it => s.at[it[0]] === it[1]).length;
+          const card = it => `<button class="tg-card tg-chipcard ${s.pick === it[0] ? 'is-picked' : ''} ${s.checked ? (s.at[it[0]] === it[1] ? 'is-right' : 'is-wrong') : ''}" draggable="true" data-act="card" data-k="${esc(it[0])}">${ico('grip-vertical')} ${esc(it[0])}</button>`;
+          return hint('Drag each card into the box it belongs to, or tap a card and then a box.')
+            + `<div class="tg-boxes">${this.groups.map((g, gi) => { const placed = items.filter(it => s.at[it[0]] === gi); return `<div class="tg-box ${s.pick != null ? 'is-target' : ''}" data-act="box" data-g="${gi}"><span class="tg-boxhead">${g} <span class="tg-pill">${placed.length}</span></span>${placed.length ? `<div class="tg-wrap">${placed.map(card).join('')}</div>` : `<p class="tg-empty">${s.pick != null ? 'Tap to place it here' : 'Drop cards here'}</p>`}</div>`; }).join('')}</div>`
+            + `<div class="tg-pool" data-act="box" data-g="pool"><p class="tg-kick">Cards to sort <span class="tg-pill">${pool.length}</span></p>${pool.length ? `<div class="tg-poolgrid">${pool.map(it => `<button class="tg-cut ${s.pick === it[0] ? 'is-picked' : ''}" draggable="true" data-act="card" data-k="${esc(it[0])}">${esc(it[0])}</button>`).join('')}</div>` : '<p class="tg-empty tg-dash">All cards placed — check your boxes!</p>'}</div>`
+            + (s.checked && !pool.length ? celebrate(right, items.length, 'correctly grouped') : '') + footer(s.checked ? `${right} of ${items.length} correctly grouped` : `${items.length - pool.length} of ${items.length} placed`, 'Check answers', pool.length > 0); },
+        on(act, el, s) { if (act === 'card') { s.pick = s.pick === el.dataset.k ? null : el.dataset.k; return; } if (act === 'box' && s.pick != null) { s.at[s.pick] = el.dataset.g === 'pool' ? null : +el.dataset.g; s.pick = null; s.checked = false; } if (act === 'check') s.checked = true; },
+        drop(s, k, g) { s.at[k] = g === 'pool' ? null : +g; s.checked = false; } },
+
+      { n: 'Sequencing', c: 'organize', i: 'list-ol', d: 'Put steps or events in the correct order.', how: ['Drag the cards, or use the arrows, to reorder them.', 'Check the order.'],
+        right: ['Interphase: the cell copies its DNA', 'Prophase: chromosomes condense', 'Metaphase: chromosomes line up in the middle', 'Anaphase: chromatids pull apart', 'Telophase: two nuclei form', 'Cytokinesis: the cell splits in two'],
+        init() { return { order: shuffle(this.right, 5), checked: false }; },
+        board(s) { const ok = s.order.filter((x, k) => x === this.right[k]).length;
+          return hint('Put the stages of cell division in order. Drag a card, or use the arrows.') + `<ol class="tg-seq">${s.order.map((x, k) => `<li class="tg-card ${s.checked ? (x === this.right[k] ? 'is-right' : 'is-wrong') : ''}" draggable="true" data-k="${k}">${ico('grip-vertical')}<span class="tg-num">${k + 1}</span><span class="tg-grow">${x}</span><button class="tg-btn tg-icon tg-sm" data-act="up" data-k="${k}" aria-label="Move up" ${k ? '' : 'disabled'}>${ico('arrow-up')}</button><button class="tg-btn tg-icon tg-sm" data-act="down" data-k="${k}" aria-label="Move down" ${k < s.order.length - 1 ? '' : 'disabled'}>${ico('arrow-down')}</button></li>`).join('')}</ol>`
+            + (s.checked ? celebrate(ok, this.right.length, 'in the right place') : '') + footer(s.checked ? `${ok} of ${this.right.length} in the right place` : 'Arrange all steps, then check', 'Check order'); },
+        on(act, el, s) { const k = +el.dataset.k, o = s.order; if (act === 'up') [o[k - 1], o[k]] = [o[k], o[k - 1]]; if (act === 'down') [o[k + 1], o[k]] = [o[k], o[k + 1]]; if (act === 'up' || act === 'down') s.checked = false; if (act === 'check') s.checked = true; },
+        move(s, from, to) { const [x] = s.order.splice(from, 1); s.order.splice(to, 0, x); s.checked = false; } },
+
+      { n: 'Fill in the blank', c: 'recall', i: 'pen-to-square', d: 'Complete missing terms and ideas.', how: ['Type the missing word in each blank.', 'Use the word bank if you are stuck.', 'Check your answers.'],
+        data: [['The ', 'nucleus', ' holds the cell’s DNA.'], ['Plants make food in the ', 'chloroplast', '.'], ['The cell ', 'membrane', ' controls what enters and leaves the cell.'], ['Proteins are built by ', 'ribosomes', '.']],
+        init: () => ({ v: {}, checked: false }),
+        board(s) { const right = this.data.filter((d, k) => (s.v[k] || '').trim().toLowerCase() === d[1]).length;
+          return hint('Type the missing word in each sentence.') + `<div class="tg-bank"><span class="tg-kick">Word bank</span>${shuffle(this.data.map(d => d[1]), 3).map(w => `<span class="tg-chip">${w}</span>`).join('')}</div><ol class="tg-fill">${this.data.map((d, k) => { const ok = (s.v[k] || '').trim().toLowerCase() === d[1]; return `<li><span class="tg-num">${k + 1}</span><span>${d[0]}<input class="tg-blank ${s.checked ? (ok ? 'ok' : 'no') : ''}" data-k="${k}" value="${esc(s.v[k] || '')}" aria-label="Blank ${k + 1}" size="${d[1].length + 2}">${d[2]}${s.checked && !ok ? ` <span class="tg-ans">Answer: ${d[1]}</span>` : ''}</span></li>`; }).join('')}</ol>`
+            + (s.checked ? celebrate(right, this.data.length, 'blanks right') : '') + footer(s.checked ? `${right} of ${this.data.length} right` : `${Object.values(s.v).filter(x => x.trim()).length} of ${this.data.length} filled`, 'Check answers'); },
+        on(act, el, s) { if (act === 'check') s.checked = true; }, input(s, k, v) { s.v[k] = v; s.checked = false; } },
+
+      { n: 'Crossword puzzle', c: 'word', i: 'table-cells', d: 'Use lesson clues to fill an interlocking word grid.', how: ['Click a box and type; letters fill forward.', 'Use the clues for across and down.', 'Check the grid.'],
+        words: [['CELL', 1, 0, 'a', 1, 'Basic unit of life'], ['GENE', 0, 1, 'd', 2, 'Unit of heredity on DNA'], ['EGG', 3, 1, 'a', 3, 'Female sex cell'], ['LEAF', 1, 3, 'd', 4, 'Plant organ where most photosynthesis happens']],
+        init: () => ({ l: {}, checked: false }),
+        grid() { const g = {}, num = {}; this.words.forEach(([w, r, c, d, n]) => { num[r + ':' + c] = n; w.split('').forEach((ch, k) => { g[(d === 'd' ? r + k : r) + ':' + (d === 'a' ? c + k : c)] = ch; }); }); return { g, num }; },
+        board(s) { const { g, num } = this.grid(), keys = Object.keys(g), right = keys.filter(k => s.l[k] === g[k]).length;
+          const wordsOk = this.words.filter(([w, r, c, d]) => w.split('').every((ch, k) => s.l[(d === 'd' ? r + k : r) + ':' + (d === 'a' ? c + k : c)] === ch)).length;
+          let cells = ''; for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) { const k = r + ':' + c; cells += g[k] ? `<label class="tg-cell"><span>${num[k] || ''}</span><input maxlength="2" data-cell="${k}" value="${s.l[k] || ''}" aria-label="Row ${r + 1} column ${c + 1}" class="${s.checked ? (s.l[k] === g[k] ? 'ok' : 'no') : ''}"></label>` : '<span></span>'; }
+          return hint('Click a box and type; letters fill forward. Arrow keys move between boxes.') + `<div class="tg-crosswrap"><div class="tg-cross">${cells}</div></div><div class="tg-clues">${[['a', 'Across'], ['d', 'Down']].map(([d, t]) => `<section><h4 class="tg-kick">${t}</h4><ol>${this.words.filter(w => w[3] === d).map(w => `<li><span class="tg-num">${w[4]}</span><span class="tg-grow">${w[5]}</span><span class="tg-len">${w[0].length} letters</span></li>`).join('')}</ol></section>`).join('')}</div>`
+            + (s.checked ? celebrate(wordsOk, this.words.length, 'words correct') : '') + footer(s.checked ? `${wordsOk} of ${this.words.length} words correct · ${right} of ${keys.length} letters right` : `${keys.filter(k => s.l[k]).length} of ${keys.length} letters filled`, 'Check answers'); },
+        on(act, el, s) { if (act === 'check') s.checked = true; } },
+
+      { n: 'Hangman', c: 'word', i: 'circle-question', d: 'Guess a keyword from its definition.', how: ['Read the clue.', 'Guess letters to reveal the word.', 'You have 6 hearts.'],
+        data: [['NUCLEUS', 'The control center of the cell; it holds the DNA.'], ['OSMOSIS', 'Movement of water across a membrane.'], ['ENZYME', 'A protein that speeds up a reaction.']],
+        init: () => ({ i: 0, g: {} }),
+        board(s) { const [w, clue] = this.data[s.i], gs = s.g[s.i] || '', wrong = [...gs].filter(l => !w.includes(l)).length, solved = [...w].every(l => gs.includes(l)), lost = wrong >= 6;
+          const fin = this.data.every(([x], k) => { const q = s.g[k] || ''; return [...x].every(l => q.includes(l)) || [...q].filter(l => !x.includes(l)).length >= 6; });
+          const solvedN = this.data.filter(([x], k) => [...x].every(l => (s.g[k] || '').includes(l))).length;
+          const parts = ['M110 47V78', 'M110 54L92 68', 'M110 54L128 68', 'M110 78L94 100', 'M110 78L126 100'];
+          return hint('Guess letters to reveal the word before you run out of hearts.') + `<div class="tg-clue">${ico('lightbulb')}<span><b class="tg-kick">Clue</b>${clue}</span></div>
+            <svg viewBox="0 0 160 120" class="tg-gallows" aria-label="${wrong} of 6 incorrect guesses"><path d="M10 110H90M35 110V10H110V25M35 30L55 10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>${wrong > 0 ? '<circle cx="110" cy="36" r="11" fill="none" stroke="currentColor" stroke-width="3"/>' : ''}${parts.map((p, k) => wrong > k + 1 ? `<path d="${p}" stroke="currentColor" stroke-width="3"/>` : '').join('')}</svg>
+            <p class="tg-tiles">${[...w].map(l => `<span class="tg-tile ${gs.includes(l) ? '' : lost ? 'is-reveal' : 'is-blank'}">${gs.includes(l) || lost ? l : '_'}</span>`).join('')}</p>
+            <p class="tg-hearts">${Array.from({ length: 6 }, (_, k) => `<i class="fa-solid ${k < 6 - wrong ? 'fa-heart on' : 'fa-heart-crack'}" aria-hidden="true"></i>`).join('')}</p>
+            <div class="tg-keys">${[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(l => `<button class="tg-key ${gs.includes(l) ? (w.includes(l) ? 'is-hit' : 'is-miss') : ''}" data-act="key" data-l="${l}" ${gs.includes(l) || solved || lost ? 'disabled' : ''}>${l}</button>`).join('')}</div>
+            <p class="tg-status" role="status">${solved ? 'Correct!' : lost ? 'Answer: ' + w : (6 - wrong) + ' guesses left'}</p>` + nav(s.i, this.data.length, 'word') + (fin ? celebrate(solvedN, this.data.length, 'words solved') : '') + footer(`${solvedN} of ${this.data.length} solved`); },
+        on(act, el, s) { if (act === 'key') s.g[s.i] = (s.g[s.i] || '') + el.dataset.l; } },
+
+      { n: 'Unscramble', c: 'word', i: 'shuffle', d: 'Rearrange letters to reveal a term.', how: ['Read the clue.', 'Type the word the letters spell.'],
+        data: [['CHROMOSOME', 'Carries genes in the nucleus'], ['MITOSIS', 'Cell division that makes two identical cells'], ['CYTOPLASM', 'Jelly-like fluid that holds the organelles']],
+        init: () => ({ i: 0, a: {} }),
+        board(s) { const [w, clue] = this.data[s.i], ok = (s.a[s.i] || '').trim() === w, solvedN = this.data.filter(([x], k) => (s.a[k] || '').trim() === x).length, fin = this.data.every(([x], k) => (s.a[k] || '').trim().length >= x.length);
+          return hint('Rearrange the letters into the word the clue describes.') + `<div class="tg-clue">${ico('lightbulb')}<span><b class="tg-kick">Clue</b>${clue}</span></div><p class="tg-tiles">${shuffle([...w], s.i + 17).map((l, k) => `<span class="tg-tile" style="transform:rotate(${(k % 3 - 1) * 4}deg)">${l}</span>`).join('')}</p>
+            <input class="tg-wide" data-k="${s.i}" value="${esc(s.a[s.i] || '')}" aria-label="Unscrambled word"><p class="tg-status" role="status">${ok ? 'Correct!' : 'Use the clue to unscramble the letters.'}</p>` + nav(s.i, this.data.length, 'word') + (fin ? celebrate(solvedN, this.data.length, 'words solved') : '') + footer(`${solvedN} of ${this.data.length} solved`); },
+        input(s, k, v) { s.a[k] = v.toUpperCase(); } },
+
+      { n: 'Matching pairs', c: 'organize', i: 'link', d: 'Connect lesson terms with their definitions.', how: ['Tap a term, then the definition it matches.', 'Match every pair, then check.'],
+        data: [['Ribosome', 'Builds proteins'], ['Cell membrane', 'Controls what enters and leaves'], ['Vacuole', 'Stores water and food'], ['Chloroplast', 'Makes food using light'], ['Mitochondrion', 'Releases energy as ATP']],
+        init: () => ({ link: {}, pick: null, checked: false }),
+        board(s) { const COL = ['#2f7ee0', '#d6436b', '#d98a00', '#7c4ddb', '#1f9d74'], defs = shuffle(this.data.map((d, k) => [d[1], k]), 9), right = Object.entries(s.link).filter(([t, d]) => +t === d).length, n = Object.keys(s.link).length;
+          const colorOf = t => COL[+t];
+          return hint('Tap a term, then tap the definition it matches. Tap a matched term to undo.') + `<div class="tg-match"><div>${this.data.map((d, k) => { const linked = s.link[k] != null; return `<button class="tg-card ${s.pick === k ? 'is-picked' : ''} ${s.checked && linked ? (s.link[k] === k ? 'is-right' : 'is-wrong') : ''}" data-act="term" data-k="${k}" ${linked && !s.checked ? `style="border-color:${colorOf(k)}"` : ''}><span class="tg-num">${String.fromCharCode(65 + k)}</span><span class="tg-grow">${d[0]}</span>${linked ? `<span class="tg-dot" style="background:${colorOf(k)}"></span>` : ''}</button>`; }).join('')}</div>
+            <div>${defs.map(([t, k]) => { const by = Object.keys(s.link).find(x => s.link[x] === k); return `<button class="tg-card" data-act="def" data-k="${k}" ${by != null ? `style="border-color:${colorOf(by)}"` : ''}>${by != null ? `<span class="tg-dot" style="background:${colorOf(by)}"></span><span class="tg-num">${String.fromCharCode(65 + +by)}</span>` : ''}<span class="tg-grow">${t}</span></button>`; }).join('')}</div></div>`
+            + (s.checked ? celebrate(right, this.data.length, 'pairs matched') : '') + footer(s.checked ? `${right} of ${this.data.length} pairs correct` : `${n} of ${this.data.length} matched`, 'Check answers', n < this.data.length); },
+        on(act, el, s) { const k = +el.dataset.k; if (act === 'term') { if (s.link[k] != null) { delete s.link[k]; s.checked = false; } else s.pick = s.pick === k ? null : k; } if (act === 'def' && s.pick != null) { Object.keys(s.link).forEach(t => { if (s.link[t] === k) delete s.link[t]; }); s.link[s.pick] = k; s.pick = null; s.checked = false; } if (act === 'check') s.checked = true; } },
+
+      { n: 'Branching story', c: 'decision', i: 'code-branch', d: 'Make choices and explore different outcomes.', how: ['Read each scene.', 'Choose what you would do.', 'Undo a choice at any time.'],
+        role: 'lab partner', depth: 3,
+        nodes: { a: ['Your onion-skin slide looks blurry under the microscope.', [['Turn the fine focus knob slowly', 'b', 'Fine focus sharpens without moving the lens far.'], ['Switch straight to the highest lens', 'c', 'High power has a tiny field and is easy to crash into the slide.']]],
+          b: ['The cell walls are sharp now. Each cell has a dark dot. Your partner says it is a chloroplast.', [['Say it is the nucleus', 'd', 'Right — the dark round body is the nucleus.'], ['Agree it is a chloroplast', 'e', 'Onion bulbs grow underground, so they have no chloroplasts.']]],
+          c: ['The view turns dark and the lens nearly cracks the slide.', [['Go back to low power and refocus', 'b', 'Always start on low power, then move up.'], ['Keep turning the coarse knob', 'f', 'Coarse focus on high power can break the slide.']]],
+          d: ['You label the nucleus and cell wall correctly and finish early.', [], 'best', 'Clear, careful observation'],
+          e: ['Your drawing labels a chloroplast that is not there. The teacher asks you to redo it.', [], 'ok', 'Redo the drawing'],
+          f: ['The slide cracks. You need a new sample and lose time.', [], 'bad', 'Broken slide'] },
+        init: () => ({ path: [] }),
+        board(s) { let id = 'a'; const taken = []; s.path.forEach(ch => { const c = this.nodes[id][1][ch]; taken.push(c); id = c[1]; }); const node = this.nodes[id], end = !node[1].length, last = taken[taken.length - 1];
+          const OUT = { best: ['Best ending', 'trophy', '#1f9d74'], ok: ['Okay ending', 'face-smile', '#d98a00'], bad: ['Tough ending', 'triangle-exclamation', '#e0475f'] };
+          return hint('Read each scene and choose what you would do. You can undo a decision at any time.') + `<p class="tg-role">${ico('user-tie')} You play the <b>${this.role}</b>.</p>
+            <div class="tg-progcard"><div class="tg-row"><b>${ico(end ? 'flag-checkered' : 'map')} ${end ? 'Ending reached' : `Step ${s.path.length + 1} of up to ${this.depth}`}</b><span class="note">${s.path.length} decision${s.path.length === 1 ? '' : 's'} made</span></div><div class="tg-bar"><span style="width:${(end ? 1 : s.path.length / this.depth) * 100}%"></span></div>${taken.length ? `<ol class="tg-path">${taken.map((c, k) => `<li>${k ? '<span>→</span>' : ''}<span class="tg-chip2">${k + 1}. ${c[0]}</span></li>`).join('')}</ol>` : ''}</div>
+            ${last ? `<div class="tg-chose"><span class="tg-kick">You chose</span><b>“${last[0]}”</b><p>${ico('lightbulb')} ${last[2]}</p></div>` : ''}
+            ${end ? `<div class="tg-result tg-left"><div class="tg-row" style="justify-content:flex-start;gap:12px"><span class="tg-confetti" style="color:${OUT[node[2]][2]}">${ico(OUT[node[2]][1])}</span><div><span class="tg-kick">${OUT[node[2]][0]}</span><b class="tg-done">${node[3]}</b></div></div><p>${node[0]}</p>${node[2] === 'best' ? `<p><b>${ico('trophy')} You found the best ending</b> — your choices applied the lesson well.</p>` : '<p class="note">This story has 3 endings. Undo or restart to find the best one.</p>'}<p><b>Lesson takeaway:</b> start on low power, focus carefully, and remember onion cells have no chloroplasts.</p></div>`
+              : `<p class="tg-scene">${node[0]}</p><p class="tg-kick">What do you do?</p><div class="tg-choices">${node[1].map((c, k) => `<button class="tg-card" data-act="go" data-k="${k}">${c[0]}</button>`).join('')}</div>`}
+            <div class="tg-footer"><button class="tg-btn" data-act="undo" ${s.path.length ? '' : 'disabled'}>${ico('reply')} Undo</button><p class="tg-score">${end ? `Ending reached in ${s.path.length} decisions` : `${s.path.length} decisions made`}</p><button class="tg-btn" data-act="restart">${ico('rotate-left')} Restart</button></div>`; },
+        on(act, el, s) { if (act === 'go') s.path.push(+el.dataset.k); if (act === 'undo') s.path.pop(); } },
+
+      { n: 'Simulation / role-play', c: 'decision', i: 'coins', d: 'Make decisions within a budget and other constraints.', how: ['Each round, pick one option.', 'Watch your budget and learning bars.', 'Stay within budget and reach the learning goal.'],
+        rounds: [['Your class needs to see cells. What do you get?', [['Rent 2 microscopes', -250, 30], ['Use a phone magnifier app', -20, 10], ['Borrow from the science club', -60, 25]]],
+          ['You need samples to look at.', [['Buy prepared slides', -150, 25], ['Make onion and cheek slides', -40, 20], ['Skip samples, use pictures', 0, 5]]],
+          ['How will students record what they see?', [['Print a guided worksheet', -50, 20], ['Draw in notebooks', 0, 10], ['Buy a lab manual', -120, 15]]]],
+        start: 400, minLearn: 50,
+        init: () => ({ picks: [] }),
+        board(s) { const spent = s.picks.reduce((a, p, k) => a - this.rounds[k][1][p][1], 0), learn = s.picks.reduce((a, p, k) => a + this.rounds[k][1][p][2], 0), left = this.start - spent, r = s.picks.length, end = r === this.rounds.length;
+          const bar = (lbl, v, max, min, unit, col) => `<div class="tg-res"><div class="tg-row"><b>${lbl}</b><span>${unit}${v}${min != null ? ` · goal ${unit}${min}` : ''}</span></div><div class="tg-bar tg-thick"><span style="width:${Math.max(0, Math.min(100, v / max * 100))}%;background:${col}"></span>${min != null ? `<i style="left:${min / max * 100}%"></i>` : ''}</div></div>`;
+          const won = left >= 0 && learn >= this.minLearn;
+          return hint('Plan a cell-observation lab. Each round, choose one option. Stay within budget and reach the learning goal.') + `<p class="tg-role">${ico('user-tie')} You play the <b>lab leader</b> with a <b>₱${this.start}</b> budget.</p>${bar('Budget left', left, this.start, null, '₱', left < 0 ? '#e0475f' : '#1f9d74')}${bar('Learning value', learn, 80, this.minLearn, '', '#d6436b')}
+            ${end ? `<div class="tg-result tg-left"><div class="tg-row" style="justify-content:flex-start;gap:12px"><span class="tg-confetti">${ico(won ? 'trophy' : 'triangle-exclamation')}</span><div><span class="tg-kick">${won ? 'Goal reached' : 'Goal missed'}</span><b class="tg-done">${won ? 'Your lab worked!' : left < 0 ? 'Over budget' : 'Not enough learning'}</b></div></div><p>You spent ₱${spent} and reached ${learn} learning points (goal ${this.minLearn}).</p><p><b>Takeaway:</b> cheap hands-on samples, like onion and cheek cells, often teach as much as expensive kits.</p></div>`
+              : `<span><span class="tg-pill">Round ${r + 1} of ${this.rounds.length}</span></span><p class="tg-scene">${this.rounds[r][0]}</p><div class="tg-choices">${this.rounds[r][1].map((o, k) => `<button class="tg-card" data-act="opt" data-k="${k}"><span class="tg-grow">${o[0]}</span><span class="tg-delta neg">${o[1] ? '−₱' + -o[1] : '₱0'}</span><span class="tg-delta pos">+${o[2]} learning</span></button>`).join('')}</div>`}
+            <div class="tg-footer"><button class="tg-btn" data-act="undo" ${r ? '' : 'disabled'}>${ico('reply')} Undo</button><p class="tg-score">${r} of ${this.rounds.length} rounds</p><button class="tg-btn" data-act="restart">${ico('rotate-left')} Restart</button></div>`; },
+        on(act, el, s) { if (act === 'opt') s.picks.push(+el.dataset.k); if (act === 'undo') s.picks.pop(); } },
+
+      { n: 'Two truths and a lie', c: 'decision', i: 'user-secret', d: 'Find the false statement in each group of three.', how: ['Read the three statements.', 'Two are true. Pick the lie.'],
+        data: [[['DNA is found in the nucleus.', 'Bacteria have a nucleus.', 'All cells come from other cells.'], 1, 'Bacteria are prokaryotes, so they have no nucleus.'], [['Plant cells have mitochondria.', 'Ribosomes make proteins.', 'Animal cells have a cell wall.'], 2, 'Only plant, fungal and bacterial cells have a cell wall.'], [['Meiosis makes 4 cells.', 'Mitosis makes 2 identical cells.', 'Sex cells have the full set of chromosomes.'], 2, 'Sex cells have half the chromosomes.']],
+        init: () => ({ i: 0, a: {} }),
+        board(s) { const [st, lie, why] = this.data[s.i], pick = s.a[s.i], n = Object.keys(s.a).length, score = this.data.filter((d, k) => s.a[k] === d[1]).length;
+          return hint('Two statements are true. Choose the one that is false.') + `<div class="tg-choices">${st.map((x, k) => `<button class="tg-card ${pick == null ? '' : k === lie ? 'is-right' : pick === k ? 'is-wrong' : ''}" data-act="pick" data-k="${k}" ${pick == null ? '' : 'disabled'}><span class="tg-num">${String.fromCharCode(65 + k)}</span><span class="tg-grow">${x}</span>${pick != null && k === lie ? '<span class="tg-len">The lie</span>' : ''}</button>`).join('')}</div>`
+            + (pick == null ? '' : `<div class="tg-explain"><b>${pick === lie ? 'Correct—you found the lie!' : 'Not quite. Review the explanation.'}</b> ${why}</div>`) + nav(s.i, this.data.length, 'round', pick == null) + (n === this.data.length ? celebrate(score, this.data.length, 'lies found') : '') + footer(`${score} of ${n} correct · ${n} of ${this.data.length} answered`); },
+        on(act, el, s) { if (act === 'pick') s.a[s.i] = +el.dataset.k; } }
+    ];
+    const CATLABEL = { recall: 'Recall', organize: 'Organize', word: 'Word games', decision: 'Decision & scenario' };
+    return { html: `
+      <div class="card">
+        <div class="row"><span class="kicker">Games · Biology: cells</span><span class="note">11 games · made from <b>Biology reviewer.pdf</b></span></div>
+        <div class="tg-picker">${G.map((g, k) => `<div class="tg-pick tg-cat-${g.c}" data-g="${k}" role="button" tabindex="0" aria-pressed="false"><div class="tg-row"><span class="tg-badge">${ico(g.i)}</span><span class="tg-chip">${CATLABEL[g.c]}</span><button class="tg-btn tg-icon tg-info" data-info="${k}" aria-label="How to play ${g.n}">${ico('circle-info')}</button></div><b>${g.n}</b><span class="note">${g.d}</span></div>`).join('')}</div>
+        <div id="gHelp"></div>
+        <div id="gPlay"></div>
+      </div>`, init() {
+        const play = document.getElementById('gPlay');
+        let cur = 0, s = null;
+        const draw = () => {
+          const g = G[cur];
+          play.innerHTML = `<section class="tg-frame tg-cat-${g.c}"><header class="tg-head"><span class="tg-badge">${ico(g.i)}</span><span class="tg-grow"><span class="tg-kick">${CATLABEL[g.c]}</span><b>${g.n}</b></span><span class="tg-pill">Saved to Library</span></header><div class="tg-body">${g.board(s)}</div></section>`;
+          const body = play.querySelector('.tg-body');
+          body.querySelectorAll('input[data-k]').forEach(inp => inp.oninput = () => { g.input(s, inp.dataset.k, inp.value); const pos = inp.selectionStart, key = inp.dataset.k; draw(); const again = play.querySelector(`input[data-k="${key}"]`); if (again) { again.focus(); again.setSelectionRange(pos, pos); } });
+          // Crossword: typing fills forward, arrow keys move.
+          body.querySelectorAll('input[data-cell]').forEach(inp => {
+            inp.oninput = () => { const key = inp.dataset.cell; s.l[key] = inp.value.toUpperCase().replace(/[^A-Z]/g, '').slice(-1); s.checked = false; draw(); const all = [...play.querySelectorAll('input[data-cell]')]; const at = all.findIndex(x => x.dataset.cell === key); (s.l[key] ? all[at + 1] || all[at] : all[at]).focus(); };
+            inp.onkeydown = e => { const [r, c] = inp.dataset.cell.split(':').map(Number); const m = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowDown: [1, 0], ArrowUp: [-1, 0] }[e.key]; if (m) { e.preventDefault(); const nx = body.querySelector(`input[data-cell="${r + m[0]}:${c + m[1]}"]`); if (nx) nx.focus(); } };
+          });
+          // Drag and drop for sorting and sequencing; the tap fallback stays.
+          let drag = null;
+          body.querySelectorAll('[draggable="true"]').forEach(d => { d.ondragstart = e => { drag = d; e.dataTransfer.setData('text/plain', d.dataset.k); d.classList.add('is-dragging'); }; d.ondragend = () => d.classList.remove('is-dragging'); });
+          if (g.drop) body.querySelectorAll('[data-act="box"]').forEach(b => { b.ondragover = e => { e.preventDefault(); b.classList.add('is-over'); }; b.ondragleave = () => b.classList.remove('is-over'); b.ondrop = e => { e.preventDefault(); e.stopPropagation(); if (drag) { g.drop(s, drag.dataset.k, b.dataset.g); s.pick = null; draw(); } }; });
+          if (g.move) body.querySelectorAll('.tg-seq li').forEach(li => { li.ondragover = e => e.preventDefault(); li.ondrop = e => { e.preventDefault(); if (drag) { g.move(s, +drag.dataset.k, +li.dataset.k); draw(); } }; });
+        };
+        play.addEventListener('click', e => {
+          const el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
+          e.stopPropagation();
+          const act = el.dataset.act, g = G[cur];
+          if (act === 'restart') s = g.init();
+          else if (act === 'prev') s.i--;
+          else if (act === 'next') s.i++;
+          else if (g.on) g.on(act, el, s);
+          draw();
+        });
+        const open = k => {
+          cur = k; s = G[k].init();
+          document.querySelectorAll('.tg-pick').forEach(p => p.setAttribute('aria-pressed', String(+p.dataset.g === k)));
+          document.getElementById('gHelp').innerHTML = '';
+          draw();
+        };
+        document.querySelectorAll('.tg-pick').forEach(p => {
+          p.onclick = e => {
+            const info = e.target.closest('[data-info]');
+            if (info) { const g = G[+info.dataset.info]; document.getElementById('gHelp').innerHTML = `<div class="tg-help tg-cat-${g.c}"><div class="tg-row"><b>${ico(g.i)} How to play ${g.n}</b><button class="tg-btn tg-icon" aria-label="Close" onclick="this.closest('.tg-help').remove()">${ico('xmark')}</button></div><ol>${g.how.map(h => `<li>${h}</li>`).join('')}</ol></div>`; return; }
+            open(+p.dataset.g);
+          };
+          p.onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === p) { e.preventDefault(); open(+p.dataset.g); } };
+        });
+        open(0);
+      } };
+  },
+  dialogue() {
+    // Same flow as the capstone Feynman dialogue: intro -> parts -> teach-back turns -> summary with rubric.
+    const PARTS = ['Cell membrane', 'Nucleus', 'Mitochondria'];
+    const TURNS = [
+      { part: 0, fmt: 'explain', fb: 'Let\u2019s start with the edge of the cell.', q: 'Explain what the cell membrane does, as if teaching a friend who has never heard of it.' },
+      { part: 1, fmt: 'analogy', fb: '**Clear:** you said it lets some things in and keeps others out. **Missing:** the word for this, *selectively permeable*. A simpler way: it works like a security guard at a gate.', q: 'Now make an analogy for the nucleus. What is it like, and where does the comparison break down?' },
+      { part: 2, fmt: 'misconception', fb: '**Clear:** "the boss of the cell" is a good start, and you said it holds DNA. **To add:** the nucleus directs the cell by sending instructions, not by doing the work itself.', q: 'Spot the mistake: "Mitochondria make energy out of nothing." What is wrong, and what is the correct idea?' }
+    ];
+    const TITLE = { explain: 'Explain it simply', analogy: 'Make an analogy', misconception: 'Spot the mistake' };
+    const HOLDER = { explain: 'Explain it simply, as if teaching a friend…', analogy: 'It\u2019s like… and here\u2019s where the comparison breaks down…', misconception: 'What\u2019s the mistake, and what\u2019s the correct idea?…' };
+    const RUBRIC = [['Accuracy', 3, 'Answers are correct, with at most minor slips.'], ['Understanding', 3, 'Explains why in their own words for most questions.'], ['Use of lesson terms', 2, 'Uses a few terms, some loosely or incorrectly.'], ['Application', 3, 'Applies the ideas correctly to the questions asked.']];
+    const LV = ['Beginning', 'Developing', 'Proficient', 'Excellent'], LC = ['#D9361A', '#E07B00', '#3B3FD8', '#0F6B5A'];
+    const md = s => s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
+    return { html: `
+      <div class="card gd">
+        <div class="row"><span class="kicker">Guided dialogue · Feynman technique</span><span class="note">Made from <b>Biology reviewer.pdf</b></span></div>
+        <div class="gd-shell">
+          <div class="gd-top" id="gdTop" hidden></div>
+          <div class="gd-body" id="gdBody"></div>
+          <form class="gd-compose" id="gdForm" hidden>
+            <div class="gd-tips"><span>Use everyday words</span><span>Say why it matters</span><span>Give an example</span></div>
+            <textarea id="gdIn" rows="2" aria-label="Your answer"></textarea>
+            <div class="gd-guard" id="gdGuard" role="alert"></div>
+            <div class="gd-row"><button type="button" class="btn gd-pill" id="gdHint">✦ Hint</button><span class="note" id="gdCount"></span><button class="btn primary gd-send" aria-label="Send answer">↑</button></div>
+            <div class="gd-foot note">REBYU AI can make mistakes · check your lesson materials</div>
+          </form>
+        </div>
+      </div>`, init() {
+        const body = document.getElementById('gdBody'), top = document.getElementById('gdTop'), form = document.getElementById('gdForm'), inp = document.getElementById('gdIn');
+        let turn = 0;
+        const tutorCard = t => `<div class="gd-msg"><span class="gd-dot">✦</span><div class="gd-card"><div class="gd-cardhead"><span>REBYU AI TUTOR</span></div>${t.fb ? `<p>${md(t.fb)}</p>` : ''}<div class="gd-q"><span>${TITLE[t.fmt]}</span><b>${t.q}</b></div></div></div>`;
+        const drawTop = done => {
+          const cur = Math.min(turn, PARTS.length - 1);
+          top.innerHTML = `<div class="gd-part"><b>${done ? 'All parts covered' : 'Part ' + (cur + 1) + ' of ' + PARTS.length}</b><span class="note">${done ? '' : '· ' + PARTS[cur]}</span></div><div class="gd-bars">${PARTS.map((p, i) => `<i class="${done || i < cur ? 'done' : i === cur ? 'now' : ''}"></i>`).join('')}</div>`;
+        };
+        const ask = () => { body.insertAdjacentHTML('beforeend', tutorCard(TURNS[turn])); inp.placeholder = HOLDER[TURNS[turn].fmt]; drawTop(false); body.scrollTop = body.scrollHeight; };
+        const summary = () => {
+          drawTop(true); form.hidden = true;
+          body.insertAdjacentHTML('beforeend', `<div class="gd-sum"><b>✦ Session summary</b><p>You explained all three parts in your own words. Your analogy for the nucleus was strong.</p><b>Strengths</b><ul><li>Clear, everyday language</li><li>Good use of examples</li></ul><b>Areas for improvement</b><ul><li>Use the exact terms: <em>selectively permeable</em>, <em>ATP</em></li></ul>
+            <div class="gd-rub"><div class="row"><b>Rubric</b><span class="note">${RUBRIC.reduce((a, r) => a + r[1], 0)} / 16</span></div>${RUBRIC.map(r => `<div class="gd-crit"><div class="row"><b>${r[0]}</b><span class="note">${r[1]} · ${LV[r[1] - 1]}</span></div><div class="gd-lv">${[0, 1, 2, 3].map(k => `<i style="background:${k < r[1] ? LC[r[1] - 1] : '#E3E7F0'}"></i>`).join('')}</div><span class="note">${r[2]}</span></div>`).join('')}</div>
+            <button type="button" class="btn primary" id="gdAgain">↻ Try again</button></div>`);
+          document.getElementById('gdAgain').onclick = intro;
+          body.scrollTop = body.scrollHeight;
+        };
+        const send = text => {
+          body.insertAdjacentHTML('beforeend', `<div class="gd-me">${text.replace(/</g, '&lt;')}</div>`);
+          inp.value = ''; document.getElementById('gdCount').textContent = '';
+          turn++;
+          setTimeout(() => turn < TURNS.length ? ask() : summary(), 350);
+        };
+        const intro = () => {
+          turn = 0; top.hidden = true; form.hidden = true;
+          body.innerHTML = `<div class="gd-intro"><div class="gd-introhead"><span class="gd-big">💬</span><div><span class="kicker" style="color:#3B3FD8">Feynman technique</span><h3>Teach it back: Parts of the cell</h3></div></div>
+            <p>If you can explain an idea simply, you understand it. If you can\u2019t, the gaps show you exactly what to review.</p>
+            <ol class="gd-steps"><li><span>1</span><div><b>The tutor picks one idea</b><span class="note">and asks it a different way each time: explain, compare, apply, analogy, spot the mistake, or why.</span></div></li><li><span>2</span><div><b>You explain it simply</b><span class="note">in plain words, as if teaching a friend who has never heard of it.</span></div></li><li><span>3</span><div><b>You get gap feedback</b><span class="note">what was clear, what was missing or jargon, and a simpler way to say it.</span></div></li></ol>
+            <div class="gd-tips"><span>About 10 minutes</span><span>Summary + rubric at the end</span><span>Stuck? Tap hint</span></div>
+            <button type="button" class="btn primary" id="gdStart">✦ Start dialogue</button></div>`;
+          document.getElementById('gdStart').onclick = () => { body.innerHTML = ''; top.hidden = false; form.hidden = false; ask(); };
+        };
+        form.onsubmit = e => {
+          e.preventDefault();
+          const v = inp.value.trim(), words = v.match(/[a-z]{2,}/gi) || [];
+          const guard = document.getElementById('gdGuard');
+          if (/(tell|give|show) me (the )?answer/i.test(v)) { guard.textContent = 'I won\u2019t give the answer away. Explaining it yourself is how it sticks. Tap hint for a clue.'; return; }
+          if (words.length < 5) { guard.textContent = 'Give it a bit more: explain it in a sentence or two, as if teaching a friend.'; return; }
+          guard.textContent = ''; send(v);
+        };
+        inp.oninput = () => { const n = inp.value.trim() ? inp.value.trim().split(/\s+/).length : 0; document.getElementById('gdCount').textContent = n ? n + ' words · aim for 2–4 sentences' : ''; };
+        inp.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } };
+        document.getElementById('gdHint').onclick = () => body.insertAdjacentHTML('beforeend', `<div class="gd-msg"><span class="gd-dot">✦</span><div class="gd-card"><p><strong>Hint:</strong> think about what it lets in, what it keeps out, and why the cell needs that.</p></div></div>`);
+        intro();
+      } };
+  },
+  cheat() {
+    // One-page review sheet: formulas, key terms, a comparison table, common traps and memory tricks.
+    return { html: `
+      <div class="card cs">
+        <div class="row"><div><span class="kicker">Cheat sheet · Biology: the cell</span><h3 class="cs-title">Cells at a glance</h3></div><div class="g-btns"><span class="note">From <b>Biology reviewer.pdf</b> · pages 1–12</span><button class="btn" onclick="window.print()">🖨 Print</button></div></div>
+        <div class="cs-grid">
+          <section class="cs-box" style="--c:#3B3FD8"><h4>🔑 Key terms</h4><dl>
+            <dt>Cell membrane</dt><dd>Controls what enters and leaves (selectively permeable).</dd>
+            <dt>Nucleus</dt><dd>Holds DNA; directs the cell.</dd>
+            <dt>Mitochondria</dt><dd>Release energy as ATP.</dd>
+            <dt>Ribosome</dt><dd>Builds proteins.</dd>
+            <dt>Chloroplast</dt><dd>Makes food by photosynthesis (plants only).</dd></dl></section>
+          <section class="cs-box" style="--c:#0F6B5A"><h4>⚗️ Must-know equations</h4>
+            <div class="cs-eq">6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂</div><div class="note">Photosynthesis · in chloroplasts</div>
+            <div class="cs-eq">C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP</div><div class="note">Cellular respiration · in mitochondria</div></section>
+          <section class="cs-box wide" style="--c:#7A3FD8"><h4>🆚 Plant vs animal cell</h4>
+            <table class="cs-table"><thead><tr><th>Part</th><th>Plant</th><th>Animal</th></tr></thead><tbody>
+            <tr><td>Cell wall</td><td>✓</td><td>✗</td></tr><tr><td>Chloroplasts</td><td>✓</td><td>✗</td></tr><tr><td>Vacuole</td><td>One large</td><td>Small, many</td></tr><tr><td>Centrioles</td><td>✗</td><td>✓</td></tr><tr><td>Shape</td><td>Fixed, boxy</td><td>Round, flexible</td></tr></tbody></table></section>
+          <section class="cs-box" style="--c:#D9361A"><h4>⚠️ Common traps</h4><ul>
+            <li>Bacteria have <b>no</b> nucleus, but they still have DNA and ribosomes.</li>
+            <li>Plant cells have mitochondria too, not only chloroplasts.</li>
+            <li>Mitosis makes 2 identical cells; meiosis makes 4 sex cells.</li></ul></section>
+          <section class="cs-box" style="--c:#B07A00"><h4>🧠 Memory tricks</h4><ul>
+            <li><b>PMAT</b>: Prophase, Metaphase, Anaphase, Telophase.</li>
+            <li>"<b>Mighty mitochondria</b>" are the powerhouse.</li>
+            <li>Ribo<b>some</b> makes <b>some</b> proteins.</li></ul></section>
+        </div>
+        <div class="cs-foot note">AI-generated from your upload. Check it against your files.</div>
+      </div>`, init() {} };
+  },
+  mock() {
+    return { html: `
+      <div class="card">
+        <div class="row"><span class="kicker">Create mock exam</span><span class="note">Generated exams open in the assessment page</span></div>
+        <p class="note">A generated mock exam uses the same question types as the Assessment page, with a timer per subject.</p>
+        <a class="btn primary" href="Assessment.dc.html?type=mock" style="text-decoration:none;align-self:flex-start">Open a sample mock exam</a>
+      </div>`, init() {} };
+  }
+};
+function show(name) {
+  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.tab === name)));
+  const view = VIEWS[name]();
+  document.getElementById('app').innerHTML = view.html;
+  view.init();
+}
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => show(t.dataset.tab)));
+show('flashcards');
+</script>
+</body>
+</html>

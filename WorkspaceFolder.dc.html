@@ -242,7 +242,7 @@ mine.unshift(...mocks);
 const sheet = window.rebyuCheatSheets.item(st.ws);
 if (sheet) mine.unshift(sheet);
 const KINDS = [['all', 'All'], ['FLASHCARDS', 'Flashcards'], ['QUIZ', 'Quizzes'], ['MOCK EXAM', 'Mock exams'], ['MIND MAP', 'Mind maps'], ['GAME', 'Games'], ['COURSE', 'Learning paths'], ['CHEAT SHEET', 'Cheat sheet']];
-const TOOLS = [['flash', 'Flashcards', '🗂', '#FFC93C'], ['quiz', 'Quiz', '❓', '#E4E5FF'], ['course', 'Learning path', '☰', '#7FD8C4'], ['mindmap', 'Mind map', '🧠', '#FFB3C7'], ['mock', 'Mock exam', '⏱', '#FF8A5B'], ['game', 'Games', '🎮', '#8E91FF'], ['study', 'Study Mode', '📖', '#FFF4D1'], ['guided', 'Guided Dialogue', '💬', '#D9DBFF'], ['cheat', 'Cheat sheet', '▤', '#DDF5EF']];
+const TOOLS = [['flash', 'Flashcards', '🗂', '#FFC93C'], ['quiz', 'Quiz', '❓', '#E4E5FF'], ['course', 'Learning path', '☰', '#7FD8C4'], ['mindmap', 'Mind map', '🧠', '#FFB3C7'], ['mock', 'Mock exam', '⏱', '#FF8A5B'], ['game', 'Games', '🎮', '#8E91FF'], ['guided', 'Guided Dialogue', '💬', '#D9DBFF'], ['cheat', 'Cheat sheet', '▤', '#DDF5EF']];
 return { ...topicVals, ...addVals,
   name: st.ws, color: w.color, forLabel: w.for.toUpperCase(),
   summary: files.length + (files.length === 1 ? ' file · ' : ' files · ') + mine.length + ' made' + (w.weak ? ' · weakest ' + w.weak[0] : ''),
