@@ -129,6 +129,10 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
 <div class="program-return" data-hybrid="{{ d.hybrid }}">
 <button type="button" onClick="{{ back }}" style="align-self: flex-start; border: 0; background: transparent; padding: 0; font: inherit; font-size: 14px; font-weight: 700; color: #3B3FD8; cursor: pointer">‹ My programs</button>
+<div style="display: flex; gap: 6px; align-items: center; background: #FFFFFF; border: 1px dashed #C4CAD9; border-radius: 14px; padding: 4px 4px 4px 12px; align-self: flex-start; flex-wrap: wrap"><span style="font-size: 12px; font-weight: 700; color: #5A6280">Preview state</span>
+<a href="EducatorProfile.dc.html?educator=bituin&program=reading-bootcamp&delivery=Online" style="padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; text-decoration: none; background: transparent; color: #4A5270;">Not enrolled</a>
+<a href="MyPrograms.dc.html?open=0" style="{{ diagTabStyle }}">Enrolled · diagnostic</a>
+<a href="MyPrograms.dc.html?open=1" style="{{ pathTabStyle }}">Learning path</a></div>
 <aside class="program-update-dock" aria-label="Program updates" onKeyDown="{{ onUpdatesKey }}">
 <div class="program-update-controls">
 <sc-for list="{{ updateControls }}" as="item" hint-placeholder-count="3">
@@ -162,13 +166,19 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <sc-if value="{{ d.hybrid }}"><sc-if value="{{ hideClasswork }}" hint-placeholder-val="{{ false }}"><dc-import name="LearnerWork" program="{{ d.toolProgram }}"></dc-import></sc-if></sc-if>
 <sc-if value="{{ d.needsDiagnostic }}">
 <sc-if value="{{ d.showDiagnosticIntro }}">
-<section class="program-banner">
-<div><span style="font-size:12px;font-weight:800;color:#FFC93C">DIAGNOSTIC</span><h2>Complete the diagnostic to unlock your learning path.</h2><p>Answer a sample question to check your starting point.</p></div>
-<button type="button" class="program-action" onClick="{{ startDiagnostic }}">Start diagnostic</button>
+<div class="program-diagnostic-status program-lesson-top"><span><b>Take the diagnostic to set your starting point</b><br><span class="program-next-meta">It orders your lessons by what you need most.</span></span><button type="button" class="program-action" onClick="{{ startDiagnostic }}">Start diagnostic →</button></div>
+<dc-import name="CourseOutline" mode="path" title="Your learning path" units="{{ d.units }}" summary="{{ d.pathSummary }}" initial="-1" namespace="program-path"></dc-import>
+<sc-if value="{{ d.showDiagnosticModal }}" hint-placeholder-val="{{ false }}"><div role="dialog" aria-modal="true" aria-labelledby="program-diag-title" style="position: fixed; inset: 0; z-index: 50; background: rgba(16,22,47,0.55); backdrop-filter: blur(2px); display: flex; align-items: center; justify-content: center; padding: 24px">
+<section style="background: #10162F; color: #FFFFFF; border-radius: 24px; padding: 32px; max-width: 520px; width: 100%; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 30px 80px rgba(0,0,0,0.4)">
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #FFC93C">Step 1 · Diagnostic exam</span>
+<h2 id="program-diag-title" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800">Complete the diagnostic to unlock your learning path.</h2>
+<span style="font-size: 15px; color: #C9CEE0; line-height: 1.6">Answer a sample question to check your starting point. Rebyu uses it to set your starting mastery and order your lessons.</span>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 6px">
+<button type="button" onClick="{{ startDiagnostic }}" style="padding: 15px 24px; border-radius: 14px; border: 0; background: #FFC93C; color: #10162F; font: inherit; font-weight: 800; cursor: pointer">Start diagnostic</button>
+<button type="button" onClick="{{ back }}" style="text-align: center; border: 0; background: transparent; color: #C9CEE0; font: inherit; font-size: 13px; font-weight: 600; padding: 6px; cursor: pointer">Not now</button>
+</div>
 </section>
-<section class="program-panel"><h2>Your learning path</h2><div class="program-diagnostic-locked"><ul aria-hidden="true">
-<sc-for list="{{ d.units }}" as="u"><li class="program-next"><b>{{ u.title }}</b><span>{{ u.meta }}</span></li></sc-for></ul>
-<span class="program-lock-label">Opens after the diagnostic</span></div></section>
+</div></sc-if>
 </sc-if>
 <sc-if value="{{ diagnosticOpen }}">
 <section class="program-panel" aria-label="Program diagnostic"><h2>Diagnostic</h2><b>{{ d.question }}</b>
@@ -225,7 +235,8 @@ constructor(props) {
   const requested = new URLSearchParams(location.search).get('program');
   const diagnosticRequested = new URLSearchParams(location.search).get('diagnostic') === '1';
   this.purchasedPrograms = programCatalog.enrolled();
-  this.state = { tab: 'active', open: -1, requested, study: -1, accepted: localStorage.getItem('rebyu-let-math-joined')==='yes' ? [0] : [], declined: [], update: null, toast: '',
+  const openParam = Number(new URLSearchParams(location.search).get('open'));
+  this.state = { modal: Number.isInteger(openParam) && new URLSearchParams(location.search).has('open') ? openParam : -1, tab: 'active', open: Number.isInteger(openParam) && new URLSearchParams(location.search).has('open') ? openParam : -1, requested, study: -1, accepted: localStorage.getItem('rebyu-let-math-joined')==='yes' ? [0] : [], declined: [], update: null, toast: '',
     diagnosticOpen: diagnosticRequested, diagnosticPick: null, results: {}, tutorOpen: true, explain: false, checkPick: null, readPercent: 0 };
   this.measureReading = () => {
     const article = document.getElementById('program-reading-content');
@@ -283,15 +294,25 @@ const all = [...PROGRAMS, ...purchased, ...joined].map((p, i) => {
   const question = p.question || sampleChecks[p.exam];
   const result = st.results[i] ?? (p.id ? programCatalog.diagnostic(p.id) : null);
   const needsDiagnostic = !completed && !p.done && result == null;
-  const openProgram = () => this.setState({ open: i, requested: null, diagnosticOpen: false, diagnosticPick: null, update: null, toast: '' });
+  const seenKey = 'rebyu-diag-seen:' + p.name;
+  const seenDiag = (() => { try { return localStorage.getItem(seenKey) === '1'; } catch (e) { return false; } })();
+  const openProgram = () => {
+    let first = false;
+    if (needsDiagnostic && !seenDiag) { first = true; try { localStorage.setItem(seenKey, '1'); } catch (e) {} }
+    this.setState({ open: i, modal: first ? i : -1, requested: null, diagnosticOpen: false, diagnosticPick: null, update: null, toast: '' });
+  };
   const openDiagnostic = () => { location.href = 'Diagnostic.dc.html?program=' + encodeURIComponent(p.id); };
   return { ...p, i, hybrid:p.format==="Hybrid", toolProgram:String(p.portal ?? p.id), isLive, question, result, needsDiagnostic, hasDues: p.dues.length > 0,
     scheduleLabel: isLive ? 'Next live class' : 'Program schedule',
     lessonLabel: completed ? 'Review material' : 'Next lesson',
-    cta: needsDiagnostic ? 'Take diagnostic test' : completed ? 'Review' : p.done ? 'Continue' : 'Review',
+    cta: completed ? 'Review' : 'Continue',
     open: openProgram,
     openDiagnostic,
     study: needsDiagnostic ? openProgram : () => {
+      try { sessionStorage.setItem('rebyu-program-lesson', JSON.stringify({ name: p.name, majors: p.majors, lesson: p.lesson, question: p.question || null,
+        backHref: 'MyPrograms.dc.html?open=' + i })); } catch (e) {}
+      location.href = 'Lesson.dc.html?plesson=1';
+      return;
       this.setState({ study: i, tutorOpen: true, explain: false, checkPick: null, readPercent: 0, toast: '' });
       window.scrollTo(0, 0);
       window.addEventListener('scroll', this.measureReading, { passive: true });
@@ -307,7 +328,7 @@ const cards = list.map(p => ({
   title: p.name, cover: p.cover, attribution: p.educator, meta: p.kind, badge: p.exam, format: p.format,
   description: p.section + ' · ' + p.instructor, progressText: p.done + ' of ' + p.total + ' lessons',
   pct: Math.round(p.done / p.total * 100), noteLabel: p.lessonLabel, noteTitle: p.lesson.title,
-  action: p.needsDiagnostic ? p.openDiagnostic : p.study, cta: p.cta,
+  action: p.needsDiagnostic ? p.open : p.study, cta: p.cta,
 }));
 const sel = all.find(p => p.i === st.open || (st.requested && p.id === st.requested));
 const study = all.find(p => p.i === st.study);
@@ -335,7 +356,7 @@ const d = { ...sel,news,hasSchedule,classes,emptySchedule:!classes.length,legacy
     color: sel.bg || '#ECEDFF', stats: [programCatalog.formatLabel(sel), sel.majors.length + ' units', sel.total + ' lessons', sel.status === 'done' ? 'Completed' : 'Enrolled'],
     progress: sel.needsDiagnostic ? null : pct, progressNote: sel.done + ' of ' + sel.total + ' lessons completed' },
   units: unitsFor(sel), pathOpen: Boolean(sel && !sel.needsDiagnostic),
-  showDiagnosticIntro: !st.diagnosticOpen,
+  showDiagnosticIntro: !st.diagnosticOpen, showDiagnosticModal: !st.diagnosticOpen && sel && st.modal === sel.i,
   question: sel?.question?.[0], diagnosticChoices: choices(sel?.question, st.diagnosticPick, 'diagnosticPick'),
   pathStatus: sel?.result == null ? 'Your learning path is open' : 'Diagnostic complete · ' + sel.result + '%',
   pathSummary: sel ? sel.done + ' of ' + sel.total + ' lessons completed' : ''
@@ -359,6 +380,7 @@ const closeUpdate = () => {
 return {
   showSidebar: !study, isList: !study && !sel, isDetail: !study && !!sel, toast: st.toast, tabs, cards, noCards: !cards.length,
   showCards: st.tab !== 'invites', showInvites: st.tab === 'invites', invites, noInvites: !invites.length,
+  diagTabStyle: sel?.needsDiagnostic ? 'padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; text-decoration: none; background: #3B3FD8; color: #FFFFFF;' : 'padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; text-decoration: none; background: transparent; color: #4A5270;', pathTabStyle: sel && !sel.needsDiagnostic ? 'padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; text-decoration: none; background: #3B3FD8; color: #FFFFFF;' : 'padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; text-decoration: none; background: transparent; color: #4A5270;',
   d, back: () => this.setState({ open: -1, requested: null, diagnosticOpen: false, diagnosticPick: null, update: null }),
   updateControls: updateItems.filter(item => sel?.hybrid && item.key === 'schedule').map(({ key, label, icon, count }) => ({
     id: 'program-update-' + key, label, icon, count, expanded: String(st.update === key),

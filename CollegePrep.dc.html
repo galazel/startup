@@ -34,11 +34,11 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <sc-for list="{{ passStates }}" as="p" hint-placeholder-count="2"><button type="button" onClick="{{ p.go }}" aria-pressed="{{ p.pressed }}" style="{{ p.style }}">{{ p.label }}</button></sc-for>
 </div>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
-<div><h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 36px">College Prep</h1><p style="margin: 6px 0 0; color: #4A5270">One shared subject set for college entrance, scholarship and qualifying exams. For preparation only — not an official exam source.</p></div>
-<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="min-width: 0"><h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 36px">College Prep</h1><p style="margin: 6px 0 0; color: #4A5270">One shared subject set for college entrance, scholarship and qualifying exams. For preparation only — not an official exam source.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-self: flex-end">
 <a class="college-prep-create" href="Workspace.dc.html?create=mock">Create a mock exam</a>
-<a href="Upgrade.dc.html?product=access" style="display: flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 14px; background: #FFC93C; color: #10162F; font-weight: 800; border: 0; font: inherit; cursor: pointer; text-decoration: none">{{ accessLink }}</a>
+<sc-if value="{{ showAccess }}" hint-placeholder-val="{{ true }}"><a href="Upgrade.dc.html?product=access" style="display: flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 14px; background: #FFC93C; color: #10162F; font-weight: 800; border: 0; font: inherit; cursor: pointer; text-decoration: none">{{ accessLink }}</a></sc-if>
 </div>
 </div>
 
@@ -80,7 +80,7 @@ const subjects = S.map(([title, lessons, sets, pct, coverBackground, cover]) => 
     href: detailsHref + '&topic=' + encodeURIComponent(topic) + (this.state.pass === null ? '' : '&pass=' + (this.state.pass ? '1' : '0')), cta: hasPass ? 'Continue' : 'View',
   };
 });
-return { passStates, subjects, accessLink: hasPass ? 'Extend College Prep' : 'Upgrade to unlock all' };
+return { passStates, subjects, showAccess: !hasPass, accessLink: 'Upgrade to unlock all' };
 }
 }
 </script>

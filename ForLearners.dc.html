@@ -76,36 +76,88 @@ to{transform:translateX(0)}
 .learner-game-preview figcaption a{font-weight:700;text-underline-offset:3px}
 .learner-game-preview img{display:block;width:100%;height:clamp(250px,21vw,300px);object-fit:contain}
 .learner-games-note{margin:12px 0 0;font-size:14px}
+.lg{padding:88px 0;scroll-margin-top:20px}
+.lg-inner{max-width:1240px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.lg-intro{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:26px}
+.lg-intro h2{margin:10px 0 0;font-size:clamp(30px,4.6vw,46px);line-height:1.08}
+.lg-intro p{margin:10px 0 0;max-width:60ch;font-size:17px;line-height:1.6;color:#4A5270}
+.lg-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.lg-chip{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid #E3E7F0;background:#FFF;font:inherit;font-size:14px;font-weight:700;color:#10162F;cursor:pointer}
+.lg-chip span{font-size:12px;font-weight:800;padding:1px 7px;border-radius:999px;background:rgba(16,22,47,.08)}
+.lg-chip:focus-visible,.lg-item:focus-visible,.lg-nav button:focus-visible{outline:3px solid #3B3FD8;outline-offset:2px}
+.lg-layout{display:grid;grid-template-columns:minmax(260px,.42fr) minmax(0,1fr);gap:18px;align-items:start}
+.lg-list{list-style:none;margin:0;padding:8px;display:flex;flex-direction:column;gap:4px;background:#FFF;border:1px solid #E3E7F0;border-radius:22px;max-height:640px;overflow-y:auto}
+.lg-item{width:100%;display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;border:1px solid transparent;background:transparent;font:inherit;text-align:left;cursor:pointer;color:#10162F}
+.lg-item:hover{background:#F5F7FB}
+.lg-item-icon{width:40px;height:40px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800}
+.lg-item-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.lg-item-text b{font-size:15px}
+.lg-item-text small{font-size:12px;color:#5A6280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lg-stage{border-radius:26px;padding:clamp(20px,3vw,34px);display:flex;flex-direction:column;gap:12px;border:1px solid rgba(16,22,47,.06)}
+.lg-stage-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lg-tag{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:#FFF;font-size:13px;font-weight:800}
+.lg-pos{font-size:13px;font-weight:700;color:#4A5270;font-variant-numeric:tabular-nums}
+.lg-stage h3{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(28px,3.6vw,40px);font-weight:800}
+.lg-desc{margin:0;font-size:17px;color:#3F4660}
+.lg-how{margin:0;font-size:14px;line-height:1.55;color:#4A5270}
+.lg-preview{margin:6px 0 0;background:#FFF;border-radius:18px;padding:14px;box-shadow:0 14px 34px rgba(16,22,47,.10)}
+.lg-preview img{display:block;width:100%;height:clamp(240px,24vw,340px);object-fit:contain}
+.lg-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:4px}
+.lg-full{font-size:14px;font-weight:700}
+.lg-nav{margin-left:auto;display:flex;gap:8px}
+.lg-nav button{width:44px;height:44px;border-radius:12px;border:1px solid #CFD4E7;background:#FFF;color:#10162F;font:700 18px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.lg-nav button:hover{background:#ECEDFF}
+@media(max-width:860px){.lg-layout{grid-template-columns:1fr}.lg-list{max-height:none;flex-direction:row;overflow-x:auto}.lg-list li{flex:0 0 240px}}
+.el-steps-six{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.el-steps-six{grid-template-columns:1fr}}
 @media(max-width:690px){.learner-game-card{min-height:0;grid-template-columns:minmax(0,1fr)}.learner-game-preview img{height:auto;max-height:300px}}
 </style>
+<link rel="stylesheet" href="./educator-landing.css?v=2">
 </helmet>
-<div style="font-family: Inter, system-ui, sans-serif; color: #10162F; background: #F5F7FB; width: 100%">
+<div class="el" style="width: 100%">
 <dc-import name="SiteHeader" active="learners" hint-size="100%,80px"></dc-import>
 
-<section style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
-<div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 20px">
-<span style="align-self: flex-start; padding: 8px 14px; border-radius: 999px; background: #ECEDFF; color: #3B3FD8; font-weight: 700; font-size: 13px; letter-spacing: 0.08em">FOR LEARNERS</span>
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 64px; line-height: 1.02">Know what to study next.</h1>
-<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #4A5270">Preparing for a college entrance, scholarship, or board exam? Organize your reviewers, practice at your own pace, and use your results to decide what to study next.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="SignIn.dc.html" style="padding: 16px 26px; border-radius: 14px; background: #3B3FD8; color: #FFFFFF; font-weight: 700; text-decoration: none">Start Studying Free</a><a href="Pricing.dc.html" style="padding: 16px 26px; border-radius: 14px; border: 1.5px solid #10162F; color: #10162F; font-weight: 700; text-decoration: none">View Pricing</a></div>
+<section class="el-hero" aria-labelledby="learner-hero-title">
+<div class="el-hero-inner">
+<div>
+<span class="el-eyebrow">For learners</span>
+<h1 id="learner-hero-title">Know exactly <em>what to study next</em></h1>
+<p>College entrance, scholarship or board exam: Rebyu turns your reviewers into practice, finds your weak topics, and plans your next study session for you.</p>
+<div class="el-hero-actions"><a class="el-btn el-btn-yellow" href="SignIn.dc.html">Start studying free <span aria-hidden="true">→</span></a><a class="el-btn el-btn-ghost" href="#featured-features">See how it works</a></div>
+<div class="el-hero-proof"><div><b>₱0</b>core study tools</div><div><b>20</b>free AI credits to start</div><div><b>11</b>study games</div></div>
 </div>
-<div style="flex: 1 1 420px; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 28px; padding: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; box-shadow: 0 24px 48px rgba(16,22,47,0.08)">
-<div style="grid-column: span 2; background: #3B3FD8; color: #FFFFFF; border-radius: 20px; padding: 20px; display: flex; justify-content: space-between; align-items: center"><div><div style="font-size: 13px; color: #E4E5FF">Example UPCAT countdown</div><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; font-weight: 800">47 days</div></div><span style="background: #FFC93C; color: #10162F; padding: 8px 12px; border-radius: 999px; font-weight: 700; font-size: 13px">12-day streak</span></div>
-<div style="background: #FFF4D1; border-radius: 18px; padding: 16px"><div style="font-size: 13px; font-weight: 600">Today’s plan</div><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800">4 tasks</div></div>
-<div style="background: #ECEDFF; border-radius: 18px; padding: 16px"><div style="font-size: 13px; font-weight: 600">Readiness estimate</div><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800">68%</div></div>
+<div class="el-mock-wrap" aria-hidden="true">
+<div class="el-mock">
+<div class="el-mock-bar"><i></i><i></i><i></i><span>Learner dashboard · Juan</span></div>
+<div class="el-mock-body">
+<div style="background: #3B3FD8; color: #FFFFFF; border-radius: 16px; padding: 16px 18px; display: flex; justify-content: space-between; align-items: center"><div><div style="font-size: 12px; color: #E4E5FF">UPCAT countdown</div><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 34px; font-weight: 800">47 days</div></div><span class="el-pill amber">🔥 12-day streak</span></div>
+<div class="el-kpis"><div class="el-kpi"><small>Readiness</small><b>68%</b> <em>+6 this week</em></div><div class="el-kpi"><small>Today</small><b>4 tasks</b></div><div class="el-kpi"><small>Weakest</small><b style="font-size: 15px">Geometry</b></div></div>
+<div class="el-mock-row"><b>✓ Circles &amp; arcs · Lesson 7</b><span class="el-pill green">Done</span></div>
+<div class="el-mock-row"><b>Ratios recall quiz</b><span class="el-pill">10 min</span></div>
+</div>
+</div>
+<div class="el-float a"><span style="background: #DDF5EF">🗂</span>Flashcards made from your PDF</div>
+<div class="el-float b"><span style="background: #FFF4D1">🏆</span>+200 XP</div>
+</div>
 </div>
 </section>
 
-<section aria-labelledby="learner-toolkit-title" style="background: #FFFFFF; border-top: 1px solid #E3E7F0; border-bottom: 1px solid #E3E7F0">
-<div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 28px">
-<div style="max-width: 760px; display: flex; flex-direction: column; gap: 12px"><h2 id="learner-toolkit-title" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(32px, 5vw, 44px)">Tools for your study routine</h2><p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A5270">Plan your sessions, check your progress, and find what to review next.</p></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 16px">
-<sc-for list="{{ features }}" as="f" hint-placeholder-count="8">
-<div style="border: 1px solid #E3E7F0; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 8px; background: #FFFFFF">
-<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 700; font-size: 17px">{{ f.t }}</span></div>
-<span style="font-size: 14px; color: #4A5270; line-height: 1.5">{{ f.d }}</span>
+<section class="el-section" aria-labelledby="learner-how-title">
+<div class="el-wrap">
+<div class="el-head"><span class="el-eyebrow" style="color: #3B3FD8">How it works</span><h2 id="learner-how-title">Three steps, every study day</h2><p class="el-lead">Rebyu keeps the loop going so you never wonder what to do next.</p></div>
+<div class="el-day">
+<div><time style="color: #3B3FD8">1 · Find your gaps</time><h3>Take a diagnostic</h3><p>One question per lesson shows where you stand and which topics to study first.</p></div>
+<div><time style="color: #3B3FD8">2 · Study smart</time><h3>Learn and practise</h3><p>Lessons with the AI Tutor beside them, plus flashcards, quizzes and games made from your own reviewers.</p></div>
+<div><time style="color: #3B3FD8">3 · Prove it</time><h3>Take mock exams</h3><p>Timed papers in the real exam format. Every miss goes to your mistake bank to retry.</p></div>
 </div>
-</sc-for>
+</div>
+</section>
+
+<section aria-labelledby="learner-toolkit-title" class="el-section" style="background: #FFFFFF; border-top: 1px solid #E3E7F0; border-bottom: 1px solid #E3E7F0">
+<div class="el-wrap">
+<div class="el-head"><span class="el-eyebrow" style="color: #3B3FD8">Your toolkit</span><h2 id="learner-toolkit-title">Everything for your study routine</h2><p class="el-lead">Each card opens a working preview.</p></div>
+<div class="el-features">
+<sc-for list="{{ features }}" as="f" hint-placeholder-count="9"><a class="el-feature" href="{{ f.href }}"><span class="el-icon" style="background: {{ f.color }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ f.icon }}"></path></svg></span><h3>{{ f.t }}</h3><p>{{ f.d }}</p><span class="el-more">Preview →</span></a></sc-for>
 </div>
 </div>
 </section>
@@ -141,58 +193,68 @@ to{transform:translateX(0)}
 </div>
 </section>
 
-<section id="study-games" class="learner-games" aria-labelledby="learner-games-title">
-<div class="learner-games-intro">
+<section id="study-games" class="lg" aria-labelledby="learner-games-title">
+<div class="lg-inner">
+<div class="lg-intro">
 <div>
+<span class="el-eyebrow" style="color: #3B3FD8">Study games</span>
 <h2 id="learner-games-title">Turn your reviewers into study games</h2>
-<p>Try a crossword for key terms, sort related ideas into groups, or see how your choices play out in a scenario.</p>
+<p>Pick a game, and Rebyu builds it from your own notes and reviewers. Eleven ways to practise, from crosswords to branching stories.</p>
 </div>
-<a class="learner-games-launch" href="Workspace.dc.html?tool=game">Open game tools <span aria-hidden="true">→</span></a>
+<a class="el-btn el-btn-dark" href="Workspace.dc.html?tool=game">Open game tools <span aria-hidden="true">→</span></a>
 </div>
-<div class="learner-game-deck" role="region" aria-roledescription="carousel" aria-label="Study game examples">
-<article class="learner-game-card" aria-labelledby="learner-game-title" style="--game-tint: {{ game.tint }}">
-<div class="learner-game-copy">
-<div class="learner-game-label"><span class="learner-game-icon" aria-hidden="true">{{ game.icon }}</span><span>{{ game.category }}</span></div>
+<div class="lg-chips" role="group" aria-label="Filter games by type">
+<sc-for list="{{ gameChips }}" as="c"><button type="button" class="lg-chip" aria-pressed="{{ c.pressed }}" onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }} <span>{{ c.count }}</span></button></sc-for>
+</div>
+<div class="lg-layout">
+<ul class="lg-list" aria-label="Games">
+<sc-for list="{{ gameList }}" as="g"><li><button type="button" class="lg-item" aria-pressed="{{ g.pressed }}" onClick="{{ g.pick }}" style="{{ g.style }}"><span class="lg-item-icon" style="background: {{ g.tint }}; color: {{ g.color }}" aria-hidden="true">{{ g.icon }}</span><span class="lg-item-text"><b>{{ g.title }}</b><small>{{ g.description }}</small></span></button></li></sc-for>
+</ul>
+<article class="lg-stage" style="background: {{ game.tint }}" aria-labelledby="learner-game-title">
+<div class="lg-stage-head">
+<span class="lg-tag" style="color: {{ game.color }}"><span aria-hidden="true">{{ game.icon }}</span>{{ game.category }}</span>
+<span class="lg-pos" role="status" aria-label="{{ game.announcement }}">{{ game.position }}</span>
+</div>
 <h3 id="learner-game-title">{{ game.title }}</h3>
-<p>{{ game.description }}</p>
-<div class="learner-game-controls">
-<button type="button" aria-label="Previous game" onClick="{{ previousGame }}">&#8592;</button>
-<p role="status" aria-label="{{ game.announcement }}">{{ game.position }}</p>
-<button type="button" aria-label="Next game" onClick="{{ nextGame }}">&#8594;</button>
-</div>
-</div>
-<div class="learner-game-example">
-<figure class="learner-game-preview">
-<figcaption><span>Capstone activity preview</span><a href="{{ game.image }}" target="_blank" rel="noopener" aria-label="{{ game.previewLabel }}">View full size ↗</a></figcaption>
+<p class="lg-desc">{{ game.description }}</p>
+<p class="lg-how"><b>How it plays:</b> {{ game.how }}</p>
+<figure class="lg-preview">
 <img src="{{ game.image }}" alt="{{ game.alt }}" decoding="async">
 </figure>
+<div class="lg-actions">
+<a class="el-btn el-btn-dark" href="Workspace.dc.html?tool=game">Make this game from my reviewer</a>
+<a class="lg-full" href="{{ game.image }}" target="_blank" rel="noopener" aria-label="{{ game.previewLabel }}">View full size ↗</a>
+<span class="lg-nav"><button type="button" aria-label="Previous game" onClick="{{ previousGame }}">←</button><button type="button" aria-label="Next game" onClick="{{ nextGame }}">→</button></span>
 </div>
 </article>
 </div>
-<p class="learner-games-note">Creating games from your files uses AI credits.</p>
-</section>
-
-<section class="learner-study-routine" aria-labelledby="learner-study-routine-title">
-<h2 id="learner-study-routine-title" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800">Build your study routine</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px">
-<sc-for list="{{ steps }}" as="s" hint-placeholder-count="6">
-<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 12px"><span style="width: 40px; height: 40px; border-radius: 12px; background: #FFC93C; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px">{{ s.n }}</span><span style="font-weight: 600; line-height: 1.45">{{ s.t }}</span></div>
-</sc-for>
+<p class="learner-games-note">Making a game from your files uses AI credits. Games made by Rebyu Tutor are saved to your Library.</p>
 </div>
 </section>
 
-
-
-<section style="max-width: 900px; margin: 0 auto; padding: 0 24px 72px; display: flex; flex-direction: column; gap: 12px">
-<h2 style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px">Questions learners ask</h2>
-<sc-for list="{{ faq }}" as="q" hint-placeholder-count="5"><details style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 18px; padding: 18px 22px"><summary style="font-weight: 700; font-size: 17px; cursor: pointer">{{ q.q }}</summary><p style="margin: 10px 0 0; color: #4A5270; line-height: 1.6">{{ q.a }}</p></details></sc-for>
+<section class="el-section" aria-labelledby="learner-study-routine-title">
+<div class="el-wrap">
+<div class="el-head"><span class="el-eyebrow" style="color: #3B3FD8">Getting started</span><h2 id="learner-study-routine-title">Your first week on Rebyu</h2></div>
+<div class="el-steps el-steps-six">
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="6"><div class="el-step"><span class="el-step-n" style="background: #FFF4D1; color: #7A5A00">{{ s.n }}</span><h3>{{ s.t }}</h3><p>{{ s.d }}</p></div></sc-for>
+</div>
+</div>
 </section>
 
-<section style="max-width: 1240px; margin: 0 auto; padding: 0 24px 72px">
-<div style="background: #3B3FD8; color: #FFFFFF; border-radius: 36px; padding: 56px 40px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 52px">Start with your exam goal.</h2>
-<p style="margin: 0; font-size: 18px; color: #E4E5FF">Open the learner dashboard to see how your study tasks, exam date, and progress fit together.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center"><a href="Dashboard.dc.html" style="padding: 16px 26px; border-radius: 14px; background: #FFC93C; color: #10162F; font-weight: 700; text-decoration: none">Preview the dashboard</a><a href="CollegePrep.dc.html" style="padding: 16px 26px; border-radius: 14px; border: 1.5px solid #FFFFFF; color: #FFFFFF; font-weight: 700; text-decoration: none">Browse College Prep</a></div>
+<section class="el-section" style="padding-top: 0" aria-labelledby="learner-faq-title">
+<div class="el-wrap">
+<div class="el-head el-center"><h2 id="learner-faq-title">Questions learners ask</h2></div>
+<div class="el-faq"><sc-for list="{{ faq }}" as="q" hint-placeholder-count="6"><details><summary>{{ q.q }}</summary><p>{{ q.a }}</p></details></sc-for></div>
+</div>
+</section>
+
+<section style="padding: 0 0 88px">
+<div class="el-wrap">
+<div class="el-cta" style="background: #3B3FD8; color: #FFFFFF">
+<h2>Start with your exam goal.</h2>
+<p style="color: #E4E5FF">Pick your exam and date, and Rebyu builds today’s plan around it.</p>
+<div class="el-cta-actions"><a class="el-btn el-btn-yellow" href="SignIn.dc.html">Start studying free</a><a class="el-btn el-btn-ghost" href="Dashboard.dc.html">Preview the dashboard</a></div>
+</div>
 </div>
 </section>
 <dc-import name="SiteFooter" hint-size="100%,320px"></dc-import>
@@ -243,7 +305,7 @@ const gamePreviews = {
 class Component extends DCLogic {
 constructor(props) {
   super(props);
-  this.state = { featureIndex: 0, gameIndex: 0 };
+  this.state = { featureIndex: 0, gameIndex: 0, gameCat: 'all' };
 }
 componentDidMount() {
   if (['#featured-features', '#important-features'].includes(location.hash)) {
@@ -302,48 +364,59 @@ const tabs = featuredFeatures.map((feature, index) => {
   };
 });
 const { activities, categories } = window.rebyuStudyActivities;
-const gameIndex = this.state.gameIndex;
-const [title, categoryId, icon, description] = activities[gameIndex];
-const [category, , tint] = categories[categoryId];
+const cat = this.state.gameCat;
+const shown = activities.map((a, i) => i).filter(i => cat === 'all' || activities[i][1] === cat);
+const gameIndex = shown.includes(this.state.gameIndex) ? this.state.gameIndex : shown[0];
+const [title, categoryId, icon, description, how] = activities[gameIndex];
+const [category, color, tint] = categories[categoryId];
 const [previewFile, alt] = gamePreviews[title];
+const pos = shown.indexOf(gameIndex);
 const game = {
-  title, category, tint, icon, description,
-  position: (gameIndex + 1) + ' / ' + activities.length,
-  announcement: title + ', ' + (gameIndex + 1) + ' of ' + activities.length,
+  title, category, tint, color, icon, description, how: how || description,
+  position: (pos + 1) + ' / ' + shown.length,
+  announcement: title + ', ' + (pos + 1) + ' of ' + shown.length,
   image: 'study-game-previews/' + previewFile + '.png',
   previewLabel: 'View full-size preview of ' + title,
   alt
 };
+const step = d => this.setState({ gameIndex: shown[(pos + d + shown.length) % shown.length] });
+const chipStyle = (on, c) => on ? 'background: ' + (c ? c[1] : '#10162F') + '; color: #FFFFFF; border-color: transparent;' : '';
+const gameChips = [{ id: 'all', label: 'All games', count: activities.length }].concat(Object.entries(categories).map(([id, c]) => ({ id, label: c[0], count: activities.filter(a => a[1] === id).length, c }))).filter(ch => ch.count > 0)
+  .map(ch => ({ label: ch.label, count: ch.count, pressed: String(cat === ch.id), style: chipStyle(cat === ch.id, ch.c), pick: () => this.setState({ gameCat: ch.id }) }));
+const gameList = shown.map(i => { const [t2, c2, ic, d2] = activities[i]; const cc = categories[c2]; const on = i === gameIndex;
+  return { title: t2, icon: ic, description: d2, tint: cc[2], color: cc[1], pressed: String(on), style: on ? 'background: ' + cc[2] + '; border-color: ' + cc[1] + '33;' : '', pick: () => this.setState({ gameIndex: i }) }; });
 const F = (t, d) => ({ t, d });
 return {
 game,
-previousGame: () => this.setState({ gameIndex: (this.state.gameIndex - 1 + activities.length) % activities.length }),
-nextGame: () => this.setState({ gameIndex: (this.state.gameIndex + 1) % activities.length }),
+gameChips, gameList,
+previousGame: () => step(-1),
+nextGame: () => step(1),
 features: [
-F('Study Plan', 'Set your exam date and see your upcoming tasks on the dashboard.'),
-F('Diagnostics & Mock Exams', 'Check your starting point with a diagnostic, then practice under timed conditions.'),
-F('Mistake Bank', 'Find questions you missed and retry them by topic.'),
-F('My Programs', 'Open lessons and assessments from programs you’ve joined, and see what your instructor has scheduled.'),
-F('Rewards', 'Earn XP and badges through practice, challenges, and study streaks.'),
-F('Educator Videos', 'Watch an explanation and find related exercises alongside the video.'),
-F('Library & Calendar', 'Find materials you saved from Rebyu Tutor and schedule your study sessions.'),
-F('Community', 'Ask fellow learners a question or share a study resource.')
-],
+  ['Study plan', 'Set your exam date and get today’s tasks on your dashboard.', 'Dashboard.dc.html', '#3B3FD8', 'M3 4h18v18H3zM16 2v4M8 2v4M3 10h18'],
+  ['Diagnostics & mock exams', 'See your starting point, then practise under timed conditions.', 'MockExam.dc.html', '#E11D48', 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2'],
+  ['Mistake bank', 'Every question you missed, grouped by topic, ready to retry.', 'MistakeBank.dc.html', '#F97316', 'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5'],
+  ['AI Workspace', 'Turn your reviewers into flashcards, quizzes, mind maps and games.', 'Workspace.dc.html', '#7C3AED', 'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z'],
+  ['Rebyu Tutor', 'Ask about any lesson or file and get answers with sources.', 'FileReader.html', '#0F9F7A', 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'],
+  ['Library', 'Everything the tutor made for you, saved on shelves.', 'Library.dc.html', '#EAB308', 'M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z'],
+  ['My programs', 'Lessons and exams from review programs you joined.', 'MyPrograms.dc.html', '#2563EB', 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z'],
+  ['Free videos', 'Lesson videos with free flashcards, quizzes and reviewers beside them.', 'Videos.dc.html', '#DB2777', 'M23 7l-7 5 7 5zM1 5h15v14H1z'],
+  ['Community', 'Ask fellow learners and share decks and reviewers for free.', 'Community.dc.html', '#0284C7', 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8']
+].map(([t, d, href, color, icon]) => ({ t, d, href, color, icon })),
 featuredFeatures: tabs,
 steps: [
-  'Create a free learner account.',
-  'Choose your target exam and date.',
-  'Add a reviewer or pick a prep track.',
-  'Schedule a study session for one topic.',
-  'Try a practice set or a timed mock exam.',
-  'Use your results to plan what to review next.'
-].map((t, i) => ({ t, n: i + 1 })),
+  ['Sign up free', 'Create your learner account in a minute.'],
+  ['Set your goal', 'Pick your target exam and its date.'],
+  ['Add a reviewer', 'Upload your PDF, or choose a College Prep subject.'],
+  ['Take the diagnostic', 'Find the topics to study first.'],
+  ['Study and practise', 'Follow today’s plan, with the tutor beside you.'],
+  ['Take a mock exam', 'Check your readiness and retry your mistakes.']
+].map(([t, d], i) => ({ t, d, n: i + 1 })),
 faq: [
   { q: 'Can I use my own reviewers?', a: 'Yes. Upload PDFs, Word documents, or slides to Workspace and organize them by subject or exam.' },
   { q: 'Do I need to enroll in a review center?', a: 'You can study independently with your own reviewers and Rebyu’s practice tools. Review-center programs are also available if you prefer guided classes.' },
   { q: 'How should I use mock exam results?', a: 'Treat them as practice. Review the questions you missed to find topics to work on. Check your exam organizer for official coverage.' },
   { q: 'How do AI credits work?', a: 'AI tasks show their credit cost before you run them. Review AI explanations against your source, especially when you’ll rely on them for an exam.' },
-  { q: 'What do prep passes include?', a: 'Both College Prep and Board Exam Prep passes include AI credits that never expire and unlock video reviewers, quizzes, flashcards, mock exams, and other shared resources in Videos and Community while the pass is active. College Prep also unlocks all six subjects.' },
+  { q: 'What do prep passes include?', a: 'A College Prep pass enrolls you in all six subjects and adds AI credits that never expire. Board Exam Prep passes also include AI credits. Videos and their study materials, and resources shared in Community, are free for everyone.' },
   { q: 'What can I use for free?', a: 'Start with the core study tools, College Prep lesson previews, and the diagnostic. See Pricing for prep passes and separate AI credit packs.' }
 ]
 };

@@ -28,6 +28,16 @@
 .course-outline-path .course-outline-row:nth-of-type(n){margin-left:0}
 .course-outline-connector,.course-outline-connector:nth-of-type(odd){width:0;height:28px;transform:none;border-left:2px dashed #B9BEF5}
 }
+.co-pop{list-style:none;margin:0 0 0 94px;padding:12px;border:1px solid #E3E7F0;border-radius:18px;background:#FFF;box-shadow:0 12px 30px rgba(16,22,47,.12);display:flex;flex-direction:column;gap:4px;position:relative;z-index:1}
+.co-pop li{display:flex;align-items:center;gap:12px;padding:8px;border-radius:12px}
+.co-pop li[data-current="true"]{background:#ECEDFF}
+.co-pop .co-dot{width:30px;height:30px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;border:2px solid #C4CAD9;color:#4A5270;background:#FFF}
+.co-pop .co-dot[data-done="true"]{background:#0F6B5A;border-color:#0F6B5A;color:#FFF}
+.co-pop .co-dot[data-quiz="true"]{background:#FFF4D1;border-color:#FFC93C;color:#7A5A00}
+.co-pop b{flex:1;min-width:0;font-size:14px;font-weight:700;color:#10162F}
+.co-pop small{flex:none;font-size:12px;font-weight:600;color:#5A6280}
+.co-start{margin-top:6px;display:block;width:100%;box-sizing:border-box;padding:12px;border:0;border-radius:12px;background:#3B3FD8;color:#FFF;font:inherit;font-size:14px;font-weight:800;cursor:pointer;text-align:center}
+.co-start:hover{background:#272AA8}
 </style></helmet>
 <section class="{{ outlineClass }}" aria-label="{{ title }}">
 <div class="course-outline-heading"><h2>{{ title }}</h2><small>{{ summary }}</small></div>
@@ -37,7 +47,10 @@
 <sc-if value="{{ isPath }}"><svg width="94" height="102" viewBox="0 0 130 130" aria-hidden="true"><ellipse cx="65" cy="112" rx="42" ry="8" fill="#E3E7F0"></ellipse><g transform="rotate(-7 65 64)"><rect x="34" y="22" width="62" height="84" rx="6" fill="#FBF7EC" stroke="#10162F" stroke-width="3"></rect><rect x="28" y="18" width="62" height="86" rx="6" fill="#3B3FD8" stroke="#10162F" stroke-width="3"></rect><rect x="28" y="18" width="10" height="86" rx="3" fill="#272AA8"></rect><rect x="46" y="34" width="36" height="20" rx="4" fill="#FFFFFF" stroke="#10162F" stroke-width="2.5"></rect><line x1="51" y1="41" x2="77" y2="41" stroke="#10162F" stroke-width="2"></line><line x1="51" y1="47" x2="70" y2="47" stroke="#10162F" stroke-width="2"></line><line x1="46" y1="66" x2="80" y2="66" stroke="rgba(255,255,255,0.5)" stroke-width="2.5"></line><line x1="46" y1="74" x2="76" y2="74" stroke="rgba(255,255,255,0.5)" stroke-width="2.5"></line><path d="M70 100 v16 l6 -5 l6 5 v-16 z" fill="#FFC93C" stroke="#10162F" stroke-width="2.5"></path></g></svg></sc-if>
 <span><b>{{ u.title }}</b><small>{{ u.meta }}</small><sc-if value="{{ isPath }}"><progress aria-label="{{ u.title }}" value="{{ u.done }}" max="{{ u.count }}"></progress></sc-if></span><small aria-hidden="true">{{ u.indicator }}</small>
 </button>
-<div id="{{ u.id }}"><sc-if value="{{ u.open }}"><ul class="course-outline-list"><sc-for list="{{ u.lessons }}" as="l"><li data-source-topic="{{ l.sourceTopic }}">
+<div id="{{ u.id }}"><sc-if value="{{ u.openPath }}"><ul class="co-pop"><sc-for list="{{ u.lessons }}" as="l"><li data-current="{{ l.isCurrent }}"><span class="co-dot" data-done="{{ l.isDone }}">{{ l.dot }}</span><b>{{ l.title }}</b><small>{{ l.meta }}</small></li></sc-for>
+<li><span class="co-dot" data-quiz="true" aria-hidden="true">?</span><b>Lesson quiz</b><small>10 items</small></li>
+<sc-if value="{{ u.startAction }}"><li style="padding:0"><button type="button" class="co-start" onClick="{{ u.startAction }}">Start topic</button></li></sc-if></ul></sc-if>
+<sc-if value="{{ u.openList }}"><ul class="course-outline-list"><sc-for list="{{ u.lessons }}" as="l"><li data-source-topic="{{ l.sourceTopic }}">
 <sc-if value="{{ l.action }}"><button type="button" class="course-outline-link" onClick="{{ l.action }}">{{ l.title }}</button></sc-if>
 <sc-if value="{{ l.staticTitle }}"><span>{{ l.staticTitle }}</span></sc-if><small>{{ l.status }}</small>
 </li></sc-for></ul></sc-if></div>
@@ -55,11 +68,14 @@ class Component extends DCLogic {
     const active = this.state.active ?? initial;
     return { title, summary, isPath, outlineClass: isPath ? 'course-outline course-outline-path' : 'course-outline',
       units: units.map((unit, index) => ({
-        ...unit, id: namespace + '-unit-' + index, open: active === index, expanded: String(active === index),
+        ...unit, id: namespace + '-unit-' + index, open: active === index, openPath: isPath && active === index, openList: !isPath && active === index,
+        startAction: (unit.lessons || []).find(l => l.action)?.action || null, expanded: String(active === index),
         indicator: active === index ? '▴' : '▾', connector: isPath && index < units.length - 1,
         toggle: () => this.setState({ active: active === index ? -1 : index }),
-        lessons: (unit.lessons || []).map(lesson => ({
+        lessons: (unit.lessons || []).map((lesson, li) => ({
           ...lesson, staticTitle: lesson.action ? '' : lesson.title, sourceTopic: String(lesson.title === sourceTopic),
+          isDone: String(lesson.status === 'Completed'), isCurrent: String(lesson.current === 'page'), dot: lesson.status === 'Completed' ? '✓' : String(li + 1),
+          meta: lesson.status === 'Completed' ? 'Done · +20 XP' : '15 min',
         }))
       }))
     };

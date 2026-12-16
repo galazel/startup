@@ -206,6 +206,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <main style="flex:999 1 560px;min-width:0;box-sizing:border-box;padding:clamp(16px,3vw,32px);display:grid;align-content:start;gap:22px">
 <dc-import name="AppToolbar" hint-size="100%,46px"></dc-import>
 <a href="{{ programsHref }}" style="justify-self:start;font-size:14px;font-weight:700;text-decoration:none">← {{ educator.name }} programs</a>
+<div style="display: flex; gap: 6px; align-items: center; background: #FFFFFF; border: 1px dashed #C4CAD9; border-radius: 14px; padding: 4px 4px 4px 12px; align-self: flex-start; flex-wrap: wrap"><span style="font-size: 12px; font-weight: 700; color: #5A6280">Preview state</span><a href="EducatorProfile.dc.html?educator=bituin&program=reading-bootcamp&delivery=Online" style="padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; text-decoration: none; background: #3B3FD8; color: #FFFFFF;">Not enrolled</a><a href="MyPrograms.dc.html?open=0" style="padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; text-decoration: none; background: transparent; color: #4A5270;">Enrolled · diagnostic</a><a href="MyPrograms.dc.html?open=1" style="padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; text-decoration: none; background: transparent; color: #4A5270;">Learning path</a></div>
 <dc-import name="CourseHeader" course="{{ previewHeader }}"></dc-import>
 <dc-import name="CoursePreview" config="{{ previewConfig }}"></dc-import>
 </main>
