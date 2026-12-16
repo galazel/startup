@@ -32,6 +32,10 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <span style="font-size: 12px; font-weight: 700; color: #5A6280">Preview state</span>
 <sc-for list="{{ stages }}" as="s" hint-placeholder-count="3"><button type="button" onClick="{{ s.go }}" style="{{ s.style }}">{{ s.label }}</button></sc-for>
 </div>
+<div style="display: flex; gap: 6px; align-items: center; background: #FFFFFF; border: 1px dashed #C4CAD9; border-radius: 14px; padding: 4px 4px 4px 12px">
+<span style="font-size: 12px; font-weight: 700; color: #5A6280">Pass</span>
+<sc-for list="{{ passStates }}" as="p" hint-placeholder-count="2"><button type="button" onClick="{{ p.go }}" aria-pressed="{{ p.pressed }}" style="{{ p.style }}">{{ p.label }}</button></sc-for>
+</div>
 </div>
 
 <dc-import name="CourseHeader" course="{{ courseHeader }}"></dc-import>
@@ -42,30 +46,9 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </sc-if>
 
 <!-- ============ STATE 2: enrolled, diagnostic gate (capstone curriculum page before diagnostic) ============ -->
-<sc-if value="{{ isDiag }}" hint-placeholder-val="{{ false }}">
-<section style="background: #10162F; color: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
-<div style="display: flex; flex-direction: column; gap: 8px; max-width: 620px">
-<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #FFC93C">Step 1 · Diagnostic exam</span>
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800">Complete the diagnostic to unlock your learning path.</h2>
-<span style="font-size: 15px; color: #C9CEE0">{{ lessonCount }} questions, one for every lesson · 40 minutes · everyone gets the same paper. Rebyu uses it to set your starting mastery and order your lessons.</span>
-</div>
-<div style="display: flex; flex-direction: column; gap: 10px">
-<a href="MockExam.dc.html" style="padding: 15px 24px; border-radius: 14px; background: #FFC93C; color: #10162F; font-weight: 800; text-decoration: none; text-align: center">Start diagnostic</a>
-<button type="button" onClick="{{ finishDiag }}" style="padding: 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.3); background: transparent; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Preview: diagnostic done →</button>
-</div>
-</section>
-<section style="{{ card }} position: relative">
-<h2 style="{{ h2 }}">Your learning path</h2>
-<div style="display: flex; flex-direction: column; gap: 10px; filter: blur(2px); opacity: 0.55; pointer-events: none">
-<sc-for list="{{ units }}" as="u" hint-placeholder-count="5"><div style="display: flex; justify-content: space-between; padding: 16px; border-radius: 16px; background: #F5F7FB"><span style="font-weight: 700">{{ u.n }}. {{ u.t }}</span><span style="font-size: 13px">{{ u.count }} lessons</span></div></sc-for>
-</div>
-<div style="position: absolute; inset: 60px 0 0; display: flex; align-items: center; justify-content: center"><span style="padding: 12px 18px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E3E7F0; font-weight: 700; box-shadow: 0 8px 24px rgba(16,22,47,0.1)">🔒 Opens after the diagnostic</span></div>
-</section>
-</sc-if>
-
 <!-- ============ STATE 3: learning path (capstone /learner/learning/:id winding path) ============ -->
-<sc-if value="{{ isPath }}" hint-placeholder-val="{{ false }}">
-<div style="background: #DDF5EF; border-radius: 18px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap"><span style="font-size: 14px"><b>Diagnostic done · 41%.</b> Topics flagged <b style="color: #B4480C">to review first</b> come from it and your mistake bank.</span><a href="Diagnostic.dc.html" style="font-size: 13px; font-weight: 700">See results</a></div>
+<sc-if value="{{ showPath }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ isPath }}" hint-placeholder-val="{{ false }}"><div style="background: #DDF5EF; border-radius: 18px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap"><span style="font-size: 14px"><b>Diagnostic done · 41%.</b> Topics flagged <b style="color: #B4480C">to review first</b> come from it and your mistake bank.</span><a href="Diagnostic.dc.html" style="font-size: 13px; font-weight: 700">See results</a></div></sc-if>
 
 <div style="position: relative; background: radial-gradient(circle at 20% 10%, #ECEDFF 0, transparent 40%), radial-gradient(circle at 90% 60%, #FFF4D1 0, transparent 35%), #F9FAFC; border-radius: 28px; padding: 36px 24px 80px">
 <a class="subject-challenges" href="{{ challengesHref }}" aria-label="{{ challengesLabel }}" title="{{ challengesLabel }}"><span aria-hidden="true">🏆</span></a>
@@ -119,6 +102,20 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </sc-if>
 
+<sc-if value="{{ isDiag }}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-labelledby="diag-title" style="position: fixed; inset: 0; z-index: 50; background: rgba(16,22,47,0.55); backdrop-filter: blur(2px); display: flex; align-items: center; justify-content: center; padding: 24px">
+<section style="background: #10162F; color: #FFFFFF; border-radius: 24px; padding: 32px; max-width: 520px; width: 100%; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 30px 80px rgba(0,0,0,0.4)">
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #FFC93C">Step 1 · Diagnostic exam</span>
+<h2 id="diag-title" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800">Complete the diagnostic to unlock your learning path.</h2>
+<span style="font-size: 15px; color: #C9CEE0; line-height: 1.6">{{ lessonCount }} questions, one for every lesson · 40 minutes · everyone gets the same paper. Rebyu uses it to set your starting mastery and order your lessons.</span>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 6px">
+<a href="MockExam.dc.html" style="padding: 15px 24px; border-radius: 14px; background: #FFC93C; color: #10162F; font-weight: 800; text-decoration: none; text-align: center">Start diagnostic</a>
+<button type="button" onClick="{{ finishDiag }}" style="padding: 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.3); background: transparent; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Preview: diagnostic done →</button>
+<a href="CollegePrep.dc.html" style="text-align: center; color: #C9CEE0; font-size: 13px; font-weight: 600; text-decoration: none; padding: 6px">Not now</a>
+</div>
+</section>
+</div>
+</sc-if>
 </main>
 
 
@@ -126,17 +123,18 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"subject":{"editor":"enum","options":["English","Mathematics","Science","Reading Comprehension","Filipino","Abstract Reasoning"],"default":"Mathematics"},"$preview":{"width":1440,"height":1400}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { stage: 'details', open: { 0: true } }; }
+constructor(props) { super(props); let pass = null; try { const p = new URLSearchParams(location.search).get('pass'); if (p === '1' || p === '0') pass = p === '1'; } catch (e) {} let stage = (pass === null ? learnerPackages.hasCollegePrep() : pass) ? 'diag' : 'details'; try { const v = new URLSearchParams(location.search).get('view'); if (['details', 'diag', 'path'].includes(v)) stage = v; } catch (e) {} this.state = { stage, pass, open: { 0: true } }; }
 componentDidMount() {
   learnerPackages.ensureWorkspace('access');
   const topic = new URLSearchParams(location.search).get('topic');
   if (!topic) return;
   const lesson = [...document.querySelectorAll('.course-outline-list li')]
     .find(item => item.firstElementChild?.textContent === topic);
-  lesson?.scrollIntoView({ block: 'center' });
+  const node = lesson || [...document.querySelectorAll('button[aria-label]')].find(b => b.getAttribute('aria-label').split(',')[0] === topic);
+  setTimeout(() => node?.scrollIntoView({ block: 'center' }), 50);
 }
 renderVals() {
-const hasPass = learnerPackages.hasCollegePrep();
+const hasPass = this.state.pass === null ? learnerPackages.hasCollegePrep() : this.state.pass;
 const st = this.state;
 let subject = this.props.subject || 'Mathematics';
 try { const q = new URLSearchParams(location.search).get('s'); if (q) subject = q; } catch (e) {}
@@ -220,6 +218,7 @@ done: topics.reduce((a, u) => a + u.done, 0), total: topics.reduce((a, u) => a +
 h: 130 + (items.length - 1) * STEP + 110, path, nodes };
 });
 const tab = on => 'padding: 8px 12px; border-radius: 10px; border: 0; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; ' + (on ? 'background: #3B3FD8; color: #FFFFFF;' : 'background: transparent; color: #4A5270;');
+const passStates = [[false, 'No pass'], [true, 'Pass active']].map(([v, label]) => ({ label, pressed: String(hasPass === v), style: tab(hasPass === v), go: () => this.setState({ pass: v, stage: v ? 'diag' : 'details' }) }));
 const stages = [['details', 'Not enrolled'], ['diag', 'Enrolled · diagnostic'], ['path', 'Learning path']].map(([id, label]) => ({ label, style: tab(st.stage === id), go: () => this.setState({ stage: id }) }));
 
 const totalLessons = units.reduce((sum, unit) => sum + unit.count, 0);
@@ -236,9 +235,9 @@ const initialUnit = previewUnits.findIndex(unit => unit.lessons.some(lesson => l
 const preview = {
   units: previewUnits, summary: previewSummary, namespace: 'college-preview', initialUnit: Math.max(0, initialUnit),
   sourceTopic,
-  accessTitle: 'Free to study', accessDescription: 'First unit free · all units with a College Prep pass',
-  primaryLabel: 'Enroll', primaryAction: () => this.setState({ stage: 'diag' }),
-  secondaryHref: 'Upgrade.dc.html?product=access', secondaryLabel: hasPass ? 'Extend College Prep' : 'View College Prep passes',
+  accessTitle: hasPass ? 'You are enrolled' : 'College Prep pass', accessDescription: hasPass ? 'Your College Prep pass is active. Every unit is open.' : 'Buy a College Prep pass and you are enrolled automatically, with every unit open.',
+  ...(hasPass ? { primaryLabel: 'Continue', primaryAction: () => this.setState({ stage: 'diag' }), secondaryHref: 'Upgrade.dc.html?product=access', secondaryLabel: 'Extend College Prep' }
+    : { primaryLabel: 'Buy a College Prep pass', primaryHref: 'Upgrade.dc.html?product=access' }),
   steps: [
 { n: 1, t: 'Take the diagnostic', d: 'One question per lesson sets your starting mastery.' },
 { n: 2, t: 'Study the lessons', d: 'Weakest units first, with the AI Tutor beside every lesson.' },
@@ -250,11 +249,11 @@ const preview = {
     'A stable internet connection, or download lessons for offline use.', 'Lessons are in English, with Filipino explanations from the AI Tutor on request.'],
   footer: 'Review material only, not an official exam source.'
 };
-return { courseHeader, preview, sections, subject, blurb: d.blurb, hero: d.hero, units, stages,
+return { courseHeader, preview, sections, subject, blurb: d.blurb, hero: d.hero, units, stages, passStates,
 challengesHref: 'Challenges.dc.html?subject=' + encodeURIComponent(subject), challengesLabel: subject + ' challenges',
 doneLessons: units.reduce((a, u) => a + u.done, 0), progress: Math.round(units.reduce((a, u) => a + u.done, 0) / units.reduce((a, u) => a + u.count, 0) * 100),
 unitCount: units.length, lessonCount: units.reduce((a, u) => a + u.count, 0), nextLesson,
-isDetails: st.stage === 'details', isDiag: st.stage === 'diag', isPath: st.stage === 'path',
+isDetails: st.stage === 'details', isDiag: st.stage === 'diag', isPath: st.stage === 'path', showPath: st.stage !== 'details',
 finishDiag: () => this.setState({ stage: 'path', open: { 2: true } }),
 card: 'background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 14px;',
 h2: "margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800;",
