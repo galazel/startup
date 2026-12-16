@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" font-family="Inter, Arial, sans-serif">
+  <rect width="640" height="400" fill="#F5F7FB"/>
+  <path d="M140 60 H300 V200 H500 V340 H140 Z" fill="#ECEDFF" stroke="#10162F" stroke-width="5" stroke-linejoin="round"/>
+  <line x1="140" y1="200" x2="300" y2="200" stroke="#3B3FD8" stroke-width="3" stroke-dasharray="10 8"/>
+  <text x="220" y="140" font-size="22" font-weight="800" fill="#3B3FD8" text-anchor="middle">A</text>
+  <text x="320" y="280" font-size="22" font-weight="800" fill="#3B3FD8" text-anchor="middle">B</text>
+  <text x="220" y="46" font-size="20" font-weight="700" fill="#10162F" text-anchor="middle">4 m</text>
+  <text x="120" y="205" font-size="20" font-weight="700" fill="#10162F" text-anchor="end">7 m</text>
+  <text x="320" y="374" font-size="20" font-weight="700" fill="#10162F" text-anchor="middle">9 m</text>
+  <text x="520" y="276" font-size="20" font-weight="700" fill="#10162F">3.5 m</text>
+</svg>

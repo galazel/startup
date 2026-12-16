@@ -69,9 +69,9 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 
 <!-- Exam countdown (2 × 2) -->
 <section style="{{ tile }} grid-column: span 2; grid-row: span 2; gap: 10px">
-<div><span style="{{ kicker }}">Exam day</span><h2 style="{{ h2 }}">exam countdown</h2></div>
+<div><span style="{{ kicker }}">Exam day</span><h2 style="{{ h2 }}">Exam countdown</h2></div>
 <div style="display: flex; align-items: baseline; gap: 8px; margin-top: 8px"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 72px; font-weight: 800; line-height: 1">47</span><span style="font-size: 18px; font-weight: 700">days</span></div>
-<span style="font-size: 14px; color: #4A5270; font-weight: 600">{{ goal }} · [EXAM DATE] · from your study plan</span>
+<span style="font-size: 14px; color: #4A5270; font-weight: 600">{{ goal }} · Jan 18 · from your study plan</span>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: auto">
 <div style="background: #F5F7FB; border-radius: 14px; padding: 10px 12px"><div style="font-weight: 800; font-size: 20px">24</div><span style="font-size: 12px; color: #4A5270; font-weight: 600">lessons left</span></div>
 <div style="background: #F5F7FB; border-radius: 14px; padding: 10px 12px"><div style="font-weight: 800; font-size: 20px">4</div><span style="font-size: 12px; color: #4A5270; font-weight: 600">assessments left</span></div>
@@ -85,26 +85,26 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <span style="margin-top: auto; font-family: 'Bricolage Grotesque', sans-serif; font-size: 64px; font-weight: 800; line-height: 1; color: #B4480C">{{ focusPct }}%</span>
 <span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">{{ focusTopic }}</span>
 <span style="font-size: 14px; font-weight: 600; color: #8A3A0C">Your weakest topic. Start here.</span>
-<a href="MistakeBank.dc.html" style="align-self: flex-start; margin-top: 6px; padding: 11px 18px; border-radius: 12px; background: #B4480C; color: #FFFFFF; font-weight: 700; text-decoration: none">study now →</a>
+<a href="MistakeBank.dc.html" style="align-self: flex-start; margin-top: 6px; padding: 11px 18px; border-radius: 12px; background: #B4480C; color: #FFFFFF; font-weight: 700; text-decoration: none">Study now →</a>
 </section>
 
 <!-- Up next (2 × 2) -->
 <section style="{{ tile }} grid-column: span 2; grid-row: span 2; background: #3B3FD8; border-color: #3B3FD8; color: #FFFFFF; gap: 10px">
-<div><span style="{{ kicker }} color: #FFC93C">Up next</span><h2 style="{{ h2 }}">study next</h2></div>
+<div><span style="{{ kicker }} color: #FFC93C">Up next</span><h2 style="{{ h2 }}">Study next</h2></div>
 <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #E4E5FF">{{ goal }} · Math</span>
 <span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 800; line-height: 1.15">Circles: arcs and inscribed angles</span>
 <span style="font-size: 14px; color: #E4E5FF">Geometry · continue studying to raise your mastery.</span>
 <div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #E4E5FF"><span>18 of 42 lessons · 2 of 6 assessments</span><span>43%</span></div>
 <div style="height: 8px; border-radius: 99px; background: rgba(255,255,255,0.2)"><div style="height: 8px; width: 43%; border-radius: 99px; background: #FFC93C"></div></div>
-<a href="StudyMode.dc.html" style="align-self: flex-start; margin-top: 6px; padding: 11px 18px; border-radius: 12px; background: #FFFFFF; color: #3B3FD8; font-weight: 700; text-decoration: none">study now →</a>
+<a href="StudyMode.dc.html" style="align-self: flex-start; margin-top: 6px; padding: 11px 18px; border-radius: 12px; background: #FFFFFF; color: #3B3FD8; font-weight: 700; text-decoration: none">Study now →</a>
 </div>
 </section>
 
 <!-- Today's plan + This week (hero, 4 × 2) -->
 <section style="{{ tile }} grid-column: span 4; grid-row: span 2; gap: 14px">
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
-<div><span style="{{ kicker }}">Your study</span><h2 style="{{ h2 }}">today's plan</h2></div>
+<div><span style="{{ kicker }}">Your study</span><h2 style="{{ h2 }}">Today's plan</h2></div>
 <a href="Calendar.dc.html" style="font-size: 14px; font-weight: 700; white-space: nowrap">Edit plan</a>
 </div>
 <sc-for list="{{ tasks }}" as="task" hint-placeholder-count="4">
@@ -131,7 +131,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 
 <!-- Daily streak / player card (2 × 2) -->
 <section style="{{ tile }} grid-column: span 2; grid-row: span 2; background: #FFC93C; border-color: #FFC93C; gap: 14px">
-<div style="display: flex; justify-content: space-between; align-items: flex-start"><div><span style="{{ kicker }} color: #6B4A00">Daily streak</span><h2 style="{{ h2 }}">counted today</h2></div><span style="padding: 6px 10px; border-radius: 999px; background: rgba(16,22,47,0.1); font-size: 12px; font-weight: 800">Level 7 · 1,240 XP</span></div>
+<div style="display: flex; justify-content: space-between; align-items: flex-start"><div><span style="{{ kicker }} color: #6B4A00">Daily streak</span><h2 style="{{ h2 }}">Counted today</h2></div><span style="padding: 6px 10px; border-radius: 999px; background: rgba(16,22,47,0.1); font-size: 12px; font-weight: 800">Level 7 · 1,240 XP</span></div>
 <div style="display: flex; gap: 28px; align-items: flex-end">
 <div><span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #6B4A00">Current streak</span><div style="display: flex; align-items: baseline; gap: 6px"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 72px; font-weight: 800; line-height: 1">12</span><span style="font-size: 18px; font-weight: 700">days</span></div></div>
 <div style="padding-bottom: 8px"><span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #6B4A00">Best streak</span><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800">21</div></div>
@@ -165,7 +165,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 
 <!-- Exam readiness (3 × 2) -->
 <section style="{{ tile }} grid-column: span 3; grid-row: span 2; align-items: center; text-align: center; gap: 6px">
-<div style="align-self: stretch; text-align: left"><span style="{{ kicker }}">Exam readiness</span><h2 style="{{ h2 }}">chance of passing</h2></div>
+<div style="align-self: stretch; text-align: left"><span style="{{ kicker }}">Exam readiness</span><h2 style="{{ h2 }}">Chance of passing</h2></div>
 <svg width="200" height="112" viewBox="0 0 200 112" aria-label="Chance of passing 68%"><path d="M16 100 A84 84 0 0 1 184 100" fill="none" stroke="#F0F2F7" stroke-width="18" stroke-linecap="round"></path><path d="M16 100 A84 84 0 0 1 184 100" fill="none" stroke="#3B3FD8" stroke-width="18" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="84"></path><text x="100" y="96" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="40" font-weight="800" fill="#10162F">68%</text></svg>
 <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 18px; color: #3B3FD8">on track</span>
 <span style="font-size: 13px; color: #4A5270; font-weight: 600">+6 this week · an estimate from your topic mastery, not a guarantee of passing.</span>
@@ -173,10 +173,10 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 
 <!-- Score across retakes (4 × 2) -->
 <section style="{{ tile }} grid-column: span 4; grid-row: span 2; gap: 12px">
-<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px"><div><span style="{{ kicker }}">Progress over time</span><h2 style="{{ h2 }}">score across retakes</h2></div><span style="font-size: 12px; color: #4A5270; font-weight: 600">Assessments plotted: 3</span></div>
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px"><div><span style="{{ kicker }}">Progress over time</span><h2 style="{{ h2 }}">Score across retakes</h2></div><span style="font-size: 12px; color: #4A5270; font-weight: 600">Assessments plotted: 3</span></div>
 <svg viewBox="0 0 520 180" width="100%" height="180" aria-label="Scores by attempt. Math mock 41 to 64, Science quiz 50 to 72, Reading quiz 58 to 70. Passing line 60.">
 <line x1="30" y1="20" x2="510" y2="20" stroke="#EEF0F5"></line><line x1="30" y1="70" x2="510" y2="70" stroke="#EEF0F5"></line><line x1="30" y1="120" x2="510" y2="120" stroke="#EEF0F5"></line><line x1="30" y1="160" x2="510" y2="160" stroke="#C4CAD9"></line>
-<line x1="30" y1="64" x2="510" y2="64" stroke="#B4480C" stroke-dasharray="6 5" stroke-width="1.5"></line><text x="34" y="78" font-size="11" font-weight="700" fill="#B4480C">passing 60%</text>
+<line x1="30" y1="64" x2="510" y2="64" stroke="#B4480C" stroke-dasharray="6 5" stroke-width="1.5"></line><text x="506" y="78" text-anchor="end" font-size="11" font-weight="700" fill="#B4480C">Passing 60%</text>
 <text x="4" y="24" font-size="10" fill="#5A6280">100</text><text x="10" y="124" font-size="10" fill="#5A6280">20</text>
 <polyline points="40,96 136,82 232,74 328,68 424,56 500,49" fill="none" stroke="#3B3FD8" stroke-width="3" stroke-linejoin="round"></polyline>
 <polyline points="40,80 136,72 232,60 328,44" fill="none" stroke="#0F6B5A" stroke-width="3" stroke-linejoin="round"></polyline>
@@ -193,14 +193,14 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 
 <!-- Study notes (2 × 2) -->
 <section style="{{ tile }} grid-column: span 2; grid-row: span 2; gap: 10px">
-<div><span style="{{ kicker }}">Study notes</span><h2 style="{{ h2 }}">my notes</h2></div>
+<div><span style="{{ kicker }}">Study notes</span><h2 style="{{ h2 }}">My notes</h2></div>
 <sc-for list="{{ notes }}" as="n" hint-placeholder-count="3"><div style="background: #FFF4D1; border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.45" title="Click to edit">{{ n }}</div></sc-for>
 <button type="button" style="margin-top: auto; padding: 10px; border-radius: 12px; border: 1.5px dashed #C4CAD9; background: transparent; font: inherit; font-weight: 700; color: #4A5270; cursor: pointer">+ Add a note</button>
 </section>
 
 <!-- Mastery by topic (3 × 2) -->
 <section style="{{ tile }} grid-column: span 3; grid-row: span 2; gap: 12px">
-<div><span style="{{ kicker }}">Topic breakdown</span><h2 style="{{ h2 }}">mastery by topic</h2><span style="font-size: 12px; color: #4A5270">Weakest first · every topic with enough answers to score</span></div>
+<div><span style="{{ kicker }}">Topic breakdown</span><h2 style="{{ h2 }}">Mastery by topic</h2><span style="font-size: 12px; color: #4A5270">Weakest first · every topic with enough answers to score</span></div>
 <sc-for list="{{ mastery }}" as="m" hint-placeholder-count="6">
 <div style="display: flex; flex-direction: column; gap: 5px">
 <div style="display: flex; justify-content: space-between; gap: 10px; font-size: 13px"><span style="font-weight: 600">{{ m.topic }} <span style="color: #5A6280; font-weight: 500">· {{ m.subject }}</span></span><span style="font-weight: 800; color: {{ m.color }}">{{ m.pct }}%</span></div>
@@ -212,12 +212,12 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 
 <!-- Assessment history (3 × 2) -->
 <section style="{{ tile }} grid-column: span 3; grid-row: span 2; gap: 4px; padding-left: 0; padding-right: 0">
-<div style="padding: 0 22px 8px"><span style="{{ kicker }}">Your record</span><h2 style="{{ h2 }}">assessment history</h2></div>
+<div style="padding: 0 22px 8px"><span style="{{ kicker }}">Your record</span><h2 style="{{ h2 }}">Assessment history</h2></div>
 <sc-for list="{{ history }}" as="h" hint-placeholder-count="5">
 <div style="display: flex; align-items: center; gap: 12px; padding: 11px 22px; border-top: 1px solid #EEF0F5">
 <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px"><span style="font-weight: 600; font-size: 14px">{{ h.title }}</span>
 <span style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 12px; color: #4A5270"><b style="color: #10162F">{{ h.score }}%</b><span style="{{ h.badge }}">{{ h.status }}</span>· {{ h.attempts }} · {{ h.date }}</span></div>
-<a href="MockResults.dc.html" style="padding: 7px 12px; border-radius: 10px; border: 1px solid #E3E7F0; font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap">view attempts →</a>
+<a href="MockResults.dc.html" style="padding: 7px 12px; border-radius: 10px; border: 1px solid #E3E7F0; font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap">View attempts →</a>
 </div>
 </sc-for>
 </section>
@@ -231,7 +231,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 
 <!-- Weakest topics -->
 <section style="{{ tile }} grid-column: span 4; gap: 14px">
-<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; flex-wrap: wrap"><div><span style="{{ kicker }} color: #B4480C">Your weak spots</span><h2 style="{{ h2 }}">weakest topics in {{ wsName }}</h2></div><span style="font-size: 12px; color: #4A5270">Weakest first · from {{ wsAnswers }} answers</span></div>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; flex-wrap: wrap"><div><span style="{{ kicker }} color: #B4480C">Your weak spots</span><h2 style="{{ h2 }}">Weakest topics in {{ wsName }}</h2></div><span style="font-size: 12px; color: #4A5270">Weakest first · from {{ wsAnswers }} answers</span></div>
 <sc-for list="{{ wsWeak }}" as="t" hint-placeholder-count="3">
 <div style="display: grid; grid-template-columns: 74px 1fr auto; gap: 14px; align-items: center; padding: 14px; border-radius: 16px; background: {{ t.bg }}">
 <span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 34px; font-weight: 800; color: {{ t.color }}; line-height: 1">{{ t.pct }}%</span>
@@ -248,7 +248,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <!-- How weakness is decided -->
 <section style="{{ tile }} grid-column: span 2; gap: 12px; background: #10162F; border-color: #10162F; color: #FFFFFF">
 <span style="{{ kicker }} color: #FFC93C">How we decide</span>
-<h2 style="{{ h2 }} color: #FFFFFF">what counts as weak</h2>
+<h2 style="{{ h2 }} color: #FFFFFF">What counts as weak</h2>
 <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #C9CEE0">Every answer you give in this workspace is tagged to a topic from your files. Mastery is your accuracy on that topic, with recent answers counting more.</p>
 <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px">
 <span style="display: flex; gap: 8px; align-items: center"><span style="width: 12px; height: 12px; border-radius: 4px; background: #E8704A"></span><b>Below 50%</b> · weak, study first</span>
@@ -260,7 +260,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 
 <!-- Topic x activity grid -->
 <section style="{{ tile }} grid-column: span 6; gap: 12px">
-<div><span style="{{ kicker }}">Where it breaks down</span><h2 style="{{ h2 }}">topics by activity</h2><p style="margin: 4px 0 0; font-size: 13px; color: #4A5270">Weak everywhere means you have not learned it yet. Weak only in mock exams usually means time pressure.</p></div>
+<div><span style="{{ kicker }}">Where it breaks down</span><h2 style="{{ h2 }}">Topics by activity</h2><p style="margin: 4px 0 0; font-size: 13px; color: #4A5270">Weak everywhere means you have not learned it yet. Weak only in mock exams usually means time pressure.</p></div>
 <div style="overflow-x: auto"><table style="width: 100%; border-collapse: separate; border-spacing: 6px; font-size: 13px; min-width: 620px">
 <thead><tr><th style="text-align: left; color: #5A6280; font-size: 11px; letter-spacing: 0.06em">TOPIC</th><sc-for list="{{ wsCols }}" as="h" hint-placeholder-count="5"><th style="color: #5A6280; font-size: 11px; letter-spacing: 0.06em">{{ h }}</th></sc-for></tr></thead>
 <tbody><sc-for list="{{ wsGrid }}" as="r" hint-placeholder-count="4"><tr><td style="font-weight: 700; padding: 4px 0">{{ r.topic }}</td><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="5"><td style="{{ c.style }}">{{ c.v }}</td></sc-for></tr></sc-for></tbody>
@@ -269,7 +269,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 
 <!-- Most-missed questions -->
 <section style="{{ tile }} grid-column: span 3; gap: 10px">
-<div><span style="{{ kicker }}">Mistake patterns</span><h2 style="{{ h2 }}">most-missed questions</h2></div>
+<div><span style="{{ kicker }}">Mistake patterns</span><h2 style="{{ h2 }}">Most-missed questions</h2></div>
 <sc-for list="{{ wsMissed }}" as="q" hint-placeholder-count="3"><div style="border: 1px solid #EEF0F5; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 6px">
 <div style="display: flex; justify-content: space-between; gap: 8px"><b style="font-size: 14px">{{ q.q }}</b><span style="font-size: 12px; font-weight: 800; color: #B4480C; white-space: nowrap">missed {{ q.n }}×</span></div>
 <span style="font-size: 13px"><span style="color: #B4480C; font-weight: 700">You picked:</span> {{ q.wrong }}</span>
@@ -280,7 +280,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 
 <!-- Score trend + coverage -->
 <section style="{{ tile }} grid-column: span 3; gap: 12px">
-<div><span style="{{ kicker }}">Progress</span><h2 style="{{ h2 }}">score across attempts</h2></div>
+<div><span style="{{ kicker }}">Progress</span><h2 style="{{ h2 }}">Score across attempts</h2></div>
 <svg viewBox="0 0 320 120" width="100%" role="img" aria-label="{{ wsTrendLabel }}"><line x1="0" y1="60" x2="320" y2="60" stroke="#EEF0F5" stroke-dasharray="4 4"></line><polyline points="{{ wsTrendPts }}" fill="none" stroke="{{ wsColor }}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></polyline><sc-for list="{{ wsTrendDots }}" as="d" hint-placeholder-count="6"><circle cx="{{ d.x }}" cy="{{ d.y }}" r="4.5" fill="{{ wsColor }}"></circle></sc-for></svg>
 <span style="font-size: 13px; color: #4A5270">{{ wsTrendLabel }}</span>
 <div style="border-top: 1px solid #EEF0F5; padding-top: 12px; display: flex; flex-direction: column; gap: 10px">

@@ -13,6 +13,10 @@
 body{margin:0}
 a{color:#3B3FD8}a:hover{color:#272AA8}
 .app-sidebar-toggle{display:none}
+@media(min-width:801px){
+  nav[aria-label="Learner"]{position:sticky;top:0;height:100vh;min-height:0!important;overflow-y:auto}
+  .dashboard-sidebar-content{height:100%}
+}
 </style>
 </helmet>
 <button class="app-sidebar-toggle" type="button" aria-expanded="{{ mobileExpanded }}" onClick="{{ toggleMobile }}">Learner menu</button>

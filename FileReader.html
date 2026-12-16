@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rebyu — Reviewer reader</title>
+<script src="./workspace-reviewers.js"></script>
+<script src="./tutor-guard.js"></script>
+<script src="./study-activities.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F; display: flex; flex-direction: column; }
+header { display: flex; align-items: center; gap: 14px; padding: 12px 20px; background: #FFFFFF; border-bottom: 1px solid #E3E7F0; flex: none; }
+header a.back { padding: 8px 12px; border-radius: 10px; background: #F5F7FB; color: #10162F; font-weight: 700; text-decoration: none; }
+.ext { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; flex: none; }
+header h1 { margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+header .sub { font-size: 12px; color: #4A5270; }
+.tools { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+.tools button { height: 34px; min-width: 34px; padding: 0 10px; border-radius: 10px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer; color: #10162F; }
+.tools span { font-size: 13px; color: #4A5270; min-width: 90px; text-align: center; }
+.split { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 400px; min-height: 0; }
+.doc { overflow-y: auto; padding: 28px; background: #E9ECF3; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.page { width: 100%; max-width: 760px; aspect-ratio: 8.5 / 11; background: #FFFFFF; box-shadow: 0 2px 10px rgba(16,22,47,.12); border-radius: 4px; padding: 56px 64px; position: relative; transform-origin: top center; }
+.page h2 { font-family: 'Bricolage Grotesque', sans-serif; margin: 0 0 18px; font-size: 24px; }
+.page p { line-height: 1.7; font-size: 15px; margin: 0 0 14px; }
+.page p b { color: #272AA8; }
+.page .pno { position: absolute; bottom: 20px; left: 0; right: 0; text-align: center; font-size: 12px; color: #8E95B3; }
+.page .filler { height: 10px; border-radius: 4px; background: #EEF0F5; margin: 0 0 12px; }
+.page mark { background: #FFF1A8; }
+aside { display: flex; flex-direction: column; background: #FFFFFF; border-left: 1px solid #E3E7F0; min-height: 0; }
+.tutor-head { padding: 16px 18px; border-bottom: 1px solid #E3E7F0; display: flex; gap: 10px; align-items: center; }
+.avatar { width: 36px; height: 36px; border-radius: 50%; background: #3B3FD8; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 800; flex: none; }
+.tutor-head b { display: block; }
+.tutor-head span { font-size: 12px; color: #4A5270; }
+.chat { flex: 1; overflow-y: auto; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.bubble { max-width: 88%; padding: 10px 13px; border-radius: 14px; font-size: 14px; line-height: 1.5; white-space: pre-wrap; }
+.bubble.tutor { background: #F5F7FB; align-self: flex-start; }
+.bubble.me { background: #3B3FD8; color: #FFFFFF; align-self: flex-end; }
+.bubble .cite { display: block; margin-top: 6px; font-size: 12px; font-weight: 700; color: #3B3FD8; cursor: pointer; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 18px 10px; }
+.sources { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed #C4CAD9; }
+.sources-label { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #5A6280; }
+.source-card { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 12px; border: 1px solid #E3E7F0; background: #FFFFFF; color: #10162F; text-decoration: none; }
+.source-card:hover { background: #F5F7FB; border-color: #C4CAD9; }
+.source-icon { width: 30px; height: 30px; border-radius: 9px; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; flex: none; }
+.source-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.source-text b { font-size: 13px; }
+.source-text small { font-size: 12px; color: #4A5270; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.source-icon.logo { background: #FFFFFF; border: 1px solid #E3E7F0; }
+.source-icon svg { width: 22px; height: auto; display: block; }
+.source-arrow { color: #8E95B3; font-weight: 700; }
+.chips button { padding: 7px 11px; border-radius: 999px; border: 1px solid #C4CAD9; background: #FFFFFF; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; color: #10162F; }
+form { display: flex; gap: 8px; padding: 12px 18px 16px; border-top: 1px solid #E3E7F0; }
+form input { flex: 1; height: 42px; border-radius: 12px; border: 1px solid #C4CAD9; padding: 0 12px; font: inherit; }
+form button { height: 42px; padding: 0 16px; border-radius: 12px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer; }
+.plus-btn { width: 42px; padding: 0 !important; font-size: 22px; line-height: 1; background: #FFFFFF !important; color: #10162F !important; border: 1px solid #C4CAD9 !important; }
+.plus-btn[aria-expanded="true"] { background: #ECEDFF !important; }
+.plus-wrap { position: relative; }
+.plus-menu { position: absolute; left: 14px; bottom: calc(100% + 6px); width: 260px; display: flex; flex-direction: column; gap: 2px; padding: 6px; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 14px; box-shadow: 0 10px 30px rgba(16,22,47,.16); z-index: 20; }
+.plus-menu[hidden] { display: none; }
+.plus-menu button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border: 0; border-radius: 10px; background: transparent; font: inherit; font-size: 14px; color: #10162F; cursor: pointer; text-align: left; }
+.plus-menu button:hover { background: #F5F7FB; }
+.plus-menu .ic { width: 18px; text-align: center; color: #4A5270; flex: none; }
+.plus-menu .hint { margin-left: auto; font-size: 12px; color: #8E95B3; }
+.games-overlay { position: fixed; inset: 0; background: rgba(16,22,47,.45); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 50; }
+.games-overlay[hidden] { display: none; }
+.games-modal { width: min(720px, 100%); max-height: 86vh; display: flex; flex-direction: column; background: #FFFFFF; border-radius: 22px; box-shadow: 0 20px 60px rgba(16,22,47,.3); overflow: hidden; }
+.games-head { display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; border-bottom: 1px solid #E3E7F0; }
+.games-head h2 { margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 800; }
+.games-head p { margin: 2px 0 0; font-size: 13px; color: #4A5270; }
+.games-close { width: 36px; height: 36px; border-radius: 10px; border: 1px solid #E3E7F0; background: #FFFFFF; font-size: 18px; cursor: pointer; }
+.games-body { overflow-y: auto; padding: 18px 22px 22px; display: flex; flex-direction: column; gap: 18px; }
+.games-cat h3 { margin: 0 0 8px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.game-card { display: flex; flex-direction: column; gap: 6px; text-align: left; padding: 12px; border-radius: 14px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; color: #10162F; cursor: pointer; }
+.game-card:hover { background: #F5F7FB; }
+.game-card b { font-size: 14px; }
+.game-card span { font-size: 12px; color: #4A5270; line-height: 1.4; }
+.sel-pop { position: fixed; display: none; gap: 4px; background: #10162F; border-radius: 10px; padding: 4px; z-index: 10; }
+.sel-pop button { border: 0; background: transparent; color: #FFFFFF; font: inherit; font-size: 12px; font-weight: 700; padding: 6px 9px; border-radius: 7px; cursor: pointer; }
+.sel-pop button:hover { background: #3B3FD8; }
+.toggle { display: none; }
+@media (max-width: 900px) {
+  .split { grid-template-columns: 1fr; }
+  aside { display: none; position: fixed; inset: 60px 0 0 0; z-index: 5; }
+  body.tutor-open aside { display: flex; }
+  .toggle { display: inline-block; }
+  .page { padding: 32px 28px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" id="back" href="WorkspaceFolder.dc.html">‹ Back</a>
+  <span class="ext" id="ext">PDF</span>
+  <div style="min-width:0"><h1 id="title">Reviewer</h1><div class="sub" id="sub"></div></div>
+  <div class="tools">
+    <button type="button" id="prev" aria-label="Previous page">‹</button>
+    <span id="pager">Page 1 of 1</span>
+    <button type="button" id="next" aria-label="Next page">›</button>
+    <button type="button" id="zout" aria-label="Zoom out">−</button>
+    <button type="button" id="zin" aria-label="Zoom in">+</button>
+    <button type="button" class="toggle" id="toggle">AI tutor</button>
+  </div>
+</header>
+<div class="split">
+  <section class="doc" id="doc" aria-label="Document"></section>
+  <aside aria-label="AI tutor">
+    <div class="tutor-head"><span class="avatar">AI</span><div><b>AI tutor</b><span id="tutorSub">Answers from this file</span></div></div>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <form id="ask" style="position: relative"><div class="plus-menu" id="plusMenu" hidden></div><button type="button" class="plus-btn" id="plusBtn" aria-label="Open study tools" aria-expanded="false">+</button><input id="q" placeholder="Ask about this reviewer…" autocomplete="off" aria-label="Ask the AI tutor"><button type="submit">Ask</button></form>
+  </aside>
+</div>
+<div class="games-overlay" id="gamesOverlay" hidden>
+  <div class="games-modal" role="dialog" aria-modal="true" aria-labelledby="gamesTitle">
+    <div class="games-head"><div><h2 id="gamesTitle">Games</h2><p>Learn this page by playing.</p></div><button type="button" class="games-close" id="gamesClose" aria-label="Close games">×</button></div>
+    <div class="games-body" id="gamesBody"></div>
+  </div>
+</div>
+<div class="sel-pop" id="selPop"><button type="button" data-a="explain">Explain</button><button type="button" data-a="simpler">Simpler</button><button type="button" data-a="quiz">Quiz me</button></div>
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  const ws = params.get('ws') || 'Chemistry finals';
+  const name = params.get('file') || '';
+  const META = { PDF: '#FFEDDF', DOC: '#ECEDFF', PPT: '#FFF4D1', TXT: '#DDF5EF' };
+  const api = window.rebyuWorkspaceReviewers;
+  const files = api ? api.list(ws) : [];
+  const file = files.find(f => f.name === name) || files[0] || { name: 'Reviewer', text: '' };
+  const ext = (file.name.split('.').pop() || '').toLowerCase();
+  const kind = ext === 'pdf' ? 'PDF' : ext.startsWith('doc') ? 'DOC' : ext.startsWith('ppt') ? 'PPT' : 'TXT';
+  const $ = id => document.getElementById(id);
+
+  document.title = 'Rebyu — ' + file.name;
+  $('title').textContent = file.name;
+  $('sub').textContent = ws;
+  $('ext').textContent = kind;
+  $('ext').style.background = META[kind];
+  $('back').href = 'WorkspaceFolder.dc.html?' + new URLSearchParams({ ws });
+
+  // Each line of reviewer text is "Term: explanation". Two terms per page.
+  const entries = file.text.split('\n').map(l => l.trim()).filter(Boolean).map(line => {
+    const i = line.indexOf(':');
+    return i > 0 ? { term: line.slice(0, i).trim(), body: line.slice(i + 1).trim() } : { term: '', body: line };
+  });
+  const perPage = 2;
+  const pages = [];
+  for (let i = 0; i < Math.max(entries.length, 1); i += perPage) pages.push(entries.slice(i, i + perPage));
+  const doc = $('doc');
+  pages.forEach((items, p) => {
+    const el = document.createElement('article');
+    el.className = 'page';
+    el.id = 'p' + (p + 1);
+    if (p === 0) { const h = document.createElement('h2'); h.textContent = file.name.replace(/\.[^.]+$/, ''); el.append(h); }
+    items.forEach(e => {
+      const para = document.createElement('p');
+      if (e.term) { const b = document.createElement('b'); b.textContent = e.term + ': '; para.append(b); }
+      para.append(e.body);
+      el.append(para);
+    });
+    if (!items.length) { const para = document.createElement('p'); para.textContent = 'This file has no readable text yet.'; el.append(para); }
+    for (let k = 0; k < 6; k++) { const f = document.createElement('div'); f.className = 'filler'; f.style.width = (60 + (k * 37 % 40)) + '%'; el.append(f); }
+    const n = document.createElement('div'); n.className = 'pno'; n.textContent = (p + 1) + ' / ' + pages.length; el.append(n);
+    doc.append(el);
+  });
+
+  let page = 1, zoom = 1;
+  const go = n => { page = Math.min(Math.max(n, 1), pages.length); $('p' + page).scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  const setPager = () => { $('pager').textContent = 'Page ' + page + ' of ' + pages.length; };
+  $('prev').onclick = () => go(page - 1);
+  $('next').onclick = () => go(page + 1);
+  $('zin').onclick = () => { zoom = Math.min(zoom + 0.1, 1.5); doc.style.zoom = zoom; };
+  $('zout').onclick = () => { zoom = Math.max(zoom - 0.1, 0.7); doc.style.zoom = zoom; };
+  $('toggle').onclick = () => document.body.classList.toggle('tutor-open');
+  doc.addEventListener('scroll', () => {
+    const top = doc.getBoundingClientRect().top;
+    let cur = 1;
+    pages.forEach((_, i) => { if ($('p' + (i + 1)).getBoundingClientRect().top - top < 200) cur = i + 1; });
+    if (cur !== page) { page = cur; setPager(); }
+  });
+  setPager();
+
+  // AI tutor: a prototype that answers only from this file's text.
+  const chat = $('chat');
+  const GOOGLE_LOGO = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.5 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 7.1-10 7.1-17.5z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.7-4.2-13.6-9.9l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>';
+  const YOUTUBE_LOGO = '<svg viewBox="0 0 48 34" aria-hidden="true"><rect width="48" height="34" rx="9" fill="#FF0000"/><polygon points="19,10 19,24 32,17" fill="#FFFFFF"/></svg>';
+  function say(text, who, cite, topic) {
+    const b = document.createElement("div");
+    b.className = "bubble " + who;
+    b.textContent = text;
+    if (cite) {
+      const c = document.createElement('span');
+      c.className = 'cite';
+      c.textContent = '📄 Page ' + cite.page + ' · ' + cite.term;
+      c.onclick = () => { go(cite.page); highlight(cite); };
+      b.append(c);
+    }
+    if (topic) {
+      const s = document.createElement("div");
+      s.className = "sources";
+      const label = document.createElement("div");
+      label.className = "sources-label";
+      label.textContent = "Keep learning";
+      s.append(label);
+      [["Google", GOOGLE_LOGO, "https://www.google.com/search?q="], ["YouTube", YOUTUBE_LOGO, "https://www.youtube.com/results?search_query="]].forEach(([name, mark, url]) => {
+        const a = document.createElement("a");
+        a.className = "source-card";
+        a.href = url + encodeURIComponent(topic);
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        const icon = document.createElement("span");
+        icon.className = "source-icon logo";
+        icon.innerHTML = mark;
+        const text = document.createElement("span");
+        text.className = "source-text";
+        const title = document.createElement("b");
+        title.textContent = name;
+        const sub = document.createElement("small");
+        sub.textContent = "Search for \u201c" + topic + "\u201d";
+        text.append(title, sub);
+        const arrow = document.createElement("span");
+        arrow.className = "source-arrow";
+        arrow.textContent = "↗";
+        a.append(icon, text, arrow);
+        s.append(a);
+      });
+      b.append(s);
+    }
+    chat.append(b);
+    chat.scrollTop = chat.scrollHeight;
+  }
+  function highlight(cite) {
+    document.querySelectorAll('.page mark').forEach(m => m.replaceWith(...m.childNodes));
+    const para = [...$('p' + cite.page).querySelectorAll('p')].find(p => p.textContent.startsWith(cite.term));
+    if (para) { const m = document.createElement('mark'); while (para.firstChild) m.append(para.firstChild); para.append(m); }
+  }
+  const pageOf = e => Math.floor(entries.indexOf(e) / perPage) + 1;
+  const words = s => s.toLowerCase().match(/[a-z₀-₉0-9]+/g) || [];
+  function find(q) {
+    const qw = new Set(words(q).filter(w => w.length > 2));
+    let best = null, score = 0;
+    for (const e of entries) {
+      const s = words(e.term).filter(w => qw.has(w)).length * 3 + words(e.body).filter(w => qw.has(w)).length;
+      if (s > score) { score = s; best = e; }
+    }
+    return best;
+  }
+  function answer(q, mode) {
+    const e = find(q);
+    if (!e) return say('I could not find that in ' + file.name + '. Try asking about one of these: ' + entries.filter(x => x.term).map(x => x.term).join(', ') + '.', 'tutor', null, q);
+    const cite = { page: pageOf(e), term: e.term || 'this part' };
+    if (mode === 'quiz' || /quiz|test me/i.test(q)) {
+      const others = entries.filter(x => x !== e && x.term);
+      say('Quick check: which term matches this?\n“' + e.body + '”\n\nOptions: ' + [e.term, ...others.slice(0, 2).map(x => x.term)].sort().join(' · ') + '\n\nType your answer and I will check it.', 'tutor', cite);
+      pending = e;
+      return;
+    }
+    if (mode === 'simpler' || /simple|easier|eli5/i.test(q)) return say('In plain words: ' + e.body.split(/[.,;]/)[0].trim() + '. That is the key idea of “' + e.term + '”.', 'tutor', cite, e.term || q);
+    say((e.term ? e.term + ' — ' : '') + e.body + '\n\nWant me to quiz you on it or explain it more simply?', 'tutor', cite, e.term || q);
+  }
+  let pending = null;
+  function ask(q, mode) {
+    q = q.trim();
+    if (!q) return;
+    say(q, 'me');
+    const guard = window.rebyuTutorGuard && window.rebyuTutorGuard.check(q, 'File reader');
+    if (guard && guard.allowed === false) return say(guard.message, 'tutor');
+    if (pending && !mode) {
+      const right = q.toLowerCase().includes(pending.term.toLowerCase());
+      say(right ? 'Correct! ✓' : 'Not quite. The answer is “' + pending.term + '”. This one goes to your Mistake bank.', 'tutor', { page: pageOf(pending), term: pending.term });
+      pending = null;
+      return;
+    }
+    setTimeout(() => answer(q, mode), 350);
+  }
+  $('ask').onsubmit = ev => { ev.preventDefault(); ask($('q').value); $('q').value = ''; };
+
+
+  // + menu: the same study tools, shown as chips above the composer.
+  const TOOLS = [['✦', 'Summarize this page', ''], ['?', 'Quiz', ''], ['↻', 'Explain simply', ''], ['▭', 'Make flashcards', ''], ['◎', 'Make a mind map', ''], ['≡', 'Cheat sheet', ''], ['⏱', 'Mock exam', ''], ['🎮', 'Games', '']];
+  const plusMenu = $('plusMenu');
+  const plusBtn = $('plusBtn');
+  TOOLS.forEach(([icon, label, hint]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = '<span class="ic" aria-hidden="true"></span><span></span><span class="hint"></span>';
+    b.children[0].textContent = icon;
+    b.children[1].textContent = label;
+    b.children[2].textContent = hint;
+    b.onclick = () => {
+      plusMenu.hidden = true;
+      plusBtn.setAttribute('aria-expanded', 'false');
+      plusBtn.textContent = '+';
+      if (label === 'Summarize this page') return say('Here is ' + file.name + ' in short:\n' + entries.filter(e => e.term).map(e => '• ' + e.term).join('\n') + '\n\nAsk about any of them, or highlight text in the file.', 'tutor');
+      if (label === 'Quiz') return ask(entries.find(e => e.term)?.term ?? file.name, 'quiz');
+      if (label === 'Games') return openGames();
+      if (label === 'Explain simply') { const e = entries[(page - 1) * perPage]; return e && ask('Explain ' + e.term, 'simpler'); }
+      say('“' + label + '” is saved for later. For now, ask me a question about this page.', 'tutor');
+    };
+    plusMenu.append(b);
+  });
+  // Games modal: the study activities, grouped by category.
+  function openGames() {
+    const { activities, categories } = window.rebyuStudyActivities;
+    const body = $('gamesBody');
+    body.innerHTML = '';
+    Object.entries(categories).forEach(([key, [name, color]]) => {
+      const items = activities.filter(a => a[1] === key);
+      if (!items.length) return;
+      const section = document.createElement('section');
+      section.className = 'games-cat';
+      section.innerHTML = '<h3></h3><div class="games-grid"></div>';
+      section.querySelector('h3').textContent = name;
+      section.querySelector('h3').style.color = color;
+      const grid = section.querySelector('.games-grid');
+      items.forEach(([title, , icon, desc]) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'game-card';
+        card.innerHTML = '<b></b><span></span>';
+        card.children[0].textContent = icon + '  ' + title;
+        card.children[1].textContent = desc;
+        card.onclick = () => {
+          $('gamesOverlay').hidden = true;
+          say('“' + title + '” is saved for later. For now, ask me a question about this page.', 'tutor');
+        };
+        grid.append(card);
+      });
+      body.append(section);
+    });
+    $('gamesOverlay').hidden = false;
+  }
+  $('gamesClose').onclick = () => { $('gamesOverlay').hidden = true; };
+  $('gamesOverlay').addEventListener('click', e => { if (e.target.id === 'gamesOverlay') $('gamesOverlay').hidden = true; });
+
+  plusBtn.onclick = () => {
+    const open = plusMenu.hidden;
+    plusMenu.hidden = !open;
+    plusBtn.setAttribute('aria-expanded', String(open));
+    plusBtn.textContent = open ? '×' : '+';
+  };
+
+  // Highlight text in the file to ask about it.
+  const pop = $('selPop');
+  let selected = '';
+  doc.addEventListener('mouseup', () => setTimeout(() => {
+    const s = window.getSelection();
+    selected = s ? s.toString().trim() : '';
+    if (!selected) { pop.style.display = 'none'; return; }
+    const r = s.getRangeAt(0).getBoundingClientRect();
+    pop.style.display = 'flex';
+    pop.style.left = Math.max(8, r.left) + 'px';
+    pop.style.top = Math.max(8, r.top - 44) + 'px';
+  }, 0));
+  pop.addEventListener('click', ev => {
+    const a = ev.target.dataset.a;
+    if (!a) return;
+    pop.style.display = 'none';
+    document.body.classList.add('tutor-open');
+    ask((a === 'quiz' ? 'Quiz me on: ' : a === 'simpler' ? 'Explain simply: ' : 'Explain: ') + selected.slice(0, 200), a);
+  });
+
+  say('Hi! I have read ' + file.name + ' (' + pages.length + (pages.length === 1 ? ' page' : ' pages') + '). Ask me anything about it, or highlight text in the file and pick Explain or Quiz me.', 'tutor');
+})();
+</script>
+</body>
+</html>

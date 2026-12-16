@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rebyu — Lesson tools reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="./content-catalog.js?v=6"></script>
+<script src="./lesson-tool-samples.js?v=6"></script>
+<script src="./content-tools.js?v=10"></script>
+<style>
+:root{--ink:#10162F;--muted:#4A5270;--soft:#5A6280;--line:#E3E7F0;--bg:#F5F7FB;--brand:#3B3FD8;--tint:#ECEDFF}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--brand)}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 28px;background:#FFFFFF;border-bottom:1px solid var(--line)}
+.top h1{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:22px;font-weight:800}
+.top p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.top input{width:280px;max-width:40vw;padding:10px 12px;border:1px solid #C4CAD9;border-radius:10px;font:inherit;font-size:14px}
+.layout{display:flex;align-items:flex-start}
+nav{position:sticky;top:69px;width:280px;flex:none;height:calc(100vh - 69px);overflow-y:auto;padding:18px 14px 40px;background:#FFFFFF;border-right:1px solid var(--line)}
+nav h2{margin:16px 8px 6px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);display:flex;justify-content:space-between}
+nav h2:first-child{margin-top:0}
+nav a{display:block;padding:6px 8px;border-radius:8px;font-size:13px;font-weight:600;color:var(--ink);text-decoration:none}
+nav a:hover{background:var(--bg)}
+main{flex:1;min-width:0;padding:28px 36px 80px}
+.intro{max-width:880px;margin:0 auto 28px;padding:20px 22px;border-radius:18px;background:#FFFFFF;border:1px solid var(--line);font-size:14px;line-height:1.6;color:var(--muted)}
+.intro b{color:var(--ink)}
+.group{max-width:880px;margin:0 auto 44px}
+.group-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 14px}
+.group-head h2{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:26px;font-weight:800}
+.group-head span{font-size:13px;font-weight:700;color:var(--soft)}
+.tool{background:#FFFFFF;border:1px solid var(--line);border-radius:20px;margin-bottom:18px;overflow:hidden;scroll-margin-top:84px}
+.tool-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px 20px;border-bottom:1px solid var(--line);background:#FBFCFE}
+.tool-head h3{margin:0 auto 0 0;font-size:16px;font-weight:800}
+.tag{padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.tag.id{font-family:ui-monospace,Consolas,monospace;background:var(--tint);color:#3436A7;border-color:#CCD0FC}
+.tool-body{padding:22px 24px}
+.tool-label{margin:0 0 10px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
+details.fields{margin:0 24px 20px;border:1px dashed #C4CAD9;border-radius:12px;padding:10px 14px;font-size:13px}
+details.fields summary{cursor:pointer;font-weight:700;color:var(--muted)}
+details.fields ul{margin:10px 0 0;padding-left:18px;display:grid;gap:4px;color:var(--muted)}
+details.fields code{font-family:ui-monospace,Consolas,monospace;color:var(--ink);background:var(--bg);padding:1px 5px;border-radius:5px}
+.empty{max-width:880px;margin:40px auto;text-align:center;color:var(--muted)}
+@media(max-width:860px){nav{display:none}main{padding:20px 14px 60px}.top{padding:12px 16px}.top input{width:160px}}
+</style>
+</head>
+<body>
+<header class="top">
+<div><h1>Lesson tools</h1><p id="count">Design reference: what every lesson tool looks like to a learner.</p></div>
+<input id="search" type="search" placeholder="Find a tool…" aria-label="Find a tool">
+</header>
+<div class="layout">
+<nav id="nav" aria-label="Tool groups"></nav>
+<main id="main">
+<div class="intro"><b>For designers.</b> Each card shows a lesson tool exactly as a learner sees it, filled with sample content. Use it as the expected output when you design or restyle a tool. Open <b>Author fields</b> to see what the educator fills in. The tag beside each name is the tool id in <code>content-catalog.js</code>; the second tag is its layout, and tools with the same layout share one design.</div>
+</main>
+</div>
+<script>
+(function () {
+  const catalog = window.RebyuCatalog && window.RebyuCatalog.lessons;
+  const samples = window.rebyuLessonToolSamples || {};
+  const main = document.getElementById("main");
+  const nav = document.getElementById("nav");
+  if (!catalog) { main.insertAdjacentHTML("beforeend", '<p class="empty">The tool catalog did not load. Open this page through the local server.</p>'); return; }
+  const tools = Object.values(catalog);
+  const groups = [...new Set(tools.map(t => t.group))];
+  const make = (tag, attrs, text) => { const n = document.createElement(tag); Object.assign(n, attrs || {}); if (text != null) n.textContent = text; return n; };
+  document.getElementById("count").textContent = tools.length + " tools in " + groups.length + " groups · design reference for what learners see";
+
+  groups.forEach(group => {
+    const list = tools.filter(t => t.group === group);
+    const slug = "g-" + group.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    const h = make("h2"); h.append(make("span", {}, group), make("span", {}, String(list.length))); nav.append(h);
+
+    const section = make("section", { className: "group", id: slug });
+    const head = make("div", { className: "group-head" });
+    head.append(make("h2", {}, group), make("span", {}, list.length + " tools"));
+    section.append(head);
+
+    list.forEach(tool => {
+      nav.append(make("a", { href: "#t-" + tool.id }, tool.name));
+      const card = make("article", { className: "tool", id: "t-" + tool.id });
+      card.dataset.search = (tool.name + " " + tool.id + " " + tool.layout + " " + group + " " + (tool.program || "")).toLowerCase();
+      const th = make("div", { className: "tool-head" });
+      th.append(make("h3", {}, tool.name), make("span", { className: "tag id" }, tool.id), make("span", { className: "tag" }, "layout: " + tool.layout));
+      if (tool.program) th.append(make("span", { className: "tag" }, tool.program));
+      const body = make("div", { className: "tool-body" });
+      body.append(make("p", { className: "tool-label" }, "Learner view"));
+      const el = document.createElement("rebyu-content-tool");
+      el.setAttribute("kind", "lesson");
+      el.setAttribute("tool", tool.id);
+      el.setAttribute("payload", JSON.stringify(samples[tool.id] || {}));
+      body.append(el);
+      const fields = make("details", { className: "fields" });
+      fields.append(make("summary", {}, "Author fields (" + tool.fields.length + ")"));
+      const ul = make("ul");
+      tool.fields.forEach(f => { const li = make("li"); li.append(make("code", {}, f.key), " " + f.label + (f.hint ? " · e.g. " + f.hint.split("\n")[0] : "")); ul.append(li); });
+      fields.append(ul);
+      card.append(th, body, fields);
+      section.append(card);
+    });
+    main.append(section);
+  });
+
+  document.getElementById("search").addEventListener("input", e => {
+    const q = e.target.value.trim().toLowerCase();
+    document.querySelectorAll(".tool").forEach(card => { card.hidden = q && !card.dataset.search.includes(q); });
+    document.querySelectorAll(".group").forEach(g => { g.hidden = ![...g.querySelectorAll(".tool")].some(c => !c.hidden); });
+    nav.querySelectorAll("a").forEach(a => { a.hidden = document.querySelector(a.getAttribute("href")).hidden; });
+  });
+})();
+</script>
+</body>
+</html>

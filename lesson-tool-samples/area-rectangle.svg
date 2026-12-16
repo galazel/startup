@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" font-family="Inter, Arial, sans-serif">
+  <rect width="640" height="400" fill="#F5F7FB"/>
+  <g transform="translate(120 70)">
+    <rect width="400" height="250" fill="#ECEDFF" stroke="#3B3FD8" stroke-width="5"/>
+    <g stroke="#C9CCFF" stroke-width="2">
+      <line x1="50" y1="0" x2="50" y2="250"/><line x1="100" y1="0" x2="100" y2="250"/><line x1="150" y1="0" x2="150" y2="250"/><line x1="200" y1="0" x2="200" y2="250"/><line x1="250" y1="0" x2="250" y2="250"/><line x1="300" y1="0" x2="300" y2="250"/><line x1="350" y1="0" x2="350" y2="250"/>
+      <line x1="0" y1="50" x2="400" y2="50"/><line x1="0" y1="100" x2="400" y2="100"/><line x1="0" y1="150" x2="400" y2="150"/><line x1="0" y1="200" x2="400" y2="200"/>
+    </g>
+    <rect width="400" height="250" fill="none" stroke="#3B3FD8" stroke-width="5"/>
+    <text x="200" y="-16" font-size="22" font-weight="700" fill="#10162F" text-anchor="middle">length = 8 m</text>
+    <text x="-18" y="132" font-size="22" font-weight="700" fill="#10162F" text-anchor="end">5 m</text>
+    <text x="200" y="138" font-size="26" font-weight="800" fill="#3B3FD8" text-anchor="middle">40 squares = 40 m²</text>
+  </g>
+</svg>

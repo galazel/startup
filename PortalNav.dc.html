@@ -11,8 +11,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
 <style>
 body{margin:0}
-a{color:#FFC93C}a:hover{color:#FFE08A}
+a{color:#3B3FD8}a:hover{color:#272AA8}
+nav[data-mobile-open] a{color:#FFC93C}nav[data-mobile-open] a:hover{color:#FFE08A}
 .app-sidebar-toggle{display:none}
+@media(min-width:801px){
+  nav[data-mobile-open]{position:sticky;top:0;height:100vh;min-height:0!important;overflow-y:auto}
+}
 </style>
 </helmet>
 <button class="app-sidebar-toggle" type="button" aria-expanded="{{ mobileExpanded }}" onClick="{{ toggleMobile }}">{{ mobileLabel }}</button>

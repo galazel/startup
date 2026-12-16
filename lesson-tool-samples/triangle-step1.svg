@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" font-family="Inter, Arial, sans-serif">
+  <rect width="640" height="400" fill="#F5F7FB"/>
+  <polygon points="120,330 520,330 380,70" fill="#FFF4D1" stroke="#B4480C" stroke-width="5" stroke-linejoin="round"/>
+  <line x1="120" y1="330" x2="520" y2="330" stroke="#3B3FD8" stroke-width="12" stroke-linecap="round"/>
+  <text x="320" y="372" font-size="24" font-weight="700" fill="#3B3FD8" text-anchor="middle">base b = 10 cm</text>
+  <text x="40" y="48" font-size="22" font-weight="700" fill="#10162F">Step 1 · Pick a base</text>
+</svg>

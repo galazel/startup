@@ -14,17 +14,17 @@
     field("rules", "Calculation rules"), field("steps", "Step-by-step solution", "Divide {voltage} by {resistance} to get {result}."),
     explanation
   ];
-  const sections = (...labels) => labels.map((label, i) => field("section" + i, label));
+  const optional = item => ({ ...item, label: item.label + " (optional)" });
   const table = (columns) => [text("columns", "Column labels (separate with |)", columns), rows("Rows (one per line, cells separated with |)", columns), text("caption", "Caption")];
   const layouts = {
     pins: [image, alt, rows("Pins (horizontal % | vertical % | label | explanation)", "50 | 30 | Label | What this part does")],
     flow: [rows("Steps (one per line)", "Collect requirements"), field("connections", "Connections (from step number | to step number)", "1 | 2")],
     map: [rows("Concepts (one per line)", "Network"), field("connections", "Relationships (from number | to number | relationship)", "1 | 2 | contains")],
     sort: [instructions, rows("Items (item | correct category)", "Eagle | Vertebrates")],
-    procedure: [rows("Steps (title | explanation)", "Isolate the variable | Subtract 6 from both sides.")],
+    procedure: [rows("Steps (title | explanation | optional image link | optional image description)", "Isolate the variable | Subtract 6 from both sides. | images/step-1.png | Both sides minus 6")],
     compare: [...table("RAM | ROM")],
     video: [field("video", "Video", "", "video"), field("notes", "Learning notes")],
-    before: [field("before", "Before image", "", "image"), text("beforeLabel", "Before label"), field("after", "After image", "", "image"), text("afterLabel", "After label")],
+    before: [field("before", "Before image", "", "image"), text("beforeLabel", "Before label"), field("after", "After image", "", "image"), text("afterLabel", "After label"), optional(text("credit", "Photo credit"))],
     calc: formula,
     model: [...formula, image, alt],
     graph: [text("formula", "Equation in x", "x^2"), text("xLabel", "Horizontal axis", "x"), text("yLabel", "Vertical axis", "y"), text("minimum", "Start", "-5"), text("maximum", "End", "5"), rows("Optional data points (x | y)", "2 | 4")],
@@ -57,104 +57,32 @@
     ["heading", "Heading", "heading", [text("text", "Heading")]], ["subheading", "Smaller Heading", "subheading", [text("text", "Heading")]],
     ["description", "Description", "description", [field("text", "Lesson text")]],
     ["bullet", "Bullet List", "bullet", [rows("Items (one per line)")]], ["numbered", "Numbered List", "numbered", [rows("Items (one per line)")]],
-    ["image-left", "Image Left + Text", "image-left", [image, alt, text("mediaTitle", "Supporting title"), field("text", "Supporting text")]],
-    ["text-left", "Text Left + Image", "text-left", [image, alt, text("mediaTitle", "Supporting title"), field("text", "Supporting text")]],
     ["tabs", "Tabs", "tabs", [rows("Tabs (label | title | description)")]],
     ["accordion", "Accordion", "accordion", [rows("Items (title | content)")]],
     ["flip", "Flip Cards", "flip", [rows("Cards (front title | back title | description)")]],
-    ["image", "Image", "image", [image, alt]], ["video", "Video", "video", layouts.video.slice(0, 1)],
-    ["hotspots", "Image with Hotspots", "pins"]
+    ["image", "Image", "image", [image, alt]], ["video", "Video", "video", [layouts.video[0], optional(layouts.video[1])]],
+    ["hotspots", "Image with Hotspots", "pins", [optional(instructions), ...layouts.pins, optional(explanation)]]
   ]);
   lesson("Combined tools", [
-    ["intro-card", "Intro Image Card", "image", [image, alt]],
-    ["hd-grid", "Header Description Grid", "card-grid", [rows("Cards (title | description)")]],
-    ["img-grid", "Image Feature Grid", "card-grid", [image, alt, rows("Cards (title | description)")]],
+    ["hd-grid", "Header Description Grid", "card-grid", [optional(image), alt, rows("Cards (title | description)")]],
     ["code", "Code sample", "code", [text("language", "Language"), field("text", "Code"), text("caption", "Caption")]],
     ["formula", "Formula", "formula", [rows("Equations (name | LaTeX | symbols and meanings | note)"), field("numbered", "Number as derivation", "", ["Yes", "No"])]],
     ["worked", "Worked example", "worked", [text("label", "Label"), field("text", "Scenario"), field("setup", "Set-up"), rows("Solution steps (one per line)"), field("result", "Result"), field("takeaway", "Takeaway"), field("hidden", "Hide solution", "", ["Yes", "No"])]],
     ["table", "Table", "table", [...table("Requirement type | Example"), field("rowLabels", "Use first column for row labels", "", ["Yes", "No"]), text("footer", "Footer")]],
-    ["review-grid", "Review Card Grid", "flip", [rows("Cards (front title | back title | description)")]],
-    ["acc-block", "Accordion Content Block", "accordion", [rows("Items (title | content)")]],
-    ["tabs-block", "Tabs Content Block", "tabs", [rows("Tabs (label | title | description)")]],
-    ["media-text", "Media Text Block", "media-text", [image, alt, field("video", "Video", "", "video"), text("mediaTitle", "Supporting title"), field("text", "Supporting text"), field("side", "Media position", "", ["Left", "Right"])]]
+    ["media-text", "Image or Video + Text", "media-text", [image, alt, field("video", "Video", "", "video"), text("mediaTitle", "Supporting title"), field("text", "Supporting text"), field("side", "Media position", "", ["Left", "Right"])]]
   ]);
   lesson("General lesson tools", [
-    ["label-diagram", "Label Diagram", "pins"], ["flowchart", "Flowchart", "flow"],
-    ["sorting", "Sorting and Categorization", "sort"], ["procedure", "Step-by-Step Procedure", "procedure"],
-    ["comparison", "Comparison Block", "compare"], ["video-lesson", "Video Lesson", "video"],
+    ["flowchart", "Flowchart", "flow"],
+    ["procedure", "Step-by-Step Procedure", "procedure"],
     ["before-after", "Before and After Comparison", "before"], ["concept-map", "Concept Map", "map"],
     ["graph", "Graph", "graph"]
   ]);
   lesson("Interactive learning tools", [
-    ["interactive-model", "Interactive Model", "model", null, { formula: "voltage / resistance", variables: "voltage | Voltage | 12 | V | 1 | 24 | 0.5\nresistance | Resistance | 4 | Ω | 1 | 20 | 0.5", unit: "A" }], ["interactive-calculator", "Interactive Calculator", "calc"],
-    ["formula-calculator", "Formula Calculator", "combinedCalc"], ["graphing-calculator", "Graphing Calculator", "graph"],
-    ["unit-converter", "Unit Converter", "convert"], ["financial-calculator", "Financial Calculator", "calc", null,
-      { formula: "principal * (1 + rate / 100)^years", variables: "principal | Principal | 1000\nrate | Annual rate | 5 | %\nyears | Years | 2", unit: "₱" }],
-    ["interactive-lab", "Interactive Lab", "model"]
+    ["interactive-model", "Interactive Model", "model", [optional(instructions), ...layouts.model], { formula: "voltage / resistance", variables: "voltage | Voltage | 12 | V | 1 | 24 | 0.5\nresistance | Resistance | 4 | Ω | 1 | 20 | 0.5", unit: "A" }], ["formula-calculator", "Formula Calculator", "combinedCalc"], ["unit-converter", "Unit Converter", "convert"]
   ]);
   lesson("Combined content blocks", [
-    ["interactive-lesson", "Interactive Lesson Block", "model", [instructions, ...layouts.model]],
-    ["visual-explanation", "Visual Explanation Block", "pins", [...layouts.pins, explanation]],
-    ["scenario-learning", "Scenario Learning Block", "scenario"], ["guided-practice", "Guided Practice Block", "guided"],
-    ["formula-calculation", "Formula and Calculation Block", "combinedCalc"],
-    ["interactive-diagram", "Interactive Diagram Block", "pins"]
+    ["guided-practice", "Guided Practice Block", "guided"]
   ]);
-  const programs = {
-    "Nursing (NLE)": [
-      ["care-plan", "Nursing Care Plan", "sections", sections("Assessment", "Diagnosis", "Planning", "Intervention", "Evaluation")],
-      ["medication", "Medication Calculation", "combinedCalc"],
-      ["patient-matrix", "Patient Prioritization Matrix", "table", table("Patient | Findings | Priority | Rationale")],
-      ["vitals", "Vital Signs Interpretation", "scenario"]
-    ],
-    "Teaching (LET)": [
-      ["lesson-plan", "Lesson Plan (4As)", "sections", sections("Objectives", "Activity", "Analysis", "Abstraction", "Application", "Assessment")],
-      ["classroom", "Classroom Management Scenario", "scenario"],
-      ["teaching-strategy", "Teaching Strategy Selector", "scenario"],
-      ["blueprint", "Assessment Blueprint", "table", table("Learning objective | Topic | Items | Weight")]
-    ],
-    "Engineering": [
-      ["structural", "Structural Analysis", "model", null, { formula: "load * arm / span",
-        variables: "load | Point load | 12 | kN | 1 | 30 | 1\narm | Distance from left support | 2 | m | 0 | 6 | 0.1\nspan | Span | 6 | m", unit: "kN",
-        steps: "Take moments about the left support. Multiply load by its distance and divide by the span.", explanation: "The result is the right support reaction for a simply supported beam." }],
-      ["surveying", "Surveying Simulation", "model", null, { formula: "distance * sin(angle * pi / 180)",
-        variables: "distance | Slope distance | 50 | m | 1 | 100 | 1\nangle | Elevation angle | 12 | ° | 0 | 45 | 1", unit: "m",
-        explanation: "This is the height difference before corrections for instrument and target height." }],
-      ["estimation", "Construction Estimation", "calc", null, { formula: "length * width * depth * rate",
-        variables: "length | Length | 5 | m\nwidth | Width | 3 | m\ndepth | Depth | 0.2 | m\nrate | Unit rate | 5500 | ₱/m³", unit: "₱" }], ["thermodynamic", "Thermodynamic Cycle Diagram", "graph"],
-      ["machine", "Machine Component Identification", "pins"], ["circuit", "Circuit Builder", "circuit", null, { voltage: "12", rows: "R1 | 10\nR2 | 20" }],
-      ["circuit-fault", "Circuit Fault Diagnosis", "scenario"]
-    ],
-    "Accountancy (CPA)": [
-      ["journal", "Journal Entry", "journal"], ["financial-statement", "Financial Statement Builder", "statement", [instructions, rows("Accounts (name | category | amount)", "Cash | Assets | 1200")],
-        { instructions: "Classify each balance and check the resulting income and accounting equation.", rows: "Cash | Assets | 1200\nPayables | Liabilities | 300\nCapital | Equity | 500\nService revenue | Revenue | 650\nRent expense | Expenses | 250" }],
-      ["reconciliation", "Bank Reconciliation", "reconcile"],
-      ["adjusting-entries", "Adjusting Entries", "journal"]
-    ],
-    "Criminology (CLE)": [
-      ["crime-scene", "Crime Scene Analysis", "pins", [instructions, ...layouts.pins]],
-      ["evidence", "Evidence Classification", "sort"], ["investigation", "Investigation Timeline", "timeline"]
-    ],
-    "Law (Bar)": [
-      ["case-digest", "Case Digest", "sections", [text("citation", "Citation"), ...sections("Facts", "Issue", "Ruling", "Doctrine")]],
-      ["codal", "Codal Provision", "sections", [text("citation", "Article or provision"), ...sections("Quoted text", "Plain-language explanation")]],
-      ["irac", "IRAC Response Builder", "scenario", [field("scenario", "Facts"), rows("Prompts and model responses (section | response)", "Issue |\nRule |\nApplication |\nConclusion |")]]
-    ],
-    "Medical Technology": [
-      ["microscope", "Microscopic Image Analysis", "pins"], ["lab-results", "Laboratory Result Interpretation", "scenario"]
-    ],
-    "Information Technology": [
-      ["network", "Network Topology Builder", "network", null, { rows: "Switch\nWorkstation", connections: "1 | 2", palette: "Router | Routes across networks\nSwitch | Connects local devices\nWorkstation | User computer" }], ["sql", "SQL Playground", "sql"],
-      ["cybersecurity", "Cybersecurity Scenario", "scenario"]
-    ],
-    "Psychology and Psychometrics": [
-      ["psychological", "Psychological Assessment Interpretation", "scenario"], ["behavioral", "Behavioral Case Analysis", "scenario"]
-    ],
-    "Logistics and Supply Chain": [
-      ["inventory", "Inventory Simulation", "inventory", null, { startStock: "18", reorder: "8", quantity: "10", leadTime: "2", rows: "4\n6\n3\n7\n4\n3" }], ["route", "Route Optimization", "route", null, { rows: "Depot\nStop A\nStop B\nStop C", connections: "1 | 2 | 5\n1 | 3 | 2\n3 | 2 | 1\n2 | 4 | 3\n3 | 4 | 8" }],
-      ["forecast", "Demand Forecasting", "forecast", null, { rows: "January | 40\nFebruary | 48\nMarch | 44\nApril | 51", periods: "3" }]
-    ]
-  };
-  for (const [program, entries] of Object.entries(programs)) lesson("Program-specific lesson tools", entries, program);
   lesson("Shared resources", [["callout", "Callout", "callout"], ["timeline", "Timeline", "timeline"]]);
 
   const questionLayouts = {
@@ -212,5 +140,7 @@
   };
   for (const [program, entries] of Object.entries(programQuestions)) question("Program-specific question types", entries, program);
   question("Shared resources", [["reading-passage", "Reading Passage Set", "case"]]);
-  window.RebyuCatalog = { lessons, questions };
+  // Tools merged into another tool because they drew the same UI. Old ids still render.
+  const lessonAliases = {"sorting": "table", "scenario-learning": "accordion", "image-left": "media-text", "text-left": "media-text", "intro-card": "image", "img-grid": "hd-grid", "review-grid": "flip", "acc-block": "accordion", "tabs-block": "tabs", "video-lesson": "video", "label-diagram": "hotspots", "visual-explanation": "hotspots", "interactive-diagram": "hotspots", "machine": "hotspots", "crime-scene": "hotspots", "microscope": "hotspots", "comparison": "table", "patient-matrix": "table", "blueprint": "table", "graphing-calculator": "graph", "thermodynamic": "graph", "interactive-lab": "interactive-model", "interactive-lesson": "interactive-model", "structural": "interactive-model", "surveying": "interactive-model", "interactive-calculator": "formula-calculator", "financial-calculator": "formula-calculator", "estimation": "formula-calculator", "formula-calculation": "formula-calculator", "medication": "formula-calculator", "vitals": "accordion", "classroom": "accordion", "teaching-strategy": "accordion", "circuit-fault": "accordion", "irac": "accordion", "lab-results": "accordion", "cybersecurity": "accordion", "psychological": "accordion", "behavioral": "accordion", "care-plan": "hd-grid", "lesson-plan": "hd-grid", "case-digest": "hd-grid", "codal": "hd-grid", "adjusting-entries": "table", "evidence": "table", "investigation": "timeline", "journal": "table", "financial-statement": "table", "reconciliation": "formula-calculator", "circuit": "formula-calculator", "inventory": "formula-calculator", "network": "concept-map", "route": "concept-map", "sql": "code", "forecast": "graph"};
+  window.RebyuCatalog = { lessonAliases, lessons, questions };
 })();

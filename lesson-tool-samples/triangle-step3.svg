@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" font-family="Inter, Arial, sans-serif">
+  <rect width="640" height="400" fill="#F5F7FB"/>
+  <rect x="120" y="70" width="400" height="260" fill="#ECEDFF" stroke="#3B3FD8" stroke-width="3" stroke-dasharray="10 8"/>
+  <polygon points="120,330 520,330 380,70" fill="#FFF4D1" stroke="#B4480C" stroke-width="5" stroke-linejoin="round"/>
+  <text x="320" y="372" font-size="24" font-weight="700" fill="#10162F" text-anchor="middle">½ × 10 × 6 = 30 cm²</text>
+  <text x="140" y="104" font-size="18" font-weight="600" fill="#3B3FD8">rectangle = 10 × 6 = 60 cm²</text>
+  <text x="40" y="48" font-size="22" font-weight="700" fill="#10162F">Step 3 · Multiply and halve</text>
+</svg>

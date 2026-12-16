@@ -6,9 +6,11 @@
 <title>Rebyu — Lesson</title>
 <script src="./tutor-library.js?v=1"></script>
 <script src="./tutor-guard.js"></script>
+<script src="./study-activities.js"></script>
+<script src="./lesson-area-perimeter.js?v=4"></script>
 <script src="./support.js"></script>
-<script src="./content-catalog.js"></script>
-<script src="./content-tools.js"></script>
+<script src="./content-catalog.js?v=6"></script>
+<script src="./content-tools.js?v=10"></script>
 </head>
 <body>
 <x-dc>
@@ -17,10 +19,56 @@
 <style>
 body{margin:0;background:#F5F7FB}
 a{color:#3B3FD8}a:hover{color:#272AA8}
+/* AI tutor: + tools menu, source cards and games popup (same as the file reader) */
+.lt-plus{width:44px;height:44px;flex:none;border-radius:12px;border:1px solid #C4CAD9;background:#FFFFFF;color:#10162F;font:inherit;font-size:22px;line-height:1;cursor:pointer}
+.lt-plus[aria-expanded="true"]{background:#ECEDFF}
+.lt-menu{position:absolute;left:0;bottom:calc(100% + 6px);width:260px;display:flex;flex-direction:column;gap:2px;padding:6px;background:#FFFFFF;border:1px solid #E3E7F0;border-radius:14px;box-shadow:0 10px 30px rgba(16,22,47,.16);z-index:20}
+.lt-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;border-radius:10px;background:transparent;font:inherit;font-size:14px;color:#10162F;cursor:pointer;text-align:left}
+.lt-menu button:hover{background:#F5F7FB}
+.lt-menu-icon{width:18px;text-align:center;color:#4A5270;flex:none}
+.lt-sources{display:flex;flex-direction:column;gap:8px;margin-top:4px;padding-top:10px;border-top:1px dashed #C4CAD9}
+.lt-sources-label{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5A6280}
+.lt-source{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;border:1px solid #E3E7F0;background:#FFFFFF;color:#10162F;text-decoration:none}
+.lt-source:hover{background:#F5F7FB;border-color:#C4CAD9;color:#10162F}
+.lt-source-icon{width:30px;height:30px;border-radius:9px;background:#FFFFFF;border:1px solid #E3E7F0;display:flex;align-items:center;justify-content:center;flex:none}
+.lt-source-icon svg{width:20px;height:auto;display:block}
+.lt-source-text{display:flex;flex-direction:column;min-width:0;flex:1}
+.lt-source-text b{font-size:13px}
+.lt-source-text small{font-size:12px;color:#4A5270;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lt-source-arrow{color:#8E95B3;font-weight:700}
+.lt-games-overlay{position:fixed;inset:0;background:rgba(16,22,47,.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:60}
+.lt-games-modal{width:min(720px,100%);max-height:86vh;display:flex;flex-direction:column;background:#FFFFFF;border-radius:22px;box-shadow:0 20px 60px rgba(16,22,47,.3);overflow:hidden;font-family:Inter,system-ui,sans-serif;color:#10162F}
+.lt-games-head{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid #E3E7F0}
+.lt-games-head h2{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:800}
+.lt-games-head p{margin:2px 0 0;font-size:13px;color:#4A5270}
+.lt-games-close{width:36px;height:36px;border-radius:10px;border:1px solid #E3E7F0;background:#FFFFFF;font-size:18px;cursor:pointer}
+.lt-games-body{overflow-y:auto;padding:18px 22px 22px;display:flex;flex-direction:column;gap:18px}
+.lt-games-body h3{margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.lt-games-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.lt-game{display:flex;flex-direction:column;gap:6px;text-align:left;padding:12px;border-radius:14px;border:1px solid #E3E7F0;background:#FFFFFF;font:inherit;color:#10162F;cursor:pointer}
+.lt-game:hover{background:#F5F7FB}
+.lt-game b{font-size:14px}
+.lt-game span{font-size:12px;color:#4A5270;line-height:1.4}
+/* Lesson body: numbered sections like the live lesson page */
+.ls-section{display:flex;flex-direction:column;justify-content:center;gap:18px;min-height:calc(100vh - 78px);padding:56px max(32px, calc((100% - 816px) / 2));box-sizing:border-box;scroll-margin-top:78px;scroll-snap-align:start}
+.ls-section.tint{background:#EEF0FB}
+html{scroll-snap-type:y proximity}
+.ls-pill{align-self:flex-start;margin-bottom:8px;padding:6px 12px;border-radius:999px;background:#FFF1E8;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.ls-eyebrow{margin:0;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#3B3FD8}
+.ls-title{margin:-10px 0 0;font-family:'Bricolage Grotesque',sans-serif;font-size:34px;font-weight:800;line-height:1.15;letter-spacing:-.01em;color:#10162F}
+.ls-bar{display:block;width:56px;height:4px;border-radius:999px;background:#3B3FD8;margin:-4px 0 6px}
+.ls-text{margin:0;font-size:17px;line-height:1.8;color:#3F4660}
+.ls-text b{color:#10162F}
+.ls-muted{color:#5A6280}
+.ls-list{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px;font-size:17px;line-height:1.6;color:#10162F}
+.ls-list li::marker{color:#3B3FD8}
+.ls-quiz-band{background:#3B3FD8;padding:48px 48px 56px}
+@media(min-width:861px){.lesson-columns > aside[aria-label="AI Tutor"]{position:sticky;top:0;height:100vh;align-self:flex-start}.lesson-columns > .lesson-side-outline{position:sticky;top:0;max-height:100vh;overflow-y:auto;align-self:flex-start}}
+@media(max-width:860px){.lesson-head{padding:14px 20px!important}.ls-section{min-height:0;padding:40px 20px}.ls-quiz-band{padding:32px 16px}.ls-title{font-size:28px}}
 @media(max-width:860px){
   .lesson-columns{flex-direction:column}
   .lesson-columns > .lesson-side-outline,.lesson-columns > aside{width:100%!important;max-height:295px;overflow:auto;box-sizing:border-box}
-  .lesson-columns > main{padding:20px!important}
+  .lesson-columns > main{padding:0!important}
 }
 </style>
 </helmet>
@@ -37,78 +85,148 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <dc-import name="LessonToolbar" options="{{ toolbar }}"></dc-import>
 
 <div class="lesson-columns" style="flex: 1; display: flex; min-height: 0">
-<div class="lesson-side-outline" style="width:270px;flex:none;display:grid;background:#FFF">
+<sc-if value="{{ outlineOpen }}" hint-placeholder-val="{{ true }}"><div class="lesson-side-outline" style="width:270px;flex:none;display:grid;background:#FFF">
 <dc-import name="LessonOutline" units="{{ outline }}"></dc-import>
+</div></sc-if>
+
+<!-- Lesson content: numbered sections, a quiz band and every lesson tool (like the live lesson page) -->
+<main class="lesson-main" style="flex: 1; min-width: 0; background: #FFFFFF; display: flex; flex-direction: column; align-items: stretch">
+<div class="lesson-head" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 48px; border-bottom: 1px solid #E3E7F0; background: #FFFFFF; position: sticky; top: 0; z-index: 5">
+<div style="min-width: 0"><p style="margin: 0; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #3B3FD8">{{ headKicker }}</p>
+<p style="margin: 2px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 800; color: #10162F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ headTitle }}</p></div>
+<button type="button" onClick="{{ toggleOutline }}" aria-expanded="{{ outlineExpanded }}" style="flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 10px; border: 1px solid #E3E7F0; background: #FFFFFF; color: #10162F; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16"></path></svg>{{ outlineLabel }}</button>
 </div>
 
-<!-- Lesson content -->
-<main style="flex: 1; min-width: 0; padding: 32px 40px 60px; box-sizing: border-box; display: flex; justify-content: center">
-<article style="width: 100%; max-width: 720px; display: flex; flex-direction: column; gap: 20px; font-size: 16px; line-height: 1.65">
-<span style="font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: {{ masteryInk }}">{{ masteryLabel }}</span>
+<article class="lesson-body">
 <sc-if value="{{ hasDraft }}">
-<h1 style="margin:0">{{ draftTitle }}</h1>
 <sc-for list="{{ draftSections }}" as="section">
-<section id="{{ section.id }}" style="display:grid;gap:14px">
-<h2 style="margin:0">{{ section.title }}</h2>
+<section class="ls-section" id="{{ section.id }}">
+<p class="ls-eyebrow">{{ section.title }}</p>
+<h2 class="ls-title">{{ section.title }}</h2><span class="ls-bar" aria-hidden="true"></span>
 <sc-for list="{{ section.blocks }}" as="block">
 <rebyu-content-tool kind="lesson" tool="{{ block.type }}" payload="{{ block.payload }}"></rebyu-content-tool>
 </sc-for>
 </section>
 </sc-for>
 </sc-if>
-<sc-if value="{{ !hasDraft }}">
-<h1 id="intro" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1.1; scroll-margin-top: 24px">Circles: arcs and inscribed angles</h1>
-<p style="margin: 0; color: #4A5270">An <b style="color: #10162F">inscribed angle</b> has its vertex on the circle. It always measures half of the arc it cuts off. This one rule answers most circle questions on entrance exams.</p>
 
-<div id="rule" style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: 20px; display: flex; gap: 24px; align-items: center; flex-wrap: wrap; scroll-margin-top: 24px">
+<sc-if value="{{ isDetailed }}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{ detailedSections }}" as="s" hint-placeholder-count="3">
+<section class="{{ s.cls }}" id="{{ s.id }}">
+<p class="ls-eyebrow">{{ s.kicker }}</p>
+<h2 class="ls-title">{{ s.title }}</h2><span class="ls-bar" aria-hidden="true"></span>
+<sc-if value="{{ s.first }}" hint-placeholder-val="{{ false }}"><span class="ls-pill" style="color: {{ masteryInk }}">{{ masteryLabel }}</span></sc-if>
+<p class="ls-text">{{ s.intro }}</p>
+<sc-for list="{{ s.blocks }}" as="b" hint-placeholder-count="2">
+<rebyu-content-tool kind="lesson" tool="{{ b.type }}" payload="{{ b.payload }}"></rebyu-content-tool>
+</sc-for>
+</section>
+</sc-for>
+</sc-if>
+<sc-if value="{{ showCircles }}">
+<section class="ls-section" id="intro">
+<p class="ls-eyebrow">Section 1 of 7</p>
+<h1 class="ls-title">Introduction &amp; key idea</h1><span class="ls-bar" aria-hidden="true"></span>
+<span class="ls-pill" style="color: {{ masteryInk }}">{{ masteryLabel }}</span>
+<p class="ls-text">An <b>inscribed angle</b> has its vertex on the circle. It always measures half of the arc it cuts off. This one rule answers most circle questions on entrance exams, so it is worth knowing cold.</p>
+<ul class="ls-list">
+<li>Tell an inscribed angle from a central angle</li>
+<li>Use the half-the-arc rule to find a missing angle</li>
+<li>Spot the semicircle case (always 90°) on sight</li>
+</ul>
+<p class="ls-text ls-muted">Estimated study time: 15 minutes</p>
+</section>
+<section class="ls-section tint" id="rule">
+<p class="ls-eyebrow">Section 2 of 7</p>
+<h2 class="ls-title">The rule</h2><span class="ls-bar" aria-hidden="true"></span>
+<div style="display: flex; gap: 28px; align-items: center; flex-wrap: wrap; border: 1px solid #E3E7F0; border-radius: 18px; padding: 24px; background: #F9FAFC">
 <svg width="200" height="180" viewBox="0 0 200 180" aria-label="Circle with center O, central angle AOB of 80 degrees and inscribed angle ACB of 40 degrees"><circle cx="100" cy="90" r="70" fill="none" stroke="#10162F" stroke-width="2"></circle><circle cx="100" cy="90" r="3" fill="#10162F"></circle><line x1="100" y1="90" x2="45" y2="134" stroke="#3B3FD8" stroke-width="2.5"></line><line x1="100" y1="90" x2="155" y2="134" stroke="#3B3FD8" stroke-width="2.5"></line><line x1="100" y1="20" x2="45" y2="134" stroke="#B4480C" stroke-width="2.5"></line><line x1="100" y1="20" x2="155" y2="134" stroke="#B4480C" stroke-width="2.5"></line><text x="106" y="86" font-size="12" font-weight="700">O</text><text x="30" y="146" font-size="12" font-weight="700">A</text><text x="160" y="146" font-size="12" font-weight="700">B</text><text x="96" y="14" font-size="12" font-weight="700">C</text><text x="88" y="118" font-size="12" font-weight="700" fill="#3B3FD8">80°</text><text x="91" y="46" font-size="12" font-weight="700" fill="#B4480C">40°</text></svg>
-<div style="flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 8px">
-<span style="font-weight: 800">The rule</span>
-<span style="font-family: Georgia, serif; font-size: 22px; background: #ECEDFF; border-radius: 12px; padding: 10px 14px; align-self: flex-start">∠ACB = ½ · arc AB</span>
-<span style="font-size: 14px; color: #4A5270">Central angle ∠AOB = 80°, so inscribed angle ∠ACB = 40°.</span>
+<div style="flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: Georgia, serif; font-size: 24px; background: #ECEDFF; border-radius: 12px; padding: 12px 16px; align-self: flex-start">∠ACB = ½ · arc AB</span>
+<span style="font-size: 15px; color: #4A5270">Central angle ∠AOB = 80°, so inscribed angle ∠ACB = 40°.</span>
 </div>
 </div>
-
-<h2 id="worked" style="margin: 8px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800; scroll-margin-top: 24px">Worked example</h2>
-<div style="background: #FFF4D1; border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px">
+</section>
+<section class="ls-section" id="types">
+<p class="ls-eyebrow">Section 3 of 7</p>
+<h2 class="ls-title">Inscribed vs. central angles</h2><span class="ls-bar" aria-hidden="true"></span>
+<p class="ls-text">Both angles open onto the same arc. Where the vertex sits decides the size. Pick a tab to compare.</p>
+<rebyu-content-tool kind="lesson" tool="tabs" payload="{{ typesPayload }}"></rebyu-content-tool>
+<rebyu-content-tool kind="lesson" tool="hd-grid" payload="{{ partsPayload }}"></rebyu-content-tool>
+</section>
+<section class="ls-section tint" id="worked">
+<p class="ls-eyebrow">Section 4 of 7</p>
+<h2 class="ls-title">Worked example</h2><span class="ls-bar" aria-hidden="true"></span>
+<div style="border-left: 4px solid #FFC93C; background: #FFFBEB; border-radius: 0 14px 14px 0; padding: 18px 22px; display: flex; flex-direction: column; gap: 8px; font-size: 16px">
 <span><b>Question.</b> An inscribed angle cuts off an arc of 130°. What is the angle?</span>
 <span><b>Step 1.</b> Inscribed angle = ½ × arc.</span>
 <span><b>Step 2.</b> ½ × 130° = <b>65°</b>.</span>
 </div>
-
-<div id="check" style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 24px">
-<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #3B3FD8">Quick check</span>
-<span style="font-weight: 700">Two inscribed angles cut off the same arc. One is 35°. What is the other?</span>
+</section>
+<section class="ls-section" id="check">
+<p class="ls-eyebrow">Section 5 of 7</p>
+<h2 class="ls-title">Quick check</h2><span class="ls-bar" aria-hidden="true"></span>
+<p class="ls-text" style="font-weight: 700">Two inscribed angles cut off the same arc. One is 35°. What is the other?</p>
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
 <sc-for list="{{ choices }}" as="c" hint-placeholder-count="4"><button type="button" onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.t }}</button></sc-for>
 </div>
 <sc-if value="{{ answered }}" hint-placeholder-val="{{ false }}"><span style="{{ feedbackStyle }}">{{ feedback }}</span></sc-if>
-</div>
-
-<h2 id="points" style="margin: 8px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800; scroll-margin-top: 24px">Key points</h2>
-<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px">
+</section>
+<section class="ls-section tint" id="terms">
+<p class="ls-eyebrow">Section 6 of 7</p>
+<h2 class="ls-title">Key terms</h2><span class="ls-bar" aria-hidden="true"></span>
+<p class="ls-text">Open a term to read what it means.</p>
+<rebyu-content-tool kind="lesson" tool="accordion" payload="{{ termsPayload }}"></rebyu-content-tool>
+</section>
+<section class="ls-section" id="points">
+<p class="ls-eyebrow">Section 7 of 7</p>
+<h2 class="ls-title">Summary</h2><span class="ls-bar" aria-hidden="true"></span>
+<ul class="ls-list">
 <li>Inscribed angle = half its arc. Central angle = its arc.</li>
 <li>Inscribed angles on the same arc are equal.</li>
 <li>An angle inscribed in a semicircle is always 90°.</li>
 </ul>
-
+</section>
 </sc-if>
-
-<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
-<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #3B3FD8">Lesson quiz</span>
-<span style="font-weight: 700">Circles: arcs and inscribed angles · 10 items</span>
-<span style="font-size: 14px; color: #4A5270">{{ quizNote }}</span>
-<a href="{{ quizHref }}" style="{{ quizStyle }}">{{ quizCta }}</a>
-</div>
-
-<div style="margin-top: 12px; background: #10162F; color: #FFFFFF; border-radius: 22px; padding: 22px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
-<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">You reached the end of this lesson</span><span style="font-size: 14px; color: #C9CEE0">{{ completeNote }}</span></div>
-<div style="display: flex; gap: 10px">
-<button type="button" onClick="{{ complete }}" style="padding: 13px 18px; border-radius: 12px; border: 0; background: #FFC93C; color: #10162F; font: inherit; font-weight: 800; cursor: pointer">{{ completeLabel }}</button>
-<a href="Lesson.dc.html" style="padding: 13px 18px; border-radius: 12px; background: #FFFFFF; color: #10162F; font-weight: 700; text-decoration: none">Next lesson →</a>
-</div>
-</div>
 </article>
+
+<!-- Test your skills: the lesson quiz band -->
+<section class="ls-quiz-band" aria-label="Lesson quiz">
+<div style="max-width: 1000px; margin: 0 auto">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800; color: #FFFFFF">Test your skills</h2>
+<p style="margin: 4px 0 22px; font-size: 15px; font-weight: 700; color: #C9CCFF">{{ quizTitle }}</p>
+<div style="background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap; border: 1px solid #E3E7F0; border-radius: 18px; padding: 18px 20px">
+<span aria-hidden="true" style="{{ quizRingStyle }}"><span style="width: 56px; height: 56px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 26px">🏆</span></span>
+<div style="flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #5A6280">{{ quizLevel }}</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">Mastery {{ quizScore }} / 100</span>
+<span style="height: 10px; border-radius: 999px; background: #ECEDFF; overflow: hidden; display: block"><span style="{{ quizBarStyle }}"></span></span>
+<span style="font-size: 13px; color: #4A5270">Goal: 60 · {{ quizGoalNote }}</span>
+</div>
+<span style="flex: none; padding: 8px 12px; border-radius: 999px; background: #ECEDFF; color: #3B3FD8; font-size: 14px; font-weight: 800">⚡ +200 XP</span>
+</div>
+<p style="margin: 0; font-size: 16px; color: #4A5270">A short check on what this lesson covered. Answer it while the lesson is fresh. It is scored, and you can retake it.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; font-size: 15px; font-weight: 600; color: #4A5270"><span>❔ 10 questions</span><span>·</span><span>⏱ 10 min</span><span>·</span><span>✓ Mastery 60+ to pass</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+<a href="{{ quizHref }}" style="{{ quizStyle }}">{{ quizCta }}</a>
+<span style="font-size: 14px; color: #5A6280; text-align: center">{{ quizNote }}</span>
+</div>
+</div>
+</div>
+</section>
+
+<div style="width: 100%; max-width: 880px; margin: 0 auto; padding: 32px 48px 64px; box-sizing: border-box">
+<div aria-live="polite" style="{{ endStripStyle }}">
+<span aria-hidden="true" style="{{ endDotStyle }}">✓</span>
+<div style="flex: 1; min-width: 0"><p style="margin: 0; font-size: 16px; font-weight: 700">{{ endTitle }}</p><p style="margin: 2px 0 0; font-size: 14px; opacity: 0.85">{{ completeNote }}</p></div>
+<sc-if value="{{ notDone }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ complete }}" style="flex: none; padding: 10px 16px; border-radius: 10px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Mark complete</button></sc-if>
+</div>
+<div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #E3E7F0; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+<a href="{{ prevHref }}" style="padding: 11px 18px; border-radius: 12px; border: 1px solid #E3E7F0; background: #FFFFFF; color: #10162F; font-size: 14px; font-weight: 700; text-decoration: none">← Previous lesson</a>
+<a href="{{ nextHref }}" style="padding: 11px 18px; border-radius: 12px; background: #10162F; color: #FFFFFF; font-size: 14px; font-weight: 700; text-decoration: none">Next lesson →</a>
+</div>
+</div>
 </main>
 
 <!-- AI Tutor -->
@@ -124,6 +242,10 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <sc-for list="{{ messages }}" as="m" hint-placeholder-count="3">
 <div style="{{ m.wrap }}"><span style="{{ m.bubble }}">{{ m.text }}</span>
 <sc-if value="{{ m.output }}"><a href="{{ m.outputHref }}" style="font-size: 13px; font-weight: 700">{{ m.outputLabel }}</a></sc-if>
+<sc-if value="{{ m.sources }}" hint-placeholder-val="{{ false }}"><div class="lt-sources"><span class="lt-sources-label">Keep learning</span>
+<a class="lt-source" href="{{ m.googleHref }}" target="_blank" rel="noopener noreferrer"><span class="lt-source-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.5 17.7 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 7.1-10 7.1-17.5z"></path><path fill="#FBBC05" d="M10.4 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.8-6.1z"></path><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.7-4.2-13.6-9.9l-7.8 6.1C6.5 42.6 14.6 48 24 48z"></path></svg></span><span class="lt-source-text"><b>Google</b><small>Search for “{{ m.topic }}”</small></span><span class="lt-source-arrow" aria-hidden="true">↗</span></a>
+<a class="lt-source" href="{{ m.youtubeHref }}" target="_blank" rel="noopener noreferrer"><span class="lt-source-icon"><svg viewBox="0 0 48 34" aria-hidden="true"><rect width="48" height="34" rx="9" fill="#FF0000"></rect><polygon points="19,10 19,24 32,17" fill="#FFFFFF"></polygon></svg></span><span class="lt-source-text"><b>YouTube</b><small>Search for “{{ m.topic }}”</small></span><span class="lt-source-arrow" aria-hidden="true">↗</span></a>
+</div></sc-if>
 <sc-if value="{{ m.widget }}" hint-placeholder-val="{{ false }}">
 <div style="border: 1px solid #E3E7F0; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px; background: #F9FAFC">
 <span style="font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #3B3FD8">Practice · 1 of 3</span>
@@ -137,8 +259,9 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 <sc-if value="{{ aiOn }}" hint-placeholder-val="{{ true }}">
 <div style="padding: 12px 18px; border-top: 1px solid #EEF0F5; display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{ prompts }}" as="p" hint-placeholder-count="3"><button type="button" onClick="{{ p.ask }}" style="padding: 7px 10px; border-radius: 999px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer">{{ p.t }}</button></sc-for></div>
-<div style="display: flex; gap: 8px"><input type="text" value="{{ draft }}" onChange="{{ onDraft }}" maxlength="600" placeholder="Ask about this lesson…" style="flex: 1; height: 44px; border-radius: 12px; border: 1px solid #E3E7F0; padding: 0 12px; font: inherit; font-size: 14px"><button type="button" onClick="{{ send }}" style="height: 44px; padding: 0 14px; border-radius: 12px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Send</button></div>
+<div style="position: relative; display: flex; gap: 8px">
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}"><div class="lt-menu" role="menu"><sc-for list="{{ tools }}" as="t" hint-placeholder-count="8"><button type="button" role="menuitem" onClick="{{ t.pick }}"><span class="lt-menu-icon" aria-hidden="true">{{ t.icon }}</span>{{ t.label }}</button></sc-for></div></sc-if>
+<button type="button" class="lt-plus" aria-label="Open study tools" aria-expanded="{{ menuExpanded }}" onClick="{{ toggleMenu }}">{{ plusLabel }}</button><input type="text" value="{{ draft }}" onChange="{{ onDraft }}" maxlength="600" placeholder="Ask about this lesson…" style="flex: 1; height: 44px; border-radius: 12px; border: 1px solid #E3E7F0; padding: 0 12px; font: inherit; font-size: 14px"><button type="button" onClick="{{ send }}" style="height: 44px; padding: 0 14px; border-radius: 12px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Send</button></div>
 <span style="font-size: 11px; color: #5A6280">2 credits per question · AI answers can be wrong; check the lesson.</span>
 </div>
 </sc-if>
@@ -146,6 +269,10 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </aside>
 </sc-if>
 </div>
+<sc-if value="{{ gamesOpen }}" hint-placeholder-val="{{ false }}"><div class="lt-games-overlay" onClick="{{ closeGamesBackdrop }}"><div class="lt-games-modal" role="dialog" aria-modal="true" aria-label="Games">
+<div class="lt-games-head"><div><h2>Games</h2><p>Learn this lesson by playing.</p></div><button type="button" class="lt-games-close" aria-label="Close games" onClick="{{ closeGames }}">×</button></div>
+<div class="lt-games-body"><sc-for list="{{ gameCats }}" as="c" hint-placeholder-count="4"><section><h3 style="color: {{ c.color }}">{{ c.name }}</h3><div class="lt-games-grid"><sc-for list="{{ c.items }}" as="g" hint-placeholder-count="3"><button type="button" class="lt-game" onClick="{{ g.pick }}"><b>{{ g.label }}</b><span>{{ g.desc }}</span></button></sc-for></div></section></sc-for></div>
+</div></div></sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
@@ -153,12 +280,27 @@ class Component extends DCLogic {
 constructor(props) {
 super(props);
 let c0 = learnerPackages.balance().credits, pv = ''; try { const sp = new URLSearchParams(location.search); const cq = sp.get('credits'); if (cq !== null) c0 = Number(cq) || 0; pv = sp.get('preview') || ''; } catch (e) {}
-this.state = { pv, pvAs: 'weak', credits: pv ? 146 : c0, tutor: true, pick: null, done: false, draft: '', msgs: [
+this.state = { pv, pvAs: 'weak', credits: pv ? 146 : c0, tutor: true, pick: null, done: false, draft: '', menu: false, games: false, msgs: [
 { me: true, text: 'Why is the inscribed angle half the central angle?' },
-{ me: false, text: 'Draw the diameter through C. It splits the figure into two isosceles triangles, and each outside angle is twice its base angle — so the angle at C is half the angle at O. Your mastery here is 38%, so let’s practise:', widget: true }
+{ me: false, text: 'Draw the diameter through C. It splits the figure into two isosceles triangles, and each outside angle is twice its base angle — so the angle at C is half the angle at O. Your mastery here is 38%, so let’s practise:', widget: true, topic: 'Inscribed angle theorem' }
 ] };
+try { this.detailed = (window.rebyuDetailedLessons || {})[new URLSearchParams(location.search).get('lesson')] || null; } catch (e) { this.detailed = null; }
+if (this.detailed) this.state.msgs = [{ me: true, text: 'What is the difference between area and perimeter?' }, { me: false, text: 'Perimeter is the distance around a figure. Area is the surface inside it. Fencing a lot uses perimeter; tiling a floor uses area.', topic: 'Area vs perimeter' }];
 }
-ask(q) {
+// A tool that is not built yet: say so in the chat.
+later(label) {
+this.setState({ menu: false, games: false, msgs: [...this.state.msgs, { me: true, text: label }, { me: false, text: '“' + label + '” is saved for later. For now, ask me about this lesson.' }] });
+}
+tool(label) {
+const topic = this.detailed ? this.detailed.topic : 'Circles: arcs and inscribed angles';
+if (label === 'Summarize this page' && this.detailed) return this.setState({ menu: false, msgs: [...this.state.msgs, { me: true, text: label }, { me: false, text: 'This lesson in short:\n• Perimeter = distance around; area = surface inside.\n• Rectangle A = l × w, triangle A = ½bh, circle A = πr².\n• Split composite figures, then add or subtract.\n• Write m for perimeter and m² for area.', topic }] });
+if (label === 'Games') return this.setState({ menu: false, games: true });
+this.setState({ menu: false });
+if (label === 'Summarize this page') return this.setState({ msgs: [...this.state.msgs, { me: true, text: label }, { me: false, text: 'This lesson in short:\n• An inscribed angle is half its arc. A central angle equals its arc.\n• Inscribed angles on the same arc are equal.\n• An angle inscribed in a semicircle is always 90°.', topic }] });
+if (label === 'Quiz' || label === 'Make a mind map' || label === 'Explain simply') return this.ask(label, topic);
+this.later(label);
+}
+ask(q, topic) {
 if (this.state.credits <= 0) return;
 const checked = window.rebyuTutorGuard.check(q, 'AI Coach', !!this.state.pv);
 if (!checked.allowed) {
@@ -167,12 +309,13 @@ if (!checked.allowed) {
 }
 const result = {
   'Give me 3 practice questions': { id: 2, title: 'Inscribed angles quick quiz', href: 'Assessment.dc.html?type=practice&tutor=geometry' },
+  'Quiz': { id: 2, title: 'Inscribed angles quick quiz', href: 'Assessment.dc.html?type=practice&tutor=geometry' },
   'Make a mind map': { id: 3, title: 'Circle theorems', href: 'MindMap.dc.html?tutor=geometry' }
 }[q];
 if (result && !this.state.pv) tutorLibrary.save(result.id);
 const reply = result
   ? { me: false, text: this.state.pv ? 'Here is a preview of ' + result.title + '.' : 'Saved to your Library: ' + result.title + '.', outputHref: result.href, outputLabel: 'Open ' + result.title }
-  : { me: false, text: 'Sige! In short: an angle with its corner on the circle is half the arc it opens onto. Halimbawa, an 80° arc gives a 40° angle.' };
+  : { me: false, text: 'Sige! In short: an angle with its corner on the circle is half the arc it opens onto. Halimbawa, an 80° arc gives a 40° angle.', topic: topic || q };
 this.setState({ tutorNotice: '', draft: '', msgs: [...this.state.msgs, { me: true, text: q }, reply] });
 }
 renderVals() {
@@ -185,11 +328,16 @@ const LESSONS = [
   ['Solid figures', 'todo', ['Key idea', 'Prisms and cylinders', 'Pyramids and cones', 'Spheres', 'Key points']],
   ['Coordinate geometry', 'todo', ['Key idea', 'Distance and midpoint', 'Slope', 'Equation of a line', 'Key points']]
 ];
-const outline = [{ kicker: 'Unit 3 · Mathematics', name: 'Geometry', lessons: LESSONS.map(([title, status, secs]) => status === 'current'
-  ? { title, status, href: 'Lesson.dc.html', flag: true, quizHref: 'Assessment.dc.html?type=lesson', quizTitle: 'Quick check · 10 questions',
-      sections: [{ title: 'Key idea', href: '#intro', done: true }, { title: 'The rule', href: '#rule', done: true }, { title: 'Worked example', href: '#worked' }, { title: 'Quick check question', href: '#check' }, { title: 'Key points', href: '#points' }] }
-  : { title, status, href: 'Lesson.dc.html', quizHref: 'Assessment.dc.html?type=lesson', quizTitle: 'Quick check · 10 questions',
-      sections: secs.map(t => ({ title: t, href: 'Lesson.dc.html', done: status === 'done' })) })
+const D = this.detailed;
+const circleSecs = [{ title: 'Introduction & key idea', href: '#intro', done: true }, { title: 'The rule', href: '#rule', done: true }, { title: 'Inscribed vs. central angles', href: '#types' }, { title: 'Worked example', href: '#worked' }, { title: 'Quick check', href: '#check' }, { title: 'Key terms', href: '#terms' }, { title: 'Summary', href: '#points' }];
+const lessonHref = title => title === 'Area and perimeter' ? 'Lesson.dc.html?lesson=area' : 'Lesson.dc.html';
+const outline = [{ kicker: 'Unit 3 · Mathematics', name: 'Geometry', lessons: LESSONS.map(([title, status, secs]) => {
+  const quiz = { quizHref: 'Assessment.dc.html?type=lesson', quizTitle: 'Quick check · 10 questions' };
+  if (D && title === D.title) return { title, status: 'current', href: lessonHref(title), ...quiz, sections: D.sections.map((s, i) => ({ title: s.title, href: '#' + s.id, done: i === 0 })) };
+  if (status === 'current') return D ? { title, status: 'done', href: 'Lesson.dc.html', flag: true, ...quiz, sections: circleSecs.map(s => ({ ...s, href: 'Lesson.dc.html' + s.href, done: true })) }
+    : { title, status, href: 'Lesson.dc.html', flag: true, ...quiz, sections: circleSecs };
+  return { title, status, href: lessonHref(title), ...quiz, sections: secs.map(t => ({ title: t, href: lessonHref(title), done: status === 'done' })) };
+})
   .concat([{ title: 'Middle exam · Geometry', kind: 'exam', status: 'todo', sub: 'Middle exam · 20 questions · 45 min', href: 'Assessment.dc.html?type=midterm' }]) }];
 const opts = ['35°', '70°', '17.5°', '145°'];
 const choices = opts.map((t, i) => {
@@ -201,10 +349,13 @@ return { t, pick: () => this.setState({ pick: i }), style: 'padding: 12px; borde
 });
 const correct = st.pick === 0;
 const messages = st.msgs.map(m => ({ text: m.text, output: !!m.outputHref, outputHref: m.outputHref, outputLabel: m.outputLabel, widget: !!m.widget,
+sources: !m.me && !!m.topic, topic: m.topic || '',
+googleHref: 'https://www.google.com/search?q=' + encodeURIComponent(m.topic || ''),
+youtubeHref: 'https://www.youtube.com/results?search_query=' + encodeURIComponent(m.topic || ''),
 wrap: 'display: flex; flex-direction: column; gap: 8px; ' + (m.me ? 'align-items: flex-end;' : 'align-items: stretch;'),
-bubble: 'font-size: 14px; line-height: 1.55; ' + (m.me ? 'background: #3B3FD8; color: #FFFFFF; padding: 10px 14px; border-radius: 16px 16px 4px 16px; max-width: 85%;' : 'color: #10162F;') }));
+bubble: 'font-size: 14px; line-height: 1.55; white-space: pre-line; ' + (m.me ? 'background: #3B3FD8; color: #FFFFFF; padding: 10px 14px; border-radius: 16px 16px 4px 16px; max-width: 85%;' : 'color: #10162F;') }));
 const PV = { new: ['New learner', 'New lesson · not started', '#3B3FD8'], weak: ['Struggling', 'Study first · your mastery 38%', '#B4480C'], strong: ['Mastered', 'Review · your mastery 92%', '#0F6B5A'] };
-const pvKey = st.pv ? st.pvAs : 'weak';
+const pvKey = st.pv ? st.pvAs : (D ? 'new' : 'weak');
 const isInst = st.pv === 'instructor';
 const params = new URLSearchParams(location.search);
 const draftTitle = params.get('l');
@@ -214,11 +365,24 @@ const key = draftTitle && st.pv ? window.RebyuContent.lessonKey(draftTitle, prog
 const drafts = key ? window.RebyuContent.read(key, null) : null;
 const draftSections = (drafts || []).map((section, index) => ({ ...section, id: 'lesson-section-' + index, blocks: section.blocks.map(block => ({ type: block.type, payload: JSON.stringify(window.RebyuContent.blockData(block)) })) }));
 const pvVals = { isPreview: !!st.pv, draftTitle, draftSections,
-lessonTrail: drafts ? (program || 'Lesson preview') : 'Unit 3 · Geometry · Lesson 2 of 5',
+lessonTrail: drafts ? (program || 'Lesson preview') : D ? D.trail : 'Unit 3 · Geometry · Lesson 2 of 5',
 pvBackLabel: st.pv === 'editor' ? 'Back to lesson editor' : 'Back to course', hasDraft: !!drafts || (!!draftTitle && st.pv === "editor"), pvBg: isInst ? '#0F6B5A' : '#3B3FD8', pvBack: st.pv === 'editor' ? 'LessonEditor.dc.html?' + new URLSearchParams({ l: draftTitle || '', c: course, program }) :
 isInst ? 'InstCourses.dc.html?course=' + encodeURIComponent(course || '0') : 'CourseView.dc.html?c=' + encodeURIComponent(course || '0'),
 topBack: st.pv ? (isInst ? 'InstCourses.dc.html?course=0' : 'CourseView.dc.html?c=0') : 'Subject.dc.html?s=Mathematics', topBackLabel: st.pv ? '← Course' : '← Mathematics',
 masteryLabel: PV[pvKey][1], masteryInk: PV[pvKey][2],
+isDetailed: !!D && !drafts && !(draftTitle && st.pv === 'editor'), showCircles: !D && !drafts && !(draftTitle && st.pv === 'editor'),
+detailedSections: D ? D.sections.map((s, i) => ({ ...s, first: i === 0, kicker: 'Section ' + (i + 1) + ' of ' + D.sections.length, cls: 'ls-section' + (i % 2 ? ' tint' : '') })) : [],
+headKicker: D ? D.position : 'Lesson 2 of 5 · Geometry', headTitle: D ? D.title : 'Circles: arcs and inscribed angles',
+quizTitle: D ? D.quizTitle : 'Circles: arcs and inscribed angles quiz',
+prevHref: 'Lesson.dc.html', nextHref: D ? 'Lesson.dc.html' : 'Lesson.dc.html?lesson=area',
+quizScore: ({ new: 0, weak: 38, strong: 92 })[pvKey] || 0,
+quizLevel: (({ new: 0, weak: 38, strong: 92 })[pvKey] || 0) >= 60 ? 'Level cleared' : 'Not cleared yet',
+quizGoalNote: (({ new: 0, weak: 38, strong: 92 })[pvKey] || 0) >= 60 ? 'you made it. Retake to raise your best.' : 'take the quiz to raise your mastery.',
+quizBarStyle: 'display: block; height: 100%; border-radius: 999px; background: #3B3FD8; width: ' + ((({ new: 0, weak: 38, strong: 92 })[pvKey] || 0)) + '%',
+quizRingStyle: 'flex: none; width: 76px; height: 76px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: conic-gradient(#3B3FD8 ' + ((({ new: 0, weak: 38, strong: 92 })[pvKey] || 0) * 3.6) + 'deg, #ECEDFF 0)',
+typesPayload: JSON.stringify({ rows: "Inscribed | Inscribed angle | Vertex on the circle. It measures half of its arc: an 80° arc gives 40°.\nCentral | Central angle | Vertex at the center. It measures the same as its arc: an 80° arc gives 80°.\nSemicircle | Angle in a semicircle | The arc is 180°, so the inscribed angle is always 90°." }),
+partsPayload: JSON.stringify({ rows: "Find the arc | Trace the two sides of the angle to where they meet the circle.\nCheck the vertex | On the circle means inscribed. At the center means central.\nApply the rule | Inscribed: halve the arc. Central: use the arc as is." }),
+termsPayload: JSON.stringify({ rows: "Arc | | A part of the circle between two points on it.\nChord | | A segment that joins two points on the circle.\nCentral angle | | An angle with its vertex at the center. It equals its arc.\nInscribed angle | | An angle with its vertex on the circle. It is half its arc.\nSemicircle | | Half of a circle: an arc of 180°." }),
 pvAs: Object.keys(PV).map(k => ({ label: PV[k][0], pressed: pvKey === k ? 'true' : 'false', pick: () => this.setState({ pvAs: k }),
 style: 'padding: 5px 10px; border-radius: 999px; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; ' + (pvKey === k ? 'background: #FFFFFF; color: #10162F; border: 1px solid #FFFFFF;' : 'background: transparent; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.6);') })) };
 const tutorLocked = !st.pv && window.rebyuTutorGuard.status().locked_until > Date.now();
@@ -236,11 +400,22 @@ quizLocked: !st.done && !st.pv,
 quizHref: (!st.done && !st.pv) ? '#' : 'Assessment.dc.html?type=lesson',
 quizCta: (!st.done && !st.pv) ? 'Mark the lesson complete to unlock' : 'Start lesson quiz',
 quizNote: (!st.done && !st.pv) ? 'Locked until you finish reading this lesson. Answers are checked as you go.' : 'Answers are checked as you go. Your result updates your mastery.',
-quizStyle: 'align-self: flex-start; padding: 12px 18px; border-radius: 12px; font-weight: 800; text-decoration: none; ' + ((!st.done && !st.pv) ? 'background: #E3E7F0; color: #4A5270; pointer-events: none;' : 'background: #3B3FD8; color: #FFFFFF;'),
+quizStyle: 'display: inline-block; padding: 14px 26px; font-size: 16px;  border-radius: 12px; font-weight: 800; text-decoration: none; ' + ((!st.done && !st.pv) ? 'background: #E3E7F0; color: #4A5270; pointer-events: none;' : 'background: #3B3FD8; color: #FFFFFF;'),
 complete: () => this.setState({ done: true }),
+outlineOpen: st.outline !== false, outlineExpanded: String(st.outline !== false), outlineLabel: st.outline !== false ? "Hide outline" : "Outline",
+toggleOutline: () => this.setState({ outline: this.state.outline === false }),
+notDone: !st.done, endTitle: st.done ? "Lesson complete" : "You reached the end of this lesson",
+endStripStyle: "margin-top: 24px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; border-radius: 12px; padding: 12px 16px; border: 1px solid " + (st.done ? "#A7F3D0; background: #ECFDF5; color: #065F46;" : "#E4E4E7; background: #FAFAFA; color: #52525B;"),
+endDotStyle: "width: 28px; height: 28px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; border: 2px solid " + (st.done ? "#059669; background: #059669; color: #FFFFFF;" : "#D4D4D8; background: #FFFFFF; color: transparent;"),
 completeLabel: st.done ? 'Completed ✓ +20 XP' : 'Mark complete',
 completeNote: st.done ? 'Saved. Mastery updates after your next quiz on this topic.' : 'Mark it complete to earn 20 XP and schedule its spaced reviews.',
-prompts: [{ t: 'Explain in Filipino' }, { t: 'Give me 3 practice questions' }, { t: 'Make a mind map' }].map(p => ({ ...p, ask: () => this.ask(p.t) })),
+tools: [['✦', 'Summarize this page'], ['?', 'Quiz'], ['↻', 'Explain simply'], ['▭', 'Make flashcards'], ['◎', 'Make a mind map'], ['≡', 'Cheat sheet'], ['⏱', 'Mock exam'], ['🎮', 'Games']].map(([icon, label]) => ({ icon, label, pick: () => this.tool(label) })),
+menuOpen: st.menu, menuExpanded: String(!!st.menu), plusLabel: st.menu ? '×' : '+',
+toggleMenu: () => this.setState({ menu: !this.state.menu }),
+gamesOpen: st.games,
+closeGames: () => this.setState({ games: false }),
+closeGamesBackdrop: (e) => { if (e && e.target === e.currentTarget) this.setState({ games: false }); },
+gameCats: (() => { const sa = window.rebyuStudyActivities; if (!sa) return []; return Object.entries(sa.categories).map(([key, [name, color]]) => ({ name, color, items: sa.activities.filter(a => a[1] === key).map(([title, , icon, desc]) => ({ label: icon + '  ' + title, desc, pick: () => this.later(title) })) })).filter(c => c.items.length); })(),
 draft: st.draft, onDraft: (e) => this.setState({ draft: e.target.value }),
 send: () => { if (this.state.draft.trim()) this.ask(this.state.draft.trim()); } };
 }

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebyu — Lesson editor</title>
 <script src="./support.js"></script>
-<script src="./content-catalog.js"></script>
-<script src="./content-tools.js"></script>
+<script src="./content-catalog.js?v=6"></script>
+<script src="./content-tools.js?v=10"></script>
 </head>
 <body>
 <x-dc>
@@ -119,7 +119,7 @@ this.state = { name, panel: 'elements', q: '', cur: 0, sel: null, zoom: 100, his
 sections: saved && !oldBlankIntroduction ? saved : (name !== sampleLesson ? [introduction] : [
 { title: 'Introduction', blocks: [{ type: 'description', text: intro }] },
 { title: 'What is a requirement?', blocks: [{ type: 'heading', text: 'Functional and non-functional requirements' }, { type: 'table' }, { type: 'bullet', items: ['• Functional: what the system does', '• Non-functional: how well it does it', '• Constraints: limits the solution must respect'] }] },
-{ title: 'Eliciting requirements', blocks: [{ type: 'image-left', text: 'Interviews, workshops and observation uncover what users actually need.' }, { type: 'accordion', text: 'Elicitation techniques', items: ['Interviews', 'Workshops', 'Prototyping'] }] },
+{ title: 'Eliciting requirements', blocks: [{ type: 'media-text', text: 'Interviews, workshops and observation uncover what users actually need.' }, { type: 'accordion', text: 'Elicitation techniques', items: ['Interviews', 'Workshops', 'Prototyping'] }] },
 { title: 'Writing good requirements', blocks: [{ type: 'flip', text: 'Flip to check yourself', items: ['Clear', 'Testable', 'Traceable'] }] },
 { title: 'Worked example', blocks: [{ type: 'worked', text: 'Rewrite “The app should be fast” as a testable requirement: “Search results appear within 2 seconds for 95% of queries.”' }] },
 { title: 'Summary', blocks: [{ type: 'numbered', items: ['1. Requirements bridge needs and build', '2. Split functional and non-functional', '3. Make every requirement testable'] }] }
