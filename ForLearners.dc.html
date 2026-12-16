@@ -130,6 +130,15 @@ to{transform:translateX(0)}
 .lg-close{width:38px;height:38px;border-radius:50%;border:1px solid #E3E7F0;background:#FFF;font-size:20px;cursor:pointer}
 .lg-modal-copy .lg-nav{margin-top:auto;margin-left:0;display:flex;align-items:center;gap:10px}
 @media(max-width:820px){.lg-modal{grid-template-columns:1fr}}
+.wk{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;position:relative}
+.wk::before{content:"";position:absolute;left:28px;right:calc(100% / 6 - 12px);top:27px;height:3px;border-radius:3px;background:linear-gradient(to right,#C7CAF2,#A8E6D7,#FFC2A6,#FFE08A)}
+.wk-step{position:relative;display:flex;flex-direction:column;gap:8px}
+.wk-dot{width:56px;height:56px;border-radius:50%;background:var(--wk-bg);border:4px solid #F5F7FB;box-shadow:0 0 0 2px var(--wk);display:flex;align-items:center;justify-content:center;font-size:22px;position:relative}
+.wk-day{margin-top:8px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--wk)}
+.wk-step h3{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:19px;font-weight:800;color:#10162F}
+.wk-step p{margin:0;font-size:14px;line-height:1.55;color:#4A5270}
+@media(max-width:1000px){.wk{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}.wk::before{display:none}}
+@media(max-width:600px){.wk{grid-template-columns:1fr}}
 .el-steps-six{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:760px){.el-steps-six{grid-template-columns:1fr}}
 @media(max-width:690px){.learner-game-card{min-height:0;grid-template-columns:minmax(0,1fr)}.learner-game-preview img{height:auto;max-height:300px}}
@@ -259,9 +268,14 @@ to{transform:translateX(0)}
 <section class="el-section" aria-labelledby="learner-study-routine-title">
 <div class="el-wrap">
 <div class="el-head"><span class="el-eyebrow" style="color: #3B3FD8">Getting started</span><h2 id="learner-study-routine-title">Your first week on Rebyu</h2></div>
-<div class="el-steps el-steps-six">
-<sc-for list="{{ steps }}" as="s" hint-placeholder-count="6"><div class="el-step"><span class="el-step-n" style="background: #FFF4D1; color: #7A5A00">{{ s.n }}</span><h3>{{ s.t }}</h3><p>{{ s.d }}</p></div></sc-for>
-</div>
+<ol class="wk">
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="6"><li class="wk-step" style="--wk: {{ s.color }}; --wk-bg: {{ s.bg }}">
+<span class="wk-dot" aria-hidden="true">{{ s.icon }}</span>
+<span class="wk-day">{{ s.day }}</span>
+<h3>{{ s.t }}</h3>
+<p>{{ s.d }}</p>
+</li></sc-for>
+</ol>
 </div>
 </section>
 
@@ -440,13 +454,13 @@ features: [
 ].map(([t, d, href, color, icon]) => ({ t, d, href, color, icon })),
 featuredFeatures: tabs,
 steps: [
-  ['Sign up free', 'Create your learner account in a minute.'],
-  ['Set your goal', 'Pick your target exam and its date.'],
-  ['Add a reviewer', 'Upload your PDF, or choose a College Prep subject.'],
-  ['Take the diagnostic', 'Find the topics to study first.'],
-  ['Study and practise', 'Follow today’s plan, with the tutor beside you.'],
-  ['Take a mock exam', 'Check your readiness and retry your mistakes.']
-].map(([t, d], i) => ({ t, d, n: i + 1 })),
+  ['Day 1', '✍', 'Sign up free', 'Create your account in a minute.', '#3B3FD8', '#ECEDFF'],
+  ['Day 1', '🎯', 'Set your goal', 'Pick your exam and its date.', '#3B3FD8', '#ECEDFF'],
+  ['Day 2', '📄', 'Add a reviewer', 'Upload a PDF or choose a College Prep subject.', '#0F6B5A', '#DDF5EF'],
+  ['Day 2', '🧭', 'Take the diagnostic', 'See which topics to study first.', '#0F6B5A', '#DDF5EF'],
+  ['Days 3–6', '📚', 'Study and practise', 'Follow today’s plan with the tutor beside you.', '#B4480C', '#FFEDDF'],
+  ['Day 7', '⏱', 'Take a mock exam', 'Check your readiness and retry your mistakes.', '#7A5A00', '#FFF4D1']
+].map(([day, icon, t, d, color, bg]) => ({ day, icon, t, d, color, bg })),
 faq: [
   { q: 'Can I use my own reviewers?', a: 'Yes. Upload PDFs, Word documents, or slides to Workspace and organize them by subject or exam.' },
   { q: 'Do I need to enroll in a review center?', a: 'You can study independently with your own reviewers and Rebyu’s practice tools. Review-center programs are also available if you prefer guided classes.' },
