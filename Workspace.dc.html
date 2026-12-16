@@ -10,7 +10,7 @@
 <script src="./reviewer-tools.js"></script>
 <script src="./cheat-sheets.js"></script>
 <script src="./college-subjects.js"></script>
-<script src="./college-question-bank.js?v=4"></script>
+<script src="./college-question-bank.js?v=7"></script>
 <script src="./mock-question-sources.js?v=3"></script>
 <script src="./support.js"></script>
 </head>
@@ -306,12 +306,12 @@ const COLORS = [['#3B3FD8', '#ECEDFF', 'Indigo'], ['#0F6B5A', '#DDF5EF', 'Green'
 const wsByName = Object.fromEntries(WS.map(w => [w.name, w]));
 const ALL_ITEMS = [
 ['Reading key terms', 'FLASHCARDS', 'Main idea', 'Edited 2h ago · 40 cards', '#FFF4D1', 'Flashcards.dc.html', 'UPCAT Prep'],
-['Algebra recall quiz', 'QUIZ', 'x + 6 = 14', 'Edited yesterday · 10 items', '#ECEDFF', 'Quiz.dc.html', 'UPCAT Prep'],
+['Algebra recall quiz', 'QUIZ', 'x + 6 = 14', 'Edited yesterday · 10 items', '#ECEDFF', 'Assessment.dc.html?type=practice', 'UPCAT Prep'],
 ['Reading Comprehension Mock 1', 'MOCK EXAM', '50 items · 60 min', 'Best score 86%', '#FFEDDF', 'MockSetup.dc.html', 'UPCAT Prep'],
 ['UPCAT vocabulary deck', 'FLASHCARDS', 'Context clues', 'Edited 4 days ago · 60 cards', '#FFF4D1', 'Flashcards.dc.html', 'UPCAT Prep'],
 ['Mole ratio cards', 'FLASHCARDS', '2 C₃H₈ : 10 O₂', 'Edited 2 days ago · 30 cards', '#FFF4D1', 'Flashcards.dc.html', 'Chemistry finals'],
-['Stoichiometry check', 'QUIZ', 'Limiting reagent?', 'Best score 47%', '#ECEDFF', 'Quiz.dc.html', 'Chemistry finals'],
-['Circles quiz', 'QUIZ', 'Inscribed angle = ?', 'Best score 44%', '#ECEDFF', 'Quiz.dc.html', 'Geometry'],
+['Stoichiometry check', 'QUIZ', 'Limiting reagent?', 'Best score 47%', '#ECEDFF', 'Assessment.dc.html?type=practice', 'Chemistry finals'],
+['Circles quiz', 'QUIZ', 'Inscribed angle = ?', 'Best score 44%', '#ECEDFF', 'Assessment.dc.html?type=practice', 'Geometry'],
 ['Circle theorems', 'MIND MAP', '12 ideas', 'Edited 3 days ago · 5 branches', '#FFE3EC', 'MindMap.dc.html', 'Geometry'],
 ['Stoichiometry Match Rush', 'GAME', 'Match Rush', 'Best time 0:48', '#E4E5FF', 'Game.dc.html', 'Chemistry finals'],
 ['Earth Science learning path', 'COURSE', '6 lessons', '3 of 6 done', '#DDF5EF', 'CollegePrep.dc.html', 'Chemistry finals']
@@ -382,7 +382,7 @@ const contentVals = {
 };
 const T = [
 { id: 'flash', label: 'Flashcards', bg: '#FFC93C', fg: '#10162F', d: 'M7 4h12v14H7zM4 7v13h12', desc: 'Turn key terms in your files into a deck.', href: 'Flashcards.dc.html', cta: 'Create flashcards', settings: [{ label: 'Number of cards', opts: ['20', '40', '60'] }, { label: 'Card style', opts: ['Term → definition', 'Question → answer'] }] },
-{ id: 'quiz', label: 'Quiz', bg: '#3B3FD8', fg: '#FFFFFF', d: 'M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15M12 19h.01', desc: 'Practice questions with instant feedback.', href: 'Quiz.dc.html', cta: 'Create quiz', settings: [{ label: 'Items', opts: ['10', '20', '30'] }, { label: 'Question type', opts: ['Multiple choice', 'True or false', 'Mixed'] }, { label: 'Difficulty', opts: ['Mixed', 'Easy', 'Exam-level'] }] },
+{ id: 'quiz', label: 'Quiz', bg: '#3B3FD8', fg: '#FFFFFF', d: 'M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15M12 19h.01', desc: 'Practice questions with instant feedback.', href: 'Assessment.dc.html?type=practice', cta: 'Create quiz', settings: [{ label: 'Items', opts: ['10', '20', '30'] }, { label: 'Question type', opts: ['Multiple choice', 'True or false', 'Mixed'] }, { label: 'Difficulty', opts: ['Mixed', 'Easy', 'Exam-level'] }] },
 { id: 'course', label: 'Learning path', bg: '#7FD8C4', fg: '#10162F', d: 'M4 6h16M4 12h10M4 18h7', desc: 'A structured sequence of lessons built from your files.', href: 'CollegePrep.dc.html', cta: 'Generate learning path', settings: [] },
 { id: 'mindmap', label: 'Mind map', bg: '#FFB3C7', fg: '#10162F', d: 'M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM5 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM19 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM5 16.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM19 16.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM6.6 6.6l3.6 3.6M17.4 6.6l-3.6 3.6M6.6 17.4l3.6-3.6M17.4 17.4l-3.6-3.6', desc: 'See how the ideas in your files connect, branch by branch.', href: 'MindMap.dc.html', cta: 'Create mind map', settings: [{ label: 'Depth', opts: ['2 levels', '3 levels'] }, { label: 'Main branches', opts: ['Up to 6', 'Up to 8', 'Up to 10'] }, { label: 'Node text', opts: ['Key terms only', 'Terms with a short note'] }] },
 { id: 'mock', label: 'Mock exam', bg: '#FF8A5B', fg: '#10162F', d: 'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2 2M10 2h4', desc: 'Build an adaptive practice exam for your workspace.', settings: [] },

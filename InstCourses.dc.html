@@ -551,7 +551,7 @@ let reqTotal = 0, reqBuilt = 0;
 const content = window.RebyuContent;
 const publishedKey = 'course-assessments:' + st.c;
 const localAssessments = content.read(publishedKey, []);
-const assessmentLink = id => 'Quiz.dc.html?' + new URLSearchParams({ assessment: id, course: st.c });
+const assessmentLink = id => 'Assessment.dc.html?type=practice&' + new URLSearchParams({ assessment: id, course: st.c });
 const builtKey = key => !!st.built[st.c + ':' + key] || localAssessments.some(assessment => assessment.key === key);
 const draftKey = key => 'assessment-draft:' + JSON.stringify([st.c, key || 'new']);
 const openBuilder = (title, type, key) => () => {

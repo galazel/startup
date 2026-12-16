@@ -8,12 +8,12 @@
   };
   const items = [
     [1, 'activity', 'Hangman', 'Circles vocabulary', 'Word game · 10 items', sources.geometry, '2026-12-02', '8/10', 'Game.dc.html', 'Play again', '🔤', '#FFF4D1', 'Word game'],
-    [2, 'quiz', 'Quiz', 'Inscribed angles quick quiz', '3 questions · multiple choice', sources.geometry, '2026-12-01', '', 'Quiz.dc.html?tutor=geometry', 'Play again', '❓', '#ECEDFF', ''],
+    [2, 'quiz', 'Quiz', 'Inscribed angles quick quiz', '3 questions · multiple choice', sources.geometry, '2026-12-01', '', 'Assessment.dc.html?type=practice&tutor=geometry', 'Play again', '❓', '#ECEDFF', ''],
     [3, 'mindmap', 'Mind map', 'Circle theorems', '12 nodes', sources.geometry, '2026-11-30', '', 'MindMap.dc.html?tutor=geometry', 'Open', '🧠', '#DDF5EF', ''],
     [4, 'flashcard', 'Flashcards', 'Stoichiometry terms', '5 cards', sources.stoichiometry, '2026-11-29', '', 'Flashcards.dc.html?tutor=stoichiometry', 'Play again', '🗂', '#FFEDDF', ''],
     [5, 'activity', 'Jigsaw puzzle', 'Parts of the cell', 'Visual game', sources.cells, '2026-11-27', '', 'Game.dc.html', 'Play', '🧩', '#F1EAFF', 'Visual game'],
     [6, 'activity', 'Branching story', 'Budget the class trip', 'Decision game · 6 steps', sources.ratios, '2026-11-25', '5/6', 'Game.dc.html', 'Play again', '🌿', '#FFE4EE', 'Decision game'],
-    [12, 'quiz', 'Quiz', 'Reading comprehension practice', '3 questions · multiple choice', sources.reading, '2026-12-05', '', 'Quiz.dc.html?tutor=reading', 'Open', '❓', '#ECEDFF', ''],
+    [12, 'quiz', 'Quiz', 'Reading comprehension practice', '3 questions · multiple choice', sources.reading, '2026-12-05', '', 'Assessment.dc.html?type=practice&tutor=reading', 'Open', '❓', '#ECEDFF', ''],
   ].map(([id, cat, kind, title, meta, source, createdOn, score, href, cta, icon, bg, gameType]) =>
     ({ id, cat, kind, title, meta, source, createdOn, score, href, cta, icon, bg, gameType }));
 

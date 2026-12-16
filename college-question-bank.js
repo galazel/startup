@@ -46,32 +46,31 @@
   const subjects = Object.keys(bank);
   const types = {
     mc: 'Multiple Choice', ma: 'Multiple Answer', tf: 'True or False', sa: 'Short Answer', mp: 'Case-based · multiple items',
-    fb: 'Fill in the Blanks', de: 'Descriptive', ps: 'Problem Solving',
+    fb: 'Fill in the Blanks', essay: 'Essay',
   };
-  const written = new Set(['de', 'ps']);
+  const written = new Set(['essay']);
   const initialKinds = ['mc'];
   const supplements = [
     ['English', 'ma', 'Core concepts', 'Which words are verbs?', { choices: ['Think', 'Quiet', 'Write', 'Notebook'], keys: [0, 2] }],
     ['English', 'tf', 'Key terms', '“Quickly” is an adverb.', { choices: ['True', 'False'], answer: 0 }],
     ['English', 'sa', 'Key terms', 'What is the opposite of “temporary”?', { accepted: ['permanent', 'lasting'] }],
     ['English', 'fb', 'Common question types', '“The learners ___ already finished.” Enter the verb.', { blanks: [['have']] }],
-    ['English', 'de', 'Strategy 1', 'Explain how a topic sentence helps a reader.', { model: 'It introduces the main point so the reader can connect the supporting details to it.' }],
+    ['English', 'essay', 'Writing', 'Write a short essay (about 150 words) on how reading builds vocabulary.', { model: 'Reading exposes learners to words in context, so they learn meanings and how words connect.' }],
+    ['English', 'essay', 'Strategy 1', 'Explain how a topic sentence helps a reader.', { model: 'It introduces the main point so the reader can connect the supporting details to it.' }],
     ['Mathematics', 'ma', 'Counting principles', 'Which of these numbers are prime?', { choices: ['21', '23', '27', '29'], keys: [1, 3] }],
     ['Mathematics', 'tf', 'Area and perimeter', 'Every square is a rectangle.', { choices: ['True', 'False'], answer: 0 }],
     ['Mathematics', 'sa', 'Functions & graphs', 'What is the slope of y = 3x − 2?', { accepted: ['3', '+3'] }],
     ['Mathematics', 'fb', 'Fractions, decimals & percents', 'Complete the two blanks: 0.25 = ___/100 = ___%.', { blanks: [['25'], ['25', '25%']] }],
-    ['Mathematics', 'ps', 'Circles: arcs and inscribed angles', 'Find the area of a circle with radius 6 cm. Show your steps.', { model: 'Use A = πr². With r = 6 cm, the area is 36π cm².' }],
     ['Mathematics', 'tf', 'Circles: arcs and inscribed angles', 'An inscribed angle is half the measure of its intercepted arc.', { choices: ['True', 'False'], answer: 0 }],
     ['Mathematics', 'tf', 'Fractions, decimals & percents', 'A ratio remains equivalent when both terms are multiplied by the same nonzero number.', { choices: ['True', 'False'], answer: 0 }],
     ['Science', 'ma', 'Energy and work', 'Which of these are renewable energy sources?', { choices: ['Sunlight', 'Coal', 'Wind', 'Natural gas'], keys: [0, 2] }],
     ['Science', 'tf', 'Waves and light', 'Sound can travel through a vacuum.', { choices: ['True', 'False'], answer: 1 }],
     ['Science', 'sa', 'Cells', 'Name the process in which plants use light energy to make sugars.', { accepted: ['photosynthesis'] }],
     ['Science', 'fb', 'Matter and atoms', 'Complete the statement: A solid becomes a liquid through ___.', { blanks: [['melting', 'fusion']] }],
-    ['Science', 'de', 'Motion', 'Explain how a controlled experiment can test how the angle of a ramp affects the speed of a toy car.', { model: 'Change the ramp angle while using the same toy car and surface. Measure its speed over the same distance at each angle.' }],
-    ['Science', 'ps', 'Motion', 'A runner travels 100 meters in 20 seconds. Find the average speed and show your work.', { model: 'Average speed = distance ÷ time = 100 m ÷ 20 s = 5 m/s.' }],
+    ['Science', 'essay', 'Motion', 'Explain how a controlled experiment can test how the angle of a ramp affects the speed of a toy car.', { model: 'Change the ramp angle while using the same toy car and surface. Measure its speed over the same distance at each angle.' }],
     ['Science', 'tf', 'Cells', 'The cell membrane helps regulate what enters and leaves a cell.', { choices: ['True', 'False'], answer: 0 }],
     ['Reading Comprehension', 'tf', 'Core concepts', 'A passage’s supporting details can help identify its main idea.', { choices: ['True', 'False'], answer: 0 }],
-    ['Reading Comprehension', 'de', 'Past-style questions', 'A school opened its library on Saturdays after surveying students. What evidence would help determine whether the longer hours met students’ needs?', { model: 'Compare weekend visits and student feedback before and after the change, while taking the previous opening schedule into account.' }],
+    ['Reading Comprehension', 'essay', 'Past-style questions', 'A school opened its library on Saturdays after surveying students. What evidence would help determine whether the longer hours met students’ needs?', { model: 'Compare weekend visits and student feedback before and after the change, while taking the previous opening schedule into account.' }],
     ['Filipino', 'sa', 'Key terms', 'Ano ang kasingkahulugan ng “mabilis”?', { accepted: ['matulin', 'maliksi'] }],
     ['Filipino', 'fb', 'Common question types', 'Kumpletuhin ang salawikain: “Kung may tiyaga, may ___.”', { blanks: [['nilaga']] }],
     ['Abstract Reasoning', 'tf', 'Core concepts', 'A sequence that doubles each term grows by a constant difference.', { choices: ['True', 'False'], answer: 1 }],

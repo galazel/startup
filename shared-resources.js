@@ -3,10 +3,10 @@
   const community = 'Community.dc.html';
   const videoCreator = { recipient: 'creator:Sir Migs Math', name: 'Sir Migs Math' };
   const catalog = {
-    'upcat-test-day-check': { title: 'UPCAT test-day check', type: 'Quiz', page: 'Quiz.dc.html', source: video + '?v=upcat-checklist', videoId: 'upcat-checklist', creator: { recipient: 'creator:Bituin Review Hub', name: 'Bituin Review Hub' } },
-    'circles-quiz': { title: 'Circles & arcs check', type: 'Quiz', page: 'Quiz.dc.html', source: video },
-    'arc-length': { title: 'Arc length problems', type: 'Practice set', page: 'Quiz.dc.html', source: video },
-    'sector-area': { title: 'Show-your-solution: sector area', type: 'Problem solving', page: 'Quiz.dc.html', source: video },
+    'upcat-test-day-check': { title: 'UPCAT test-day check', type: 'Quiz', page: 'Assessment.dc.html', source: video + '?v=upcat-checklist', videoId: 'upcat-checklist', creator: { recipient: 'creator:Bituin Review Hub', name: 'Bituin Review Hub' } },
+    'circles-quiz': { title: 'Circles & arcs check', type: 'Quiz', page: 'Assessment.dc.html', source: video },
+    'arc-length': { title: 'Arc length problems', type: 'Practice set', page: 'Assessment.dc.html', source: video },
+    'sector-area': { title: 'Show-your-solution: sector area', type: 'Problem solving', page: 'Assessment.dc.html', source: video },
     'geometry-mock': { title: 'Geometry mini mock', type: 'Timed mock', page: 'MockExam.dc.html', source: video },
     'circle-formulas': { title: 'Circle formulas deck', type: 'Flashcards', page: 'Flashcards.dc.html', source: video },
     'geometry-reviewer': { title: 'Circle geometry reviewer', type: 'Reviewer', page: 'SharedReviewer.dc.html', source: video },

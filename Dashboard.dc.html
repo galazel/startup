@@ -27,6 +27,8 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
   .dashboard-main{padding:16px 16px 36px}
   .dashboard-grid > section{grid-column:1 / -1!important}
 }
+.dashboard-grid{grid-auto-flow:dense}
+@media(max-width:1000px){.dashboard-grid > section{grid-column:1 / -1!important;grid-row:auto!important}}
 </style>
 </helmet>
 <div class="dashboard-layout">
@@ -49,14 +51,9 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
 <label style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #4A5270"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Exam</span>
 <select value="{{ goal }}" onChange="{{ onGoal }}" style="height: 46px; min-width: 220px; border-radius: 14px; border: 1px solid #E3E7F0; padding: 0 12px; font: inherit; font-weight: 700; color: #10162F; background: #FFFFFF"><optgroup label="Exams"><sc-for list="{{ goals }}" as="g" hint-placeholder-count="3"><option value="{{ g }}">{{ g }}</option></sc-for></optgroup><optgroup label="My workspaces"><sc-for list="{{ wsGoals }}" as="w" hint-placeholder-count="3"><option value="{{ w.v }}">📁 {{ w.name }}</option></sc-for></optgroup></select></label>
-<button type="button" onClick="{{ toggleEdit }}" style="{{ editStyle }}">{{ editLabel }}</button>
 <button type="button" style="height: 46px; padding: 0 16px; border-radius: 14px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; font-weight: 700; color: #10162F; cursor: pointer">Export</button>
 </div>
 </div>
-
-<sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}">
-<div style="background: #FFF4D1; border-radius: 16px; padding: 12px 16px; font-size: 14px; font-weight: 600">Drag tiles to move them and pull a corner to resize. Your layout is saved to your account.</div>
-</sc-if>
 
 <sc-if value="{{ isWs }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap; background: #FFFFFF; border: 1px solid #E3E7F0; border-left: 6px solid {{ wsColor }}; border-radius: 18px; padding: 14px 18px">
@@ -70,8 +67,42 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <!-- Bento grid: 6 columns -->
 <div class="dashboard-grid" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px">
 
-<!-- Today's plan + This week (col 3) -->
-<section style="{{ tile }} grid-column: span 3; gap: 14px">
+<!-- Exam countdown (2 × 2) -->
+<section style="{{ tile }} grid-column: span 2; grid-row: span 2; gap: 10px">
+<div><span style="{{ kicker }}">Exam day</span><h2 style="{{ h2 }}">exam countdown</h2></div>
+<div style="display: flex; align-items: baseline; gap: 8px; margin-top: 8px"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 72px; font-weight: 800; line-height: 1">47</span><span style="font-size: 18px; font-weight: 700">days</span></div>
+<span style="font-size: 14px; color: #4A5270; font-weight: 600">{{ goal }} · [EXAM DATE] · from your study plan</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: auto">
+<div style="background: #F5F7FB; border-radius: 14px; padding: 10px 12px"><div style="font-weight: 800; font-size: 20px">24</div><span style="font-size: 12px; color: #4A5270; font-weight: 600">lessons left</span></div>
+<div style="background: #F5F7FB; border-radius: 14px; padding: 10px 12px"><div style="font-weight: 800; font-size: 20px">4</div><span style="font-size: 12px; color: #4A5270; font-weight: 600">assessments left</span></div>
+<div style="background: #F5F7FB; border-radius: 14px; padding: 10px 12px"><div style="font-weight: 800; font-size: 20px">3</div><span style="font-size: 12px; color: #4A5270; font-weight: 600">mocks planned</span></div>
+</div>
+</section>
+
+<!-- Focus topic (2 × 2) -->
+<section style="{{ tile }} grid-column: span 2; grid-row: span 2; background: #FFEDDF; border-color: #FFEDDF; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start"><span style="{{ kicker }} color: #B4480C">Study this first</span><span style="padding: 6px 10px; border-radius: 999px; background: #FFFFFF; color: #B4480C; font-size: 11px; font-weight: 800">HIGH PRIORITY</span></div>
+<span style="margin-top: auto; font-family: 'Bricolage Grotesque', sans-serif; font-size: 64px; font-weight: 800; line-height: 1; color: #B4480C">{{ focusPct }}%</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">{{ focusTopic }}</span>
+<span style="font-size: 14px; font-weight: 600; color: #8A3A0C">Your weakest topic. Start here.</span>
+<a href="MistakeBank.dc.html" style="align-self: flex-start; margin-top: 6px; padding: 11px 18px; border-radius: 12px; background: #B4480C; color: #FFFFFF; font-weight: 700; text-decoration: none">study now →</a>
+</section>
+
+<!-- Up next (2 × 2) -->
+<section style="{{ tile }} grid-column: span 2; grid-row: span 2; background: #3B3FD8; border-color: #3B3FD8; color: #FFFFFF; gap: 10px">
+<div><span style="{{ kicker }} color: #FFC93C">Up next</span><h2 style="{{ h2 }}">study next</h2></div>
+<span style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #E4E5FF">{{ goal }} · Math</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 800; line-height: 1.15">Circles: arcs and inscribed angles</span>
+<span style="font-size: 14px; color: #E4E5FF">Geometry · continue studying to raise your mastery.</span>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #E4E5FF"><span>18 of 42 lessons · 2 of 6 assessments</span><span>43%</span></div>
+<div style="height: 8px; border-radius: 99px; background: rgba(255,255,255,0.2)"><div style="height: 8px; width: 43%; border-radius: 99px; background: #FFC93C"></div></div>
+<a href="StudyMode.dc.html" style="align-self: flex-start; margin-top: 6px; padding: 11px 18px; border-radius: 12px; background: #FFFFFF; color: #3B3FD8; font-weight: 700; text-decoration: none">study now →</a>
+</div>
+</section>
+
+<!-- Today's plan + This week (hero, 4 × 2) -->
+<section style="{{ tile }} grid-column: span 4; grid-row: span 2; gap: 14px">
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
 <div><span style="{{ kicker }}">Your study</span><h2 style="{{ h2 }}">today's plan</h2></div>
 <a href="Calendar.dc.html" style="font-size: 14px; font-weight: 700; white-space: nowrap">Edit plan</a>
@@ -98,14 +129,14 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </section>
 
-<!-- Daily streak / player card (col 3) -->
-<section style="{{ tile }} grid-column: span 3; background: #FFC93C; border-color: #FFC93C; gap: 14px">
+<!-- Daily streak / player card (2 × 2) -->
+<section style="{{ tile }} grid-column: span 2; grid-row: span 2; background: #FFC93C; border-color: #FFC93C; gap: 14px">
 <div style="display: flex; justify-content: space-between; align-items: flex-start"><div><span style="{{ kicker }} color: #6B4A00">Daily streak</span><h2 style="{{ h2 }}">counted today</h2></div><span style="padding: 6px 10px; border-radius: 999px; background: rgba(16,22,47,0.1); font-size: 12px; font-weight: 800">Level 7 · 1,240 XP</span></div>
 <div style="display: flex; gap: 28px; align-items: flex-end">
 <div><span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #6B4A00">Current streak</span><div style="display: flex; align-items: baseline; gap: 6px"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 72px; font-weight: 800; line-height: 1">12</span><span style="font-size: 18px; font-weight: 700">days</span></div></div>
 <div style="padding-bottom: 8px"><span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #6B4A00">Best streak</span><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800">21</div></div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px" aria-label="Last 7 days: 6 of 7 studied">
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px" aria-label="Last 7 days: 6 of 7 studied">
 <sc-for list="{{ streakDays }}" as="s" hint-placeholder-count="7"><div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><span style="{{ s.style }}"><sc-if value="{{ s.kept }}" hint-placeholder-val="{{ true }}">✓</sc-if></span><span style="font-size: 11px; font-weight: 700">{{ s.d }}</span></div></sc-for>
 </div>
 <div style="margin-top: auto; display: flex; flex-direction: column; gap: 6px">
@@ -115,8 +146,8 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </section>
 
-<!-- Mistake bank -->
-<section style="{{ tile }} grid-column: span 3; gap: 12px; background: #F0F0FF; border-color: #DADAFE">
+<!-- Mistake bank (3 × 2) -->
+<section style="{{ tile }} grid-column: span 3; grid-row: span 2; gap: 12px; background: #F0F0FF; border-color: #DADAFE">
 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
 <div><span style="{{ kicker }} color:#3B3FD8">Your review shelf</span><h2 style="{{ h2 }}">Mistake bank</h2><p style="margin:6px 0 0;color:#4A5270;font-size:13px;line-height:1.45">Questions you missed are saved here so you can practise them again.</p></div>
 <svg width="104" height="88" viewBox="0 0 104 88" role="img" aria-label="Illustration of a bank building" style="flex:none">
@@ -132,57 +163,16 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <a href="MistakeBank.dc.html" style="align-self:flex-start;margin-top:auto;padding:10px 15px;border-radius:11px;background:#3B3FD8;color:#FFFFFF;font-weight:700;font-size:13px;text-decoration:none">Review 5 mistakes →</a>
 </section>
 
-<!-- Exam readiness (col 3) -->
-<section style="{{ tile }} grid-column: span 3; align-items: center; text-align: center; gap: 6px">
+<!-- Exam readiness (3 × 2) -->
+<section style="{{ tile }} grid-column: span 3; grid-row: span 2; align-items: center; text-align: center; gap: 6px">
 <div style="align-self: stretch; text-align: left"><span style="{{ kicker }}">Exam readiness</span><h2 style="{{ h2 }}">chance of passing</h2></div>
 <svg width="200" height="112" viewBox="0 0 200 112" aria-label="Chance of passing 68%"><path d="M16 100 A84 84 0 0 1 184 100" fill="none" stroke="#F0F2F7" stroke-width="18" stroke-linecap="round"></path><path d="M16 100 A84 84 0 0 1 184 100" fill="none" stroke="#3B3FD8" stroke-width="18" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="84"></path><text x="100" y="96" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="40" font-weight="800" fill="#10162F">68%</text></svg>
 <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 18px; color: #3B3FD8">on track</span>
 <span style="font-size: 13px; color: #4A5270; font-weight: 600">+6 this week · an estimate from your topic mastery, not a guarantee of passing.</span>
 </section>
 
-<!-- Exam countdown (col 3) -->
-<section style="{{ tile }} grid-column: span 3; gap: 10px">
-<div><span style="{{ kicker }}">Exam day</span><h2 style="{{ h2 }}">exam countdown</h2></div>
-<div style="display: flex; align-items: baseline; gap: 8px; margin-top: 8px"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 72px; font-weight: 800; line-height: 1">47</span><span style="font-size: 18px; font-weight: 700">days</span></div>
-<span style="font-size: 14px; color: #4A5270; font-weight: 600">{{ goal }} · [EXAM DATE] · from your study plan</span>
-<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: auto">
-<div style="background: #F5F7FB; border-radius: 14px; padding: 10px 12px"><div style="font-weight: 800; font-size: 20px">24</div><span style="font-size: 12px; color: #4A5270; font-weight: 600">lessons left</span></div>
-<div style="background: #F5F7FB; border-radius: 14px; padding: 10px 12px"><div style="font-weight: 800; font-size: 20px">4</div><span style="font-size: 12px; color: #4A5270; font-weight: 600">assessments left</span></div>
-<div style="background: #F5F7FB; border-radius: 14px; padding: 10px 12px"><div style="font-weight: 800; font-size: 20px">3</div><span style="font-size: 12px; color: #4A5270; font-weight: 600">mocks planned</span></div>
-</div>
-</section>
-
-<!-- Up next (col 3) -->
-<section style="{{ tile }} grid-column: span 3; background: #3B3FD8; border-color: #3B3FD8; color: #FFFFFF; gap: 10px">
-<div><span style="{{ kicker }} color: #FFC93C">Up next</span><h2 style="{{ h2 }}">study next</h2></div>
-<span style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #E4E5FF">{{ goal }} · Math</span>
-<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 800; line-height: 1.15">Circles: arcs and inscribed angles</span>
-<span style="font-size: 14px; color: #E4E5FF">Geometry · continue studying to raise your mastery.</span>
-<div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #E4E5FF"><span>18 of 42 lessons · 2 of 6 assessments</span><span>43%</span></div>
-<div style="height: 8px; border-radius: 99px; background: rgba(255,255,255,0.2)"><div style="height: 8px; width: 43%; border-radius: 99px; background: #FFC93C"></div></div>
-<a href="StudyMode.dc.html" style="align-self: flex-start; margin-top: 6px; padding: 11px 18px; border-radius: 12px; background: #FFFFFF; color: #3B3FD8; font-weight: 700; text-decoration: none">study now →</a>
-</div>
-</section>
-
-<!-- Focus topic (col 3) -->
-<section style="{{ tile }} grid-column: span 3; background: #FFEDDF; border-color: #FFEDDF; gap: 8px">
-<div style="display: flex; justify-content: space-between; align-items: flex-start"><span style="{{ kicker }} color: #B4480C">Study this first</span><span style="padding: 6px 10px; border-radius: 999px; background: #FFFFFF; color: #B4480C; font-size: 11px; font-weight: 800">HIGH PRIORITY</span></div>
-<span style="margin-top: auto; font-family: 'Bricolage Grotesque', sans-serif; font-size: 64px; font-weight: 800; line-height: 1; color: #B4480C">{{ focusPct }}%</span>
-<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">{{ focusTopic }}</span>
-<span style="font-size: 14px; font-weight: 600; color: #8A3A0C">Your weakest topic. Start here.</span>
-<a href="MistakeBank.dc.html" style="align-self: flex-start; margin-top: 6px; padding: 11px 18px; border-radius: 12px; background: #B4480C; color: #FFFFFF; font-weight: 700; text-decoration: none">study now →</a>
-</section>
-
-<!-- Study notes (col 2) -->
-<section style="{{ tile }} grid-column: span 2; gap: 10px">
-<div><span style="{{ kicker }}">Study notes</span><h2 style="{{ h2 }}">my notes</h2></div>
-<sc-for list="{{ notes }}" as="n" hint-placeholder-count="3"><div style="background: #FFF4D1; border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.45" title="Click to edit">{{ n }}</div></sc-for>
-<button type="button" style="margin-top: auto; padding: 10px; border-radius: 12px; border: 1.5px dashed #C4CAD9; background: transparent; font: inherit; font-weight: 700; color: #4A5270; cursor: pointer">+ Add a note</button>
-</section>
-
-<!-- Score across retakes (col 4) -->
-<section style="{{ tile }} grid-column: span 4; gap: 12px">
+<!-- Score across retakes (4 × 2) -->
+<section style="{{ tile }} grid-column: span 4; grid-row: span 2; gap: 12px">
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px"><div><span style="{{ kicker }}">Progress over time</span><h2 style="{{ h2 }}">score across retakes</h2></div><span style="font-size: 12px; color: #4A5270; font-weight: 600">Assessments plotted: 3</span></div>
 <svg viewBox="0 0 520 180" width="100%" height="180" aria-label="Scores by attempt. Math mock 41 to 64, Science quiz 50 to 72, Reading quiz 58 to 70. Passing line 60.">
 <line x1="30" y1="20" x2="510" y2="20" stroke="#EEF0F5"></line><line x1="30" y1="70" x2="510" y2="70" stroke="#EEF0F5"></line><line x1="30" y1="120" x2="510" y2="120" stroke="#EEF0F5"></line><line x1="30" y1="160" x2="510" y2="160" stroke="#C4CAD9"></line>
@@ -201,8 +191,15 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </section>
 
-<!-- Mastery by topic (col 3) -->
-<section style="{{ tile }} grid-column: span 3; gap: 12px">
+<!-- Study notes (2 × 2) -->
+<section style="{{ tile }} grid-column: span 2; grid-row: span 2; gap: 10px">
+<div><span style="{{ kicker }}">Study notes</span><h2 style="{{ h2 }}">my notes</h2></div>
+<sc-for list="{{ notes }}" as="n" hint-placeholder-count="3"><div style="background: #FFF4D1; border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.45" title="Click to edit">{{ n }}</div></sc-for>
+<button type="button" style="margin-top: auto; padding: 10px; border-radius: 12px; border: 1.5px dashed #C4CAD9; background: transparent; font: inherit; font-weight: 700; color: #4A5270; cursor: pointer">+ Add a note</button>
+</section>
+
+<!-- Mastery by topic (3 × 2) -->
+<section style="{{ tile }} grid-column: span 3; grid-row: span 2; gap: 12px">
 <div><span style="{{ kicker }}">Topic breakdown</span><h2 style="{{ h2 }}">mastery by topic</h2><span style="font-size: 12px; color: #4A5270">Weakest first · every topic with enough answers to score</span></div>
 <sc-for list="{{ mastery }}" as="m" hint-placeholder-count="6">
 <div style="display: flex; flex-direction: column; gap: 5px">
@@ -213,8 +210,8 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </sc-for>
 </section>
 
-<!-- Assessment history (col 3) -->
-<section style="{{ tile }} grid-column: span 3; gap: 4px; padding-left: 0; padding-right: 0">
+<!-- Assessment history (3 × 2) -->
+<section style="{{ tile }} grid-column: span 3; grid-row: span 2; gap: 4px; padding-left: 0; padding-right: 0">
 <div style="padding: 0 22px 8px"><span style="{{ kicker }}">Your record</span><h2 style="{{ h2 }}">assessment history</h2></div>
 <sc-for list="{{ history }}" as="h" hint-placeholder-count="5">
 <div style="display: flex; align-items: center; gap: 12px; padding: 11px 22px; border-top: 1px solid #EEF0F5">
@@ -243,7 +240,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <span style="font-size: 13px; color: #4A5270">{{ t.why }}</span>
 <span style="font-size: 12px; color: #5A6280">📄 {{ t.src }} · {{ t.conf }}</span>
 </div>
-<div style="display: flex; flex-direction: column; gap: 6px"><a href="Quiz.dc.html" style="padding: 8px 12px; border-radius: 10px; background: {{ t.color }}; color: #FFFFFF; font-size: 13px; font-weight: 700; text-decoration: none; text-align: center">Practice this</a><a href="StudyMode.dc.html" style="padding: 8px 12px; border-radius: 10px; background: #FFFFFF; color: #10162F; border: 1px solid #E3E7F0; font-size: 13px; font-weight: 700; text-decoration: none; text-align: center">Reread p.{{ t.page }}</a></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><a href="Assessment.dc.html?type=practice" style="padding: 8px 12px; border-radius: 10px; background: {{ t.color }}; color: #FFFFFF; font-size: 13px; font-weight: 700; text-decoration: none; text-align: center">Practice this</a><a href="StudyMode.dc.html" style="padding: 8px 12px; border-radius: 10px; background: #FFFFFF; color: #10162F; border: 1px solid #E3E7F0; font-size: 13px; font-weight: 700; text-decoration: none; text-align: center">Reread p.{{ t.page }}</a></div>
 </div>
 </sc-for>
 </section>
@@ -306,7 +303,7 @@ constructor(props) {
   const workspace = new URLSearchParams(location.search).get('ws');
   const goal = workspace && workspace !== 'all' ? 'ws:' + workspace : 'UPCAT';
   this.state = {
-    done: { 0: true }, goal, editing: false, goals: ['UPCAT', 'DOST-SEI Scholarship', 'Civil Service Exam'],
+    done: { 0: true }, goal, goals: ['UPCAT', 'DOST-SEI Scholarship', 'Civil Service Exam'],
     adding: false, pick: null, sidebarOpen: false,
   };
 }
@@ -324,7 +321,7 @@ const mins = [40, 65, 0, 55, 70, 58, 24];
 const weekBars = ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => ({ d, h: Math.max(3, Math.round(mins[i] / 70 * 36)) * (mins[i] ? 1 : 0), c: i === 6 ? '#3B3FD8' : '#C4CAD9' }));
 const streakDays = ['Th', 'Fr', 'Sa', 'Su', 'Mo', 'Tu', 'We'].map((d, i) => {
 const kept = i !== 2;
-return { d, kept, style: 'width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; ' + (kept ? 'background: #10162F; color: #FFC93C;' : 'background: rgba(16,22,47,0.12); color: transparent;') };
+return { d, kept, style: 'width: 100%; max-width: 34px; aspect-ratio: 1 / 1; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; ' + (kept ? 'background: #10162F; color: #FFC93C;' : 'background: rgba(16,22,47,0.12); color: transparent;') };
 });
 const band = p => p < 50 ? 'Study this first' : p < 70 ? 'Needs practice' : 'Almost there';
 const MASTERY_ALL = [
@@ -385,7 +382,7 @@ const history = [
 return {
 sidebarExpanded: String(st.sidebarOpen),
 toggleSidebar: () => this.setState({ sidebarOpen: !this.state.sidebarOpen }),
-tile: 'background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; min-width: 0; box-sizing: border-box;' + (st.editing ? ' outline: 2px dashed #3B3FD8; outline-offset: 3px; cursor: grab;' : ''),
+tile: 'background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; min-width: 0; box-sizing: border-box;',
 kicker: 'display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #5A6280;',
 h2: "margin: 2px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800;",
 chip: 'padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;',
@@ -402,9 +399,6 @@ style: 'text-align: left; display: flex; flex-direction: column; gap: 2px; paddi
 noPick: !st.pick, addBtnLabel: st.pick ? 'Start monitoring ' + st.pick : 'Pick an exam',
 addBtnStyle: 'padding: 15px; border-radius: 14px; border: 0; font: inherit; font-weight: 700; font-size: 16px; ' + (st.pick ? 'background: #3B3FD8; color: #FFFFFF; cursor: pointer;' : 'background: #E3E7F0; color: #5A6280;'),
 confirmAdd: () => { const p = this.state.pick; if (p) this.setState({ goals: [...this.state.goals, p], goal: p, adding: false, pick: null }); },
-editing: st.editing, editLabel: st.editing ? 'Save layout' : 'Customize layout',
-toggleEdit: () => this.setState({ editing: !this.state.editing }),
-editStyle: 'height: 46px; padding: 0 16px; border-radius: 14px; font: inherit; font-weight: 700; cursor: pointer; ' + (st.editing ? 'background: #3B3FD8; color: #FFFFFF; border: 1px solid #3B3FD8;' : 'background: #FFFFFF; color: #10162F; border: 1px solid #E3E7F0;')
 };
 }
 }

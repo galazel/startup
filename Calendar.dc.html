@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebyu — Study calendar</title>
 <script src="./support.js"></script>
-<script src="./college-question-bank.js?v=4"></script>
+<script src="./college-question-bank.js?v=7"></script>
 </head>
 <body>
 <x-dc>
@@ -264,7 +264,7 @@ const target = dateFrom(st.target);
 const showPlan = st.planned && (!st.examFilter || st.examFilter === st.planExam);
 const TYPES = {
 lesson: { kind: 'Lesson', chip: 'background:#3B3FD8;color:#FFFFFF', bg: '#ECEDFF', href: 'StudyMode.dc.html' },
-recall: { kind: 'Recall quiz', chip: 'background:#FFC93C;color:#10162F', bg: '#FFF4D1', href: 'Quiz.dc.html' },
+recall: { kind: 'Recall quiz', chip: 'background:#FFC93C;color:#10162F', bg: '#FFF4D1', href: 'Assessment.dc.html?type=practice' },
 review: { kind: 'Spaced review', chip: 'background:#BDE9DB;color:#0A513F', bg: '#DDF5EF', href: 'Flashcards.dc.html' },
 mock: { kind: 'Mock exam', chip: 'background:#FFDBC7;color:#80300B', bg: '#FFEDDF', href: 'MockSetup.dc.html' },
 live: { kind: 'Live class', chip: 'background:#DDE1EC;color:#3E4866', bg: '#F0F2F7', href: 'Calendar.dc.html' }

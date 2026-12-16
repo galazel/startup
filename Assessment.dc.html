@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rebyu — Assessment</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="./support.js?v=6"></script>
+<script src="./learner-packages.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F7FB}
+a{color:#3B3FD8}a:hover{color:#272AA8}
+@media(max-width:900px){.assess-body{grid-template-columns:minmax(0,1fr)!important}}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F; display: flex; flex-direction: column; position: relative; box-sizing: border-box">
+
+<!-- Header: shared by every assessment type -->
+<header style="display: flex; align-items: center; gap: 18px; padding: 14px 24px; background: #FFFFFF; border-bottom: 1px solid #E3E7F0; flex-wrap: wrap">
+<a href="{{ backHref }}" aria-label="Back" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: #10162F; font-weight: 700; font-size: 15px">← Back</a>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 220px"><span style="font-weight: 800; font-size: 17px">{{ title }}</span><span style="font-size: 12px; color: #4A5270">{{ subtitle }}</span></div>
+</header>
+
+<!-- Preview switcher: opens each assessment type -->
+<nav aria-label="Assessment types (preview)" style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 10px 24px; background: #FFFFFF; border-bottom: 1px dashed #C4CAD9; font-size: 12px">
+<b style="color: #5A6280; margin-right: 4px">Preview type</b>
+<sc-for list="{{ typeLinks }}" as="t" hint-placeholder-count="7"><a href="{{ t.href }}" aria-current="{{ t.current }}" style="{{ t.style }}">{{ t.label }}</a></sc-for>
+</nav>
+
+<sc-if value="{{ hasBanner }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 24px; background: #FFF4D1; color: #6B4A00; font-size: 14px; font-weight: 700; border-bottom: 1px solid #F3E2A6">{{ banner }}</div></sc-if>
+
+<sc-if value="{{ notDone }}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1; display: flex; flex-direction: column; min-height: 0">
+<div class="assess-body" style="flex: 1; display: grid; grid-template-columns: {{ bodyCols }}; gap: 16px; padding: 16px 24px; align-items: stretch">
+
+<!-- Case-based: the common question on the left -->
+<sc-if value="{{ hasCasePassage }}" hint-placeholder-val="{{ false }}"><section aria-label="Read the passage" style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0"><span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #5A6280">Read the passage</span><div style="font-size: 16px; line-height: 1.7; white-space: pre-wrap">{{ q.passage }}</div></section></sc-if>
+
+<!-- Left: the item -->
+<section aria-label="Item" style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 800; font-size: 18px">Question {{ num }}</span><span style="font-size: 12px; color: #4A5270; font-weight: 700">{{ q.subject }} · {{ q.topic }}</span></div>
+<button type="button" onClick="{{ toggleFlag }}" aria-pressed="{{ flagged }}" aria-label="{{ flagLabel }}" title="{{ flagLabel }}" style="{{ flagStyle }}">⚑</button>
+</div>
+<span style="align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #ECEDFF; color: #3B3FD8; font-size: 12px; font-weight: 800">{{ q.kindLabel }}</span>
+<sc-if value="{{ inlinePassage }}" hint-placeholder-val="{{ false }}"><div style="background: #F5F7FB; border-radius: 14px; padding: 14px 16px; font-size: 15px; line-height: 1.6; white-space: pre-wrap">{{ q.passage }}</div></sc-if>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; font-weight: 600; white-space: pre-wrap">{{ q.stem }}</p>
+<sc-if value="{{ hasImage }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center"><sc-for list="{{ stemImages }}" as="si" hint-placeholder-count="1"><img src="{{ si.src }}" alt="{{ si.alt }}" style="max-width: 100%; max-height: 260px; border-radius: 14px; border: 1px solid #E3E7F0; background: #FFFFFF"></sc-for></div></sc-if>
+<span style="font-size: 13px; font-weight: 700; color: #4A5270">{{ q.instruction }}</span>
+
+<!-- The answer sits under the question -->
+<sc-if value="{{ isChoice }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ choices }}" as="c" hint-placeholder-count="4"><button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="{{ c.style }}"><span style="{{ c.badge }}">{{ c.letter }}</span><sc-for list="{{ c.imgs }}" as="ci" hint-placeholder-count="0"><img src="{{ ci.src }}" alt="{{ c.t }}" style="width: 96px; height: 72px; object-fit: contain; flex: none"></sc-for><span style="flex: 1; text-align: left">{{ c.t }}</span></button></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ isText }}" hint-placeholder-val="{{ false }}">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Your answer<input type="text" value="{{ textVal }}" onInput="{{ onText }}" style="height: 50px; border-radius: 14px; border: 1.5px solid #C4CAD9; padding: 0 14px; font: inherit; font-size: 16px"></label>
+</sc-if>
+
+<sc-if value="{{ isBlanks }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{ blanks }}" as="bl" hint-placeholder-count="2"><label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">{{ bl.label }}<input type="text" value="{{ bl.value }}" onInput="{{ bl.change }}" style="height: 50px; border-radius: 14px; border: 1.5px solid #C4CAD9; padding: 0 14px; font: inherit; font-size: 16px"></label></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ essayBlocked }}" hint-placeholder-val="{{ false }}"><div role="status" style="{{ creditStyle }}">{{ creditNote }}</div></sc-if>
+<sc-if value="{{ essayBlocked }}" hint-placeholder-val="{{ false }}"><a href="{{ upgradeHref }}" style="align-self: flex-start; padding: 12px 16px; border-radius: 12px; background: #10162F; color: #FFFFFF; font-weight: 800; text-decoration: none">Top up AI credits</a></sc-if>
+<sc-if value="{{ showBox }}" hint-placeholder-val="{{ false }}">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">{{ writtenLabel }}<textarea rows="7" value="{{ textVal }}" onInput="{{ onText }}" style="border-radius: 14px; border: 1.5px solid #C4CAD9; padding: 12px 14px; font-family: inherit; font-size: 16px; resize: vertical"></textarea></label>
+</sc-if>
+
+<sc-if value="{{ isCase }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<sc-for list="{{ parts }}" as="pt" hint-placeholder-count="2"><div style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border: 1px solid #E3E7F0; border-radius: 16px"><b style="font-size: 14px">{{ pt.label }} · {{ pt.stem }}</b>
+<sc-for list="{{ pt.choices }}" as="c" hint-placeholder-count="4"><button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="{{ c.style }}"><span style="{{ c.badge }}">{{ c.letter }}</span><span style="flex: 1; text-align: left">{{ c.t }}</span></button></sc-for>
+</div></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ showFeedback }}" hint-placeholder-val="{{ false }}"><div role="status" style="{{ feedbackStyle }}">{{ feedbackText }}</div></sc-if>
+</section>
+
+<!-- Right: timer, item navigation, and finish -->
+<aside aria-label="Item navigation" style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><h2 style="margin: 0; font-size: 16px; font-weight: 800">{{ navTitle }}</h2><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800; color: {{ timeInk }}">{{ clock }}</span></div>
+<span style="font-size: 12px; font-weight: 700; color: #4A5270; margin-top: -8px">{{ timeLabel }}</span>
+<sc-for list="{{ sections }}" as="sec" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 700; color: #4A5270">{{ sec.label }}</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 6px"><sc-for list="{{ sec.items }}" as="it" hint-placeholder-count="6"><button type="button" onClick="{{ it.go }}" aria-label="{{ it.aria }}" style="{{ it.style }}">{{ it.n }}</button></sc-for></div>
+</div>
+</sc-for>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; font-weight: 600; color: #4A5270">
+<span style="display: flex; gap: 6px; align-items: center"><span style="width: 12px; height: 12px; border-radius: 3px; background: #3B3FD8"></span>Answered · {{ answeredCount }}</span>
+<span style="display: flex; gap: 6px; align-items: center"><span style="width: 12px; height: 12px; border-radius: 3px; background: #FFC93C"></span>Flagged · {{ flaggedCount }}</span>
+<span style="display: flex; gap: 6px; align-items: center"><span style="width: 12px; height: 12px; border-radius: 3px; border: 1.5px solid #C4CAD9"></span>Unanswered · {{ unansweredCount }}</span>
+</div>
+<section style="margin-top: auto; background: #FFF4D1; border-radius: 16px; padding: 12px 14px; display: flex; justify-content: space-between; font-size: 13px; gap: 12px"><span>{{ rulesNote }}</span><b style="white-space: nowrap">{{ xpLabel }}</b></section>
+</aside>
+
+</div>
+
+<!-- Bottom bar: Previous on the left, Next on the right -->
+<footer style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 24px; background: #FFFFFF; border-top: 1px solid #E3E7F0">
+<button type="button" onClick="{{ prev }}" style="{{ prevStyle }}">← Previous</button>
+<div aria-label="Progress" style="flex: 1; max-width: 460px; display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #4A5270"><span>Question {{ num }} of {{ total }}</span><span>{{ answeredCount }} of {{ total }} answered</span></div><div style="height: 8px; border-radius: 99px; background: #F0F2F7"><div style="height: 8px; border-radius: 99px; width: {{ progressPct }}%; background: #3B3FD8"></div></div></div>
+<button type="button" onClick="{{ next }}" style="padding: 13px 22px; border-radius: 14px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">{{ nextLabel }}</button>
+</footer>
+</div>
+</sc-if>
+
+<!-- Confirm -->
+<sc-if value="{{ confirm }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(16,22,47,0.5); z-index: 10; display: flex; justify-content: center; align-items: flex-start; padding-top: 180px">
+<div role="alertdialog" aria-label="{{ confirmTitle }}" style="width: 460px; max-width: calc(100% - 32px); background: #FFFFFF; border-radius: 24px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">{{ confirmTitle }}</h2>
+<p style="margin: 0; color: #4A5270">{{ confirmBody }}</p>
+<div style="display: flex; gap: 10px; justify-content: flex-end"><button type="button" onClick="{{ cancelSubmit }}" style="padding: 12px 16px; border-radius: 12px; border: 1px solid #C4CAD9; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Keep working</button><button type="button" onClick="{{ finish }}" style="padding: 12px 18px; border: 0; border-radius: 12px; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer">{{ finishLabel }}</button></div>
+</div>
+</div>
+</sc-if>
+
+<!-- Last question of a timed subject: keep reviewing until the timer ends -->
+<sc-if value="{{ reviewPrompt }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(16,22,47,0.5); z-index: 10; display: flex; justify-content: center; align-items: flex-start; padding-top: 160px">
+<div role="alertdialog" aria-label="{{ reviewTitle }}" style="width: 460px; max-width: calc(100% - 32px); background: #FFFFFF; border-radius: 24px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 40px">⏱</span>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">{{ reviewTitle }}</h2>
+<p style="margin: 0; color: #4A5270; line-height: 1.5">{{ reviewBody }}</p>
+<button type="button" onClick="{{ closeReview }}" style="margin-top: 6px; padding: 14px 22px; border-radius: 14px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer; align-self: flex-start">{{ reviewButton }}</button>
+</div>
+</div>
+</sc-if>
+
+<!-- Time-up alert: the subject's answers are saved, then the learner continues -->
+<sc-if value="{{ hasAlert }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(16,22,47,0.5); z-index: 11; display: flex; justify-content: center; align-items: flex-start; padding-top: 160px">
+<div role="alertdialog" aria-label="{{ alertTitle }}" style="width: 460px; max-width: calc(100% - 32px); background: #FFFFFF; border-radius: 24px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 40px">⏰</span>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 800">{{ alertTitle }}</h2>
+<p style="margin: 0; color: #4A5270; line-height: 1.5">{{ alertBody }}</p>
+<button type="button" onClick="{{ proceed }}" style="margin-top: 6px; padding: 14px 22px; border-radius: 14px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer; align-self: flex-start">{{ alertButton }}</button>
+</div>
+</div>
+</sc-if>
+
+<!-- Results -->
+<sc-if value="{{ completed }}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="{{ doneTitle }}" style="position: fixed; inset: 0; z-index: 12; display: grid; place-items: center; padding: 16px; background: rgba(16,22,47,0.5)">
+<div style="background: #FFFFFF; border-radius: 22px; padding: 26px; width: min(100%, 630px); max-height: 85vh; box-sizing: border-box; overflow: auto; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #5A6280">{{ title }}</span>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800">{{ doneTitle }}</h2>
+<p style="margin: 0; color: #4A5270">{{ doneNote }}</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<div style="flex: 1; min-width: 160px; background: #F5F7FB; border-radius: 16px; padding: 14px"><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 34px; font-weight: 800">{{ scoreText }}</div><span style="font-size: 12px; color: #4A5270; font-weight: 600">{{ scoreNote }}</span></div>
+<div style="flex: 1; min-width: 160px; background: #F5F7FB; border-radius: 16px; padding: 14px"><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 34px; font-weight: 800">{{ xpLabel }}</div><span style="font-size: 12px; color: #4A5270; font-weight: 600">{{ writtenNote }}</span></div>
+</div>
+<sc-for list="{{ subjectScores }}" as="s" hint-placeholder-count="4"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 600; border-top: 1px solid #EEF0F5; padding-top: 10px"><span>{{ s.name }}</span><b style="text-align: right">{{ s.text }}</b></div></sc-for>
+<sc-if value="{{ hasReview }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #5A6280">Review</span>
+<sc-for list="{{ reviewItems }}" as="r" hint-placeholder-count="3"><div style="border: 1px solid #EEF0F5; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 6px; font-size: 14px"><b>{{ r.stem }}</b><span><span style="color: #B4480C; font-weight: 700">Your answer:</span> {{ r.yours }}</span><span><span style="color: #0F6B5A; font-weight: 700">Correct answer:</span> {{ r.right }}</span></div></sc-for>
+</div></sc-if>
+<a href="{{ backHref }}" style="align-self: flex-start; padding: 13px 20px; border-radius: 14px; background: #10162F; color: #FFFFFF; font-weight: 800; text-decoration: none">{{ actionLabel }}</a>
+</div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+// One assessment page for every assessment type. The type comes from ?type=.
+// Mock exams with per-subject timers run as timed sections: when a subject's time runs out
+// its answers are saved and an alert moves the learner on. Without subject timers the page is
+// the normal single-timer assessment.
+// Sample items stand in for the question bank; the live bank supplies the full length.
+// Item fields (see BANK below):
+//   id, subject, topic, kind        required
+//   stem                            the question text; $...$ shows an equation (KaTeX)
+//   inst                            instruction shown under the stem (optional)
+//   passage, caseLabel              shared passage above a case-based item, and its "item 1 of 2" label
+//   image / images, imageAlt(s)     picture(s) shown above the stem; an SVG string or a web address
+//   choices, choiceImages           answer choices; choiceImages[i] is one picture or a list for choice i
+//   answer                          correct choice index(es), e.g. [2], or [1, 3] for multiple answer
+//   accepted                        accepted text answers for short answer (not case-sensitive)
+//   blanks                          for fill in the blanks: one list of accepted answers per blank
+//   model                           sample answer shown after answering
+//   sample                          true = also shown in the "Samples by subject" preview
+
+// Question kinds
+//   mc     multiple choice: one correct choice, picked with one tap. Scored automatically.
+//   ma     multiple answer: several correct choices, picked as checkboxes. Scored all-or-nothing:
+//          the learner must pick every correct choice and no wrong one.
+//   tf     true or false: a choice with two options. Scored automatically.
+//   sa     short answer: a typed answer, checked against the accepted list. Scored automatically.
+//   fb     fill in the blanks: one typed answer per blank. Scored automatically; every blank must match.
+//   essay  written essay: checked by AI and uses AI credits. Not part of the automatic score.
+//   mp     case-based set (legacy kind, kept for multi-item passages). The current case-based
+//          items use mc with a passage and a caseLabel instead.
+// Sample items. They stand in for the question bank; the live bank supplies the full length.
+// Items are grouped by subject, and the order here sets the question numbers.
+const BANK = [
+  { id: 'lang-1', sample: true, subject: 'Language Proficiency', topic: 'Vocabulary', kind: 'mc', stem: 'Choose the word closest in meaning to “meticulous”.', choices: ['Careless', 'Very careful about detail', 'Quick-tempered', 'Generous'], answer: [1] },
+  { id: 'lang-2', subject: 'Language Proficiency', topic: 'Literature', kind: 'mc', stem: 'Who wrote “Florante at Laura”?', choices: ['José Rizal', 'Andrés Bonifacio', 'Francisco Balagtas', 'Graciano López Jaena'], answer: [2] },
+  { id: 'lang-3', subject: 'Language Proficiency', topic: 'Writing', kind: 'sa', stem: 'What do you call an angle whose vertex lies on a circle and whose sides are chords?', accepted: ['inscribed angle', 'an inscribed angle'], model: 'An inscribed angle.' },
+  { id: 'lang-5', subject: 'Language Proficiency', topic: 'Writing', kind: 'essay', credits: 2, stem: 'Write a short essay (about 150 words) on how reading builds vocabulary.', model: 'Reading exposes learners to words in context, so they learn meanings, spellings, and how words connect. Regular reading builds a larger vocabulary than memorizing word lists alone.' },
+  { id: 'lang-11', subject: 'Language Proficiency', topic: 'Reading for evidence', kind: 'mc', passage: 'Rice farming shaped the early communities of the archipelago. Families planted in the rainy season and shared the harvest. Trade grew as surplus rice moved to coastal towns.', stem: 'Which sentence best supports the claim that farming led to trade?', choices: ['Rice farming shaped the early communities of the archipelago.', 'Families planted in the rainy season and shared the harvest.', 'Trade grew as surplus rice moved to coastal towns.', 'Bridges were built across the rivers.'], answer: [2] },
+  { id: 'lang-12', subject: 'Language Proficiency', topic: 'Grammar', kind: 'sa', stem: 'Correct the error in this sentence: “She go to school every day.” Type the corrected sentence.', accepted: ['She goes to school every day.', 'She goes to school every day', 'She goes to school everyday.'], model: 'She goes to school every day.' },
+  { id: 'lang-13', sample: true, subject: 'Language Proficiency', topic: 'Grammar', kind: 'mc', inst: 'Choose the part of the sentence that has the error.', stem: 'The (A) students has (B) finished their (C) projects before the (D) deadline.', choices: ['Part A', 'Part B', 'Part C', 'Part D'], answer: [1] },
+  { id: 'lang-14', sample: true, subject: 'Language Proficiency', topic: 'Articles', kind: 'mc', inst: 'Choose the word that completes the sentence.', stem: 'There is ___ beautiful garden behind the house.', choices: ['0', 'a', 'an', 'the'], answer: [1] },
+  { id: 'lang-15', subject: 'Language Proficiency', topic: 'Grammar', kind: 'ma', stem: 'Which of these sentences are grammatically correct?', choices: ['She has went home.', 'They are happy.', 'He does not like rain.', 'We has finished the work.'], answer: [1, 2] },
+  { id: 'lang-16', sample: true, subject: 'Language Proficiency', topic: 'Word relationships', kind: 'mc', stem: 'Bird is to fly as fish is to ___.', choices: ['swim', 'water', 'scales', 'ocean'], answer: [0] },
+  { id: 'math-1', subject: 'Mathematics', topic: 'Algebra', kind: 'mc', stem: 'Solve for x:  3x − 7 = 11', choices: ['3', '6', '9', '18'], answer: [1] },
+  { id: 'math-2', subject: 'Mathematics', topic: 'Algebra', kind: 'ma', stem: 'Which of these are prime numbers?', choices: ['21', '23', '27', '29'], answer: [1, 3] },
+  { id: 'math-3', sample: true, subject: 'Mathematics', topic: 'Geometry: circles & arcs', kind: 'mc', stem: 'An inscribed angle intercepts an arc of 100°. What is the angle?', choices: ['50°', '100°', '200°', '25°'], answer: [0] },
+  { id: 'math-4', subject: 'Mathematics', topic: 'Geometry: circles & arcs', kind: 'mc', stem: 'What is the area of a circle with radius 5 cm?', choices: ['10π cm²', '25π cm²', '5π cm²', '50π cm²'], answer: [1] },
+  { id: 'math-5', subject: 'Mathematics', topic: 'Geometry: circles & arcs', kind: 'mc', stem: 'A radius of 12 cm and a central angle of 60° form a sector. What is its area?', choices: ['12π cm²', '36π cm²', '24π cm²', '72π cm²'], answer: [2] },
+  { id: 'math-6', subject: 'Mathematics', topic: 'Geometry: shapes', kind: 'tf', stem: 'Every square is a rectangle.', choices: ['True', 'False'], answer: [0] },
+  { id: 'math-8', subject: 'Mathematics', topic: 'Geometry: circles & arcs', kind: 'mc', stem: 'The shaded part of the circle is a sector with a central angle of 60°. What fraction of the circle is shaded?', image: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="#F5F7FB" stroke="#10162F" stroke-width="3"/><path d="M100 100 L100 20 A80 80 0 0 1 169.28 60 Z" fill="#3B3FD8" opacity="0.6"/></svg>', imageAlt: 'A circle with a shaded 60° sector', choices: ['1/3', '1/6', '1/4', '1/2'], answer: [1] },
+  { id: 'math-9', sample: true, subject: 'Mathematics', topic: 'Geometry: shapes', kind: 'mc', stem: 'Which shape is a triangle?', choices: ['Square', 'Rectangle', 'Triangle', 'Circle'], choiceImages: ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect x="20" y="20" width="80" height="80" fill="#ECEDFF" stroke="#10162F" stroke-width="4"/></svg>', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect x="10" y="35" width="100" height="50" fill="#ECEDFF" stroke="#10162F" stroke-width="4"/></svg>', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><polygon points="60,15 110,105 10,105" fill="#ECEDFF" stroke="#10162F" stroke-width="4"/></svg>', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="45" fill="#ECEDFF" stroke="#10162F" stroke-width="4"/></svg>'], answer: [2] },
+  { id: 'math-10', subject: 'Mathematics', topic: 'Geometry: shapes', kind: 'ma', stem: 'Which of these shapes have exactly four sides?', choices: ['Square', 'Triangle', 'Rectangle', 'Circle'], choiceImages: ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect x="20" y="20" width="80" height="80" fill="#ECEDFF" stroke="#10162F" stroke-width="4"/></svg>', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><polygon points="60,15 110,105 10,105" fill="#ECEDFF" stroke="#10162F" stroke-width="4"/></svg>', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect x="10" y="35" width="100" height="50" fill="#ECEDFF" stroke="#10162F" stroke-width="4"/></svg>', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="45" fill="#ECEDFF" stroke="#10162F" stroke-width="4"/></svg>'], answer: [0, 2] },
+  { id: 'math-11', subject: 'Mathematics', topic: 'Geometry: shapes', kind: 'tf', stem: 'The shape shown is a polygon.', image: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="45" fill="#ECEDFF" stroke="#10162F" stroke-width="4"/></svg>', imageAlt: 'A circle', choices: ['True', 'False'], answer: [1] },
+  { id: 'math-12', subject: 'Mathematics', topic: 'Geometry: shapes', kind: 'sa', stem: 'What is the name of the shape shown?', image: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect x="20" y="20" width="80" height="80" fill="#ECEDFF" stroke="#10162F" stroke-width="4"/></svg>', imageAlt: 'A square', accepted: ['square'], model: 'Square' },
+  { id: 'math-17', subject: 'Mathematics', topic: 'Data and graphs', kind: 'mc', stem: 'How many more units did March sell than February?', image: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 170"><line x1="10" y1="140" x2="250" y2="140" stroke="#10162F" stroke-width="2"/><rect x="30" y="80" width="40" height="60" fill="#3B3FD8"/><rect x="90" y="100" width="40" height="40" fill="#3B3FD8"/><rect x="150" y="65" width="40" height="75" fill="#3B3FD8"/><rect x="210" y="90" width="40" height="50" fill="#3B3FD8"/><text x="50" y="74" text-anchor="middle" font-size="12" fill="#10162F">120</text><text x="110" y="94" text-anchor="middle" font-size="12" fill="#10162F">80</text><text x="170" y="59" text-anchor="middle" font-size="12" fill="#10162F">150</text><text x="230" y="84" text-anchor="middle" font-size="12" fill="#10162F">100</text><text x="50" y="158" text-anchor="middle" font-size="12" fill="#10162F">Jan</text><text x="110" y="158" text-anchor="middle" font-size="12" fill="#10162F">Feb</text><text x="170" y="158" text-anchor="middle" font-size="12" fill="#10162F">Mar</text><text x="230" y="158" text-anchor="middle" font-size="12" fill="#10162F">Apr</text></svg>', imageAlt: 'A bar chart of monthly sales in units: January 120, February 80, March 150, April 100', choices: ['50', '70', '80', '30'], answer: [1] },
+  { id: 'math-18', subject: 'Mathematics', topic: 'Logic', kind: 'mc', stem: 'Which statements are true?\nI. All squares are rectangles.\nII. Some triangles have four sides.\nIII. Every rectangle has four right angles.', choices: ['I only', 'I and II', 'I and III', 'I, II and III'], answer: [2] },
+  { id: 'math-19', subject: 'Mathematics', topic: 'Logic', kind: 'mc', inst: 'Decide whether the conclusion follows from the premises.', stem: 'Premise 1: All teachers are readers.\nPremise 2: Some readers are writers.\nConclusion: Some teachers are writers.\nDoes the conclusion follow?', choices: ['It follows', 'It does not follow'], answer: [1] },
+  { id: 'math-20', subject: 'Mathematics', topic: 'Logic', kind: 'mc', stem: 'All roses are flowers. Which statement must be true?', choices: ['Every flower is a rose.', 'Some flowers may be roses.', 'No rose is a flower.', 'All flowers are roses.'], answer: [1] },
+  { id: 'math-21', subject: 'Mathematics', topic: 'Geometry: shapes', kind: 'mc', stem: 'Which pair of shapes is a triangle and a rectangle?', images: ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect x="20" y="20" width="80" height="80" fill="#ECEDFF" stroke="#10162F" stroke-width="4"/></svg>', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><polygon points="60,15 110,105 10,105" fill="#ECEDFF" stroke="#10162F" stroke-width="4"/></svg>', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect x="10" y="35" width="100" height="50" fill="#ECEDFF" stroke="#10162F" stroke-width="4"/></svg>', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="45" fill="#ECEDFF" stroke="#10162F" stroke-width="4"/></svg>'], imageAlts: ['A square', 'A triangle', 'A rectangle', 'A circle'], choices: ['Square and circle', 'Triangle and rectangle', 'Two squares', 'Circle and triangle'], choiceImages: [['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect x="20" y="20" width="80" height="80" fill="#ECEDFF" stroke="#10162F" stroke-width="4"/></svg>', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="45" fill="#ECEDFF" stroke="#10162F" stroke-width="4"/></svg>'], ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><polygon points="60,15 110,105 10,105" fill="#ECEDFF" stroke="#10162F" stroke-width="4"/></svg>', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect x="10" y="35" width="100" height="50" fill="#ECEDFF" stroke="#10162F" stroke-width="4"/></svg>'], ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect x="20" y="20" width="80" height="80" fill="#ECEDFF" stroke="#10162F" stroke-width="4"/></svg>', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect x="20" y="20" width="80" height="80" fill="#ECEDFF" stroke="#10162F" stroke-width="4"/></svg>'], ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="45" fill="#ECEDFF" stroke="#10162F" stroke-width="4"/></svg>', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><polygon points="60,15 110,105 10,105" fill="#ECEDFF" stroke="#10162F" stroke-width="4"/></svg>']], answer: [1] },
+  { id: 'math-22', sample: true, subject: 'Mathematics', topic: 'Algebra', kind: 'mc', stem: 'Solve for $x$: $\\frac{x}{4} + 3 = 7$', choices: ['$x = 8$', '$x = 16$', '$x = 4$', '$x = 12$'], answer: [1] },
+  { id: 'math-23', sample: true, subject: 'Mathematics', topic: 'Algebra', kind: 'mc', stem: 'Simplify $\\sqrt{48}$.', choices: ['$4\\sqrt{3}$', '$6\\sqrt{2}$', '$3\\sqrt{6}$', '$8\\sqrt{6}$'], answer: [0] },
+  { id: 'sci-1', sample: true, subject: 'Science', topic: 'Cell biology', kind: 'mc', stem: 'Which organelle makes most of a cell’s ATP?', choices: ['Nucleus', 'Ribosome', 'Mitochondrion', 'Golgi body'], answer: [2] },
+  { id: 'sci-2', subject: 'Science', topic: 'Stoichiometry', kind: 'mc', stem: 'How many moles of O₂ react with 4 mol of H₂ in 2H₂ + O₂ → 2H₂O?', choices: ['1 mol', '2 mol', '4 mol', '8 mol'], answer: [1] },
+  { id: 'sci-3', subject: 'Science', topic: 'Matter', kind: 'fb', stem: 'Water boils at ___ °C and freezes at ___ °C at sea level.', blanks: [['100', '100°'], ['0', '0°']] },
+  { id: 'sci-11', sample: true, subject: 'Science', topic: 'Measurement', kind: 'mc', stem: 'Which formula gives the area of a circle with radius $r$?', choices: ['$A = \\pi r$', '$A = \\pi r^2$', '$A = 2\\pi r$', '$A = r^2$'], answer: [1] },
+  { id: 'read-1', subject: 'Reading Comprehension', topic: 'Connectives', kind: 'mc', stem: '“Although the weather was harsh, the team continued.” What does “although” signal?', choices: ['Contrast', 'A cause', 'A sequence', 'A definition'], answer: [0] },
+  { id: 'read-2', subject: 'Reading Comprehension', topic: 'Inference', kind: 'mc', stem: '“The last bus had left, so Lina called her brother for a ride.” Why did Lina call?', choices: ['She missed her stop.', 'She needed another way home.', 'She wanted directions.', 'She was driving the bus.'], answer: [1] },
+  { id: 'read-3a', subject: 'Reading Comprehension', topic: 'Reading data', kind: 'mc', caseLabel: 'Case-based · item 1 of 2', passage: 'A school tracks its weekly attendance: Monday 92%, Tuesday 88%, Wednesday 95%.', stem: 'Which day had the highest attendance?', choices: ['Monday', 'Tuesday', 'Wednesday', 'Friday'], answer: [2] },
+  { id: 'read-3b', subject: 'Reading Comprehension', topic: 'Reading data', kind: 'mc', caseLabel: 'Case-based · item 2 of 2', passage: 'A school tracks its weekly attendance: Monday 92%, Tuesday 88%, Wednesday 95%.', stem: 'What is the average attendance for the three days, to the nearest whole percent?', choices: ['91%', '92%', '94%', '95%'], answer: [1] },
+  { id: 'verb-1', subject: 'Verbal Reasoning', topic: 'Analogies', kind: 'mc', sample: true, stem: 'Doctor is to hospital as teacher is to ___.', choices: ['school', 'book', 'student', 'lesson'], answer: [0] },
+  { id: 'verb-2', subject: 'Verbal Reasoning', topic: 'Classification', kind: 'mc', sample: true, stem: 'Which word does not belong with the others?', choices: ['Apple', 'Carrot', 'Banana', 'Grape'], answer: [1] },
+  { id: 'nv-1', subject: 'Non-Verbal Reasoning', topic: 'Figure series', kind: 'mc', sample: true, stem: 'Which figure comes next in the series?', images: ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#ECEDFF" stroke="#10162F" stroke-width="4"/><circle cx="60" cy="60" r="6" fill="#3B3FD8"/></svg>', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#ECEDFF" stroke="#10162F" stroke-width="4"/><circle cx="45" cy="60" r="6" fill="#3B3FD8"/><circle cx="75" cy="60" r="6" fill="#3B3FD8"/></svg>', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#ECEDFF" stroke="#10162F" stroke-width="4"/><circle cx="60" cy="45" r="6" fill="#3B3FD8"/><circle cx="45" cy="70" r="6" fill="#3B3FD8"/><circle cx="75" cy="70" r="6" fill="#3B3FD8"/></svg>'], imageAlts: ['1 dot', '2 dots', '3 dots'], choices: ['4 dots', '5 dots', '3 dots', '2 dots'], choiceImages: ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#ECEDFF" stroke="#10162F" stroke-width="4"/><circle cx="45" cy="45" r="6" fill="#3B3FD8"/><circle cx="75" cy="45" r="6" fill="#3B3FD8"/><circle cx="45" cy="75" r="6" fill="#3B3FD8"/><circle cx="75" cy="75" r="6" fill="#3B3FD8"/></svg>', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#ECEDFF" stroke="#10162F" stroke-width="4"/><circle cx="45" cy="45" r="6" fill="#3B3FD8"/><circle cx="75" cy="45" r="6" fill="#3B3FD8"/><circle cx="60" cy="60" r="6" fill="#3B3FD8"/><circle cx="45" cy="75" r="6" fill="#3B3FD8"/><circle cx="75" cy="75" r="6" fill="#3B3FD8"/></svg>', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#ECEDFF" stroke="#10162F" stroke-width="4"/><circle cx="60" cy="45" r="6" fill="#3B3FD8"/><circle cx="45" cy="70" r="6" fill="#3B3FD8"/><circle cx="75" cy="70" r="6" fill="#3B3FD8"/></svg>', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#ECEDFF" stroke="#10162F" stroke-width="4"/><circle cx="45" cy="60" r="6" fill="#3B3FD8"/><circle cx="75" cy="60" r="6" fill="#3B3FD8"/></svg>'], answer: [0] },
+  { id: 'nv-2', subject: 'Non-Verbal Reasoning', topic: 'Figures', kind: 'mc', sample: true, stem: 'Which figure is different from the others?', choices: ['Figure 1', 'Figure 2', 'Figure 3', 'Figure 4'], choiceImages: ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect x="20" y="20" width="80" height="80" fill="#ECEDFF" stroke="#10162F" stroke-width="4"/></svg>', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect x="20" y="20" width="80" height="80" fill="#ECEDFF" stroke="#10162F" stroke-width="4"/></svg>', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><polygon points="60,15 110,105 10,105" fill="#FFEDDF" stroke="#10162F" stroke-width="4"/></svg>', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect x="20" y="20" width="80" height="80" fill="#ECEDFF" stroke="#10162F" stroke-width="4"/></svg>'], answer: [2] },
+];
+
+const SUBJECT_TIMERS = { 'Language Proficiency': 10, 'Mathematics': 25, 'Science': 15, 'Reading Comprehension': 20, 'Verbal Reasoning': 10, 'Non-Verbal Reasoning': 10 };
+
+// Label and default instruction for each kind. An item's own label and inst replace these.
+const KIND = {
+  mc: { label: 'Multiple choice', instruction: 'Select one choice.' },
+  ma: { label: 'Multiple answer', instruction: 'Select all that apply.' },
+  tf: { label: 'True or false', instruction: 'Choose true or false.' },
+  sa: { label: 'Short answer', instruction: 'Type your answer in the box.' },
+  fb: { label: 'Fill in the blanks', instruction: 'Fill in each blank.' },
+  mp: { label: 'Case-based · multiple items', instruction: 'Read the passage, then answer each item.' },
+  essay: { label: 'Essay', instruction: 'Write your essay. An AI checks it against a rubric and uses AI credits.' }
+};
+const WRITTEN = ['essay']; // checked by AI, not part of the automatic score
+
+const TYPES = {
+  diagnostic: { label: 'Diagnostic', title: 'Diagnostic test', kicker: 'Placement', minutes: 30, feedback: 'end', xp: 50, noun: 'test', rules: 'Scores set your starting mastery', back: 'Dashboard.dc.html', action: 'Back to dashboard', done: 'Diagnostic complete', doneNote: 'Your results set your starting mastery and your study plan.', filter: () => true },
+  lesson: { label: 'Lesson quiz', title: 'Lesson quiz', kicker: 'Circles & arcs · Lesson 7', minutes: null, feedback: 'each', xp: 10, noun: 'quiz', rules: 'Answers are checked as you go', back: 'Lesson.dc.html', action: 'Back to lesson', done: 'Lesson quiz complete', doneNote: 'Review what you missed before the next lesson.', filter: q => q.topic === 'Geometry: circles & arcs' },
+  midterm: { label: 'Midterm', title: 'Midterm exam', kicker: 'Units 1–3 · no reading section', minutes: 45, feedback: 'end', xp: 80, noun: 'exam', rules: 'Scores appear after submitting', back: 'MockResults.dc.html', action: 'See results', done: 'Midterm submitted', doneNote: 'Your midterm score is recorded in your assessment history.', filter: q => q.subject !== 'Reading Comprehension' },
+  major: { label: 'Major exam', title: 'Major exam (final)', kicker: 'Final · all units', minutes: 60, feedback: 'end', xp: 150, noun: 'exam', rules: 'Final scores count toward your grade', back: 'MockResults.dc.html', action: 'See results', done: 'Major exam submitted', doneNote: 'Your final score is recorded and counts toward your grade.', filter: () => true },
+  mock: { label: 'Mock exam (timed subjects)', title: 'Mock exam', kicker: 'UPCAT format · timed by subject', minutes: null, subjectMinutes: SUBJECT_TIMERS, feedback: 'end', xp: 100, noun: 'exam', rules: 'Each subject has its own timer', back: 'MockResults.dc.html', action: 'See the result', done: 'Mock exam complete', doneNote: 'Your section times and total score are ready.', filter: () => true },
+  mockuntimed: { label: 'Mock exam (untimed)', title: 'Mock exam', kicker: 'UPCAT format · untimed', minutes: null, subjectMinutes: null, feedback: 'end', xp: 100, noun: 'exam', rules: 'No subject timers', back: 'MockResults.dc.html', action: 'See the result', done: 'Mock exam complete', doneNote: 'Your mock result is ready.', filter: () => true },
+  practice: { label: 'Practice set', title: 'Practice set', kicker: 'Mixed practice · untimed', minutes: null, feedback: 'each', xp: 0, noun: 'set', rules: 'Untimed, with instant feedback', back: 'Dashboard.dc.html', action: 'Back to practice', done: 'Practice set complete', doneNote: 'Missed items go to your Mistake bank.', filter: q => q.subject !== 'Science' },
+  samples: { label: 'Samples by subject', title: 'Sample questions', kicker: 'One sample per subject', minutes: null, feedback: 'each', xp: 0, noun: 'set', rules: 'Samples for review', back: 'Dashboard.dc.html', action: 'Back to dashboard', done: 'Samples complete', doneNote: 'These show how each subject looks.', filter: q => !!q.sample },
+  alltypes: { label: 'All question types', title: 'All question types', kicker: 'Every question type · untimed', minutes: null, feedback: 'each', xp: 0, noun: 'set', rules: 'One item of each type, with feedback', back: 'Dashboard.dc.html', action: 'Back to dashboard', done: 'Sample complete', doneNote: 'Each type is scored the same way it is in the real exam.', filter: () => true }
+};
+
+const svgUri = s => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
+// Pictures: an SVG string is turned into an image; anything else is used as a web address.
+const imgSrc = s => (String(s).trim().startsWith('<') ? svgUri(s) : s);
+const LETTERS = ['A', 'B', 'C', 'D'];
+const same = (a, b) => { const x = [...a].sort((p, q) => p - q), y = [...b].sort((p, q) => p - q); return x.length === y.length && x.every((v, i) => v === y[i]); };
+
+class Component extends DCLogic {
+constructor(props) {
+  super(props);
+  const key = new URLSearchParams(location.search).get('type');
+  this.typeKey = TYPES[key] ? key : 'practice';
+  this.cfg = TYPES[this.typeKey];
+  this.items = BANK.filter(this.cfg.filter);
+  // Timed sections only when at least one subject has a timer.
+  const sm = this.cfg.subjectMinutes || {};
+  this.sectioned = Object.values(sm).some(Boolean);
+  this.state = { sec: 0, idx: 0, answers: {}, texts: {}, flags: {}, ended: {}, banner: '', confirm: false, completed: false, reviewPrompt: false, alert: null, secs: this.secsFor(this.groups()[0]) };
+}
+componentDidMount() {
+  this.timer = setInterval(() => this.tick(), 1000);
+}
+componentWillUnmount() { clearInterval(this.timer); }
+
+// Groups are subjects in timed sections, or one group for the whole exam.
+groups() { return this.sectioned ? [...new Set(this.items.map(it => it.subject))] : ['All']; }
+groupOf(it) { return this.sectioned ? it.subject : 'All'; }
+minutesFor(g) { return this.sectioned ? (this.cfg.subjectMinutes[g] || null) : (this.cfg.minutes || null); }
+secsFor(g) { const m = this.minutesFor(g); return m ? m * 60 : null; }
+firstIndexOf(sec) { const g = this.groups()[sec]; return this.items.findIndex(it => this.groupOf(it) === g); }
+currentGroup() { return this.groups()[this.state.sec]; }
+editable(it) { return !this.state.completed && !this.state.alert && !this.state.reviewPrompt && this.groupOf(it) === this.currentGroup(); }
+
+tick() {
+  const st = this.state;
+  if (st.completed || st.secs === null) return;
+  if (st.secs <= 1) { this.endSection('time'); return; }
+  this.setState({ secs: st.secs - 1 });
+}
+// Time up: stop the clock, lock the subject's answers, and show an alert.
+// The learner moves on with the alert's button (proceed).
+// Finishing a subject early moves straight on.
+endSection(reason) {
+  const st = this.state, groups = this.groups();
+  if (st.completed || st.alert) return;
+  const name = groups[st.sec];
+  const ended = { ...st.ended, [name]: reason };
+  if (reason === 'time') {
+    this.setState({ ended, secs: null, confirm: false, reviewPrompt: false, alert: { subject: name, last: st.sec === groups.length - 1 } });
+    return;
+  }
+  this.advance(ended, '');
+}
+// Open the next subject, or complete the exam after the last one.
+advance(ended, note) {
+  const st = this.state, groups = this.groups();
+  const nextSec = st.sec + 1;
+  if (nextSec >= groups.length) { this.setState({ ended, completed: true, confirm: false, alert: null, secs: null, banner: '' }); return; }
+  this.setState({ ended, alert: null, sec: nextSec, idx: this.firstIndexOf(nextSec), secs: this.secsFor(groups[nextSec]), confirm: false, banner: note || ('Saved. Now: ' + groups[nextSec] + '.') });
+}
+// Button in the time-up alert.
+proceed() {
+  const st = this.state;
+  if (!st.alert) return;
+  this.advance(st.ended, '');
+}
+
+// Answered and grading by kind: mc, ma, tf and hot-spot picks use the chosen indexes;
+// sa, fb and essay use the typed text; essay is excluded from the score (see WRITTEN).
+answered(it) {
+  const t = this.state.texts, a = this.state.answers;
+  switch (it.kind) {
+    case 'sa': case 'essay': return !!(t[it.id] || '').trim();
+    case 'fb': return it.blanks.some((_, i) => !!(t[it.id + '#' + i] || '').trim());
+    case 'mp': return it.parts.some((_, j) => (a[it.id + '#' + j] || []).length > 0);
+    default: return !!(a[it.id] && a[it.id].length);
+  }
+}
+textOk(v, accepted) { const s = (v || '').trim().toLowerCase(); return !!s && accepted.some(x => x.toLowerCase() === s); }
+// Scoring: true or false for auto-graded items; null for written answers (essay), which are not scored.
+isCorrect(it) {
+  const t = this.state.texts, a = this.state.answers;
+  switch (it.kind) {
+    case 'sa': return this.textOk(t[it.id], it.accepted);
+    case 'fb': return it.blanks.every((acc, i) => this.textOk(t[it.id + '#' + i], acc));
+    case 'mp': return it.parts.every((p, j) => same(a[it.id + '#' + j] || [], p.answer));
+    case 'essay': return null;
+    default: { const v = a[it.id] || []; return v.length > 0 && same(v, it.answer); }
+  }
+}
+choiceText(choices, idxs) { return (idxs || []).map(i => LETTERS[i] + '. ' + choices[i]).join('; ') || 'No answer'; }
+yourText(it) {
+  const t = this.state.texts, a = this.state.answers;
+  switch (it.kind) {
+    case 'sa': case 'essay': return (t[it.id] || '').trim() ? t[it.id] : 'No answer';
+    case 'fb': return it.blanks.map((_, i) => (t[it.id + '#' + i] || '').trim() || '—').join(' / ');
+    case 'mp': return it.parts.map((p, j) => 'Item ' + (j + 1) + ': ' + this.choiceText(p.choices, a[it.id + '#' + j])).join('; ');
+    default: return this.choiceText(it.choices, a[it.id]);
+  }
+}
+rightText(it) {
+  switch (it.kind) {
+    case 'sa': return it.accepted[0];
+    case 'essay': return it.model;
+    case 'fb': return it.blanks.map(b => b[0]).join(' / ');
+    case 'mp': return it.parts.map((p, j) => 'Item ' + (j + 1) + ': ' + this.choiceText(p.choices, p.answer)).join('; ');
+    default: return this.choiceText(it.choices, it.answer);
+  }
+}
+pick(it, i) {
+  if (!this.editable(it)) return;
+  const cur = this.state.answers[it.id] || [];
+  const next = it.kind === 'ma' ? (cur.includes(i) ? cur.filter(x => x !== i) : [...cur, i]) : [i];
+  this.setState({ answers: { ...this.state.answers, [it.id]: next } });
+}
+pickPart(it, j, i) {
+  if (!this.editable(it)) return;
+  this.setState({ answers: { ...this.state.answers, [it.id + '#' + j]: [i] } });
+}
+creditBalance() { return window.learnerPackages ? learnerPackages.balance().credits : 0; }
+hasCredits(it) { return this.creditBalance() >= (it.credits || 0); }
+setText(it, v, key) { if (!this.editable(it) || (it.kind === 'essay' && !this.hasCredits(it))) return; this.setState({ texts: { ...this.state.texts, [key || it.id]: v } }); }
+go(i) {
+  const it = this.items[i];
+  if (!it || !this.editable(it)) return;
+  this.setState({ idx: i });
+}
+toggleFlag(it) { if (!this.editable(it)) return; this.setState({ flags: { ...this.state.flags, [it.id]: !this.state.flags[it.id] } }); }
+askSubmit() { this.setState({ confirm: true }); }
+cancelSubmit() { this.setState({ confirm: false }); }
+finish() { this.endSection('early'); }
+// "Review answers": close the timer modal and go back to the subject's first question.
+closeReview() { this.setState({ reviewPrompt: false, idx: this.firstIndexOf(this.state.sec) }); }
+fmt(s) { return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+
+renderVals() {
+  const st = this.state, cfg = this.cfg, items = this.items, total = items.length;
+  const groups = this.groups();
+  const cur = groups[st.sec];
+  const isLast = st.sec === groups.length - 1;
+  const q = items[st.idx];
+  const timed = st.secs !== null;
+  const low = timed && st.secs < 300;
+  const answeredCount = items.filter(it => this.answered(it)).length;
+  const flaggedCount = items.filter(it => st.flags[it.id]).length;
+  const unansweredCount = total - answeredCount;
+  const progressPct = total ? Math.round(100 * answeredCount / total) : 0;
+  const groupItems = items.map((it, i) => ({ it, i })).filter(x => this.groupOf(x.it) === cur);
+  const unansweredInGroup = groupItems.filter(x => !this.answered(x.it)).length;
+  const totalMin = this.sectioned ? Object.values(cfg.subjectMinutes).reduce((a, b) => a + (b || 0), 0) : cfg.minutes;
+
+  // Question view
+  const kind = KIND[q.kind];
+  const isChoice = ['mc', 'ma', 'tf'].includes(q.kind);
+  const isWritten = WRITTEN.includes(q.kind);
+  const partsDone = q.kind !== 'mp' || q.parts.every((_, j) => (st.answers[q.id + '#' + j] || []).length > 0);
+  const feedbackOn = cfg.feedback === 'each' && this.answered(q) && partsDone;
+  const picked = st.answers[q.id] || [];
+  const choices = isChoice ? q.choices.map((t, i) => {
+    const on = picked.includes(i), right = q.answer.includes(i);
+    let style = 'display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 16px; font: inherit; font-size: 16px; color: #10162F; cursor: pointer; text-align: left; ';
+    if (feedbackOn && right) style += 'background: #DDF5EF; border: 2px solid #0F6B5A;';
+    else if (feedbackOn && on) style += 'background: #FFEDDF; border: 2px solid #B4480C;';
+    else style += on ? 'background: #ECEDFF; border: 2px solid #3B3FD8;' : 'background: #FFFFFF; border: 1.5px solid #E3E7F0;';
+    const badge = 'width: 32px; height: 32px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; flex: none; ' + (on ? 'background: #3B3FD8; color: #FFFFFF;' : 'background: #F5F7FB; color: #4A5270;');
+    const ci = q.choiceImages ? q.choiceImages[i] : null;
+    const imgs = (Array.isArray(ci) ? ci : (ci ? [ci] : [])).map(s => ({ src: imgSrc(s) }));
+    return { t, letter: q.kind === 'ma' ? (on ? '☑' : '☐') : LETTERS[i], on, pick: () => this.pick(q, i), style, badge, imgs };
+  }) : [];
+
+  const blanks = q.kind === 'fb' ? q.blanks.map((_, i) => ({
+    label: 'Blank ' + (i + 1),
+    value: st.texts[q.id + '#' + i] || '',
+    change: e => this.setText(q, e.target.value, q.id + '#' + i)
+  })) : [];
+
+  const parts = q.kind === 'mp' ? q.parts.map((p, j) => ({
+    label: 'Item ' + (j + 1),
+    stem: p.stem,
+    choices: p.choices.map((t, i) => {
+      const on = (st.answers[q.id + '#' + j] || []).includes(i);
+      return { t, letter: LETTERS[i], on, pick: () => this.pickPart(q, j, i),
+        style: 'display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 14px; font: inherit; font-size: 15px; color: #10162F; cursor: pointer; text-align: left; ' + (on ? 'background: #ECEDFF; border: 2px solid #3B3FD8;' : 'background: #FFFFFF; border: 1.5px solid #E3E7F0;'),
+        badge: 'width: 30px; height: 30px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; flex: none; ' + (on ? 'background: #3B3FD8; color: #FFFFFF;' : 'background: #F5F7FB; color: #4A5270;') };
+    })
+  })) : [];
+
+  let feedbackText = '', feedbackStyle = '';
+  if (feedbackOn && !isWritten) {
+    const ok = this.isCorrect(q);
+    feedbackText = ok ? 'Correct.' : 'Not quite. The answer is ' + this.rightText(q) + '.';
+    feedbackStyle = 'padding: 12px 14px; border-radius: 14px; font-size: 14px; font-weight: 700; ' + (ok ? 'background: #DDF5EF; color: #0B5446;' : 'background: #FFEDDF; color: #8A3608;');
+  } else if (cfg.feedback === 'each' && isWritten && this.answered(q)) {
+    feedbackText = 'Written answer. Your teacher reviews it later. Model answer: ' + q.model;
+    feedbackStyle = 'padding: 12px 14px; border-radius: 14px; font-size: 14px; font-weight: 700; background: #F0F0FF; color: #272AA8;';
+  }
+
+  const flagged = !!st.flags[q.id];
+  const flagStyle = 'padding: 9px 14px; border-radius: 12px; font: inherit; font-weight: 700; cursor: pointer; ' + (flagged ? 'background: #FFC93C; border: 1px solid #FFC93C; color: #10162F;' : 'background: #FFFFFF; border: 1px solid #E3E7F0; color: #10162F;');
+
+  // Item navigation: one group per subject (timed) or one group for the exam
+  const sections = groups.map((g, gi) => {
+    const its = items.map((it, i) => ({ it, i })).filter(x => this.groupOf(x.it) === g);
+    const status = !this.sectioned ? '' : gi < st.sec ? (st.ended[g] === 'time' ? ' · time up' : ' · finished') : gi === st.sec ? (st.alert ? ' · time up' : ' · current') : ' · locked';
+    return {
+      name: g,
+      label: g + ' · ' + its.length + status,
+      items: its.map(({ it, i }) => {
+        const active = gi === st.sec;
+        const answered = this.answered(it);
+        let bg, ink, border;
+        if (!active) { bg = '#F5F7FB'; ink = '#8E95B3'; border = '1.5px dashed #C4CAD9'; }
+        else {
+          bg = st.flags[it.id] ? '#FFC93C' : answered ? '#3B3FD8' : '#FFFFFF';
+          ink = answered && !st.flags[it.id] ? '#FFFFFF' : '#10162F';
+          border = i === st.idx ? '2px solid #10162F' : '1.5px solid #C4CAD9';
+        }
+        return { n: i + 1, go: () => this.go(i), aria: 'Question ' + (i + 1), style: 'height: 36px; border-radius: 10px; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer; background: ' + bg + '; color: ' + ink + '; border: ' + border + ';' };
+      })
+    };
+  }).filter(sec => !this.sectioned || sec.name === cur); // timed subjects: show only the current subject's items
+
+  // Question navigation stays inside the current group
+  const activeIdx = groupItems.map(x => x.i);
+  const pos = activeIdx.indexOf(st.idx);
+  const lastInGroup = pos === activeIdx.length - 1;
+  const finishLabel = isLast ? 'Submit ' + cfg.noun : 'Finish ' + cur;
+  const confirmTitle = isLast ? 'Submit ' + cfg.noun + '?' : 'Finish ' + cur + '?';
+  const confirmBody = this.sectioned && !isLast
+    ? unansweredInGroup + ' unanswered in ' + cur + '. Its answers are saved and locked, and the next subject starts now.'
+    : unansweredCount + ' unanswered and ' + flaggedCount + ' flagged. ' + (cfg.feedback === 'end' ? 'You will see your results after submitting.' : 'Your answers are saved.');
+
+  // Results
+  const gradable = items.filter(it => !WRITTEN.includes(it.kind));
+  const writtenCount = total - gradable.length;
+  const correctCount = gradable.filter(it => this.isCorrect(it)).length;
+  const scorePct = gradable.length ? Math.round(100 * correctCount / gradable.length) : 0;
+  const subjectScores = groups.map(g => {
+    const its = gradable.filter(it => this.groupOf(it) === g);
+    const correct = its.filter(it => this.isCorrect(it)).length;
+    const status = !this.sectioned ? '' : st.ended[g] === 'time' ? ' · time up' : st.ended[g] === 'early' ? ' · finished early' : '';
+    return { name: g, text: (its.length ? correct + ' / ' + its.length : 'Written only') + status };
+  });
+  const reviewItems = gradable.filter(it => !this.isCorrect(it)).map(it => ({ stem: it.stem, yours: this.yourText(it), right: this.rightText(it) }));
+
+  return {
+    notDone: !st.completed,
+    completed: st.completed,
+    confirm: st.confirm,
+    hasBanner: !!st.banner && !st.completed,
+    banner: st.banner,
+    backHref: cfg.back,
+    title: cfg.title,
+    subtitle: cfg.kicker + ' · ' + total + ' questions' + (totalMin ? ' · ' + totalMin + ' min' : ' · untimed'),
+    total, answeredCount, flaggedCount, unansweredCount, progressPct,
+    timeLabel: this.sectioned ? 'Time left in ' + cur : timed ? 'Time remaining' : 'Time',
+    clock: st.alert ? '00:00' : timed ? this.fmt(st.secs) : 'No limit',
+    timeInk: low ? '#B4480C' : '#10162F',
+    navTitle: this.sectioned ? cur : 'Questions',
+    num: st.idx + 1,
+    hasImage: !!(q.image || (q.images && q.images.length)),
+    stemImages: [...(q.images || []), ...(q.image ? [q.image] : [])].map((s, k) => ({ src: imgSrc(s), alt: (q.imageAlts && q.imageAlts[k]) || q.imageAlt || '' })),
+    q: { stem: q.stem, subject: q.subject, topic: q.topic, kindLabel: q.caseLabel || q.label || kind.label, instruction: q.inst || kind.instruction, passage: q.passage || '' },
+    hasPassage: !!q.passage,
+    inlinePassage: !!q.passage && !q.caseLabel, hasCasePassage: !!q.passage && !!q.caseLabel,
+    bodyCols: q.passage && q.caseLabel ? 'minmax(0, 1fr) minmax(0, 1.4fr) minmax(240px, 0.9fr)' : 'minmax(0, 2.2fr) minmax(260px, 1fr)',
+    isChoice, isText: q.kind === 'sa', isBlanks: q.kind === 'fb', isWritten: isWritten, isCase: q.kind === 'mp',
+    writtenLabel: q.kind === 'essay' ? 'Your essay' : 'Your response',
+    isEssay: q.kind === 'essay',
+    essayBlocked: q.kind === 'essay' && !this.hasCredits(q),
+    showBox: isWritten && !(q.kind === 'essay' && !this.hasCredits(q)),
+    creditStyle: 'padding: 12px 14px; border-radius: 14px; font-size: 14px; font-weight: 700; ' + (q.kind === 'essay' && !this.hasCredits(q) ? 'background: #FFEDDF; color: #8A3608;' : 'background: #FFF4D1; color: #6B4A00;'),
+    creditNote: q.kind !== 'essay' ? '' : (this.hasCredits(q)
+      ? 'This essay is checked by AI and uses about ' + q.credits + ' AI credits. Your AI credits: ' + this.creditBalance().toLocaleString() + '.'
+      : 'Not enough AI credits for this essay. It needs ' + q.credits + ' credits and you have ' + this.creditBalance().toLocaleString() + '. Top up to write it.'),
+    upgradeHref: 'Upgrade.dc.html?product=credits',
+    choices, blanks, parts,
+    textVal: st.texts[q.id] || '',
+    onText: e => this.setText(q, e.target.value),
+    showFeedback: !!feedbackText, feedbackText, feedbackStyle,
+    flagged, flagLabel: flagged ? 'Flagged' : 'Flag for review', flagStyle,
+    toggleFlag: () => this.toggleFlag(q),
+    prev: () => { if (pos > 0) this.go(activeIdx[pos - 1]); },
+    // Timed subjects end only when the timer runs out, so the last question has no submit action.
+    next: () => {
+      if (!lastInGroup) { this.go(activeIdx[pos + 1]); return; }
+      if (this.sectioned) this.setState({ reviewPrompt: true });
+      else this.askSubmit();
+    },
+    reviewPrompt: !!st.reviewPrompt,
+    reviewTitle: 'Last question in ' + cur,
+    reviewBody: 'You have reached the last question in ' + cur + '.' + (timed ? ' Time left: ' + this.fmt(st.secs) + '.' : '') + ' Review your answers before the timer runs out. ' + cur + ' closes automatically when the time is up.',
+    reviewButton: 'Review answers',
+    closeReview: () => this.closeReview(),
+    hasAlert: !!st.alert,
+    alertTitle: st.alert ? "Time's up for " + st.alert.subject : '',
+    alertBody: st.alert ? (st.alert.last
+      ? 'Your ' + st.alert.subject + ' answers are saved. This was the last subject, so your exam will be scored now.'
+      : 'Your ' + st.alert.subject + ' answers are saved and locked. Next up: ' + groups[st.sec + 1] + '.') : '',
+    alertButton: st.alert ? (st.alert.last ? 'See results' : 'Continue to ' + groups[st.sec + 1] + ' →') : '',
+    proceed: () => this.proceed(),
+    sections,
+    askSubmit: () => this.askSubmit(),
+    cancelSubmit: () => this.cancelSubmit(),
+    finish: () => this.finish(),
+    finishLabel, confirmTitle, confirmBody,
+    // On the last question Submit replaces Next and Previous is hidden (timed subjects keep their review prompt).
+    nextLabel: lastInGroup ? (this.sectioned ? 'Last question in ' + cur : 'Submit ' + cfg.noun + ' →') : 'Next question →',
+    prevStyle: 'padding: 13px 20px; border-radius: 14px; border: 1.5px solid #C4CAD9; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer; ' + (lastInGroup ? 'visibility: hidden;' : ''),
+    noun: cfg.noun,
+    rulesNote: cfg.rules,
+    xpLabel: '+' + cfg.xp + ' XP',
+    doneTitle: cfg.done,
+    doneNote: cfg.doneNote,
+    actionLabel: cfg.action,
+    scoreText: gradable.length ? scorePct + '%' : 'Pending',
+    scoreNote: gradable.length ? correctCount + ' of ' + gradable.length + ' auto-graded correct' : 'No auto-graded items',
+    writtenNote: writtenCount ? writtenCount + ' written answer' + (writtenCount > 1 ? 's' : '') + ' reviewed later' : 'No written answers',
+    subjectScores,
+    hasReview: reviewItems.length > 0,
+    reviewItems,
+    typeLinks: Object.keys(TYPES).map(k => {
+      const on = k === this.typeKey;
+      return { label: TYPES[k].label, href: 'Assessment.dc.html?type=' + k, current: on ? 'page' : 'false', style: 'padding: 6px 12px; border-radius: 999px; text-decoration: none; font-weight: 700; ' + (on ? 'background: #3B3FD8; color: #FFFFFF;' : 'background: #F5F7FB; color: #10162F; border: 1px solid #E3E7F0;') };
+    })
+  };
+}
+}
+</script>
+<script>
+// Text between dollar signs is shown as an equation, in questions and choices alike.
+(function () {
+  function renderMath(root) {
+    if (!window.katex) return;
+    const found = [];
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const n = walker.currentNode;
+      if (n.nodeValue.indexOf('$') !== -1 && !(n.parentElement && n.parentElement.closest('.katex'))) found.push(n);
+    }
+    found.forEach(function (n) {
+      const parts = n.nodeValue.split(/(\$[^$\n]+\$)/);
+      if (parts.length === 1) return;
+      const frag = document.createDocumentFragment();
+      parts.forEach(function (p) {
+        if (/^\$[^$\n]+\$$/.test(p)) {
+          const span = document.createElement('span');
+          span.className = 'math';
+          span.innerHTML = katex.renderToString(p.slice(1, -1), { throwOnError: false });
+          frag.appendChild(span);
+        } else if (p) {
+          frag.appendChild(document.createTextNode(p));
+        }
+      });
+      n.parentNode.replaceChild(frag, n);
+    });
+  }
+  const observer = new MutationObserver(function () { renderMath(document.body); });
+  observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+  window.addEventListener('load', function () { renderMath(document.body); });
+})();
+</script>
+</body>
+</html>

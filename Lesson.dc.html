@@ -122,7 +122,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <span style="font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #3B3FD8">Practice · 1 of 3</span>
 <span style="font-weight: 700; font-size: 14px">A central angle is 110°. What is an inscribed angle on the same arc?</span>
 <div style="display: flex; gap: 6px; flex-wrap: wrap"><span style="padding: 6px 10px; border-radius: 10px; border: 1px solid #C4CAD9; font-size: 13px; font-weight: 600">110°</span><span style="padding: 6px 10px; border-radius: 10px; border: 1.5px solid #0F6B5A; background: #DDF5EF; font-size: 13px; font-weight: 700">55° ✓</span><span style="padding: 6px 10px; border-radius: 10px; border: 1px solid #C4CAD9; font-size: 13px; font-weight: 600">220°</span></div>
-<a href="Quiz.dc.html?tutor=geometry" style="font-size: 12px; font-weight: 700">Open tutor quiz</a>
+<a href="Assessment.dc.html?type=practice&tutor=geometry" style="font-size: 12px; font-weight: 700">Open tutor quiz</a>
 </div>
 </sc-if>
 </div>
@@ -159,7 +159,7 @@ if (!checked.allowed) {
   return;
 }
 const result = {
-  'Give me 3 practice questions': { id: 2, title: 'Inscribed angles quick quiz', href: 'Quiz.dc.html?tutor=geometry' },
+  'Give me 3 practice questions': { id: 2, title: 'Inscribed angles quick quiz', href: 'Assessment.dc.html?type=practice&tutor=geometry' },
   'Make a mind map': { id: 3, title: 'Circle theorems', href: 'MindMap.dc.html?tutor=geometry' }
 }[q];
 if (result && !this.state.pv) tutorLibrary.save(result.id);

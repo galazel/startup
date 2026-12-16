@@ -109,7 +109,7 @@ class Component extends DCLogic {
 constructor(props) { super(props); const initialTab = new URLSearchParams(location.search).get('tab') === 'all' ? 'all' : 'builder'; this.state = { tab: initialTab, cards: [], bank: window.RebyuContent.read('question-bank', []), saved: 0, q: '', typeF: 'all', typeQuery: '' }; }
 renderVals() {
 const st = this.state;
-const TYPES = [['mc', 'Multiple Choice', '☰'], ['ma', 'Multiple Answer', '✓'], ['tf', 'True or False', '◉'], ['sa', 'Short Answer', '▭'], ['fb', 'Fill in the Blanks', '✎'], ['de', 'Descriptive', '¶'], ['ps', 'Problem Solving', '√x'], ['mp', 'Case-based · multiple items', '▤']];
+const TYPES = [['mc', 'Multiple Choice', '☰'], ['ma', 'Multiple Answer', '✓'], ['tf', 'True or False', '◉'], ['sa', 'Short Answer', '▭'], ['fb', 'Fill in the Blanks', '✎'], ['essay', 'Essay', '¶'], ['mp', 'Case-based · multiple items', '▤']];
 const content = window.RebyuContent;
 const nameOf = k => NAME[k] || content.questions[k]?.name || k;
 const NAME = {}; const ICON = {}; TYPES.forEach(([k, n, i]) => { NAME[k] = n; ICON[k] = i; });
@@ -159,15 +159,15 @@ const choices = ['A', 'B', 'C', 'D'].map((_, i) => i === j ? event.target.value 
 setCard(c.id, { data: { ...data, choices } });
 }
 })), keyHint: k === 'ma' ? 'Tick every right option. Marked right only when all are ticked.' : k === 'tf' ? 'Tick the correct True or False response.' : 'Tick the one right answer.',
-short: k === 'sa', blanks: k === 'fb', written: k === 'de' || k === 'ps', code: false, diagram: false,
-answerLabel: k === 'ps' ? 'Model solution with steps' : 'Model answer', answerPh: k === 'ps' ? '3x − 7 = 11\n3x = 18\nx = 6' : 'What a full-marks answer says. Marked on meaning.', font: k === 'ps' ? 'Georgia, serif' : 'inherit',
+short: k === 'sa', blanks: k === 'fb', written: k === 'essay', code: false, diagram: false,
+answerLabel: 'Model answer', answerPh: 'What a full-marks answer says. Marked on meaning.', font: 'inherit',
 stemPh: k === 'pr' ? 'Describe the program the learner must write…' : k === 'dg' ? 'Describe the model to draw…' : 'Write the question…' }; });
 const tab = (on) => 'padding: 10px 16px; border-radius: 11px; border: 0; font: inherit; font-weight: 700; cursor: pointer; ' + (on ? 'background: #FFFFFF; color: #3B3FD8; box-shadow: 0 1px 3px rgba(16,22,47,0.12);' : 'background: transparent; color: #4A5270;');
-const ALL = [[101, 'Simplify 3/4 + 5/8.', 'Numbers and operations', 'Multiple Choice', 'Easy', 'Written here'], [102, 'Solve 3x − 7 = 11 and show your working.', 'Linear equations', 'Problem Solving', 'Medium', 'Written here'], [103, 'An inscribed angle cuts off a 130° arc. What is the angle?', 'Circles: arcs and inscribed angles', 'Multiple Choice', 'Medium', 'Written here'], [104, 'LET 2019 Q14 · ratio of boys to girls in a class…', 'Numbers and operations', 'Multiple Choice', 'Easy', 'Imported'], [105, 'What do you call an angle whose vertex lies on the circle?', 'Circles: arcs and inscribed angles', 'Short Answer', 'Easy', 'Written here'], [106, 'Find the vertex of y = x² − 4x + 1.', 'Quadratic functions', 'Problem Solving', 'Hard', 'Imported']];
+const ALL = [[101, 'Simplify 3/4 + 5/8.', 'Numbers and operations', 'Multiple Choice', 'Easy', 'Written here'], [103, 'An inscribed angle cuts off a 130° arc. What is the angle?', 'Circles: arcs and inscribed angles', 'Multiple Choice', 'Medium', 'Written here'], [104, 'LET 2019 Q14 · ratio of boys to girls in a class…', 'Numbers and operations', 'Multiple Choice', 'Easy', 'Imported'], [105, 'What do you call an angle whose vertex lies on the circle?', 'Circles: arcs and inscribed angles', 'Short Answer', 'Easy', 'Written here']];
 const q = st.q.trim().toLowerCase();
 const rows = [...st.bank.map(card => ({
 id: card.id.slice(0, 6), t: card.k === 'mp' ? card.data.passage || nameOf(card.k) : card.data.prompt || nameOf(card.k), lesson: card.lesson || 'No lesson', type: nameOf(card.k), diff: card.diff, src: 'Written here',
-preview: content.questions[card.k] ? 'Quiz.dc.html?' + new URLSearchParams({ bank: card.id }) : '',
+preview: content.questions[card.k] ? 'Assessment.dc.html?type=practice&' + new URLSearchParams({ bank: card.id }) : '',
 edit: () => this.setState({ tab: 'builder', cards: st.cards.some(item => item.id === card.id) ? st.cards : [...st.cards, { ...card, data: { ...card.data } }] })
 })), ...ALL.map(([id, t, lesson, type, diff, src]) => ({ id, t, lesson, type, diff, src }))]
 .filter(row => (!q || row.t.toLowerCase().includes(q)) && (st.typeF === 'all' || row.type === st.typeF))

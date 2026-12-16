@@ -5,7 +5,8 @@
 <title>Create mock exam</title>
 <script src="./support.js"></script>
 <script src="./college-subjects.js"></script>
-<script src="./college-question-bank.js?v=4"></script>
+<script src="./college-question-bank.js?v=7"></script>
+<script src="./learner-packages.js"></script>
 <script src="./mock-question-sources.js?v=3"></script>
 </head>
 <body>
@@ -387,11 +388,16 @@ class Component extends DCLogic {
     const allSubjectTimers = !fromFiles && selectedSubjectNames.length > 0 && selectedSubjectNames.every(name => Number(st.subjectDurations[name]) > 0);
     const subjectDurationTotal = allSubjectTimers ? selectedSubjectNames.reduce((sum, name) => sum + Number(st.subjectDurations[name]), 0) : 0;
     const scheduleTime = Date.parse(st.whenDate);
+    // Essays are checked by AI and cost AI credits, so the exam needs enough credits before it can be created.
+    const essayItems = Math.min(count, typeCounts.essay || 0);
+    const essayCredits = 2 * essayItems;
+    const creditsLeft = window.learnerPackages ? learnerPackages.balance().credits : 0;
     let setupError = '';
     if (!workspace) setupError = 'Pick a workspace first.';
     else if (!fromFiles && !selected.length) setupError = 'Pick at least one subject.';
     else if (fromFiles && !files.length) setupError = 'Upload a reviewer or choose workspace reviewers.';
     else if (!kinds.length) setupError = 'Pick at least one question type.';
+    else if (kinds.includes('essay') && essayCredits > creditsLeft) setupError = 'Not enough AI credits. Essay questions need ' + essayCredits + ' credits for this exam and you have ' + creditsLeft.toLocaleString() + '. Top up, or remove the Essay type.';
     else if (!available) setupError = 'No questions match this selection. Change the question types or subjects.';
     else if (!fromAI && kinds.some(kind => !typeCounts[kind])) setupError = 'Remove selected question types with zero available questions.';
     else if (!fromFiles && invalidQuota) setupError = 'Set item counts within the available questions for each selected subject or lesson.';
