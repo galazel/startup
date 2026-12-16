@@ -89,6 +89,10 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <sc-if value="{{ nd.isExam }}" hint-placeholder-val="{{ false }}">
 <g><rect x="30" y="22" width="64" height="86" rx="7" fill="#FFFFFF" stroke="#10162F" stroke-width="3"></rect><rect x="48" y="14" width="28" height="14" rx="4" fill="#C4CAD9" stroke="#10162F" stroke-width="3"></rect><rect x="40" y="44" width="10" height="10" rx="2" fill="none" stroke="#10162F" stroke-width="2.5"></rect><line x1="56" y1="49" x2="82" y2="49" stroke="#10162F" stroke-width="2.5"></line><rect x="40" y="62" width="10" height="10" rx="2" fill="none" stroke="#10162F" stroke-width="2.5"></rect><line x1="56" y1="67" x2="82" y2="67" stroke="#10162F" stroke-width="2.5"></line><rect x="40" y="80" width="10" height="10" rx="2" fill="none" stroke="#10162F" stroke-width="2.5"></rect><line x1="56" y1="85" x2="76" y2="85" stroke="#10162F" stroke-width="2.5"></line><path d="M92 50 l10 -6 l4 7 l-24 44 l-9 4 l1 -10 z" fill="#FFC93C" stroke="#10162F" stroke-width="2.5"></path></g>
 </sc-if>
+<sc-if value="{{ nd.isFinal }}" hint-placeholder-val="{{ false }}">
+<g><path d="M40 24 h50 v24 a25 25 0 0 1 -50 0 z" fill="#FFC93C" stroke="#10162F" stroke-width="3" stroke-linejoin="round"></path><path d="M40 30 h-10 a11 11 0 0 0 12 20" fill="none" stroke="#10162F" stroke-width="3" stroke-linecap="round"></path><path d="M90 30 h10 a11 11 0 0 1 -12 20" fill="none" stroke="#10162F" stroke-width="3" stroke-linecap="round"></path><path d="M65 33 l3.5 7 7.6 1.1 -5.5 5.3 1.3 7.6 -6.9 -3.6 -6.9 3.6 1.3 -7.6 -5.5 -5.3 7.6 -1.1 z" fill="#FFFFFF" stroke="#10162F" stroke-width="2" stroke-linejoin="round"></path><rect x="58" y="72" width="14" height="12" fill="#FFC93C" stroke="#10162F" stroke-width="3"></rect><rect x="42" y="84" width="46" height="16" rx="4" fill="#3B3FD8" stroke="#10162F" stroke-width="3"></rect><line x1="52" y1="92" x2="78" y2="92" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></line></g>
+</sc-if>
+<sc-if value="{{ nd.finalLocked }}" hint-placeholder-val="{{ false }}"><g><circle cx="104" cy="24" r="13" fill="#FFFFFF" stroke="#C4CAD9" stroke-width="2"></circle><rect x="97" y="23" width="14" height="10" rx="2" fill="#8990A8"></rect><path d="M99.5 23 v-3 a4.5 4.5 0 0 1 9 0 v3" fill="none" stroke="#8990A8" stroke-width="2.5"></path></g></sc-if>
 <sc-if value="{{ nd.locked }}" hint-placeholder-val="{{ false }}"><g><circle cx="65" cy="30" r="14" fill="#FFFFFF" stroke="#C4CAD9" stroke-width="2"></circle><rect x="58" y="29" width="14" height="10" rx="2" fill="#8990A8"></rect><path d="M60.5 29 v-3 a4.5 4.5 0 0 1 9 0 v3" fill="none" stroke="#8990A8" stroke-width="2.5"></path></g></sc-if>
 <sc-if value="{{ nd.flag }}" hint-placeholder-val="{{ false }}"><g><circle cx="102" cy="26" r="11" fill="#FFFFFF" stroke="#E3E7F0" stroke-width="1.5"></circle><path d="M99 33 v-14 h9 l-2 4 l2 4 h-9" fill="#D9361A" stroke="#D9361A" stroke-width="1.5" stroke-linejoin="round"></path></g></sc-if>
 <sc-if value="{{ nd.complete }}" hint-placeholder-val="{{ false }}"><g><circle cx="102" cy="26" r="11" fill="#0F6B5A"></circle><path d="M97 26 l4 4 l7 -8" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path></g></sc-if>
@@ -112,12 +116,6 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </section>
 </sc-for>
 
-<!-- Floating actions (capstone: study group, calendar, progress ring) -->
-<div style="position: absolute; right: 20px; bottom: 20px; display: flex; flex-direction: column; gap: 12px; align-items: center">
-<a href="Community.dc.html" aria-label="Study groups, 4 new" style="position: relative; width: 50px; height: 50px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 6px 18px rgba(16,22,47,0.12); display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 20px">👥<span style="position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; border-radius: 99px; background: #D9361A; color: #FFFFFF; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center">4</span></a>
-<a href="Calendar.dc.html" aria-label="Study calendar" style="width: 50px; height: 50px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 6px 18px rgba(16,22,47,0.12); display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 20px">📅</a>
-<div aria-label="{{ progress }}% of this subject done" style="width: 58px; height: 58px; border-radius: 50%; background: conic-gradient(#3B3FD8 {{ progress }}%, #E3E7F0 0); display: flex; align-items: center; justify-content: center"><span style="width: 46px; height: 46px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">{{ progress }}%</span></div>
-</div>
 </div>
 </sc-if>
 
@@ -168,8 +166,19 @@ const chunks = [];
 for (let i = 0; i < units.length; i += 2) chunks.push(units.slice(i, i + 2));
 const STEP = 210;
 const sections = chunks.map((topics, si) => {
-const items = topics.map(u => ({ kind: 'topic', u })).concat([{ kind: 'exam' }]);
+// Unit: topic → middle exam (after the first topic) → topic → major exam; the last unit ends with the final exam.
+const items = [];
+topics.forEach((u, ti) => { items.push({ kind: 'topic', u }); if (ti === 0 && topics.length > 1) items.push({ kind: 'exam', ex: 'middle' }); });
+items.push({ kind: 'exam', ex: 'major' });
+if (si === chunks.length - 1) items.push({ kind: 'exam', ex: 'final' });
 const allDone = topics.every(u => u.done === u.count);
+const everyDone = units.every(u => u.done === u.count);
+const unitName = (UNIT_TITLES[subject] || [])[si] || ('Unit ' + (si + 1));
+const EX = {
+  middle: { title: unitName + ' · Middle exam', sub: 'middle exam · 20 questions', ok: topics[0].done === topics[0].count, href: 'Assessment.dc.html?type=midterm', go: 'Start middle exam', need: 'Finish ' + topics[0].t + ' to unlock' },
+  major: { title: unitName + ' · Major exam', sub: 'major exam · 30 questions', ok: allDone, href: 'Assessment.dc.html?type=major', go: 'Start major exam', need: 'Finish every topic in this unit to unlock' },
+  final: { title: subject + ' Final exam', sub: 'final exam · all units · 60 questions', ok: everyDone, href: 'Assessment.dc.html?type=major', go: 'Start final exam', need: 'Finish every unit to unlock' }
+};
 const pts = [];
 const nodes = items.map((it, i) => {
 const right = i % 2 === 0;
@@ -180,10 +189,11 @@ const open = st.openNode === key;
 const labelStyle = 'position: absolute; top: ' + (y - 34) + 'px; ' + (right ? 'left: calc(' + x + '% + 72px); text-align: left;' : 'right: calc(' + (100 - x) + '% + 72px); text-align: right;') + ' max-width: 280px; z-index: ' + (open ? 5 : 1) + ';';
 const barWrap = 'margin-top: 8px; width: 210px; height: 6px; border-radius: 99px; background: #E3E7F0; ' + (right ? '' : 'margin-left: auto;');
 if (it.kind === 'exam') {
-return { x, y, isBook: false, isExam: true, locked: !allDone, flag: false, complete: false, current: false,
-title: (UNIT_TITLES[subject] || [])[si] ? (UNIT_TITLES[subject][si] + ' Exam') : ('Unit ' + (si + 1) + ' Exam'), sub: 'unit exam · 30 questions',
-review: 0, showBar: false, pct: 0, barWrap, labelStyle, open, lessons: [], cta: 'MockExam.dc.html', ctaLabel: allDone ? 'Start unit exam' : 'Finish every topic to unlock',
-halo: 40, haloY: 8, haloFill: 'rgba(16,22,47,0.08)', aria: 'Unit exam' + (allDone ? '' : ', locked'),
+const ex = EX[it.ex];
+return { x, y, isBook: false, isExam: it.ex !== 'final', isFinal: it.ex === 'final', locked: !ex.ok && it.ex !== 'final', finalLocked: !ex.ok && it.ex === 'final', flag: false, complete: false, current: false,
+title: ex.title, sub: ex.sub,
+review: 0, showBar: false, pct: 0, barWrap, labelStyle, open, lessons: [], cta: ex.ok ? ex.href : '#', ctaLabel: ex.ok ? ex.go : ex.need,
+halo: it.ex === 'final' ? 56 : 40, haloY: it.ex === 'final' ? 20 : 8, haloFill: it.ex === 'final' ? '#FFF4D1' : 'rgba(16,22,47,0.08)', aria: ex.title + (ex.ok ? '' : ', locked'),
 toggle: () => this.setState({ openNode: this.state.openNode === key ? null : key }) };
 }
 const u = it.u;
@@ -194,7 +204,8 @@ return { x, y, isBook: true, isExam: false, locked: lockedTopic, flag: review > 
 title: u.t, sub: u.done + '/' + u.count + ' lessons', review, showBar: u.done > 0 && u.done < u.count, pct: Math.round(u.done / u.count * 100), barWrap, labelStyle, open,
 cover: lockedTopic ? '#C4CAD9' : '#3B3FD8', spine: lockedTopic ? '#8990A8' : '#272AA8',
 halo: current ? 62 : 44, haloY: current ? 26 : 9, haloFill: current ? '#DCDDFB' : 'rgba(16,22,47,0.08)',
-lessons: u.lessons, cta: 'Lesson.dc.html', ctaLabel: u.done === u.count ? 'Review this topic' : current ? 'Continue lesson' : 'Start topic',
+lessons: u.lessons.concat([{ href: lockedTopic ? '#' : 'Assessment.dc.html?type=lesson', t: 'Lesson quiz', icon: '?', meta: lockedTopic ? 'Locked' : '10 items', rowBg: '',
+  dot: 'width: 26px; height: 26px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; background: #FFF4D1; color: #7A5200' }]), cta: 'Lesson.dc.html', ctaLabel: u.done === u.count ? 'Review this topic' : current ? 'Continue lesson' : 'Start topic',
 aria: u.t + ', ' + u.done + ' of ' + u.count + ' lessons' + (review ? ', ' + review + ' to review first' : ''),
 toggle: () => this.setState({ openNode: this.state.openNode === key ? null : key }) };
 });
