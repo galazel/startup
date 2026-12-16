@@ -78,7 +78,13 @@
     ["graph", "Graph", "graph"]
   ]);
   lesson("Interactive learning tools", [
-    ["interactive-model", "Interactive Model", "model", [optional(instructions), ...layouts.model], { formula: "voltage / resistance", variables: "voltage | Voltage | 12 | V | 1 | 24 | 0.5\nresistance | Resistance | 4 | Ω | 1 | 20 | 0.5", unit: "A" }], ["formula-calculator", "Formula Calculator", "combinedCalc"], ["unit-converter", "Unit Converter", "convert"]
+    ["interactive-model", "Interactive Model", "model", [optional(instructions), ...layouts.model], { formula: "voltage / resistance", variables: "voltage | Voltage | 12 | V | 1 | 24 | 0.5\nresistance | Resistance | 4 | Ω | 1 | 20 | 0.5", unit: "A" }], ["formula-calculator", "Formula Calculator", "combinedCalc"], ["unit-converter", "Unit Converter", "convert"],
+    ["unit-circle", "Unit Circle Explorer", "trig", [optional(instructions), text("angle", "Starting angle (degrees)", "30"), optional(explanation)]],
+    ["triangle-explorer", "Triangle Explorer", "triangle", [optional(instructions), field("points", "Corners (x | y, three lines, on a 12 by 7 grid)", "1 | 1"), text("unit", "Length unit", "cm"), optional(explanation)]],
+    ["normal-curve", "Normal Distribution", "normal", [optional(instructions), text("variable", "Variable name", "Exam score"), text("mean", "Mean", "75"), text("sd", "Standard deviation", "10"), text("lower", "Starting lower bound", "65"), text("upper", "Starting upper bound", "85"), optional(explanation)]],
+    ["force-vectors", "Force Vector Resultant", "vectors", [optional(instructions), rows("Forces (name | magnitude | angle in degrees)", "F1 | 50 | 30"), text("unit", "Force unit", "N"), optional(explanation)]],
+    ["beam-diagram", "Beam Shear and Moment", "beam", [optional(instructions), text("span", "Span length", "10"), rows("Point loads (name | load | distance from the left support)", "P1 | 20 | 3"), text("unit", "Force unit", "kN"), text("lengthUnit", "Length unit", "m"), optional(explanation)]],
+    ["dc-circuit", "DC Circuit Explorer", "dc", [optional(instructions), text("voltage", "Battery voltage", "12"), rows("Resistors (name | ohms)", "R1 | 10"), field("connection", "Starting connection", "", ["Series", "Parallel"]), optional(explanation)]]
   ]);
   lesson("Combined content blocks", [
     ["guided-practice", "Guided Practice Block", "guided"]
