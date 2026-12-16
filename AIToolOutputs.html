@@ -23,8 +23,6 @@ main { padding: 24px; display: flex; flex-direction: column; gap: 16px; max-widt
 .btn.primary { background: #3B3FD8; border-color: #3B3FD8; color: #FFFFFF; }
 .row { display: flex; gap: 10px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
 /* flashcards */
-.flash { min-height: 180px; border-radius: 20px; background: #ECEDFF; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 700; }
-.flash.back { background: #DDF5EF; }
 /* quiz */
 .choice { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 16px; border: 1.5px solid #E3E7F0; background: #FFFFFF; font: inherit; font-size: 16px; text-align: left; cursor: pointer; color: #10162F; }
 .choice.right { background: #DDF5EF; border-color: #0F6B5A; }
@@ -222,47 +220,151 @@ main { padding: 24px; display: flex; flex-direction: column; gap: 16px; max-widt
 .tg-stars { display: flex; gap: 4px; font-size: 22px; color: #E3E7F0; } .tg-stars .on { color: #fbbf24; }
 @media (max-width: 600px) { .tg-match, .tg-two { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .tg-card, .tg-pick, .tg-btn, .tg-key { transition: none; } .tg-confetti, .tg-card.is-wrong { animation: none; } }
-.gd-dot { width: 32px; height: 32px; border-radius: 10px; background: #3B3FD8; color: #FFFFFF; display: grid; place-items: center; flex: none; }
-.gd-shell { border: 1px solid #E3E7F0; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; max-height: 680px; }
-.gd-top { padding: 10px 14px; border-bottom: 1px solid #E3E7F0; background: #FFFFFF; }
+/* guided dialogue: plain assistant-style chat */
+.gd-shell { display: flex; flex-direction: column; max-height: 680px; }
+.gd-top { padding: 4px 4px 12px; }
 .gd-part { display: flex; gap: 6px; font-size: 12px; }
 .gd-bars { display: flex; gap: 4px; margin-top: 6px; }
-.gd-bars i { flex: 1; height: 6px; border-radius: 99px; background: #E3E7F0; }
+.gd-bars i { flex: 1; height: 4px; border-radius: 99px; background: #E3E7F0; }
 .gd-bars i.done { background: #0F6B5A; } .gd-bars i.now { background: #3B3FD8; }
-.gd-body { flex: 1; overflow-y: auto; background: #F4F5FF; padding: 18px 14px; display: flex; flex-direction: column; gap: 16px; min-height: 360px; }
-.gd-msg { display: flex; gap: 10px; align-items: flex-start; }
-.gd-card { flex: 1; background: #FFFFFF; border: 1px solid #DCDDFB; border-radius: 6px 18px 18px 18px; padding: 14px 16px; font-size: 15px; line-height: 1.7; box-shadow: 0 2px 10px rgba(16,22,47,.06); }
+.gd-body { flex: 1; overflow-y: auto; padding: 8px 4px 16px; display: flex; flex-direction: column; gap: 22px; min-height: 360px; }
+.gd-msg { display: flex; gap: 12px; align-items: flex-start; }
+.gd-dot { width: 28px; height: 28px; border-radius: 50%; background: #3B3FD8; color: #FFFFFF; display: grid; place-items: center; flex: none; font-size: 13px; }
+.gd-card { flex: 1; min-width: 0; font-size: 15px; line-height: 1.7; color: #10162F; padding-top: 3px; }
 .gd-card p { margin: 0 0 10px; } .gd-card p:last-child { margin: 0; }
 .gd-card strong { color: #272AA8; }
-.gd-cardhead span { font-size: 10px; font-weight: 800; letter-spacing: .12em; color: #3B3FD8; }
-.gd-q { border-left: 4px solid #3B3FD8; background: #F4F5FF; border-radius: 10px; padding: 10px 14px; display: flex; flex-direction: column; gap: 4px; }
-.gd-q span { font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #3B3FD8; }
-.gd-me { align-self: flex-end; max-width: 80%; background: #3B3FD8; color: #FFFFFF; padding: 10px 14px; border-radius: 18px 18px 6px 18px; font-size: 14px; line-height: 1.6; box-shadow: 0 2px 0 #272AA8; white-space: pre-wrap; }
-.gd-compose { border-top: 1px solid #E3E7F0; padding: 12px; background: #FFFFFF; display: flex; flex-direction: column; gap: 8px; }
+.gd-cardhead span { font-size: 11px; font-weight: 700; letter-spacing: .04em; color: #4A5270; }
+.gd-q { margin-top: 8px; padding-left: 12px; border-left: 3px solid #3B3FD8; display: flex; flex-direction: column; gap: 2px; }
+.gd-q span { font-size: 11px; font-weight: 700; color: #3B3FD8; }
+.gd-q b { font-weight: 600; }
+.gd-me { align-self: flex-end; max-width: 78%; background: #ECEDFF; color: #10162F; padding: 10px 16px; border-radius: 20px; font-size: 15px; line-height: 1.6; white-space: pre-wrap; }
+.gd-compose { padding: 4px 4px 0; display: flex; flex-direction: column; gap: 8px; }
 .gd-compose[hidden], .gd-top[hidden] { display: none; }
-.gd-compose textarea { font: inherit; border: 1px solid #E3E7F0; border-radius: 14px; padding: 10px 12px; resize: none; min-height: 56px; }
+.gd-box { border: 1px solid #D5DAE6; border-radius: 22px; padding: 12px 14px 8px; background: #FFFFFF; display: flex; flex-direction: column; gap: 6px; }
+.gd-box textarea { font: inherit; font-size: 15px; border: 0; outline: none; padding: 0; resize: none; min-height: 44px; background: transparent; }
 .gd-tips { display: flex; flex-wrap: wrap; gap: 6px; }
-.gd-tips span { font-size: 11px; font-weight: 700; color: #4A5270; background: #F0F2F7; border-radius: 99px; padding: 3px 10px; }
+.gd-tips span { font-size: 12px; color: #4A5270; background: #F0F2F7; border-radius: 99px; padding: 4px 11px; }
 .gd-guard { font-size: 12px; font-weight: 600; color: #B4480C; min-height: 0; }
 .gd-row { display: flex; align-items: center; gap: 8px; }
-.gd-row .note { margin-left: auto; font-size: 11px; }
-.gd-pill { border-radius: 99px; font-size: 12px; padding: 6px 12px; }
-.gd-send { border-radius: 50%; width: 38px; height: 38px; padding: 0; }
-.gd-foot { text-align: right; font-size: 10px; }
-.gd-intro { display: flex; flex-direction: column; gap: 14px; font-size: 14px; line-height: 1.6; }
+.gd-row .note { margin-left: auto; font-size: 12px; }
+.gd-pill { border: 0; background: transparent; color: #3B3FD8; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; padding: 4px 6px; }
+.gd-send { border: 0; border-radius: 50%; width: 34px; height: 34px; padding: 0; background: #3B3FD8; color: #FFFFFF; font-size: 17px; font-weight: 700; cursor: pointer; }
+.gd-foot { text-align: center; font-size: 11px; }
+.gd-intro { display: flex; flex-direction: column; gap: 14px; font-size: 15px; line-height: 1.65; }
 .gd-introhead { display: flex; gap: 12px; align-items: center; }
 .gd-introhead h3 { margin: 2px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; }
-.gd-big { width: 48px; height: 48px; border-radius: 14px; background: #3B3FD8; display: grid; place-items: center; font-size: 22px; }
-.gd-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-.gd-steps li { display: flex; gap: 12px; background: #FFFFFF; border: 2px solid #DCDDFB; border-radius: 14px; padding: 10px 12px; }
-.gd-steps li > span { width: 24px; height: 24px; border-radius: 50%; background: #ECEDFF; color: #3B3FD8; font-weight: 800; font-size: 12px; display: grid; place-items: center; flex: none; }
-.gd-steps li div { display: flex; flex-direction: column; }
+.gd-big { width: 40px; height: 40px; border-radius: 50%; background: #3B3FD8; color: #FFFFFF; display: grid; place-items: center; font-size: 18px; }
+.gd-steps { list-style: decimal; margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; }
+.gd-steps li { padding-left: 4px; }
+.gd-steps li > span { display: none; }
+.gd-steps li div { display: inline; }
+.gd-steps li div b { display: block; }
 .gd-intro .btn.primary, .gd-sum .btn.primary { align-self: flex-start; }
-.gd-sum { background: #FFFFFF; border: 2px solid #DCDDFB; border-radius: 18px; padding: 16px; font-size: 14px; line-height: 1.6; display: flex; flex-direction: column; gap: 6px; }
+.gd-sum { font-size: 15px; line-height: 1.65; display: flex; flex-direction: column; gap: 8px; }
 .gd-sum ul { margin: 0; padding-left: 20px; } .gd-sum p { margin: 0; }
-.gd-rub { background: #F4F5FF; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; margin: 8px 0; }
+.gd-rub { display: flex; flex-direction: column; gap: 10px; margin: 8px 0; }
 .gd-crit .note { font-size: 12px; }
-.gd-lv { display: flex; gap: 4px; margin: 4px 0; } .gd-lv i { flex: 1; height: 6px; border-radius: 99px; }
+.gd-lv { display: flex; gap: 4px; margin: 4px 0; } .gd-lv i { flex: 1; height: 4px; border-radius: 99px; }
+/* flashcards deck (study view) */
+.fc { gap: 16px; }
+.fc-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.fc-title { margin: 4px 0 2px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800; }
+.fc-tally { display: flex; gap: 8px; }
+.fc-tally span { display: flex; flex-direction: column; align-items: center; min-width: 78px; padding: 8px 10px; border-radius: 14px; font-size: 11px; font-weight: 700; }
+.fc-tally b { font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; line-height: 1.1; }
+.t-learn { background: #FFF1EA; color: #B4480C; } .t-know { background: #E3F4EF; color: #0F6B5A; } .t-left { background: #F0F2F7; color: #4A5270; }
+.fc-bar { height: 8px; border-radius: 99px; background: #ECEDFF; overflow: hidden; }
+.fc-bar span { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #6C70F0, #3B3FD8); transition: width .4s; }
+.fc-stage { display: flex; flex-direction: column; gap: 18px; padding: 8px 0 4px; }
+.fc-deck { position: relative; max-width: 560px; width: 100%; margin: 6px auto 10px; }
+.fc-under { position: absolute; left: 50%; height: 100%; border-radius: 26px; background: #FFFFFF; border: 2px solid #E3E7F0; }
+.fc-under.u1 { width: 94%; top: 10px; transform: translateX(-50%) rotate(2deg); }
+.fc-under.u2 { width: 88%; top: 20px; transform: translateX(-50%) rotate(-2.5deg); background: #F7F8FB; }
+.fc-card { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; perspective: 1400px; font: inherit; text-align: center; }
+.fc-card:focus-visible { outline: 3px solid #3B3FD8; outline-offset: 6px; border-radius: 26px; }
+.fc-inner { position: relative; display: grid; min-height: 300px; transition: transform .6s cubic-bezier(.3,1.25,.5,1); transform-style: preserve-3d; }
+.fc-card.is-flipped .fc-inner { transform: rotateY(180deg); }
+.fc-face { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 22px 28px; border-radius: 26px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.fc-front { background: radial-gradient(circle at 92% 8%, #FFE89A 0 46px, transparent 47px), radial-gradient(circle at 6% 96%, #E4E5FF 0 70px, transparent 71px), #FFFFFF; border: 2px solid #DCDDFB; box-shadow: 0 8px 0 #DCDDFB, 0 18px 30px -20px rgba(59,63,216,.5); color: #10162F; }
+.fc-back { transform: rotateY(180deg); background: radial-gradient(circle at 90% 10%, rgba(255,255,255,.16) 0 54px, transparent 55px), radial-gradient(circle at 10% 92%, rgba(255,201,60,.35) 0 60px, transparent 61px), linear-gradient(150deg, #5A5EF0, #3B3FD8 60%, #272AA8); box-shadow: 0 8px 0 #1E2190; color: #FFFFFF; }
+.fc-row { position: absolute; top: 16px; left: 18px; right: 18px; display: flex; justify-content: space-between; align-items: center; }
+.fc-tag { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #3B3FD8; background: #ECEDFF; padding: 4px 10px; border-radius: 99px; }
+.fc-tag.light { color: #272AA8; background: #FFC93C; }
+.fc-num { font-size: 12px; font-weight: 800; opacity: .6; }
+.fc-art { width: 150px; height: 70px; display: grid; place-items: center; margin-top: 18px; }
+.fc-art svg { width: 100%; height: 100%; }
+.fc-back .fc-art { background: #FFFFFF; border-radius: 14px; padding: 4px 8px; }
+.fc-q { font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 800; line-height: 1.25; max-width: 440px; }
+.fc-a { font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800; line-height: 1.2; max-width: 460px; }
+.fc-formula { font-family: 'Cambria Math', Georgia, serif; font-weight: 700; }
+.fc-more { font-size: 15px; line-height: 1.5; max-width: 420px; padding: 10px 14px; border-radius: 14px; background: rgba(255,255,255,.14); }
+.fc-tap { position: absolute; bottom: 16px; font-size: 12px; font-weight: 700; color: #8990A8; }
+.fc-actions { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.fc-nav { width: 48px; height: 48px; border-radius: 50%; border: 2px solid #E3E7F0; background: #FFFFFF; font-size: 18px; font-weight: 800; cursor: pointer; flex: none; }
+.fc-nav:hover:not(:disabled) { border-color: #3B3FD8; color: #3B3FD8; }
+.fc-nav:disabled { opacity: .35; cursor: default; }
+.fc-show { min-width: 220px; padding: 14px 20px; font-size: 16px; }
+.fc-rate { display: grid; grid-template-columns: repeat(4, minmax(80px, 1fr)); gap: 8px; flex: 1; max-width: 460px; }
+.fc-r { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 6px; border-radius: 14px; border: 0; cursor: pointer; font: 800 15px Inter, sans-serif; color: #FFFFFF; transition: transform .12s, box-shadow .12s; }
+.fc-r small { font-size: 11px; font-weight: 700; opacity: .8; }
+.fc-r:hover { transform: translateY(-2px); }
+.fc-r:active { transform: translateY(2px); box-shadow: none !important; }
+.fc-r:focus-visible { outline: 3px solid #10162F; outline-offset: 2px; }
+.fc-r.again { background: #E0475F; box-shadow: 0 4px 0 #A8283D; }
+.fc-r.hard { background: #E8892B; box-shadow: 0 4px 0 #A35A0E; }
+.fc-r.good { background: #3B3FD8; box-shadow: 0 4px 0 #272AA8; }
+.fc-r.easy { background: #1F9D74; box-shadow: 0 4px 0 #136B50; }
+.fc-r.sel { outline: 3px solid #FFC93C; outline-offset: 2px; }
+.fc-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.fc-dot { width: 30px; height: 30px; border-radius: 10px; border: 2px solid #E3E7F0; background: #FFFFFF; font: 700 12px Inter, sans-serif; color: #4A5270; cursor: pointer; }
+.fc-dot.on { border-color: #3B3FD8; color: #3B3FD8; box-shadow: 0 0 0 3px #ECEDFF; }
+.fc-dot.again { background: #FDE3E7; border-color: #E0475F; color: #A8283D; }
+.fc-dot.hard { background: #FFF0DF; border-color: #E8892B; color: #A35A0E; }
+.fc-dot.good { background: #ECEDFF; border-color: #3B3FD8; color: #272AA8; }
+.fc-dot.easy { background: #E3F4EF; border-color: #1F9D74; color: #136B50; }
+.fc-tools-unused { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; border-top: 1px solid #F0F2F7; padding-top: 12px; }
+.fc-switch { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; font-weight: 600; }
+.fc-keys { margin-left: auto; }
+.fc-sum { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; padding: 22px; border-radius: 22px; background: radial-gradient(circle at 95% 5%, #FFE89A 0 60px, transparent 61px), #F7F8FF; border: 2px solid #DCDDFB; }
+.fc-ring { position: relative; width: 140px; height: 140px; display: grid; place-items: center; flex: none; margin: 0 auto; }
+.fc-ring svg { position: absolute; inset: 0; }
+.fc-ring b { position: relative; font: 800 30px 'Bricolage Grotesque', sans-serif; color: #3B3FD8; }
+.fc-sumtext { flex: 1; min-width: 240px; }
+.fc-sumtext h3 { margin: 0 0 6px; font: 800 24px 'Bricolage Grotesque', sans-serif; }
+.fc-sumtext p { margin: 0 0 8px; }
+.fc-sumtext ul { margin: 0 0 12px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.fc-sumtext li { display: flex; gap: 8px; align-items: center; font-size: 14px; background: #FFFFFF; border-radius: 12px; padding: 8px 10px; border: 1px solid #E3E7F0; }
+.fc-sumbtns { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.fc-xp { margin-left: auto; font-weight: 800; color: #272AA8; background: #FFC93C; padding: 6px 12px; border-radius: 99px; }
+@media (max-width: 640px) { .fc-q, .fc-a { font-size: 21px; } .fc-rate { grid-template-columns: repeat(2, 1fr); } .fc-actions { flex-wrap: wrap; } .fc-keys { display: none; } }
+@media (prefers-reduced-motion: reduce) { .fc-inner { transition: none; } }
+/* flashcards: two-column layout */
+.fc-top { align-items: center; }
+.fc-body { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 22px; align-items: start; }
+.fc-stage { padding: 0; }
+.fc-deck { margin: 0 auto 22px; max-width: none; }
+.fc-side { display: flex; flex-direction: column; gap: 12px; }
+.fc-panel { border: 1px solid #E3E7F0; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px; background: #FFFFFF; }
+.fc-ptitle { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; }
+.fc-tally { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.fc-tally span { min-width: 0; padding: 8px 4px; }
+.fc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; max-height: 300px; overflow-y: auto; }
+.fc-list .fc-dot { width: 100%; height: auto; display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid transparent; border-radius: 10px; background: none; text-align: left; font: 600 12.5px Inter, sans-serif; color: #10162F; }
+.fc-list .fc-dot:hover { background: #F7F8FB; }
+.fc-list .fc-dot.on { background: #ECEDFF; border-color: #DCDDFB; box-shadow: none; }
+.fc-n { flex: none; width: 22px; height: 22px; border-radius: 7px; background: #F0F2F7; display: grid; place-items: center; font-size: 11px; font-weight: 800; color: #4A5270; }
+.fc-dot.on .fc-n { background: #3B3FD8; color: #FFFFFF; }
+.fc-lt { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fc-st { flex: none; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 99px; }
+.fc-st.again { background: #FDE3E7; color: #A8283D; } .fc-st.hard { background: #FFF0DF; color: #A35A0E; } .fc-st.good { background: #ECEDFF; color: #272AA8; } .fc-st.easy { background: #E3F4EF; color: #136B50; }
+.fc-opts { gap: 12px; }
+.fc-keys { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12px; color: #4A5270; }
+.fc-keys kbd { font: 700 11px Inter, sans-serif; background: #F0F2F7; border: 1px solid #DCE0EA; border-bottom-width: 2px; border-radius: 6px; padding: 1px 6px; }
+.fc-actions { gap: 10px; }
+.fc-rate { max-width: none; }
+.fc-sum { flex-direction: column; text-align: center; }
+.fc-sumtext { text-align: left; width: 100%; }
+@media (max-width: 860px) { .fc-body { grid-template-columns: 1fr; } .fc-list { max-height: 200px; } }
 /* cheat sheet: formal printable review sheet */
 .fs-toggle { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: #4A5270; }
 .fs { background: #FFFFFF; border: 1px solid #D5D9E3; box-shadow: 0 4px 18px rgba(16,22,47,.08); padding: 40px 44px; font-family: Georgia, 'Times New Roman', serif; color: #10162F; font-size: 13.5px; line-height: 1.55; }
@@ -273,11 +375,7 @@ main { padding: 24px; display: flex; flex-direction: column; gap: 16px; max-widt
 .fs-meta { border-collapse: collapse; font-size: 11.5px; }
 .fs-meta th { text-align: left; padding: 1px 8px 1px 0; font: 700 10.5px Inter, sans-serif; text-transform: uppercase; letter-spacing: .06em; color: #4A5270; }
 .fs-meta td { padding: 1px 0; }
-.fs-fill { display: flex; gap: 22px; margin: 14px 0; font-size: 13px; }
-.fs-fill span { flex: 1; display: flex; gap: 6px; }
-.fs-fill span:first-child { flex: 2; }
-.fs-fill i { flex: 1; border-bottom: 1px solid #10162F; }
-.fs-obj { border: 1px solid #C4CAD9; background: #F7F8FB; padding: 10px 14px; margin-bottom: 6px; }
+.fs-obj { border: 1px solid #C4CAD9; background: #F7F8FB; padding: 10px 14px; margin: 16px 0 6px; }
 .fs-sec { margin-top: 20px; break-inside: avoid-page; }
 .fs-sec h2 { margin: 0 0 10px; font-size: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; border-bottom: 1px solid #10162F; padding-bottom: 4px; }
 .fs-sec h2 span { color: #3B3FD8; margin-right: 6px; }
@@ -301,6 +399,15 @@ main { padding: 24px; display: flex; flex-direction: column; gap: 16px; max-widt
 .fs-ex { border-left: 3px solid #3B3FD8; padding: 6px 12px; margin-bottom: 10px; background: #FAFAFE; }
 .fs-ex ol { margin: 6px 0 0; padding-left: 20px; }
 .fs-two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.fs-cols { display: grid !important; grid-template-columns: 1fr 1fr; gap: 4px 28px !important; }
+.fs-hl, .fs-mnem td b { color: #3B3FD8; }
+.fs-say { font-style: italic; font-size: 14px; }
+.fs-say b { font-style: normal; font-size: 15px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 2px; }
+.fs-mnem td:first-child { font-weight: 700; }
+.fs-tri { width: 70px; height: 54px; vertical-align: middle; font-family: Georgia, serif; }
+.fs-try { margin-top: 10px; display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; border: 1px dashed #8990A8; padding: 10px 12px; }
+.fs-try i { flex: 1 1 100%; height: 26px; border-bottom: 1px solid #8990A8; }
+@media print { .fs-hl, .fs-mnem td b { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 .fs-dir { margin: 6px 0; font-size: 13px; }
 .fs-q { margin: 0 0 8px; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; }
 .fs-ch { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px 12px; margin-top: 3px; }
@@ -351,11 +458,6 @@ mark { background: #FFF4D1; padding: 0 2px; border-radius: 4px; }
 </nav>
 <main id="app"></main>
 <script>
-const FLASH = [
-  { front: 'What is the area of a circle?', back: 'A = πr², where r is the radius.' },
-  { front: 'What is a metaphor?', back: 'A direct comparison without “like” or “as”.' },
-  { front: 'What does the mitochondrion do?', back: 'It makes most of the cell’s ATP (energy).' }
-];
 const QUIZ = [
   { q: 'Choose the word closest in meaning to “meticulous”.', c: ['Careless', 'Very careful about detail', 'Quick-tempered', 'Generous'], a: 1, why: '“Meticulous” means paying great attention to detail.' },
   { q: 'Which is the capital of the Philippines?', c: ['Cebu', 'Manila', 'Davao', 'Iloilo'], a: 1, why: 'Manila is the capital city.' }
@@ -366,28 +468,123 @@ const PATH = [
 ];
 const VIEWS = {
   flashcards() {
-    let i = 0, flipped = false;
+    // A study deck: a stacked 3D flip card, self-rating after each flip,
+    // live tallies, a card strip to jump around, and a round summary that
+    // can replay only the cards still being learned.
+    const DECK = [
+      { topic: 'Organelles', front: 'Which organelle releases energy from food?', back: 'Mitochondrion', more: 'It carries out cellular respiration and stores the energy as ATP.', img: 'mito' },
+      { topic: 'Organelles', front: 'What does the nucleus do?', back: 'Holds the DNA and directs the cell', more: 'It controls growth, repair and cell division.', img: 'nucleus' },
+      { topic: 'Organelles', front: 'Where are proteins made?', back: 'Ribosomes', more: 'They join amino acids together, following instructions from DNA.' },
+      { topic: 'Plant cells', front: 'Name two parts found only in plant cells.', back: 'Cell wall and chloroplasts', more: 'Plant cells also have one large central vacuole.', img: 'plant' },
+      { topic: 'Transport', front: 'What is osmosis?', back: 'Movement of water across a selectively permeable membrane', more: 'Water moves toward the more concentrated solution.' },
+      { topic: 'Transport', front: 'Diffusion moves particles from ___ to ___ concentration.', back: 'High to low', more: 'It needs no energy from the cell.' },
+      { topic: 'Microscopy', front: 'Formula for magnification', back: 'M = image size ÷ actual size', more: 'Convert both sizes to the same unit first. 1 mm = 1000 µm.', formula: true },
+      { topic: 'Microscopy', front: '10× eyepiece and 40× objective. Total magnification?', back: '400×', more: 'Multiply the two lenses: 10 × 40 = 400.' },
+      { topic: 'Cell division', front: 'Put the stages of mitosis in order.', back: 'Prophase → Metaphase → Anaphase → Telophase', more: 'Memory aid: PMAT. Cytokinesis then splits the cell.', img: 'mitosis' },
+      { topic: 'Cell types', front: 'Why are bacteria called prokaryotes?', back: 'They have no nucleus', more: 'Their DNA floats freely in the cytoplasm.' }
+    ];
+    const ART = {
+      mito: '<svg viewBox="0 0 120 70"><ellipse cx="60" cy="35" rx="52" ry="26" fill="#FFE1D2" stroke="#10162F" stroke-width="3"/><path d="M20 35c8-14 12 14 20 0s12 14 20 0 12 14 20 0 12 14 20 0" fill="none" stroke="#E0693A" stroke-width="3"/></svg>',
+      nucleus: '<svg viewBox="0 0 120 70"><circle cx="60" cy="35" r="30" fill="#ECEDFF" stroke="#10162F" stroke-width="3"/><circle cx="66" cy="30" r="10" fill="#3B3FD8"/><path d="M40 44c6-4 10 4 16 0" stroke="#8990A8" stroke-width="2" fill="none"/></svg>',
+      plant: '<svg viewBox="0 0 120 70"><rect x="22" y="6" width="76" height="58" rx="6" fill="#F3FAEE" stroke="#10162F" stroke-width="4"/><rect x="44" y="18" width="36" height="34" rx="8" fill="#DCEBFA" stroke="#10162F" stroke-width="1.5"/><ellipse cx="34" cy="50" rx="7" ry="4" fill="#7BC67E" stroke="#10162F"/><ellipse cx="88" cy="16" rx="7" ry="4" fill="#7BC67E" stroke="#10162F"/></svg>',
+      mitosis: '<svg viewBox="0 0 160 50">' + [0, 1, 2, 3].map(k => `<circle cx="${20 + k * 40}" cy="25" r="16" fill="#fff" stroke="#10162F" stroke-width="2"/>${['<path d="M14 20l8 8M26 18l-6 12" stroke="#3B3FD8" stroke-width="3"/>', '<path d="M60 14v22" stroke="#3B3FD8" stroke-width="4"/>', '<path d="M88 18l4 7-4 7M112 18l-4 7 4 7" stroke="#3B3FD8" stroke-width="3" fill="none"/>', '<path d="M140 9v32" stroke="#10162F" stroke-width="2"/><circle cx="132" cy="25" r="5" fill="#ECEDFF" stroke="#3B3FD8"/><circle cx="148" cy="25" r="5" fill="#ECEDFF" stroke="#3B3FD8"/>'][k]}`).join('') + '</svg>'
+    };
+    const RATE = [['again', 'Again', '1', 'Show it again soon'], ['hard', 'Hard', '2', 'I almost had it'], ['good', 'Good', '3', 'I knew it'], ['easy', 'Easy', '4', 'Too easy']];
     return { html: `
-      <div class="card">
-        <div class="row"><span class="kicker">Flashcards · Card <span id="n"></span></span><span class="note">Generated from your reviewer</span></div>
-        <div class="flash" id="flash"></div>
-        <div class="row">
-          <button class="btn" id="prev">← Previous</button>
-          <button class="btn primary" id="flip">Flip card</button>
-          <button class="btn" id="next">Next →</button>
+      <div class="card fc">
+        <div class="fc-top">
+          <div><span class="kicker">Flashcards · Biology: the cell</span><h3 class="fc-title">Cell structure deck</h3><span class="note">10 cards · made from <b>Biology reviewer.pdf</b></span></div>
+          <button class="btn" id="fcShuffle">⤮ Shuffle</button>
+        </div>
+        <div class="fc-body">
+          <div class="fc-stage" id="fcStage"></div>
+          <aside class="fc-side">
+            <div class="fc-panel">
+              <div class="fc-ptitle"><b>Progress</b><span class="note" id="fcRated">0 of 10 rated</span></div>
+              <div class="fc-bar"><span id="fcBar"></span></div>
+              <div class="fc-tally" aria-live="polite"><span class="t-learn"><b id="tLearn">0</b>Learning</span><span class="t-know"><b id="tKnow">0</b>Know it</span><span class="t-left"><b id="tLeft">10</b>Left</span></div>
+            </div>
+            <div class="fc-panel fc-listwrap">
+              <div class="fc-ptitle"><b>Cards</b><span class="note">Click to jump</span></div>
+              <ol class="fc-list" id="fcStrip" aria-label="Cards in this deck"></ol>
+            </div>
+            <div class="fc-panel fc-opts">
+              <label class="fc-switch"><input type="checkbox" id="fcReverse"> Show answer first</label>
+              <div class="fc-keys"><span><kbd>Space</kbd> flip</span><span><kbd>1</kbd>–<kbd>4</kbd> rate</span><span><kbd>←</kbd><kbd>→</kbd> move</span></div>
+            </div>
+          </aside>
         </div>
       </div>`,
       init() {
-        const draw = () => {
-          const c = FLASH[i];
-          const f = document.getElementById('flash');
-          f.className = 'flash' + (flipped ? ' back' : '');
-          f.textContent = flipped ? c.back : c.front;
-          document.getElementById('n').textContent = (i + 1) + ' of ' + FLASH.length;
+        let order = DECK.map((_, k) => k), pos = 0, flipped = false, rates = {}, reverse = false, finished = false;
+        const stage = document.getElementById('fcStage');
+        const tally = () => {
+          const v = Object.values(rates);
+          document.getElementById('tLearn').textContent = v.filter(r => r === 'again' || r === 'hard').length;
+          document.getElementById('tKnow').textContent = v.filter(r => r === 'good' || r === 'easy').length;
+          document.getElementById('tLeft').textContent = order.filter(k => !rates[k]).length;
+          document.getElementById('fcBar').style.width = (order.filter(k => rates[k]).length / order.length * 100) + '%';
+          document.getElementById('fcRated').textContent = order.filter(k => rates[k]).length + ' of ' + order.length + ' rated';
+          const LBL = { again: 'Again', hard: 'Hard', good: 'Good', easy: 'Easy' };
+          document.getElementById('fcStrip').innerHTML = order.map((k, p) => `<li><button class="fc-dot ${p === pos && !finished ? 'on' : ''}" data-p="${p}"><span class="fc-n">${p + 1}</span><span class="fc-lt">${DECK[k].front}</span>${rates[k] ? `<span class="fc-st ${rates[k]}">${LBL[rates[k]]}</span>` : ''}</button></li>`).join('');
+          document.querySelectorAll('.fc-dot').forEach(b => b.onclick = () => { finished = false; pos = +b.dataset.p; flipped = false; draw(); });
         };
-        document.getElementById('flip').onclick = () => { flipped = !flipped; draw(); };
-        document.getElementById('next').onclick = () => { i = (i + 1) % FLASH.length; flipped = false; draw(); };
-        document.getElementById('prev').onclick = () => { i = (i - 1 + FLASH.length) % FLASH.length; flipped = false; draw(); };
+        const summary = () => {
+          const v = order.map(k => rates[k]), know = v.filter(r => r === 'good' || r === 'easy').length, learn = order.filter(k => rates[k] === 'again' || rates[k] === 'hard');
+          const pct = Math.round(know / order.length * 100), ring = 2 * Math.PI * 44;
+          stage.innerHTML = `<div class="fc-sum"><div class="fc-ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#ECEDFF" stroke-width="10"/><circle cx="50" cy="50" r="44" fill="none" stroke="#3B3FD8" stroke-width="10" stroke-linecap="round" stroke-dasharray="${ring}" stroke-dashoffset="${ring * (1 - know / order.length)}" transform="rotate(-90 50 50)"/></svg><b>${pct}%</b></div>
+            <div class="fc-sumtext"><h3>${pct === 100 ? 'You know the whole deck!' : pct >= 70 ? 'Great round!' : 'Good start. Keep going!'}</h3><p>You know <b>${know}</b> of ${order.length} cards. ${learn.length ? `<b>${learn.length}</b> still need practice:` : ''}</p>
+            ${learn.length ? `<ul>${learn.map(k => `<li><span class="fc-tag">${DECK[k].topic}</span>${DECK[k].front}</li>`).join('')}</ul>` : ''}
+            <div class="fc-sumbtns">${learn.length ? `<button class="btn primary" id="fcAgain">Practise ${learn.length} missed card${learn.length === 1 ? '' : 's'}</button>` : ''}<button class="btn" id="fcRestart">Restart the deck</button><span class="fc-xp">+${know * 5} XP</span></div></div></div>`;
+          const again = document.getElementById('fcAgain');
+          if (again) again.onclick = () => { order = learn; learn.forEach(k => delete rates[k]); pos = 0; flipped = false; finished = false; draw(); };
+          document.getElementById('fcRestart').onclick = () => { order = DECK.map((_, k) => k); rates = {}; pos = 0; flipped = false; finished = false; draw(); };
+          tally();
+        };
+        const draw = () => {
+          if (finished) return summary();
+          const k = order[pos], c = DECK[k];
+          const q = reverse ? c.back : c.front, a = reverse ? c.front : c.back;
+          const art = c.img ? `<div class="fc-art">${ART[c.img]}</div>` : '';
+          stage.innerHTML = `
+            <div class="fc-deck"><span class="fc-under u2"></span><span class="fc-under u1"></span>
+              <button class="fc-card ${flipped ? 'is-flipped' : ''}" id="fcCard" aria-pressed="${flipped}" aria-label="${flipped ? 'Answer shown. Press to flip back' : 'Question shown. Press to see the answer'}">
+                <span class="fc-inner">
+                  <span class="fc-face fc-front"><span class="fc-row"><span class="fc-tag">${c.topic}</span><span class="fc-num">${pos + 1} / ${order.length}</span></span>${reverse ? '' : art}<span class="fc-q ${c.formula && reverse ? 'fc-formula' : ''}">${q}</span><span class="fc-tap">Tap or press Space to flip ↻</span></span>
+                  <span class="fc-face fc-back"><span class="fc-row"><span class="fc-tag light">Answer</span><span class="fc-num">${pos + 1} / ${order.length}</span></span>${reverse ? art : ''}<span class="fc-a ${c.formula && !reverse ? 'fc-formula' : ''}">${a}</span><span class="fc-more">${c.more}</span></span>
+                </span>
+              </button>
+            </div>
+            <div class="fc-actions">
+              <button class="fc-nav" id="fcPrev" aria-label="Previous card" ${pos === 0 ? 'disabled' : ''}>←</button>
+              ${flipped ? `<div class="fc-rate" role="group" aria-label="How well did you know it?">${RATE.map(([id, l, key, tip]) => `<button class="fc-r ${id} ${rates[k] === id ? 'sel' : ''}" data-r="${id}" title="${tip}"><b>${l}</b><small>${key}</small></button>`).join('')}</div>`
+                : '<button class="btn primary fc-show" id="fcShow">Show answer</button>'}
+              <button class="fc-nav" id="fcNext" aria-label="Next card" ${pos === order.length - 1 ? 'disabled' : ''}>→</button>
+            </div>`;
+          document.getElementById('fcCard').onclick = () => { flipped = !flipped; draw(); };
+          const show = document.getElementById('fcShow'); if (show) show.onclick = () => { flipped = true; draw(); };
+          document.getElementById('fcPrev').onclick = () => { pos--; flipped = false; draw(); };
+          document.getElementById('fcNext').onclick = () => { pos++; flipped = false; draw(); };
+          stage.querySelectorAll('.fc-r').forEach(b => b.onclick = () => rate(b.dataset.r));
+          tally();
+        };
+        const rate = r => {
+          rates[order[pos]] = r;
+          const next = order.findIndex((k, p) => p > pos && !rates[k]), first = order.findIndex(k => !rates[k]);
+          if (next >= 0) pos = next; else if (first >= 0) pos = first; else finished = true;
+          flipped = false; draw();
+        };
+        document.getElementById('fcShuffle').onclick = () => { order = order.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]); pos = 0; flipped = false; finished = false; draw(); };
+        document.getElementById('fcReverse').onchange = e => { reverse = e.target.checked; flipped = false; draw(); };
+        const keys = e => {
+          if (!document.getElementById('fcStage')) { document.removeEventListener('keydown', keys); return; }
+          if (finished || /INPUT|TEXTAREA/.test(document.activeElement.tagName) && document.activeElement.type !== 'checkbox') return;
+          if (e.key === ' ') { e.preventDefault(); flipped = !flipped; draw(); }
+          else if (e.key === 'ArrowRight' && pos < order.length - 1) { pos++; flipped = false; draw(); }
+          else if (e.key === 'ArrowLeft' && pos > 0) { pos--; flipped = false; draw(); }
+          else if (flipped && '1234'.includes(e.key) && e.key) rate(RATE[+e.key - 1][0]);
+        };
+        document.addEventListener('keydown', keys);
         draw();
       } };
   },
@@ -757,10 +954,12 @@ const VIEWS = {
           <div class="gd-body" id="gdBody"></div>
           <form class="gd-compose" id="gdForm" hidden>
             <div class="gd-tips"><span>Use everyday words</span><span>Say why it matters</span><span>Give an example</span></div>
-            <textarea id="gdIn" rows="2" aria-label="Your answer"></textarea>
+            <div class="gd-box">
+              <textarea id="gdIn" rows="2" aria-label="Your answer"></textarea>
+              <div class="gd-row"><button type="button" class="gd-pill" id="gdHint">✦ Hint</button><span class="note" id="gdCount"></span><button class="gd-send" aria-label="Send answer">↑</button></div>
+            </div>
             <div class="gd-guard" id="gdGuard" role="alert"></div>
-            <div class="gd-row"><button type="button" class="btn gd-pill" id="gdHint">✦ Hint</button><span class="note" id="gdCount"></span><button class="btn primary gd-send" aria-label="Send answer">↑</button></div>
-            <div class="gd-foot note">REBYU AI can make mistakes · check your lesson materials</div>
+            <div class="gd-foot note">REBYU AI can make mistakes. Check your lesson materials.</div>
           </form>
         </div>
       </div>`, init() {
@@ -873,7 +1072,6 @@ const VIEWS = {
           <div><div class="fs-org">REBYU · REVIEW SHEET</div><h1>General Biology: The Cell</h1><div class="fs-sub">Structure, function and division of cells</div></div>
           <table class="fs-meta"><tr><th>Source</th><td>Biology reviewer.pdf, pp. 1–12</td></tr><tr><th>Exam</th><td>College entrance · Science</td></tr><tr><th>Prepared</th><td>16 December 2026</td></tr></table>
         </div>
-        <div class="fs-fill"><span>Name: <i></i></span><span>Section: <i></i></span><span>Date: <i></i></span></div>
         <div class="fs-obj"><b>Learning objectives.</b> After this review you should be able to (1) identify cell organelles and their functions, (2) compare plant, animal and bacterial cells, (3) calculate magnification and actual size, and (4) describe the stages of mitosis.</div>
 
         <section class="fs-sec"><h2><span>I.</span> Key Terms and Definitions</h2>
@@ -912,19 +1110,30 @@ const VIEWS = {
             <tr><td>Ribosomes</td><td>Present</td><td>Present</td><td>Present (smaller)</td></tr>
             <tr><td>Typical size</td><td>10–30 µm</td><td>10–100 µm</td><td>1–5 µm</td></tr></tbody></table></section>
 
-        <div class="fs-two">
-          <section class="fs-sec"><h2><span>VI.</span> Common Errors to Avoid</h2><ul>
+        <section class="fs-sec"><h2><span>VI.</span> Common Errors to Avoid</h2><ul class="fs-cols">
             <li>Plant cells contain mitochondria as well as chloroplasts.</li>
             <li>Bacteria have no nucleus, but they do contain DNA and ribosomes.</li>
             <li>Always convert image and actual size to the same unit before dividing.</li>
             <li>Osmosis refers to the movement of water only, not of dissolved substances.</li>
-            <li>Mitosis produces two identical cells; meiosis produces four sex cells.</li></ul></section>
-          <section class="fs-sec"><h2><span>VII.</span> Memory Aids</h2><ul>
-            <li><b>IPMAT</b> — Interphase, Prophase, Metaphase, Anaphase, Telophase.</li>
-            <li><b>Metaphase = Middle</b>; <b>Anaphase = Away</b>.</li>
-            <li><b>I AM</b> — Image = Actual × Magnification (cover the value you need).</li>
-            <li><b>Mitochondria</b> are the power station; <b>ribosomes</b> are the protein factories.</li></ul></section>
-        </div>
+            <li>Mitosis produces two identical cells; meiosis produces four sex cells.</li>
+            <li>The cell wall is outside the cell membrane, not in place of it.</li></ul></section>
+
+        <section class="fs-sec"><h2><span>VII.</span> Mnemonics for Easy Memorizing</h2>
+          <p class="fs-dir">Say each phrase aloud, then recall what every <b class="fs-hl">highlighted letter</b> stands for. Cover the right-hand column to test yourself.</p>
+          <table class="fs-table fs-mnem"><thead><tr><th style="width:20%">Topic</th><th style="width:32%">Mnemonic</th><th>What it stands for</th></tr></thead><tbody>
+            <tr><td>Stages of cell division</td><td class="fs-say">“<b>I</b> <b>P</b>refer <b>M</b>y <b>A</b>pples <b>T</b>art, <b>C</b>runchy”</td><td><b>I</b>nterphase → <b>P</b>rophase → <b>M</b>etaphase → <b>A</b>naphase → <b>T</b>elophase → <b>C</b>ytokinesis</td></tr>
+            <tr><td>What happens in metaphase and anaphase</td><td class="fs-say">“<b>M</b> is for <b>M</b>iddle, <b>A</b> is for <b>A</b>way”</td><td>Chromosomes line up in the <b>m</b>iddle in metaphase and move <b>a</b>way to the poles in anaphase.</td></tr>
+            <tr><td>Magnification formula</td><td class="fs-say">“<b>I</b> <b>AM</b>” &nbsp;<svg class="fs-tri" viewBox="0 0 90 70" aria-label="Magnification triangle: I on top, A and M below"><path d="M45 4L86 66H4Z" fill="none" stroke="#10162F" stroke-width="2"/><line x1="18" y1="40" x2="72" y2="40" stroke="#10162F" stroke-width="1.5"/><line x1="45" y1="40" x2="45" y2="66" stroke="#10162F" stroke-width="1.5"/><text x="45" y="33" text-anchor="middle" font-size="16" font-weight="700">I</text><text x="30" y="60" text-anchor="middle" font-size="16" font-weight="700">A</text><text x="60" y="60" text-anchor="middle" font-size="16" font-weight="700">M</text></svg></td><td><b>I</b>mage = <b>A</b>ctual × <b>M</b>agnification. Cover the one you need: M = I ÷ A, &nbsp;A = I ÷ M.</td></tr>
+            <tr><td>Parts found only in plant cells</td><td class="fs-say">“<b>C</b>an <b>V</b>egetables <b>C</b>ook?”</td><td><b>C</b>ell wall, large central <b>V</b>acuole, <b>C</b>hloroplasts</td></tr>
+            <tr><td>Path of a protein out of the cell</td><td class="fs-say">“<b>R</b>eally <b>E</b>xcellent <b>G</b>ifts <b>M</b>ove”</td><td><b>R</b>ibosome → <b>E</b>ndoplasmic reticulum → <b>G</b>olgi apparatus → cell <b>M</b>embrane</td></tr>
+            <tr><td>Units of length, large to small</td><td class="fs-say">“<b>M</b>any <b>M</b>ice <b>N</b>ibble” &nbsp;(× 1000 each step)</td><td><b>m</b>illimetre (mm) → <b>m</b>icrometre (µm) → <b>n</b>anometre (nm)</td></tr>
+            <tr><td>Prokaryote vs eukaryote</td><td class="fs-say">“<b>Pro</b> = <b>No</b>; <b>Eu</b> = <b>Do</b>”</td><td><b>Pro</b>karyotes have <b>no</b> nucleus; <b>eu</b>karyotes <b>do</b> have a nucleus.</td></tr>
+            <tr><td>Diffusion</td><td class="fs-say">“<b>H</b>igh to <b>L</b>ow, go with the flow”</td><td>Particles move from <b>h</b>igh to <b>l</b>ow concentration, without using energy.</td></tr>
+            <tr><td>Osmosis</td><td class="fs-say">“<b>W</b>ater <b>c</b>hases <b>s</b>alt”</td><td><b>W</b>ater moves toward the more <b>c</b>oncentrated (salty) side of the membrane.</td></tr>
+            <tr><td>Photosynthesis vs respiration</td><td class="fs-say">“<b>P</b>hoto <b>m</b>akes, <b>R</b>espiration <b>b</b>reaks”</td><td><b>P</b>hotosynthesis <b>m</b>akes glucose in chloroplasts; <b>r</b>espiration <b>b</b>reaks it down for ATP in mitochondria.</td></tr>
+            <tr><td>Job of the mitochondrion</td><td class="fs-say">“<b>M</b>ighty <b>M</b>ito <b>M</b>akes ATP”</td><td>The <b>m</b>itochondrion is the power station of the cell.</td></tr>
+          </tbody></table>
+          <div class="fs-try"><b>Self-check.</b> Without looking, write the six stages of cell division and the three plant-only parts: <i></i></div></section>
 
         <section class="fs-sec"><h2><span>VIII.</span> Practice Questions</h2>
           <p class="fs-dir"><b>Directions:</b> Encircle the letter of the best answer.</p>
