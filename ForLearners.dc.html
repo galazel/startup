@@ -108,6 +108,28 @@ to{transform:translateX(0)}
 .lg-nav button{width:44px;height:44px;border-radius:12px;border:1px solid #CFD4E7;background:#FFF;color:#10162F;font:700 18px/1 Inter,system-ui,sans-serif;cursor:pointer}
 .lg-nav button:hover{background:#ECEDFF}
 @media(max-width:860px){.lg-layout{grid-template-columns:1fr}.lg-list{max-height:none;flex-direction:row;overflow-x:auto}.lg-list li{flex:0 0 240px}}
+.lg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.lg-card{display:flex;flex-direction:column;padding:0;border:1px solid #E3E7F0;border-radius:22px;background:#FFF;overflow:hidden;text-align:left;font:inherit;color:#10162F;cursor:pointer;transition:transform .18s,box-shadow .18s,border-color .18s}
+.lg-card:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(16,22,47,.10);border-color:#C7CAF2}
+.lg-card:focus-visible{outline:3px solid #3B3FD8;outline-offset:2px}
+.lg-thumb{display:block;height:170px;padding:14px 14px 0;overflow:hidden}
+.lg-thumb img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;background:#FFF;padding:8px 8px 0;box-sizing:border-box;border-radius:12px 12px 0 0;box-shadow:0 6px 18px rgba(16,22,47,.10);transition:transform .3s}
+.lg-card:hover .lg-thumb img{transform:scale(1.03)}
+.lg-card-body{display:flex;flex-direction:column;gap:6px;padding:16px 18px 20px}
+.lg-card-tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.lg-card-icon{width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;color:#10162F}
+.lg-card-body b{font-family:'Bricolage Grotesque',sans-serif;font-size:20px}
+.lg-card-body small{font-size:14px;line-height:1.5;color:#4A5270}
+.lg-overlay{position:fixed;inset:0;z-index:60;background:rgba(16,22,47,.55);display:flex;align-items:center;justify-content:center;padding:24px}
+.lg-modal{width:min(1040px,100%);max-height:calc(100vh - 48px);overflow:auto;background:#FFF;border-radius:28px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.lg-modal-preview{padding:28px;display:flex;align-items:center;justify-content:center}
+.lg-modal-preview img{display:block;width:100%;max-height:520px;object-fit:contain;border-radius:14px;background:#FFF;box-shadow:0 14px 34px rgba(16,22,47,.12)}
+.lg-modal-copy{padding:28px;display:flex;flex-direction:column;gap:14px}
+.lg-modal-copy h3{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:34px;font-weight:800}
+.lg-modal-copy .lg-how{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:14px;background:#F5F7FB}
+.lg-close{width:38px;height:38px;border-radius:50%;border:1px solid #E3E7F0;background:#FFF;font-size:20px;cursor:pointer}
+.lg-modal-copy .lg-nav{margin-top:auto;margin-left:0;display:flex;align-items:center;gap:10px}
+@media(max-width:820px){.lg-modal{grid-template-columns:1fr}}
 .el-steps-six{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:760px){.el-steps-six{grid-template-columns:1fr}}
 @media(max-width:690px){.learner-game-card{min-height:0;grid-template-columns:minmax(0,1fr)}.learner-game-preview img{height:auto;max-height:300px}}
@@ -205,28 +227,31 @@ to{transform:translateX(0)}
 <div class="lg-chips" role="group" aria-label="Filter games by type">
 <sc-for list="{{ gameChips }}" as="c"><button type="button" class="lg-chip" aria-pressed="{{ c.pressed }}" onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }} <span>{{ c.count }}</span></button></sc-for>
 </div>
-<div class="lg-layout">
-<ul class="lg-list" aria-label="Games">
-<sc-for list="{{ gameList }}" as="g"><li><button type="button" class="lg-item" aria-pressed="{{ g.pressed }}" onClick="{{ g.pick }}" style="{{ g.style }}"><span class="lg-item-icon" style="background: {{ g.tint }}; color: {{ g.color }}" aria-hidden="true">{{ g.icon }}</span><span class="lg-item-text"><b>{{ g.title }}</b><small>{{ g.description }}</small></span></button></li></sc-for>
-</ul>
-<article class="lg-stage" style="background: {{ game.tint }}" aria-labelledby="learner-game-title">
-<div class="lg-stage-head">
-<span class="lg-tag" style="color: {{ game.color }}"><span aria-hidden="true">{{ game.icon }}</span>{{ game.category }}</span>
-<span class="lg-pos" role="status" aria-label="{{ game.announcement }}">{{ game.position }}</span>
+<div class="lg-grid" role="list" aria-label="Games">
+<sc-for list="{{ gameList }}" as="g" hint-placeholder-count="11"><button type="button" role="listitem" class="lg-card" onClick="{{ g.pick }}" aria-label="{{ g.aria }}">
+<span class="lg-thumb" style="background: {{ g.tint }}"><img src="{{ g.image }}" alt="" loading="lazy" decoding="async"></span>
+<span class="lg-card-body">
+<span class="lg-card-tag" style="color: {{ g.color }}"><span class="lg-card-icon" style="background: {{ g.tint }}" aria-hidden="true">{{ g.icon }}</span>{{ g.category }}</span>
+<b>{{ g.title }}</b>
+<small>{{ g.description }}</small>
+</span>
+</button></sc-for>
 </div>
+<sc-if value="{{ gameOpen }}" hint-placeholder-val="{{ false }}">
+<div class="lg-overlay" onClick="{{ closeGameBackdrop }}">
+<div class="lg-modal" role="dialog" aria-modal="true" aria-labelledby="learner-game-title">
+<div class="lg-modal-preview" style="background: {{ game.tint }}"><img src="{{ game.image }}" alt="{{ game.alt }}" decoding="async"></div>
+<div class="lg-modal-copy">
+<div class="lg-stage-head"><span class="lg-tag" style="color: {{ game.color }}; background: {{ game.tint }}"><span aria-hidden="true">{{ game.icon }}</span>{{ game.category }}</span><button type="button" class="lg-close" onClick="{{ closeGame }}" aria-label="Close">×</button></div>
 <h3 id="learner-game-title">{{ game.title }}</h3>
 <p class="lg-desc">{{ game.description }}</p>
-<p class="lg-how"><b>How it plays:</b> {{ game.how }}</p>
-<figure class="lg-preview">
-<img src="{{ game.image }}" alt="{{ game.alt }}" decoding="async">
-</figure>
-<div class="lg-actions">
-<a class="el-btn el-btn-dark" href="Workspace.dc.html?tool=game">Make this game from my reviewer</a>
-<a class="lg-full" href="{{ game.image }}" target="_blank" rel="noopener" aria-label="{{ game.previewLabel }}">View full size ↗</a>
-<span class="lg-nav"><button type="button" aria-label="Previous game" onClick="{{ previousGame }}">←</button><button type="button" aria-label="Next game" onClick="{{ nextGame }}">→</button></span>
+<p class="lg-how"><b>How it plays</b>{{ game.how }}</p>
+<a class="el-btn el-btn-dark" href="Workspace.dc.html?tool=game" style="align-self: flex-start">Make this game from my reviewer</a>
+<div class="lg-nav"><button type="button" aria-label="Previous game" onClick="{{ previousGame }}">←</button><span class="lg-pos" role="status" aria-label="{{ game.announcement }}">{{ game.position }}</span><button type="button" aria-label="Next game" onClick="{{ nextGame }}">→</button></div>
 </div>
-</article>
 </div>
+</div>
+</sc-if>
 <p class="learner-games-note">Making a game from your files uses AI credits. Games made by Rebyu Tutor are saved to your Library.</p>
 </div>
 </section>
@@ -316,7 +341,7 @@ const gamePreviews = {
 class Component extends DCLogic {
 constructor(props) {
   super(props);
-  this.state = { featureIndex: 0, gameIndex: 0, gameCat: 'all' };
+  this.state = { featureIndex: 0, gameIndex: 0, gameCat: 'all', gameOpen: false };
 }
 componentDidMount() {
   if (['#featured-features', '#important-features'].includes(location.hash)) {
@@ -394,12 +419,12 @@ const step = d => this.setState({ gameIndex: shown[(pos + d + shown.length) % sh
 const chipStyle = (on, c) => on ? 'background: ' + (c ? c[1] : '#10162F') + '; color: #FFFFFF; border-color: transparent;' : '';
 const gameChips = [{ id: 'all', label: 'All games', count: activities.length }].concat(Object.entries(categories).map(([id, c]) => ({ id, label: c[0], count: activities.filter(a => a[1] === id).length, c }))).filter(ch => ch.count > 0)
   .map(ch => ({ label: ch.label, count: ch.count, pressed: String(cat === ch.id), style: chipStyle(cat === ch.id, ch.c), pick: () => this.setState({ gameCat: ch.id }) }));
-const gameList = shown.map(i => { const [t2, c2, ic, d2] = activities[i]; const cc = categories[c2]; const on = i === gameIndex;
-  return { title: t2, icon: ic, description: d2, tint: cc[2], color: cc[1], pressed: String(on), style: on ? 'background: ' + cc[2] + '; border-color: ' + cc[1] + '33;' : '', pick: () => this.setState({ gameIndex: i }) }; });
+const gameList = shown.map(i => { const [t2, c2, ic, d2] = activities[i]; const cc = categories[c2];
+  return { title: t2, icon: ic, description: d2, category: cc[0], tint: cc[2], color: cc[1], image: 'study-game-previews/' + gamePreviews[t2][0] + '.png', aria: 'Preview ' + t2, pick: () => this.setState({ gameIndex: i, gameOpen: true }) }; });
 const F = (t, d) => ({ t, d });
 return {
 game,
-gameChips, gameList,
+gameChips, gameList, gameOpen: this.state.gameOpen, closeGame: () => this.setState({ gameOpen: false }), closeGameBackdrop: e => { if (e.target === e.currentTarget) this.setState({ gameOpen: false }); },
 previousGame: () => step(-1),
 nextGame: () => step(1),
 features: [
