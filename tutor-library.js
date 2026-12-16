@@ -40,14 +40,29 @@
     if (!saved.includes(id) && items.some(item => item.id === id)) setSaved([...saved, id]);
   }
 
+  // Items Rebyu Tutor creates on the fly (from a reviewer, a lesson or chat).
+  const createdKey = 'rebyu-tutor-created';
+  function created() {
+    try { const list = JSON.parse(localStorage.getItem(createdKey)); return Array.isArray(list) ? list : []; } catch { return []; }
+  }
+  function setCreated(list) { try { localStorage.setItem(createdKey, JSON.stringify(list)); } catch {} }
+
+  function create(entry) {
+    const item = { id: 'c' + Date.now(), score: '', gameType: '', cta: 'Open', icon: '✦', bg: '#ECEDFF',
+      createdOn: new Date().toLocaleDateString('en-CA'), ...entry };
+    setCreated([item, ...created()]);
+    return item;
+  }
+
   function remove(id) {
+    if (String(id).startsWith('c')) return setCreated(created().filter(item => item.id !== id));
     setSaved(savedIds().filter(saved => saved !== id));
   }
 
   function list() {
     const saved = savedIds();
-    return items.filter(item => saved.includes(item.id));
+    return [...created(), ...items.filter(item => saved.includes(item.id))];
   }
 
-  window.tutorLibrary = { list, save, remove };
+  window.tutorLibrary = { list, save, remove, create };
 })();

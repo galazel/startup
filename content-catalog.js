@@ -7,13 +7,6 @@
   const rows = (label, hint) => field("rows", label, hint);
   const instructions = field("instructions", "Instructions");
   const explanation = field("explanation", "Explanation");
-  const formula = [
-    text("formula", "Formula", "voltage / resistance"),
-    field("variables", "Variables (name | label | initial value | unit | minimum | maximum | step)", "voltage | Voltage | 12 | V | 1 | 24 | 0.1"),
-    text("unit", "Result unit"), field("precision", "Decimal places", "2", "number"),
-    field("rules", "Calculation rules"), field("steps", "Step-by-step solution", "Divide {voltage} by {resistance} to get {result}."),
-    explanation
-  ];
   const optional = item => ({ ...item, label: item.label + " (optional)" });
   const table = (columns) => [text("columns", "Column labels (separate with |)", columns), rows("Rows (one per line, cells separated with |)", columns), text("caption", "Caption")];
   const layouts = {
@@ -25,11 +18,7 @@
     compare: [...table("RAM | ROM")],
     video: [field("video", "Video", "", "video"), field("notes", "Learning notes")],
     before: [field("before", "Before image", "", "image"), text("beforeLabel", "Before label"), field("after", "After image", "", "image"), text("afterLabel", "After label"), optional(text("credit", "Photo credit"))],
-    calc: formula,
-    model: [...formula, image, alt],
     graph: [text("formula", "Equation in x", "x^2"), text("xLabel", "Horizontal axis", "x"), text("yLabel", "Vertical axis", "y"), text("minimum", "Start", "-5"), text("maximum", "End", "5"), rows("Optional data points (x | y)", "2 | 4")],
-    convert: [text("from", "Source unit", "metres"), text("unit", "Target unit", "feet"), text("factor", "Multiplier", "3.28084"), text("offset", "Offset", "0"), field("precision", "Decimal places", "2", "number"), explanation],
-    combinedCalc: [instructions, ...formula],
     scenario: [field("scenario", "Scenario"), image, alt, rows("Discussion questions (prompt | suggested answer)", "What should happen next? | Explain your reasoning.")],
     guided: [instructions, field("worked", "Worked example"), field("prompt", "Practice question"), text("answer", "Accepted answer"), explanation],
     table: table("Date | Account | Debit | Credit"),
@@ -76,15 +65,6 @@
     ["procedure", "Step-by-Step Procedure", "procedure"],
     ["before-after", "Before and After Comparison", "before"], ["concept-map", "Concept Map", "map"],
     ["graph", "Graph", "graph"]
-  ]);
-  lesson("Interactive learning tools", [
-    ["interactive-model", "Interactive Model", "model", [optional(instructions), ...layouts.model], { formula: "voltage / resistance", variables: "voltage | Voltage | 12 | V | 1 | 24 | 0.5\nresistance | Resistance | 4 | Ω | 1 | 20 | 0.5", unit: "A" }], ["formula-calculator", "Formula Calculator", "combinedCalc"], ["unit-converter", "Unit Converter", "convert"],
-    ["unit-circle", "Unit Circle Explorer", "trig", [optional(instructions), text("angle", "Starting angle (degrees)", "30"), optional(explanation)]],
-    ["triangle-explorer", "Triangle Explorer", "triangle", [optional(instructions), field("points", "Corners (x | y, three lines, on a 12 by 7 grid)", "1 | 1"), text("unit", "Length unit", "cm"), optional(explanation)]],
-    ["normal-curve", "Normal Distribution", "normal", [optional(instructions), text("variable", "Variable name", "Exam score"), text("mean", "Mean", "75"), text("sd", "Standard deviation", "10"), text("lower", "Starting lower bound", "65"), text("upper", "Starting upper bound", "85"), optional(explanation)]],
-    ["force-vectors", "Force Vector Resultant", "vectors", [optional(instructions), rows("Forces (name | magnitude | angle in degrees)", "F1 | 50 | 30"), text("unit", "Force unit", "N"), optional(explanation)]],
-    ["beam-diagram", "Beam Shear and Moment", "beam", [optional(instructions), text("span", "Span length", "10"), rows("Point loads (name | load | distance from the left support)", "P1 | 20 | 3"), text("unit", "Force unit", "kN"), text("lengthUnit", "Length unit", "m"), optional(explanation)]],
-    ["dc-circuit", "DC Circuit Explorer", "dc", [optional(instructions), text("voltage", "Battery voltage", "12"), rows("Resistors (name | ohms)", "R1 | 10"), field("connection", "Starting connection", "", ["Series", "Parallel"]), optional(explanation)]]
   ]);
   lesson("Combined content blocks", [
     ["guided-practice", "Guided Practice Block", "guided"]
@@ -147,6 +127,6 @@
   for (const [program, entries] of Object.entries(programQuestions)) question("Program-specific question types", entries, program);
   question("Shared resources", [["reading-passage", "Reading Passage Set", "case"]]);
   // Tools merged into another tool because they drew the same UI. Old ids still render.
-  const lessonAliases = {"sorting": "table", "scenario-learning": "accordion", "image-left": "media-text", "text-left": "media-text", "intro-card": "image", "img-grid": "hd-grid", "review-grid": "flip", "acc-block": "accordion", "tabs-block": "tabs", "video-lesson": "video", "label-diagram": "hotspots", "visual-explanation": "hotspots", "interactive-diagram": "hotspots", "machine": "hotspots", "crime-scene": "hotspots", "microscope": "hotspots", "comparison": "table", "patient-matrix": "table", "blueprint": "table", "graphing-calculator": "graph", "thermodynamic": "graph", "interactive-lab": "interactive-model", "interactive-lesson": "interactive-model", "structural": "interactive-model", "surveying": "interactive-model", "interactive-calculator": "formula-calculator", "financial-calculator": "formula-calculator", "estimation": "formula-calculator", "formula-calculation": "formula-calculator", "medication": "formula-calculator", "vitals": "accordion", "classroom": "accordion", "teaching-strategy": "accordion", "circuit-fault": "accordion", "irac": "accordion", "lab-results": "accordion", "cybersecurity": "accordion", "psychological": "accordion", "behavioral": "accordion", "care-plan": "hd-grid", "lesson-plan": "hd-grid", "case-digest": "hd-grid", "codal": "hd-grid", "adjusting-entries": "table", "evidence": "table", "investigation": "timeline", "journal": "table", "financial-statement": "table", "reconciliation": "formula-calculator", "circuit": "formula-calculator", "inventory": "formula-calculator", "network": "concept-map", "route": "concept-map", "sql": "code", "forecast": "graph"};
+  const lessonAliases = {"sorting": "table", "scenario-learning": "accordion", "image-left": "media-text", "text-left": "media-text", "intro-card": "image", "img-grid": "hd-grid", "review-grid": "flip", "acc-block": "accordion", "tabs-block": "tabs", "video-lesson": "video", "label-diagram": "hotspots", "visual-explanation": "hotspots", "interactive-diagram": "hotspots", "machine": "hotspots", "crime-scene": "hotspots", "microscope": "hotspots", "comparison": "table", "patient-matrix": "table", "blueprint": "table", "graphing-calculator": "graph", "thermodynamic": "graph", "vitals": "accordion", "classroom": "accordion", "teaching-strategy": "accordion", "circuit-fault": "accordion", "irac": "accordion", "lab-results": "accordion", "cybersecurity": "accordion", "psychological": "accordion", "behavioral": "accordion", "care-plan": "hd-grid", "lesson-plan": "hd-grid", "case-digest": "hd-grid", "codal": "hd-grid", "adjusting-entries": "table", "evidence": "table", "investigation": "timeline", "journal": "table", "financial-statement": "table", "network": "concept-map", "route": "concept-map", "sql": "code", "forecast": "graph"};
   window.RebyuCatalog = { lessonAliases, lessons, questions };
 })();

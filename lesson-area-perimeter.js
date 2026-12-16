@@ -54,7 +54,7 @@
       id: "circles", title: "Circles",
       intro: "Circles use π. Keep π as 3.14 unless the question says otherwise, and always check whether you were given the radius or the diameter.",
       blocks: [
-        ["formula-calculator", { instructions: "Move the radius and watch the area change. Doubling the radius makes the area four times bigger.", formula: "pi * r ^ 2", unit: "cm²", precision: "2", variables: "r | Radius | 5 | cm | 1 | 20 | 0.5", steps: "π × {r}² = {result}.", explanation: "Area grows with the square of the radius." }],
+        ["worked", { label: "Example", title: "Area of a circle", text: "A circular garden has a radius of 5 cm. Find its area.", setup: "r = 5 cm, π ≈ 3.14", rows: "Write the formula: A = πr²\nSubstitute: A = 3.14 × 5²\nSquare the radius first: A = 3.14 × 25", result: "A ≈ 78.5 cm²", takeaway: "Doubling the radius makes the area four times bigger, because the radius is squared.", hidden: "No" }],
         ["callout", { label: "Board exam trap", tone: "Board exam trap", body: "The problem gives a diameter of 10 cm. The radius is 5 cm, so the area is π × 5² ≈ 78.5 cm², not π × 10² ≈ 314 cm²." }]
       ]
     },
@@ -79,8 +79,7 @@
       id: "units", title: "Units and conversions",
       intro: "Square units convert by the square of the length factor: 1 m = 100 cm, so 1 m² = 100 × 100 = 10,000 cm².",
       blocks: [
-        ["unit-converter", { from: "square metres (m²)", unit: "square feet (ft²)", factor: "10.7639", offset: "0", precision: "2", explanation: "1 m² ≈ 10.76 ft². Floor plans in the Philippines often use both." }],
-        ["table", { columns: "From | To | Multiply by", rows: "m | cm | 100\nm² | cm² | 10,000\nkm² | m² | 1,000,000\nhectare | m² | 10,000", caption: "Length vs area conversions" }]
+        ["table", { columns: "From | To | Multiply by", rows: "m | cm | 100\nm² | cm² | 10,000\nkm² | m² | 1,000,000\nhectare | m² | 10,000\nm² | ft² | 10.7639", caption: "Length vs area conversions", footer: "1 m² ≈ 10.76 ft². Floor plans in the Philippines often use both." }]
       ]
     },
     {

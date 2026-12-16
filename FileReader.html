@@ -7,6 +7,7 @@
 <script src="./workspace-reviewers.js"></script>
 <script src="./tutor-guard.js"></script>
 <script src="./study-activities.js"></script>
+<script src="./tutor-library.js?v=4"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
 <style>
 * { box-sizing: border-box; }
@@ -38,6 +39,19 @@ aside { display: flex; flex-direction: column; background: #FFFFFF; border-left:
 .bubble { max-width: 88%; padding: 10px 13px; border-radius: 14px; font-size: 14px; line-height: 1.5; white-space: pre-wrap; }
 .bubble.tutor { background: #F5F7FB; align-self: flex-start; }
 .bubble.me { background: #3B3FD8; color: #FFFFFF; align-self: flex-end; }
+.bubble.tutor a { color: #3B3FD8; font-weight: 700; }
+.made { align-self: stretch; border: 1px solid #E3E7F0; border-radius: 16px; background: #FFFFFF; overflow: hidden; box-shadow: 0 1px 2px rgba(16,22,47,.05); flex: none; }
+.made-top { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; }
+.made-icon { width: 40px; height: 40px; border-radius: 12px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: 0 1px 3px rgba(16,22,47,.12); }
+.made-kind { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,.8); }
+.made-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; }
+.made-body b { font-size: 15px; }
+.made-body small { font-size: 12px; color: #4A5270; }
+.made-saved { font-size: 12px; font-weight: 700; color: #0F7A5F; }
+.made-btns { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.made-btns a { flex: 1; text-align: center; padding: 9px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.made-go { background: #3B3FD8; color: #FFFFFF; }
+.made-lib { background: #ECEDFF; color: #3B3FD8; }
 .bubble .cite { display: block; margin-top: 6px; font-size: 12px; font-weight: 700; color: #3B3FD8; cursor: pointer; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 18px 10px; }
 .sources { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed #C4CAD9; }
@@ -293,14 +307,47 @@ form button { height: 42px; padding: 0 16px; border-radius: 12px; border: 0; bac
       plusMenu.hidden = true;
       plusBtn.setAttribute('aria-expanded', 'false');
       plusBtn.textContent = '+';
+      const made = MADE[label];
+      if (made) return keep(made[0], made[1], made[2], made[3], made[4], made[5]);
       if (label === 'Summarize this page') return say('Here is ' + file.name + ' in short:\n' + entries.filter(e => e.term).map(e => '• ' + e.term).join('\n') + '\n\nAsk about any of them, or highlight text in the file.', 'tutor');
-      if (label === 'Quiz') return ask(entries.find(e => e.term)?.term ?? file.name, 'quiz');
       if (label === 'Games') return openGames();
       if (label === 'Explain simply') { const e = entries[(page - 1) * perPage]; return e && ask('Explain ' + e.term, 'simpler'); }
       say('“' + label + '” is saved for later. For now, ask me a question about this page.', 'tutor');
     };
     plusMenu.append(b);
   });
+  // What each tool makes: library shelf, kind, size, where it opens, icon, card colour.
+  const MADE = {
+    'Quiz': ['quiz', 'Quiz', '5 questions · multiple choice', 'AIToolOutputs.html?tab=quiz', '❓', '#ECEDFF'],
+    'Make flashcards': ['flashcard', 'Flashcards', '10 cards', 'AIToolOutputs.html?tab=flashcards', '🗂', '#FFEDDF'],
+    'Make a mind map': ['mindmap', 'Mind map', '12 nodes', 'AIToolOutputs.html?tab=mindmap', '🧠', '#DDF5EF'],
+    'Cheat sheet': ['cheatsheet', 'Cheat sheet', '1 page · printable', 'AIToolOutputs.html?tab=cheat', '📄', '#FFF4D1'],
+    'Mock exam': ['mock', 'Mock exam', '20 items · 30 min', 'AIToolOutputs.html?tab=mock', '⏱', '#F1EAFF'],
+  };
+  const baseName = file.name.replace(/\.[^.]+$/, '');
+  // Save what the tutor made to the Library and say where to find it.
+  function keep(cat, kind, meta, href, icon, bg, gameType) {
+    const isGame = cat === 'activity';
+    const title = baseName + (isGame ? ' · ' + kind : ' ' + kind.toLowerCase());
+    const item = window.tutorLibrary && window.tutorLibrary.create({ cat, kind, title, meta,
+      source: { title: file.name, href: location.pathname.split('/').pop() + location.search }, href, cta: isGame ? 'Play' : 'Open', icon, bg, gameType: gameType || '' });
+    say(isGame ? kind : (Object.keys(MADE).find(k => MADE[k][1] === kind) || kind), 'me');
+    say('Here is your ' + (isGame ? kind + ' game' : kind.toLowerCase()) + ', made from ' + file.name + '.', 'tutor');
+    const card = document.createElement('div');
+    card.className = 'made';
+    card.innerHTML = '<div class="made-top"><span class="made-icon" aria-hidden="true"></span><span class="made-kind"></span></div><div class="made-body"><b></b><small></small>' + (item ? '<span class="made-saved">✓ Saved to your Library</span>' : '') + '<div class="made-btns"><a class="made-go"></a><a class="made-lib" href="Library.dc.html">See in Library</a></div></div>';
+    card.querySelector('.made-top').style.background = bg;
+    card.querySelector('.made-icon').textContent = icon;
+    card.querySelector('.made-kind').textContent = isGame ? 'Game' : kind;
+    card.querySelector('b').textContent = title;
+    card.querySelector('small').textContent = meta;
+    const go = card.querySelector('.made-go');
+    go.href = href;
+    go.textContent = isGame ? 'Play now' : CTA[kind];
+    chat.append(card);
+    chat.scrollTop = chat.scrollHeight;
+  }
+  const CTA = { 'Quiz': 'Take the quiz', 'Flashcards': 'Study flashcards', 'Mind map': 'Open mind map', 'Cheat sheet': 'View cheat sheet', 'Mock exam': 'Start mock exam' };
   // Games modal: the study activities, grouped by category.
   function openGames() {
     const { activities, categories } = window.rebyuStudyActivities;
@@ -324,7 +371,7 @@ form button { height: 42px; padding: 0 16px; border-radius: 12px; border: 0; bac
         card.children[1].textContent = desc;
         card.onclick = () => {
           $('gamesOverlay').hidden = true;
-          say('“' + title + '” is saved for later. For now, ask me a question about this page.', 'tutor');
+          keep('activity', title, desc, 'AIToolOutputs.html?tab=games', icon, '#FFF4D1', title);
         };
         grid.append(card);
       });

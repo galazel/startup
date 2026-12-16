@@ -1186,7 +1186,8 @@ function show(name) {
   view.init();
 }
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => show(t.dataset.tab)));
-show('flashcards');
+const startTab = new URLSearchParams(location.search).get('tab');
+show(startTab && VIEWS[startTab] ? startTab : 'flashcards');
 </script>
 </body>
 </html>

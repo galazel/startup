@@ -76,11 +76,6 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </section>
 
-<section style="{{ card }}">
-<div><h2 style="{{ h2 }}">Creator earnings</h2><p style="{{ sub }}">See gifts, earnings from shared resources, and simulated cash-outs.</p></div>
-<a href="Profile.dc.html?tab=gifts" style="align-self:flex-start;font-size:14px;font-weight:700">View earnings →</a>
-</section>
-
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px">
 <section style="{{ card }}">
 <h2 style="{{ h2 }}">Enrolled programs</h2>
@@ -94,7 +89,6 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </sc-if>
 
-<sc-if value="{{ isGifts }}"><dc-import name="GiftEarnings"></dc-import></sc-if>
 
 <!-- ACCOUNT -->
 <sc-if value="{{ isAccount }}" hint-placeholder-val="{{ false }}">
@@ -218,7 +212,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
-const T = [['profile', 'Profile', '👤'], ['gifts', 'Earnings', '🎁'], ['account', 'Account', '⚙️'], ['ai', 'AI usage', '✦'], ['billing', 'Plan & billing', '💳'], ['notifications', 'Notifications', '🔔'], ['security', 'Security', '🛡']];
+const T = [['profile', 'Profile', '👤'], ['account', 'Account', '⚙️'], ['ai', 'AI usage', '✦'], ['billing', 'Plan & billing', '💳'], ['notifications', 'Notifications', '🔔'], ['security', 'Security', '🛡']];
 class Component extends DCLogic {
 constructor(props) {
 super(props);
@@ -284,7 +278,7 @@ const passStatus = learnerPackages.passProducts.map(({ track, balanceKey }) => (
     : 'No active pass'
 }));
 return { ...planVals, split, log, usageCsv, passStatus,
-tabs, isProfile: st.tab === 'profile', isGifts: st.tab === 'gifts', isAccount: st.tab === 'account', isAi: st.tab === 'ai', isBilling: st.tab === 'billing', isNotif: st.tab === 'notifications', isSecurity: st.tab === 'security',
+tabs, isProfile: st.tab === 'profile', isAccount: st.tab === 'account', isAi: st.tab === 'ai', isBilling: st.tab === 'billing', isNotif: st.tab === 'notifications', isSecurity: st.tab === 'security',
 fullName: (st.first + ' ' + st.last).trim(), first: st.first, last: st.last,
 onFirst: e => this.setState({ first: e.target.value, saved: false }), onLast: e => this.setState({ last: e.target.value, saved: false }),
 saveProfile: () => this.setState({ saved: true }), saveProfileLabel: st.saved ? 'Profile updated ✓' : 'Save profile',

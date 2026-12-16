@@ -26,16 +26,9 @@
   const contentHref = resource => resource.page + '?resource=' + encodeURIComponent(resource.id);
   const anchorId = resource => 'study-resource-' + resource.id;
   const sourceHref = resource => resource.source + '#' + anchorId(resource);
-  const upgradeHref = resource => 'Upgrade.dc.html?product=access&resource=' + encodeURIComponent(resource.id);
   function link(id, action = 'Open') {
     const resource = get(id);
-    const allowed = learnerPackages.hasStudyAccess();
-    return {
-      anchorId: anchorId(resource),
-      href: allowed ? contentHref(resource) : upgradeHref(resource),
-      cta: allowed ? action : 'Upgrade',
-      actionLabel: allowed ? action + ' ' + resource.title : 'Upgrade to access ' + resource.title,
-    };
+    return { anchorId: anchorId(resource), href: contentHref(resource), cta: action, actionLabel: action + ' ' + resource.title };
   }
 
   function redirectResourceRoute() {
@@ -46,12 +39,8 @@
       (params.has('resource') || page === 'SharedReviewer.dc.html');
     if ((!resource || page !== 'ResourceAccess.dc.html') && !isResourceView) return false;
 
-    if (resource?.page === page && learnerPackages.hasStudyAccess()) {
-      window.giftLedger?.recordResourceAccess(resource);
-      return false;
-    }
-    location.replace(!resource ? 'ResourceAccess.dc.html'
-      : learnerPackages.hasStudyAccess() ? contentHref(resource) : upgradeHref(resource));
+    if (resource?.page === page) return false;
+    location.replace(!resource ? 'ResourceAccess.dc.html' : contentHref(resource));
     return true;
   }
 
