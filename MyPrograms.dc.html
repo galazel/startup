@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebyu — My programs</title>
 <script src="./support.js"></script>
-<script src="./program-catalog.js?v=6"></script>
+<script src="./program-catalog.js?v=7"></script>
 <script src="./hybrid-work.js?v=3"></script>
 <script src="./submission-files.js"></script>
 <script src="./program-inbox.js"></script>
@@ -130,7 +130,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div class="program-return" data-hybrid="{{ d.hybrid }}">
 <button type="button" onClick="{{ back }}" style="align-self: flex-start; border: 0; background: transparent; padding: 0; font: inherit; font-size: 14px; font-weight: 700; color: #3B3FD8; cursor: pointer">‹ My programs</button>
 <div style="display: flex; gap: 6px; align-items: center; background: #FFFFFF; border: 1px dashed #C4CAD9; border-radius: 14px; padding: 4px 4px 4px 12px; align-self: flex-start; flex-wrap: wrap"><span style="font-size: 12px; font-weight: 700; color: #5A6280">Preview state</span>
-<a href="EducatorProfile.dc.html?educator=bituin&program=reading-bootcamp&delivery=Online" style="padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; text-decoration: none; background: transparent; color: #4A5270;">Not enrolled</a>
+<a href="EducatorProfile.dc.html?educator=bituin&program=nle-review&delivery=Online" style="padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; text-decoration: none; background: transparent; color: #4A5270;">Not enrolled</a>
 <a href="MyPrograms.dc.html?open=0" style="{{ diagTabStyle }}">Enrolled · diagnostic</a>
 <a href="MyPrograms.dc.html?open=1" style="{{ pathTabStyle }}">Learning path</a></div>
 <aside class="program-update-dock" aria-label="Program updates" onKeyDown="{{ onUpdatesKey }}">
@@ -254,7 +254,7 @@ const PROGRAMS = [
   majors:[{name:'General Education',count:5,done:0,topics:['Reading comprehension strategies','Grammar and usage','Literature','Numbers and operations','Algebra essentials']},{name:'Professional Education',count:2,done:0,topics:['Principles of assessment','Test construction and item analysis']},{name:'Specialization',count:4,done:0,topics:['Linear equations','Quadratic functions','Circles','Area and perimeter']}],
   lesson:{title:'Reading comprehension strategies',summary:'Identify the main claim and the details that support it.',example:'Write a one-sentence summary and compare it with the opening paragraph.'},
   dues:[],classTitle:'LET review',classWhen:'Mon, Wed, Fri · 6–8 PM',news:[] },
-{ name: 'Nursing Board Exam Review', educator: 'Bituin Review Hub', kind: 'Review Center', exam: 'Nursing', section: 'Section A · Weekday', instructor: 'Ma’am Joy Santos', done: 7, total: 15, format: 'Online', scheduleType: 'live', cover: 'program-covers/nursing.webp', until: 'Mar 30, 2027', status: 'active',
+{ name: 'Nursing Board Exam Review', educator: 'Bituin Review Hub', kind: 'Review Center', exam: 'Nursing', section: 'Weekday batch', instructor: 'Ma’am Joy Santos', done: 7, total: 15, format: 'Online', scheduleType: 'live', cover: 'program-covers/nursing.webp', until: 'Mar 30, 2027', status: 'active',
   majors: [{ name: 'Nursing Fundamentals', done: 4, topics: ["Foundations of nursing", "Professional responsibilities", "Patient dignity and privacy", "Communication basics", "Documentation principles"] }, { name: 'Community Health Nursing', done: 3, topics: ["Community health concepts", "Health education", "Community assessment", "Therapeutic communication", "Community case review"] }, { name: 'Medical-Surgical Nursing', done: 0, topics: ["Reviewing case questions", "Organizing patient information", "Prioritization scenarios", "Continuity of care concepts", "Case review"] }],
   lesson: { title: 'Therapeutic communication', summary: 'In written review scenarios, look for responses that acknowledge the person’s concern and invite them to share more. Compare open-ended questions with responses that change the subject or assume what the person means.', example: 'In a role-play, the learner hears “I have a lot on my mind.” An open-ended reply is “What would you like to talk about first?”' },
   dues: [], classTitle: 'Community Health Nursing review', classWhen: 'Thu, Dec 10 · 7:00–8:30 PM', news: [{ t: 'New lesson: Therapeutic communication', when: 'This week' }] },

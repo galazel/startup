@@ -335,7 +335,7 @@ class Component extends DCLogic {
 constructor(props) {
 super(props);
 let c0 = learnerPackages.balance().credits, pv = ''; try { const sp = new URLSearchParams(location.search); const cq = sp.get('credits'); if (cq !== null) c0 = Number(cq) || 0; pv = sp.get('preview') || ''; } catch (e) {}
-this.state = { pv, pvAs: 'weak', credits: pv ? 146 : c0, tutor: false, pick: null, done: false, draft: '', menu: false, games: false, msgs: [
+this.state = { pv, pvAs: 'weak', credits: pv ? 146 : c0, tutor: new URLSearchParams(location.search).get('tutor') === '1', pick: null, done: false, draft: '', menu: false, games: false, msgs: [
 { me: true, text: 'Why is the inscribed angle half the central angle?' },
 { me: false, text: 'Draw the diameter through C. It splits the figure into two isosceles triangles, and each outside angle is twice its base angle — so the angle at C is half the angle at O. Your mastery here is 38%, so let’s practise:', widget: true, topic: 'Inscribed angle theorem' }
 ] };

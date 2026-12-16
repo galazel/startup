@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebyu — Educator profile</title>
 <script src="./support.js?v=4"></script>
-<script src="./program-catalog.js?v=6"></script>
-<script src="./educator-directory.js"></script>
+<script src="./program-catalog.js?v=7"></script>
+<script src="./educator-directory.js?v=3"></script>
 <script src="./video-bookmarks.js"></script>
 <script src="./rebyu-cart.js?v=2"></script>
 </head>
@@ -194,7 +194,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <span style="font-weight: 800; font-size: 18px">Instructors</span>
 <sc-for list="{{ team }}" as="t" hint-placeholder-count="3"><div style="display: flex; gap: 10px; align-items: center"><span style="width: 40px; height: 40px; border-radius: 50%; background: {{ t.bg }}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px">{{ t.ini }}</span><div><div style="font-weight: 700">{{ t.name }}</div><div style="font-size: 12px; color: #4A5270">{{ t.role }}</div></div></div></sc-for>
 </div>
-<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 10px"><span style="font-weight: 700">Upcoming live class</span><span style="font-size: 14px; color: #4A5270">UPCAT Math Q&amp;A · Thu, Dec 4 · 7:00 PM</span><a href="Calendar.dc.html" style="font-weight: 700; font-size: 14px">Add to calendar</a></div>
+<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 10px"><span style="font-weight: 700">Upcoming live class</span><span style="font-size: 14px; color: #4A5270">NLE Q&amp;A: Medical-surgical nursing · Thu, Dec 4 · 7:00 PM</span><a href="Calendar.dc.html" style="font-weight: 700; font-size: 14px">Add to calendar</a></div>
 <div style="background: #FFF4D1; border-radius: 22px; padding: 20px; font-size: 14px; line-height: 1.5">Identity verified by Rebyu. Check each program’s details before enrolling; Rebyu never guarantees a passing result.</div>
 <div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 12px"><span style="font-weight: 800; font-size: 18px">Tags</span><div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ tags }}" as="t" hint-placeholder-count="8"><span style="padding: 6px 11px; border-radius: 999px; background: #F0F2F7; font-size: 13px; font-weight: 600">{{ t }}</span></sc-for></div></div>
 </sc-if>
@@ -206,7 +206,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <main style="flex:999 1 560px;min-width:0;box-sizing:border-box;padding:clamp(16px,3vw,32px);display:grid;align-content:start;gap:22px">
 <dc-import name="AppToolbar" hint-size="100%,46px"></dc-import>
 <a href="{{ programsHref }}" style="justify-self:start;font-size:14px;font-weight:700;text-decoration:none">← {{ educator.name }} programs</a>
-<div style="display: flex; gap: 6px; align-items: center; background: #FFFFFF; border: 1px dashed #C4CAD9; border-radius: 14px; padding: 4px 4px 4px 12px; align-self: flex-start; flex-wrap: wrap"><span style="font-size: 12px; font-weight: 700; color: #5A6280">Preview state</span><a href="EducatorProfile.dc.html?educator=bituin&program=reading-bootcamp&delivery=Online" style="padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; text-decoration: none; background: #3B3FD8; color: #FFFFFF;">Not enrolled</a><a href="MyPrograms.dc.html?open=0" style="padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; text-decoration: none; background: transparent; color: #4A5270;">Enrolled · diagnostic</a><a href="MyPrograms.dc.html?open=1" style="padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; text-decoration: none; background: transparent; color: #4A5270;">Learning path</a></div>
+<div style="display: flex; gap: 6px; align-items: center; background: #FFFFFF; border: 1px dashed #C4CAD9; border-radius: 14px; padding: 4px 4px 4px 12px; align-self: flex-start; flex-wrap: wrap"><span style="font-size: 12px; font-weight: 700; color: #5A6280">Preview state</span><a href="EducatorProfile.dc.html?educator=bituin&program=nle-review&delivery=Online" style="padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; text-decoration: none; background: #3B3FD8; color: #FFFFFF;">Not enrolled</a><a href="MyPrograms.dc.html?open=0" style="padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; text-decoration: none; background: transparent; color: #4A5270;">Enrolled · diagnostic</a><a href="MyPrograms.dc.html?open=1" style="padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; text-decoration: none; background: transparent; color: #4A5270;">Learning path</a></div>
 <dc-import name="CourseHeader" course="{{ previewHeader }}"></dc-import>
 <dc-import name="CoursePreview" config="{{ previewConfig }}"></dc-import>
 </main>
@@ -220,7 +220,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div role="radiogroup" aria-label="Your rating" style="display: flex; gap: 6px; justify-content: center"><sc-for list="{{ stars }}" as="st" hint-placeholder-count="5"><button type="button" role="radio" aria-checked="{{ st.on }}" aria-label="{{ st.label }}" onClick="{{ st.pick }}" style="{{ st.style }}">★</button></sc-for></div>
 <span style="text-align: center; font-weight: 700; color: #4A5270">{{ starWord }}</span>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Review (optional)<textarea rows="3" value="{{ review }}" onChange="{{ onReview }}" placeholder="What helped you most? How were the lessons, mock exams and live Q&amp;A?" style="border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 10px 12px; font: inherit; font-weight: 500; resize: vertical"></textarea></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Program you took<select style="height: 44px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 10px; font: inherit; font-weight: 600; background: #FFFFFF"><option>UPCAT Full Review 2027</option><option>ACET Math Sprint</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Program you took<select style="height: 44px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 10px; font: inherit; font-weight: 600; background: #FFFFFF"><option>Nursing Licensure Exam (NLE) Review</option><option>Civil Engineering Licensure Exam Review</option></select></label>
 <button type="button" onClick="{{ submitRate }}" disabled="{{ noStars }}" style="{{ submitStyle }}">{{ submitLabel }}</button>
 </div>
 </div>
@@ -321,7 +321,7 @@ const details = [
   ['Location', educator.place],
   ['Learners', educator.learnerLabel],
 ];
-if (isBituin) details.push(['Price range', '₱950 – ₱4,500'], ['Branches', 'Quezon City, Cebu'], ['Founded', '2019']);
+if (isBituin) details.push(['Price range', '₱6,500 – ₱15,000'], ['Branches', 'Quezon City, Cebu'], ['Founded', '2019']);
 const profileUrl = new URL(educator.href, location.href).href;
 const co = this.state.co || null;
 const programId = params.get('program');
@@ -396,7 +396,7 @@ hasPrograms: offering.length > 0, programFormat, programsHref: programsUrl.href,
 emptyPrograms: offering.length ? 'No programs match this format.' : 'Program details for this educator are unavailable in the prototype.',
 selectProgramFormat: event => this.setState({ programFormat: event.target.value }),
 bannerColor: isBituin ? '#8E91FF' : educator.color,
-profileSubtitle: isBituin ? 'UPCAT, DOST-SEI and ACET review since 2019' : educator.description,
+profileSubtitle: isBituin ? 'Board exam reviews for nursing, engineering, LET, criminology and CPA since 2019' : educator.description,
 moreCenters: educatorDirectory.list.filter(item => item.kind === 'Review Center' && item.id !== educator.id),
 tags: [...educator.tags, 'Mock exams', 'Live classes', 'Math', 'Science', 'Scholarship', educator.place],
 details: details.filter(([, value]) => value).map(([k, v]) => ({ k, v })),
@@ -417,10 +417,10 @@ toggleSave: () => this.setState({ saved: !this.state.saved }), savePressed: rs.s
 dist: [[5, 241], [4, 52], [3, 12], [2, 4], [1, 3]].map(([n, c]) => ({ n, c, w: Math.round(c / 241 * 100) })),
 draft: rs.draft, onDraft: (e) => this.setState({ draft: e.target.value }),
 post: () => { const t = this.state.draft.trim(); if (t) this.setState({ posted: [t, ...this.state.posted], draft: '' }); },
-reviews: rs.posted.map(t => ['You', 'JD', '#FFC93C', 'UPCAT Full Review 2027 · enrolled', 'Just now', rs.myStars || 5, t, 0, '', '']).concat([
-['Bea Ramos', 'BR', '#ECEDFF', 'Passed UPCAT 2026 · UPCAT Full Review', 'Nov 14', 5, 'The weekly mocks felt exactly like the real thing. Ma’am Bituin’s Thursday Q&A cleared up circles and arcs for me. Salamat po!', 24, 'Congratulations, Bea! Proud of you. See you as a mentor next batch?', 'Nov 16'],
-['Paolo Reyes', 'PR', '#DDF5EF', 'ACET Math Sprint', 'Oct 5', 4, 'Great math drills. I wish the reading section had more practice sets, but the explanations after every mock are really clear.', 11, 'Thanks, Paolo. Two more reading sets are coming in January.', 'Oct 7'],
-['Kim Santos', 'KS', '#FFEDDF', 'DOST-SEI Science Intensive', 'Sep 21', 5, 'Affordable and organized. The study plan kept me on track even with school.', 6, '', '']
+reviews: rs.posted.map(t => ['You', 'JD', '#FFC93C', 'Nursing Licensure Exam (NLE) Review · enrolled', 'Just now', rs.myStars || 5, t, 0, '', '']).concat([
+['Bea Ramos', 'BR', '#ECEDFF', 'Passed the NLE, November 2026 · NLE Review', 'Nov 14', 5, 'The mock boards felt exactly like the real thing. Ma’am Joy’s Thursday Q&A cleared up med-surg for me. Salamat po!', 24, 'Congratulations, Bea! Proud of you. See you as a mentor next batch?', 'Nov 16'],
+['Paolo Reyes', 'PR', '#DDF5EF', 'Civil Engineering Licensure Exam Review', 'Oct 5', 4, 'Great worked solutions for structural design. I wish hydraulics had more practice sets, but the explanations after every mock are really clear.', 11, 'Thanks, Paolo. Two more hydraulics sets are coming in January.', 'Oct 7'],
+['Kim Santos', 'KS', '#FFEDDF', 'CPA Licensure Exam Review', 'Sep 21', 5, 'Organized and easy to follow. The study plan kept me on track even while working.', 6, '', '']
 ]).map(([name, ini, bg, role, date, n, text, ups, reply, replyDate], i) => { const on = !!rs.helpful[i]; return { name, ini, bg, role, date, stars: '★'.repeat(n) + '☆'.repeat(5 - n), text, ups: ups + (on ? 1 : 0), reply, replyDate,
 up: () => this.setState({ helpful: { ...this.state.helpful, [i]: !this.state.helpful[i] } }),
 upStyle: 'padding: 4px 10px; border-radius: 8px; font: inherit; font-size: 12px; cursor: pointer; ' + (on ? 'background: #ECEDFF; border: 1px solid #3B3FD8; color: #3B3FD8;' : 'background: #FFFFFF; border: 1px solid #E3E7F0;') }; }),

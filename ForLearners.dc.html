@@ -112,7 +112,7 @@ to{transform:translateX(0)}
 @media(max-width:760px){.el-steps-six{grid-template-columns:1fr}}
 @media(max-width:690px){.learner-game-card{min-height:0;grid-template-columns:minmax(0,1fr)}.learner-game-preview img{height:auto;max-height:300px}}
 </style>
-<link rel="stylesheet" href="./educator-landing.css?v=2">
+<link rel="stylesheet" href="./educator-landing.css?v=3">
 </helmet>
 <div class="el" style="width: 100%">
 <dc-import name="SiteHeader" active="learners" hint-size="100%,80px"></dc-import>
@@ -181,7 +181,6 @@ to{transform:translateX(0)}
 <article id="{{ feature.panelId }}" class="learner-feature-card" role="tabpanel" aria-labelledby="{{ feature.tabId }}" hidden="{{ feature.hidden }}">
 <div class="learner-feature-stage">
 <figure class="learner-feature-screen">
-<figcaption><span aria-hidden="true">R</span>{{ feature.title }} demo</figcaption>
 <video muted loop playsinline disablepictureinpicture preload="metadata" poster="{{ feature.poster }}" src="{{ feature.video }}" aria-label="{{ feature.videoLabel }}" aria-describedby="{{ feature.videoDescriptionId }}"></video>
 </figure>
 </div>
@@ -266,25 +265,37 @@ const featuredFeatures = [
     id: 'college', title: 'College Prep',
     summary: 'Review for college entrance and scholarship exams.',
     description: 'Work through subject lessons and practice sets at your own pace. Take a diagnostic to see where to start, then build a mock exam around the topics you want to practice.',
-    videoDescription: 'Browse subjects and open the mock exam builder.'
+    videoDescription: 'Browse the College Prep subjects, then open the Mathematics learning path.'
   },
   {
     id: 'centers', title: 'Review Centers',
     summary: 'Find an online review program for your exam.',
     description: 'Browse review centers and independent educators. Check the subjects, schedule, and format to see whether a program fits how you want to study.',
-    videoDescription: 'Filter the educator directory to view review centers.'
+    videoDescription: 'Browse the Educators directory, then open a review program with its details and enroll button.'
   },
   {
     id: 'tutor-lesson', title: 'Rebyu Tutor',
     summary: 'Get help understanding the material you’re reading.',
     description: 'Open Rebyu Tutor alongside a lesson and ask for a simpler explanation. Keep the lesson and tutor conversation in view as you review.',
-    videoDescription: 'Open Rebyu Tutor beside the Requirements Collection and Analysis lesson and view a sample conversation.'
+    videoDescription: 'Open Rebyu Tutor beside the Area and perimeter lesson and view a sample conversation.'
   },
   {
     id: 'ai', title: 'AI Workspace',
     summary: 'Organize your reviewers and turn them into practice.',
     description: 'Keep your notes in workspaces for each exam or subject. Use your files to generate flashcards, quizzes, mind maps, or study games.',
-    videoDescription: 'Open the Flashcards tool in AI Workspace and see the source and format options.'
+    videoDescription: 'Open AI Workspace, then see a flashcard deck made from a reviewer.'
+  },
+  {
+    id: 'community', title: 'Community',
+    summary: 'Ask questions and share study resources.',
+    description: 'Post a question, join discussions by exam, and share decks, quizzes and mock exams from your Library. Everything shared is free to open.',
+    videoDescription: 'Scroll the Community feed with questions, shared flashcard decks and comments.'
+  },
+  {
+    id: 'videos', title: 'Videos',
+    summary: 'Watch lessons with study materials beside them.',
+    description: 'Browse lesson videos by subject, then study the quiz, flashcards and reviewer that come with each one, free for every learner.',
+    videoDescription: 'Browse the Videos page and open a lesson video with its quiz, flashcards and reviewer.'
   }
 ];
 
@@ -341,8 +352,8 @@ const tabs = featuredFeatures.map((feature, index) => {
     summaryId: 'featured-summary-' + feature.id,
     videoDescriptionId: 'featured-video-description-' + feature.id,
     videoLabel: feature.title + ' screen recording',
-    poster: 'learner-demos/' + feature.id + '.jpg',
-    video: 'learner-demos/' + feature.id + '.webm',
+    poster: 'learner-demos/' + feature.id + '.jpg?v=3',
+    video: 'learner-demos/' + feature.id + '.webm?v=3',
     tabId: 'featured-tab-' + feature.id,
     panelId: 'featured-panel-' + feature.id,
     selected: String(active),
