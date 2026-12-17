@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
 <style>
 body { margin: 0; background: #F5F7FB; }
-.cheat-app { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; color: #10162F; font-family: Inter, system-ui, sans-serif; }
+.cheat-app { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 100vh; color: #10162F; font-family: Inter, system-ui, sans-serif; }
 .cheat-sidebar { background: #FFFFFF; }
 .cheat-main { min-width: 0; width: 100%; max-width: 1260px; box-sizing: border-box; padding: 30px clamp(16px, 3vw, 44px) 48px; }
 .cheat-main h1, .cheat-main h2, .cheat-main h3 { font-family: 'Bricolage Grotesque', Inter, sans-serif; line-height: 1.12; letter-spacing: -.02em; margin: 0; }
@@ -52,7 +52,6 @@ body { margin: 0; background: #F5F7FB; }
 </style>
 </helmet>
 <div class="cheat-app">
-<aside class="cheat-sidebar"><dc-import name="Sidebar" active="workspace" hint-size="100%,1000px"></dc-import></aside>
 <main class="cheat-main">
 <dc-import name="AppToolbar" spaced="true" hint-size="100%,46px"></dc-import>
 <a class="cheat-back" href="{{ backHref }}">{{ backLabel }}</a>

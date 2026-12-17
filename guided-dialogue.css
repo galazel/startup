@@ -282,3 +282,6 @@ body{margin:0;background:#f7f8fd}
 .gd-row[data-role=learner] .gd-bubble::after{right:-7px;top:auto;bottom:16px;background:var(--accent);border-radius:0 5px 0 0}
 .gd-row[data-role=tutor] .gd-bubble::before{left:-12px;top:24px;width:22px;height:22px}
 .gd-row[data-role=tutor] .gd-bubble::after{left:-9.5px;top:24px;width:22px;height:22px}
+
+/* Focus page: no sidebar */
+.gd-app{grid-template-columns:minmax(0,1fr)}
