@@ -8,6 +8,7 @@
 <script src="./reviewer-tools.js"></script>
 <script src="./guided-dialogue.js"></script>
 <script src="./tutor-guard.js"></script>
+<script src="./learner-portrait.js"></script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -29,7 +30,28 @@ body{margin:0;background:#F5F7FB}
 .gd-main p{line-height:1.6;color:#4A5270}
 .gd-top{display:grid;gap:8px;margin-block:17px 24px}
 .gd-main a{color:#3B3FD8;font-weight:700}
-.gd-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,32%);gap:18px;align-items:start}
+.gd-layout{display:grid;grid-template-columns:18% minmax(0,1fr) 18%;gap:18px;align-items:start}
+.gd-person{position:sticky;top:16px;display:grid;justify-items:center;text-align:center;gap:10px;padding:18px 6px;overflow-wrap:anywhere;min-width:0;--accent:#4545ce}
+.gd-person:last-child{--accent:#08765f}
+.gd-face{width:min(100%,154px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#e4e5ff;overflow:hidden;container-type:inline-size}
+.gd-face span{font-size:62cqw;line-height:1.3}
+.gd-person:last-child .gd-face{background:#d9f5ec}
+.gd-person small{color:var(--accent);font-weight:600}
+.gd-person[data-motion=talk] .gd-face{outline:3px solid var(--accent);outline-offset:4px}
+.gd-person[data-motion=talk] .gd-face>*{animation:gdNod .54s ease-in-out infinite alternate}
+.gd-mouth{transform-origin:center;transform-box:fill-box;transform:scaleY(.24)}
+[data-motion=talk] .gd-mouth{animation:gdTalk .22s ease-in-out infinite alternate}
+.gd-person[data-motion=talk] small::after{content:"  ı▮ı";display:inline-block;white-space:pre;animation:gdTalk .25s infinite alternate}
+@keyframes gdNod{to{transform:translateY(-3%) rotate(4deg)}}
+@keyframes gdTalk{from{transform:scaleY(.24)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){.gd-person *,.gd-person small::after{animation:none!important}}
+.gd-layout .gd-conversation{grid-template-columns:minmax(0,1fr)}
+.gd-layout .gd-messages{max-height:43vh;overflow:auto;grid-template-columns:minmax(0,1fr)}
+.gd-layout .gd-messages:empty{display:none}
+.gd-layout .gd-message{justify-self:start;max-width:92%;border-bottom-left-radius:3px}
+.gd-layout .gd-message[data-role=learner]{justify-self:end;border-radius:14px 14px 3px 14px;background:#d9f5ec}
+.gd-main .gd-topics{margin-top:20px;font-size:14px;overflow-wrap:anywhere}
+.gd-main .gd-topics ol{grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));column-gap:32px}
 .gd-conversation,.gd-topics,.gd-practice{display:grid;gap:16px;padding:22px;background:#fff;border:1px solid #E3E7F0;border-radius:22px;min-width:0}
 .gd-topics{background:#ECEDFF}
 .gd-topics ol{display:grid;gap:10px;margin:0;padding-left:22px}
@@ -52,7 +74,7 @@ body{margin:0;background:#F5F7FB}
 .gd-status:empty{display:none}
 .gd-practice{margin-top:18px}
 .gd-choice{display:block;width:100%;text-align:left}
-@media(max-width:1000px){.gd-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1050px){.gd-layout{grid-template-columns:1fr 1fr;gap:8px}.gd-person{position:static;padding:8px;gap:5px;font-size:14px}.gd-face{width:76px}.gd-conversation{grid-column:1/-1;grid-row:2;padding:15px}}
 @media(max-width:850px){.gd-app{grid-template-columns:minmax(0,1fr)}.gd-sidebar{display:none}}
 </style>
 </helmet>
@@ -63,6 +85,22 @@ body{margin:0;background:#F5F7FB}
 <a href="{{ workspaceHref }}">‹ Workspace</a>
 <header class="gd-top"><h1>Guided Dialogue</h1><p>{{ lessonTitle }}</p><sc-if value="{{ workspace }}"><p><b>Workspace</b> · {{ workspace }}</p></sc-if></header>
 <div class="gd-layout">
+<div class="gd-person" data-motion="{{ tutorMotion }}">
+<div class="gd-face">
+<svg width="100%" viewBox="0 0 160 160" aria-hidden="true">
+<path fill="#ffc738" d="M22 32l4 10 10 4-10 4-4 10-4-10-10-4 10-4zm112 40 3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+<path fill="#242051" d="M39 116Q10 17 81 18Q135 14 120 117Z"/>
+<path fill="#4842d9" d="M24 166Q28 119 77 117Q130 115 140 166"/>
+<path fill="#ffb684" d="M67 99h27v23q-12 24-27 0z"/>
+<path fill="#ffcb9c" d="M51 65Q35 54 39 75Q41 85 52 84Q57 116 88 116Q121 116 119 68L113 49Q90 54 80 39Q75 57 51 65"/>
+<g fill="none" stroke="#25204e" stroke-width="3"><circle cx="72" cy="74" r="15"/><circle cx="107" cy="74" r="14"/><path d="M87 73h6M57 71l-12-4"/></g>
+<g fill="#25204e"><ellipse cx="76" cy="74" rx="3" ry="5"/><ellipse cx="110" cy="74" rx="3" ry="5"/></g>
+<path class="gd-mouth" fill="#852e47" d="M80 94Q90 97 101 94Q92 116 80 94"/>
+<path fill="white" d="M65 117l16 16-14 11-12-22zm31 0-15 16 14 11 11-22z"/>
+<circle cx="43" cy="83" r="4" fill="#ffc738"/>
+</svg>
+</div><h3>Rebyu Tutor</h3><small>{{ tutorLabel }}</small>
+</div>
 <section class="gd-conversation" aria-labelledby="dialogue-title">
 <h2 id="dialogue-title">{{ panelTitle }}</h2>
 <sc-if value="{{ idle }}"><p>Answer one question at a time and finish with a summary.</p></sc-if>
@@ -71,7 +109,7 @@ body{margin:0;background:#F5F7FB}
 <sc-if value="{{ blocked }}"><p role="alert">{{ gateMessage }}</p><sc-if value="{{ needsCredits }}"><a href="Upgrade.dc.html?product=credits">View AI credits</a></sc-if></sc-if>
 <div class="gd-messages" aria-label="Dialogue transcript">
 <sc-for list="{{ messages }}" as="m"><div class="gd-message" data-role="{{ m.role }}"><b>{{ m.speaker }}</b><p>{{ m.content }}</p><sc-if value="{{ m.source }}"><small>Source: {{ m.source }}</small></sc-if></div></sc-for>
-<sc-if value="{{ busy }}"><div class="gd-message"><b>Tutor</b><p>{{ streaming }}</p></div></sc-if>
+<sc-if value="{{ busy }}"><div class="gd-message"><b>Rebyu Tutor</b><p>{{ streaming }}</p></div></sc-if>
 </div>
 <sc-if value="{{ busy }}"><div class="gd-actions"><button type="button" class="gd-btn" onClick="{{ cancel }}">Stop response</button></div></sc-if>
 <sc-if value="{{ canReply }}"><form class="gd-form" onSubmit="{{ reply }}">
@@ -85,13 +123,17 @@ body{margin:0;background:#F5F7FB}
 </sc-if>
 <div role="status" class="gd-status">{{ status }}</div>
 </section>
+<div class="gd-person" data-motion="{{ learnerMotion }}">
+<div class="gd-face"><span aria-hidden="true">{{ portrait }}</span></div>
+<h3>{{ learnerName }}</h3><small>{{ learnerLabel }}</small>
+</div>
+</div>
 <aside class="gd-topics" aria-labelledby="dialogue-topics">
 <h2 id="dialogue-topics">{{ topicsLabel }}</h2>
 <ol><sc-for list="{{ topics }}" as="topic" hint-placeholder-count="3"><li><b>{{ topic.title }}</b><small>{{ topic.state }}</small></li></sc-for></ol>
 <sc-if value="{{ reviewerSources }}"><p>{{ reviewerSources }}</p></sc-if>
 <p>Completed transcripts are saved in this browser.</p>
 </aside>
-</div>
 <sc-if value="{{ hasPractice }}">
 <section class="gd-practice" aria-labelledby="dialogue-practice">
 <h2 id="dialogue-practice">Practice what you covered</h2>
@@ -117,6 +159,7 @@ class Component extends DCLogic {
     super(props);
     this.state = { messages: [], covered: [], index: 0, mode: 'idle', draft: '', busy: false, streaming: '', status: '', summary: '', practice: noPractice };
     this.controller = null;
+    this.profile = window.learnerPortrait.read();
     const params = new URLSearchParams(location.search);
     this.workspace = params.get('ws')?.trim() || '';
     const reviewerTools = window.rebyuReviewerTools;
@@ -163,7 +206,8 @@ class Component extends DCLogic {
     const controller = new AbortController();
     this.controller = controller;
     let streamed = '';
-    this.setState({ busy: true, streaming: '', status: 'Tutor response in progress.' });
+    clearTimeout(this.typingTimer);
+    this.setState({ busy: true, typing: false, pending: history, streaming: '', status: 'Tutor response in progress.' });
     try {
       const result = await guide.request(action, { index: st.index, covered: st.covered, history: history.slice(-40) }, controller.signal, chunk => {
         if (this.controller !== controller) return;
@@ -194,7 +238,13 @@ class Component extends DCLogic {
     this.setState({ busy: false, streaming: '', status: 'Response stopped.' });
   }
 
-  componentWillUnmount() { this.controller?.abort(); }
+  componentDidUpdate() {
+    if (!this.state.busy && this.state.messages === this.lastMessages) return;
+    this.lastMessages = this.state.messages;
+    const log = document.querySelector('.gd-messages');
+    if (log) log.scrollTop = log.scrollHeight;
+  }
+  componentWillUnmount() { clearTimeout(this.typingTimer); this.controller?.abort(); }
 
   practiceVals() {
     const { practice, covered, mode } = this.state;
@@ -234,9 +284,18 @@ class Component extends DCLogic {
       canStart: idle && !st.busy && !gate.blocked && guide.topics.length > 0, canReply: active && !st.busy && !gate.blocked && st.index < guide.topics.length,
       canSummarize: active && !st.busy && !gate.blocked, emptyDraft: !st.draft.trim(), draft: st.draft,
       topics: guide.topics.map((title, i) => ({ title, state: st.covered.includes(i) ? 'Covered' : active && i === st.index ? 'In progress' : 'Upcoming' })),
-      messages: st.messages.map(m => ({ ...m, speaker: m.role === 'learner' ? 'You' : 'Tutor' })),
+      portrait: window.learnerPortrait.avatars[this.profile.avatar],
+      learnerName: [this.profile.first,this.profile.last].join(' ').trim() || 'You',
+      learnerMotion: st.typing ? 'talk' : 'idle', learnerLabel: st.typing ? 'Typing…' : 'You',
+      tutorMotion: st.busy ? 'talk' : 'idle', tutorLabel: st.busy ? 'Typing…' : active ? 'Listening' : 'Study partner',
+      messages: (st.busy ? st.pending : st.messages).map(m => ({ ...m, speaker: m.role === 'learner' ? 'You' : 'Rebyu Tutor' })),
       start: () => this.turn('start'), finish: () => this.turn('summary'), cancel: () => this.cancelTurn(),
-      changeDraft: event => this.setState({ draft: event.target.value }),
+      changeDraft: event => {
+        clearTimeout(this.typingTimer);
+        const draft = event.target.value;
+        this.setState({ draft, typing: !!draft });
+        this.typingTimer = setTimeout(() => this.setState({ typing: false }), 850);
+      },
       reply: event => { event.preventDefault(); this.turn('reply'); }
     };
   }

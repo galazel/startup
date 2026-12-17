@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebyu — Account settings</title>
+<script src="./learner-portrait.js"></script>
 <script src="./support.js?v=5"></script>
 <script src="./gift-ledger.js?v=2"></script>
 </head>
@@ -218,6 +219,7 @@ constructor(props) {
 super(props);
 const tab = new URLSearchParams(location.search).get('tab');
 this.state = { tab: T.some(([id]) => id === tab) ? tab : 'profile', inTok: 6000, outTok: 1000, first: 'Juan', last: 'Dela Cruz', saved: false, avatar: 0, avatarsOpen: false, cancelled: false, signedOut: false, requested: false,
+...window.learnerPortrait.read(),
 prefs: { 0: true, 1: true, 2: true, 3: false, 4: true } };
 }
 renderVals() {
@@ -231,7 +233,7 @@ const tabs = T.map(([id, label, icon]) => ({ label, icon, current: st.tab === id
   this.setState({ tab: id });
 },
 style: 'padding: 10px 14px; border-radius: 12px; border: 0; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; ' + (st.tab === id ? 'background: #ECEDFF; color: #3B3FD8;' : 'background: transparent; color: #4A5270;') }));
-const AV = ['🦉', '🐯', '🐢', '🦊', '🐼', '🐬', '🦁', '🐧'];
+const AV = window.learnerPortrait.avatars;
 const avatars = AV.map((e, i) => ({ e, label: 'Use avatar ' + (i + 1), pick: () => this.setState({ avatar: i, avatarsOpen: false }),
 style: 'height: 70px; border-radius: 16px; font-size: 34px; cursor: pointer; ' + (st.avatar === i ? 'background: #FFF4D1; border: 2px solid #C89A00;' : 'background: #F5F7FB; border: 1px solid #E3E7F0;') }));
 const L = [[5, 'Rising Reviewer', '600 XP'], [6, 'Focused Learner', '900 XP'], [7, 'Steady Scholar', '1,200 XP'], [8, 'Exam Strategist', '1,500 XP'], [9, 'Topnotcher Track', '2,000 XP']];
@@ -281,7 +283,7 @@ return { ...planVals, split, log, usageCsv, passStatus,
 tabs, isProfile: st.tab === 'profile', isAccount: st.tab === 'account', isAi: st.tab === 'ai', isBilling: st.tab === 'billing', isNotif: st.tab === 'notifications', isSecurity: st.tab === 'security',
 fullName: (st.first + ' ' + st.last).trim(), first: st.first, last: st.last,
 onFirst: e => this.setState({ first: e.target.value, saved: false }), onLast: e => this.setState({ last: e.target.value, saved: false }),
-saveProfile: () => this.setState({ saved: true }), saveProfileLabel: st.saved ? 'Profile updated ✓' : 'Save profile',
+saveProfile: () => this.setState({ saved: window.learnerPortrait.save(st) }), saveProfileLabel: st.saved ? 'Profile updated ✓' : 'Save profile',
 avatar: AV[st.avatar], avatarBg: '#FDF1D6', avatars, avatarsOpen: st.avatarsOpen,
 openAvatars: () => this.setState({ avatarsOpen: true }), closeAvatars: () => this.setState({ avatarsOpen: false }),
 levels, achievements,

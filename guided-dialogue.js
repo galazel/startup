@@ -60,7 +60,7 @@
     if (typeof result?.text !== 'string' || !result.text.trim()) throw new Error('The tutor reply was empty.');
     const chunks = result.text.match(/\S+\s*/g) || [];
     for (let i = 0; i < chunks.length; i += 3) {
-      await new Promise(resolve => setTimeout(resolve, 26));
+      await new Promise(resolve => setTimeout(resolve, 160));
       if (signal.aborted) throw new DOMException('Reply cancelled.', 'AbortError');
       onChunk(chunks.slice(i, i + 3).join(''));
     }
