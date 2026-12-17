@@ -18,7 +18,13 @@ class Component extends DCLogic {
   renderVals() {
     const unlimited = this.props.unlimited === true || this.props.unlimited === 'true';
     const credits = Number(this.props.credits) || 0;
-    return { showAssessment: this.props.showAssessment !== false && this.props.showAssessment !== 'false', creditTitle: credits ? credits + ' AI credits' : 'No AI credits included', creditDescription: credits ? 'Use credits with Rebyu Tutor and other AI study tools. Unused credits never expire.' : 'AI credits are not included with this pass.', assessmentTitle: unlimited ? 'Unlimited assessment attempts' : 'Assessment attempts', assessmentDescription: unlimited ? 'Retake College Prep quizzes, practice sets, and mock exams as often as you like during your pass.' : 'Practice assessments are included, with standard attempt limits.' };
+    return {
+      showAssessment: String(this.props['show-assessment']) === 'true',
+      creditTitle: credits ? credits.toLocaleString('en-US') + ' AI credits' : 'No AI credits included',
+      creditDescription: credits ? 'Use credits with Rebyu Tutor and other AI study tools. Unused credits never expire.' : 'You can use your existing credits or buy a credit pack separately.',
+      assessmentTitle: unlimited ? 'Unlimited assessment attempts' : 'Assessment attempts',
+      assessmentDescription: unlimited ? 'Retake College Prep quizzes, practice sets, and mock exams as often as you like during your pass.' : 'Practice assessments are included, with standard attempt limits.'
+    };
   }
 }
 </script></body></html>

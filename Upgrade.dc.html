@@ -52,7 +52,7 @@ body{margin:0;background:#F5F7FB}
 <nav class="upgrade-mobile" aria-label="Learner navigation"><a href="Dashboard.dc.html">Dashboard</a><a href="CollegePrep.dc.html">College Prep</a><a href="Profile.dc.html?tab=ai">AI usage</a></nav>
 <dc-import name="AppToolbar" spaced="true" hint-size="100%,46px"></dc-import>
 <header class="upgrade-intro">
-<div><h1>Upgrade</h1><p>Choose a prep pass with AI credits, or buy AI credits on their own.</p></div>
+<div><h1>Upgrade</h1><p>Choose a prep pass or buy AI credits separately.</p></div>
 <div class="upgrade-balances" aria-label="Your AI credit balance"><span><b>{{ aiBalance }}</b> AI credits</span></div>
 </header>
 <sc-if value="{{ returnToResource }}" hint-placeholder-val="{{ false }}"><p><a href="{{ returnToResource }}">‹ Back to {{ resourceTitle }}</a><br><span style="font-size: 14px">This resource is included with either prep pass.</span></p></sc-if>
@@ -214,7 +214,7 @@ return {
   ...coVals, returnToResource, resourceTitle: resource?.title, aiBalance: fmt(credits),
   offerTitle: product.label, description: descriptions[product.id],
   hasPerks: !!product.balanceKey,
-  selectedCredits: fmt(selected.credits),
+  selectedCredits: selected.credits,
   selectedUnlimited: !!selected.unlimitedAttempts,
   showAssessment: product.id === 'access',
   activePass: activeUntil > Date.now()
@@ -225,7 +225,7 @@ return {
   })),
   cards: product.tiers.map(tier => ({
     title: tier.name, track: product.track,
-    days: tier.days, price: peso(tier.price), credits: fmt(tier.credits),
+    days: tier.days, price: peso(tier.price), credits: tier.credits && fmt(tier.credits),
     on: tier === selected ? 'true' : 'false', pick: () => this.setState({ tierId: tier.id })
   })),
   newBalance: fmt(credits + selected.credits) + ' AI credits',

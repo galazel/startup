@@ -76,7 +76,7 @@ a:hover{color:#272aa8}
 <section style="max-width: 1240px; margin: 0 auto; padding: clamp(32px, 5vw, 64px) 24px 24px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center">
 <span style="padding: 8px 14px; border-radius: 999px; background: #ECEDFF; color: #3B3FD8; font-weight: 700; font-size: 13px; letter-spacing: 0.08em">PRICING</span>
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(36px, 5vw, 60px); line-height: 1.02">Start free. Pay for what helps.</h1>
-<p style="margin: 0; max-width: 680px; font-size: 18px; line-height: 1.6; color: #4A5270">Studying on Rebyu is free. Prep passes include AI credits and access to shared study resources. AI credit packs are also available separately. Review centers pay a flat fee per enrolled student plus a monthly seat for each team member.</p>
+<p style="margin: 0; max-width: 680px; font-size: 18px; line-height: 1.6; color: #4A5270">Studying on Rebyu is free. Prep passes unlock shared study resources. You can also buy AI credit packs separately. Review centers pay a flat fee per enrolled student plus a monthly seat for each team member.</p>
 <div role="tablist" aria-label="Who is paying" style="display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 5px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E3E7F0">
 <sc-for list="{{ audTabs }}" as="t" hint-placeholder-count="2"><button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
 </div>
@@ -88,7 +88,7 @@ a:hover{color:#272aa8}
   <section aria-labelledby="prep-pricing">
     <div class="pricing-section-head">
       <h2 id="prep-pricing">Prep passes</h2>
-      <p>Both tracks include AI credits that never expire. While your pass is active, you can open video reviewers, quizzes, practice sets, and other attached materials, plus shared flashcards and mock exams in Community. Passes are paid once and never auto-renew.</p>
+      <p>While your pass is active, you can open video reviewers, quizzes, practice sets, and other attached materials, plus shared flashcards and mock exams in Community. Passes are paid once and never auto-renew. Any included AI credits never expire.</p>
     </div>
     <div class="pricing-tracks">
       <sc-for list="{{ passGroups }}" as="group" hint-placeholder-count="2">
@@ -102,7 +102,9 @@ a:hover{color:#272aa8}
               <div class="pricing-plan">
                 <h4>{{ pass.name }}</h4>
                 <div class="pricing-amount"><b>{{ pass.price }}</b><span>{{ pass.days }} days</span></div>
-                <p class="pricing-inclusion"><span aria-hidden="true">✓</span> {{ pass.credits }} AI credits included</p>
+                <sc-if value="{{ pass.attempts }}"><p class="pricing-inclusion">{{ pass.attempts }}</p></sc-if>
+                <sc-if value="{{ pass.credits }}"><p class="pricing-inclusion"><span aria-hidden="true">✓</span> {{ pass.credits }} AI credits included</p></sc-if>
+                <sc-if value="{{ !pass.credits }}"><p>No AI credits included</p></sc-if>
                 <a class="pricing-action pricing-action--outline" href="{{ pass.href }}" aria-label="{{ pass.aria }}">{{ pass.cta }}</a>
               </div>
             </sc-for>
@@ -240,7 +242,8 @@ return {
       ? 'Shared study resources for board exam review. Educator-led courses are priced separately.'
       : 'Unlock all six College Prep subjects, plus shared study resources.',
     passes: tiers.map(pass => ({
-      ...pass, credits: n(pass.credits), price: fmt(pass.price), href: learnerPackages.signInHref(pass, id),
+      ...pass, credits: pass.credits && n(pass.credits), price: fmt(pass.price), href: learnerPackages.signInHref(pass, id),
+      attempts: id === 'access' && (pass.unlimitedAttempts ? 'Unlimited assessment attempts' : 'Standard assessment attempt limits'),
       aria: 'Get ' + track + ' ' + pass.name.toLowerCase(), cta: 'Get ' + pass.name.split(' ')[0].toLowerCase() + ' pass'
     }))
   })),

@@ -6,7 +6,8 @@
 <title>Rebyu — Guided Dialogue</title>
 <script src="./workspace-reviewers.js"></script>
 <script src="./reviewer-tools.js"></script>
-<script src="./guided-dialogue.js"></script>
+<script src="./dialogue-activities.js"></script>
+<script src="./guided-dialogue.js?v=6"></script>
 <script src="./tutor-guard.js"></script>
 <script src="./learner-portrait.js"></script>
 <script src="./support.js"></script>
@@ -15,174 +16,232 @@
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
-<style>
-body{margin:0;background:#F5F7FB}
-.gd-app{min-height:100vh;display:grid;grid-template-columns:248px minmax(0,1fr);font-family:Inter,system-ui,sans-serif;color:#10162F}
-.gd-sidebar{background:#fff}
-.gd-main{min-width:0;padding:30px clamp(16px,3vw,42px) 48px;max-width:1240px}
-.gd-main *, .gd-main *::before{box-sizing:border-box}
-.gd-main :is(a,button,textarea):focus-visible{outline:3px solid #3B3FD8;outline-offset:3px}
-.gd-main :is(h1,h2,h3,p){margin:0}
-.gd-main :is(h1,h2,h3){font-family:'Bricolage Grotesque',Inter,sans-serif;line-height:1.12;letter-spacing:-.02em}
-.gd-main h1{font-size:clamp(35px,4.5vw,55px)}
-.gd-main h2{font-size:25px}
-.gd-main h3{font-size:19px}
-.gd-main p{line-height:1.6;color:#4A5270}
-.gd-top{display:grid;gap:8px;margin-block:17px 24px}
-.gd-main a{color:#3B3FD8;font-weight:700}
-.gd-layout{display:grid;grid-template-columns:18% minmax(0,1fr) 18%;gap:18px;align-items:start}
-.gd-person{position:sticky;top:16px;display:grid;justify-items:center;text-align:center;gap:10px;padding:18px 6px;overflow-wrap:anywhere;min-width:0;--accent:#4545ce}
-.gd-person:last-child{--accent:#08765f}
-.gd-face{width:min(100%,154px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#e4e5ff;overflow:hidden;container-type:inline-size}
-.gd-face span{font-size:62cqw;line-height:1.3}
-.gd-person:last-child .gd-face{background:#d9f5ec}
-.gd-person small{color:var(--accent);font-weight:600}
-.gd-person[data-motion=talk] .gd-face{outline:3px solid var(--accent);outline-offset:4px}
-.gd-person[data-motion=talk] .gd-face>*{animation:gdNod .54s ease-in-out infinite alternate}
-.gd-mouth{transform-origin:center;transform-box:fill-box;transform:scaleY(.24)}
-[data-motion=talk] .gd-mouth{animation:gdTalk .22s ease-in-out infinite alternate}
-.gd-person[data-motion=talk] small::after{content:"  ı▮ı";display:inline-block;white-space:pre;animation:gdTalk .25s infinite alternate}
-@keyframes gdNod{to{transform:translateY(-3%) rotate(4deg)}}
-@keyframes gdTalk{from{transform:scaleY(.24)}to{transform:scaleY(1)}}
-@media(prefers-reduced-motion:reduce){.gd-person *,.gd-person small::after{animation:none!important}}
-.gd-layout .gd-conversation{grid-template-columns:minmax(0,1fr)}
-.gd-layout .gd-messages{max-height:43vh;overflow:auto;grid-template-columns:minmax(0,1fr)}
-.gd-layout .gd-messages:empty{display:none}
-.gd-layout .gd-message{justify-self:start;max-width:92%;border-bottom-left-radius:3px}
-.gd-layout .gd-message[data-role=learner]{justify-self:end;border-radius:14px 14px 3px 14px;background:#d9f5ec}
-.gd-main .gd-topics{width:min(480px,92vw);max-height:85dvh;overflow:auto;overflow-wrap:anywhere;background:white;color:inherit;padding:26px;box-shadow:0 24px 80px #10162f33}
-.gd-topics:not([open]){display:none}
-.gd-topics::backdrop{background:#10162f80}
-.gd-topics li{padding:10px;background:#f5f7fb;border-radius:10px}
-.gd-layout .gd-person:last-child{align-self:end;position:static}
-.gd-layout .gd-message{width:fit-content;max-width:76%;background:#ecedff;border-radius:3px 18px 18px}
-.gd-layout .gd-form{order:2;justify-self:end;width:min(78%,490px);padding:14px;background:#d9f5ec;border-radius:18px 18px 3px 18px}
-.gd-form .gd-actions{justify-content:end}
-.gd-form label{text-align:right}
-.gd-form textarea{text-align:left;min-width:0}
-.gd-conversation .gd-status{order:3}
-.gd-conversation .gd-end{order:1;justify-self:start}
-.gd-end button{border:none;color:#4a5270;font-size:14px}
-.gd-conversation,.gd-topics,.gd-practice{display:grid;gap:16px;padding:22px;background:#fff;border:1px solid #E3E7F0;border-radius:22px;min-width:0}
-.gd-topics{background:#ECEDFF}
-.gd-topics ol{display:grid;gap:10px;margin:0;padding-left:22px}
-.gd-topics li::marker{color:#3B3FD8;font-weight:700}
-.gd-topics small{display:block;margin-top:3px;color:#4A5270}
-.gd-messages,.gd-form{display:grid;gap:12px}
-.gd-message{display:grid;gap:6px;padding:14px;background:#F5F7FB;border-radius:14px;overflow-wrap:anywhere}
-.gd-message p{white-space:pre-wrap;color:#10162F}
-.gd-message[data-role=learner]{background:#ECEDFF;margin-left:min(8%,36px)}
-.gd-message small{color:#4A5270}
-.gd-form label{display:grid;gap:6px;font-weight:700;font-size:14px}
-.gd-form textarea{padding:10px 12px;width:100%;min-height:88px;border:1px solid #C4CAD9;border-radius:12px;font:inherit;resize:vertical}
-.gd-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.gd-btn{min-height:44px;padding:10px 14px;border:1px solid #C4CAD9;border-radius:12px;background:#fff;color:#10162F;font:inherit;font-weight:700;cursor:pointer}
-.gd-btn-primary{background:#3B3FD8;color:#fff;border-color:#3B3FD8}
-.gd-btn:disabled{opacity:.5;cursor:default}
-.gd-summary{display:grid;gap:10px;background:#FFF4D1;border-radius:16px;padding:16px}
-.gd-summary p{white-space:pre-wrap;color:#10162F}
-.gd-status{font-size:14px;color:#4A5270}
-.gd-status:empty{display:none}
-.gd-practice{margin-top:18px}
-.gd-choice{display:block;width:100%;text-align:left}
-@media(max-width:1050px){.gd-layout{grid-template-columns:1fr 1fr;gap:8px}.gd-person{position:static;padding:8px;gap:5px;font-size:14px}.gd-face{width:76px}.gd-conversation{grid-column:1/-1;grid-row:2;padding:15px}}
-@media(max-width:850px){.gd-app{grid-template-columns:minmax(0,1fr)}.gd-sidebar{display:none}}
-@media(max-width:1050px){
- .gd-layout .gd-person:first-child{grid-column:1;justify-self:start}
- .gd-layout .gd-person:last-child{grid-column:2;grid-row:3;justify-self:end}
- .gd-layout .gd-person{display:flex;flex-wrap:wrap;grid-column:1/-1!important}
- .gd-layout .gd-person:last-child{flex-direction:row-reverse}
- .gd-layout .gd-face{width:52px}
- .gd-layout .gd-form,.gd-layout .gd-message{max-width:90%;width:90%}
-}
-</style>
+<link rel="stylesheet" href="./guided-dialogue.css?v=9">
 </helmet>
 <div class="gd-app">
 <aside class="gd-sidebar"><dc-import name="Sidebar" active="workspace" hint-size="100%,1000px"></dc-import></aside>
 <main class="gd-main">
-<dc-import name="AppToolbar" spaced="true" hint-size="100%,46px"></dc-import>
-<div class="gd-actions" style="justify-content:space-between"><a href="{{ workspaceHref }}">‹ Workspace</a><button class="gd-btn" type="button" aria-haspopup="dialog" onClick="{{ showTopics }}">{{ topicsLabel }}</button></div>
-<header class="gd-top"><h1>Guided Dialogue</h1><p>{{ lessonTitle }}</p><sc-if value="{{ workspace }}"><p><b>Workspace</b> · {{ workspace }}</p></sc-if></header>
-<div class="gd-layout">
-<div class="gd-person" data-motion="{{ tutorMotion }}">
-<div class="gd-face">
-<svg width="100%" viewBox="0 0 160 160" aria-hidden="true">
-<path fill="#ffc738" d="M22 32l4 10 10 4-10 4-4 10-4-10-10-4 10-4zm112 40 3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
-<path fill="#242051" d="M39 116Q10 17 81 18Q135 14 120 117Z"/>
-<path fill="#4842d9" d="M24 166Q28 119 77 117Q130 115 140 166"/>
-<path fill="#ffb684" d="M67 99h27v23q-12 24-27 0z"/>
-<path fill="#ffcb9c" d="M51 65Q35 54 39 75Q41 85 52 84Q57 116 88 116Q121 116 119 68L113 49Q90 54 80 39Q75 57 51 65"/>
-<g fill="none" stroke="#25204e" stroke-width="3"><circle cx="72" cy="74" r="15"/><circle cx="107" cy="74" r="14"/><path d="M87 73h6M57 71l-12-4"/></g>
-<g fill="#25204e"><ellipse cx="76" cy="74" rx="3" ry="5"/><ellipse cx="110" cy="74" rx="3" ry="5"/></g>
-<path class="gd-mouth" fill="#852e47" d="M80 94Q90 97 101 94Q92 116 80 94"/>
-<path fill="white" d="M65 117l16 16-14 11-12-22zm31 0-15 16 14 11 11-22z"/>
-<circle cx="43" cy="83" r="4" fill="#ffc738"/>
-</svg>
-</div><h3>Rebyu Tutor</h3><small>{{ tutorLabel }}</small>
-</div>
-<section class="gd-conversation" aria-labelledby="dialogue-title">
-<h2 id="dialogue-title">{{ panelTitle }}</h2>
-<sc-if value="{{ canStart }}"><p>Open <b>{{ topicsLabel }}</b> above to begin.</p></sc-if>
-<sc-if value="{{ missingReviewers }}"><p>{{ missingReviewerMessage }}</p><a href="{{ workspaceHref }}">Return to Workspace</a></sc-if>
-<sc-if value="{{ blocked }}"><p role="alert">{{ gateMessage }}</p><sc-if value="{{ needsCredits }}"><a href="Upgrade.dc.html?product=credits">View AI credits</a></sc-if></sc-if>
-<div class="gd-messages" aria-label="Dialogue transcript">
-<sc-for list="{{ messages }}" as="m"><div class="gd-message" data-role="{{ m.role }}"><b>{{ m.speaker }}</b><p>{{ m.content }}</p><sc-if value="{{ m.source }}"><small>Source: {{ m.source }}</small></sc-if></div></sc-for>
-<sc-if value="{{ busy }}"><div class="gd-message"><b>Rebyu Tutor</b><p>{{ streaming }}</p></div></sc-if>
-</div>
-<sc-if value="{{ busy }}"><div class="gd-actions"><button type="button" class="gd-btn" onClick="{{ cancel }}">Stop response</button></div></sc-if>
-<sc-if value="{{ canReply }}"><form class="gd-form" onSubmit="{{ reply }}">
-<label>Your reply<textarea value="{{ draft }}" onChange="{{ changeDraft }}" maxlength="600" placeholder="Explain your thinking…" required></textarea></label>
-<div class="gd-actions"><button type="submit" class="gd-btn gd-btn-primary" disabled="{{ emptyDraft }}">Send reply</button></div>
-</form></sc-if>
-<sc-if value="{{ canSummarize }}"><div class="gd-actions gd-end"><button type="button" class="gd-btn" onClick="{{ finish }}">End and summarize</button></div></sc-if>
-<sc-if value="{{ completed }}">
-<div class="gd-summary"><h3>Session summary</h3><p>{{ summary }}</p></div>
-<div class="gd-actions"><button type="button" class="gd-btn" onClick="{{ showTopics }}">Review topics</button></div>
-</sc-if>
-<div role="status" class="gd-status">{{ status }}</div>
+<header class="gd-header">
+  <a class="gd-btn gd-back" href="{{ workspaceHref }}" aria-label="Back to workspace" title="Back to workspace"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a>
+  <div class="gd-heading"><h1>Guided Dialogue</h1><p>{{ workspace || lessonTitle }}</p></div>
+  <div class="gd-progress" aria-live="polite">
+    <small>{{ progressLabel }}</small>
+    <h2 title="{{ currentTopic }}">{{ currentTopic }}</h2>
+    <div class="gd-track" aria-hidden="true"><sc-for list="{{ topics }}" as="topic"><i data-state="{{ topic.state }}"></i></sc-for></div>
+  </div>
+  <button class="gd-btn gd-topic-btn" type="button" aria-haspopup="dialog" aria-label="{{ topicsLabel }}" onClick="{{ showTopics }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg><span>{{ topicsLabel }}</span></button>
+  <sc-if value="{{ canSummarize }}"><button class="gd-btn gd-end" type="button" onClick="{{ finish }}" disabled="{{ busy }}" aria-label="End and summarize">End<span> and summarize</span></button></sc-if>
+</header>
+<section class="gd-room" aria-label="Lesson conversation">
+  <div class="gd-messages" role="log" tabindex="0" aria-label="Dialogue transcript" aria-busy="{{ busy ? 'true' : 'false' }}">
+    <sc-for list="{{ messages }}" as="m">
+      <sc-if value="{{ m.caption }}"><div class="gd-caption" data-note="{{ m.note ? 'true' : 'false' }}"><b>{{ m.caption }}</b><sc-if value="{{ m.detail }}"><span>{{ m.detail }}</span></sc-if></div></sc-if>
+      <sc-if value="{{ !m.caption }}">
+      <article class="gd-row" data-role="{{ m.role }}" data-motion="{{ m.motion }}" aria-label="{{ m.speaker }}">
+        <sc-if value="{{ m.tutor }}"><div class="gd-avatar"><svg class="gd-illustration" viewBox="0 0 160 160" aria-hidden="true">
+  <circle cx="80" cy="80" r="80" fill="#e5e2ff"/>
+  <path fill="#ffd053" d="M132 26l3 10 9 3-9 3-3 10-3-10-9-3 9-3ZM19 82l2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/>
+  <path fill="#27234e" d="M42 116C20 111 29 89 27 68 23 15 84 4 110 28 135 46 116 73 125 91Q137 111 112 120Z"/>
+  <path fill="#5146d7" d="M17 164Q17 119 67 115L94 115Q137 118 148 164"/>
+  <path fill="#766cf1" d="M23 148Q44 111 72 122L52 127 35 155Z"/>
+  <path fill="#e79872" d="M66 94H96V119L83 135 65 119Z"/>
+  <path fill="#fff" d="M65 110L83 134 60 128 54 118ZM96 112L83 134 105 125 107 118Z"/>
+  <g class="gd-head">
+    <path fill="#292450" d="M45 45C14 42 22 6 46 7Q67 8 65 30Z"/>
+    <path d="M32 25Q35 15 45 15" stroke="#51457b" fill="none" stroke-width="4" stroke-linecap="round"/>
+    <path d="M34 48Q43 28 63 25" stroke="#ffbf4a" stroke-width="6" stroke-linecap="round"/>
+    <path d="M39 74Q27 17 84 17 129 18 123 65L117 81 64 96Z" fill="#292450"/>
+    <path fill="#ffbf90" d="M54 65Q37 54 39 71Q41 84 55 83Q61 110 91 110Q122 109 121 72L119 54Q108 54 97 39Q84 56 57 57Z"/>
+    <path d="M48 74Q46 66 53 71" stroke="#d57961" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+    <circle cx="46" cy="82" r="4.6" fill="#ffca3a"/>
+    <path d="M63 57Q69 53 77 55M103 54Q110 52 115 55" fill="none" stroke="#48314a" stroke-width="3" stroke-linecap="round"/>
+    <g fill="#ff937d"><ellipse cx="68" cy="83" rx="7" ry="3.5"/><ellipse cx="113" cy="83" rx="6" ry="3.5"/></g>
+    <g fill="#261f46" class="gd-eyes"><ellipse cx="78" cy="71" rx="3.3" ry="5.5"/><ellipse cx="111" cy="71" rx="3.3" ry="5.5"/></g>
+    <path d="M94 72L98 79 93 80" fill="none" stroke="#ce795d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <g stroke="#252044" stroke-width="3" fill="none"><circle cx="74" cy="70" r="15"/><circle cx="110" cy="70" r="14"/><path d="M89 68Q92 65 96 68M59 68L49 65"/></g>
+    <path class="gd-mouth" d="M81 89Q91 94 102 88Q95 107 81 89Z" fill="#702e45" stroke="#702e45" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M46 49Q53 33 71 30" fill="none" stroke="#4c4175" stroke-width="4" stroke-linecap="round"/>
+    <path fill="#ffcf44" d="M51 35l3 6 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/>
+  </g>
+  <path stroke="#362daf" fill="none" stroke-width="3" d="M50 161l-2-17m72 17-4-18"/>
+  <circle cx="84" cy="144" r="2.8" fill="#ffce46"/>
+</svg></div></sc-if>
+        <div class="gd-copy">
+          <div class="gd-bubble">
+            <sc-if value="{{ m.tutor }}"><div class="gd-speaker">{{ m.speaker }}<sc-if value="{{ m.live }}"><span class="gd-wave" aria-label="Typing"><i></i><i></i><i></i></span></sc-if></div></sc-if>
+            <sc-if value="{{ m.activity }}"><div class="gd-activity">{{ m.retry ? 'Try again · ' : '' }}{{ m.activity }}</div></sc-if>
+            <p class="{{ m.question ? 'gd-question' : '' }}">{{ m.content }}</p>
+            <sc-if value="{{ m.arrange }}">
+              <ol class="gd-steps" aria-label="Drag steps or use the arrow buttons to reorder">
+                <sc-for list="{{ steps }}" as="step">
+                  <li draggable="true" onDragStart="{{ step.drag }}" onDragOver="{{ dragOver }}" onDrop="{{ step.drop }}" onDragEnd="{{ dragEnd }}">
+                    <svg width="14" height="20" viewBox="0 0 14 20" fill="currentColor" aria-hidden="true"><circle cx="4" cy="4" r="1.6"/><circle cx="10" cy="4" r="1.6"/><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="4" cy="16" r="1.6"/><circle cx="10" cy="16" r="1.6"/></svg>
+                    <span>{{ step.text }}</span>
+                    <button type="button" aria-label="{{ step.upLabel }}" disabled="{{ step.first }}" onClick="{{ step.up }}">↑</button>
+                    <button type="button" aria-label="{{ step.downLabel }}" disabled="{{ step.last }}" onClick="{{ step.down }}">↓</button>
+                  </li>
+                </sc-for>
+              </ol>
+            </sc-if>
+            <sc-if value="{{ m.confidence }}"><small>{{ m.confidence }}</small></sc-if>
+            <sc-if value="{{ m.source }}"><small><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H5v20h14V7l-5-5v5h5M9 12h6m-6 4h5"/></svg>{{ m.source }}</small></sc-if>
+            <sc-if value="{{ m.welcome }}"><button type="button" class="gd-btn gd-primary" onClick="{{ showTopics }}">{{ topicsLabel }} <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></sc-if>
+          </div>
+        </div>
+        <sc-if value="{{ !m.tutor }}"><div class="gd-avatar gd-portrait" aria-hidden="true" title="{{ learnerName }}">{{ portrait }}</div></sc-if>
+      </article>
+      </sc-if>
+    </sc-for>
+    <sc-if value="{{ completed }}">
+      <section class="gd-summary" aria-labelledby="gd-summary-title">
+        <div class="gd-summary-heading">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="18" rx="3"/><rect x="8" y="2" width="8" height="4" rx="1.5" fill="white"/><path d="m8 14 3 3 5-6"/></svg>
+          <h2 id="gd-summary-title">Session summary</h2>
+        </div>
+        <p>{{ summary }}</p>
+        <sc-if value="{{ assessment }}">
+          <div class="gd-scores">
+            <div class="gd-scores-head"><b>Rubric</b><span>{{ assessment.total }} / {{ assessment.max }}</span></div>
+            <sc-for list="{{ assessment.scores }}" as="s">
+              <div class="gd-score">
+                <div class="gd-score-top"><b>{{ s.criterion }}</b><span>{{ s.level }} · {{ s.label }}</span></div>
+                <div class="gd-bars" data-level="{{ s.level }}" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                <p>{{ s.description }}</p>
+                <sc-if value="{{ s.evidence }}"><q>{{ s.evidence }}</q></sc-if>
+              </div>
+            </sc-for>
+          </div>
+          <div class="gd-feedback">
+            <sc-if value="{{ hasStrengths }}"><div><h3>Strengths</h3><ul><sc-for list="{{ assessment.strengths }}" as="x"><li>{{ x }}</li></sc-for></ul></div></sc-if>
+            <sc-if value="{{ hasImprovements }}"><div><h3>Areas for improvement</h3><ul><sc-for list="{{ assessment.improvements }}" as="x"><li>{{ x }}</li></sc-for></ul></div></sc-if>
+          </div>
+        </sc-if>
+        <small role="status">{{ status }}</small>
+        <div class="gd-actions"><button type="button" class="gd-btn gd-primary" onClick="{{ restart }}">{{ viewing ? 'New dialogue' : 'Try again' }}</button><sc-if value="{{ viewing }}"><button type="button" class="gd-btn" onClick="{{ showTopics }}">All dialogues</button></sc-if></div>
+      </section>
+    </sc-if>
+  </div>
+  <sc-if value="{{ !completed }}">
+  <div class="gd-bottom">
+    <sc-if value="{{ missingReviewers }}"><p>{{ missingReviewerMessage }}</p><a href="{{ workspaceHref }}">Return to Workspace</a></sc-if>
+    <sc-if value="{{ blocked }}"><p role="alert">{{ gateMessage }}</p><sc-if value="{{ needsCredits }}"><a href="Upgrade.dc.html?product=credits">View AI credits</a></sc-if></sc-if>
+    <div role="status" class="gd-status">{{ status }}</div>
+    <div class="gd-reply" data-motion="{{ learnerMotion }}">
+      <sc-if value="{{ arranging }}"><button type="button" class="gd-btn gd-hint" onClick="{{ askHint }}">✦ Hint</button><button type="button" class="gd-btn gd-primary" onClick="{{ submitOrder }}">Check order</button></sc-if>
+      <sc-if value="{{ confidencePending }}">
+        <div class="gd-check" role="group" aria-labelledby="gd-confidence">
+          <div><strong id="gd-confidence">How sure are you?</strong><button class="gd-edit" type="button" onClick="{{ editAnswer }}">Edit answer</button></div>
+          <div><sc-for list="{{ confidenceChoices }}" as="choice"><button class="gd-btn" type="button" onClick="{{ choice.choose }}">{{ choice.label }}</button></sc-for></div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ selfCheck }}">
+        <div class="gd-check" role="group" aria-labelledby="gd-compare">
+          <strong id="gd-compare">Did you get the key idea?</strong>
+          <div><button class="gd-btn" type="button" onClick="{{ retry }}">Review again</button><button class="gd-btn gd-primary" type="button" onClick="{{ understood }}">Got it</button></div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ showComposer }}">
+        <div class="gd-compose">
+        <sc-if value="{{ showTips }}"><div class="gd-tips"><sc-for list="{{ tips }}" as="tip"><span>{{ tip }}</span></sc-for><sc-if value="{{ wordCount }}"><em>{{ wordCount }}</em></sc-if></div></sc-if>
+        <form class="gd-form" onSubmit="{{ reply }}">
+          <sc-if value="{{ canHint }}"><button type="button" class="gd-hint-chip" onClick="{{ askHint }}" title="Get a clue without the answer">✦ Hint</button></sc-if>
+          <textarea aria-label="Your reply" rows="1" value="{{ busy ? '' : draft }}" readonly="{{ busy }}" onChange="{{ changeDraft }}" onKeyDown="{{ composeKey }}" maxlength="600" placeholder="{{ busy ? 'Rebyu Tutor is typing…' : placeholder }}" required></textarea>
+          <sc-if value="{{ busy }}"><button type="button" class="gd-send" onClick="{{ cancel }}" title="Stop response" aria-label="Stop response"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="14" height="14" rx="3"/></svg></button></sc-if>
+          <sc-if value="{{ !busy }}"><button type="button" class="gd-mic" data-on="{{ listening ? 'true' : 'false' }}" onClick="{{ toggleVoice }}" title="{{ listening ? 'Stop voice input' : 'Answer by voice' }}" aria-label="{{ listening ? 'Stop voice input' : 'Answer by voice' }}" aria-pressed="{{ listening ? 'true' : 'false' }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></sc-if>
+          <sc-if value="{{ !busy }}"><button type="submit" class="gd-send" title="Send reply" aria-label="Send reply" disabled="{{ emptyDraft }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button></sc-if>
+        </form>
+        <sc-if value="{{ listening }}"><p class="gd-listening" role="status"><i></i>Listening… speak your answer, then tap the mic to stop.</p></sc-if>
+        <sc-if value="{{ guardNote }}"><p class="gd-guard" role="alert">{{ guardNote }}</p></sc-if>
+        </div>
+      </sc-if>
+      <sc-if value="{{ allCovered }}"><button class="gd-btn gd-primary" onClick="{{ finish }}">View summary <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></sc-if>
+      <div class="gd-me" title="{{ learnerName }}"><div class="gd-avatar gd-portrait"><span aria-hidden="true">{{ portrait }}</span></div><b>{{ learnerLabel }}</b></div>
+    </div>
+  </div>
+  </sc-if>
 </section>
-<div class="gd-person" data-motion="{{ learnerMotion }}">
-<div class="gd-face"><span aria-hidden="true">{{ portrait }}</span></div>
-<h3>{{ learnerName }}</h3><small>{{ learnerLabel }}</small>
-</div>
-</div>
 <dialog class="gd-topics" aria-labelledby="dialogue-topics">
-<h2 id="dialogue-topics">{{ topicsLabel }}</h2>
-<sc-if value="{{ canStart }}"><p>Answer one question at a time and finish with a summary.</p></sc-if>
-<ol><sc-for list="{{ topics }}" as="topic" hint-placeholder-count="3"><li><b>{{ topic.title }}</b><small>{{ topic.state }}</small></li></sc-for></ol>
-<sc-if value="{{ reviewerSources }}"><p>{{ reviewerSources }}</p></sc-if>
-<p>Completed transcripts are saved in this browser.</p>
-<sc-if value="{{ missingReviewers }}"><p>{{ missingReviewerMessage }}</p></sc-if>
-<sc-if value="{{ blocked }}"><p>{{ gateMessage }}</p></sc-if>
-<div class="gd-actions" style="justify-content:flex-end">
-<button type="button" class="gd-btn" onClick="{{ closeTopics }}">Close</button>
-<sc-if value="{{ canStart }}"><button type="button" class="gd-btn gd-btn-primary" onClick="{{ start }}">Start dialogue</button></sc-if>
-</div>
+  <div class="gd-dialog-inner">
+    <div class="gd-modal-top"><div class="gd-book"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg></div><button class="gd-close" type="button" aria-label="Close topics" onClick="{{ closeTopics }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+    <h2 id="dialogue-topics" tabindex="-1" autofocus>{{ topicsLabel }}</h2>
+    <p>{{ workspace || lessonTitle }}</p>
+    <sc-if value="{{ canStart }}">
+    <div class="gd-intro">
+      <div class="gd-intro-kicker">Feynman technique · Teach it back</div>
+      <p>If you can explain an idea simply, you understand it. If you can’t, the gaps show you exactly what to review.</p>
+      <ol class="gd-how">
+        <li><i>1</i><div><b>Rebyu picks one idea</b><span>and asks it a different way each time: apply it, spot the mistake, arrange the steps, compare, or explain it simply.</span></div></li>
+        <li><i>2</i><div><b>You explain it simply</b><span>in plain words, as if teaching a friend who has never heard of it.</span></div></li>
+        <li><i>3</i><div><b>You get gap feedback</b><span>what was right, what was missing, and when the topic comes back for review.</span></div></li>
+      </ol>
+      <div class="gd-chips"><span>About 10 minutes</span><span>Summary + rubric at the end</span><span>Stuck? Tap Hint</span></div>
+      <div class="gd-rubric">
+        <button type="button" onClick="{{ toggleRubric }}" aria-expanded="{{ rubricOpen ? 'true' : 'false' }}">How you’ll be assessed <span>{{ rubricOpen ? 'Hide rubric' : 'View rubric' }}</span></button>
+        <sc-if value="{{ rubricOpen }}"><div class="gd-rubric-body"><sc-for list="{{ rubric }}" as="r"><div><b>{{ r.criterion }}</b><ol><sc-for list="{{ r.rows }}" as="row"><li><strong>{{ row.label }}:</strong> {{ row.text }}</li></sc-for></ol></div></sc-for></div></sc-if>
+      </div>
+    </div>
+    </sc-if>
+    <sc-if value="{{ canStart }}"><div class="gd-pick-label">Topics in this dialogue · Rebyu picks the activity for each</div></sc-if>
+    <ol><sc-for list="{{ topics }}" as="topic">
+      <li data-state="{{ topic.state }}">
+        <span>{{ topic.number }}</span>
+        <div class="gd-topic-detail">
+          <b>{{ topic.title }}</b>
+
+          <small>{{ topic.activity }}</small>
+        </div>
+        <sc-if value="{{ !canStart }}"><small>{{ topic.state }}</small></sc-if>
+      </li>
+    </sc-for></ol>
+    <sc-if value="{{ reviewerSources }}"><small>{{ reviewerSources }}</small></sc-if>
+    <sc-if value="{{ missingReviewers }}"><p>{{ missingReviewerMessage }}</p></sc-if>
+    <sc-if value="{{ blocked }}"><p>{{ gateMessage }}</p></sc-if>
+    <sc-if value="{{ canStart }}"><button type="button" class="gd-btn gd-primary" onClick="{{ start }}">{{ startLabel }} <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><small>Completed transcripts are saved in this browser.</small></sc-if>
+    <sc-if value="{{ hasPast }}">
+      <div class="gd-past">
+        <div class="gd-pick-label">Previous dialogues · {{ pastCount }}</div>
+        <sc-for list="{{ pastSessions }}" as="p"><button type="button" class="gd-past-item" onClick="{{ p.view }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b>{{ p.when }}</b><small>{{ p.detail }}</small></span><em>View</em></button></sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{ missingReviewers }}"><a class="gd-btn gd-primary" href="{{ workspaceHref }}">Return to Workspace</a></sc-if>
+    <sc-if value="{{ needsCredits && !missingReviewers }}"><a class="gd-btn gd-primary" href="Upgrade.dc.html?product=credits">View AI credits</a></sc-if>
+    <sc-if value="{{ !canStart && !missingReviewers && !needsCredits }}"><button class="gd-btn" type="button" onClick="{{ closeTopics }}">Back to dialogue</button></sc-if>
+  </div>
 </dialog>
-<sc-if value="{{ hasPractice }}">
-<section class="gd-practice" aria-labelledby="dialogue-practice">
-<h2 id="dialogue-practice">Practice what you covered</h2>
-<div class="gd-actions"><button class="gd-btn" type="button" onClick="{{ flashcards }}">Flashcards</button><button class="gd-btn" type="button" onClick="{{ quiz }}">Quiz</button><button class="gd-btn" type="button" onClick="{{ game }}">Match the topic</button></div>
-<sc-if value="{{ practiceActive }}">
-<p>{{ practiceProgress }}</p>
-<sc-if value="{{ practiceQuestion }}"><h3>{{ practiceQuestion }}</h3></sc-if>
-<sc-if value="{{ practiceAnswer }}"><p>{{ practiceAnswer }}</p></sc-if>
-<sc-if value="{{ isFlashcard }}"><div class="gd-actions"><button class="gd-btn" type="button" onClick="{{ flip }}">{{ flipLabel }}</button><button class="gd-btn" type="button" onClick="{{ advance }}">Next card</button></div></sc-if>
-<sc-for list="{{ practiceOptions }}" as="option"><button class="gd-btn gd-choice" type="button" onClick="{{ option.pick }}" disabled="{{ option.answered }}">{{ option.label }}</button></sc-for>
-<sc-if value="{{ practiceFeedback }}"><p role="status">{{ practiceFeedback }}</p><button class="gd-btn" type="button" onClick="{{ advance }}">Continue</button></sc-if>
-</sc-if>
-</section>
-</sc-if>
 </main>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
 const guard = window.rebyuTutorGuard;
+const activities = window.rebyuDialogueActivities;
+const defaultKinds = ['apply', 'mistake', 'order', 'teach', 'compare', 'simple'];
 const noPractice = { mode: '', i: 0, reveal: false, answer: null, score: 0 };
+// Activities that ask for an explanation get Feynman tips and a minimum-length check.
+const explainKinds = ['teach', 'simple', 'compare', 'mistake'];
+const tips = ['Use everyday words', 'Say why it matters', 'Give an example'];
+const placeholders = { teach: 'Explain it simply, as if teaching a friend…', simple: 'One sentence a 10-year-old would get…', compare: 'How are they alike, and how do they differ?…', mistake: 'What’s the mistake, and what’s the correct idea?…', apply: 'Work it out and give your answer…', review: 'Type your answer…' };
+// Catch plain non-answers before they reach the tutor (same checks as the capstone).
+const keyRows = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
+function keyboardRun(word) {
+  const pos = [...word.toLowerCase()].map(ch => { const row = keyRows.findIndex(keys => keys.includes(ch)); return row < 0 ? null : [row, keyRows[row].indexOf(ch)]; });
+  if (word.length < 3 || pos.includes(null) || new Set(pos.map(([row]) => row)).size !== 1) return false;
+  const steps = new Set(pos.slice(1).map(([, col], i) => col - pos[i][1]));
+  return steps.size === 1 && (steps.has(1) || steps.has(-1));
+}
+const mashed = word => !/[aeiouy]/i.test(word) || new Set(word.toLowerCase()).size === 1 || keyboardRun(word);
+function answerProblem(text, explanation) {
+  const words = text.match(/[a-z]{2,}/gi) || [];
+  if (/\b(just\s+)?(tell|give|show)\s+me\s+(the\s+)?(answer|solution)\b|\bwhat('?s| is)\s+the\s+(right\s+|correct\s+)?answer\b/i.test(text)) return 'I won’t give the answer away. Explaining it yourself is how it sticks. Tap Hint for a clue.';
+  if (/\d/.test(text) && !explanation) return null;
+  if (!words.length || words.every(mashed)) return 'I couldn’t make that out. Try answering in a full sentence.';
+  if (explanation && words.length < 5 && !/\b(i\s*(don'?t|do\s+not)\s*know|idk|not\s+sure|no\s+idea|hindi\s+ko\s+alam)\b/i.test(text)) return 'Give it a bit more: explain it in a sentence or two, as if teaching a friend.';
+  return null;
+}
+const when = value => { const d = new Date(value); return isNaN(d) ? 'Earlier' : d.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }); };
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { messages: [], covered: [], index: 0, mode: 'idle', draft: '', busy: false, streaming: '', status: '', summary: '', practice: noPractice };
+    this.state = { messages: [], covered: [], index: 0, mode: 'idle', draft: '', busy: false, status: '', summary: '', practice: noPractice, queue: [], order: [], submitted: null, hints: 0, hinted: [], guardNote: '', rubricOpen: false, assessment: null, viewing: null, greeting: false };
     this.controller = null;
     this.profile = window.learnerPortrait.read();
     const params = new URLSearchParams(location.search);
@@ -193,6 +252,7 @@ class Component extends DCLogic {
     this.missingPreparedDialogue = prepared && !draft;
     const plan = this.workspace && (draft || reviewerTools.practiceFromReviewers(this.workspace, prepared ? new Set() : undefined));
     this.guide = window.rebyuGuidedDialogue.create(plan || null);
+    this.state.kinds = this.guide.topics.map((_, i) => defaultKinds[i % defaultKinds.length]);
     this.reviewerMethod = plan?.method || 'Reviewer excerpts';
     const credits = params.get('credits');
     this.creditOverride = credits === null ? null : Number(credits) || 0;
@@ -206,7 +266,84 @@ class Component extends DCLogic {
   }
 
   componentDidMount() {
+    if (new URLSearchParams(location.search).has('showcase') && this.guide.topics.length) return this.showcase();
     document.querySelector('.gd-topics')?.showModal();
+  }
+
+  // Every kind of tutor response, laid out in one transcript so the UI can be reviewed.
+  showcase() {
+    const guide = this.guide, n = guide.topics.length, at = i => i % n;
+    const out = [], cap = (caption, detail) => out.push({ caption, detail, role: 'note' });
+    const tutor = list => list.forEach(m => out.push({ ...m, role: 'tutor', showcase: true }));
+    const me = (content, extra = {}) => out.push({ role: 'learner', content, ...extra });
+    const run = (action, state) => { try { return guide.preview(action, { covered: [], name: this.profile.first || '', ...state }); } catch { return { messages: [] }; } };
+    const q = (kind, i = 0, extra = {}) => ({ kind, index: at(i), ...extra });
+
+    cap('1 · Before the dialogue', 'Shown under the topics pop-up until Start dialogue.');
+    out.push({ role: 'tutor', content: 'Ready to practice? Let’s look at your topics together.', welcome: true });
+
+    cap('2 · Greeting', 'The tutor waits for the learner’s reply before the first question.');
+    tutor(run('start', { queue: [q('apply', 0), q('mistake', 1), q('order', 2)] }).messages);
+
+    cap('3 · Reply to the greeting', 'Three tones: unsure, ready, and anything else.');
+    [['Medyo kinakabahan po, I forgot most of it.'], ['Yes, ready na!'], ['Hello po, I studied this last week.']].forEach(([text]) => {
+      me(text); tutor(run('warmup', { queue: [q('apply', 0)], answer: { content: text } }).messages.slice(0, 1));
+    });
+
+    cap('4 · Question cards', 'Rebyu picks one activity per topic. The Teach card speaks as a classmate.');
+    ['apply', 'mistake', 'order', 'teach', 'compare', 'simple', 'review'].forEach((kind, i) => {
+      const a = guide.activity(q(kind, i));
+      const steps = a.steps ? '\n' + a.steps.map((s, k) => (k + 1) + '. ' + s).join('\n') : '';
+      tutor([{ content: a.prompt + steps, source: a.source, activity: a.label, classmate: kind === 'teach' }]);
+    });
+    const follow = guide.activity(q('teach', 3, { followUp: true }));
+    tutor([{ content: follow.prompt, source: follow.source, activity: follow.label + ' · follow-up', classmate: true }]);
+    const again = guide.activity(q('apply', 0));
+    tutor([{ content: again.prompt, source: again.source, activity: again.label, retry: true }]);
+
+    cap('5 · Hints', 'First tap gives a starting point, the second a stronger clue. Never the answer.');
+    tutor([{ content: guide.hint(q('simple', 0), false), activity: 'Hint', hint: true }, { content: guide.hint(q('order', 2), false), activity: 'Hint', hint: true }, { content: guide.hint(q('simple', 0), true), activity: 'Hint', hint: true }]);
+
+    const apply = guide.activity(q('apply', 0));
+    const right = String(apply.number ?? guide.lesson.topics?.[0]?.answer ?? '4 mol');
+    cap('6 · Correct answer');
+    me(right, { confidence: 'Sure' });
+    tutor(run('reply', { queue: [q('apply', 0), q('mistake', 1)], answer: { content: right, confidence: 'Sure' } }).messages.slice(0, 1));
+    cap('7 · Last topic answered correctly');
+    tutor(run('reply', { queue: [q('apply', 0)], covered: [1, 2], answer: { content: right, confidence: 'Sure' } }).messages.slice(0, 1));
+
+    cap('8 · Wrong answer while Sure', 'A confident mistake is asked again right away.');
+    me('999 mol', { confidence: 'Sure' });
+    tutor(run('reply', { queue: [q('apply', 0), q('mistake', 1), q('order', 2)], answer: { content: '999 mol', confidence: 'Sure' } }).messages.slice(0, 1));
+    cap('9 · Wrong answer while Guessing or Not sure', 'The topic comes back after the others.');
+    me('999 mol', { confidence: 'Guessing' });
+    tutor(run('reply', { queue: [q('apply', 0), q('mistake', 1), q('order', 2)], answer: { content: '999 mol', confidence: 'Guessing' } }).messages.slice(0, 1));
+    cap('10 · Steps in the wrong order');
+    const order = guide.activity(q('order', 2));
+    const wrongOrder = order.steps.map((_, k) => k).reverse();
+    me(wrongOrder.map((id, k) => (k + 1) + '. ' + order.steps[id]).join('\n'), { confidence: 'Not sure' });
+    tutor(run('reply', { queue: [q('order', 2), q('apply', 0)], answer: { content: 'order', order: wrongOrder, confidence: 'Not sure' } }).messages.slice(0, 1));
+
+    cap('11 · Explanations: worked example, then a self-check', 'The learner compares their answer and taps Got it or Review again.');
+    const explained = 'It means you use the numbers in front of each substance to go from one amount to another.';
+    me(explained, { confidence: 'Not sure' });
+    tutor(run('reply', { queue: [q('simple', 0), q('mistake', 1)], answer: { content: explained, confidence: 'Not sure' } }).messages.slice(0, 1));
+    cap('Self-check: Got it');
+    tutor(run('reply', { queue: [q('simple', 0), q('mistake', 1)], rating: true, answer: { content: explained, confidence: 'Not sure' } }).messages.slice(0, 1));
+    cap('Self-check: Review again');
+    tutor(run('reply', { queue: [q('simple', 0), q('mistake', 1)], rating: false, answer: { content: explained, confidence: 'Not sure' } }).messages.slice(0, 1));
+
+    cap('12 · Answer checks', 'Shown in red under the reply box instead of sending the answer.');
+    [['asdfghjkl', true], ['just tell me the answer', true], ['ok', true]].forEach(([text, explain]) => {
+      const problem = answerProblem(text, explain);
+      if (problem) out.push({ caption: '“' + text + '”', detail: problem, note: true, role: 'note' });
+    });
+    out.push({ caption: 'No credits', detail: 'AI Tutor access requires credits. · View AI credits', note: true, role: 'note' });
+
+    cap('13 · Session summary', 'Rubric, strengths and areas for improvement. Nothing in this showcase is saved.');
+    const history = out.filter(m => m.role !== 'note' && !m.welcome);
+    const summary = run('summary', { queue: [q('order', 2)], covered: [0, 1] }).text || '';
+    this.setState({ messages: out, mode: 'complete', summary, assessment: guide.assess(history, [0, 1], 2), covered: [0, 1], index: n, status: 'Showcase · every tutor response. Nothing here is saved.' });
   }
 
   gate() {
@@ -215,47 +352,131 @@ class Component extends DCLogic {
     return { blocked: locked || needsCredits, needsCredits, gateMessage: locked ? 'Tutor access is temporarily locked.' : 'AI Tutor access requires credits.' };
   }
 
-  async turn(action) {
+  submitAnswer() {
+    this.recognition?.stop();
+    const { queue, draft, order, submitted, busy, greeting } = this.state;
+    if (busy || submitted || !queue.length) return;
+    if (greeting) {
+      if (!draft.trim()) return;
+      const check = guard.check(draft.trim(), 'Guided Dialogue');
+      if (!check.allowed) return this.setState({ status: check.message, draft: '', typing: false });
+      return this.turn('warmup');
+    }
+    const steps = this.guide.activity(queue[0]).steps;
+    const content = steps ? order.map((id, i) => (i + 1) + '. ' + steps[id]).join('\n') : draft.trim();
+    if (!content) return;
+    if (!steps) {
+      const problem = answerProblem(content, explainKinds.includes(queue[0].kind));
+      if (problem) return this.setState({ guardNote: problem });
+      const check = guard.check(content, 'Guided Dialogue');
+      if (!check.allowed) return this.setState({ status: check.message, draft: '', typing: false });
+    }
+    clearTimeout(this.typingTimer);
+    this.updateChat({ submitted: { role: 'learner', content, topic: queue[0].index, ...(steps ? { order } : {}) }, typing: false, status: '', guardNote: '' });
+  }
+
+  // Voice answers use the browser's speech recognition (English, Philippines) and fill the reply box.
+  toggleVoice() {
+    if (this.recognition) { this.recognition.stop(); return; }
+    const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!Speech) return this.setState({ status: 'Voice input isn’t supported in this browser. Try Chrome or Edge.' });
+    const rec = new Speech();
+    rec.lang = 'en-PH'; rec.interimResults = true; rec.continuous = true;
+    const base = this.state.draft ? this.state.draft.replace(/\s*$/, ' ') : '';
+    rec.onresult = event => {
+      const said = [...event.results].map(r => r[0].transcript).join('');
+      this.setState({ draft: (base + said).slice(0, 600), guardNote: '' });
+    };
+    rec.onerror = event => this.setState({ status: event.error === 'not-allowed' ? 'Allow microphone access to answer by voice.' : 'Voice input stopped. Try again.' });
+    rec.onend = () => { this.recognition = null; this.setState({ listening: false }); };
+    this.recognition = rec;
+    this.setState({ listening: true, status: '' });
+    rec.start();
+  }
+
+  askHint() {
+    const { queue, busy, hinted, hints, messages } = this.state;
+    if (busy || !queue.length) return;
+    const task = queue[0];
+    const used = hinted.includes(task.index);
+    const hintText = this.guide.hint(task, used);
+    this.updateChat({ messages: [...messages, { role: 'tutor', content: hintText, activity: 'Hint', hint: true }], hints: hints + 1, hinted: used ? hinted : [...hinted, task.index], guardNote: '' });
+  }
+
+  restart() {
+    this.controller?.abort();
+    this.controller = null;
+    this.setState({ messages: [], covered: [], index: 0, mode: 'idle', draft: '', busy: false, status: '', summary: '', practice: noPractice, queue: [], order: [], submitted: null, hints: 0, hinted: [], guardNote: '', assessment: null, viewing: null, greeting: false });
+    requestAnimationFrame(() => document.querySelector('.gd-topics')?.showModal());
+  }
+
+  viewSession(past) {
+    document.querySelector('.gd-topics')?.close();
+    const covered = (past.topics || []).map(title => this.guide.topics.indexOf(title)).filter(i => i >= 0);
+    this.updateChat({ messages: past.history || [], summary: past.summary || '', assessment: past.assessment || null, covered, index: this.guide.topics.length, mode: 'complete', queue: [], submitted: null, viewing: past, status: 'Past dialogue from ' + when(past.completed_at) + '.' });
+  }
+
+  moveStep(from, to) {
+    const order = [...this.state.order];
+    if (from == null || from === to || from < 0 || to < 0 || from >= order.length || to >= order.length) return;
+    order.splice(to, 0, order.splice(from, 1)[0]);
+    this.setState({ order, status: 'Moved step ' + (from + 1) + ' to position ' + (to + 1) + '.' });
+    requestAnimationFrame(() => {
+      const buttons = document.querySelectorAll('.gd-steps li')[to]?.querySelectorAll('button');
+      if (buttons) (buttons[from > to ? 0 : 1].disabled ? buttons[from > to ? 1 : 0] : buttons[from > to ? 0 : 1]).focus();
+    });
+  }
+
+  async turn(action, confidence, rating) {
     const guide = this.guide;
-    if (!guide.topics.length) return;
-    if (this.controller || this.state.busy) return;
+    const st = this.state;
+    if (!guide.topics.length || this.controller || st.busy) return;
     const gate = this.gate();
     if (gate.blocked) return this.setState({ status: gate.gateMessage });
-    const st = this.state;
     const isStart = action === 'start';
     if (!isStart && st.mode !== 'active') return;
-    const draft = st.draft.trim();
-    if (action === 'reply') {
-      if (!draft || st.index >= guide.topics.length) return;
-      const check = guard.check(draft, 'Guided Dialogue');
-      if (!check.allowed) return this.setState({ status: check.message, draft: '' });
-    }
+    const queue = isStart ? st.kinds.map((kind, index) => ({ kind, index })) : st.queue;
     const history = isStart ? [] : [...st.messages];
-    if (action === 'reply') history.push({ role: 'learner', content: draft });
+    let answer;
+    if (action === 'warmup') {
+      answer = { role: 'learner', content: st.draft.trim(), warmup: true };
+      history.push(answer);
+    }
+    if (action === 'reply') {
+      if (!st.submitted || !queue.length) return;
+      answer = { ...st.submitted, confidence: confidence || st.submitted.confidence };
+      if (rating == null) history.push(answer);
+      else {
+        // Self-assessment belongs to the answer just before the worked example.
+        history[history.length - 2] = { ...answer, understood: rating };
+      }
+    }
     const controller = new AbortController();
     this.controller = controller;
-    let streamed = '';
+    const streaming = [];
     clearTimeout(this.typingTimer);
-    this.setState({ busy: true, typing: false, pending: history, streaming: '', status: 'Tutor response in progress.' });
+    this.updateChat({ busy: true, typing: false, pending: [...history, { role: 'tutor', content: '…', live: true }], status: '' });
     try {
-      const result = await guide.request(action, { index: st.index, covered: st.covered, history: history.slice(-40) }, controller.signal, chunk => {
+      const result = await guide.request(action, { queue, covered: st.covered, answer, rating, name: this.profile.first || '' }, controller.signal, (chunk, i, part) => {
         if (this.controller !== controller) return;
-        streamed += chunk;
-        this.setState({ streaming: streamed });
+        streaming[i] = { ...part, content: (streaming[i]?.content || '') + chunk };
+        this.updateChat({ pending: [...history, ...streaming.slice(0, i), { ...streaming[i], source: '', live: true }] });
       });
       if (this.controller !== controller || controller.signal.aborted) return;
-      if (!result?.text?.trim()) throw new Error('The reply was empty.');
-      const next = { index: result.index, covered: result.covered, busy: false, streaming: '', status: '' };
+      const next = { index: result.index, queue: result.queue, covered: result.covered, busy: false, pending: [], status: '', submitted: null };
       if (action === 'summary') {
-        const saved = guide.save({ session_id: this.sessionId, learner_id: 'demo-learner', lesson_id: guide.lesson.id, ...(this.workspace ? { workspace: this.workspace, reviewers: guide.sources } : {}), topics: result.covered.map(i => guide.topics[i]), history, summary: result.text, completed_at: new Date().toISOString() });
-        this.setState({ ...next, summary: result.text, mode: 'complete', status: saved ? 'Session saved on this device.' : 'This session could not be saved on this device.' });
+        const assessment = guide.assess(history, result.covered, st.hints);
+        const saved = guide.save({ session_id: this.sessionId, learner_id: 'demo-learner', lesson_id: guide.lesson.id, ...(this.workspace ? { workspace: this.workspace, reviewers: guide.sources } : {}), topics: result.covered.map(i => guide.topics[i]), history, summary: result.text, assessment, completed_at: new Date().toISOString() });
+        this.updateChat({ ...next, summary: result.text, assessment, mode: 'complete', status: saved ? 'Session saved on this device.' : 'This session could not be saved on this device.' });
       } else {
         if (isStart) this.sessionId = crypto.randomUUID();
-        const messages = [...history, { role: 'tutor', content: result.text, source: result.source }];
-        this.setState({ ...next, messages, mode: 'active', draft: '', summary: '', practice: noPractice });
+        const messages = [...history, ...result.messages];
+        const steps = result.queue.length && guide.activity(result.queue[0]).steps;
+        this.updateChat({ ...next, messages, mode: 'active', draft: '', greeting: isStart, summary: '', practice: noPractice,
+          submitted: result.selfCheck && !isStart ? answer : null, order: steps ? activities.scramble(steps) : [] });
       }
     } catch (error) {
-      if (this.controller === controller && !controller.signal.aborted) this.setState({ busy: false, streaming: '', status: 'The tutor could not reply. Try again.' });
+      if (this.controller === controller && !controller.signal.aborted) this.setState({ busy: false, pending: [], status: 'The tutor could not reply. Try again.' });
     } finally {
       if (this.controller === controller) this.controller = null;
     }
@@ -264,16 +485,25 @@ class Component extends DCLogic {
   cancelTurn() {
     this.controller?.abort();
     this.controller = null;
-    this.setState({ busy: false, streaming: '', status: 'Response stopped.' });
+    this.updateChat({ busy: false, pending: [], status: 'Response stopped.' });
   }
 
-  componentDidUpdate() {
-    if (!this.state.busy && this.state.messages === this.lastMessages) return;
-    this.lastMessages = this.state.messages;
-    const log = document.querySelector('.gd-messages');
-    if (log) log.scrollTop = log.scrollHeight;
+  updateChat(patch) {
+    this.setState(patch);
+    cancelAnimationFrame(this.scrollFrame);
+    this.scrollFrame = requestAnimationFrame(() => {
+      const log = document.querySelector('.gd-messages');
+      if (!log) return;
+      const summary = log.querySelector('.gd-summary');
+      log.scrollTop = summary ? summary.offsetTop - log.offsetTop - 12 : log.scrollHeight;
+      if (!this.state.busy && document.activeElement === document.body) {
+        const control = document.querySelector('.gd-check .gd-btn, .gd-steps button:enabled') ||
+          (matchMedia('(pointer:fine)').matches && document.querySelector('.gd-form textarea'));
+        if (control) control.focus({ preventScroll: true });
+      }
+    });
   }
-  componentWillUnmount() { clearTimeout(this.typingTimer); this.controller?.abort(); }
+  componentWillUnmount() { this.recognition?.abort(); clearTimeout(this.typingTimer); cancelAnimationFrame(this.scrollFrame); this.controller?.abort(); }
 
   practiceVals() {
     const { practice, covered, mode } = this.state;
@@ -284,7 +514,7 @@ class Component extends DCLogic {
     const options = item && !flash ? (match ? item.matchOptions : item.options) : [];
     const answer = item && (match ? item.topic : item.answer);
     return {
-      hasPractice: mode === 'complete' && entries.length > 0, practiceActive: !!practice.mode,
+      hasPractice: mode === 'complete' && !this.state.busy && entries.length > 0, practiceActive: !!practice.mode,
       practiceProgress: !item ? 'Score: ' + practice.score + ' of ' + entries.length : (flash ? 'Card ' : 'Item ') + (practice.i + 1) + ' of ' + entries.length,
       practiceQuestion: item ? (match ? 'Which topic matches this rule? ' + item.fact : item.question) : '',
       practiceAnswer: flash && practice.reveal && item ? item.answer + ' · ' + item.fact : '',
@@ -303,31 +533,94 @@ class Component extends DCLogic {
     const st = this.state;
     const guide = this.guide;
     const gate = this.gate();
-    const idle = st.mode === 'idle', active = st.mode === 'active', completed = st.mode === 'complete';
+    const idle = st.mode === 'idle', active = st.mode === 'active', completed = st.mode === 'complete' && !st.busy;
+    const count = guide.topics.length;
+    const allCovered = active && st.index >= count;
+    const canStart = !active && !st.busy && !gate.blocked && count > 0;
+    const waiting = active && !st.busy && !allCovered && !gate.blocked;
+    const confidencePending = waiting && !!st.submitted && !st.submitted.confidence;
+    const selfCheck = waiting && !!st.submitted?.confidence;
+    const arranging = waiting && !st.greeting && !st.submitted && st.queue[0]?.kind === 'order';
+    const currentSteps = arranging ? guide.activity(st.queue[0]).steps : [];
+    const turns = [...(st.busy ? st.pending : st.messages)];
+    if (confidencePending) turns.push(st.submitted);
+    if (idle && canStart) turns.push({ role: 'tutor', content: 'Ready to practice? Let’s look at your topics together.', welcome: true });
+    // The current task is the last tutor turn with an activity that isn't a hint.
+    let taskTurn = -1;
+    turns.forEach((m, i) => { if (m.activity && !m.hint) taskTurn = i; });
+    const latestIsTask = taskTurn >= 0 && turns.slice(taskTurn + 1).every(m => m.hint);
+    const messages = turns.map((m, i) => {
+      const tutor = m.role === 'tutor';
+      return {
+        ...m, tutor, motion: m.live ? 'talk' : 'idle', speaker: m.classmate ? 'Rebyu Tutor · Classmate' : tutor ? 'Rebyu Tutor' : 'You',
+        question: m.showcase ? !!m.activity && !m.hint && m.activity !== 'Check your reasoning' : !!m.activity && !m.hint && latestIsTask && i === taskTurn, arrange: arranging && latestIsTask && i === taskTurn
+      };
+    });
+    const kind = st.greeting ? 'greeting' : st.queue[0]?.kind;
+    const explaining = explainKinds.includes(kind);
+    const words = (st.draft.match(/[\p{L}\p{N}]+/gu) || []).length;
+    const past = !active && !st.busy ? guide.sessions(this.workspace).slice(0, 4) : [];
+    const assessment = st.assessment;
+    const index = st.busy && !active ? 0 : st.index;
     return {
-      ...gate, ...this.practiceVals(), idle, completed, busy: st.busy, streaming: st.streaming, summary: st.summary, status: st.status,
-      lessonTitle: guide.lesson.title, workspace: this.workspace, workspaceHref: this.workspaceHref, panelTitle: 'Lesson conversation',
+      ...gate, ...this.practiceVals(), idle, completed, busy: st.busy, summary: st.summary, status: st.status,
+      rubricOpen: st.rubricOpen, toggleRubric: () => this.setState({ rubricOpen: !st.rubricOpen }),
+      rubric: guide.rubric.map(item => ({ criterion: item.criterion, rows: item.levels.map((text, n) => ({ label: (n + 1) + ' ' + guide.levels[n], text })) })),
+      startLabel: past.length ? 'Start a new dialogue' : 'Start dialogue',
+      hasPast: past.length > 0, pastCount: past.length,
+      pastSessions: past.map(p => ({ when: when(p.completed_at), detail: (p.topics || []).length + ' of ' + guide.topics.length + ' topics' + (p.assessment ? ' · rubric ' + p.assessment.total + '/' + p.assessment.max : ''), view: () => this.viewSession(p) })),
+      askHint: () => this.askHint(), listening: !!st.listening, toggleVoice: () => this.toggleVoice(), canHint: !st.busy && !st.greeting, restart: () => this.restart(), viewing: !!st.viewing,
+      showTips: !st.busy && explaining, tips,
+      wordCount: words ? words + (words === 1 ? ' word' : ' words') + (explaining ? ' · aim for 2–4 sentences' : '') : '',
+      placeholder: st.greeting ? 'Say hi, or tell me how you feel about these topics…' : placeholders[kind] || 'Type your answer…', guardNote: st.guardNote,
+      assessment, hasStrengths: !!assessment?.strengths?.length, hasImprovements: !!assessment?.improvements?.length,
+      lessonTitle: guide.lesson.title, workspace: this.workspace, workspaceHref: this.workspaceHref,
+      progressLabel: completed ? 'Session complete' : !count ? 'Workspace' : index >= count ? 'Ready for your summary' : 'Topic ' + (index + 1) + ' of ' + count,
+      currentTopic: !count ? this.workspace : completed || index >= count ? st.covered.length + ' of ' + count + ' topics covered' : guide.topics[index],
       closeTopics: () => document.querySelector('.gd-topics')?.close(),
       showTopics: () => document.querySelector('.gd-topics')?.showModal(),
       missingReviewers: idle && !guide.topics.length, topicsLabel: this.workspace ? 'Reviewer topics' : 'Lesson topics',
       missingReviewerMessage: this.missingPreparedDialogue ? 'Prepare a new dialogue to use your chosen reviewers.' : 'Add readable reviewer text to this workspace to start.',
       reviewerSources: this.workspace && guide.sources.length ? this.reviewerMethod + ' · ' + guide.sources.join(', ') : '',
-      canStart: !active && !st.busy && !gate.blocked && guide.topics.length > 0, canReply: active && !st.busy && !gate.blocked && st.index < guide.topics.length,
-      canSummarize: active && !st.busy && !gate.blocked, emptyDraft: !st.draft.trim(), draft: st.draft,
-      topics: guide.topics.map((title, i) => ({ title, state: st.covered.includes(i) ? 'Covered' : active && i === st.index ? 'In progress' : 'Upcoming' })),
+      canStart, showComposer: st.busy || (waiting && !st.submitted && !arranging),
+      canSummarize: active && !gate.blocked && !allCovered,
+      allCovered: allCovered && !st.busy && !gate.blocked, emptyDraft: !st.draft.trim(), draft: st.draft,
+      topics: guide.topics.map((title, i) => ({
+        title, number: i + 1, kind: st.kinds[i], activity: activities.labels[st.kinds[i]], selectLabel: 'Activity for ' + title,
+        options: Object.entries(activities.labels).map(([value, label]) => ({ value, label })),
+        choose: event => this.setState({ kinds: st.kinds.map((kind, n) => n === i ? event.target.value : kind) }),
+        state: canStart ? 'Upcoming' : st.covered.includes(i) ? 'Covered' : active && i === st.index ? 'In progress' : st.queue.some(item => item.index === i && item.retry) ? 'Review again' : 'Upcoming'
+      })),
+      arranging, confidencePending, selfCheck,
+      confidenceChoices: ['Sure','Not sure','Guessing'].map(label => ({ label, choose: () => this.turn('reply', label) })),
+      understood: () => this.turn('reply', null, true), retry: () => this.turn('reply', null, false),
+      editAnswer: () => this.updateChat({ submitted: null, status: '' }),
+      submitOrder: () => this.submitAnswer(),
+      steps: arranging ? st.order.map((id, i) => ({
+        text: currentSteps[id], first: i === 0, last: i === st.order.length - 1,
+        upLabel: 'Move step ' + (i + 1) + ' up', downLabel: 'Move step ' + (i + 1) + ' down',
+        up: () => this.moveStep(i, i - 1), down: () => this.moveStep(i, i + 1),
+        drag: e => { this.dragIndex = i; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', String(i)); },
+        drop: e => { e.preventDefault(); this.moveStep(this.dragIndex, i); this.dragIndex = null; }
+      })) : [],
+      dragOver: e => { if (this.dragIndex != null) e.preventDefault(); }, dragEnd: () => { this.dragIndex = null; },
       portrait: window.learnerPortrait.avatars[this.profile.avatar],
       learnerName: [this.profile.first,this.profile.last].join(' ').trim() || 'You',
       learnerMotion: st.typing ? 'talk' : 'idle', learnerLabel: st.typing ? 'Typing…' : 'You',
-      tutorMotion: st.busy ? 'talk' : 'idle', tutorLabel: st.busy ? 'Typing…' : active ? 'Listening' : 'Study partner',
-      messages: (st.busy ? st.pending : st.messages).map(m => ({ ...m, speaker: m.role === 'learner' ? 'You' : 'Rebyu Tutor' })),
+      messages,
+      composeKey: event => {
+        if (event.key !== 'Enter' || event.shiftKey || event.isComposing) return;
+        event.preventDefault();
+        if (st.draft.trim()) event.target.form.requestSubmit();
+      },
       start: () => { document.querySelector('.gd-topics')?.close(); this.turn('start'); }, finish: () => this.turn('summary'), cancel: () => this.cancelTurn(),
       changeDraft: event => {
         clearTimeout(this.typingTimer);
         const draft = event.target.value;
-        this.setState({ draft, typing: !!draft });
+        this.setState({ draft, typing: !!draft, guardNote: '' });
         this.typingTimer = setTimeout(() => this.setState({ typing: false }), 850);
       },
-      reply: event => { event.preventDefault(); this.turn('reply'); }
+      reply: event => { event.preventDefault(); this.submitAnswer(); }
     };
   }
 }

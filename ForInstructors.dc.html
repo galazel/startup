@@ -13,9 +13,8 @@
 <style>
 body{margin:0;background:#F5F7FB}
 a{color:#3B3FD8}a:hover{color:#272AA8}
-.el .el-step-n{background:#DDF5EF;color:#0F6B5A}
 </style>
-<link rel="stylesheet" href="./educator-landing.css?v=3">
+<link rel="stylesheet" href="./educator-landing.css?v=4">
 </helmet>
 <div class="el" style="width: 100%">
 <dc-import name="SiteHeader" active="instructors" hint-size="100%,80px"></dc-import>
@@ -50,13 +49,18 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </section>
 
-<!-- A teaching day -->
-<section class="el-section" aria-labelledby="inst-day-title">
+<!-- Steps -->
+<section class="el-section" aria-labelledby="inst-steps-title">
 <div class="el-wrap">
-<div class="el-head"><span class="el-eyebrow" style="color: #0F6B5A">A day of teaching</span><h2 id="inst-day-title">Before, during and after every class</h2><p class="el-lead">Everything for one class sits in one place.</p></div>
-<div class="el-day">
-<sc-for list="{{ day }}" as="d" hint-placeholder-count="3"><div><time>{{ d.when }}</time><h3>{{ d.t }}</h3><p>{{ d.d }}</p></div></sc-for>
-</div>
+<div class="el-head"><span class="el-eyebrow" style="color: #0F6B5A">Getting started</span><h2 id="inst-steps-title">Ready for your first class in five steps</h2><p class="el-lead">Follow your invitation from the review center and get ready to teach your first batch.</p></div>
+<ol class="wk" style="--steps:5">
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="5"><li class="wk-step" style="--wk: {{ s.color }}; --wk-bg: {{ s.bg }}">
+<span class="wk-dot" aria-hidden="true">{{ s.icon }}</span>
+<span class="wk-day">{{ s.day }}</span>
+<h3>{{ s.t }}</h3>
+<p>{{ s.d }}</p>
+</li></sc-for>
+</ol>
 </div>
 </section>
 
@@ -138,12 +142,12 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </section>
 
-<!-- Steps -->
-<section class="el-section" aria-labelledby="inst-steps-title">
+<!-- A teaching day -->
+<section class="el-section" aria-labelledby="inst-day-title">
 <div class="el-wrap">
-<div class="el-head"><span class="el-eyebrow" style="color: #0F6B5A">Getting started</span><h2 id="inst-steps-title">Ready for your first class in five steps</h2></div>
-<div class="el-steps">
-<sc-for list="{{ steps }}" as="s" hint-placeholder-count="5"><div class="el-step"><span class="el-step-n">{{ s.n }}</span><h3>{{ s.t }}</h3><p>{{ s.d }}</p></div></sc-for>
+<div class="el-head"><span class="el-eyebrow" style="color: #0F6B5A">A day of teaching</span><h2 id="inst-day-title">Before, during and after every class</h2><p class="el-lead">Everything for one class sits in one place.</p></div>
+<div class="el-day">
+<sc-for list="{{ day }}" as="d" hint-placeholder-count="3"><div><time>{{ d.when }}</time><h3>{{ d.t }}</h3><p>{{ d.d }}</p></div></sc-for>
 </div>
 </div>
 </section>
@@ -176,12 +180,12 @@ componentDidMount() {
 }
 renderVals() {
 const features = [
-  ['Instructor home', 'Upcoming classes, your grading queue and learners who need support.', 'InstCourses.dc.html', '#0F9F7A', 'M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10'],
-  ['Assigned curriculum', 'Preview lessons exactly as learners see them to plan your class.', 'InstCourses.dc.html', '#3B3FD8', 'M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'],
-  ['Assessment builder', 'Eight question types and deadlines, published straight to your class.', 'InstCourses.dc.html', '#7C3AED', 'M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11'],
-  ['Grading & feedback', 'Score written answers with rubrics and leave feedback learners can act on.', 'InstCourses.dc.html?course=0&tab=gradebook', '#F97316', 'M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z'],
-  ['Announcements & Q&A', 'Share reminders and answer your learners’ questions in one place.', 'InstCourses.dc.html?choose=ann', '#E11D48', 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'],
-  ['Live classes', 'Meeting links, attendance and replays for every session.', 'InstCourses.dc.html?choose=schedule', '#2563EB', 'M23 7l-7 5 7 5zM1 5h15v14H1z']
+  ['Instructor home', 'Upcoming classes, your grading queue and learners who need support.', '#0F9F7A', 'M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10'],
+  ['Assigned curriculum', 'Preview lessons exactly as learners see them to plan your class.', '#3B3FD8', 'M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'],
+  ['Assessment builder', 'Eight question types and deadlines, published straight to your class.', '#7C3AED', 'M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11'],
+  ['Grading & feedback', 'Score written answers with rubrics and leave feedback learners can act on.', '#F97316', 'M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z'],
+  ['Announcements & Q&A', 'Share reminders and answer your learners’ questions in one place.', '#E11D48', 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'],
+  ['Live classes', 'Meeting links, attendance and replays for every session.', '#2563EB', 'M23 7l-7 5 7 5zM1 5h15v14H1z']
 ];
 return {
 day: [
@@ -189,16 +193,16 @@ day: [
   { when: 'During class', t: 'Keep everyone engaged', d: 'Start the live session, run a Live Race, and see answers come in as learners respond.' },
   { when: 'After class', t: 'Close the gaps', d: 'Grade written answers, nudge learners who fell behind, and send a reteach quiz on the weakest topic.' }
 ],
-features: features.map(([t, d, href, color, icon]) => ({ t, d, href, color, icon })),
+features: features.map(([t, d, color, icon]) => ({ t, d, color, icon })),
 center: ['Writing and editing the lessons', 'Program pricing and enrollments', 'Class schedules, and sections for hybrid programs', 'AI credits and instructor seats'],
 you: ['Teaching your assigned batches', 'Building assessments and class games', 'Grading and giving feedback', 'Live classes, announcements and Q&A'],
 steps: [
-  ['Accept your invite', 'Your review center invites you to a course by email.'],
-  ['Open the course', 'Read the curriculum and preview lessons as a learner.'],
-  ['Prepare a class', 'Build a quick check or a class game for your batch.'],
-  ['Teach and grade', 'Run the session, then grade the answers that came in.'],
-  ['Plan what’s next', 'Use batch results to choose the next topic to reteach.']
-].map(([t, d], i) => ({ n: i + 1, t, d })),
+  ['✉️', 'Accept your invite', 'Your review center invites you to a course by email.', '#3B3FD8', '#ECEDFF'],
+  ['📖', 'Open the course', 'Read the curriculum and preview lessons as a learner.', '#3B3FD8', '#ECEDFF'],
+  ['✍️', 'Prepare a class', 'Build a quick check or a class game for your batch.', '#0F6B5A', '#DDF5EF'],
+  ['📝', 'Teach and grade', 'Run the session, then grade the answers that came in.', '#B4480C', '#FFEDDF'],
+  ['🎯', 'Plan what’s next', 'Use batch results to choose the next topic to reteach.', '#7A5A00', '#FFF4D1']
+].map(([icon, t, d, color, bg], i) => ({ day: 'Step ' + (i + 1), icon, t, d, color, bg })),
 faq: [
   { q: 'How do I get instructor access?', a: 'A review center invites you to teach a course. Your home shows every course and batch assigned to you.' },
   { q: 'Can I edit the lessons?', a: 'No. The review center owns the curriculum. You can preview every lesson and build your own assessments and games for your batches.' },

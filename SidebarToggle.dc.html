@@ -1,14 +1,18 @@
 <!doctype html>
 <html><body><x-dc>
 <helmet><style>
+.rail-header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}
+.rail-header>a>span:first-child{flex:none}
 .rail-switch{display:none}
 @media(min-width:801px){
- nav .rail-switch.rail-switch{display:flex;align-items:center;justify-content:center;align-self:flex-end;flex:none;width:36px;height:36px;margin:6px;padding:0;color:#39416b;background:#f1f3fc;border:1px solid #dce1f2;border-radius:11px;cursor:pointer}
+ nav .rail-switch.rail-switch{display:flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;margin:0;padding:0;color:#39416b;background:#f1f3fc;border:1px solid #dce1f2;border-radius:11px;cursor:pointer}
+ .program-sidebar>.rail-switch.rail-switch{margin:6px}
  .rail-switch:hover{background:#e3e6ff!important}
  .rail-switch:focus-visible{outline:3px solid #857cff}
  .rail-switch[aria-expanded=false] svg{transform:rotate(180deg)}
- nav[data-mobile-open]:has(>.rail-switch[aria-expanded=false]){padding:0!important;width:48px!important}
- nav[data-mobile-open]>.rail-switch[aria-expanded=false]~*{display:none!important}
+ nav[data-mobile-open]:has(.rail-switch[aria-expanded=false]){padding:0!important;width:48px!important}
+ .rail-header:has(.rail-switch[aria-expanded=false]){padding:0!important;justify-content:center;min-height:64px}
+ .rail-header:has(.rail-switch[aria-expanded=false])>a,.rail-header:has(.rail-switch[aria-expanded=false])~*{display:none!important}
  .app-sidebar-column:has(.rail-switch[aria-expanded=false]){flex:0 0 48px!important;min-width:48px!important;max-width:48px!important}
  :is(.dashboard-layout,.calendar-app,.upgrade,.gd-app,.cheat-app):has(.rail-switch[aria-expanded=false]){grid-template-columns:48px minmax(0,1fr)}
  .calendar-menu .rail-switch{display:none!important}

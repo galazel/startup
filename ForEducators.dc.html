@@ -14,7 +14,7 @@
 body{margin:0;background:#F5F7FB}
 a{color:#3B3FD8}a:hover{color:#272AA8}
 </style>
-<link rel="stylesheet" href="./educator-landing.css?v=3">
+<link rel="stylesheet" href="./educator-landing.css?v=4">
 </helmet>
 <div class="el" style="width: 100%">
 <dc-import name="SiteHeader" active="educators" hint-size="100%,80px"></dc-import>
@@ -54,18 +54,23 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <section class="el-section">
 <div class="el-wrap">
 <div class="el-head"><span class="el-eyebrow" style="color: #3B3FD8">How it works</span><h2>From draft to first batch in five steps</h2><p class="el-lead">Set up once, then run every batch from the same portal.</p></div>
-<div class="el-steps">
-<sc-for list="{{ steps }}" as="s" hint-placeholder-count="5"><div class="el-step"><span class="el-step-n">{{ s.n }}</span><h3>{{ s.t }}</h3><p>{{ s.d }}</p></div></sc-for>
-</div>
+<ol class="wk" style="--steps:5">
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="5"><li class="wk-step" style="--wk: {{ s.color }}; --wk-bg: {{ s.bg }}">
+<span class="wk-dot" aria-hidden="true">{{ s.icon }}</span>
+<span class="wk-day">{{ s.day }}</span>
+<h3>{{ s.t }}</h3>
+<p>{{ s.d }}</p>
+</li></sc-for>
+</ol>
 </div>
 </section>
 
 <!-- Features -->
 <section id="features" class="el-section" style="background: #FFFFFF; border-top: 1px solid #E3E7F0; border-bottom: 1px solid #E3E7F0">
 <div class="el-wrap">
-<div class="el-head"><span class="el-eyebrow" style="color: #3B3FD8">Everything in the portal</span><h2>Tools to build, teach and grow</h2><p class="el-lead">Each tool opens a working preview of the portal.</p></div>
+<div class="el-head"><span class="el-eyebrow" style="color: #3B3FD8">Everything in the portal</span><h2>Tools to build, teach and grow</h2></div>
 <div class="el-features">
-<sc-for list="{{ features }}" as="f" hint-placeholder-count="6"><a class="el-feature" href="{{ f.href }}"><span class="el-icon" style="background: {{ f.color }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ f.icon }}"></path></svg></span><h3>{{ f.t }}</h3><p>{{ f.d }}</p><span class="el-more">Preview →</span></a></sc-for>
+<sc-for list="{{ features }}" as="f" hint-placeholder-count="6"><div class="el-feature"><span class="el-icon" style="background: {{ f.color }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ f.icon }}"></path></svg></span><h3>{{ f.t }}</h3><p>{{ f.d }}</p></div></sc-for>
 </div>
 </div>
 </section>
@@ -81,7 +86,6 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <h3>Write lessons learners actually finish</h3>
 <p class="el-lead">Lay out units and lessons, then fill them with flip cards, worked examples, step-by-step procedures, graphs and more. Every lesson ends with a quiz, and every unit with an exam.</p>
 <ul><li>25 lesson tools that work for any subject</li><li>Lesson quizzes, middle, major and final exams</li><li>AI drafts you review and edit before publishing</li></ul>
-<a href="CourseEditor.dc.html">Preview the course editor →</a>
 </div>
 <div class="el-show-visual" style="background: #ECEDFF" aria-hidden="true">
 <div class="el-mock"><div class="el-mock-body">
@@ -100,7 +104,6 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <h3>Teach online, hybrid or self-paced</h3>
 <p class="el-lead">Online and self-paced learners study as one class. Hybrid programs add sections for the in-person sessions. Invite instructors per course and schedule live classes; instructors build assessments and grade their own classes.</p>
 <ul><li>Sections only for hybrid programs, each with its venue</li><li>Instructors invited by name and email, per course</li><li>Live classes with links, attendance and replays</li></ul>
-<a href="Students.dc.html">Preview learner management →</a>
 </div>
 <div class="el-show-visual" style="background: #DDF5EF" aria-hidden="true">
 <div class="el-mock"><div class="el-mock-body">
@@ -118,7 +121,6 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <h3>See who is ready and who is falling behind</h3>
 <p class="el-lead">Every lesson check and exam feeds a readiness score. Spot weak topics per program and send a reteach quiz to the learners who need it.</p>
 <ul><li>Readiness and weak topics per program</li><li>At-risk learners with one-tap nudges</li><li>Results for every lesson, unit and final exam</li></ul>
-<a href="EducatorPortal.dc.html">Preview the dashboard →</a>
 </div>
 <div class="el-show-visual" style="background: #FFF4D1" aria-hidden="true">
 <div class="el-mock"><div class="el-mock-body">
@@ -135,7 +137,6 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <h3>Get found, then get paid for programs</h3>
 <p class="el-lead">Your public profile lists your programs with ratings and a showcase. Learners pay for programs, and your wallet shows every sale, fee and payout.</p>
 <ul><li>Public profile with ratings and a showcase</li><li>Platform fees shown before you withdraw</li><li>Program sales and payouts in your wallet</li></ul>
-<a href="Wallet.dc.html">Preview the wallet →</a>
 </div>
 <div class="el-show-visual" style="background: #FFE6E1" aria-hidden="true">
 <div class="el-mock"><div class="el-mock-body">
@@ -187,23 +188,23 @@ componentDidMount() {
 }
 renderVals() {
 const steps = [
-  ['Set up your profile', 'Add your center, logo and the exams you review for.'],
-  ['Get verified', 'Finish the verification steps so learners can pay you.'],
-  ['Build a course', 'Add units, lessons and the exams each unit needs.'],
-  ['Publish and enroll', 'Set the price and schedule (and sections for hybrid), then go live.'],
-  ['Invite instructors', 'Assign teachers per course and watch the first batch.']
+  ['👤', 'Set up your profile', 'Add your center, logo and the exams you review for.', '#3B3FD8', '#ECEDFF'],
+  ['✅', 'Get verified', 'Finish the verification steps so learners can pay you.', '#3B3FD8', '#ECEDFF'],
+  ['📚', 'Build a course', 'Add units, lessons and the exams each unit needs.', '#0F6B5A', '#DDF5EF'],
+  ['🚀', 'Publish and enroll', 'Set the price and schedule (and sections for hybrid), then go live.', '#B4480C', '#FFEDDF'],
+  ['👥', 'Invite instructors', 'Assign teachers per course and watch the first batch.', '#7A5A00', '#FFF4D1']
 ];
 const features = [
-  ['Course editor', 'Units, lessons and exams with 25 lesson tools. Publish only when the checklist is complete.', 'CourseEditor.dc.html', '#3B3FD8', 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z'],
-  ['Question bank', 'Import questions from your papers, tag them by topic, and reuse them across exams.', 'QuestionBank.dc.html', '#7C3AED', 'M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15M12 19h.01M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z'],
-  ['Learners & enrollments', 'Enrollment status, payments and progress, with sections for hybrid programs.', 'Students.dc.html', '#0F9F7A', 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8'],
-  ['Teaching team', 'Invite instructors per course and pick what each co-admin can manage.', 'CenterProfile.dc.html', '#F97316', 'M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.8 6.5 19.5l1-6.3L3 8.9 9 8z'],
-  ['AI authoring', 'Draft lessons and questions from your files, then review before sharing.', 'GenerateForm.dc.html', '#E11D48', 'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z'],
-  ['Wallet & payouts', 'Program sales, platform fees and payout status in one view.', 'Wallet.dc.html', '#2563EB', 'M21 12V7H5a2 2 0 0 1 0-4h14v4M3 5v14a2 2 0 0 0 2 2h16v-5M18 12a2 2 0 0 0 0 4h4v-4z']
+  ['Course editor', 'Units, lessons and exams with 25 lesson tools. Publish only when the checklist is complete.', '#3B3FD8', 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z'],
+  ['Question bank', 'Import questions from your papers, tag them by topic, and reuse them across exams.', '#7C3AED', 'M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15M12 19h.01M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z'],
+  ['Learners & enrollments', 'Enrollment status, payments and progress, with sections for hybrid programs.', '#0F9F7A', 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8'],
+  ['Teaching team', 'Invite instructors per course and pick what each co-admin can manage.', '#F97316', 'M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.8 6.5 19.5l1-6.3L3 8.9 9 8z'],
+  ['AI authoring', 'Draft lessons and questions from your files, then review before sharing.', '#E11D48', 'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z'],
+  ['Wallet & payouts', 'Program sales, platform fees and payout status in one view.', '#2563EB', 'M21 12V7H5a2 2 0 0 1 0-4h14v4M3 5v14a2 2 0 0 0 2 2h16v-5M18 12a2 2 0 0 0 0 4h4v-4z']
 ];
 return {
-steps: steps.map(([t, d], i) => ({ n: i + 1, t, d })),
-features: features.map(([t, d, href, color, icon]) => ({ t, d, href, color, icon })),
+steps: steps.map(([icon, t, d, color, bg], i) => ({ day: 'Step ' + (i + 1), icon, t, d, color, bg })),
+features: features.map(([t, d, color, icon]) => ({ t, d, color, icon })),
 roles: [
   { tag: 'Super admin', t: 'You, the center owner', bg: '#ECEDFF', ink: '#3B3FD8', items: ['Every area of the portal', 'Withdrawals and billing', 'Choose what co-admins can open'] },
   { tag: 'Co-admin', t: 'Your office team', bg: '#FFF4D1', ink: '#7A5A00', items: ['Areas you turn on, such as content or finance', 'Presets: Content manager, Finance, Full', 'No withdrawals'] },

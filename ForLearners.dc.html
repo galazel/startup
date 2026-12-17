@@ -130,20 +130,9 @@ to{transform:translateX(0)}
 .lg-close{width:38px;height:38px;border-radius:50%;border:1px solid #E3E7F0;background:#FFF;font-size:20px;cursor:pointer}
 .lg-modal-copy .lg-nav{margin-top:auto;margin-left:0;display:flex;align-items:center;gap:10px}
 @media(max-width:820px){.lg-modal{grid-template-columns:1fr}}
-.wk{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;position:relative}
-.wk::before{content:"";position:absolute;left:28px;right:calc(100% / 6 - 12px);top:27px;height:3px;border-radius:3px;background:linear-gradient(to right,#C7CAF2,#A8E6D7,#FFC2A6,#FFE08A)}
-.wk-step{position:relative;display:flex;flex-direction:column;gap:8px}
-.wk-dot{width:56px;height:56px;border-radius:50%;background:var(--wk-bg);border:4px solid #F5F7FB;box-shadow:0 0 0 2px var(--wk);display:flex;align-items:center;justify-content:center;font-size:22px;position:relative}
-.wk-day{margin-top:8px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--wk)}
-.wk-step h3{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:19px;font-weight:800;color:#10162F}
-.wk-step p{margin:0;font-size:14px;line-height:1.55;color:#4A5270}
-@media(max-width:1000px){.wk{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}.wk::before{display:none}}
-@media(max-width:600px){.wk{grid-template-columns:1fr}}
-.el-steps-six{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media(max-width:760px){.el-steps-six{grid-template-columns:1fr}}
 @media(max-width:690px){.learner-game-card{min-height:0;grid-template-columns:minmax(0,1fr)}.learner-game-preview img{height:auto;max-height:300px}}
 </style>
-<link rel="stylesheet" href="./educator-landing.css?v=3">
+<link rel="stylesheet" href="./educator-landing.css?v=4">
 </helmet>
 <div class="el" style="width: 100%">
 <dc-import name="SiteHeader" active="learners" hint-size="100%,80px"></dc-import>
@@ -191,7 +180,7 @@ to{transform:translateX(0)}
 <div class="el-wrap">
 <div class="el-head"><span class="el-eyebrow" style="color: #3B3FD8">Your toolkit</span><h2 id="learner-toolkit-title">Everything for your study routine</h2></div>
 <div class="el-features">
-<sc-for list="{{ features }}" as="f" hint-placeholder-count="9"><a class="el-feature" href="{{ f.href }}"><span class="el-icon" style="background: {{ f.color }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ f.icon }}"></path></svg></span><h3>{{ f.t }}</h3><p>{{ f.d }}</p></a></sc-for>
+<sc-for list="{{ features }}" as="f" hint-placeholder-count="9"><div class="el-feature"><span class="el-icon" style="background: {{ f.color }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ f.icon }}"></path></svg></span><h3>{{ f.t }}</h3><p>{{ f.d }}</p></div></sc-for>
 </div>
 </div>
 </section>
@@ -433,16 +422,16 @@ gameChips, gameList, gameOpen: this.state.gameOpen, closeGame: () => this.setSta
 previousGame: () => step(-1),
 nextGame: () => step(1),
 features: [
-  ['Study plan', 'Set your exam date and get today’s tasks on your dashboard.', 'Dashboard.dc.html', '#3B3FD8', 'M3 4h18v18H3zM16 2v4M8 2v4M3 10h18'],
-  ['Diagnostics & mock exams', 'See your starting point, then practise under timed conditions.', 'MockExam.dc.html', '#E11D48', 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2'],
-  ['Mistake bank', 'Every question you missed, grouped by topic, ready to retry.', 'MistakeBank.dc.html', '#F97316', 'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5'],
-  ['AI Workspace', 'Turn your reviewers into flashcards, quizzes, mind maps and games.', 'Workspace.dc.html', '#7C3AED', 'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z'],
-  ['Rebyu Tutor', 'Ask about any lesson or file and get answers with sources.', 'FileReader.html', '#0F9F7A', 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'],
-  ['Library', 'Everything the tutor made for you, saved on shelves.', 'Library.dc.html', '#EAB308', 'M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z'],
-  ['My programs', 'Lessons and exams from review programs you joined.', 'MyPrograms.dc.html', '#2563EB', 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z'],
-  ['Free videos', 'Lesson videos with free flashcards, quizzes and reviewers beside them.', 'Videos.dc.html', '#DB2777', 'M23 7l-7 5 7 5zM1 5h15v14H1z'],
-  ['Community', 'Ask fellow learners and share decks and reviewers for free.', 'Community.dc.html', '#0284C7', 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8']
-].map(([t, d, href, color, icon]) => ({ t, d, href, color, icon })),
+  ['Study plan', 'Set your exam date and get today’s tasks on your dashboard.', '#3B3FD8', 'M3 4h18v18H3zM16 2v4M8 2v4M3 10h18'],
+  ['Diagnostics & mock exams', 'See your starting point, then practise under timed conditions.', '#E11D48', 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2'],
+  ['Mistake bank', 'Every question you missed, grouped by topic, ready to retry.', '#F97316', 'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5'],
+  ['AI Workspace', 'Turn your reviewers into flashcards, quizzes, mind maps and games.', '#7C3AED', 'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z'],
+  ['Rebyu Tutor', 'Ask about any lesson or file and get answers with sources.', '#0F9F7A', 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'],
+  ['Library', 'Everything the tutor made for you, saved on shelves.', '#EAB308', 'M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z'],
+  ['My programs', 'Lessons and exams from review programs you joined.', '#2563EB', 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z'],
+  ['Free videos', 'Lesson videos with free flashcards, quizzes and reviewers beside them.', '#DB2777', 'M23 7l-7 5 7 5zM1 5h15v14H1z'],
+  ['Community', 'Ask fellow learners and share decks and reviewers for free.', '#0284C7', 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8']
+].map(([t, d, color, icon]) => ({ t, d, color, icon })),
 featuredFeatures: tabs,
 steps: [
   ['Day 1', '✍', 'Sign up free', 'Create your account in a minute.', '#3B3FD8', '#ECEDFF'],
