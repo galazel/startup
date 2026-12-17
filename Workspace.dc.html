@@ -388,7 +388,7 @@ const T = [
 { id: 'mock', label: 'Mock exam', bg: '#FF8A5B', fg: '#10162F', d: 'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2 2M10 2h4', desc: 'Build an adaptive practice exam for your workspace.', settings: [] },
 { id: 'game', label: 'Games', bg: '#8E91FF', fg: '#10162F', d: 'M6 8h12a3 3 0 0 1 3 3v3a3 3 0 0 1-5 2l-1-1H9l-1 1a3 3 0 0 1-5-2v-3a3 3 0 0 1 3-3zM8 11v3M6.5 12.5h3M16 12h.01M18 13h.01', desc: 'Learn a topic by playing.', href: 'Game.dc.html', cta: 'Create game', settings: [] },
 { id: 'guided', label: 'Guided Dialogue', bg: '#D9DBFF', fg: '#10162F', d: 'M4 4h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-7l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM7 9h8m-8 3h5', desc: 'Answer questions based on the reviewers in your workspace.', href: guidedHref, cta: 'Prepare dialogue', settings: [] },
-{ id: 'cheat', label: 'Cheat sheet', bg: '#DDF5EF', fg: '#10162F', d: 'M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6', desc: 'Generate key ideas, formulas and examples from your reviewers.', href: window.rebyuCheatSheets.url(st0.toolWs, { generated: '1' }), cta: 'Generate cheat sheet', settings: [] }
+{ id: 'cheat', label: 'Cheat sheet', bg: '#DDF5EF', fg: '#10162F', d: 'M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6', desc: 'Create a downloadable PDF with key ideas, formulas and examples from your reviewers.', href: window.rebyuCheatSheets.url(st0.toolWs, { generated: '1' }), cta: 'Generate cheat sheet', settings: [] }
 ];
 const curId = this.state.tool;
 const cur = T.find(t => t.id === curId) || T[0];

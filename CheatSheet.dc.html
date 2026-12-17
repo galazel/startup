@@ -7,6 +7,8 @@
 <script src="./workspace-reviewers.js"></script>
 <script src="./reviewer-tools.js"></script>
 <script src="./cheat-sheets.js"></script>
+<script src="./vendor/pdfmake/pdfmake.min.js"></script>
+<script src="./cheat-sheet-pdf.js"></script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -14,73 +16,88 @@
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
 <style>
-body { margin: 0; background: #F5F7FB; }
-.cheat-app { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 100vh; color: #10162F; font-family: Inter, system-ui, sans-serif; }
-.cheat-sidebar { background: #FFFFFF; }
-.cheat-main { min-width: 0; width: 100%; max-width: 1260px; box-sizing: border-box; padding: 30px clamp(16px, 3vw, 44px) 48px; }
-.cheat-main h1, .cheat-main h2, .cheat-main h3 { font-family: 'Bricolage Grotesque', Inter, sans-serif; line-height: 1.12; letter-spacing: -.02em; margin: 0; }
-.cheat-main h1 { font-size: clamp(36px, 4vw, 52px); }
-.cheat-main h2 { font-size: clamp(24px, 3vw, 36px); overflow-wrap: anywhere; }
-.cheat-main h3 { font-size: 23px; }
-.cheat-main p { margin: 0; color: #4A5270; line-height: 1.6; }
-.cheat-back { font-size: 14px; font-weight: 700; }
-.cheat-header { margin-block: 16px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
-.cheat-header p { margin-top: 6px; }
-.cheat-toolbar, .cheat-actions { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; }
-.cheat-main label { display: grid; gap: 7px; color: #10162F; font-size: 14px; font-weight: 700; }
-.cheat-main :is(input, select, textarea, button) { font: inherit; }
-.cheat-main :is(input, select, textarea) { width: 100%; box-sizing: border-box; padding: 10px 12px; min-height: 44px; border: 1px solid #C4CAD9; border-radius: 12px; background: #FFFFFF; color: #10162F; font-weight: 500; }
-.cheat-main select { min-width: 162px; }
-.cheat-main :is(a, button, select, input, textarea):focus-visible { outline: 3px solid #3B3FD8; outline-offset: 3px; }
-.cheat-main textarea { min-height: 108px; resize: vertical; line-height: 1.55; }
-.cheat-button { min-height: 44px; padding: 9px 16px; border: 1px solid #C4CAD9; border-radius: 12px; background: #FFFFFF; color: #10162F; cursor: pointer; font-weight: 700 !important; }
-.cheat-button-primary { background: #3B3FD8; border-color: #3B3FD8; color: #FFFFFF; }
-.cheat-button-primary:hover { background: #272AA8; }
-.cheat-paper, .cheat-editor { overflow: hidden; border: 1px solid #E3E7F0; border-radius: 24px; background: #FFFFFF; }
-.cheat-paper-head { display: grid; gap: 8px; padding: 24px; background: #F1EAFF; }
-.cheat-paper-head p { font-size: 14px; }
-.cheat-sheet-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 22px; }
-.cheat-section { display: grid; align-content: start; gap: 10px; background: #F5F7FB; border-radius: 18px; padding: 20px; min-width: 0; }
-.cheat-section:nth-child(2) { background: #ECEDFF; }
-.cheat-section:last-child { grid-column: 1 / -1; background: #FFF4D1; }
-.cheat-section p { white-space: pre-wrap; overflow-wrap: anywhere; }
-.cheat-editor { display: grid; gap: 16px; padding: 22px; }
-.cheat-status { margin-top: 12px !important; font-size: 14px; }
-@media (max-width: 850px) { .cheat-app { grid-template-columns: minmax(0, 1fr); } .cheat-sidebar { display: none; } }
-@media (max-width: 600px) { .cheat-sheet-grid { grid-template-columns: minmax(0, 1fr); padding: 14px; } .cheat-header { margin-bottom: 18px; } }
-@media print { body, .cheat-paper { background: #FFFFFF; } .cheat-app { display: block; } .cheat-main { width: 100%; max-width: none; padding: 0; } .cheat-sidebar, .cheat-back, .cheat-header, .cheat-status { display: none; } .cheat-paper { border: 0; } .cheat-section { break-inside: avoid; } }
+body { margin:0; background:#f5f7fb; }
+.cheat-main { min-width:0; height:100dvh; max-width:1460px; margin:auto; padding:16px clamp(14px,3vw,40px) 20px; box-sizing:border-box; display:flex; flex-direction:column; color:#10162f; font:14px/1.45 Inter,system-ui,sans-serif; }
+.cheat-main :is(h1,p) { margin:0; }
+.cheat-main :is(input,select,textarea,button) { font:inherit; }
+.cheat-main :is(a,button,select,input,textarea):focus-visible { outline:3px solid #5753ec; outline-offset:3px; }
+.cheat-header,.cheat-toolbar,.cheat-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.cheat-header { justify-content:space-between; margin:16px 0; }
+.cheat-info { display:flex; align-items:center; gap:14px; min-width:0; flex:1 1 300px; }
+.cheat-info>div { min-width:0; }
+.cheat-info h1 { font:700 24px/1.2 'Bricolage Grotesque',Inter,sans-serif; letter-spacing:-.02em; white-space:nowrap; text-overflow:ellipsis; overflow:hidden; }
+.cheat-info p { font-size:13px; color:#59617f; margin-top:4px; overflow-wrap:anywhere; }
+.cheat-toolbar select,.cheat-editor :is(input,textarea),.cheat-button { box-sizing:border-box; padding:10px 14px; min-height:42px; border:1px solid #d6daec; border-radius:12px; background:white; color:#171934; }
+.cheat-button { display:inline-flex; align-items:center; justify-content:center; gap:8px; cursor:pointer; text-decoration:none; font-weight:600!important; white-space:nowrap; }
+.cheat-button,.cheat-toolbar select { border-radius:7px; }
+.cheat-back { padding:10px; }
+.cheat-toolbar select { max-width:195px; cursor:pointer; }
+.cheat-button:hover { background:#eceeff; color:#3636b2; }
+.cheat-primary { border-color:#1d2c49; background:#1d2c49; color:white; }
+.cheat-primary:hover { background:#101a35; color:white; }
+.cheat-view { display:grid; flex:1; min-height:340px; background:#e7eaf3; border:1px solid #dde1ee; border-radius:8px; overflow:hidden; }
+.cheat-view iframe { width:100%; height:100%; border:0; }
+.cheat-notice { display:grid; place-content:center; justify-items:center; text-align:center; gap:14px; padding:24px; overflow-wrap:anywhere; }
+.cheat-notice p { color:#555e79; }
+.cheat-editor { width:min(850px,100%); margin-inline:auto; display:grid; gap:16px; padding:22px; box-sizing:border-box; border:1px solid #e3e7f0; border-radius:20px; background:white; }
+.cheat-editor label { display:grid; gap:7px; min-width:0; font-size:14px; font-weight:700; }
+.cheat-editor :is(input,textarea) { width:100%; font-weight:400; }
+.cheat-editor textarea { min-height:110px; resize:vertical; line-height:1.55; }
+.cheat-main .cheat-status:not(:empty) { margin-bottom:12px; color:#4a5270; }
+@media(max-width:730px) {
+  .cheat-main { padding-block:12px; }
+  .cheat-info h1 { font-size:20px; }
+  .cheat-info { flex-basis:100%; gap:10px; }
+  .cheat-toolbar { width:100%; gap:6px; }
+  .cheat-toolbar select { flex:1 1 120px; min-width:0; max-width:none; padding-inline:6px; }
+  .cheat-toolbar .cheat-button { padding:9px 11px; font-size:13px; }
+  .cheat-toolbar .cheat-print span { display:none; }
+  .cheat-editor { padding:16px; }
+}
+@media(max-width:460px) {
+  .cheat-toolbar select { flex-basis:100%; }
+  .cheat-toolbar .cheat-primary { flex:1; }
+}
 </style>
 </helmet>
-<div class="cheat-app">
 <main class="cheat-main">
-<dc-import name="AppToolbar" spaced="true" hint-size="100%,46px"></dc-import>
-<a class="cheat-back" href="{{ backHref }}">{{ backLabel }}</a>
+<dc-import name="AppToolbar" hint-size="100%,46px"></dc-import>
 <header class="cheat-header">
-<div><h1>Cheat sheet</h1><p>Keep the key ideas, formulas and examples you want to review.</p></div>
-<div class="cheat-toolbar">
-<label>Workspace<select aria-label="Choose workspace" value="{{ workspace }}" onChange="{{ changeWorkspace }}" disabled="{{ editing }}"><sc-for list="{{ workspaces }}" as="name"><option value="{{ name }}">{{ name }}</option></sc-for></select></label>
-<sc-if value="{{ viewing }}"><button class="cheat-button" type="button" onClick="{{ printSheet }}">Print</button><button class="cheat-button cheat-button-primary" type="button" onClick="{{ edit }}">Edit sheet</button></sc-if>
-</div>
+  <div class="cheat-info">
+    <a class="cheat-button cheat-back" href="{{ backHref }}" aria-label="{{ backLabel }}" title="{{ backLabel }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a>
+    <div>
+      <h1 title="{{ heading }}">{{ heading }}</h1>
+      <sc-if value="{{ !missingDraft }}"><p>{{ description }}</p></sc-if>
+    </div>
+  </div>
+  <div class="cheat-toolbar">
+    <select aria-label="Choose workspace" value="{{ workspace }}" onChange="{{ changeWorkspace }}" disabled="{{ editing }}"><sc-for list="{{ workspaces }}" as="name"><option value="{{ name }}">{{ name }}</option></sc-for></select>
+    <sc-if value="{{ viewing }}"><button class="cheat-button" type="button" onClick="{{ edit }}">Edit sheet</button></sc-if>
+    <sc-if value="{{ viewing && pdfUrl }}">
+      <sc-if value="{{ inlinePdf }}"><a class="cheat-button cheat-back" href="{{ pdfUrl }}" target="_blank" rel="noopener" aria-label="Open PDF in a new tab" title="Open PDF in a new tab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 3h7v7M21 3 10 14M10 5H4v15h15v-6"/></svg></a></sc-if>
+      <button class="cheat-button cheat-print" type="button" onClick="{{ printSheet }}" aria-label="Print PDF" title="Print PDF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM16 11h2"/></svg><span>Print</span></button>
+      <a class="cheat-button cheat-primary" href="{{ pdfUrl }}" download="{{ filename }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download PDF</a>
+    </sc-if>
+  </div>
 </header>
-<sc-if value="{{ missingDraft }}"><p>Generate a new cheat sheet to use your chosen reviewers. <a href="{{ createHref }}">Return to Create</a></p></sc-if>
-<sc-if value="{{ viewing }}" hint-placeholder-val="{{ true }}">
-<article class="cheat-paper">
-<header class="cheat-paper-head"><h2>{{ title }}</h2><p>{{ sourceLabel }}</p><sc-if value="{{ sources }}"><p>{{ sources }}</p></sc-if></header>
-<div class="cheat-sheet-grid">
-<sc-for list="{{ sections }}" as="part" hint-placeholder-count="3"><section class="cheat-section"><h3>{{ part.label }}</h3><p>{{ part.text }}</p></section></sc-for>
-</div>
-</article>
+<p role="status" class="cheat-status">{{ status }}</p>
+<sc-if value="{{ missingDraft }}"><div class="cheat-notice"><p>Generate a new cheat sheet to use your chosen reviewers.</p><a class="cheat-button" href="{{ createHref }}">Return to Create</a></div></sc-if>
+<sc-if value="{{ viewing }}">
+  <section class="cheat-view" aria-label="Cheat sheet PDF">
+    <sc-if value="{{ pdfUrl && inlinePdf }}"><iframe title="{{ filename }}" src="{{ previewUrl }}"></iframe></sc-if>
+    <sc-if value="{{ pdfUrl && !inlinePdf }}"><div class="cheat-notice"><p>{{ filename }}</p><a class="cheat-button" href="{{ pdfUrl }}" target="_blank" rel="noopener">Open PDF</a></div></sc-if>
+    <sc-if value="{{ !pdfUrl && !pdfError }}"><div role="status" class="cheat-notice">Preparing your PDF…</div></sc-if>
+    <sc-if value="{{ pdfError }}"><div class="cheat-notice"><p role="alert">The PDF could not be created. Your notes remain available.</p><button class="cheat-button" type="button" onClick="{{ retry }}">Try again</button></div></sc-if>
+  </section>
 </sc-if>
 <sc-if value="{{ editing }}">
 <form class="cheat-editor" onSubmit="{{ save }}">
 <label>Sheet title<input type="text" value="{{ title }}" onChange="{{ changeTitle }}" maxlength="100" required></label>
 <sc-for list="{{ sections }}" as="part" hint-placeholder-count="3"><label>{{ part.label }}<textarea value="{{ part.value }}" onChange="{{ part.change }}" maxlength="3000" rows="4"></textarea></label></sc-for>
-<div class="cheat-actions"><button type="submit" class="cheat-button cheat-button-primary">Save cheat sheet</button><button type="button" class="cheat-button" onClick="{{ cancel }}">Cancel</button></div>
+<div class="cheat-actions"><button type="submit" class="cheat-button cheat-primary">Save cheat sheet</button><button type="button" class="cheat-button" onClick="{{ cancel }}">Cancel</button></div>
 </form>
 </sc-if>
-<p role="status" class="cheat-status">{{ status }}</p>
 </main>
-</div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
 class Component extends DCLogic {
@@ -92,13 +109,35 @@ class Component extends DCLogic {
     const workspace = this.workspaces.includes(requested) ? requested : this.workspaces[0];
     this.generatedWorkspace = params.has('generated') && workspace === requested ? workspace : null;
     this.fromFolder = workspace === requested && !this.generatedWorkspace;
-    this.state = { ...this.loadSheet(workspace), editing: false, status: '' };
+    this.state = { ...this.loadSheet(workspace), editing: false, status: '', pdfUrl: '', pdfError: false };
+  }
+
+  componentDidMount() {
+    this.preparePdf();
+  }
+
+  async preparePdf() {
+    const { workspace, sheet, missingDraft, pdfUrl } = this.state;
+    if (pdfUrl) URL.revokeObjectURL(pdfUrl);
+    this.setState({ pdfUrl: '', pdfError: false, size: '', filename: '' });
+    if (missingDraft) return;
+    try {
+      const { blob, filename } = await window.rebyuCheatPdf.create(sheet, workspace);
+      // A workspace switch or an edit may have replaced the sheet while fonts loaded.
+      if (this.state.sheet !== sheet) return;
+      this.setState({ pdfUrl: URL.createObjectURL(blob), filename, size: Math.ceil(blob.size / 1024) + ' KB' });
+    } catch (error) {
+      if (this.state.sheet === sheet) this.setState({ pdfError: true });
+    }
   }
 
   loadSheet(workspace) {
     const sheets = window.rebyuCheatSheets;
     const draft = this.generatedWorkspace === workspace && window.rebyuReviewerTools.read('cheat', workspace);
-    if (draft) return { workspace, sheet: draft, saved: false, missingDraft: false };
+    if (draft) {
+      const title = window.rebyuCheatPdf.heading(workspace) + ' Reference Sheet';
+      return { workspace, sheet: { ...draft, title }, saved: false, missingDraft: false };
+    }
     const saved = sheets.read(workspace);
     return { workspace, sheet: saved || sheets.starter(workspace), saved: !!saved, missingDraft: this.generatedWorkspace === workspace };
   }
@@ -106,24 +145,34 @@ class Component extends DCLogic {
   renderVals() {
     const { workspace, sheet, saved, editing, status, missingDraft } = this.state;
     const update = (field, event) => this.setState({ sheet: { ...this.state.sheet, [field]: event.target.value }, status: '' });
-    const fields = [['concepts', 'Key concepts'], ['rules', 'Formulas and rules'], ['example', 'Worked example']];
+    const { pdfUrl, pdfError, filename, size } = this.state;
+    const label = saved ? 'Saved on this device' : sheet.method ? '' : 'Sample';
+    const title = sheet.title;
     return {
-      workspace, editing, viewing: !editing && !missingDraft, status, title: sheet.title, missingDraft,
+      pdfUrl, pdfError, filename, previewUrl: pdfUrl + '#toolbar=0', inlinePdf: navigator.pdfViewerEnabled !== false,
+      heading: missingDraft ? 'Cheat sheet' : editing ? 'Edit reference sheet' : title,
+      description: editing ? 'Save changes to update the PDF.' : [label, size && 'PDF', size].filter(Boolean).join(' · '),
+      workspace, editing, viewing: !editing && !missingDraft, status, title, missingDraft,
       createHref: 'Workspace.dc.html?' + new URLSearchParams({ tool: 'cheat', ws: workspace }),
       workspaces: this.workspaces,
       backHref: this.fromFolder ? 'WorkspaceFolder.dc.html?ws=' + encodeURIComponent(workspace) : 'Workspace.dc.html?' + new URLSearchParams({ ws: workspace }),
-      backLabel: this.fromFolder ? '‹ Workspace folder' : '‹ Workspace',
-      sourceLabel: saved ? 'Saved in ' + workspace : sheet.method ? 'New draft for ' + workspace + ' · ' + sheet.method : 'Starter sheet for ' + workspace,
-      sources: Array.isArray(sheet.sources) && sheet.sources.length ? 'Reviewers used · ' + sheet.sources.join(', ') : '',
-      sections: fields.map(([name, label]) => ({
-        label, value: sheet[name], text: sheet[name] || (sheet.method ? 'None found in these reviewers.' : 'Add notes here when you edit the sheet.'),
-        change: event => update(name, event)
+      backLabel: this.fromFolder ? 'Back to workspace folder' : 'Back to workspace',
+      sections: window.rebyuCheatPdf.fields.map(([name, label]) => ({
+        label, value: sheet[name], change: event => update(name, event)
       })),
-      printSheet: () => window.print(),
-      changeWorkspace: event => this.setState({ ...this.loadSheet(event.target.value), status: '' }),
+      retry: () => this.preparePdf(),
+      printSheet: () => window.rebyuCheatPdf.print(sheet, workspace).catch(() =>
+        this.setState({ status: 'Print could not open. Download the PDF to print it from your reader.' })),
+      changeWorkspace: event => {
+        this.setState({ ...this.loadSheet(event.target.value), status: '' });
+        this.preparePdf();
+      },
       changeTitle: event => update('title', event),
-      edit: () => this.setState({ editing: true, status: '' }),
-      cancel: () => this.setState({ ...this.loadSheet(workspace), editing: false, status: '' }),
+      edit: () => { this.beforeEdit = sheet; this.setState({ editing: true, status: '' }); },
+      cancel: () => {
+        this.setState({ sheet: this.beforeEdit, editing: false, status: '' });
+        if (!this.state.pdfUrl) this.preparePdf();
+      },
       save: event => {
         event.preventDefault();
         const title = this.state.sheet.title.trim();
@@ -138,6 +187,7 @@ class Component extends DCLogic {
           history.replaceState(null, '', window.rebyuCheatSheets.url(workspace));
         }
         this.setState({ sheet: updated, saved: true, editing: false, status: 'Cheat sheet saved on this device.' });
+        this.preparePdf();
       }
     };
   }
