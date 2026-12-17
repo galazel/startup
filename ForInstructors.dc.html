@@ -65,7 +65,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div class="el-wrap">
 <div class="el-head"><span class="el-eyebrow" style="color: #0F6B5A">Your teaching workspace</span><h2 id="inst-work-title">Everything for your assigned classes</h2></div>
 <div class="el-features">
-<sc-for list="{{ features }}" as="f" hint-placeholder-count="6"><a class="el-feature" href="{{ f.href }}"><span class="el-icon" style="background: {{ f.color }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ f.icon }}"></path></svg></span><h3>{{ f.t }}</h3><p>{{ f.d }}</p></a></sc-for>
+<sc-for list="{{ features }}" as="f" hint-placeholder-count="6"><div class="el-feature"><span class="el-icon" style="background: {{ f.color }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ f.icon }}"></path></svg></span><h3>{{ f.t }}</h3><p>{{ f.d }}</p></div></sc-for>
 </div>
 </div>
 </section>
