@@ -1,0 +1,51 @@
+<!doctype html>
+<html><body><x-dc>
+<helmet><style>
+.rail-switch{display:none}
+@media(min-width:801px){
+ nav .rail-switch.rail-switch{display:flex;align-items:center;justify-content:center;align-self:flex-end;flex:none;width:36px;height:36px;margin:6px;padding:0;color:#39416b;background:#f1f3fc;border:1px solid #dce1f2;border-radius:11px;cursor:pointer}
+ .rail-switch:hover{background:#e3e6ff!important}
+ .rail-switch:focus-visible{outline:3px solid #857cff}
+ .rail-switch[aria-expanded=false] svg{transform:rotate(180deg)}
+ nav[data-mobile-open]:has(>.rail-switch[aria-expanded=false]){padding:0!important;width:48px!important}
+ nav[data-mobile-open]>.rail-switch[aria-expanded=false]~*{display:none!important}
+ .app-sidebar-column:has(.rail-switch[aria-expanded=false]){flex:0 0 48px!important;min-width:48px!important;max-width:48px!important}
+ :is(.dashboard-layout,.calendar-app,.upgrade,.gd-app,.cheat-app):has(.rail-switch[aria-expanded=false]){grid-template-columns:48px minmax(0,1fr)}
+ .calendar-menu .rail-switch{display:none!important}
+}
+@media(min-width:801px) and (max-width:850px){
+ :is(.gd-app,.cheat-app):has(.rail-switch[aria-expanded=false]){grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:960px){.program-sidebar .rail-switch{display:none!important}}
+@media(min-width:961px){
+ .program-layout:has(.rail-switch[aria-expanded=false]){grid-template-columns:52px minmax(0,1fr)}
+ .program-sidebar>.rail-switch[aria-expanded=false]~*{display:none!important}
+ .program-sidebar:has(.rail-switch[aria-expanded=false]){padding:1px}
+}
+</style></helmet>
+<button type="button" class="rail-switch" aria-expanded="{{ expanded }}" title="{{ label }}" aria-label="{{ label }}" onClick="{{ toggle }}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"></rect><path d="M9 4v16m8-11-3 3 3 3"></path></svg>
+</button>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.key = 'rebyu.sidebar.' + props.audience;
+    let closed = false;
+    try { closed = localStorage.getItem(this.key) === 'closed'; } catch {}
+    this.state = { closed };
+  }
+  renderVals() {
+    const closed = this.state.closed;
+    return {
+      expanded: String(!closed),
+      label: closed ? 'Expand sidebar' : 'Collapse sidebar',
+      toggle: () => {
+        try { localStorage.setItem(this.key, closed ? 'open' : 'closed'); } catch {}
+        this.setState({ closed: !closed });
+      }
+    };
+  }
+}
+</script></body></html>

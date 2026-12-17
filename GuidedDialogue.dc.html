@@ -50,8 +50,19 @@ body{margin:0;background:#F5F7FB}
 .gd-layout .gd-messages:empty{display:none}
 .gd-layout .gd-message{justify-self:start;max-width:92%;border-bottom-left-radius:3px}
 .gd-layout .gd-message[data-role=learner]{justify-self:end;border-radius:14px 14px 3px 14px;background:#d9f5ec}
-.gd-main .gd-topics{margin-top:20px;font-size:14px;overflow-wrap:anywhere}
-.gd-main .gd-topics ol{grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));column-gap:32px}
+.gd-main .gd-topics{width:min(480px,92vw);max-height:85dvh;overflow:auto;overflow-wrap:anywhere;background:white;color:inherit;padding:26px;box-shadow:0 24px 80px #10162f33}
+.gd-topics:not([open]){display:none}
+.gd-topics::backdrop{background:#10162f80}
+.gd-topics li{padding:10px;background:#f5f7fb;border-radius:10px}
+.gd-layout .gd-person:last-child{align-self:end;position:static}
+.gd-layout .gd-message{width:fit-content;max-width:76%;background:#ecedff;border-radius:3px 18px 18px}
+.gd-layout .gd-form{order:2;justify-self:end;width:min(78%,490px);padding:14px;background:#d9f5ec;border-radius:18px 18px 3px 18px}
+.gd-form .gd-actions{justify-content:end}
+.gd-form label{text-align:right}
+.gd-form textarea{text-align:left;min-width:0}
+.gd-conversation .gd-status{order:3}
+.gd-conversation .gd-end{order:1;justify-self:start}
+.gd-end button{border:none;color:#4a5270;font-size:14px}
 .gd-conversation,.gd-topics,.gd-practice{display:grid;gap:16px;padding:22px;background:#fff;border:1px solid #E3E7F0;border-radius:22px;min-width:0}
 .gd-topics{background:#ECEDFF}
 .gd-topics ol{display:grid;gap:10px;margin:0;padding-left:22px}
@@ -76,13 +87,21 @@ body{margin:0;background:#F5F7FB}
 .gd-choice{display:block;width:100%;text-align:left}
 @media(max-width:1050px){.gd-layout{grid-template-columns:1fr 1fr;gap:8px}.gd-person{position:static;padding:8px;gap:5px;font-size:14px}.gd-face{width:76px}.gd-conversation{grid-column:1/-1;grid-row:2;padding:15px}}
 @media(max-width:850px){.gd-app{grid-template-columns:minmax(0,1fr)}.gd-sidebar{display:none}}
+@media(max-width:1050px){
+ .gd-layout .gd-person:first-child{grid-column:1;justify-self:start}
+ .gd-layout .gd-person:last-child{grid-column:2;grid-row:3;justify-self:end}
+ .gd-layout .gd-person{display:flex;flex-wrap:wrap;grid-column:1/-1!important}
+ .gd-layout .gd-person:last-child{flex-direction:row-reverse}
+ .gd-layout .gd-face{width:52px}
+ .gd-layout .gd-form,.gd-layout .gd-message{max-width:90%;width:90%}
+}
 </style>
 </helmet>
 <div class="gd-app">
 <aside class="gd-sidebar"><dc-import name="Sidebar" active="workspace" hint-size="100%,1000px"></dc-import></aside>
 <main class="gd-main">
 <dc-import name="AppToolbar" spaced="true" hint-size="100%,46px"></dc-import>
-<a href="{{ workspaceHref }}">‹ Workspace</a>
+<div class="gd-actions" style="justify-content:space-between"><a href="{{ workspaceHref }}">‹ Workspace</a><button class="gd-btn" type="button" aria-haspopup="dialog" onClick="{{ showTopics }}">{{ topicsLabel }}</button></div>
 <header class="gd-top"><h1>Guided Dialogue</h1><p>{{ lessonTitle }}</p><sc-if value="{{ workspace }}"><p><b>Workspace</b> · {{ workspace }}</p></sc-if></header>
 <div class="gd-layout">
 <div class="gd-person" data-motion="{{ tutorMotion }}">
@@ -103,8 +122,7 @@ body{margin:0;background:#F5F7FB}
 </div>
 <section class="gd-conversation" aria-labelledby="dialogue-title">
 <h2 id="dialogue-title">{{ panelTitle }}</h2>
-<sc-if value="{{ idle }}"><p>Answer one question at a time and finish with a summary.</p></sc-if>
-<sc-if value="{{ canStart }}"><div class="gd-actions"><button type="button" class="gd-btn gd-btn-primary" onClick="{{ start }}">Start dialogue</button></div></sc-if>
+<sc-if value="{{ canStart }}"><p>Open <b>{{ topicsLabel }}</b> above to begin.</p></sc-if>
 <sc-if value="{{ missingReviewers }}"><p>{{ missingReviewerMessage }}</p><a href="{{ workspaceHref }}">Return to Workspace</a></sc-if>
 <sc-if value="{{ blocked }}"><p role="alert">{{ gateMessage }}</p><sc-if value="{{ needsCredits }}"><a href="Upgrade.dc.html?product=credits">View AI credits</a></sc-if></sc-if>
 <div class="gd-messages" aria-label="Dialogue transcript">
@@ -116,10 +134,10 @@ body{margin:0;background:#F5F7FB}
 <label>Your reply<textarea value="{{ draft }}" onChange="{{ changeDraft }}" maxlength="600" placeholder="Explain your thinking…" required></textarea></label>
 <div class="gd-actions"><button type="submit" class="gd-btn gd-btn-primary" disabled="{{ emptyDraft }}">Send reply</button></div>
 </form></sc-if>
-<sc-if value="{{ canSummarize }}"><div class="gd-actions"><button type="button" class="gd-btn" onClick="{{ finish }}">End and summarize</button></div></sc-if>
+<sc-if value="{{ canSummarize }}"><div class="gd-actions gd-end"><button type="button" class="gd-btn" onClick="{{ finish }}">End and summarize</button></div></sc-if>
 <sc-if value="{{ completed }}">
 <div class="gd-summary"><h3>Session summary</h3><p>{{ summary }}</p></div>
-<div class="gd-actions"><button type="button" class="gd-btn" onClick="{{ start }}" disabled="{{ blocked }}">Start a new dialogue</button></div>
+<div class="gd-actions"><button type="button" class="gd-btn" onClick="{{ showTopics }}">Review topics</button></div>
 </sc-if>
 <div role="status" class="gd-status">{{ status }}</div>
 </section>
@@ -128,12 +146,19 @@ body{margin:0;background:#F5F7FB}
 <h3>{{ learnerName }}</h3><small>{{ learnerLabel }}</small>
 </div>
 </div>
-<aside class="gd-topics" aria-labelledby="dialogue-topics">
+<dialog class="gd-topics" aria-labelledby="dialogue-topics">
 <h2 id="dialogue-topics">{{ topicsLabel }}</h2>
+<sc-if value="{{ canStart }}"><p>Answer one question at a time and finish with a summary.</p></sc-if>
 <ol><sc-for list="{{ topics }}" as="topic" hint-placeholder-count="3"><li><b>{{ topic.title }}</b><small>{{ topic.state }}</small></li></sc-for></ol>
 <sc-if value="{{ reviewerSources }}"><p>{{ reviewerSources }}</p></sc-if>
 <p>Completed transcripts are saved in this browser.</p>
-</aside>
+<sc-if value="{{ missingReviewers }}"><p>{{ missingReviewerMessage }}</p></sc-if>
+<sc-if value="{{ blocked }}"><p>{{ gateMessage }}</p></sc-if>
+<div class="gd-actions" style="justify-content:flex-end">
+<button type="button" class="gd-btn" onClick="{{ closeTopics }}">Close</button>
+<sc-if value="{{ canStart }}"><button type="button" class="gd-btn gd-btn-primary" onClick="{{ start }}">Start dialogue</button></sc-if>
+</div>
+</dialog>
 <sc-if value="{{ hasPractice }}">
 <section class="gd-practice" aria-labelledby="dialogue-practice">
 <h2 id="dialogue-practice">Practice what you covered</h2>
@@ -178,6 +203,10 @@ class Component extends DCLogic {
     }
     if (credits !== null) workspaceParams.set('credits', credits);
     this.workspaceHref = 'Workspace.dc.html' + (workspaceParams.size ? '?' + workspaceParams : '');
+  }
+
+  componentDidMount() {
+    document.querySelector('.gd-topics')?.showModal();
   }
 
   gate() {
@@ -277,11 +306,13 @@ class Component extends DCLogic {
     const idle = st.mode === 'idle', active = st.mode === 'active', completed = st.mode === 'complete';
     return {
       ...gate, ...this.practiceVals(), idle, completed, busy: st.busy, streaming: st.streaming, summary: st.summary, status: st.status,
-      lessonTitle: guide.lesson.title, workspace: this.workspace, workspaceHref: this.workspaceHref, panelTitle: idle ? 'Ready to start?' : 'Lesson conversation',
+      lessonTitle: guide.lesson.title, workspace: this.workspace, workspaceHref: this.workspaceHref, panelTitle: 'Lesson conversation',
+      closeTopics: () => document.querySelector('.gd-topics')?.close(),
+      showTopics: () => document.querySelector('.gd-topics')?.showModal(),
       missingReviewers: idle && !guide.topics.length, topicsLabel: this.workspace ? 'Reviewer topics' : 'Lesson topics',
       missingReviewerMessage: this.missingPreparedDialogue ? 'Prepare a new dialogue to use your chosen reviewers.' : 'Add readable reviewer text to this workspace to start.',
       reviewerSources: this.workspace && guide.sources.length ? this.reviewerMethod + ' · ' + guide.sources.join(', ') : '',
-      canStart: idle && !st.busy && !gate.blocked && guide.topics.length > 0, canReply: active && !st.busy && !gate.blocked && st.index < guide.topics.length,
+      canStart: !active && !st.busy && !gate.blocked && guide.topics.length > 0, canReply: active && !st.busy && !gate.blocked && st.index < guide.topics.length,
       canSummarize: active && !st.busy && !gate.blocked, emptyDraft: !st.draft.trim(), draft: st.draft,
       topics: guide.topics.map((title, i) => ({ title, state: st.covered.includes(i) ? 'Covered' : active && i === st.index ? 'In progress' : 'Upcoming' })),
       portrait: window.learnerPortrait.avatars[this.profile.avatar],
@@ -289,7 +320,7 @@ class Component extends DCLogic {
       learnerMotion: st.typing ? 'talk' : 'idle', learnerLabel: st.typing ? 'Typing…' : 'You',
       tutorMotion: st.busy ? 'talk' : 'idle', tutorLabel: st.busy ? 'Typing…' : active ? 'Listening' : 'Study partner',
       messages: (st.busy ? st.pending : st.messages).map(m => ({ ...m, speaker: m.role === 'learner' ? 'You' : 'Rebyu Tutor' })),
-      start: () => this.turn('start'), finish: () => this.turn('summary'), cancel: () => this.cancelTurn(),
+      start: () => { document.querySelector('.gd-topics')?.close(); this.turn('start'); }, finish: () => this.turn('summary'), cancel: () => this.cancelTurn(),
       changeDraft: event => {
         clearTimeout(this.typingTimer);
         const draft = event.target.value;
