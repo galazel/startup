@@ -10,16 +10,16 @@
 }
 :is(.el-feature,.el-mock,.el-faq details,.lg-card,.rb-profile,.about-values li,.about-people li,
     .pricing-panel,.pricing-track,.pricing-plan,.blog-card,.blog-compose,.blog-feature,.blog-article,
-    .contact-card,.legal-content section,.purpose-example>div){
+    .contact-card,.legal-content section){
   border:var(--rb-edge);
   border-radius:var(--rb-radius);
   box-shadow:var(--rb-shadow);
   min-width:0;
 }
-:is(.el-show-visual,.purpose-example,.about-quote,.el-cta,.learner-feature-card){
+:is(.el-show-visual,.el-cta,.learner-feature-card){
   border-radius:calc(var(--rb-radius) + 6px);
 }
-.el-show-visual .el-mock,.about-purpose .purpose-example>div,.el-hero .el-mock{
+.el-show-visual .el-mock,.el-hero .el-mock{
   box-shadow:0 12px 28px #17205a18;
 }
 :is(.about-values,.about-people,.el-features,.blog-grid,.lg-grid,.pricing-tracks){
@@ -54,7 +54,6 @@
 .about-trust .about-policies a+a{margin-top:14px}
 .about-trust .about-policies a::after{right:18px;top:50%;transform:translateY(-50%);margin:0}
 .about-trust .about-policies a:hover{background:#252f5c}
-.about .about-quote{border:1px solid #d8dcff}
 .el-hero .el-mock,.blog-feature,.blog-article{overflow:hidden}
 .el-feature p{margin:0}
 .el-faq details{border-radius:16px}
