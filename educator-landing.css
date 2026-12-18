@@ -157,3 +157,12 @@
   .el-day{grid-template-columns:1fr}
   .el-section{padding:64px 0}
 }
+
+@media(max-width:900px){
+  .el-show{grid-template-columns:minmax(0,1fr)}
+  .el-show-visual{padding:clamp(10px,3vw,24px)}
+  .el-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .el-kpi{padding:8px;overflow-wrap:anywhere}
+  .el-kpi b{font-size:clamp(15px,4vw,22px)}
+  .el-hero-inner{padding-block:44px;gap:30px}
+}

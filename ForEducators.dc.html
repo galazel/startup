@@ -15,6 +15,7 @@ body{margin:0;background:#F5F7FB}
 a{color:#3B3FD8}a:hover{color:#272AA8}
 </style>
 <link rel="stylesheet" href="./educator-landing.css?v=4">
+<link rel="stylesheet" href="./public-pages.css?v=1">
 </helmet>
 <div class="el" style="width: 100%">
 <dc-import name="SiteHeader" active="educators" hint-size="100%,80px"></dc-import>
@@ -70,7 +71,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div class="el-wrap">
 <div class="el-head"><span class="el-eyebrow" style="color: #3B3FD8">Everything in the portal</span><h2>Tools to build, teach and grow</h2></div>
 <div class="el-features">
-<sc-for list="{{ features }}" as="f" hint-placeholder-count="6"><div class="el-feature"><span class="el-icon" style="background: {{ f.color }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ f.icon }}"></path></svg></span><h3>{{ f.t }}</h3><p>{{ f.d }}</p></div></sc-for>
+<sc-for list="{{ features }}" as="f" hint-placeholder-count="6"><div class="el-feature"><img class="feature-art" src="{{ f.art }}" alt=""><h3>{{ f.t }}</h3><p>{{ f.d }}</p></div></sc-for>
 </div>
 </div>
 </section>
@@ -195,16 +196,16 @@ const steps = [
   ['👥', 'Invite instructors', 'Assign teachers per course and watch the first batch.', '#7A5A00', '#FFF4D1']
 ];
 const features = [
-  ['Course editor', 'Units, lessons and exams with 25 lesson tools. Publish only when the checklist is complete.', '#3B3FD8', 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z'],
-  ['Question bank', 'Import questions from your papers, tag them by topic, and reuse them across exams.', '#7C3AED', 'M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15M12 19h.01M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z'],
-  ['Learners & enrollments', 'Enrollment status, payments and progress, with sections for hybrid programs.', '#0F9F7A', 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8'],
-  ['Teaching team', 'Invite instructors per course and pick what each co-admin can manage.', '#F97316', 'M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.8 6.5 19.5l1-6.3L3 8.9 9 8z'],
-  ['AI authoring', 'Draft lessons and questions from your files, then review before sharing.', '#E11D48', 'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z'],
-  ['Wallet & payouts', 'Program sales, platform fees and payout status in one view.', '#2563EB', 'M21 12V7H5a2 2 0 0 1 0-4h14v4M3 5v14a2 2 0 0 0 2 2h16v-5M18 12a2 2 0 0 0 0 4h4v-4z']
+  ['Course editor', 'Units, lessons and exams with 25 lesson tools. Publish only when the checklist is complete.', 'how-02.svg'],
+  ['Question bank', 'Import questions from your papers, tag them by topic, and reuse them across exams.', 'study-folder.svg'],
+  ['Learners & enrollments', 'Enrollment status, payments and progress, with sections for hybrid programs.', 'who-learner.svg'],
+  ['Teaching team', 'Invite instructors per course and pick what each co-admin can manage.', 'who-instructor.svg'],
+  ['AI authoring', 'Draft lessons and questions from your files, then review before sharing.', 'role-teaching.svg'],
+  ['Wallet & payouts', 'Program sales, platform fees and payout status in one view.', 'review-wallet.svg']
 ];
 return {
 steps: steps.map(([icon, t, d, color, bg], i) => ({ day: 'Step ' + (i + 1), icon, t, d, color, bg })),
-features: features.map(([t, d, color, icon]) => ({ t, d, color, icon })),
+features: features.map(([t, d, art]) => ({ t, d, art })),
 roles: [
   { tag: 'Super admin', t: 'You, the center owner', bg: '#ECEDFF', ink: '#3B3FD8', items: ['Every area of the portal', 'Withdrawals and billing', 'Choose what co-admins can open'] },
   { tag: 'Co-admin', t: 'Your office team', bg: '#FFF4D1', ink: '#7A5A00', items: ['Areas you turn on, such as content or finance', 'Presets: Content manager, Finance, Full', 'No withdrawals'] },

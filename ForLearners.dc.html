@@ -131,8 +131,43 @@ to{transform:translateX(0)}
 .lg-modal-copy .lg-nav{margin-top:auto;margin-left:0;display:flex;align-items:center;gap:10px}
 @media(max-width:820px){.lg-modal{grid-template-columns:1fr}}
 @media(max-width:690px){.learner-game-card{min-height:0;grid-template-columns:minmax(0,1fr)}.learner-game-preview img{height:auto;max-height:300px}}
+.rb-team{position:relative;overflow:hidden;background:#2E318F;color:#FFFFFF;padding:clamp(48px,5vw,74px) 0;font-family:Inter,system-ui,sans-serif}
+.rb-pill-badges span{font-family:Inter,system-ui,sans-serif}
+.rb-team::before,.rb-team::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.rb-team::before{width:560px;height:560px;right:-180px;top:-240px;background:#3B3FD8}
+.rb-team::after{width:380px;height:380px;left:-160px;bottom:-200px;background:#272AA8}
+.rb-team > *{position:relative;z-index:1}
+.rb-team-inner{position:relative;max-width:1240px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.rb-team-head{display:block;margin-bottom:32px;display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.rb-team-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#FFC93C}
+.rb-team-eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:#FFC93C}
+.rb-team h2{margin:14px 0 14px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(34px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em}
+.rb-team-copy p{margin:0;font-size:18px;line-height:1.6;color:#D6D9F5;max-width:640px}
+.rb-team-cta{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:14px 22px;border-radius:14px;background:#FFC93C;color:#10162F!important;font-weight:800;text-decoration:none}
+.rb-team-cta:hover{background:#FFD45F}
+.rb-team-controls{display:flex;gap:12px;align-items:center;font-size:14px}
+.rb-team-controls button{width:44px;height:44px;border-radius:50%;background:transparent;color:white;border:1px solid #ffffff85;font-size:22px;cursor:pointer}
+.rb-team-controls button:hover,.rb-team-controls button:focus-visible{background:white;color:#272aa8}
+.rb-profiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.rb-profile{background:white;border-radius:20px;color:#10162f;padding:8px;box-shadow:0 10px 24px #14165c44}
+.rb-profile img{display:block;width:100%;border-radius:14px;aspect-ratio:5/4;object-fit:contain}
+.rb-profile-copy{padding:15px 9px 10px;display:grid;gap:6px}
+.rb-profile-copy b{font:800 21px/1.15 'Bricolage Grotesque',sans-serif}
+.rb-profile-copy small{color:#4a5270;font-size:14px;margin-bottom:6px}
+.rb-team-note{font-size:13px;color:#d6d9f5;margin:24px 0 0}
+@media(max-width:960px){.rb-profiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+@media(max-width:560px){
+.rb-team-inner{padding:0 16px}
+.rb-profile{padding:5px;border-radius:14px}
+.rb-profile-copy{padding:10px 5px}
+.rb-profile-copy b{font-size:17px}
+.rb-profile-copy small{font-size:13px}
+.rb-profile-copy span{overflow-wrap:anywhere}
+.rb-team-copy p{font-size:16px}
+}
 </style>
 <link rel="stylesheet" href="./educator-landing.css?v=4">
+<link rel="stylesheet" href="./public-pages.css?v=1">
 </helmet>
 <div class="el" style="width: 100%">
 <dc-import name="SiteHeader" active="learners" hint-size="100%,80px"></dc-import>
@@ -180,7 +215,7 @@ to{transform:translateX(0)}
 <div class="el-wrap">
 <div class="el-head"><span class="el-eyebrow" style="color: #3B3FD8">Your toolkit</span><h2 id="learner-toolkit-title">Everything for your study routine</h2></div>
 <div class="el-features">
-<sc-for list="{{ features }}" as="f" hint-placeholder-count="9"><div class="el-feature"><span class="el-icon" style="background: {{ f.color }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ f.icon }}"></path></svg></span><h3>{{ f.t }}</h3><p>{{ f.d }}</p></div></sc-for>
+<sc-for list="{{ features }}" as="f" hint-placeholder-count="9"><div class="el-feature"><img class="feature-art" src="{{ f.art }}" alt=""><h3>{{ f.t }}</h3><p>{{ f.d }}</p></div></sc-for>
 </div>
 </div>
 </section>
@@ -259,7 +294,37 @@ to{transform:translateX(0)}
 
 
 
-<section class="el-section" style="padding-top: 0" aria-labelledby="learner-faq-title">
+<section id="exams" class="rb-team" aria-labelledby="team-title">
+  <div class="rb-team-inner">
+    <div class="rb-team-head">
+      <div class="rb-team-copy">
+        <span class="rb-team-eyebrow">Rebyu content team</span>
+        <h2 id="team-title">Who writes your reviewers?</h2>
+        <p>Scholars, exam passers and licensed teachers write and review practice materials for entrance, qualifying and scholarship exams.</p>
+        <a href="About.dc.html#team" class="rb-team-cta">Meet the team <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="rb-team-controls">
+        <button type="button" aria-label="Previous profiles" aria-controls="profiles" onClick="{{ prevProfiles }}">←</button>
+        <span aria-live="polite">{{ profilePage }}</span>
+        <button type="button" aria-label="Next profiles" aria-controls="profiles" onClick="{{ nextProfiles }}">→</button>
+      </div>
+    </div>
+    <div class="rb-profiles" id="profiles">
+      <sc-for list="{{ people }}" as="p" hint-placeholder-count="4">
+        <article class="rb-profile">
+          <img src="{{ p.portrait }}" alt="" style="background:{{ p.tint }}">
+          <div class="rb-profile-copy">
+            <b>{{ p.name }}</b>
+            <small>{{ p.examType }}</small>
+            <span style="display: flex; flex-wrap: wrap; gap: 5px"><sc-for list="{{ p.badges }}" as="bd" hint-placeholder-count="2"><span style="display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; padding: 5px 9px; border-radius: 999px; background: {{ bd.bg }}; color: {{ bd.fg }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ bd.icon }}"></path></svg>{{ bd.label }}</span></sc-for></span>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+    <p class="rb-team-note">These sample profiles and credentials illustrate the Rebyu prototype.</p>
+  </div>
+</section>
+<section class="el-section" style="padding-top: 64px" aria-labelledby="learner-faq-title">
 <div class="el-wrap">
 <div class="el-head el-center"><h2 id="learner-faq-title">Questions learners ask</h2></div>
 <div class="el-faq"><sc-for list="{{ faq }}" as="q" hint-placeholder-count="6"><details><summary>{{ q.q }}</summary><p>{{ q.a }}</p></details></sc-for></div>
@@ -335,9 +400,10 @@ const gamePreviews = {
 class Component extends DCLogic {
 constructor(props) {
   super(props);
-  this.state = { featureIndex: 0, gameIndex: 0, gameCat: 'all', gameOpen: false };
+  this.state = { profile: 0, featureIndex: 0, gameIndex: 0, gameCat: 'all', gameOpen: false };
 }
 componentDidMount() {
+  if (location.hash === '#exams') document.getElementById('exams')?.scrollIntoView();
   if (['#featured-features', '#important-features'].includes(location.hash)) {
     document.getElementById('featured-features')?.scrollIntoView();
   }
@@ -361,6 +427,66 @@ selectFeature(index) {
   setTimeout(() => this.playActive(), 80);
 }
 renderVals() {
+const P0 = [
+['Ria Santos', ['UPCAT Passer', 'DOST Scholar'], 'long', '#F2C9A0', '#FF8A5B', '#2A1E1A'], ['Migs Navarro', ['DOST Scholar'], 'short', '#C98F62', '#10162F', '#1B1411'],
+['Lea Gomez', ['USTET Passer', 'OWWA Scholar'], 'bun', '#E8B48A', '#7FD8C4', '#3A2418'], ['Jun Ramos', ['PUPCET Passer', 'CHED Scholar'], 'curly', '#A8714B', '#3B3FD8', '#140E0B'],
+['Joy Villar', ['LET Passer', 'NSA Scholar'], 'long', '#D9A77C', '#8E91FF', '#4A2C1C'], ['Paolo Cruz', ['UPCAT Passer'], 'short', '#E3B088', '#FFC93C', '#2A1E1A'],
+['Ana Dizon', ['OWWA Scholar'], 'bun', '#B97E55', '#FF8A5B', '#1B1411'], ['Ben Tan', ['DOST Scholar', 'SM Foundation Scholar'], 'short', '#F2CFAA', '#7FD8C4', '#111111'],
+['Kat Mendoza', ['LET Passer', 'NSA Scholar'], 'long', '#C98F62', '#3B3FD8', '#2A1E1A'], ['Leo Garcia', ['DOST Scholar', 'ACET Passer'], 'curly', '#E8B48A', '#10162F', '#3A2418'],
+['Mae Aquino', ['CHED Scholar'], 'bun', '#D9A77C', '#FFC93C', '#140E0B'], ['Rafa Lim', ['USTET Passer', 'DOST Scholar'], 'short', '#F2C9A0', '#8E91FF', '#1B1411'],
+['Iya Bautista', ['OWWA Scholar', 'PUPCET Passer'], 'long', '#A8714B', '#7FD8C4', '#140E0B'], ['Nico Reyes', ['UPCAT Passer', 'CHED Scholar'], 'curly', '#C98F62', '#FF8A5B', '#2A1E1A'],
+['Carla Reyes', ['LET Passer', 'NSA Scholar'], 'long', '#D9A77C', '#C79BFF', '#2A1E1A'], ['Mark Villanueva', ['LET Passer', 'NSA Scholar'], 'short', '#C98F62', '#3B3FD8', '#140E0B']
+];
+function portrait(style,skin,shirt,color,index) {
+const hair = {long:0,short:1,bun:2,curly:1}[style];
+const glasses = index % 3 === 0;
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" fill="none" stroke="#202044" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="100" cy="96" r="76" stroke="none" fill="#fff" opacity=".36"/>
+<path d="M26 22q0 14 12 14-12 0-12 14 0-14-12-14 12 0 12-14Z" fill="white" stroke="none"/>
+<path d="M168 55h14m-7-7v14M33 96l-9-6m16-1-3-10"/>
+<g transform="translate(100 76)">
+<path fill="${color}" d="${['M-33 15Q-48-48 0-43Q41-43 35 16L43 61H-44Z','M-34 2Q-45-24-28-30Q-26-46-5-39Q15-51 27-37Q45-33 32 1Z','M-34 24Q-51-37-10-41Q29-50 34-16L38 28Q36 44 9 39H-22Z'][hair]}"/>
+${style==='bun'?'<circle cx="12" cy="-41" r="21" fill="'+color+'"/>':''}
+${style==='curly'?'<path fill="'+color+'" d="M-32 0Q-53-15-36-27Q-39-44-21-43Q-11-60 5-46Q25-56 30-37Q52-34 34-1L17-21-12-20Z"/>':''}
+<path fill="${shirt}" d="M-60 108Q-59 45-29 39L-12 34H12L30 39Q60 44 61 108Z"/>
+<path fill="${skin}" d="M-11 22V36L0 49 12 36V22"/>
+<path fill="#fff" d="M-12 34 0 48-16 56-25 38ZM12 34 0 48 16 56 25 38Z"/>
+<path fill="${skin}" d="M-27-8Q-28-31 0-32T28-8V-2C41-10 40 10 28 10Q23 33 1 33T-27 10C-39 10-41-11-27-2Z"/>
+<path fill="${color}" d="${['M-30-3Q-38-35 0-37Q30-38 30-1L19-19Q9-7-8-9L-1-18Q-10-8-30-3Z','M-29-3Q-39-24-25-28L23-32Q38-20 29-3L21-19Q6-11-13-16L-20-20Z','M-30-1Q-38-39 2-36Q34-38 30-3Q15-5 4-23Q-5-8-30-1Z'][hair]}"/>
+<path d="M-18-6q5-3 10-1M9-7q5-2 10 1M-11 2v3M13 2v3" stroke-width="3"/>
+<path d="M1 5l-2 6h4" stroke="#af604c" stroke-width="1.5"/>
+<path d="M-6 16q7 3 15-1-6 12-15 1Z" fill="white" stroke-width="1.6"/>
+<path d="M-21 12h5m33 0h5" stroke="#ee9173" stroke-width="4"/>
+${glasses?'<circle cx="-12" cy="3" r="11"/><circle cx="14" cy="3" r="11"/><path d="M-1 2h4m-26-1-7-4m55 4 6-4"/>':''}
+<path d="M-34 69v30m69-30v30" opacity=".55"/>
+</g>
+${index%2===0?'<path fill="#ffca37" d="M95 160l9-35 62-8 10 43Z"/><path d="M116 137l35-4m-36 12 22-2"/>':'<path fill="#fff" d="M25 160l-6-40 59 10 9 30Z"/><path stroke="#5858cf" d="M31 134l34 6m-32 4 22 4"/>'}
+</svg>`;
+return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+const BADGE = (t) => {
+if (/DOST/.test(t)) return { bg: '#D9DBFF', fg: '#1E2290', key: 'DOST' };
+if (/OWWA/.test(t)) return { bg: '#C9F0E6', fg: '#0B5446', key: 'OWWA' };
+if (/CHED/.test(t)) return { bg: '#FFE0CF', fg: '#8A3608', key: 'CHED' };
+if (/NSA/.test(t)) return { bg: '#F1DBFF', fg: '#5B2A86', key: 'NSA' };
+if (/SM Foundation/.test(t)) return { bg: '#E3E7F0', fg: '#10162F', key: 'SM' };
+return { bg: '#FFF0B8', fg: '#6B4A00', key: 'Passer' };
+};
+const T = ['#B9BEF5', '#FFE08A', '#A8E6D7', '#FFC2A6', '#D9DBFF'];
+const page = this.state.profile;
+const pages = Math.ceil(P0.length / 4);
+// Sample writing assignments, separate from each contributor’s credentials.
+const examTypes = [
+  'Entrance exams', 'Scholarship exams', 'Entrance exams', 'Entrance exams',
+  'Qualifying exams', 'Entrance exams', 'Scholarship exams', 'Scholarship exams',
+  'Qualifying exams', 'Entrance exams', 'Scholarship exams', 'Entrance exams',
+  'Scholarship exams', 'Entrance exams', 'Qualifying exams', 'Qualifying exams'
+];
+const people = P0.slice(page*4,page*4+4).map(([name,tags,style,skin,shirt,color], i) => {
+  const index = page*4+i;
+  return {name, examType:examTypes[index], tint:T[i], portrait:portrait(style,skin,shirt,color,index),
+  badges: tags.map(t => { const b = BADGE(t); return { label: t, bg: b.bg, fg: b.fg, icon: b.key === 'Passer' ? 'M5 12l5 5 9-10' : 'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5' }; }) };
+});
 const count = featuredFeatures.length;
 const tabs = featuredFeatures.map((feature, index) => {
   const active = index === this.state.featureIndex;
@@ -417,21 +543,24 @@ const gameList = shown.map(i => { const [t2, c2, ic, d2] = activities[i]; const 
   return { title: t2, icon: ic, description: d2, category: cc[0], tint: cc[2], color: cc[1], image: 'study-game-previews/' + gamePreviews[t2][0] + '.png', aria: 'Preview ' + t2, pick: () => this.setState({ gameIndex: i, gameOpen: true }) }; });
 const F = (t, d) => ({ t, d });
 return {
+  people, profilePage: (page+1)+' of '+pages,
+  prevProfiles: () => this.setState({profile:(page+pages-1)%pages}),
+  nextProfiles: () => this.setState({profile:(page+1)%pages}),
 game,
 gameChips, gameList, gameOpen: this.state.gameOpen, closeGame: () => this.setState({ gameOpen: false }), closeGameBackdrop: e => { if (e.target === e.currentTarget) this.setState({ gameOpen: false }); },
 previousGame: () => step(-1),
 nextGame: () => step(1),
 features: [
-  ['Study plan', 'Set your exam date and get today’s tasks on your dashboard.', '#3B3FD8', 'M3 4h18v18H3zM16 2v4M8 2v4M3 10h18'],
-  ['Diagnostics & mock exams', 'See your starting point, then practise under timed conditions.', '#E11D48', 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2'],
-  ['Mistake bank', 'Every question you missed, grouped by topic, ready to retry.', '#F97316', 'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5'],
-  ['AI Workspace', 'Turn your reviewers into flashcards, quizzes, mind maps and games.', '#7C3AED', 'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z'],
-  ['Rebyu Tutor', 'Ask about any lesson or file and get answers with sources.', '#0F9F7A', 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'],
-  ['Library', 'Everything the tutor made for you, saved on shelves.', '#EAB308', 'M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z'],
-  ['My programs', 'Lessons and exams from review programs you joined.', '#2563EB', 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z'],
-  ['Free videos', 'Lesson videos with free flashcards, quizzes and reviewers beside them.', '#DB2777', 'M23 7l-7 5 7 5zM1 5h15v14H1z'],
-  ['Community', 'Ask fellow learners and share decks and reviewers for free.', '#0284C7', 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8']
-].map(([t, d, color, icon]) => ({ t, d, color, icon })),
+  ['Study plan', 'Set your exam date and get today’s tasks on your dashboard.', 'how-01.svg'],
+  ['Diagnostics & mock exams', 'See your starting point, then practise under timed conditions.', 'how-03.svg'],
+  ['Mistake bank', 'Every question you missed, grouped by topic, ready to retry.', 'study-focus.svg'],
+  ['AI Workspace', 'Turn your reviewers into flashcards, quizzes, mind maps and games.', 'who-learner.svg'],
+  ['Rebyu Tutor', 'Ask about any lesson or file and get answers with sources.', 'study-chat.svg'],
+  ['Library', 'Everything the tutor made for you, saved on shelves.', 'study-folder.svg'],
+  ['My programs', 'Lessons and exams from review programs you joined.', 'how-02.svg'],
+  ['Free videos', 'Lesson videos with free flashcards, quizzes and reviewers beside them.', 'study-video.svg'],
+  ['Community', 'Ask fellow learners and share decks and reviewers for free.', 'role-campus.svg']
+].map(([t, d, art]) => ({ t, d, art })),
 featuredFeatures: tabs,
 steps: [
   ['Day 1', '✍', 'Sign up free', 'Create your account in a minute.', '#3B3FD8', '#ECEDFF'],

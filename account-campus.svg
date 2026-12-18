@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460">
+<defs>
+ <g id="star" fill="#ffda68"><path d="M0-12Q1 0 10 0 1 1 0 12-1 1-10 0-1-1 0-12"/></g>
+ <g id="tree"><path fill="#1a2166" d="M-4 0h8v-66h-8z"/><path fill="#348ea3" d="M0-24C-63-24-19-131 0-134 19-131 63-24 0-24"/><path d="M0-3v-102m0 43-16-17M0-47l18-24" stroke="#202962" stroke-width="4" fill="none"/></g>
+ <pattern id="windows" width="31" height="32" patternUnits="userSpaceOnUse"><path fill="#242870" d="M5 3h17v22H5z"/><path fill="#ffe296" d="M7 5h6v18H7zm8 0h5v18h-5z"/></pattern>
+ <g id="cloud" fill="#b2baff" opacity=".32"><path d="M0 0Q4-15 27-14C36-54 97-52 103-20Q133-25 142 0Z"/></g>
+</defs>
+<circle cx="480" cy="266" r="138" fill="#ffca43"/>
+<circle cx="480" cy="266" r="156" fill="none" stroke="#ffeaab" opacity=".5"/>
+<use href="#cloud" x="16" y="211"/><use href="#cloud" x="554" y="178"/>
+<use href="#star" x="96" y="62"/><use href="#star" x="656" y="81"/><use href="#star" x="180" y="231"/>
+<g transform="translate(0 -5)">
+<path fill="none" d="M-10 164C164 241 356 2 248 53S246 192 389 69" stroke="#fff" stroke-width="2.5" stroke-dasharray="7 9" opacity=".8"/>
+<g transform="translate(369 56) rotate(-12)" stroke="#202462" stroke-linejoin="round" stroke-width="2">
+<path fill="#fff" d="M-26-11 61-23 4 31 0 5Z"/><path fill="#aebaff" d="M0 5 61-23 9 12 4 31Z"/><path fill="#fff" d="M9 12 61-23 35 38Z"/></g>
+</g>
+<path fill="#888bea" d="M0 248Q170 264 345 368L720 220V460H0Z"/>
+<path fill="#5659bd" d="M0 279Q240 377 406 343T720 276V460H0Z"/>
+<path fill="#303684" d="M0 351Q160 290 397 388T720 332V460H0Z"/>
+<g transform="translate(156 -8) scale(1.08)">
+<g stroke="#171d59" stroke-width="4" stroke-linejoin="round">
+<path fill="#979ef4" d="M36 271h310v123H36Z"/><path fill="url(#windows)" stroke="none" d="M62 286h264v83H62Z"/>
+<path fill="#242978" d="M22 278l29-32h275l36 32Z"/>
+<path fill="#fff2ce" d="M120 245h139v147H120Z"/>
+<path fill="#ffbf43" d="M114 248 189 194 266 248Z"/>
+<path fill="#262971" d="M101 249l88-65 91 65h-16l-75-52-72 52Z"/>
+<circle cx="189" cy="225" r="14" fill="white"/><path d="M189 215v11l6 4M189 187v-60"/>
+<path fill="#ffcb3b" d="M189 125q21-12 53 2l-8 11 8 12q-31-11-53-2Z"/>
+<path fill="#333989" d="M163 392v-70a26 26 0 0 1 52 0v70Z"/>
+<path d="M131 256v126m17-126v126m83-126v126m16-126v126M112 264h154M189 322v67"/>
+<path fill="#bbc1ff" d="M105 383h168v13H105Z"/>
+</g>
+</g>
+<use href="#tree" transform="translate(124 424) scale(1.35)"/>
+<use href="#tree" transform="translate(185 429) scale(.9)"/>
+<use href="#tree" transform="translate(539 422) scale(1.12)"/>
+<use href="#tree" transform="translate(625 418) scale(1.56)"/>
+<path fill="#18205c" d="M0 382Q42 340 102 401Q155 370 204 414Q251 390 286 421H437Q477 381 521 405Q561 365 604 390Q660 338 720 373V460H0Z"/>
+</svg>

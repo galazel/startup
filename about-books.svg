@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 416 248" fill="none">
+  <ellipse cx="207" cy="225" rx="171" ry="10" fill="#e1e4f7"/>
+  <g stroke="#1b2355" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+    <!-- Bound volumes -->
+    <path fill="#5054df" d="M94 178h215a24 24 0 0 1 0 48H94a4 4 0 0 1 0-8v-32a4 4 0 0 1 0-8Z"/>
+    <path fill="#fff" d="M94 186h162a16 16 0 0 1 0 32H94q8-16 0-32Z"/>
+    <path stroke="#a6abc7" stroke-width="2" d="M102 196h140m-126 7h141m-157 7h130"/>
+    <path stroke="#fff" d="M288 185v34m8-34v34"/>
+    <path fill="#ffcd45" d="M196 196h25v45l-12-10-13 10Z"/>
+    <path fill="#ffcb3b" d="M300 134H94a22 22 0 1 0 0 44h206a4 4 0 0 0 0-8v-28a4 4 0 0 0 0-8Z"/>
+    <path fill="#fff" d="M300 142H141a14 14 0 1 0 0 28h159q-8-14 0-28Z"/>
+    <path stroke="#a6abc7" stroke-width="2" d="M142 151h147m-157 6h134m-114 6h141"/>
+    <path d="M98 141v30m9-30v30" stroke-width="2.5"/>
+    <!-- Mortarboard and tassel -->
+    <g transform="rotate(-7 202 105)">
+      <path fill="#30348b" d="M129 61v45q64 46 143 3V61Z"/>
+      <path fill="#20265f" stroke="none" d="M131 70v16l62 23 77-20V73Z"/>
+      <path fill="#5155e0" d="m75 54 136-40 117 54-135 33Z"/>
+      <path d="m75 54 118 47 135-33v7l-135 34L75 61Z" fill="#292d88"/>
+      <path stroke="#ffcd45" stroke-width="4" d="m204 58 85-2q17-1 17 15v39"/>
+      <ellipse cx="204" cy="58" fill="#ffcd45" rx="9" ry="5"/>
+      <path fill="#ffcd45" d="M307 109q10 8 9 26h-19q-1-18 10-26Z"/>
+      <circle fill="#ffcd45" cx="307" cy="109" r="6"/>
+    </g>
+  </g>
+  <path fill="#ffcb3b" d="M52 74q0 20 17 20-17 0-17 20 0-20-17-20 17 0 17-20Zm304 51q0 16 15 16-15 0-15 16 0-16-15-16 15 0 15-16Z"/>
+  <path stroke="#4549ca" stroke-width="3.5" stroke-linecap="round" d="m87 24-8-13m-5 25-15-2m290 49 10-10m-3 24 14-2M48 172v17m-8-8h16"/>
+</svg>

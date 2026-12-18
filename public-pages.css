@@ -1,0 +1,88 @@
+/* Shared public page surfaces */
+:root{
+  --rb-radius:20px;
+  --rb-edge:1px solid #dce2ef;
+  --rb-shadow:0 5px 16px rgba(28,37,92,.045);
+  --rb-inset:clamp(18px,2vw,26px);
+  --rb-gap:clamp(14px,1.6vw,22px);
+  --rb-ink:#10162f;
+  --rb-blue:#373bc4;
+}
+:is(.el-feature,.el-mock,.el-faq details,.lg-card,.rb-profile,.about-values li,.about-people li,
+    .pricing-panel,.pricing-track,.pricing-plan,.blog-card,.blog-compose,.blog-feature,.blog-article,
+    .contact-card,.legal-content section,.purpose-example>div){
+  border:var(--rb-edge);
+  border-radius:var(--rb-radius);
+  box-shadow:var(--rb-shadow);
+  min-width:0;
+}
+:is(.el-show-visual,.purpose-example,.about-quote,.el-cta,.learner-feature-card){
+  border-radius:calc(var(--rb-radius) + 6px);
+}
+.el-show-visual .el-mock,.about-purpose .purpose-example>div,.el-hero .el-mock{
+  box-shadow:0 12px 28px #17205a18;
+}
+:is(.about-values,.about-people,.el-features,.blog-grid,.lg-grid,.pricing-tracks){
+  gap:var(--rb-gap);
+}
+:is(.about-values li,.el-feature,.legal-content section){
+  padding:var(--rb-inset);background:#fff;
+}
+.about-values li,.el-feature{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.about-values h3,.el-feature h3,.blog-card h3{font:800 22px/1.2 'Bricolage Grotesque',Inter,sans-serif;letter-spacing:-.02em}
+.about-values p,.el-feature p,.blog-card .blog-copy p{font:400 15px/1.6 Inter,system-ui,sans-serif;color:#4a5270}
+:is(.about-values li,.el-feature){--tile:#e9ebff}
+:is(.about-values li,.el-feature):nth-child(3n+2){--tile:#fff2c9}
+:is(.about-values li,.el-feature):nth-child(3n){--tile:#d9f5ed}
+.about-values svg{
+  box-sizing:border-box;flex:none;width:56px;height:56px;padding:11px;border-radius:16px;
+  background:var(--tile);color:#242968
+}
+.about-values svg path+path{stroke:#25296a}
+.el-feature .feature-art{
+  display:block;width:100%;height:clamp(108px,10vw,144px);object-fit:contain;
+  padding:12px;box-sizing:border-box;background:var(--tile);border-radius:14px
+}
+.about-people li,.rb-profile,.blog-card{padding:8px;box-sizing:border-box}
+.about-people li{padding-bottom:22px}
+.about-people li img,.rb-profile img,.blog-card .blog-cover{border-radius:13px}
+.about-people li h3{margin-top:15px}
+.about-people li p{color:#4a5270}
+.about-trust .about-policies a{
+  background:#1c2448;border:1px solid #353e65;border-radius:var(--rb-radius);padding:20px 50px 20px 22px;
+}
+.about-trust .about-policies a+a{margin-top:14px}
+.about-trust .about-policies a::after{right:18px;top:50%;transform:translateY(-50%);margin:0}
+.about-trust .about-policies a:hover{background:#252f5c}
+.about .about-quote{border:1px solid #d8dcff}
+.el-hero .el-mock,.blog-feature,.blog-article{overflow:hidden}
+.el-feature p{margin:0}
+.el-faq details{border-radius:16px}
+.el-faq details[open]{border-color:#b5b9ff}
+.pricing-track-head{
+  background:url("./role-campus.svg") right center/auto 100% no-repeat;
+  padding-right:125px;min-height:74px;align-content:center;background-size:112px auto
+}
+.pricing-track--board .pricing-track-head{background-image:url("./about-books.svg")}
+.pricing-track .pricing-plan{border-radius:14px}
+.pricing-panel .pricing-pack{border-radius:14px}
+.blog-card .blog-copy{padding:16px 12px}
+.blog-cover:not(:has(img))::after{
+  inset:10%;width:auto;aspect-ratio:auto;opacity:1;border:0;border-radius:0;
+  background:url("./how-02.svg") center/contain no-repeat
+}
+.blog-card:nth-child(3n+2) .blog-cover::after{background-image:url("./study-folder.svg")}
+.blog-card:nth-child(3n) .blog-cover::after{background-image:url("./study-focus.svg")}
+.legal-page .legal-content section{box-sizing:border-box}
+.legal-page .legal-content section+section{margin-top:var(--rb-gap);padding-top:var(--rb-inset);border-top:var(--rb-edge)}
+.legal-content section>:last-child{margin-bottom:0}
+@media(max-width:980px){
+  .pricing-track-head{padding-right:0;background-position:top right;background-size:72px auto;min-height:auto}
+  .pricing-track-head h3{padding-right:78px;min-height:40px}
+}
+@media(max-width:600px){
+  .about-values li{display:grid;grid-template-columns:46px 1fr;align-items:start}
+  .about-values li svg{width:46px;height:46px;padding:8px}
+  .about-values h3,.el-feature h3{font-size:20px}
+  .about-people li h3{font-size:17px;margin-inline:0}
+}

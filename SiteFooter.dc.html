@@ -11,21 +11,53 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
 <style>
 body{margin:0}
-a{color:#3B3FD8}a:hover{color:#272AA8}
+.site-links{position:relative;width:100%;background:#18205c;color:white;font:15px/1.45 Inter,system-ui,sans-serif}
+.site-links>div a,.site-links span+span{color:#dbe0ff;text-decoration:none}
+.site-links>div a:is(:hover,:focus-visible){color:#ffda64;text-decoration:underline;text-underline-offset:4px}
+.site-links>div{max-width:1240px;margin:auto;padding:44px 24px 52px;display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:28px}
+.site-links>div>div:first-child span:first-child{line-height:1}
+@media(max-width:980px){
+ .site-links>div{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 16px;padding:32px 20px;font-size:14px}
+ .site-links>div>div:first-child{grid-column:1/-1}
+}
+@media(max-width:700px){.site-links>div{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rb-chapter{
+  text-align:center;color:white;font:400 16px/normal Inter,system-ui,sans-serif;padding:clamp(64px,6vw,108px) 20px clamp(112px,10vw,190px);
+  background:url('./chapter-campus.svg') center bottom -1px/100% auto no-repeat,linear-gradient(165deg,#282b94,#4146db 62%,#8588fa);
+}
+.rb-chapter h2{margin:0;font:800 clamp(36px,4.6vw,64px)/1.04 'Bricolage Grotesque',Inter,sans-serif;letter-spacing:-.025em}
+.rb-chapter p{margin:20px auto 26px;font-size:clamp(16px,1.5vw,19px);line-height:1.6;max-width: min(580px,53vw);color:#f4f5ff;text-wrap:balance}
+.rb-chapter-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.rb-chapter-actions a{display:inline-flex;align-items:center;justify-content:center;color:white;border:1px solid white;padding:16px 26px;border-radius:14px;text-decoration:none;font-weight:700}
+.rb-chapter-actions a:first-child{background:#ffc93c;color:#10162f;border-color:#ffc93c}
+.rb-chapter-actions a:is(:hover,:focus-visible){background:white;color:#232685}
+@media(max-width:1050px){
+  .rb-chapter{padding:48px 18px calc(26vw + 26px)}
+  .rb-chapter p{max-width:440px}
+  .rb-chapter-actions a{font-size:14px;padding:14px}
+}
 </style>
 </helmet>
-<footer style="width: 100%; background: #FFFFFF; border-top: 1px solid #E3E7F0; font-family: Inter, system-ui, sans-serif; color: #10162F">
-<div style="max-width: 1240px; margin: 0 auto; padding: 56px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 32px; font-size: 15px">
-<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px">Rebyu</span><span style="color: #4A5270">Study Smarter. Dream Bigger.</span></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-weight: 700">Explore</span><a href="CollegePrep.dc.html" style="color: #4A5270; text-decoration: none">College Prep</a><a href="Educators.dc.html" style="color: #4A5270; text-decoration: none">Review Programs</a><a href="Blog.dc.html" style="color: #4A5270; text-decoration: none">Blog</a><a href="Main.dc.html#faq" style="color: #4A5270; text-decoration: none">FAQ</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-weight: 700">Who It’s For</span><a href="ForLearners.dc.html" style="color: #4A5270; text-decoration: none">Learners</a><a href="ForEducators.dc.html" style="color: #4A5270; text-decoration: none">Educators</a><a href="ForInstructors.dc.html" style="color: #4A5270; text-decoration: none">Instructors</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-weight: 700">Company</span><a href="About.dc.html" style="color: #4A5270; text-decoration: none">About Us</a><a href="Careers.dc.html" style="color: #4A5270; text-decoration: none">Careers</a><a href="Contact.dc.html" style="color: #4A5270; text-decoration: none">Contact</a></div>
+<footer id="chapter" class="site-links">
+<section class="rb-chapter" aria-labelledby="chapter-title">
+  <h2 id="chapter-title">Your Next Chapter<br>Starts Here.</h2>
+  <p>Whether you want to study, teach or grow a review program, explore what Rebyu can offer.</p>
+  <div class="rb-chapter-actions">
+    <a href="SignIn.dc.html">Get Started Free</a>
+    <a href="ForLearners.dc.html">Find Your Role</a>
+  </div>
+</section>
+<div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px">Rebyu</span><span>Study Smarter. Dream Bigger.</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-weight: 700">Explore</span><a href="CollegePrep.dc.html">College Prep</a><a href="Educators.dc.html">Review Programs</a><a href="Blog.dc.html">Blog</a><a href="Main.dc.html#faq">FAQ</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-weight: 700">Who It’s For</span><a href="ForLearners.dc.html">Learners</a><a href="ForEducators.dc.html">Educators</a><a href="ForInstructors.dc.html">Instructors</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-weight: 700">Company</span><a href="About.dc.html">About Us</a><a href="Contact.dc.html">Contact</a></div>
 <nav aria-label="Legal" style="display: flex; flex-direction: column; gap: 10px">
 <span style="font-weight: 700">Legal</span>
-<a href="PrivacyPolicy.dc.html" style="color: #4A5270; text-decoration: none">Privacy Policy</a>
-<a href="TermsOfService.dc.html" style="color: #4A5270; text-decoration: none">Terms of Service</a>
-<a href="CommunityGuidelines.dc.html" style="color: #4A5270; text-decoration: none">Community Guidelines</a>
-<a href="ResponsibleAI.dc.html" style="color: #4A5270; text-decoration: none">Responsible AI</a>
+<a href="PrivacyPolicy.dc.html">Privacy Policy</a>
+<a href="TermsOfService.dc.html">Terms of Service</a>
+<a href="CommunityGuidelines.dc.html">Community Guidelines</a>
+<a href="ResponsibleAI.dc.html">Responsible AI</a>
 </nav>
 </div>
 </footer>
