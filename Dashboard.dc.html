@@ -303,7 +303,7 @@ constructor(props) {
   const workspace = new URLSearchParams(location.search).get('ws');
   const goal = workspace && workspace !== 'all' ? 'ws:' + workspace : 'UPCAT';
   this.state = {
-    done: { 0: true }, goal, goals: ['UPCAT', 'DOST-SEI Scholarship', 'Civil Service Exam'],
+    done: { 0: true }, goal, goals: ['UPCAT', 'ACET', 'Civil Service Exam'],
     adding: false, pick: null, sidebarOpen: false,
   };
 }
@@ -391,7 +391,7 @@ notes: ['Inscribed angle = half the central angle on the same arc.', 'Mole ratio
 ...wsVals, goals: st.goals, goal: st.goal, wsGoals: Object.keys(WS).map(name => ({ name, v: 'ws:' + name })), isWs: !!wsData, wsName: wsKey, wsColor: wsData ? wsData.color : '#3B3FD8', wsMade: wsData ? wsData.made : '', focusPct: weakest ? weakest.pct : '—', focusTopic: weakest ? weakest.topic : 'Answer a few questions first',
 onGoal: (e) => this.setState({ goal: e.target.value }),
 adding: st.adding, closeAdd: () => this.setState({ adding: false }),
-catalog: [['UPCAT', 'UP College Admission Test'], ['DOST-SEI Scholarship', 'Science scholarship exam'], ['ACET', 'Ateneo College Entrance Test'], ['DCAT', 'De La Salle College Admission Test'], ['NMAT', 'Medical school admission'], ['Civil Service Exam', 'Professional & sub-professional'], ['PhilSAT', 'Law school admission'], ['LET', 'Licensure exam for teachers']].map(([name, note]) => {
+catalog: [['UPCAT', 'UP College Admission Test'], ['USTET', 'UST College Entrance Test'], ['ACET', 'Ateneo College Entrance Test'], ['DCAT', 'De La Salle College Admission Test'], ['NMAT', 'Medical school admission'], ['Civil Service Exam', 'Professional & sub-professional'], ['PhilSAT', 'Law school admission'], ['LET', 'Licensure exam for teachers']].map(([name, note]) => {
 const added = st.goals.includes(name), on = st.pick === name;
 return { name, note: added ? 'Already monitoring' : note, added, pick: () => this.setState({ pick: name }),
 style: 'text-align: left; display: flex; flex-direction: column; gap: 2px; padding: 12px; border-radius: 14px; font: inherit; color: #10162F; cursor: pointer; ' + (added ? 'background: #F5F7FB; border: 1.5px solid #E3E7F0; opacity: 0.6; cursor: default;' : on ? 'background: #ECEDFF; border: 2px solid #3B3FD8;' : 'background: #FFFFFF; border: 1.5px solid #E3E7F0;') };

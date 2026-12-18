@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebyu — For Learners</title>
+<script src="./educator-directory.js?v=3"></script>
+<script src="./prep-marquee.js" defer></script>
 <script src="./study-activities.js"></script>
 <script src="./support.js?v=5"></script>
 </head>
@@ -14,35 +16,6 @@
 <style>
 body{margin:0;background:#F5F7FB}
 a{color:#3B3FD8}a:hover{color:#272AA8}
-.learner-feature-section{background:#17172f;color:#fff;scroll-margin-top:16px}
-.learner-feature-inner{box-sizing:border-box;max-width:1560px;margin:0 auto;padding:clamp(40px,6vw,86px) clamp(20px,3.6vw,54px) clamp(36px,5vw,64px)}
-.learner-feature-section h2{margin:0 0 clamp(24px,4vw,46px);font:800 clamp(36px,5vw,62px)/1.06 'Bricolage Grotesque',Inter,sans-serif;letter-spacing:-.035em}
-.learner-feature-layout{display:grid;grid-template-columns:minmax(230px,1fr) minmax(0,2.15fr);align-items:start;gap:clamp(24px,4vw,62px)}
-.learner-feature-tabs{display:grid;gap:0}
-.learner-feature-option{padding:12px 12px 14px 18px;border-bottom:1px solid #39394f}
-.learner-feature-option.is-active{border-left:3px solid #ffce62;padding-left:15px;background:#23233e;border-radius:0 12px 12px 0}
-.learner-feature-tab{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;width:100%;min-height:38px;padding:2px 4px 2px 0;border:0;border-radius:4px;background:transparent;color:#dbd9f1;cursor:pointer;font:700 clamp(19px,2vw,27px)/1.1 'Bricolage Grotesque',Inter,sans-serif;letter-spacing:-.015em}
-.learner-feature-tab:hover,.learner-feature-tab[aria-selected=true]{color:#fff}
-.learner-feature-tab .feature-arrow{color:#cbc6f8;font-size:22px}
-.learner-feature-tab[aria-selected=true] .feature-arrow{color:#ffce62;transform:rotate(90deg)}
-.learner-feature-summary{margin:5px 0 0;color:#d2cee9;font:400 15px/1.55 Inter,system-ui,sans-serif;max-width:43ch}
-.learner-feature-option.is-active .learner-feature-summary{color:#fff;font-size:17px}
-.learner-feature-card{min-width:0}
-.learner-feature-card[hidden]{display:none}
-.learner-carousel{min-width:0}
-.learner-feature-stage{overflow:clip}
-.learner-feature-screen{overflow:hidden;margin:0;border:1px solid #aaa5dc;border-radius:15px;background:#11172e}
-@media(prefers-reduced-motion:no-preference){
-.learner-feature-card:not([hidden]) .learner-feature-screen{animation:learner-demo-slide-left 360ms cubic-bezier(.2,.7,.3,1)}
-@keyframes learner-demo-slide-left{
-from{transform:translateX(clamp(14px,4vw,56px))}
-to{transform:translateX(0)}
-}
-}
-.learner-feature-screen figcaption{display:flex;align-items:center;gap:10px;padding:10px 13px;background:#fff;color:#17172f;font-size:14px;font-weight:700}
-.learner-feature-screen figcaption span{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#3b3fd8;color:#fff;font-size:14px}
-.learner-feature-screen video{display:block;width:100%;aspect-ratio:8/5;object-fit:contain;background:#11172e}
-@media(max-width:760px){.learner-feature-layout{grid-template-columns:minmax(0,1fr)}.learner-feature-option{padding-top:8px;padding-bottom:10px}}
 .learner-study-routine{max-width:1240px;margin:0 auto;padding:clamp(36px,5vw,68px) 24px;display:flex;flex-direction:column;gap:clamp(18px,2.4vw,24px)}
 .learner-study-routine h2{font-size:clamp(32px,4.5vw,44px)}
 .learner-games{box-sizing:border-box;max-width:1560px;margin:0 auto;padding:clamp(40px,6vw,72px) clamp(20px,3.6vw,54px) 0;scroll-margin-top:20px}
@@ -141,13 +114,33 @@ to{transform:translateX(0)}
 .rb-team-head{display:block;margin-bottom:32px;display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .rb-team-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#FFC93C}
 .rb-team-eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:#FFC93C}
-.rb-team h2{margin:14px 0 14px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(34px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em}
+.rb-team h2,.rb-team h3{margin:14px 0 14px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(34px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em}
 .rb-team-copy p{margin:0;font-size:18px;line-height:1.6;color:#D6D9F5;max-width:640px}
 .rb-team-cta{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:14px 22px;border-radius:14px;background:#FFC93C;color:#10162F!important;font-weight:800;text-decoration:none}
 .rb-team-cta:hover{background:#FFD45F}
 .rb-team-controls{display:flex;gap:12px;align-items:center;font-size:14px}
 .rb-team-controls button{width:44px;height:44px;border-radius:50%;background:transparent;color:white;border:1px solid #ffffff85;font-size:22px;cursor:pointer}
 .rb-team-controls button:hover,.rb-team-controls button:focus-visible{background:white;color:#272aa8}
+.rb-prep-grid{display:grid;gap:48px}
+.rb-prep-column{min-width:0}
+.rb-prep-column + .rb-prep-column{padding-top:8px}
+.rb-prep-column .rb-team-head{display:block;width:50%;margin-bottom:32px}
+.rb-prep-column:first-child .rb-team-head{margin-left:auto}
+.rb-prep-heading,.rb-prep-summary{min-width:0}
+.rb-prep-summary{padding-top:4px}
+@media(max-width:800px){
+.rb-prep-column .rb-team-head{width:100%}
+}
+.rb-prep-column .rb-team-controls{margin-top:20px}
+@media(max-width:800px){
+.rb-prep-column .rb-team-head{grid-template-columns:1fr;gap:12px}
+}
+.rb-profiles.rb-prep-carousel{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 60px)/4);grid-template-columns:none;gap:20px;overflow-x:auto;scroll-snap-type:none;scroll-padding:0;scrollbar-width:none;padding:4px 0 14px}
+.rb-prep-carousel::-webkit-scrollbar{display:none}
+.rb-prep-carousel .rb-profile{min-width:0}
+.rb-prep-carousel:focus-visible{outline:2px solid #ffc93c;outline-offset:4px}
+@media(max-width:960px){.rb-profiles.rb-prep-carousel{grid-auto-columns:calc((100% - 14px)/2);gap:14px}}
+@media(max-width:560px){.rb-profiles.rb-prep-carousel{grid-auto-columns:78%}}
 .rb-profiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .rb-profile{background:white;border-radius:20px;color:#10162f;padding:8px;box-shadow:0 10px 24px #14165c44}
 .rb-profile img{display:block;width:100%;border-radius:14px;aspect-ratio:5/4;object-fit:contain}
@@ -165,36 +158,36 @@ to{transform:translateX(0)}
 .rb-profile-copy span{overflow-wrap:anywhere}
 .rb-team-copy p{font-size:16px}
 }
+
+.lg .lg-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:24px}
+.lg .lg-card{border:0;border-radius:0;background:transparent;align-items:stretch;gap:10px;text-align:center;overflow:visible}
+.lg .lg-card:hover{box-shadow:none;transform:translateY(-3px)}
+.lg .lg-thumb{height:170px;padding:10px;overflow:visible;background:transparent}
+.lg .lg-thumb img{object-position:center;box-shadow:none;border-radius:10px;padding:0;background:transparent}
+.lg .lg-game-name{font:700 19px/1.3 'Bricolage Grotesque',Inter,sans-serif;color:#10162f}
+@media(max-width:540px){.lg .lg-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.lg .lg-thumb{height:120px}}
+
+.lg .lg-card,.lg .lg-card:hover,.lg .lg-card:active,.lg .lg-card:focus{appearance:none;background:transparent!important;border:0!important;border-radius:0;box-shadow:none!important;padding:0;transform:none}
+.lg .lg-thumb,.lg .lg-thumb img{background:transparent!important;border:0;box-shadow:none!important}
+.lg .lg-thumb{padding:0;overflow:visible}
 </style>
 <link rel="stylesheet" href="./educator-landing.css?v=4">
 <link rel="stylesheet" href="./public-pages.css?v=1">
+<link rel="stylesheet" href="./role-sky.css">
 </helmet>
 <div class="el" style="width: 100%">
 <dc-import name="SiteHeader" active="learners" hint-size="100%,80px"></dc-import>
 
-<section class="el-hero" aria-labelledby="learner-hero-title">
-<div class="el-hero-inner">
-<div>
-<span class="el-eyebrow">For learners</span>
+<section class="role-sky" aria-labelledby="learner-hero-title">
+<div class="role-inner">
+<div class="role-copy">
+<span class="role-label">For learners</span>
 <h1 id="learner-hero-title">Know exactly <em>what to study next</em></h1>
-<p>College entrance, scholarship or board exam: Rebyu turns your reviewers into practice, finds your weak topics, and plans your next study session for you.</p>
-<div class="el-hero-actions"><a class="el-btn el-btn-yellow" href="SignIn.dc.html">Start studying free <span aria-hidden="true">→</span></a><a class="el-btn el-btn-ghost" href="#featured-features">See how it works</a></div>
-<div class="el-hero-proof"><div><b>₱0</b>core study tools</div><div><b>20</b>free AI credits to start</div><div><b>11</b>study games</div></div>
+<p>College entrance, qualifying or board exam: Rebyu turns your reviewers into practice, finds your weak topics, and plans your next study session for you.</p>
 </div>
-<div class="el-mock-wrap" aria-hidden="true">
-<div class="el-mock">
-<div class="el-mock-bar"><i></i><i></i><i></i><span>Learner dashboard · Juan</span></div>
-<div class="el-mock-body">
-<div style="background: #3B3FD8; color: #FFFFFF; border-radius: 16px; padding: 16px 18px; display: flex; justify-content: space-between; align-items: center"><div><div style="font-size: 12px; color: #E4E5FF">UPCAT countdown</div><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 34px; font-weight: 800">47 days</div></div><span class="el-pill amber">🔥 12-day streak</span></div>
-<div class="el-kpis"><div class="el-kpi"><small>Readiness</small><b>68%</b> <em>+6 this week</em></div><div class="el-kpi"><small>Today</small><b>4 tasks</b></div><div class="el-kpi"><small>Weakest</small><b style="font-size: 15px">Geometry</b></div></div>
-<div class="el-mock-row"><b>✓ Circles &amp; arcs · Lesson 7</b><span class="el-pill green">Done</span></div>
-<div class="el-mock-row"><b>Ratios recall quiz</b><span class="el-pill">10 min</span></div>
+
 </div>
-</div>
-<div class="el-float a"><span style="background: #DDF5EF">🗂</span>Flashcards made from your PDF</div>
-<div class="el-float b"><span style="background: #FFF4D1">🏆</span>+200 XP</div>
-</div>
-</div>
+
 </section>
 
 <section class="el-section" aria-labelledby="learner-study-routine-title">
@@ -222,15 +215,16 @@ to{transform:translateX(0)}
 
 <section id="featured-features" class="learner-feature-section" aria-labelledby="featured-features-title">
 <div class="learner-feature-inner">
-<h2 id="featured-features-title">Featured Features</h2>
+<div class="learner-feature-heading"><span>EXPLORE REBYU</span><h2 id="featured-features-title">Your study tools <em>in action</em></h2></div>
 <div class="learner-feature-layout">
 <div class="learner-feature-tabs" role="tablist" aria-labelledby="featured-features-title" aria-orientation="vertical">
 <sc-for list="{{ featuredFeatures }}" as="feature">
 <div class="{{ feature.optionClass }}" role="presentation">
 <button type="button" id="{{ feature.tabId }}" class="learner-feature-tab" role="tab" aria-controls="{{ feature.panelId }}" aria-describedby="{{ feature.summaryId }}" aria-selected="{{ feature.selected }}" tabindex="{{ feature.tabIndex }}" onClick="{{ feature.select }}" onKeyDown="{{ feature.navigate }}">
-<span>{{ feature.title }}</span><span class="feature-arrow" aria-hidden="true">›</span>
+<svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="{{ feature.icon }}"></path></svg>
+<span>{{ feature.title }}<small>{{ feature.hint }}</small></span><span class="feature-arrow" aria-hidden="true">→</span>
 </button>
-<p id="{{ feature.summaryId }}" class="learner-feature-summary">{{ feature.visibleSummary }}</p>
+
 </div>
 </sc-for>
 </div>
@@ -239,7 +233,9 @@ to{transform:translateX(0)}
 <article id="{{ feature.panelId }}" class="learner-feature-card" role="tabpanel" aria-labelledby="{{ feature.tabId }}" hidden="{{ feature.hidden }}">
 <div class="learner-feature-stage">
 <figure class="learner-feature-screen">
-<video muted loop playsinline disablepictureinpicture preload="metadata" poster="{{ feature.poster }}" src="{{ feature.video }}" aria-label="{{ feature.videoLabel }}" aria-describedby="{{ feature.videoDescriptionId }}"></video>
+<div class="demo-bar" aria-hidden="true"><i></i>{{ feature.title }}</div>
+<video controls muted loop playsinline disablepictureinpicture preload="metadata" poster="{{ feature.poster }}" src="{{ feature.video }}" aria-label="{{ feature.videoLabel }}" aria-describedby="{{ feature.videoDescriptionId }}"></video>
+<figcaption id="{{ feature.summaryId }}">{{ feature.visibleSummary }}</figcaption>
 </figure>
 </div>
 <p id="{{ feature.videoDescriptionId }}" hidden>{{ feature.videoDescription }}</p>
@@ -260,17 +256,10 @@ to{transform:translateX(0)}
 </div>
 <a class="el-btn el-btn-dark" href="Workspace.dc.html?tool=game">Open game tools <span aria-hidden="true">→</span></a>
 </div>
-<div class="lg-chips" role="group" aria-label="Filter games by type">
-<sc-for list="{{ gameChips }}" as="c"><button type="button" class="lg-chip" aria-pressed="{{ c.pressed }}" onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }} <span>{{ c.count }}</span></button></sc-for>
-</div>
-<div class="lg-grid" role="list" aria-label="Games">
-<sc-for list="{{ gameList }}" as="g" hint-placeholder-count="11"><button type="button" role="listitem" class="lg-card" onClick="{{ g.pick }}" aria-label="{{ g.aria }}">
-<span class="lg-thumb" style="background: {{ g.tint }}"><img src="{{ g.image }}" alt="" loading="lazy" decoding="async"></span>
-<span class="lg-card-body">
-<span class="lg-card-tag" style="color: {{ g.color }}"><span class="lg-card-icon" style="background: {{ g.tint }}" aria-hidden="true">{{ g.icon }}</span>{{ g.category }}</span>
-<b>{{ g.title }}</b>
-<small>{{ g.description }}</small>
-</span>
+<div class="lg-grid" aria-label="Games">
+<sc-for list="{{ gameList }}" as="g" hint-placeholder-count="11"><button type="button" class="lg-card" onClick="{{ g.pick }}" aria-label="{{ g.aria }}">
+<span class="lg-thumb"><img src="{{ g.image }}" alt="" loading="lazy" decoding="async"></span><span class="lg-game-name">{{ g.title }}</span>
+
 </button></sc-for>
 </div>
 <sc-if value="{{ gameOpen }}" hint-placeholder-val="{{ false }}">
@@ -294,22 +283,21 @@ to{transform:translateX(0)}
 
 
 
-<section id="exams" class="rb-team" aria-labelledby="team-title">
+<section id="exams" class="rb-team" aria-labelledby="preparation-title">
   <div class="rb-team-inner">
+    <h2 id="preparation-title" style="margin:0 0 36px">Preparation</h2>
+    <div class="rb-prep-grid">
+    <div class="rb-prep-column">
     <div class="rb-team-head">
-      <div class="rb-team-copy">
-        <span class="rb-team-eyebrow">Rebyu content team</span>
-        <h2 id="team-title">Who writes your reviewers?</h2>
-        <p>Scholars, exam passers and licensed teachers write and review practice materials for entrance, qualifying and scholarship exams.</p>
-        <a href="About.dc.html#team" class="rb-team-cta">Meet the team <span aria-hidden="true">→</span></a>
+      <div class="rb-prep-heading">
+        <span class="rb-team-eyebrow">College Prep</span>
+        <h3 id="team-title" style="margin:14px 0">Who writes your reviewers?</h3>
       </div>
-      <div class="rb-team-controls">
-        <button type="button" aria-label="Previous profiles" aria-controls="profiles" onClick="{{ prevProfiles }}">←</button>
-        <span aria-live="polite">{{ profilePage }}</span>
-        <button type="button" aria-label="Next profiles" aria-controls="profiles" onClick="{{ nextProfiles }}">→</button>
+      <div class="rb-team-copy rb-prep-summary">
+        <p>Scholars and exam passers write and review practice materials for college entrance and qualifying exams.</p>
       </div>
     </div>
-    <div class="rb-profiles" id="profiles">
+    <div class="rb-profiles rb-prep-carousel" id="profiles" tabindex="0" role="region" aria-label="College prep reviewers">
       <sc-for list="{{ people }}" as="p" hint-placeholder-count="4">
         <article class="rb-profile">
           <img src="{{ p.portrait }}" alt="" style="background:{{ p.tint }}">
@@ -322,6 +310,42 @@ to{transform:translateX(0)}
       </sc-for>
     </div>
     <p class="rb-team-note">These sample profiles and credentials illustrate the Rebyu prototype.</p>
+    </div>
+    <div class="rb-prep-column" id="board-exam-prep" aria-labelledby="board-prep-title">
+      <div class="rb-team-head">
+        <div class="rb-prep-heading">
+          <span class="rb-team-eyebrow">Board Exam Prep</span>
+          <h3 id="board-prep-title" style="margin:14px 0">Find a review center for your board exam</h3>
+        </div>
+        <div class="rb-team-copy rb-prep-summary">
+          <p>Explore review centers for professional licensure exams, including the LET, nursing, engineering and CPA boards.</p>
+        </div>
+      </div>
+      <div class="rb-profiles rb-prep-carousel" tabindex="0" role="region" aria-label="Board exam prep centers">
+        <sc-for list="{{ boardCenters }}" as="c" hint-placeholder-count="3">
+          <article class="rb-profile">
+            <img src="{{ c.portrait }}" alt="" style="background:{{ c.tint }}">
+            <div class="rb-profile-copy">
+              <b>{{ c.name }}</b>
+              <small>{{ c.place }}</small>
+              <span style="font-size:14px;color:#414c69">{{ c.exams }}</span>
+              <a href="{{ c.href }}" style="color:#383bd1;font-weight:700">View center →</a>
+            </div>
+          </article>
+        </sc-for>
+        <article class="rb-profile">
+          <img src="who-educator.svg" alt="" style="background:#D1ECE5">
+          <div class="rb-profile-copy">
+            <b>Become an educator</b>
+            <small>For educators</small>
+            <span style="font-size:14px;color:#414c69">Share your expertise and create review programs.</span>
+            <a href="SignIn.dc.html?mode=signup&amp;role=educator" style="color:#383bd1;font-weight:700">Join as an educator →</a>
+          </div>
+        </article>
+      </div>
+      <p class="rb-team-note">Sample review centers illustrate the Rebyu prototype.</p>
+    </div>
+    </div>
   </div>
 </section>
 <section class="el-section" style="padding-top: 64px" aria-labelledby="learner-faq-title">
@@ -331,52 +355,43 @@ to{transform:translateX(0)}
 </div>
 </section>
 
-<section style="padding: 0 0 88px">
-<div class="el-wrap">
-<div class="el-cta" style="background: #3B3FD8; color: #FFFFFF">
-<h2>Start with your exam goal.</h2>
-<p style="color: #E4E5FF">Pick your exam and date, and Rebyu builds today’s plan around it.</p>
-<div class="el-cta-actions"><a class="el-btn el-btn-yellow" href="SignIn.dc.html">Start studying free</a><a class="el-btn el-btn-ghost" href="Dashboard.dc.html">Open the dashboard</a></div>
-</div>
-</div>
-</section>
 <dc-import name="SiteFooter" hint-size="100%,320px"></dc-import>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3300}}'>
 const featuredFeatures = [
   {
-    id: 'college', title: 'College Prep',
-    summary: 'Review for college entrance and scholarship exams.',
+    id: 'college', hint: 'Practice for entrance exams', icon: 'M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v7', title: 'College Prep',
+    summary: 'Review for college entrance and qualifying exams.',
     description: 'Work through subject lessons and practice sets at your own pace. Take a diagnostic to see where to start, then build a mock exam around the topics you want to practice.',
     videoDescription: 'Browse the College Prep subjects, then open the Mathematics learning path.'
   },
   {
-    id: 'centers', title: 'Review Centers',
+    id: 'centers', hint: 'Compare review programs', icon: 'M2 21h20M4 21V9l8-6 8 6v12M9 21v-7h6v7M12 9v1', title: 'Review Centers',
     summary: 'Find an online review program for your exam.',
     description: 'Browse review centers and independent educators. Check the subjects, schedule, and format to see whether a program fits how you want to study.',
     videoDescription: 'Browse the Educators directory, then open a review program with its details and enroll button.'
   },
   {
-    id: 'tutor-lesson', title: 'Rebyu Tutor',
+    id: 'tutor-lesson', hint: 'Ask about a lesson', icon: 'M7 18l-4 3V7q0-3 3-3h12q3 0 3 3v8q0 3-3 3zM8 9h8M8 13h5', title: 'Rebyu Tutor',
     summary: 'Get help understanding the material you’re reading.',
     description: 'Open Rebyu Tutor alongside a lesson and ask for a simpler explanation. Keep the lesson and tutor conversation in view as you review.',
     videoDescription: 'Open Rebyu Tutor beside the Area and perimeter lesson and view a sample conversation.'
   },
   {
-    id: 'ai', title: 'AI Workspace',
+    id: 'ai', hint: 'Turn notes into practice', icon: 'M3 20l11-11 3 3L6 23zM11 12l3 3M6 2v6M3 5h6M19 2v4M17 4h4M19 16v6M16 19h6', title: 'AI Workspace',
     summary: 'Organize your reviewers and turn them into practice.',
     description: 'Keep your notes in workspaces for each exam or subject. Use your files to generate flashcards, quizzes, mind maps, or study games.',
     videoDescription: 'Open AI Workspace, then see a flashcard deck made from a reviewer.'
   },
   {
-    id: 'community', title: 'Community',
+    id: 'community', hint: 'Learn with others', icon: 'M15 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 21q0-6 8-6t8 6M18 5q6 3 0 6M20 15q3 1 3 5', title: 'Community',
     summary: 'Ask questions and share study resources.',
     description: 'Post a question, join discussions by exam, and share decks, quizzes and mock exams from your Library. Everything shared is free to open.',
     videoDescription: 'Scroll the Community feed with questions, shared flashcard decks and comments.'
   },
   {
-    id: 'videos', title: 'Videos',
+    id: 'videos', hint: 'Watch guided lessons', icon: 'M5 4h14q3 0 3 3v10q0 3-3 3H5q-3 0-3-3V7q0-3 3-3M10 8l6 4-6 4z', title: 'Videos',
     summary: 'Watch lessons with study materials beside them.',
     description: 'Browse lesson videos by subject, then study the quiz, flashcards and reviewer that come with each one, free for every learner.',
     videoDescription: 'Browse the Videos page and open a lesson video with its quiz, flashcards and reviewer.'
@@ -477,14 +492,14 @@ const page = this.state.profile;
 const pages = Math.ceil(P0.length / 4);
 // Sample writing assignments, separate from each contributor’s credentials.
 const examTypes = [
-  'Entrance exams', 'Scholarship exams', 'Entrance exams', 'Entrance exams',
-  'Qualifying exams', 'Entrance exams', 'Scholarship exams', 'Scholarship exams',
-  'Qualifying exams', 'Entrance exams', 'Scholarship exams', 'Entrance exams',
-  'Scholarship exams', 'Entrance exams', 'Qualifying exams', 'Qualifying exams'
+  'Entrance exams', 'Qualifying exams', 'Entrance exams', 'Entrance exams',
+  'Qualifying exams', 'Entrance exams', 'Qualifying exams', 'Qualifying exams',
+  'Qualifying exams', 'Entrance exams', 'Qualifying exams', 'Entrance exams',
+  'Qualifying exams', 'Entrance exams', 'Qualifying exams', 'Qualifying exams'
 ];
-const people = P0.slice(page*4,page*4+4).map(([name,tags,style,skin,shirt,color], i) => {
+const people = P0.map(([name,tags,style,skin,shirt,color], i) => {
   const index = page*4+i;
-  return {name, examType:examTypes[index], tint:T[i], portrait:portrait(style,skin,shirt,color,index),
+  return {name, examType:examTypes[index], tint:T[i % T.length], portrait:portrait(style,skin,shirt,color,index),
   badges: tags.map(t => { const b = BADGE(t); return { label: t, bg: b.bg, fg: b.fg, icon: b.key === 'Passer' ? 'M5 12l5 5 9-10' : 'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5' }; }) };
 });
 const count = featuredFeatures.length;
@@ -493,6 +508,7 @@ const tabs = featuredFeatures.map((feature, index) => {
   return {
     ...feature,
     optionClass: active ? 'learner-feature-option is-active' : 'learner-feature-option',
+
     visibleSummary: active ? feature.description : feature.summary,
     summaryId: 'featured-summary-' + feature.id,
     videoDescriptionId: 'featured-video-description-' + feature.id,
@@ -540,9 +556,13 @@ const chipStyle = (on, c) => on ? 'background: ' + (c ? c[1] : '#10162F') + '; c
 const gameChips = [{ id: 'all', label: 'All games', count: activities.length }].concat(Object.entries(categories).map(([id, c]) => ({ id, label: c[0], count: activities.filter(a => a[1] === id).length, c }))).filter(ch => ch.count > 0)
   .map(ch => ({ label: ch.label, count: ch.count, pressed: String(cat === ch.id), style: chipStyle(cat === ch.id, ch.c), pick: () => this.setState({ gameCat: ch.id }) }));
 const gameList = shown.map(i => { const [t2, c2, ic, d2] = activities[i]; const cc = categories[c2];
-  return { title: t2, icon: ic, description: d2, category: cc[0], tint: cc[2], color: cc[1], image: 'study-game-previews/' + gamePreviews[t2][0] + '.png', aria: 'Preview ' + t2, pick: () => this.setState({ gameIndex: i, gameOpen: true }) }; });
+  return { title: t2, icon: ic, description: d2, category: cc[0], tint: cc[2], color: cc[1], image: 'study-game-art/' + gamePreviews[t2][0] + '.svg', aria: 'Preview ' + t2, pick: () => this.setState({ gameIndex: i, gameOpen: true }) }; });
 const F = (t, d) => ({ t, d });
 return {
+  boardCenters: window.educatorDirectory.list.filter(c => c.kind === 'Review Center').map((c, i) => ({
+    name: c.name, place: c.place, exams: c.tags.join(' · '), href: c.href,
+    tint: T[i % T.length], portrait: portrait(...P0[i].slice(2), i)
+  })),
   people, profilePage: (page+1)+' of '+pages,
   prevProfiles: () => this.setState({profile:(page+pages-1)%pages}),
   nextProfiles: () => this.setState({profile:(page+1)%pages}),

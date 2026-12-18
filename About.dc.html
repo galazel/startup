@@ -10,7 +10,7 @@
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="./about.css?v=3">
+<link rel="stylesheet" href="./about.css?v=13">
 <link rel="stylesheet" href="./public-pages.css?v=1">
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #10162F; background: #F5F7FB; width: 100%">
@@ -27,19 +27,27 @@
 </figure>
 
 <main class="about">
-  <section id="story" class="about-width about-section" aria-labelledby="about-story-title">
+  <section id="story" class="about-story" aria-labelledby="about-story-title">
     <div class="about-origin">
-      <h2 id="about-story-title">Why I started Rebyu</h2>
+      <h2 id="about-story-title">The story behind Rebyu</h2>
       <figure class="about-quote">
-        <svg width="49" height="35" viewBox="0 0 49 35" fill="currentColor" aria-hidden="true">
-          <path d="M0 35V22C0 10 7 3 19 0l2 6c-8 3-11 7-11 12h10v17zm27 0V22C27 10 34 3 46 0l2 6c-8 3-11 7-11 12h10v17z"/>
-        </svg>
-        <blockquote>While preparing for my entrance and qualifying exams, I spent more time looking for what to study than <span>actually studying.</span></blockquote>
-        <figcaption>Rebyu founder</figcaption>
+
+        <blockquote>While preparing for entrance and qualifying exams, the founder spent more time looking for what to study than <span>actually studying.</span></blockquote>
+        <figcaption>Founder</figcaption>
       </figure>
-      <p>My reviewers were in group chats, my notes were in shared folders, and my practice tests were on different websites. Even with everything in front of me, I still wondered <strong>what to study first.</strong></p>
-      <p>I started Rebyu to help Filipino learners answer that question. I wanted a place where we could organize our materials, practice, and use our results to decide what to review next.</p>
+      <div class="story-scenes">
+        <div class="story-scene">
+          <img src="study-folder.svg" alt="" loading="lazy">
+<p>The founder found reviewers in group chats, notes in shared folders and practice tests on different websites. Bringing everything together felt overwhelming, and the same question remained: <strong>what to study first?</strong></p>
+        </div>
+        <div class="story-scene">
+          <img src="study-focus.svg" alt="" loading="lazy">
+<p>Knowing other Filipino learners could feel just as overwhelmed, the founder started Rebyu to give them one place to organize materials, practice and use their results to decide what to review next.</p>
+        </div>
+      </div>
     </div>
+  </section>
+  <section class="about-width about-purpose-section" aria-label="Mission and vision">
     <div class="about-purpose" id="purpose">
       <article>
         <img src="study-focus.svg" alt="">
@@ -51,7 +59,7 @@
         <img src="about-books.svg" alt="">
         <span>Our vision</span>
         <h3>More opportunities for Filipino learners</h3>
-        <p>We want every Filipino learner to have the support they need to prepare for college entrance exams, qualify for scholarships, or earn a professional license.</p>
+        <p>We want every Filipino learner to have the support they need to prepare for college entrance and qualifying exams, or earn a professional license.</p>
       </article>
     </div>
   </section>
@@ -127,7 +135,7 @@
   <section id="team" class="about-width about-section about-team" aria-labelledby="about-team-title">
     <h2 id="about-team-title">The people behind Rebyu</h2>
     <ul class="about-people">
-      <sc-for list="{{ team }}" as="person" hint-placeholder-count="5">
+      <sc-for list="{{ team }}" as="person" hint-placeholder-count="6">
         <li>
           <img src="{{ person.photo }}" width="320" height="300" alt="">
           <h3>{{ person.name }}</h3>
@@ -175,18 +183,6 @@
     </div>
   </section>
 
-  <section class="about-width about-section about-join" aria-labelledby="about-join-title">
-    <div>
-      <h2 id="about-join-title">Get started with Rebyu</h2>
-      <p>Plan your exam review or share your expertise as an educator.</p>
-      <div class="about-actions">
-        <a href="SignIn.dc.html?mode=signup">Join as a learner</a>
-        <a href="ForEducators.dc.html">Become an educator</a>
-      </div>
-      <p>Interested in a partnership? <a class="about-link" href="Contact.dc.html">Contact us <span aria-hidden="true">→</span></a></p>
-    </div>
-    <img src="./about-books.svg" width="416" height="248" alt="" loading="lazy">
-  </section>
 </main>
 <dc-import name="SiteFooter" hint-size="100%,320px"></dc-import>
 </div>
@@ -203,11 +199,12 @@ class Component extends DCLogic {
   renderVals() {
     return {
       team: [
-        { name: 'Full name', role: 'Role', photo: './team-placeholder.svg' },
-        { name: 'Full name', role: 'Role', photo: './team-placeholder.svg' },
-        { name: 'Full name', role: 'Role', photo: './team-placeholder.svg' },
-        { name: 'Full name', role: 'Role', photo: './team-placeholder.svg' },
-        { name: 'Full name', role: 'Role', photo: './team-placeholder.svg' }
+        { name: 'Glyzel Galagar', role: 'Founder & Developer', photo: './about-team-temp-2.svg' },
+        { name: 'Christo Rey Espina', role: 'Co-founder & Designer', photo: './about-team-temp-1.svg' },
+        { name: 'Zayne Adjijil', role: 'Co-founder & Operations Lead', photo: './about-team-temp-3.svg' },
+        { name: 'Rexene Cabahug', role: 'Co-founder & Illustrator', photo: './about-team-temp-4.svg' },
+        { name: 'Christian Galagar', role: 'Co-founder', photo: './about-team-temp-5.svg' },
+        { name: 'Juliana Validor', role: 'Co-founder & Marketing Lead', photo: './about-team-temp-6.svg' }
       ],
       journey: [
         ['Idea', 'Completed', 'Rebyu’s founder set out to bring scattered review materials together.', 'done'],

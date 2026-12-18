@@ -91,25 +91,27 @@ const sortBy = {
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { ...defaultFilters };
+    const board = new URLSearchParams(window.location.search).get('track') === 'board';
+    this.state = { ...defaultFilters, type: board ? 'Review Center' : '', board };
   }
 
   renderVals() {
-    const { type, sort, query } = this.state;
+    const { type, sort, query, board } = this.state;
     const terms = query.toLowerCase().trim().split(/\s+/);
     const cards = educatorDirectory.list.filter(educator => {
       if (type && educator.kind !== type) return false;
-      const searchable = [educator.name, educator.kind, educator.place, ...educator.tags].join(' ').toLowerCase();
+      if (board && !/board|licensure/i.test(educator.description)) return false;
+      const searchable = [educator.name, educator.kind, educator.place, educator.description, ...educator.tags].join(' ').toLowerCase();
       return terms.every(term => searchable.includes(term));
     }).sort(sortBy[sort]);
 
     return {
       cards, type, sort, query, noResults: cards.length === 0,
       resultCount: cards.length + (cards.length === 1 ? ' educator found' : ' educators found'),
-      selectType: event => this.setState({ type: event.target.value }),
+      selectType: event => this.setState({ type: event.target.value, board: false }),
       selectSort: event => this.setState({ sort: event.target.value }),
       search: event => this.setState({ query: event.target.value }),
-      clear: () => this.setState(defaultFilters),
+      clear: () => this.setState({ ...defaultFilters, board: false }),
     };
   }
 }

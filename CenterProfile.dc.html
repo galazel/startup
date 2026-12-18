@@ -122,7 +122,7 @@ areas: AREAS.map(([k, label, tip]) => { const on = m.sup || k === 'dash' || !!A[
 style: 'padding: 5px 10px; border-radius: 999px; font: inherit; font-size: 12px; font-weight: 700; ' + (locked ? 'cursor: default; ' : 'cursor: pointer; ') + (on ? 'background: #ECEDFF; color: #3B3FD8; border: 1px solid #C9CBFF;' : 'background: #FFFFFF; color: #5A6280; border: 1px dashed #C4CAD9;'),
 toggle: () => { if (locked) return; const cur = acc(this.state); this.setState({ acc: { ...cur, [m.name]: { ...(cur[m.name] || {}), [k]: !A[k] } } }); } }; }) }; });
 const META = { top: ['Topnotcher', '#FFF4D1', '🏆'], ach: ['Achievement', '#DDF5EF', '⭐'], class: ['Class & event', '#ECEDFF', '📝'], place: ['Facility', '#FFEDDF', '🏫'] };
-const base = [['top', 'Bea Ramos · UPCAT 2026', 'Live'], ['top', 'Carlo Mendoza · DOST-SEI 2026', 'Live'], ['ach', 'Rebyu verified center', 'Live'], ['class', 'Saturday mock exam day', 'Live'], ['place', 'Quezon City study hall', 'Live']];
+const base = [['top', 'Bea Ramos · UPCAT 2026', 'Live'], ['top', 'Carlo Mendoza · ACET 2026', 'Live'], ['ach', 'Rebyu verified center', 'Live'], ['class', 'Saturday mock exam day', 'Live'], ['place', 'Quezon City study hall', 'Live']];
 const all = this.state.added.map(x => [x.c, x.t, 'In review']).concat(base);
 const photos = all.map(([c, t, status], i) => ({ c, t, status, i })).filter(x => !this.state.gone[x.t]).map(x => ({ t: x.t, cat: META[x.c][0], bg: META[x.c][1], icon: META[x.c][2], status: x.status,
 statusStyle: 'position: absolute; left: 8px; top: 8px; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 800; ' + (x.status === 'Live' ? 'background: #DDF5EF; color: #0F6B5A;' : 'background: #FFF4D1; color: #6B4A00;'),

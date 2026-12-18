@@ -2,7 +2,7 @@
   const subjects = {
     Mathematics: {
       hero: '#FFF4D1',
-      blurb: 'Arithmetic to geometry and data, the way entrance and scholarship exams test it.',
+      blurb: 'Arithmetic to geometry and data, the way college entrance and qualifying exams test it.',
       units: [
         ['Numbers & operations', ['Fractions, decimals & percents', 'Ratios and proportions', 'Exponents and radicals', 'Word problems'], 82],
         ['Algebra', ['Linear equations', 'Inequalities', 'Quadratic equations', 'Functions & graphs', 'Systems of equations'], 63],
@@ -25,7 +25,7 @@
 
   const general = {
     hero: '#ECEDFF',
-    blurb: 'Every topic the college entrance and scholarship exams cover, in order.',
+    blurb: 'Every topic the college entrance and qualifying exams cover, in order.',
     units: [
       ['Foundations', ['Core concepts', 'Key terms', 'Common question types'], 74],
       ['Building skills', ['Strategy 1', 'Strategy 2', 'Timed practice'], 58],

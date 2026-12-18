@@ -64,7 +64,7 @@ constructor(props) { super(props); this.state = { step: 1, ex: { 0: true }, goal
 renderVals() {
 const st = this.state.step;
 const card = (on) => 'display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 18px; border-radius: 18px; font: inherit; color: #10162F; cursor: pointer; text-align: left; ' + (on ? 'background: #ECEDFF; border: 2px solid #3B3FD8;' : 'background: #FFFFFF; border: 2px solid #E3E7F0;');
-const E = [['UPCAT', 'College entrance'], ['ACET', 'College entrance'], ['USTET', 'College entrance'], ['PUPCET', 'College entrance'], ['DOST-SEI', 'Scholarship'], ['Civil Service Exam', 'Qualifying'], ['LET', 'Licensure · Teaching'], ['NLE', 'Licensure · Nursing'], ['Other exam', 'Tell us later']];
+const E = [['UPCAT', 'College entrance'], ['ACET', 'College entrance'], ['USTET', 'College entrance'], ['PUPCET', 'College entrance'], ['Civil Service Exam', 'Qualifying'], ['LET', 'Licensure · Teaching'], ['NLE', 'Licensure · Nursing'], ['Other exam', 'Tell us later']];
 return {
 s1: st === 1, s2: st === 2, s3: st === 3, atStart: st === 1, notLast: st < 3, isLast: st === 3,
 steps: ['Exam goal', 'Exam date', 'Study style'].map((t, i) => ({ t, n: i + 1, current: i + 1 === st ? 'step' : 'false', bar: i + 1 <= st ? '#3B3FD8' : '#E3E7F0', color: i + 1 <= st ? '#10162F' : '#5A6280' })),

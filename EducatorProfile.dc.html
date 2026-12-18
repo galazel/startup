@@ -398,7 +398,7 @@ selectProgramFormat: event => this.setState({ programFormat: event.target.value 
 bannerColor: isBituin ? '#8E91FF' : educator.color,
 profileSubtitle: isBituin ? 'Board exam reviews for nursing, engineering, LET, criminology and CPA since 2019' : educator.description,
 moreCenters: educatorDirectory.list.filter(item => item.kind === 'Review Center' && item.id !== educator.id),
-tags: [...educator.tags, 'Mock exams', 'Live classes', 'Math', 'Science', 'Scholarship', educator.place],
+tags: [...educator.tags, 'Mock exams', 'Live classes', 'Math', 'Science', educator.place],
 details: details.filter(([, value]) => value).map(([k, v]) => ({ k, v })),
 tabs, showPrograms: tab === 'Programs', showAbout: tab === 'About', showVideos: tab === 'Videos',
 showReviews: tab === 'Reviews',

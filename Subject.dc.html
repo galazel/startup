@@ -226,7 +226,7 @@ const stages = [['details', 'Not enrolled'], ['diag', 'Enrolled · diagnostic'],
 
 const totalLessons = units.reduce((sum, unit) => sum + unit.count, 0);
 const finishedLessons = units.reduce((sum, unit) => sum + unit.done, 0);
-const courseHeader = { kicker: 'College Prep · UPCAT, DOST-SEI, ACET', title: subject, description: d.blurb, color: d.hero,
+const courseHeader = { kicker: 'College Prep · UPCAT, ACET, qualifying exams', title: subject, description: d.blurb, color: d.hero,
   stats: [units.length + ' units', totalLessons + ' lessons', '14 practice sets', '~22 hours total'],
   progress: st.stage === 'path' ? Math.round(finishedLessons / totalLessons * 100) : null,
   progressNote: finishedLessons + ' of ' + totalLessons + ' lessons · 2 of ' + units.length + ' unit quizzes passed · 1,240 XP'

@@ -43,8 +43,7 @@ body{margin:0}
   <h2 id="chapter-title">Your Next Chapter<br>Starts Here.</h2>
   <p>Whether you want to study, teach or grow a review program, explore what Rebyu can offer.</p>
   <div class="rb-chapter-actions">
-    <a href="SignIn.dc.html">Get Started Free</a>
-    <a href="ForLearners.dc.html">Find Your Role</a>
+    <a href="{{ chapterHref }}">{{ chapterLabel }}</a>
   </div>
 </section>
 <div>
@@ -64,7 +63,18 @@ body{margin:0}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":320}}'>
 class Component extends DCLogic {
-renderVals() { return {}; }
+renderVals() {
+  const page = location.pathname.split('/').pop().toLowerCase();
+  const audience = {
+    'forlearners.dc.html': ['learner', 'Join as a learner'],
+    'foreducators.dc.html': ['educator', 'Join as an educator'],
+    'forinstructors.dc.html': ['instructor', 'Join as an instructor']
+  }[page];
+  return {
+    chapterLabel: audience ? audience[1] : 'Get Started Free',
+    chapterHref: 'SignIn.dc.html?mode=signup' + (audience ? '&role=' + audience[0] : '')
+  };
+}
 }
 </script>
 </body>

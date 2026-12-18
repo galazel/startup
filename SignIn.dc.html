@@ -34,6 +34,11 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
  .account-form{padding:24px 16px}
  .account-roles button{font-size:12px}
 }
+ .role-choice{display:flex;align-items:center;gap:14px;padding:12px;border:1.5px solid #d8ddec;border-radius:16px;text-decoration:none;color:#10162f}
+ .role-choice:hover,.role-choice:focus-visible{border-color:#3b3fd8;background:#f2f3ff}
+ .role-choice img{width:74px;height:56px;object-fit:cover;border-radius:10px}
+ .role-choice span:nth-child(2){flex:1;display:grid;gap:4px}
+ .role-choice small{color:#4a5270;line-height:1.4}
 </style>
 </helmet>
 <div class="account">
@@ -47,19 +52,26 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <img src="account-campus.svg" alt="">
 </section>
 <section class="account-form">
+<sc-if value="{{ isRoleSelection }}" hint-placeholder-val="{{ false }}">
+<div style="width:100%;max-width:440px;display:flex;flex-direction:column;gap:20px">
+<a href="SignIn.dc.html" style="font-weight:600;text-decoration:none">← Sign in</a>
+<h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:34px;font-weight:800">Choose your role</h2>
+<p style="margin:0;color:#4A5270;line-height:1.6">Select how you’ll use Rebyu to continue to your account form.</p>
+<div style="display:grid;gap:12px">
+<sc-for list="{{ roleChoices }}" as="choice" hint-placeholder-count="3">
+<a class="role-choice" href="{{ choice.href }}"><img src="{{ choice.art }}" alt=""><span><strong>{{ choice.label }}</strong><small>{{ choice.description }}</small></span><span aria-hidden="true">→</span></a>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ showForm }}" hint-placeholder-val="{{ true }}">
 <div style="width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 20px">
 <div role="tablist" style="display: flex; gap: 4px; background: #F5F7FB; padding: 4px; border-radius: 14px">
 <sc-for list="{{ modes }}" as="m" hint-placeholder-count="2"><button type="button" role="tab" aria-selected="{{ m.sel }}" onClick="{{ m.pick }}" style="{{ m.style }}">{{ m.label }}</button></sc-for>
 </div>
+<sc-if value="{{ isSignup }}" hint-placeholder-val="{{ false }}"><a href="SignIn.dc.html?mode=signup" style="font-size:14px;font-weight:600;text-decoration:none">← Change role</a></sc-if>
 <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 34px; font-weight: 800">{{ heading }}</h2>
 <sc-if value="{{ isSignup }}" hint-placeholder-val="{{ false }}">
-<fieldset style="border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px">
-<legend style="font-size: 14px; font-weight: 700; padding: 0; margin-bottom: 8px">Choose your role</legend>
-<div class="account-roles" role="radiogroup" aria-label="Account role">
-<sc-for list="{{ roles }}" as="r" hint-placeholder-count="3"><button type="button" role="radio" aria-checked="{{ r.sel }}" onClick="{{ r.pick }}"><img src="{{ r.art }}" alt="" style="background:{{ r.tint }}">{{ r.label }}</button></sc-for>
-</div>
-<sc-if value="{{ isInstructor }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #4A5270; background: #DDF5EF; padding: 10px 12px; border-radius: 10px">Instructors join through an invitation from a review center. Enter the invite code you received.</span></sc-if>
-</fieldset>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Full name<input type="text" autocomplete="name" style="height: 48px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 14px; font: inherit; color: #10162F"></label>
 <sc-if value="{{ isInstructor }}" hint-placeholder-val="{{ false }}"><label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Invite code<input type="text" style="height: 48px; border-radius: 12px; border: 1.5px solid #C4CAD9; padding: 0 14px; font: inherit; color: #10162F; letter-spacing: 0.1em"></label></sc-if>
 </sc-if>
@@ -79,6 +91,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div style="display: flex; align-items: center; gap: 12px; font-size: 13px; color: #5A6280"><span style="flex: 1; height: 1px; background: #E3E7F0"></span>or<span style="flex: 1; height: 1px; background: #E3E7F0"></span></div>
 <a href="{{ nextHref }}" style="display: flex; align-items: center; justify-content: center; gap: 10px; padding: 14px; border-radius: 14px; border: 1.5px solid #C4CAD9; color: #10162F; font-weight: 700; text-decoration: none"><span style="width: 20px; height: 20px; border-radius: 50%; border: 2px solid #10162F; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800">G</span>Continue with Google</a>
 </div>
+</sc-if>
 </section>
 </div>
 </x-dc>
@@ -86,12 +99,15 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-const mode = new URLSearchParams(location.search).get('mode') === 'signup' ? 'signup' : 'signin';
-this.state = { mode, role: 'learner' };
+const params = new URLSearchParams(location.search);
+const mode = params.get('mode') === 'signup' ? 'signup' : 'signin';
+const requestedRole = params.get('role');
+const role = ['learner', 'educator', 'instructor'].includes(requestedRole) ? requestedRole : 'learner';
+this.state = { mode, role, roleChosen: ['learner', 'educator', 'instructor'].includes(requestedRole) };
 }
 renderVals() {
 const mode = this.state.mode, role = this.state.role;
-const modes = [['signin', 'Sign in'], ['signup', 'Create account']].map(([id, label]) => ({ label, sel: id === mode ? 'true' : 'false', pick: () => this.setState({ mode: id }),
+const modes = [['signin', 'Sign in'], ['signup', 'Create account']].map(([id, label]) => ({ label, sel: id === mode ? 'true' : 'false', pick: () => id === 'signup' ? location.assign('SignIn.dc.html?mode=signup') : location.assign('SignIn.dc.html'),
 style: 'flex: 1; padding: 11px; min-height: 44px; border: 0; border-radius: 11px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; ' + (id === mode ? 'background: #FFFFFF; color: #10162F; box-shadow: 0 1px 4px rgba(16,22,47,0.12);' : 'background: transparent; color: #4A5270;') }));
 const roles = [
   ['learner','Learner','#fff0bf'],
@@ -107,8 +123,14 @@ const tier = learnerPackages.requestedTier();
 const product = learnerPackages.requestedProduct();
 const hasPurchase = tier || product !== 'credits';
 const learnerDestination = hasPurchase ? learnerPackages.packagesHref(tier, product) : 'Dashboard.dc.html';
-return { modes, roles, isSignup, isSignin: !isSignup, isInstructor: isSignup && role === 'instructor',
-heading: isSignup ? 'Create your account' : 'Welcome back',
+const isRoleSelection = isSignup && !this.state.roleChosen;
+const roleChoices = [
+  ['learner', 'Learner', 'Prepare for exams and track your progress.'],
+  ['educator', 'Educator', 'Build and manage review programs.'],
+  ['instructor', 'Instructor', 'Teach assigned classes and give feedback.']
+].map(([id, label, description]) => ({ label, description, art: 'who-' + id + '.svg', href: 'SignIn.dc.html?mode=signup&role=' + id }));
+return { modes, roles, roleChoices, isRoleSelection, showForm: !isRoleSelection, isSignup, isSignin: !isSignup, isInstructor: isSignup && role === 'instructor',
+heading: isSignup ? 'Create your ' + role + ' account' : 'Welcome back',
 cta: isSignup ? 'Create account' : 'Sign in',
 nextHref: isSignup && (role !== 'learner' || !hasPurchase) ? dest[role] : learnerDestination };
 }

@@ -91,7 +91,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div aria-live="polite"><h1 id="calendar-month-title">{{ monthTitle }}</h1><p>{{ monthSummary }}</p></div>
 <div class="calendar-month-tools">
 <div class="calendar-actions">
-<label><select class="calendar-control" aria-label="Filter by exam" value="{{ examFilter }}" onChange="{{ changeFilter }}"><option value="">All exams</option><option>UPCAT</option><option>DOST-SEI Scholarship</option></select></label>
+<label><select class="calendar-control" aria-label="Filter by exam" value="{{ examFilter }}" onChange="{{ changeFilter }}"><option value="">All exams</option><option>UPCAT</option><option>ACET</option></select></label>
 <sc-if value="{{ planned }}" hint-placeholder-val="{{ true }}"><button class="calendar-control calendar-control-clear" type="button" onClick="{{ askClear }}">Clear plan</button></sc-if>
 <button class="calendar-control calendar-control-primary" type="button" onClick="{{ openBuilder }}">{{ planBtn }}</button>
 </div>
@@ -149,7 +149,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <section style="{{ card }}">
 <h3 style="{{ h3 }}">Course and target</h3>
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
-<label style="{{ lbl }}">Exam<select aria-label="Exam" style="{{ field }}" value="{{ planExam }}" onChange="{{ changeExam }}"><option>UPCAT</option><option>DOST-SEI Scholarship</option></select></label>
+<label style="{{ lbl }}">Exam<select aria-label="Exam" style="{{ field }}" value="{{ planExam }}" onChange="{{ changeExam }}"><option>UPCAT</option><option>ACET</option></select></label>
 <label style="{{ lbl }}">Course goal<select style="{{ field }}"><option>Pass the exam</option><option>Finish every lesson</option><option>Top score</option></select></label>
 <label style="{{ lbl }}">Target exam date<input type="date" value="{{ target }}" min="{{ minTarget }}" onChange="{{ changeTarget }}" style="{{ field }}"></label>
 <label style="{{ lbl }}">Target readiness<select style="{{ field }}"><option>75% — comfortable pass</option><option>60% — just pass</option><option>90% — top score</option></select></label>
