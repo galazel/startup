@@ -10,7 +10,7 @@
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="./about.css?v=13">
+<link rel="stylesheet" href="./about.css?v=17">
 <link rel="stylesheet" href="./public-pages.css?v=1">
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #10162F; background: #F5F7FB; width: 100%">
@@ -27,40 +27,47 @@
 </figure>
 
 <main class="about">
-  <section id="story" class="about-story" aria-labelledby="about-story-title">
-    <div class="about-origin">
-      <h2 id="about-story-title">The story behind Rebyu</h2>
-      <figure class="about-quote">
-
-        <blockquote>While preparing for entrance and qualifying exams, the founder spent more time looking for what to study than <span>actually studying.</span></blockquote>
-        <figcaption>Founder</figcaption>
-      </figure>
-      <div class="story-scenes">
-        <div class="story-scene">
-          <img src="study-folder.svg" alt="" loading="lazy">
-<p>The founder found reviewers in group chats, notes in shared folders and practice tests on different websites. Bringing everything together felt overwhelming, and the same question remained: <strong>what to study first?</strong></p>
+  <section id="story" class="origin-story" aria-labelledby="about-story-title">
+    <div class="origin-wrap">
+      <header>
+        <span>The story behind Rebyu</span>
+        <h2 id="about-story-title">What should a learner <em>study first?</em></h2>
+      </header>
+      <div class="origin-row">
+        <img src="study-folder.svg" alt="" loading="lazy">
+        <div>
+          <h3>One exam, too many places to look</h3>
+          <p>While preparing for entrance and qualifying exams, Rebyu’s founder spent more time looking for study materials than studying. Reviewers were buried in group chats, notes lived in shared folders, and practice tests were scattered across websites.</p>
         </div>
-        <div class="story-scene">
-          <img src="study-focus.svg" alt="" loading="lazy">
-<p>Knowing other Filipino learners could feel just as overwhelmed, the founder started Rebyu to give them one place to organize materials, practice and use their results to decide what to review next.</p>
+      </div>
+      <div class="origin-row">
+        <img src="study-focus.svg" alt="" loading="lazy">
+        <div>
+          <h3>A clearer place to start</h3>
+          <p>The founder built Rebyu so Filipino learners could keep their materials together and practice in one place. Their results show which topics need more work, so they know what to review next.</p>
         </div>
       </div>
     </div>
   </section>
-  <section class="about-width about-purpose-section" aria-label="Mission and vision">
-    <div class="about-purpose" id="purpose">
-      <article>
-        <img src="study-focus.svg" alt="">
+  <section class="purpose-band" id="purpose" aria-labelledby="mission-title">
+    <div class="purpose-inner">
+      <img src="study-focus.svg" alt="">
+      <div>
         <span>Our mission</span>
-        <h3>Make exam review more accessible</h3>
+        <h2 id="mission-title">Make exam review more accessible</h2>
         <p>We help Filipino learners find review materials, practice with lesson questions, and use feedback from educators to plan their next study session.</p>
-      </article>
-      <article>
-        <img src="about-books.svg" alt="">
+      </div>
+    </div>
+  </section>
+
+  <section class="purpose-band" id="vision" aria-labelledby="vision-title">
+    <div class="purpose-inner">
+      <img src="about-books.svg" alt="">
+      <div>
         <span>Our vision</span>
-        <h3>More opportunities for Filipino learners</h3>
+        <h2 id="vision-title">More opportunities for Filipino learners</h2>
         <p>We want every Filipino learner to have the support they need to prepare for college entrance and qualifying exams, or earn a professional license.</p>
-      </article>
+      </div>
     </div>
   </section>
 
@@ -170,14 +177,17 @@
         <a href="PrivacyPolicy.dc.html">
           <h3>Privacy</h3>
           <p>See which notes and study records this prototype saves in your browser and how to clear them.</p>
+          <span class="policy-link">Read the privacy policy <span aria-hidden="true">&#8594;</span></span>
         </a>
         <a href="ResponsibleAI.dc.html">
           <h3>Accuracy</h3>
           <p>AI can make mistakes. Check explanations against your source materials before using them in a lesson or review.</p>
+          <span class="policy-link">How to check AI responses <span aria-hidden="true">&#8594;</span></span>
         </a>
         <a href="TermsOfService.dc.html">
           <h3>Transparency</h3>
           <p>Practice scores can guide your review. They cannot guarantee a passing grade on an official exam.</p>
+          <span class="policy-link">What practice scores mean <span aria-hidden="true">&#8594;</span></span>
         </a>
       </div>
     </div>
@@ -191,7 +201,7 @@
 class Component extends DCLogic {
   componentDidMount() {
     const section = location.hash.slice(1);
-    if (['story', 'purpose', 'values', 'team', 'roadmap', 'responsible-ai'].includes(section)) {
+    if (['story', 'purpose', 'vision', 'values', 'team', 'roadmap', 'responsible-ai'].includes(section)) {
       document.getElementById(section)?.scrollIntoView();
     }
   }

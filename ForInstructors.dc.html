@@ -16,7 +16,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </style>
 <link rel="stylesheet" href="./educator-landing.css?v=4">
 <link rel="stylesheet" href="./public-pages.css?v=1">
-<link rel="stylesheet" href="./role-sky.css">
+<link rel="stylesheet" href="./role-sky.css?v=3">
 </helmet>
 <div class="el" style="width: 100%">
 <dc-import name="SiteHeader" active="instructors" hint-size="100%,80px"></dc-import>
@@ -35,22 +35,34 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </section>
 
 <!-- Steps -->
-<section class="el-section" aria-labelledby="inst-steps-title">
+<section id="how-it-works" class="el-section role-journey" aria-labelledby="inst-steps-title">
 <div class="el-wrap">
-<div class="el-head"><span class="el-eyebrow" style="color: #0F6B5A">Getting started</span><h2 id="inst-steps-title">Ready for your first class in five steps</h2><p class="el-lead">Follow your invitation from the review center and get ready to teach your first batch.</p></div>
-<ol class="wk" style="--steps:5">
-<sc-for list="{{ steps }}" as="s" hint-placeholder-count="5"><li class="wk-step" style="--wk: {{ s.color }}; --wk-bg: {{ s.bg }}">
-<span class="wk-dot" aria-hidden="true">{{ s.icon }}</span>
-<span class="wk-day">{{ s.day }}</span>
-<h3>{{ s.t }}</h3>
-<p>{{ s.d }}</p>
-</li></sc-for>
+<div class="el-head"><span class="guide-label">HOW IT WORKS</span><h2 id="inst-steps-title">Get ready for your first class</h2></div>
+<ol class="home-how-steps">
+  <li class="home-how-card">
+    <img src="how-01.svg" alt="">
+    <span class="home-how-number">STEP 01</span>
+    <h3>Join your course</h3>
+    <p>Accept your review center’s invitation and preview the lessons your learners will see.</p>
+  </li>
+  <li class="home-how-card">
+    <img src="how-02.svg" alt="">
+    <span class="home-how-number">STEP 02</span>
+    <h3>Prepare and teach</h3>
+    <p>Create a quick quiz or class game, then run it during your review session.</p>
+  </li>
+  <li class="home-how-card">
+    <img src="how-03.svg" alt="">
+    <span class="home-how-number">STEP 03</span>
+    <h3>Review class results</h3>
+    <p>Grade responses, give feedback and use the results to choose what to teach again.</p>
+  </li>
 </ol>
 </div>
 </section>
 
 <!-- Workspace features -->
-<section class="el-section" style="background: #FFFFFF; border-top: 1px solid #E3E7F0; border-bottom: 1px solid #E3E7F0" aria-labelledby="inst-work-title">
+<section class="el-section role-toolkit" style="background: #FFFFFF; border-top: 1px solid #E3E7F0; border-bottom: 1px solid #E3E7F0" aria-labelledby="inst-work-title">
 <div class="el-wrap">
 <div class="el-head"><span class="el-eyebrow" style="color: #0F6B5A">Your teaching workspace</span><h2 id="inst-work-title">Everything for your assigned classes</h2></div>
 <div class="el-features">
@@ -60,7 +72,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </section>
 
 <!-- Showcase -->
-<section id="instructor-tools" class="el-section" aria-labelledby="inst-tools-title">
+<section id="instructor-tools" class="el-section role-demos" aria-labelledby="inst-tools-title">
 <div class="el-wrap">
 <div class="el-head"><span class="el-eyebrow" style="color: #0F6B5A">Teaching tools in action</span><h2 id="inst-tools-title">Make review sessions people remember</h2></div>
 
@@ -172,13 +184,6 @@ day: [
 features: features.map(([t, d, art]) => ({ t, d, art })),
 center: ['Writing and editing the lessons', 'Program pricing and enrollments', 'Class schedules, and sections for hybrid programs', 'AI credits and instructor seats'],
 you: ['Teaching your assigned batches', 'Building assessments and class games', 'Grading and giving feedback', 'Live classes, announcements and Q&A'],
-steps: [
-  ['✉️', 'Accept your invite', 'Your review center invites you to a course by email.', '#3B3FD8', '#ECEDFF'],
-  ['📖', 'Open the course', 'Read the curriculum and preview lessons as a learner.', '#3B3FD8', '#ECEDFF'],
-  ['✍️', 'Prepare a class', 'Build a quick check or a class game for your batch.', '#0F6B5A', '#DDF5EF'],
-  ['📝', 'Teach and grade', 'Run the session, then grade the answers that came in.', '#B4480C', '#FFEDDF'],
-  ['🎯', 'Plan what’s next', 'Use batch results to choose the next topic to reteach.', '#7A5A00', '#FFF4D1']
-].map(([icon, t, d, color, bg], i) => ({ day: 'Step ' + (i + 1), icon, t, d, color, bg })),
 faq: [
   { q: 'How do I get instructor access?', a: 'A review center invites you to teach a course. Your home shows every course and batch assigned to you.' },
   { q: 'Can I edit the lessons?', a: 'No. The review center owns the curriculum. You can preview every lesson and build your own assessments and games for your batches.' },

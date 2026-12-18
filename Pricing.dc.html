@@ -69,16 +69,49 @@ a:hover{color:#272aa8}
 @media(max-width:360px){.pricing-plans{grid-template-columns:minmax(0,1fr)}}
 </style>
 <link rel="stylesheet" href="./public-pages.css?v=1">
+<style>
+.price-intro{text-align:center;padding:44px 16px 18px}
+.price-intro h1{margin:0 0 12px;font:800 clamp(36px,4vw,54px)/1.1 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em}
+.price-intro p{margin:0 auto 18px;max-width:620px;line-height:1.55;color:#4a5270;text-wrap:balance}
+.price-intro [role=tablist]{display:inline-flex;gap:10px;border-bottom:1px solid #d6dbee}
+.price-intro [role=tab]{background:none!important;border-radius:0!important;border-bottom:3px solid transparent!important;padding:12px 8px!important;font-size:clamp(13px,2vw,16px)!important;color:#515971!important}
+.price-intro [aria-selected=true]{color:#383bc5!important;border-bottom-color:currentColor!important}
+.pricing-main.pricing-stack{max-width:960px;gap:32px}
+.rate-section{padding:clamp(16px,3vw,32px);background:white;border:1px solid #e0e4f2;border-radius:20px}
+.rate-section>p,.rate-group p{color:#515971;line-height:1.55;font-size:15px;margin-top:8px}
+.rate-group{margin-top:24px}
+.rate-group h3{margin:0;font:750 21px 'Bricolage Grotesque',sans-serif;color:#3438bb}
+.rate-group p{margin:4px 0 14px}
+.rate-list{padding:0;margin:16px 0 0;list-style:none}
+.rate-list li{display:grid;grid-template-columns:1fr 2fr auto;align-items:center;gap:18px;padding:16px 0;border-top:1px solid #e5e8f2}
+.rate-list strong{font-size:16px}
+.rate-list small{display:block;margin-top:4px;color:#596380;font-size:14px;font-weight:400}
+.rate-list span{font-size:14px;line-height:1.55;color:#424c68}
+.rate-list b{font:800 23px 'Bricolage Grotesque',sans-serif;font-variant-numeric:tabular-nums}
+.rate-section .pass-note{margin-top:12px;color:#12614e;font-size:14px}
+.pricing-main .pricing-secondary a{color:#3438bb;text-decoration:underline;text-underline-offset:3px;font-weight:650}
+@media(max-width:620px){
+ .rate-list li{grid-template-columns:1fr auto;gap:5px}
+ .rate-list span{grid-row:2;grid-column:1/-1}
+ .rate-list b{grid-column:2;grid-row:1}
+}
+</style>
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #10162F; background: #F5F7FB; width: 100%">
 <dc-import name="SiteHeader" active="pricing" hint-size="100%,80px"></dc-import>
 
 <main>
-<section style="max-width: 1240px; margin: 0 auto; padding: clamp(32px, 5vw, 64px) 24px 24px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center">
-<span style="padding: 8px 14px; border-radius: 999px; background: #ECEDFF; color: #3B3FD8; font-weight: 700; font-size: 13px; letter-spacing: 0.08em">PRICING</span>
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(36px, 5vw, 60px); line-height: 1.02">Start free. Pay for what helps.</h1>
-<p style="margin: 0; max-width: 680px; font-size: 18px; line-height: 1.6; color: #4A5270">Studying on Rebyu is free. Prep passes unlock shared study resources. You can also buy AI credit packs separately. Review centers pay a flat fee per enrolled student plus a monthly seat for each team member.</p>
-<div role="tablist" aria-label="Who is paying" style="display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 5px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E3E7F0">
+<section class="price-intro">
+<h1>Pricing</h1>
+<sc-if value="{{ isLearner }}">
+
+<p>Core study tools are free. Add a prep pass for exam resources or buy AI credits when you need them.</p>
+</sc-if>
+<sc-if value="{{ isCenter }}">
+
+<p>Pay a flat fee for each enrolled learner and a monthly fee for each team seat.</p>
+</sc-if>
+<div role="tablist" aria-label="Pricing by audience">
 <sc-for list="{{ audTabs }}" as="t" hint-placeholder-count="2"><button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
 </div>
 </section>
@@ -86,56 +119,34 @@ a:hover{color:#272aa8}
 <!-- LEARNERS -->
 <sc-if value="{{ isLearner }}" hint-placeholder-val="{{ true }}">
 <div class="pricing-main pricing-stack">
-  <section aria-labelledby="prep-pricing">
-    <div class="pricing-section-head">
-      <h2 id="prep-pricing">Prep passes</h2>
-      <p>While your pass is active, you can open video reviewers, quizzes, practice sets, and other attached materials, plus shared flashcards and mock exams in Community. Passes are paid once and never auto-renew. Any included AI credits never expire.</p>
-    </div>
-    <div class="pricing-tracks">
-      <sc-for list="{{ passGroups }}" as="group" hint-placeholder-count="2">
-        <article class="{{ group.className }}">
-          <header class="pricing-track-head">
-            <h3>{{ group.track }}</h3>
-            <p>{{ group.description }}</p>
-          </header>
-          <div class="pricing-plans">
-            <sc-for list="{{ group.passes }}" as="pass" hint-placeholder-count="2">
-              <div class="pricing-plan">
-                <h4>{{ pass.name }}</h4>
-                <div class="pricing-amount"><b>{{ pass.price }}</b><span>{{ pass.days }} days</span></div>
-                <sc-if value="{{ pass.attempts }}"><p class="pricing-inclusion">{{ pass.attempts }}</p></sc-if>
-                <sc-if value="{{ pass.credits }}"><p class="pricing-inclusion"><span aria-hidden="true">✓</span> {{ pass.credits }} AI credits included</p></sc-if>
-                <sc-if value="{{ !pass.credits }}"><p>No AI credits included</p></sc-if>
-                <a class="pricing-action pricing-action--outline" href="{{ pass.href }}" aria-label="{{ pass.aria }}">{{ pass.cta }}</a>
-              </div>
-            </sc-for>
-          </div>
-        </article>
-      </sc-for>
-    </div>
-  </section>
-
-  <section class="pricing-panel" aria-labelledby="credit-pricing">
-    <div class="pricing-section-head">
-      <h2 id="credit-pricing">AI credit packs</h2>
-      <p>Use credits for the AI Tutor, quizzes from files, and other AI tools. Credits never expire.</p>
-    </div>
-    <div class="pricing-credits" role="group" aria-label="Choose a credit pack">
-      <sc-for list="{{ lpacks }}" as="k" hint-placeholder-count="4">
-        <button type="button" class="pricing-pack" onClick="{{ k.pick }}" aria-pressed="{{ k.on }}">
-          <span>{{ k.name }}</span>
-          <b>{{ k.price }}</b>
-          <span>{{ k.credits }} credits</span>
-        </button>
-      </sc-for>
-    </div>
-    <div class="pricing-estimate">
-      <span class="pricing-estimate-label"><b>{{ lpackName }} pack</b><small>Estimated use</small></span>
-      <div class="pricing-estimate-items">
-        <sc-for list="{{ covers }}" as="c" hint-placeholder-count="4"><span><b>{{ c.n }}</b><small>{{ c.l }}</small></span></sc-for>
+  <section class="rate-section" aria-labelledby="prep-pricing">
+    <h2 id="prep-pricing">Prep passes</h2>
+    <p>Pay once for access to video reviewers, quizzes, practice sets, shared flashcards and mock exams. Passes don’t renew automatically.</p>
+    <sc-for list="{{ passGroups }}" as="group">
+      <div class="rate-group">
+        <h3>{{ group.track }}</h3>
+        <p>{{ group.description }}</p>
+        <ul class="rate-list">
+          <sc-for list="{{ group.passes }}" as="pass">
+            <li>
+              <strong>{{ pass.name }}<small>{{ pass.days }} days</small></strong>
+              <span><sc-if value="{{ pass.attempts }}">{{ pass.attempts }} · </sc-if><sc-if value="{{ pass.credits }}">{{ pass.credits }} AI credits</sc-if><sc-if value="{{ !pass.credits }}">No AI credits</sc-if></span>
+              <b>{{ pass.price }}</b>
+            </li>
+          </sc-for>
+        </ul>
       </div>
-      <a href="{{ lpackHref }}" class="pricing-action pricing-action--primary">Get {{ lpackName }} · {{ lpackPrice }}</a>
-    </div>
+    </sc-for>
+    <p class="pass-note">Pass access ends after the listed duration. Included AI credits never expire.</p>
+  </section>
+  <section class="rate-section" aria-labelledby="credit-pricing">
+    <h2 id="credit-pricing">AI credit packs</h2>
+    <p>Buy credits separately for Rebyu Tutor, quizzes and other AI tools. Credits never expire.</p>
+    <ul class="rate-list">
+      <sc-for list="{{ lpacks }}" as="k">
+        <li><strong>{{ k.name }}</strong><span>{{ k.credits }} credits</span><b>{{ k.price }}</b></li>
+      </sc-for>
+    </ul>
     <details class="pricing-costs">
       <summary>See credit costs by tool</summary>
       <dl><sc-for list="{{ costs }}" as="c" hint-placeholder-count="6"><div><dt>{{ c.l }}</dt><dd>{{ c.n }}</dd></div></sc-for></dl>
@@ -148,12 +159,12 @@ a:hover{color:#272aa8}
       <div class="pricing-amount"><b>₱0</b><span>No card needed</span></div>
       <p class="pricing-inclusion">20 AI credits when you sign up</p>
       <ul><sc-for list="{{ freeLearner }}" as="f" hint-placeholder-count="5"><li><span aria-hidden="true">✓</span>{{ f.t }}</li></sc-for></ul>
-      <a href="SignIn.dc.html" class="pricing-action pricing-action--outline">Start free</a>
+      <a href="SignIn.dc.html">Start free</a>
     </article>
     <article class="pricing-panel pricing-secondary">
       <h2>Educator-led review programs</h2>
       <p>Each educator sets the price for their own courses, including board exam reviews. Check the program page for its price, schedule, and what’s included before enrolling.</p>
-      <a href="Educators.dc.html" class="pricing-action pricing-action--outline">Browse review centers</a>
+      <a href="Educators.dc.html">Browse review centers</a>
     </article>
   </div>
   <p class="pricing-payment">Pay with GCash, Maya, QR Ph, or card.</p>
@@ -220,7 +231,7 @@ a:hover{color:#272aa8}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2400}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { aud: 'learner', lpack: 1, nStu: educatorBilling.sample.enrollments, nInst: educatorBilling.sample.instructors, nCo: educatorBilling.sample.coAdmins }; }
+constructor(props) { super(props); this.state = { aud: 'learner', nStu: educatorBilling.sample.enrollments, nInst: educatorBilling.sample.instructors, nCo: educatorBilling.sample.coAdmins }; }
 renderVals() {
 const st = this.state;
 const fmt = n => '₱' + n.toLocaleString('en-US');
@@ -228,7 +239,7 @@ const tabStyle = on => 'padding: 10px 20px; border: 0; border-radius: 12px; font
   (on ? 'background: #10162F; color: #FFFFFF;' : 'background: transparent; color: #4A5270;');
 const LP = learnerPackages.tiers;
 const COST = [['💬', 'AI Tutor question', 2], ['🧠', 'Mind map from a file', 6], ['🃏', 'Flashcards from a file', 8], ['📝', 'Quiz from a file', 10], ['🎮', 'Study game', 6], ['⏱', 'Mock exam from a file', 25]];
-const lp = LP[st.lpack] || LP[1];
+
 const n = v => Math.floor(v).toLocaleString('en-US');
 const P = [['Starter', 500, 299], ['Pro', 2500, 1199], ['Center Pack', 10000, 3999]];
 const nI = st.nInst ?? 3, nC = st.nCo ?? 1;
@@ -251,12 +262,7 @@ return {
   audTabs: [['learner', 'Learners'], ['center', 'Review centers & creators']].map(([id, label]) => ({ label, sel: st.aud === id ? 'true' : 'false', pick: () => this.setState({ aud: id }), style: tabStyle(st.aud === id) })),
   isLearner: st.aud === 'learner', isCenter: st.aud === 'center',
   freeLearner: ['College Prep lesson previews and the diagnostic', 'Mock exams from the question bank', 'Mistake bank, calendar and study plan', 'Workspace for your reviewers', 'XP, badges and class games', 'Community discussions and educator videos'].map(t => ({ t })),
-  lpacks: LP.map(({ name, credits, price }, i) => ({
-    name, credits: n(credits), price: fmt(price), on: i === st.lpack ? 'true' : 'false',
-    pick: () => this.setState({ lpack: i })
-  })),
-  lpackName: lp.name, lpackPrice: fmt(lp.price), lpackHref: learnerPackages.signInHref(lp),
-  covers: [[lp.credits / 2, 'tutor questions'], [lp.credits / 10, 'quizzes from your files'], [lp.credits / 8, 'flashcard decks'], [lp.credits / 25, 'mock exams from your files']].map(([v, l]) => ({ n: n(v), l })),
+  lpacks: LP.map(({ name, credits, price }) => ({ name, credits: n(credits), price: fmt(price) })),
   costs: COST.map(([, l, c]) => ({ l, n: c + ' credits' })),
   freeList: ['Public center page and channel', 'Unlimited courses and lessons', 'Question bank and past-paper import', 'Sections, live classes and class games', 'Wallet and payouts after verification'].map(t => ({ t })),
   enrollmentPrice: fmt(ENROLLMENT_FEE),

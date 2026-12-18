@@ -173,7 +173,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </style>
 <link rel="stylesheet" href="./educator-landing.css?v=4">
 <link rel="stylesheet" href="./public-pages.css?v=1">
-<link rel="stylesheet" href="./role-sky.css">
+<link rel="stylesheet" href="./role-sky.css?v=3">
 </helmet>
 <div class="el" style="width: 100%">
 <dc-import name="SiteHeader" active="learners" hint-size="100%,80px"></dc-import>
@@ -190,16 +190,28 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 
 </section>
 
-<section class="el-section" aria-labelledby="learner-study-routine-title">
+<section id="how-it-works" class="el-section role-journey" aria-labelledby="learner-study-routine-title">
 <div class="el-wrap">
-<div class="el-head"><span class="el-eyebrow" style="color: #3B3FD8">How it works</span><h2 id="learner-study-routine-title">Your first week on Rebyu</h2><p class="el-lead">From sign-up to your first mock exam, Rebyu tells you what to do next.</p></div>
-<ol class="wk">
-<sc-for list="{{ steps }}" as="s" hint-placeholder-count="6"><li class="wk-step" style="--wk: {{ s.color }}; --wk-bg: {{ s.bg }}">
-<span class="wk-dot" aria-hidden="true">{{ s.icon }}</span>
-<span class="wk-day">{{ s.day }}</span>
-<h3>{{ s.t }}</h3>
-<p>{{ s.d }}</p>
-</li></sc-for>
+<div class="el-head"><span class="guide-label">HOW IT WORKS</span><h2 id="learner-study-routine-title">Your first week on Rebyu</h2></div>
+<ol class="home-how-steps">
+  <li class="home-how-card">
+    <img src="how-01.svg" alt="">
+    <span class="home-how-number">STEP 01</span>
+    <h3>Set your exam goal</h3>
+    <p>Sign up free, choose your exam and set a target date for your study plan.</p>
+  </li>
+  <li class="home-how-card">
+    <img src="how-02.svg" alt="">
+    <span class="home-how-number">STEP 02</span>
+    <h3>Practice with your reviewers</h3>
+    <p>Upload a PDF or pick a subject. Take a diagnostic and practice weak topics with Rebyu Tutor.</p>
+  </li>
+  <li class="home-how-card">
+    <img src="how-03.svg" alt="">
+    <span class="home-how-number">STEP 03</span>
+    <h3>Check your readiness</h3>
+    <p>Finish the week with a timed mock exam and retry the questions you missed.</p>
+  </li>
 </ol>
 </div>
 </section>
@@ -582,14 +594,6 @@ features: [
   ['Community', 'Ask fellow learners and share decks and reviewers for free.', 'role-campus.svg']
 ].map(([t, d, art]) => ({ t, d, art })),
 featuredFeatures: tabs,
-steps: [
-  ['Day 1', '✍', 'Sign up free', 'Create your account in a minute.', '#3B3FD8', '#ECEDFF'],
-  ['Day 1', '🎯', 'Set your goal', 'Pick your exam and its date.', '#3B3FD8', '#ECEDFF'],
-  ['Day 2', '📄', 'Add a reviewer', 'Upload a PDF or choose a College Prep subject.', '#0F6B5A', '#DDF5EF'],
-  ['Day 2', '🧭', 'Take the diagnostic', 'See which topics to study first.', '#0F6B5A', '#DDF5EF'],
-  ['Days 3–6', '📚', 'Study and practise', 'Follow today’s plan with the tutor beside you.', '#B4480C', '#FFEDDF'],
-  ['Day 7', '⏱', 'Take a mock exam', 'Check your readiness and retry your mistakes.', '#7A5A00', '#FFF4D1']
-].map(([day, icon, t, d, color, bg]) => ({ day, icon, t, d, color, bg })),
 faq: [
   { q: 'Can I use my own reviewers?', a: 'Yes. Upload PDFs, Word documents, or slides to Workspace and organize them by subject or exam.' },
   { q: 'Do I need to enroll in a review center?', a: 'You can study independently with your own reviewers and Rebyu’s practice tools. Review-center programs are also available if you prefer guided classes.' },

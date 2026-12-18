@@ -16,7 +16,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </style>
 <link rel="stylesheet" href="./educator-landing.css?v=4">
 <link rel="stylesheet" href="./public-pages.css?v=1">
-<link rel="stylesheet" href="./role-sky.css">
+<link rel="stylesheet" href="./role-sky.css?v=3">
 </helmet>
 <div class="el" style="width: 100%">
 <dc-import name="SiteHeader" active="educators" hint-size="100%,80px"></dc-import>
@@ -35,22 +35,34 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </section>
 
 <!-- How it works -->
-<section class="el-section">
+<section id="how-it-works" class="el-section role-journey">
 <div class="el-wrap">
-<div class="el-head"><span class="el-eyebrow" style="color: #3B3FD8">How it works</span><h2>From draft to first batch in five steps</h2><p class="el-lead">Set up once, then run every batch from the same portal.</p></div>
-<ol class="wk" style="--steps:5">
-<sc-for list="{{ steps }}" as="s" hint-placeholder-count="5"><li class="wk-step" style="--wk: {{ s.color }}; --wk-bg: {{ s.bg }}">
-<span class="wk-dot" aria-hidden="true">{{ s.icon }}</span>
-<span class="wk-day">{{ s.day }}</span>
-<h3>{{ s.t }}</h3>
-<p>{{ s.d }}</p>
-</li></sc-for>
+<div class="el-head"><span class="guide-label">HOW IT WORKS</span><h2>From draft to first batch</h2></div>
+<ol class="home-how-steps">
+  <li class="home-how-card">
+    <img src="how-01.svg" alt="">
+    <span class="home-how-number">STEP 01</span>
+    <h3>Set up your center</h3>
+    <p>Add your logo and exams, then complete verification to accept payments.</p>
+  </li>
+  <li class="home-how-card">
+    <img src="how-02.svg" alt="">
+    <span class="home-how-number">STEP 02</span>
+    <h3>Build your course</h3>
+    <p>Organize lessons into units and add practice questions and exams.</p>
+  </li>
+  <li class="home-how-card">
+    <img src="how-03.svg" alt="">
+    <span class="home-how-number">STEP 03</span>
+    <h3>Welcome your first batch</h3>
+    <p>Set your price and schedule, publish the course and invite instructors as learners enroll.</p>
+  </li>
 </ol>
 </div>
 </section>
 
 <!-- Features -->
-<section id="features" class="el-section" style="background: #FFFFFF; border-top: 1px solid #E3E7F0; border-bottom: 1px solid #E3E7F0">
+<section id="features" class="el-section role-toolkit" style="background: #FFFFFF; border-top: 1px solid #E3E7F0; border-bottom: 1px solid #E3E7F0">
 <div class="el-wrap">
 <div class="el-head"><span class="el-eyebrow" style="color: #3B3FD8">Everything in the portal</span><h2>Tools to build, teach and grow</h2></div>
 <div class="el-features">
@@ -60,7 +72,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </section>
 
 <!-- Showcase -->
-<section class="el-section" aria-labelledby="edu-show-title">
+<section class="el-section role-demos" aria-labelledby="edu-show-title">
 <div class="el-wrap">
 <div class="el-head"><span class="el-eyebrow" style="color: #3B3FD8">A look inside</span><h2 id="edu-show-title">Built for how review centers really work</h2></div>
 
@@ -162,13 +174,7 @@ componentDidMount() {
   if (location.hash === '#features') document.getElementById('features')?.scrollIntoView();
 }
 renderVals() {
-const steps = [
-  ['👤', 'Set up your profile', 'Add your center, logo and the exams you review for.', '#3B3FD8', '#ECEDFF'],
-  ['✅', 'Get verified', 'Finish the verification steps so learners can pay you.', '#3B3FD8', '#ECEDFF'],
-  ['📚', 'Build a course', 'Add units, lessons and the exams each unit needs.', '#0F6B5A', '#DDF5EF'],
-  ['🚀', 'Publish and enroll', 'Set the price and schedule (and sections for hybrid), then go live.', '#B4480C', '#FFEDDF'],
-  ['👥', 'Invite instructors', 'Assign teachers per course and watch the first batch.', '#7A5A00', '#FFF4D1']
-];
+
 const features = [
   ['Course editor', 'Units, lessons and exams with 25 lesson tools. Publish only when the checklist is complete.', 'how-02.svg'],
   ['Question bank', 'Import questions from your papers, tag them by topic, and reuse them across exams.', 'study-folder.svg'],
@@ -178,7 +184,7 @@ const features = [
   ['Wallet & payouts', 'Program sales, platform fees and payout status in one view.', 'review-wallet.svg']
 ];
 return {
-steps: steps.map(([icon, t, d, color, bg], i) => ({ day: 'Step ' + (i + 1), icon, t, d, color, bg })),
+
 features: features.map(([t, d, art]) => ({ t, d, art })),
 roles: [
   { tag: 'Super admin', t: 'You, the center owner', bg: '#ECEDFF', ink: '#3B3FD8', items: ['Every area of the portal', 'Withdrawals and billing', 'Choose what co-admins can open'] },
