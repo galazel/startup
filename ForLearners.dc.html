@@ -173,7 +173,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </style>
 <link rel="stylesheet" href="./educator-landing.css?v=4">
 <link rel="stylesheet" href="./public-pages.css?v=1">
-<link rel="stylesheet" href="./role-sky.css?v=3">
+<link rel="stylesheet" href="./role-sky.css?v=4">
 </helmet>
 <div class="el" style="width: 100%">
 <dc-import name="SiteHeader" active="learners" hint-size="100%,80px"></dc-import>
@@ -216,24 +216,15 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </div>
 </section>
 
-<section aria-labelledby="learner-toolkit-title" class="el-section" style="background: #FFFFFF; border-top: 1px solid #E3E7F0; border-bottom: 1px solid #E3E7F0">
-<div class="el-wrap">
-<div class="el-head"><span class="el-eyebrow" style="color: #3B3FD8">Your toolkit</span><h2 id="learner-toolkit-title">Everything for your study routine</h2></div>
-<div class="el-features">
-<sc-for list="{{ features }}" as="f" hint-placeholder-count="9"><div class="el-feature"><img class="feature-art" src="{{ f.art }}" alt=""><h3>{{ f.t }}</h3><p>{{ f.d }}</p></div></sc-for>
-</div>
-</div>
-</section>
-
 <section id="featured-features" class="learner-feature-section" aria-labelledby="featured-features-title">
 <div class="learner-feature-inner">
-<div class="learner-feature-heading"><span>EXPLORE REBYU</span><h2 id="featured-features-title">Your study tools <em>in action</em></h2></div>
+<div class="learner-feature-heading"><span id="learner-toolkit-title">YOUR TOOLKIT</span><h2 id="featured-features-title">Your study tools <em>in action</em></h2></div>
 <div class="learner-feature-layout">
 <div class="learner-feature-tabs" role="tablist" aria-labelledby="featured-features-title" aria-orientation="vertical">
 <sc-for list="{{ featuredFeatures }}" as="feature">
 <div class="{{ feature.optionClass }}" role="presentation">
 <button type="button" id="{{ feature.tabId }}" class="learner-feature-tab" role="tab" aria-controls="{{ feature.panelId }}" aria-describedby="{{ feature.summaryId }}" aria-selected="{{ feature.selected }}" tabindex="{{ feature.tabIndex }}" onClick="{{ feature.select }}" onKeyDown="{{ feature.navigate }}">
-<svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="{{ feature.icon }}"></path></svg>
+<img class="tool-art" src="{{ feature.art }}" alt="">
 <span>{{ feature.title }}<small>{{ feature.hint }}</small></span><span class="feature-arrow" aria-hidden="true">→</span>
 </button>
 
@@ -247,7 +238,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <figure class="learner-feature-screen">
 <div class="demo-bar" aria-hidden="true"><i></i>{{ feature.title }}</div>
 <video controls muted loop playsinline disablepictureinpicture preload="metadata" poster="{{ feature.poster }}" src="{{ feature.video }}" aria-label="{{ feature.videoLabel }}" aria-describedby="{{ feature.videoDescriptionId }}"></video>
-<figcaption id="{{ feature.summaryId }}">{{ feature.visibleSummary }}</figcaption>
+<figcaption id="{{ feature.summaryId }}">{{ feature.description }}</figcaption>
 </figure>
 </div>
 <p id="{{ feature.videoDescriptionId }}" hidden>{{ feature.videoDescription }}</p>
@@ -373,39 +364,33 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3300}}'>
 const featuredFeatures = [
   {
-    id: 'college', hint: 'Practice for entrance exams', icon: 'M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v7', title: 'College Prep',
-    summary: 'Review for college entrance and qualifying exams.',
-    description: 'Work through subject lessons and practice sets at your own pace. Take a diagnostic to see where to start, then build a mock exam around the topics you want to practice.',
+    id: 'college', art: 'how-01.svg', hint: 'Study plan & mock exams', title: 'College Prep',
+    description: 'Set your exam date to get a daily study plan. Take a diagnostic, practice weak topics and try a timed mock exam. Retry missed questions by topic in the Mistake Bank.',
     videoDescription: 'Browse the College Prep subjects, then open the Mathematics learning path.'
   },
   {
-    id: 'centers', hint: 'Compare review programs', icon: 'M2 21h20M4 21V9l8-6 8 6v12M9 21v-7h6v7M12 9v1', title: 'Review Centers',
-    summary: 'Find an online review program for your exam.',
-    description: 'Browse review centers and independent educators. Check the subjects, schedule, and format to see whether a program fits how you want to study.',
+    id: 'centers', art: 'role-campus.svg', hint: 'Compare review programs', title: 'Review Centers',
+    description: 'Compare subjects, schedules and formats from review centers and independent educators. After you enroll, open My Programs to find your lessons and exams.',
     videoDescription: 'Browse the Educators directory, then open a review program with its details and enroll button.'
   },
   {
-    id: 'tutor-lesson', hint: 'Ask about a lesson', icon: 'M7 18l-4 3V7q0-3 3-3h12q3 0 3 3v8q0 3-3 3zM8 9h8M8 13h5', title: 'Rebyu Tutor',
-    summary: 'Get help understanding the material you’re reading.',
-    description: 'Open Rebyu Tutor alongside a lesson and ask for a simpler explanation. Keep the lesson and tutor conversation in view as you review.',
+    id: 'tutor-lesson', art: 'study-chat.svg', hint: 'Ask about a lesson', title: 'Rebyu Tutor',
+    description: 'Ask Rebyu Tutor about a lesson or file. Get a simpler explanation and check the sources alongside your material.',
     videoDescription: 'Open Rebyu Tutor beside the Area and perimeter lesson and view a sample conversation.'
   },
   {
-    id: 'ai', hint: 'Turn notes into practice', icon: 'M3 20l11-11 3 3L6 23zM11 12l3 3M6 2v6M3 5h6M19 2v4M17 4h4M19 16v6M16 19h6', title: 'AI Workspace',
-    summary: 'Organize your reviewers and turn them into practice.',
-    description: 'Keep your notes in workspaces for each exam or subject. Use your files to generate flashcards, quizzes, mind maps, or study games.',
+    id: 'ai', art: 'who-learner.svg', hint: 'Create practice materials', title: 'AI Workspace',
+    description: 'Turn your notes into flashcards, quizzes, mind maps and games. Find saved materials on your Library shelves.',
     videoDescription: 'Open AI Workspace, then see a flashcard deck made from a reviewer.'
   },
   {
-    id: 'community', hint: 'Learn with others', icon: 'M15 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 21q0-6 8-6t8 6M18 5q6 3 0 6M20 15q3 1 3 5', title: 'Community',
-    summary: 'Ask questions and share study resources.',
-    description: 'Post a question, join discussions by exam, and share decks, quizzes and mock exams from your Library. Everything shared is free to open.',
+    id: 'community', art: 'how-02.svg', hint: 'Share study resources', title: 'Community',
+    description: 'Ask other learners questions by exam and share decks, quizzes and mock exams from your Library. Shared resources are free to open.',
     videoDescription: 'Scroll the Community feed with questions, shared flashcard decks and comments.'
   },
   {
-    id: 'videos', hint: 'Watch guided lessons', icon: 'M5 4h14q3 0 3 3v10q0 3-3 3H5q-3 0-3-3V7q0-3 3-3M10 8l6 4-6 4z', title: 'Videos',
-    summary: 'Watch lessons with study materials beside them.',
-    description: 'Browse lesson videos by subject, then study the quiz, flashcards and reviewer that come with each one, free for every learner.',
+    id: 'videos', art: 'study-video.svg', hint: 'Watch free lessons', title: 'Videos',
+    description: 'Browse free videos by subject. Follow each lesson with its reviewer, flashcards and quiz.',
     videoDescription: 'Browse the Videos page and open a lesson video with its quiz, flashcards and reviewer.'
   }
 ];
@@ -521,7 +506,7 @@ const tabs = featuredFeatures.map((feature, index) => {
     ...feature,
     optionClass: active ? 'learner-feature-option is-active' : 'learner-feature-option',
 
-    visibleSummary: active ? feature.description : feature.summary,
+
     summaryId: 'featured-summary-' + feature.id,
     videoDescriptionId: 'featured-video-description-' + feature.id,
     videoLabel: feature.title + ' screen recording',
@@ -582,17 +567,6 @@ game,
 gameChips, gameList, gameOpen: this.state.gameOpen, closeGame: () => this.setState({ gameOpen: false }), closeGameBackdrop: e => { if (e.target === e.currentTarget) this.setState({ gameOpen: false }); },
 previousGame: () => step(-1),
 nextGame: () => step(1),
-features: [
-  ['Study plan', 'Set your exam date and get today’s tasks on your dashboard.', 'how-01.svg'],
-  ['Diagnostics & mock exams', 'See your starting point, then practise under timed conditions.', 'how-03.svg'],
-  ['Mistake bank', 'Every question you missed, grouped by topic, ready to retry.', 'study-focus.svg'],
-  ['AI Workspace', 'Turn your reviewers into flashcards, quizzes, mind maps and games.', 'who-learner.svg'],
-  ['Rebyu Tutor', 'Ask about any lesson or file and get answers with sources.', 'study-chat.svg'],
-  ['Library', 'Everything the tutor made for you, saved on shelves.', 'study-folder.svg'],
-  ['My programs', 'Lessons and exams from review programs you joined.', 'how-02.svg'],
-  ['Free videos', 'Lesson videos with free flashcards, quizzes and reviewers beside them.', 'study-video.svg'],
-  ['Community', 'Ask fellow learners and share decks and reviewers for free.', 'role-campus.svg']
-].map(([t, d, art]) => ({ t, d, art })),
 featuredFeatures: tabs,
 faq: [
   { q: 'Can I use my own reviewers?', a: 'Yes. Upload PDFs, Word documents, or slides to Workspace and organize them by subject or exam.' },

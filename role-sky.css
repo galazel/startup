@@ -36,19 +36,27 @@
 .learner-feature-heading span{font-size:13px;font-weight:800;letter-spacing:.13em;color:#3b3fd8}
 .learner-feature-heading h2{font-size:clamp(34px,4vw,54px);letter-spacing:-.04em;margin:10px 0 38px;color:#10162f}
 .learner-feature-heading em{font-style:normal;color:#3b3fd8;background:linear-gradient(transparent 83%,#ffda70 83%)}
-.learner-feature-layout{display:grid;grid-template-columns:minmax(300px,29%) minmax(0,1fr);gap:4%;align-items:start}
+.learner-feature-layout{display:grid;grid-template-columns:minmax(335px,30%) minmax(0,1fr);gap:4%;align-items:start}
 .learner-feature-tabs{display:grid;gap:8px}
-.learner-feature-tab{display:flex;align-items:center;width:100%;gap:14px;text-align:left;padding:16px;border:0;background:transparent;color:#10162f;border-radius:16px;font:750 21px/1.2 'Bricolage Grotesque',sans-serif;cursor:pointer}
+.learner-feature-tab{display:flex;align-items:center;width:100%;gap:12px;text-align:left;padding:12px;border:0;background:transparent;color:#10162f;border-radius:16px;font:750 21px/1.2 'Bricolage Grotesque',sans-serif;cursor:pointer}
 .learner-feature-tab small{display:block;font:500 14px/1.4 Inter,sans-serif;color:#515b77;margin-top:4px}
-.tool-icon{width:44px;height:44px;flex:none;padding:10px;box-sizing:border-box;border-radius:14px;background:#e4e6ff;color:#3639bd}
-.learner-feature-option:nth-child(3n+2) .tool-icon{background:#d3f5eb;color:#066953}
-.learner-feature-option:nth-child(3n) .tool-icon{background:#ffe1d1;color:#9b4016}
+.learner-feature-tab .tool-art {
+  width: 76px;
+  height: 52px;
+  flex: none;
+  object-fit: contain;
+  background: #eef0ff;
+  border-radius: 10px;
+  padding: 4px;
+  box-sizing: border-box;
+}
+.learner-feature-option:nth-child(3n+2) .tool-art { background: #fff2c9 }
+.learner-feature-option:nth-child(3n) .tool-art { background: #d9f5ed }
 .feature-arrow{margin-left:auto;visibility:hidden}
 .learner-feature-tab:hover{background:#eef0ff}
 .learner-feature-tab:focus-visible{outline:3px solid #ffbf24;outline-offset:2px}
 .is-active .learner-feature-tab{background:#3438c4;color:white;box-shadow:0 6px 16px #3438c421}
 .is-active .learner-feature-tab small{color:#eeefff}
-.is-active .learner-feature-tab .tool-icon{background:#ffcf49;color:#181f55}
 .is-active .feature-arrow{visibility:visible;color:#ffda70}
 .learner-feature-screen{margin:0}
 .demo-bar{display:flex;align-items:center;justify-content:center;position:relative;border-radius:16px 16px 0 0;background:#202664;color:white;height:39px;font-size:14px;font-weight:700}
@@ -60,7 +68,6 @@
  .learner-feature-tabs{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:22px}
  .learner-feature-tab{font-size:16px;padding:10px 6px;gap:6px}
  .learner-feature-tab small,.feature-arrow{display:none}
- .tool-icon{width:32px;height:32px;padding:6px;border-radius:10px}
 }
 @media(max-width:440px){.learner-feature-tab{font-size:14px}.learner-feature-tabs{gap:4px}}
 @media(max-width:600px){.role-label{font-size:12px}}
@@ -118,4 +125,13 @@
 @media(max-width:600px){
   .role-toolkit .el-features .el-feature {gap:6px 12px}
   .role-demos .el-show {padding:16px;border-radius:16px}
+}
+
+@media(max-width:930px) {
+  .learner-feature-tab .tool-art { width:56px; height:40px }
+}
+@media(max-width:540px) {
+  .learner-feature-tabs { gap:6px }
+  .learner-feature-tab { flex-direction:column; text-align:center; padding:8px 3px }
+  .learner-feature-tab .tool-art { width:72px; height:44px }
 }
