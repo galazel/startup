@@ -135,3 +135,32 @@
   .learner-feature-tab { flex-direction:column; text-align:center; padding:8px 3px }
   .learner-feature-tab .tool-art { width:72px; height:44px }
 }
+.learner-feature-screen video:first-child{border-radius:16px}
+
+.learner-feature-inner { max-width: 1500px; }
+@media (min-width: 931px) {
+  .learner-feature-layout {
+    grid-template-columns: minmax(245px, 22%) minmax(0, 1fr);
+    gap: clamp(24px, 2.5vw, 40px);
+  }
+  .learner-feature-tab .tool-art { width: 60px; height: 44px; }
+}
+
+.learner-feature-screen { position: relative; isolation: isolate; }
+.learner-feature-screen::before {
+  content: ''; position: absolute; top: 0; left: 0;
+  width: 100%; aspect-ratio: 8 / 5;
+  background: #7764db; border-radius: 18px;
+  transform: translate(10px, 12px);
+  box-shadow: 0 18px 34px #5541a83b;
+  z-index: -1; pointer-events: none;
+}
+.learner-feature-screen video {
+  transform: none;
+  border-radius: 16px;
+}
+.learner-feature-screen figcaption { margin-top: 36px; }
+@media (max-width: 600px) {
+  .learner-feature-screen::before { transform: translate(5px, 6px); }
+  .learner-feature-screen video { transform: none; }
+}

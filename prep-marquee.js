@@ -53,7 +53,8 @@
       if (!reduced.matches && !paused && !focused && !dragging && copies.length) {
         const distance = copies[0].offsetLeft - row.firstElementChild.offsetLeft;
         if (distance > 0) {
-          position = (position + elapsed * 0.025) % distance;
+          const direction = row.getAttribute('aria-label') === 'Board exam prep centers' ? -1 : 1;
+          position = (position + direction * elapsed * 0.05 + distance) % distance;
           row.scrollLeft = position;
         }
       }

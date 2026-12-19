@@ -10,7 +10,7 @@
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="./about.css?v=17">
+<link rel="stylesheet" href="./about.css?v=26">
 <link rel="stylesheet" href="./public-pages.css?v=1">
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #10162F; background: #F5F7FB; width: 100%">
@@ -140,23 +140,30 @@
   </section>
 
   <section id="team" class="about-width about-section about-team" aria-labelledby="about-team-title">
-    <h2 id="about-team-title">The people behind Rebyu</h2>
-    <ul class="about-people">
-      <sc-for list="{{ team }}" as="person" hint-placeholder-count="6">
-        <li>
-          <img src="{{ person.photo }}" width="320" height="300" alt="">
-          <h3>{{ person.name }}</h3>
-          <p>{{ person.role }}</p>
-        </li>
-      </sc-for>
-    </ul>
+    <header class="team-heading"><h2 id="about-team-title">The people behind Rebyu</h2><p>Meet the team building Rebyu and see how our roles connect.</p></header>
+    <div class="team-hierarchy">
+      <div class="team-tier team-founder">
+        <sc-for list="{{ founder }}" as="person">
+          <article class="team-person"><img src="{{ person.photo }}" alt=""><h3>{{ person.name }}</h3><p>{{ person.role }}</p></article>
+        </sc-for>
+      </div>
+      <div class="team-tier team-reports">
+        <sc-for list="{{ reports }}" as="person">
+          <article class="team-person"><img src="{{ person.photo }}" alt=""><h3>{{ person.name }}</h3><p>{{ person.role }}</p></article>
+        </sc-for>
+      </div>
+      <div class="team-tier team-children">
+        <article class="team-person report-rexene"><img src="./about-team-temp-4.svg" alt=""><h3>Rexene Cabahug</h3><p>Co-founder &amp; Illustrator</p></article>
+        <article class="team-person report-jake"><img src="./about-team-temp-6.svg" alt=""><h3>Juliana Validor</h3><p>Social Media Coordinator</p></article>
+      </div>
+    </div>
   </section>
 
   <section id="roadmap" class="about-white" aria-labelledby="roadmap-title">
     <div class="about-width about-section">
       <h2 id="roadmap-title">Rebyu’s development roadmap</h2>
       <ol class="about-steps">
-        <sc-for list="{{ journey }}" as="milestone" hint-placeholder-count="6">
+        <sc-for list="{{ journey }}" as="milestone" hint-placeholder-count="9">
           <li class="{{ milestone.phase }}" aria-current="{{ milestone.current }}">
             <span>{{ milestone.status }}</span>
             <h3>{{ milestone.title }}</h3>
@@ -207,20 +214,25 @@ class Component extends DCLogic {
   }
 
   renderVals() {
-    return {
-      team: [
+    const team = [
         { name: 'Glyzel Galagar', role: 'Founder & Developer', photo: './about-team-temp-2.svg' },
-        { name: 'Christo Rey Espina', role: 'Co-founder & Designer', photo: './about-team-temp-1.svg' },
+        { name: 'Christo Rey Espina', role: 'Co-founder & UI/UX Designer', photo: './about-team-temp-1.svg' },
         { name: 'Zayne Adjijil', role: 'Co-founder & Operations Lead', photo: './about-team-temp-3.svg' },
         { name: 'Rexene Cabahug', role: 'Co-founder & Illustrator', photo: './about-team-temp-4.svg' },
-        { name: 'Christian Galagar', role: 'Co-founder', photo: './about-team-temp-5.svg' },
-        { name: 'Juliana Validor', role: 'Co-founder & Marketing Lead', photo: './about-team-temp-6.svg' }
-      ],
+        { name: 'Christian Galagar', role: 'Co-founder & Academic Content Manager', photo: './about-team-temp-5.svg' },
+        { name: 'Jake Galagar', role: 'Marketing Lead', photo: './about-team-temp-7.svg' },
+        { name: 'Juliana Validor', role: 'Social Media Coordinator', photo: './about-team-temp-6.svg' }
+      ];
+    return {
+      founder: team.slice(0, 1), reports: [team[2], team[1], team[4], team[5]],
       journey: [
         ['Idea', 'Completed', 'Rebyu’s founder set out to bring scattered review materials together.', 'done'],
         ['Research', 'Completed', 'We studied how learners prepare and how educators plan reviews.', 'done'],
-        ['Prototype', 'In progress', 'We’re building the study workspace and tools for teaching and practice.', 'current'],
-        ['Testing', 'Planned', 'Learners and educators will try the tools and report difficulties.', ''],
+        ['Prototype', 'In progress', 'A visual skeleton of Rebyu’s pages and workflows serves as a reference for designers. Functional tools will be built during development.', 'current'],
+        ['Design & Illustration', 'Planned', 'Refine the interface and create illustrations for each role and learning experience.', ''],
+        ['Development', 'Planned', 'Build the production platform and connect its learning tools.', ''],
+        ['Testing', 'Planned', 'Test the platform with learners and educators and address their feedback.', ''],
+        ['Marketing', 'Planned', 'Prepare launch materials and introduce Rebyu to review communities.', ''],
         ['Launch', 'Planned', 'We’ll address issues from testing before the first public release.', ''],
         ['Future plans', 'Later', 'Feedback will guide which exams and subjects we cover next.', '']
       ].map(([title, status, description, phase]) => ({
