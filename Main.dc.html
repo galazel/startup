@@ -13,14 +13,6 @@ redirectLegacyBlogLink();
 window.addEventListener('hashchange', redirectLegacyBlogLink);
 </script>
 <script src="./support.js"></script>
-<style>
-.home-how-guides { display: grid; gap: 48px; }
-.home-how-guide { min-width: 0; }
-.home-how-guide + .home-how-guide { border-top: 1px solid #dce1ef; padding-top: 36px; }
-.home-how-guide-title { margin: 0 0 22px; text-align: center; color: var(--how-accent); font: 800 clamp(24px, 3vw, 32px)/1.2 'Bricolage Grotesque', Inter, sans-serif; }
-.home-how-card h4 { font: 700 22px/1.2 'Bricolage Grotesque', Inter, sans-serif; margin: 0; }
-@media (max-width: 780px) { .home-how-card h4 { font-size: 20px; } }
-</style>
 </head>
 <body>
 <x-dc>
@@ -78,7 +70,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
   position:relative;display:grid;grid-template-columns:1fr 32%;align-items:center;
   gap:10px;padding:25px 18px 32px 30px;border:2px solid #fff;border-radius:24px;
   background:#e7e8ff;color:#11183b;box-shadow:0 9px 24px #18225816,0 1px 3px #18225812;
-  text-align:left;font:inherit;cursor:pointer;transform:rotate(-2deg);transition:transform .22s,box-shadow .22s;
+  text-align:left;font:inherit;cursor:default;transform:rotate(-2deg);transition:transform .22s,box-shadow .22s;
 }
 .role-sheet+.role-sheet{margin-top:-15px}
 .role-sheet:nth-child(2){background:#fff0bf;transform:translateX(5%) rotate(1.5deg)}
@@ -86,8 +78,6 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 .role-sheet img{width:100%;height:auto;pointer-events:none}
 .role-sheet b{display:block;font:800 clamp(20px,1.7vw,24px)/1.13 'Bricolage Grotesque',Inter,sans-serif;margin-bottom:7px}
 .role-sheet small{display:block;color:#343e60;font-size:15px;line-height:1.5}
-.role-sheet[aria-pressed=true] b::after{content:'✓';display:inline-block;margin-left:8px;border-radius:50%;background:#10162f;color:white;font:700 12px/19px Inter,sans-serif;width:19px;text-align:center;vertical-align:middle}
-.role-sheet:is(:hover,:focus-visible){z-index:1;transform:translateY(-5px);box-shadow:0 12px 28px #18225826}
 .role-sheet:focus-visible{outline:3px solid #383bc9;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.role-sheet{transition:none}}
 .home-how-card h3{font:700 22px/1.2 'Bricolage Grotesque',Inter,sans-serif;margin:0}
@@ -205,38 +195,34 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
     <p>Rebyu brings study materials, practice exams and instructor-led programs together. Study independently or join a class with a review center.</p>
     <a href="About.dc.html#team">Meet the team <span aria-hidden="true">→</span></a>
   </div>
-  <div class="role-deck" role="group" aria-label="Choose a role for the steps below">
-    <sc-for list="{{ howTabs }}" as="t" hint-placeholder-count="3">
-      <button class="role-sheet" type="button" aria-pressed="{{ t.sel }}" onClick="{{ t.pick }}">
+  <div class="role-deck">
+    <sc-for list="{{ roleCards }}" as="t" hint-placeholder-count="3">
+      <div class="role-sheet">
         <span><b>{{ t.title }}</b><small>{{ t.summary }}</small></span>
         <img src="{{ t.art }}" alt="">
-      </button>
+      </div>
     </sc-for>
   </div>
 </div>
 </section>
 
-<section id="how" class="home-how" aria-labelledby="how-title">
-<div class="home-how-header">
-<div><span class="home-how-eyebrow">HOW IT WORKS</span><h2 id="how-title">Get started with Rebyu</h2></div>
-</div>
-<div class="home-how-guides">
-<sc-for list="{{ howSections }}" as="guide" hint-placeholder-count="3">
-<section id="{{ guide.id }}" class="home-how-guide" style="--how-accent: {{ guide.accent }}">
-<h3 class="home-how-guide-title">{{ guide.label }}</h3>
-<ol class="home-how-steps" role="list">
-<sc-for list="{{ guide.steps }}" as="s" hint-placeholder-count="3">
-<li class="home-how-card">
-  <img src="./how-{{ s.n }}.svg" alt="" width="220" height="148">
-  <div><span class="home-how-number" aria-hidden="true">STEP {{ s.n }}</span><h4>{{ s.t }}</h4><p>{{ s.x }}</p></div>
-</li>
-</sc-for>
-</ol>
-</section>
-</sc-for>
-</div>
-</section>
 
+
+
+
+
+<section id="why" class="rb-why" aria-labelledby="why-title">
+  <span class="home-how-eyebrow">WHY REBYU</span>
+  <h2 id="why-title">More ways to prepare for your exam</h2>
+  <div class="rb-why-list">
+    <sc-for list="{{ benefits }}" as="b" hint-placeholder-count="4">
+      <article>
+        <img src="./{{ b.art }}.svg" alt="" width="200" height="136">
+        <div><h3>{{ b.t }}</h3><p>{{ b.x }}</p></div>
+      </article>
+    </sc-for>
+  </div>
+</section>
 
 <section id="exam-guide" class="exam-guide" aria-labelledby="exam-guide-title">
   <div class="exam-guide-inner">
@@ -256,18 +242,6 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
   </div>
 </section>
 
-<section id="why" class="rb-why" aria-labelledby="why-title">
-  <span class="home-how-eyebrow">WHY REBYU</span>
-  <h2 id="why-title">More ways to prepare for your exam</h2>
-  <div class="rb-why-list">
-    <sc-for list="{{ benefits }}" as="b" hint-placeholder-count="4">
-      <article>
-        <img src="./{{ b.art }}.svg" alt="" width="200" height="136">
-        <div><h3>{{ b.t }}</h3><p>{{ b.x }}</p></div>
-      </article>
-    </sc-for>
-  </div>
-</section>
 
 <section id="who" style="background: #10162F; color: #FFFFFF; position: relative; overflow: hidden">
 <svg width="100%" height="100%" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; inset: 0"><circle cx="1380" cy="60" r="180" fill="#3B3FD8" opacity="0.45"></circle><circle cx="40" cy="640" r="140" fill="#FFC93C" opacity="0.15"></circle></svg>
@@ -305,39 +279,16 @@ class Component extends DCLogic {
 constructor(props) { super(props); this.state = { how: 0, faq: { 0: true } }; }
 componentDidMount() {
 const section = location.hash.slice(1);
-if (['chapter', 'faq', 'who', 'how', 'exam-guide', 'about', 'why'].includes(section)) document.getElementById(section)?.scrollIntoView();
+if (['chapter', 'faq', 'who', 'why', 'about', 'why'].includes(section)) document.getElementById(section)?.scrollIntoView();
 }
 renderVals() {
-const howData = [
-  { id: 'learners', label: 'Learners', accent: '#3B3FD8', steps: [
-    ['Set your exam goal', 'Choose your exam and target date to build a study plan.'],
-    ['Practice with your reviewers', 'Use your reviewers, lessons, quizzes, and the AI Tutor to work through difficult topics.'],
-    ['Check your readiness', 'Take a timed mock exam and revisit missed questions in your Mistake bank.']
-  ] },
-  { id: 'educators', label: 'Educators', accent: '#97400D', steps: [
-    ['Set up your educator profile', 'Create your profile and complete verification before you publish.'],
-    ['Build and publish a program', 'Add lessons and assessments, then set enrollment details so learners can join.'],
-    ['Manage your review program', 'Invite instructors, organize sections, and track enrollments and learner progress.']
-  ] },
-  { id: 'instructors', label: 'Instructors', accent: '#0F6B5A', steps: [
-    ['Accept your invitation', 'Open the course and sections your review center has assigned to you.'],
-    ['Teach and assess', 'Review the curriculum, run a live session, and create assessments for your section.'],
-    ['Give feedback', 'Grade answers and use learner results to decide what to review next.']
-  ] }
-];
-
 const roleCards = [
   {title:'Learners', summary:'Plan your review, take timed mock exams and get help from Rebyu Tutor.', art:'./about-books.svg'},
   {title:'Review centers and creators', summary:'Publish programs, manage enrollment and assign instructors.', art:'./role-campus.svg'},
   {title:'Instructors', summary:'Teach classes, prepare assessments and give learners feedback.', art:'./role-teaching.svg'}
 ];
 const howVals = {
-
-howTabs: howData.map((h, i) => ({ ...roleCards[i], sel: String(i === this.state.how), pick: () => { this.setState({ how: i }); document.getElementById("guide-" + h.id)?.scrollIntoView({ behavior: "smooth", block: "start" }); } })),
-howSections: howData.map(h => ({ id: "guide-" + h.id,
-  label: h.label, accent: h.accent,
-  steps: h.steps.map(([t, x], i) => ({ t, x, n: '0' + (i + 1) }))
-})),
+roleCards,
 benefits: [
   {art:'study-folder', t:'Organize your review', x:'Keep notes, reviewers and practice sets together by subject.'},
   {art:'study-focus', t:'Learn adaptively', x:'Identify weak topics from your answers and focus on the areas that need more practice.'},
