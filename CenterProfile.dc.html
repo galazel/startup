@@ -32,7 +32,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </section>
 
 <section style="flex: 1 1 460px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px"><div><h2 style="margin: 0; font-size: 18px">Admins &amp; access</h2><p style="margin: 4px 0 0; font-size: 13px; color: #4A5270">People who run Bituin Review Hub with you. Pick which parts of the educator portal each co-admin can open.</p></div><button type="button" onClick="{{ openInvite }}" style="flex: none; padding: 10px 14px; border-radius: 10px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">+ Invite admin</button></div>
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px"><div><h2 style="margin: 0; font-size: 18px">Admins &amp; access</h2><p style="margin: 4px 0 0; font-size: 13px; color: #4A5270">People who run Bituin Review Hub with you. Pick which parts of the review center portal each co-admin can open.</p></div><button type="button" onClick="{{ openInvite }}" style="flex: none; padding: 10px 14px; border-radius: 10px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">+ Invite admin</button></div>
 <sc-for list="{{ team }}" as="m" hint-placeholder-count="3">
 <div style="border: 1px solid #EEF0F5; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; gap: 12px; align-items: center"><span style="flex: none; width: 40px; height: 40px; border-radius: 50%; background: {{ m.bg }}; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">{{ m.ini }}</span><div style="flex: 1; min-width: 0"><div style="font-weight: 700">{{ m.name }} <span style="{{ m.roleStyle }}">{{ m.role }}</span><sc-if value="{{ m.pending }}" hint-placeholder-val="{{ false }}"><span style="margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: #FFF4D1; color: #6B4A00; font-size: 11px; font-weight: 800">Invited · pending</span></sc-if></div><div style="font-size: 13px; color: #4A5270">{{ m.sub }}</div></div><sc-if value="{{ m.canRemove }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ m.remove }}" style="border: 0; background: transparent; font: inherit; font-size: 12px; font-weight: 700; color: #B4480C; cursor: pointer">{{ m.removeLabel }}</button></sc-if></div>
@@ -104,12 +104,12 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { p: { '1-0': true, '1-1': true, '1-2': false, '2-0': true, '2-1': false, '2-2': false }, upCat: 'top', upTitle: '', upCaption: '', consent: false, added: [], gone: {} }; }
+constructor(props) { super(props); this.state = { invited: JSON.parse(sessionStorage.getItem('rebyu.demoAdmins') || '[]'), p: { '1-0': true, '1-1': true, '1-2': false, '2-0': true, '2-1': false, '2-2': false }, upCat: 'top', upTitle: '', upCaption: '', consent: false, added: [], gone: {} }; }
 renderVals() {
-const AREAS = [['dash', 'Dashboard', 'Enrolments, sales and activity at a glance'], ['courses', 'Courses', 'Build, edit and publish programs; assign instructors'], ['channel', 'Channel', 'Upload and manage videos'], ['students', 'Students', 'Enrolled learners, progress and results'], ['wallet', 'Wallet & Payouts', 'Earnings and payout history'], ['ai', 'AI Tools', 'Spend the center\'s AI credits'], ['kyc', 'Payout & KYC', 'Bank details and verification'], ['team', 'Profile & Team', 'Public page and showcase']];
+const AREAS = [['dash', 'Dashboard', 'Enrolments, sales and activity at a glance'], ['courses', 'Courses', 'Build, edit and publish programs; assign instructors'], ['students', 'Students', 'Enrolled learners, progress and results'], ['wallet', 'Wallet & Payouts', 'Earnings and payout history'], ['ai', 'AI Tools', 'Spend the center\'s AI credits'], ['kyc', 'Payout & KYC', 'Bank details and verification'], ['team', 'Profile & Team', 'Public page and showcase']];
 const acc = st0 => st0.acc || {};
 const BASE = [{ name: 'You', ini: 'AD', bg: '#FFC93C', role: 'Super admin', sub: 'Owns the center · full access', sup: true },
-{ name: 'Rhea Domingo', ini: 'RD', bg: '#7FD8C4', role: 'Co-admin', sub: 'Content and students', areas: { dash: 1, courses: 1, channel: 1, students: 1, ai: 1 } },
+{ name: 'Rhea Domingo', ini: 'RD', bg: '#7FD8C4', role: 'Co-admin', sub: 'Content and students', areas: { dash: 1, courses: 1, students: 1, ai: 1 } },
 { name: 'Joel Bautista', ini: 'JB', bg: '#8E91FF', role: 'Co-admin', sub: 'Finance', areas: { dash: 1, wallet: 1, kyc: 1 } }]
 .concat((this.state.invited || []).map(x => ({ name: x.name, ini: x.ini, bg: '#F0F2F7', role: 'Co-admin', sub: x.sub, areas: x.areas, pending: true })))
 .filter(m => !(this.state.removed || {})[m.name]);
@@ -117,7 +117,10 @@ const team = BASE.map(m => { const A = { ...(m.areas || {}), ...(acc(this.state)
 return { name: m.name, ini: m.ini, bg: m.bg, role: m.role, pending: !!m.pending, canRemove: !m.sup, removeLabel: m.pending ? 'Cancel invite' : 'Remove',
 sub: m.sup ? m.sub : m.sub + ' · ' + AREAS.filter(([k]) => A[k]).length + ' of ' + AREAS.length + ' areas',
 roleStyle: 'margin-left: 6px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; ' + (m.sup ? 'background: #10162F; color: #FFC93C;' : 'background: #ECEDFF; color: #3B3FD8;'),
-remove: () => this.setState({ removed: { ...(this.state.removed || {}), [m.name]: true }, invited: (this.state.invited || []).filter(x => x.name !== m.name) }),
+remove: () => {
+const saved=JSON.parse(sessionStorage.getItem('rebyu.demoAdmins') || '[]');
+sessionStorage.setItem('rebyu.demoAdmins',JSON.stringify(saved.filter(x=>x.name!==m.name)));
+this.setState({ removed: { ...(this.state.removed || {}), [m.name]: true }, invited: (this.state.invited || []).filter(x => x.name !== m.name) }); },
 areas: AREAS.map(([k, label, tip]) => { const on = m.sup || k === 'dash' || !!A[k]; const locked = m.sup || k === 'dash'; return { label, tip, mark: on ? '✓' : '+', pressed: on ? 'true' : 'false', locked,
 style: 'padding: 5px 10px; border-radius: 999px; font: inherit; font-size: 12px; font-weight: 700; ' + (locked ? 'cursor: default; ' : 'cursor: pointer; ') + (on ? 'background: #ECEDFF; color: #3B3FD8; border: 1px solid #C9CBFF;' : 'background: #FFFFFF; color: #5A6280; border: 1px dashed #C4CAD9;'),
 toggle: () => { if (locked) return; const cur = acc(this.state); this.setState({ acc: { ...cur, [m.name]: { ...(cur[m.name] || {}), [k]: !A[k] } } }); } }; }) }; });
@@ -138,7 +141,7 @@ addPhoto: () => { if (!cantAdd) this.setState({ added: [{ c: this.state.upCat, t
 // ---- Invite co-admin modal ----
 const inv = st.inv || { open: false, fn: '', ln: '', em: '', preset: 'content', areas: null, extra: {} };
 const setInv = (patch) => this.setState({ inv: { ...inv, ...patch } });
-const PRESETS = { content: ['courses', 'channel', 'students', 'ai'], finance: ['wallet', 'kyc'], full: ['courses', 'channel', 'students', 'wallet', 'ai', 'kyc', 'team'], custom: null };
+const PRESETS = { content: ['courses', 'students', 'ai'], finance: ['wallet', 'kyc'], full: ['courses', 'students', 'wallet', 'ai', 'kyc', 'team'], custom: null };
 const aNow = inv.areas || Object.fromEntries((PRESETS[inv.preset] || []).map(k => [k, true]));
 const areaRows = AREAS.map(([k, label, note]) => { const locked = k === 'dash'; const on = locked || !!aNow[k]; return { label, note, on, locked,
 box: 'display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; cursor: pointer; ' + (on ? 'background: #F6F7FF; border: 1.5px solid #3B3FD8;' : 'background: #FFFFFF; border: 1px solid #E3E7F0;'),

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebyu — For Learners</title>
-<script src="./educator-directory.js?v=3"></script>
+<script src="./educator-directory.js?v=4"></script>
 <script src="./prep-marquee.js?v=5" defer></script>
 <script src="./study-activities.js"></script>
 <script src="./support.js?v=5"></script>
@@ -288,13 +288,13 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <sc-if value="{{ gameOpen }}" hint-placeholder-val="{{ false }}">
 <div class="lg-overlay" onClick="{{ closeGameBackdrop }}">
 <div class="lg-modal" role="dialog" aria-modal="true" aria-labelledby="learner-game-title">
-<div class="lg-modal-preview" style="background: {{ game.tint }}"><figure class="lg-preview-figure"><figcaption>Game preview <span>{{ game.title }}</span></figcaption><img src="{{ game.image }}" alt="{{ game.alt }}" decoding="async"></figure></div>
+<div class="lg-modal-preview" style="background: {{ game.tint }}"><figure class="lg-preview-figure"><figcaption>Game preview <span>{{ game.title }}</span></figcaption><img src="{{ game.illustration }}" alt="{{ game.alt }}" decoding="async"></figure></div>
 <div class="lg-modal-copy">
 <div class="lg-stage-head"><span class="lg-tag" style="color: {{ game.color }}; background: {{ game.tint }}"><span aria-hidden="true">{{ game.icon }}</span>{{ game.category }}</span><button type="button" class="lg-close" onClick="{{ closeGame }}" aria-label="Close">×</button></div>
 <h3 id="learner-game-title">{{ game.title }}</h3>
 <p class="lg-desc">{{ game.description }}</p>
 <p class="lg-how"><b>How it plays</b>{{ game.how }}</p>
-<a class="el-btn el-btn-dark" href="Workspace.dc.html?tool=game" style="align-self: flex-start">Make this game from my reviewer</a>
+
 <div class="lg-nav"><button type="button" aria-label="Previous game" onClick="{{ previousGame }}">←</button><span class="lg-pos" role="status" aria-label="{{ game.announcement }}">{{ game.position }}</span><button type="button" aria-label="Next game" onClick="{{ nextGame }}">→</button></div>
 </div>
 </div>
@@ -358,10 +358,10 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
         <article class="rb-profile">
           <img src="who-educator.svg" alt="" style="background:#D1ECE5">
           <div class="rb-profile-copy">
-            <b>Become an educator</b>
-            <small>For educators</small>
+            <b>Register your review center</b>
+            <small>For review centers</small>
             <span style="font-size:14px;color:#414c69">Share your expertise and create review programs.</span>
-            <a href="SignIn.dc.html?mode=signup&amp;role=educator" style="color:#383bd1;font-weight:700">Join as an educator →</a>
+            <a href="SignIn.dc.html?mode=signup&amp;role=educator" style="color:#383bd1;font-weight:700">Register your review center →</a>
           </div>
         </article>
       </div>
@@ -389,8 +389,8 @@ const featuredFeatures = [
   },
   {
     id: 'centers', art: 'role-campus.svg', hint: 'Compare review programs', title: 'Review Centers',
-    description: 'Compare subjects, schedules and formats from review centers and independent educators. After you enroll, open My Programs to find your lessons and exams.',
-    videoDescription: 'Browse the Educators directory, then open a review program with its details and enroll button.'
+    description: 'Compare subjects, schedules and formats from review centers. After you enroll, open My Programs to find your lessons and exams.',
+    videoDescription: 'Browse the Review Centers directory, then open a review program with its details and enroll button.'
   },
   {
     id: 'tutor-lesson', art: 'study-chat.svg', hint: 'Ask about a lesson', title: 'Rebyu Tutor',
@@ -564,6 +564,7 @@ const game = {
   position: (pos + 1) + ' / ' + shown.length,
   announcement: title + ', ' + (pos + 1) + ' of ' + shown.length,
   image: 'study-game-previews/' + previewFile + '.png',
+  illustration: 'study-game-art/' + previewFile + '.svg',
   previewLabel: 'View full-size preview of ' + title,
   alt
 };
@@ -577,7 +578,7 @@ const F = (t, d) => ({ t, d });
 return {
   boardCenters: window.educatorDirectory.list.filter(c => c.kind === 'Review Center').map((c, i) => ({
     name: c.name, place: c.place, exams: c.tags.join(' · '), href: c.href,
-    tint: T[i % T.length], portrait: portrait(...P0[i].slice(2), i)
+    tint: T[i % T.length], portrait: portrait(...P0[i % P0.length].slice(2), i)
   })),
   people, profilePage: (page+1)+' of '+pages,
   prevProfiles: () => this.setState({profile:(page+pages-1)%pages}),

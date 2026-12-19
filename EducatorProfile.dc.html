@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rebyu — Educator profile</title>
+<title>Rebyu — Review center profile</title>
 <script src="./support.js?v=4"></script>
 <script src="./program-catalog.js?v=7"></script>
-<script src="./educator-directory.js?v=3"></script>
+<script src="./educator-directory.js?v=4"></script>
 <script src="./video-bookmarks.js"></script>
 <script src="./rebyu-cart.js?v=2"></script>
 </head>
@@ -71,7 +71,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div style="padding:24px clamp(16px,3vw,32px) 20px"><dc-import name="AppToolbar" hint-size="100%,46px"></dc-import></div>
 <div class="educator-profile-banner" style="background:{{ bannerColor }}">
   <svg width="100%" height="100%" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:0"><circle cx="1050" cy="40" r="120" fill="#FFC93C" opacity="0.6"></circle><circle cx="880" cy="200" r="90" fill="#FFFFFF" opacity="0.25"></circle></svg>
-  <a href="Educators.dc.html" class="educator-profile-back">‹ All educators</a>
+  <a href="Educators.dc.html" class="educator-profile-back">‹ All review centers</a>
 </div>
 <div class="educator-profile-header">
   <span class="educator-profile-avatar" aria-hidden="true">{{ educator.initials }}</span>
@@ -100,7 +100,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
       <button type="button" onClick="{{ toggleSave }}" aria-pressed="{{ savePressed }}" class="educator-profile-action">🔖 {{ saveLabel }} {{ saveCount }}</button>
     </sc-if>
   </div>
-  <div class="educator-profile-tabs" role="tablist" aria-label="Educator profile">
+  <div class="educator-profile-tabs" role="tablist" aria-label="Review center profile">
     <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4"><button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for>
   </div>
 </div>
@@ -169,7 +169,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div style="display: flex; justify-content: space-between; gap: 10px"><div><b>{{ r.name }}</b> <span style="color: #E0A100; font-size: 13px">{{ r.stars }}</span><div style="font-size: 12px; color: #4A5270">{{ r.role }}</div></div><span style="font-size: 12px; color: #5A6280">{{ r.date }}</span></div>
 <span style="font-size: 14px; line-height: 1.55">{{ r.text }}</span>
 <div style="display: flex; gap: 6px; align-items: center"><button type="button" onClick="{{ r.up }}" style="{{ r.upStyle }}">▲ {{ r.ups }}</button><button type="button" style="padding: 4px 10px; border-radius: 8px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; font-size: 12px; cursor: pointer">▼ 0</button><span style="flex: 1"></span><button type="button" style="border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 700; color: #3B3FD8; cursor: pointer">💬 Reply</button></div>
-<sc-if value="{{ r.reply }}" hint-placeholder-val="{{ false }}"><div style="border-left: 3px solid #E3E7F0; padding-left: 12px; margin-top: 4px; display: flex; flex-direction: column; gap: 4px"><div style="display: flex; gap: 8px; align-items: center"><b>Bituin Review Hub</b><span style="padding: 2px 8px; border-radius: 999px; background: #DDF5EF; color: #0F6B5A; font-size: 10px; font-weight: 800">EDUCATOR</span><span style="font-size: 12px; color: #5A6280">{{ r.replyDate }}</span></div><span style="font-size: 14px">{{ r.reply }}</span></div></sc-if>
+<sc-if value="{{ r.reply }}" hint-placeholder-val="{{ false }}"><div style="border-left: 3px solid #E3E7F0; padding-left: 12px; margin-top: 4px; display: flex; flex-direction: column; gap: 4px"><div style="display: flex; gap: 8px; align-items: center"><b>Bituin Review Hub</b><span style="padding: 2px 8px; border-radius: 999px; background: #DDF5EF; color: #0F6B5A; font-size: 10px; font-weight: 800">REVIEW CENTER</span><span style="font-size: 12px; color: #5A6280">{{ r.replyDate }}</span></div><span style="font-size: 14px">{{ r.reply }}</span></div></sc-if>
 </div>
 </div>
 </sc-for>
@@ -393,7 +393,7 @@ const openCo = (o) => this.setState({ co: o, coStep: 'form', coAgree: false, coP
 return { ...coVals,
 educator, isBituin, programs, vids, noPrograms: programs.length === 0, previewCart,
 hasPrograms: offering.length > 0, programFormat, programsHref: programsUrl.href,
-emptyPrograms: offering.length ? 'No programs match this format.' : 'Program details for this educator are unavailable in the prototype.',
+emptyPrograms: offering.length ? 'No programs match this format.' : 'Program details for this review center are unavailable in the prototype.',
 selectProgramFormat: event => this.setState({ programFormat: event.target.value }),
 bannerColor: isBituin ? '#8E91FF' : educator.color,
 profileSubtitle: isBituin ? 'Board exam reviews for nursing, engineering, LET, criminology and CPA since 2019' : educator.description,

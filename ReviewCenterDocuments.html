@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rebyu — Review center verification</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#10162f;font:15px/1.55 Inter,Arial,sans-serif}
+main{max-width:1110px;margin:auto;padding:26px 24px}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+nav{margin-bottom:28px}strong,h1,h2{font:800 28px/1.12 'Bricolage Grotesque',Arial,sans-serif;letter-spacing:-.8px}
+i{display:inline-grid;place-items:center;background:#3b3fd8;color:white;font-style:normal;width:38px;height:38px;border-radius:12px;font-size:22px}
+a,button{color:#3539ce;font:600 14px Inter,Arial,sans-serif;cursor:pointer;text-decoration:none}
+[hidden]{display:none!important}article{display:grid;grid-template-columns:34% 1fr;border:1px solid #dfe3ef;border-radius:26px;overflow:hidden;background:white;box-shadow:0 14px 40px #22285a09}
+aside{background:linear-gradient(155deg,#272b85,#4145df);color:white;padding:36px;display:flex;flex-direction:column}
+small{font-weight:700;color:#393ddb;letter-spacing:1.4px;font-size:12px}aside small{color:#ffdc70}
+h1{font-size:36px;margin:12px 0 28px}h2{font-size:32px;margin:10px 0}p{margin:0 0 22px;color:#505976}
+ol{padding:0;margin:0 0 26px;list-style:none}li{display:flex;gap:14px;align-items:center;color:#d8dafc;padding:10px 0;font-weight:500}
+li b{display:grid;place-items:center;border:1px solid #ffffff70;border-radius:50%;width:34px;height:34px}
+.active{color:white;font-weight:700}.active b{background:#ffcf45;color:#10162f;border:0}.done b{background:#9aedd7;color:#10162f}
+img{margin:auto auto 0;width:100%;height:180px;object-fit:contain}
+section{padding:42px;min-width:0}label{display:block;font-weight:600;font-size:14px}
+select,input{width:100%;border:1px solid #cbd2e4;border-radius:12px;padding:13px;margin:6px 0 16px;font:400 15px Inter,Arial,sans-serif;color:inherit;background:white}
+:focus-visible{outline:3px solid #787cff;outline-offset:2px}
+.row{padding:14px 0;border-bottom:1px solid #e5e8f1;font-size:14px;overflow-wrap:anywhere}
+button,.next{padding:12px 16px;border-radius:12px;border:0;background:#ededff;flex-shrink:0}
+button:hover{filter:brightness(.95)}.ready{color:#126357;background:#dcf6ed}
+.note{background:#fff7db;border-radius:12px;padding:12px 15px;margin:16px 0;color:#604914;font-size:13px}
+footer{margin-top:24px;flex-wrap:wrap}.next{background:#393ddb;color:white;padding:15px 22px}
+output{color:#3539ce;font-weight:600}progress{display:block;width:100%;accent-color:#393ddb}
+@media(max-width:760px){article{display:block}aside,section{padding:22px}aside{position:relative}img{position:absolute;right:10px;top:10px;width:32%;height:92px}h1{font-size:24px;width:65%;margin:6px 0 16px}ol{display:flex;gap:6px;margin:0}li{font-size:0;gap:0;padding:0}main{padding:16px 12px}h2{font-size:26px}.row{flex-wrap:wrap}footer{gap:10px}}
+.permissions{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px;margin:12px 0}
+.permissions label{display:flex;align-items:center;gap:8px;padding:10px;background:#f5f7fb;border-radius:10px}
+.permissions input{width:17px;height:17px;accent-color:#393ddb;margin:0}
+#team footer{justify-content:flex-end}
+</style></head><body><main>
+<nav><strong><i>R</i> Rebyu</strong><a href="SignIn.dc.html?mode=signup">← Change role</a></nav>
+<article id="emailScreen"><aside><small>REVIEW CENTER</small><h1>Account setup</h1><img src="role-plane.svg" alt=""></aside>
+<section><small>EMAIL VERIFICATION</small><h2>Verify your email</h2>
+<p>Confirm your account email before starting business verification.</p>
+<form id="emailForm"><label>Verification code<input inputmode="numeric" maxlength="6" pattern="123456" required placeholder="Enter 6 digits" title="Use the sample code 123456"></label>
+<div class="note">Use the sample code <b>123456</b>. This prototype does not send emails.</div>
+<footer><a href="SignIn.dc.html?mode=signup&amp;role=educator">Back to registration</a><button class="next">Verify email →</button></footer></form></section></article>
+<article id="business"><aside><small>REVIEW CENTER</small><h1>Business verification</h1><ol></ol><img alt=""></aside>
+<section><small id="step"></small><h2 tabindex="-1"></h2><p id="intro"></p>
+<form autocomplete="off">
+<div class="panel"><label>Business type<select id="type"><option>Sole proprietorship</option><option>Partnership</option><option>Corporation</option><option>One person corporation</option></select></label>
+<label>Registered business name<input required value="Bituin Review Hub"></label>
+<label>Registration number<input required value="DEMO-2026-001"></label>
+<label>Registered address<input required value="Quezon City, Metro Manila"></label></div>
+<div class="panel" hidden><label>Full name<input required value="Ana Santos"></label>
+<label>Position<input required value="Owner"></label><label>Business email<input type="email" required value="ana@example.com"></label>
+<label>Government ID type<select><option>Philippine passport</option><option>National ID</option><option>Driver’s license</option></select></label></div>
+<div class="panel" hidden><output aria-live="polite"></output><progress aria-label="Documents attached"></progress><div id="docs"></div></div>
+<div class="panel" hidden><div id="summary"></div></div>
+<div class="panel" hidden><p>Your application is pending. You can explore the dashboard while you wait. Payouts remain inactive in this demo.</p></div>
+<div class="note">Prototype only. Use sample details. Only the step, business type and sample selections are remembered in this tab. Nothing is sent to PayMongo.</div>
+<a href="https://docs.paymongo.com/docs/account-settings-doing-business-in-the-philippines" target="_blank" rel="noopener">PayMongo business document guide ↗</a>
+<footer><button type="button" id="back">Back</button><button class="next">Continue →</button></footer>
+</form></section></article><article hidden id="team"><aside><small>REVIEW CENTER</small><h1>Team setup</h1>
+<p style="color:white">You’re the super admin. Only you can withdraw funds, change payout details and remove admins.</p>
+<img src="role-teaching.svg" alt=""></aside>
+<section><small>OPTIONAL · LAST STEP</small><h2>Invite co-admins</h2>
+<p>Choose who can help manage your review center. You can also invite people later in Profile &amp; Team.</p>
+<form id="admins" autocomplete="off">
+<div id="people"></div>
+<button type="button" id="add">+ Add another co-admin</button>
+<div class="note">Use sample names and emails. Invitations appear as pending in this tab. No emails are sent.</div>
+<footer><a href="EducatorPortal.dc.html">Skip for now</a><button class="next">Invite and open dashboard →</button></footer>
+</form></section></article></main>
+<script>
+const corporate=['SEC incorporation certificate','Complete articles of incorporation and bylaws','Beneficial ownership declaration filed via SEC-HARBOR','Notarized secretary’s certificate naming the representative and settlement account'];
+const lists=[
+['DTI business name certificate','Owner’s government ID (one primary or two secondary). If a representative applies, also prepare their ID and a notarized special power of attorney.'],
+['SEC partnership certificate','Partnership articles','Partners’ resolution naming the PayMongo representative and payout bank account','Government ID of a partner (one primary or two secondary)'],
+[...corporate,'Latest complete General Information Sheet received by the SEC. For filings before 2026, the ownership pages can serve as the declaration.','Authorized representative’s government ID (one primary or two secondary)'],
+[...corporate,'Officer appointment form with SEC receipt stamp or receipt cover page','Owner’s government ID']
+];
+
+const stages=[
+['Business details','Tell us about your center','Choose your business type to preview the documents for PayMongo subwallet setup.','who-educator'],
+['Representative','Who represents your center?','Enter the details of the person authorized to act for your business.','who-instructor'],
+['Documents','Attach sample documents','Preview the paperwork for your business type. Confirm specific subwallet requirements with PayMongo.','study-folder'],
+['Review','Review your application','Check the details and sample attachments before submitting the demo.','how-03'],
+['Submitted','Application under review','This is a preview of the status your center would see after submission.','review-wallet']];
+const $=s=>document.querySelector('#business '+s), panels=[...document.querySelectorAll('.panel')],type=$('#type'),attached=new Set();
+const emailScreen=document.getElementById('emailScreen'),business=document.getElementById('business');
+const key='rebyu.center.demoProgress';
+function route(){
+ const email=location.hash==='#email';
+ const team=location.hash==='#team';
+ document.querySelector('#team').hidden=!team;
+ emailScreen.hidden=!email;business.hidden=email||team;
+ if(team){window.scrollTo(0,0);return}
+ if(!email){
+ const saved=JSON.parse(sessionStorage.getItem(key)||'null');
+ if(saved){
+ type.selectedIndex=saved.type;
+ attached.clear();saved.files.forEach(i=>attached.add(i));
+ docs();
+ }
+ show(saved?.step||0);
+ }
+}
+document.getElementById('emailForm').onsubmit=e=>{
+ e.preventDefault();
+ location.hash='business';
+};
+window.addEventListener('hashchange',route);
+let index=0;
+function row(parent,text,action,fn,ready=false){
+ const div=document.createElement('div'),label=document.createElement('span'),btn=document.createElement('button');
+ div.className='row';label.textContent=text;btn.type='button';btn.textContent=action;btn.onclick=fn;
+ if(ready)btn.className='ready';
+ div.append(label,btn);parent.append(div);
+}
+function docs(){
+ const files=[...lists[type.selectedIndex],'BIR registration certificate (Form 2303)'];
+ $('#docs').replaceChildren();
+ files.forEach((name,i)=>row($('#docs'),name,attached.has(i)?'✓ Added · Remove':'+ Add sample',()=>{
+ if(attached.has(i))attached.delete(i);else attached.add(i);docs();sessionStorage.setItem(key,JSON.stringify({step:index,type:type.selectedIndex,files:[...attached]}));$('#docs').children[i].querySelector('button').focus();
+ },attached.has(i)));
+ $('output').textContent=attached.size+' of '+files.length+' attached';
+ $('progress').max=files.length;$('progress').value=attached.size;
+}
+type.onchange=()=>attached.clear();
+function show(n){
+ index=n;
+ panels.forEach((panel,i)=>{panel.hidden=i!==n;panel.querySelectorAll('input,select').forEach(el=>el.disabled=i!==n)});
+ $('ol').innerHTML=stages.slice(0,4).map(([title],i)=>'<li class="'+(i<n?'done':i===n?'active':'')+'"><b>'+(i<n?'✓':i+1)+'</b>'+title+'</li>').join('');
+ $('#step').textContent=n===4?'DEMO SUBMITTED':'STEP '+(n+1)+' OF 4';
+ $('h2').textContent=stages[n][1];$('#intro').textContent=stages[n][2];$('img').src=stages[n][3]+'.svg';
+ $('#back').textContent=n===0?'Change role':n===4?'Start over':'Back';
+ $('.next').textContent=n===4?'Set up your team →':n===3?'Submit demo →':'Continue →';
+ if(n===2)docs();
+ if(n===3){
+ $('#summary').replaceChildren();
+ for(const i of [0,1])row($('#summary'),[...panels[i].querySelectorAll('input,select')].map(el=>el.value).join(' · '),'Edit',()=>show(i));
+ row($('#summary'),$('output').textContent,'Edit',()=>show(2));
+ }
+ sessionStorage.setItem(key,JSON.stringify({step:n,type:type.selectedIndex,files:[...attached]}));
+ if(n)$('h2').focus();window.scrollTo(0,0);
+}
+$('#back').onclick=()=>{if(!index)location.href='SignIn.dc.html?mode=signup';else if(index===4){sessionStorage.removeItem(key);location.reload()}else show(index-1)};
+$('form').onsubmit=e=>{
+ e.preventDefault();
+ if(index===2&&attached.size!==$('progress').max){$('output').textContent='Add the remaining samples to continue.';$('#docs button:not(.ready)').focus();return}
+ if(index===4)location.hash='team';else show(index+1);
+};
+const AREAS = [['dash', 'Dashboard', 'Enrolments, sales and activity at a glance'], ['courses', 'Courses', 'Build, edit and publish programs; assign instructors'], ['students', 'Students', 'Enrolled learners, progress and results'], ['wallet', 'Wallet & Payouts', 'Earnings and payout history'], ['ai', 'AI Tools', 'Spend the center\'s AI credits'], ['kyc', 'Payout & KYC', 'Bank details and verification'], ['team', 'Profile & Team', 'Public page and showcase']];
+const people=document.querySelector('#people');
+function addPerson(){
+ const card=document.createElement('div');
+ card.innerHTML='<label>Full name<input name="person" required pattern=".*\\S.*" placeholder="Alex Reyes"></label><label>Email address<input name="email" type="email" required placeholder="alex@example.com"></label><b>Portal access</b><div class="permissions"></div>';
+ const grid=card.querySelector('.permissions');
+ for(const [key,label,tip] of AREAS){
+ const line=document.createElement('label'),box=document.createElement('input');
+ box.type='checkbox';box.value=key;box.checked=box.disabled=key==='dash';
+ line.title=tip;line.append(box,label);grid.append(line);
+ }
+ if(people.children.length){
+ const remove=document.createElement('button');remove.type='button';remove.textContent='Remove';remove.onclick=()=>card.remove();card.prepend(remove);
+ card.style='border-top:1px solid #ddd;margin:20px 0;padding-top:16px';
+ }
+ people.append(card);
+ if(people.children.length>1)card.querySelector('input').focus();
+}
+addPerson();
+document.querySelector('#add').onclick=addPerson;
+document.querySelector('#admins').onsubmit=e=>{
+ e.preventDefault();
+ const pending=JSON.parse(sessionStorage.getItem('rebyu.demoAdmins')||'[]');
+ const emails=new Set();
+ for(const card of people.children){
+ const name=card.querySelector('[name=person]').value.trim(),email=card.querySelector('[name=email]');
+ const address=email.value.trim().toLowerCase();
+ if(emails.has(address)||pending.some(x=>x.name.toLowerCase()===name.toLowerCase())){
+ email.setCustomValidity('Use a different name and email for each sample invitation.');email.reportValidity();email.setCustomValidity('');return;
+ }
+ emails.add(address);
+ const areas=Object.fromEntries([...card.querySelectorAll(':checked')].map(box=>[box.value,1]));
+ pending.push({name,ini:name.split(/ +/).slice(0,2).map(x=>x[0]).join('').toUpperCase(),areas,sub:'Center setup'});
+ }
+ sessionStorage.setItem('rebyu.demoAdmins',JSON.stringify(pending));
+ location.href='EducatorPortal.dc.html';
+};
+route();
+</script></body></html>

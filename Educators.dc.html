@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rebyu — Educators</title>
+<title>Rebyu — Review Centers</title>
 <script src="./support.js"></script>
-<script src="./educator-directory.js?v=3"></script>
+<script src="./educator-directory.js?v=4"></script>
 </head>
 <body>
 <x-dc>
@@ -21,16 +21,11 @@
 <main class="edu-main">
 <dc-import name="AppToolbar" hint-size="100%,46px"></dc-import>
 <header class="edu-heading">
-  <h1>Educators</h1>
-  <p>Find review centers and independent creators for your exam prep.</p>
+  <h1>Review Centers</h1>
+  <p>Find review centers for your exam prep.</p>
 </header>
 
-<div class="edu-filters" aria-label="Educator filters" role="group">
-  <label class="edu-field">Educator type
-    <select value="{{ type }}" onChange="{{ selectType }}">
-      <option value="">All educators</option><option value="Review Center">Review Centers</option><option value="Independent Creator">Independent Creators</option>
-    </select>
-  </label>
+<div class="edu-filters" aria-label="Review center filters" role="group">
   <label class="edu-field">Sort
     <select value="{{ sort }}" onChange="{{ selectSort }}">
       <option value="popular">Most popular</option><option value="programs">Most programs</option><option value="name">Name A–Z</option>
@@ -38,14 +33,14 @@
   </label>
   <label class="edu-search">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A5270" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"></path></svg>
-    <input type="search" aria-label="Search educators" placeholder="Search by name, exam or city" value="{{ query }}" onInput="{{ search }}">
+    <input type="search" aria-label="Search review centers" placeholder="Search by name, exam or city" value="{{ query }}" onInput="{{ search }}">
   </label>
 </div>
 
 <p class="edu-results-count" role="status">{{ resultCount }}</p>
 <sc-if value="{{ noResults }}">
   <div class="edu-empty">
-    <h2>No educators found</h2>
+    <h2>No review centers found</h2>
     <p class="edu-copy">Try a different search or clear your filters.</p>
     <button type="button" class="edu-action" onClick="{{ clear }}">Clear filters</button>
   </div>
@@ -76,12 +71,12 @@
     </article>
   </sc-for>
 </div>
-<p class="edu-copy">Sample educator listings for the prototype.</p>
+<p class="edu-copy">Sample review center listings for the prototype.</p>
 </main>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
-const defaultFilters = { type: '', sort: 'popular', query: '' };
+const defaultFilters = { sort: 'popular', query: '' };
 const sortBy = {
   popular: (a, b) => b.learners - a.learners,
   programs: (a, b) => b.programs - a.programs,
@@ -92,23 +87,21 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     const board = new URLSearchParams(window.location.search).get('track') === 'board';
-    this.state = { ...defaultFilters, type: board ? 'Review Center' : '', board };
+    this.state = { ...defaultFilters, board };
   }
 
   renderVals() {
-    const { type, sort, query, board } = this.state;
+    const { sort, query, board } = this.state;
     const terms = query.toLowerCase().trim().split(/\s+/);
     const cards = educatorDirectory.list.filter(educator => {
-      if (type && educator.kind !== type) return false;
       if (board && !/board|licensure/i.test(educator.description)) return false;
       const searchable = [educator.name, educator.kind, educator.place, educator.description, ...educator.tags].join(' ').toLowerCase();
       return terms.every(term => searchable.includes(term));
     }).sort(sortBy[sort]);
 
     return {
-      cards, type, sort, query, noResults: cards.length === 0,
-      resultCount: cards.length + (cards.length === 1 ? ' educator found' : ' educators found'),
-      selectType: event => this.setState({ type: event.target.value, board: false }),
+      cards, sort, query, noResults: cards.length === 0,
+      resultCount: cards.length + (cards.length === 1 ? ' review center found' : ' review centers found'),
       selectSort: event => this.setState({ sort: event.target.value }),
       search: event => this.setState({ query: event.target.value }),
       clear: () => this.setState({ ...defaultFilters, board: false }),

@@ -73,7 +73,7 @@ renderVals(){
      label:open?'Close records':'View records',toggle:()=>this.setState({open:open?null:a.id}),
      schedule:()=>this.setState({form:a.id,start:'',end:'',message:''}),
      remove:()=>{
-       if(instructor && window.confirm('Delete '+a.name+' ending '+a.dates.end+' from your instructor archive? The educator keeps the records.')){
+       if(instructor && window.confirm('Delete '+a.name+' ending '+a.dates.end+' from your instructor archive? The review center keeps the records.')){
          try{programHistory.remove(a.id);this.setState({message:'Removed from your archive.'});}catch{fail();}
        }
      },

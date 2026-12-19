@@ -162,8 +162,8 @@ a:hover{color:#272aa8}
       <a href="SignIn.dc.html">Start free</a>
     </article>
     <article class="pricing-panel pricing-secondary">
-      <h2>Educator-led review programs</h2>
-      <p>Each educator sets the price for their own courses, including board exam reviews. Check the program page for its price, schedule, and what’s included before enrolling.</p>
+      <h2>Review center review programs</h2>
+      <p>Each review center sets the price for their own courses, including board exam reviews. Check the program page for its price, schedule, and what’s included before enrolling.</p>
       <a href="Educators.dc.html">Browse review centers</a>
     </article>
   </div>
@@ -251,7 +251,7 @@ return {
   passGroups: learnerPackages.passProducts.map(({ id, track, tiers }) => ({
     track, className: id === 'board' ? 'pricing-track pricing-track--board' : 'pricing-track',
     description: id === 'board'
-      ? 'Shared study resources for board exam review. Educator-led courses are priced separately.'
+      ? 'Shared study resources for board exam review. Review center courses are priced separately.'
       : 'Unlock all six College Prep subjects, plus shared study resources.',
     passes: tiers.map(pass => ({
       ...pass, credits: pass.credits && n(pass.credits), price: fmt(pass.price), href: learnerPackages.signInHref(pass, id),
@@ -259,12 +259,12 @@ return {
       aria: 'Get ' + track + ' ' + pass.name.toLowerCase(), cta: 'Get ' + pass.name.split(' ')[0].toLowerCase() + ' pass'
     }))
   })),
-  audTabs: [['learner', 'Learners'], ['center', 'Review centers & creators']].map(([id, label]) => ({ label, sel: st.aud === id ? 'true' : 'false', pick: () => this.setState({ aud: id }), style: tabStyle(st.aud === id) })),
+  audTabs: [['learner', 'Learners'], ['center', 'Review centers']].map(([id, label]) => ({ label, sel: st.aud === id ? 'true' : 'false', pick: () => this.setState({ aud: id }), style: tabStyle(st.aud === id) })),
   isLearner: st.aud === 'learner', isCenter: st.aud === 'center',
-  freeLearner: ['College Prep lesson previews and the diagnostic', 'Mock exams from the question bank', 'Mistake bank, calendar and study plan', 'Workspace for your reviewers', 'XP, badges and class games', 'Community discussions and educator videos'].map(t => ({ t })),
+  freeLearner: ['College Prep lesson previews and the diagnostic', 'Mock exams from the question bank', 'Mistake bank, calendar and study plan', 'Workspace for your reviewers', 'XP, badges and class games', 'Community discussions and review center videos'].map(t => ({ t })),
   lpacks: LP.map(({ name, credits, price }) => ({ name, credits: n(credits), price: fmt(price) })),
   costs: COST.map(([, l, c]) => ({ l, n: c + ' credits' })),
-  freeList: ['Public center page and channel', 'Unlimited courses and lessons', 'Question bank and past-paper import', 'Sections, live classes and class games', 'Wallet and payouts after verification'].map(t => ({ t })),
+  freeList: ['Public center page', 'Unlimited courses and lessons', 'Question bank and past-paper import', 'Sections, live classes and class games', 'Wallet and payouts after verification'].map(t => ({ t })),
   enrollmentPrice: fmt(ENROLLMENT_FEE),
   nStu: nS, stuFee: fmt(enrollmentSubtotal), stuDec: () => this.setState({ nStu: Math.max(0, nS - 5) }), stuInc: () => this.setState({ nStu: Math.min(500, nS + 5) }),
   seats: [['Super admin', 'Included', 'The owner. Full access, withdrawals and billing.', 0, null],
@@ -275,7 +275,7 @@ return {
   seatSummary: nC + ' co-admin' + (nC === 1 ? '' : 's') + ' + ' + nI + ' instructor' + (nI === 1 ? '' : 's') + ' + ' + nS + ' new student' + (nS === 1 ? '' : 's') + ' (super admin included)',
   packs: P.map(([name, credits, price]) => ({ name, credits: credits.toLocaleString('en-US'), price: fmt(price), per: '₱' + (price / credits).toFixed(2) + ' per credit · ≈ ' + Math.round(credits / 160) + ' lessons' })),
   faq: [
-    { q: 'Is Rebyu free?', a: 'Yes. Studying, mock exams, the mistake bank and the workspace are free. Prep passes, AI credit packs and educator-led review programs are optional purchases.' },
+    { q: 'Is Rebyu free?', a: 'Yes. Studying, mock exams, the mistake bank and the workspace are free. Prep passes, AI credit packs and review center review programs are optional purchases.' },
     { q: 'What is an AI credit?', a: 'AI tools measure the text they read and write. A tutor question costs about 2 credits and a quiz about 10. Find your balance and history under Profile → AI usage.' },
     { q: 'Is there a subscription?', a: 'Credit packs and prep passes are one-time purchases. College Prep offers weekly and monthly passes. Board Exam Prep offers monthly and yearly passes. AI credits never expire.' },
     { q: 'What does a review center pay?', a: 'The center pays ' + fmt(ENROLLMENT_FEE) + ' for each student who enrolls in a paid course, ' + fmt(SEAT_FEE) + ' per month for each co-admin or instructor seat, and for AI credits as needed. The center keeps the full course price, and the super admin seat is included.' },

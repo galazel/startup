@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rebyu — Educator portal dashboard</title>
+<title>Rebyu — Review center portal dashboard</title>
 <script src="./support.js"></script>
 <script src="./gift-ledger.js?v=3"></script>
 <script src="./educator-billing.js"></script>
@@ -35,8 +35,8 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <sc-if value="{{ showAlert }}" hint-placeholder-val="{{ true }}">
 <div role="status" style="background: #FFF4D1; border: 1px solid #FFC93C; border-radius: 18px; padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6B4A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2zM12 10v4M12 17h.01"></path></svg>
-<div style="flex: 1 1 320px"><b>Finish verification to receive payouts.</b> <span style="color: #4A5270">Upload your DTI/SEC registration, BIR 2303 and a valid ID.</span></div>
-<a href="PayoutKYC.dc.html" style="padding: 10px 16px; border-radius: 12px; background: #10162F; color: #FFFFFF; font-weight: 700; font-size: 14px; text-decoration: none">Continue verification</a>
+<div style="flex: 1 1 320px"><b>{{ verificationTitle }}</b> <span style="color: #4A5270">{{ verificationDetail }}</span></div>
+<a href="{{ verificationLink }}" style="padding: 10px 16px; border-radius: 12px; background: #10162F; color: #FFFFFF; font-weight: 700; font-size: 14px; text-decoration: none">{{ verificationAction }}</a>
 <button type="button" onClick="{{ dismiss }}" aria-label="Dismiss" style="width: 40px; height: 40px; border: 0; border-radius: 10px; background: transparent; cursor: pointer; font-size: 20px; color: #6B4A00">×</button>
 </div>
 </sc-if>
@@ -86,6 +86,8 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 class Component extends DCLogic {
 constructor(props) { super(props); this.state = { alert: true, reportProgram: 'All', reportPeriod: '90' }; }
 renderVals() {
+const progress = JSON.parse(sessionStorage.getItem('rebyu.center.demoProgress') || 'null');
+const pendingReview = progress?.step === 4;
 const pill = 'display: inline-block; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; ';
 const courses = [
 { name: 'LET Full Review 2027', batch: 'Batch 3 · Jan–Sep', price: '₱6,500', enrolled: 812, status: 'Published' },
@@ -118,7 +120,11 @@ return {
   creditBalance: rebyuCart.staffBalance('educator').toLocaleString('en-PH'),
   centerDue: educatorBilling.peso(educatorBilling.paid() ? 0 : educatorBilling.amount()), courses, activity,
   reportProgram: this.state.reportProgram, reportPeriod: this.state.reportPeriod, reportPrograms: programNames.map((label, value) => ({ label, value: String(value) })), reportPaidCount: report.paidCount, reportOnline: educatorRecords.money(report.online), reportHybrid: educatorRecords.money(report.hybrid), reportRefunds: educatorRecords.money(report.refunds), reportRecordCount: report.count, attendanceLabel: attendanceFor(this.state.reportProgram === 'All' ? null : Number(this.state.reportProgram)), reportRows, ...averages,
-  chooseReportProgram: event => this.setState({ reportProgram: event.target.value }), chooseReportPeriod: event => this.setState({ reportPeriod: event.target.value }), showAlert: this.state.alert, dismiss: () => this.setState({ alert: false }) };
+  chooseReportProgram: event => this.setState({ reportProgram: event.target.value }), chooseReportPeriod: event => this.setState({ reportPeriod: event.target.value }), showAlert: this.state.alert, verificationTitle: pendingReview ? 'Application under review.' : 'Finish verification to receive payouts.',
+verificationDetail: pendingReview ? 'Payouts are pending approval.' : 'Prepare your registration, BIR 2303 and a valid ID.',
+verificationAction: pendingReview ? 'View status' : 'Continue verification',
+verificationLink: progress ? 'ReviewCenterDocuments.html#business' : 'PayoutKYC.dc.html',
+dismiss: () => this.setState({ alert: false }) };
 }
 }
 </script>

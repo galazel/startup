@@ -287,7 +287,7 @@ saveProfile: () => this.setState({ saved: window.learnerPortrait.save(st) }), sa
 avatar: AV[st.avatar], avatarBg: '#FDF1D6', avatars, avatarsOpen: st.avatarsOpen,
 openAvatars: () => this.setState({ avatarsOpen: true }), closeAvatars: () => this.setState({ avatarsOpen: false }),
 levels, achievements,
-programs: [{ t: 'UPCAT Full Review 2027', by: 'Bituin Review Hub', pct: 42 }, { t: 'Linear Equations Mastery', by: 'Sir Migs Math', pct: 75 }],
+programs: [{ t: 'UPCAT Full Review 2027', by: 'Bituin Review Hub', pct: 42 }, { t: 'Linear Equations Mastery', by: 'Summit Math Review Center', pct: 75 }],
 purchases: [['Study pack · 400 AI credits', 'Dec 1', 'GCash', '₱149'], ['College Prep · monthly access', 'Dec 2', 'Maya', '₱299'], ['Try it pack · 100 AI credits', 'Nov 12', 'GCash', '₱49']].map(([what, date, how, amt]) => ({ what, date, how, amt })),
 myVideos: [{ t: 'The circle trick that saved my UPCAT math', s: 'Live · 312 views' }, { t: 'My 30-minute reading warm-up', s: 'In review' }],
 prefs, sessions, signOutAll: () => this.setState({ signedOut: true }), signOutLabel: st.signedOut ? 'Signed out on every other device ✓' : 'Sign out everywhere',

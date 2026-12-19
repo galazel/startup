@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Creator earnings</title><script src="./support.js"></script></head>
+<html lang="en"><head><meta charset="utf-8"><title>Resource earnings</title><script src="./support.js"></script></head>
 <body><x-dc>
 <helmet><style>
 .gift-earnings{display:grid;gap:16px;padding:clamp(16px,3vw,24px);border:1px solid #E3E7F0;border-radius:24px;background:#FFF}
@@ -20,8 +20,8 @@
 .gift-earnings button{justify-self:start;border:0;border-radius:12px;background:#3B3FD8;color:#FFF;padding:11px 15px;font:inherit;font-weight:700;cursor:pointer}
 .gift-earnings button:disabled{opacity:.55;cursor:default}
 </style></helmet>
-<section class="gift-earnings" aria-label="Creator earnings">
-<header><h2>Creator earnings</h2><p class="gift-earnings-note">{{ description }}</p></header>
+<section class="gift-earnings" aria-label="Resource earnings">
+<header><h2>Resource earnings</h2><p class="gift-earnings-note">{{ description }}</p></header>
 <sc-if value="{{ recipientPreview }}"><a href="Profile.dc.html?tab=gifts">Back to my earnings</a></sc-if>
 <dl class="gift-totals"><div><dt>Available to cash out</dt><dd>{{ available }}</dd></div><div><dt>Pending cash-outs</dt><dd>{{ pending }}</dd></div><div><dt>Total earned</dt><dd>{{ total }}</dd></div></dl>
 <sc-if value="{{ canCashOut }}">
@@ -39,7 +39,7 @@
 <p class="gift-earnings-note">{{ rate }} per learner’s first access to an eligible shared resource in this demo.</p>
 <sc-if value="{{ noResourceAccess }}"><p class="gift-earnings-note">No shared resource earnings yet.</p></sc-if>
 <ul class="gift-history"><sc-for list="{{ resourceAccess }}" as="item"><li><div><b>{{ item.source }}</b><br><span class="gift-earnings-note">{{ item.channel }}{{ item.sampleLabel }}</span></div><b>{{ item.amount }}</b></li></sc-for></ul>
-<sc-if value="{{ hasResourceEarners }}"><details class="gift-earnings-preview"><summary>Preview earnings for creators whose resources you opened</summary><ul><sc-for list="{{ resourceEarners }}" as="item"><li><a href="{{ item.href }}">{{ item.name }}</a></li></sc-for></ul></details></sc-if>
+<sc-if value="{{ hasResourceEarners }}"><details class="gift-earnings-preview"><summary>Preview earnings for contributors whose resources you opened</summary><ul><sc-for list="{{ resourceEarners }}" as="item"><li><a href="{{ item.href }}">{{ item.name }}</a></li></sc-for></ul></details></sc-if>
 <sc-if value="{{ hasPayouts }}"><h3>Cash-out history</h3><ul class="gift-history"><sc-for list="{{ payouts }}" as="p"><li><span>Simulated payout · Pending</span><b>{{ p.amount }}</b></li></sc-for></ul></sc-if>
 </section>
 </x-dc>

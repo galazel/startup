@@ -134,7 +134,7 @@ const LIB = tutorLibrary.list().map(item => ({
   t: item.title, kind: item.kind, d: { flashcard: D.deck, quiz: D.quiz, mindmap: D.map }[item.cat] || D.doc,
   bg: item.bg, href: item.href
 }));
-const GROUPS = [['All', 'All communities', 'Your feed', '#F5F7FB', 'ALL'], ['UPCAT', 'r/UPCAT', '8.2k members', '#ECEDFF', 'UP'], ['ACET', 'r/ACET', '3.1k members', '#DDF5EF', 'DS'], ['CSE', 'r/CivilService', '5.4k members', '#FFF4D1', 'CS'], ['B3', 'Batch 3 study group', '24 members', '#FFEDDF', 'B3']];
+const GROUPS = [['All', 'All communities', 'Your feed', '#F5F7FB', 'ALL'], ['UPCAT', 'r/UPCAT', '8.2k members', '#ECEDFF', 'UP'], ['DOST', 'r/DOST', '4.6k members', '#DDF5EF', 'DS'], ['ACET', 'r/ACET', '3.1k members', '#DDF5EF', 'AC'], ['CSE', 'r/CivilService', '5.4k members', '#FFF4D1', 'CS'], ['B3', 'Batch 3 study group', '24 members', '#FFEDDF', 'B3']];
 const gMap = {}; GROUPS.forEach(g => { gMap[g[0]] = g; });
 const base = [
 { id: 0, g: 'UPCAT', by: 'ana.studies', when: '2h', title: 'How do you manage time on the reading section?', body: 'I keep running out of time on the long passages. Any strategies that worked for you?', score: 128, flair: 'Question', comments: [['bea_r', '1h', 'Skim the questions first, then read the passage looking for answers.', 34], ['ana.studies', '50m', 'Trying this tonight, thanks!', 6, true]] },

@@ -1,9 +1,9 @@
 (() => {
   const video = 'VideoWatch.dc.html';
   const community = 'Community.dc.html';
-  const videoCreator = { recipient: 'creator:Sir Migs Math', name: 'Sir Migs Math' };
+  const videoCreator = { recipient: 'sam_m', name: 'Sam Mendoza' };
   const catalog = {
-    'upcat-test-day-check': { title: 'UPCAT test-day check', type: 'Quiz', page: 'Assessment.dc.html', source: video + '?v=upcat-checklist', videoId: 'upcat-checklist', creator: { recipient: 'creator:Bituin Review Hub', name: 'Bituin Review Hub' } },
+    'upcat-test-day-check': { title: 'UPCAT test-day check', type: 'Quiz', page: 'Assessment.dc.html', source: video + '?v=upcat-checklist', videoId: 'upcat-checklist', creator: { recipient: 'bea_r', name: 'Bea Ramos' } },
     'circles-quiz': { title: 'Circles & arcs check', type: 'Quiz', page: 'Assessment.dc.html', source: video },
     'arc-length': { title: 'Arc length problems', type: 'Practice set', page: 'Assessment.dc.html', source: video },
     'sector-area': { title: 'Show-your-solution: sector area', type: 'Problem solving', page: 'Assessment.dc.html', source: video },

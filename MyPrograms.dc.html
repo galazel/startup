@@ -89,7 +89,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap">
 <div style="display: flex; flex-direction: column; gap: 6px">
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 36px">My programs</h1>
-<p style="margin: 0; color: #4A5270">Programs you enrolled in from review centers and creators, and invitations waiting for you.</p>
+<p style="margin: 0; color: #4A5270">Programs you enrolled in from review centers.</p>
 </div>
 <a href="Educators.dc.html" style="padding: 12px 18px; border-radius: 12px; background: #3B3FD8; color: #FFFFFF; font-weight: 700; font-size: 14px; text-decoration: none">+ Find more programs</a>
 </div>
@@ -107,21 +107,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <dc-import name="ProgramCard" card="{{ c }}" hint-size="100%,460px"></dc-import>
 </sc-for>
 </div>
-<sc-if value="{{ noCards }}" hint-placeholder-val="{{ false }}"><div style="background: #FFFFFF; border: 1px dashed #C4CAD9; border-radius: 20px; padding: 36px; text-align: center; color: #4A5270">Nothing here yet. <a href="Educators.dc.html">Browse educators</a> to enroll in a program.</div></sc-if>
-</sc-if>
-
-<!-- Invitations -->
-<sc-if value="{{ showInvites }}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; flex-direction: column; gap: 12px">
-<sc-for list="{{ invites }}" as="v" hint-placeholder-count="1">
-<div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 20px; padding: 18px 20px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap">
-<span style="width: 48px; height: 48px; border-radius: 14px; background: #10162F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800">{{ v.ini }}</span>
-<div style="flex: 1; min-width: 240px; display: flex; flex-direction: column; gap: 3px"><b style="font-size: 16px">{{ v.name }}</b><span style="font-size: 13px; color: #4A5270">{{ v.format }} · {{ v.educator }} invited you to {{ v.section }} · sent {{ v.sent }}</span><span style="font-size: 12px; color: #4A5270">Seat paid by the review center. Your account and progress stay yours.</span></div>
-<div style="display: flex; gap: 8px"><button type="button" onClick="{{ v.decline }}" style="padding: 10px 16px; border-radius: 10px; border: 1px solid #E3E7F0; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Decline</button><button type="button" onClick="{{ v.accept }}" style="padding: 10px 16px; border-radius: 10px; border: 0; background: #3B3FD8; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Accept &amp; join</button></div>
-</div>
-</sc-for>
-<sc-if value="{{ noInvites }}" hint-placeholder-val="{{ false }}"><div style="background: #FFFFFF; border: 1px dashed #C4CAD9; border-radius: 20px; padding: 36px; text-align: center; color: #4A5270">No invitations right now.</div></sc-if>
-</div>
+<sc-if value="{{ noCards }}" hint-placeholder-val="{{ false }}"><div style="background: #FFFFFF; border: 1px dashed #C4CAD9; border-radius: 20px; padding: 36px; text-align: center; color: #4A5270">{{ emptyMessage }}</div></sc-if>
 </sc-if>
 </sc-if>
 
@@ -267,14 +253,7 @@ const PROGRAMS = [
   lesson: { title: 'Reading comprehension recap', summary: 'Find the main idea by looking for the claim that connects the supporting details. For an inference question, choose the answer with the clearest evidence in the text.', example: 'If a paragraph describes how shade trees cool schoolyards and reduce air-conditioning use, both details support the idea that trees reduce heat around schools.' },
   dues: [], classTitle: 'Program completed', classWhen: 'Your review materials are available here', news: [] }
 ];
-const INVITES = [{ name: 'LET Secondary Math Major', educator: 'Bituin Review Hub', ini: 'BR', section: 'Batch A', sent: 'Dec 1', format: 'Hybrid', portal:3, id:'let-math' }];
-const invites = INVITES.map((v, i) => ({ ...v, i })).filter(v => !st.accepted.includes(v.i) && !st.declined.includes(v.i)).map(v => ({ ...v,
-  accept: () => { localStorage.setItem('rebyu-let-math-joined','yes'); this.setState({ accepted: [...st.accepted, v.i], toast: 'You joined ' + v.name + '. It is now in Active.' }); },
-  decline: () => this.setState({ declined: [...st.declined, v.i], toast: 'Invitation declined.' }) }));
-const joined = INVITES.filter((v, i) => st.accepted.includes(i)).map(v => ({ ...v, kind: 'Review Center', exam: 'LET', instructor: 'Ana Santos', done: 0, total: 14, scheduleType: 'live', cover: 'program-covers/let-math.webp', until: 'Mar 30, 2027', status: 'active',
-  majors: [{ name: 'Algebra and Trigonometry', done: 0, topics: ["Linear equations refresher", "Inequalities", "Functions", "Polynomials", "Right-triangle trigonometry"] }, { name: 'Geometry and Calculus', done: 0, topics: ["Plane geometry", "Coordinate geometry", "Limits", "Derivatives", "Applications of derivatives"] }, { name: 'Statistics', done: 0, topics: ["Data displays", "Measures of center", "Measures of spread", "Probability review"] }],
-  lesson: { title: 'Linear equations refresher', summary: 'Solve an equation by isolating the variable. Apply the same operation to both sides to keep the equation balanced.', example: 'For 3x + 5 = 20, subtract 5 from both sides to get 3x = 15. Divide both sides by 3 to get x = 5.' },
-  dues: [{ t: 'Diagnostic · Math Major', meta: 'Take this first · 30 items', href: 'Diagnostic.dc.html' }], classTitle: 'Orientation', classWhen: 'Mon, Dec 7 · 9:00–10:00 AM', news: [{ t: 'Welcome to Batch A!', when: 'Today' }] }));
+const joined = [];
 const purchased = this.purchasedPrograms.map(p => ({
   ...p, educator: 'Bituin Review Hub', kind: 'Review Center', exam: p.tag, section: p.meta.split(' · ')[0],
   done: 0, total: p.units.reduce((n, unit) => n + unit.count, 0), status: 'active', until: 'Lifetime',
@@ -322,8 +301,10 @@ const all = [...PROGRAMS, ...purchased, ...joined].map((p, i) => {
 });
 const active = all.filter(p => p.status === 'active'), done = all.filter(p => p.status === 'done');
 const tabStyle = on => 'padding: 8px 14px; min-height: 36px; border: 0; border-radius: 10px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; ' + (on ? 'background: #10162F; color: #FFFFFF;' : 'background: transparent; color: #4A5270;');
-const tabs = [['active', 'Active', active.length], ['invites', 'Invitations', invites.length], ['done', 'Completed', done.length]].map(([id, label, n]) => ({ label, n, sel: st.tab === id ? 'true' : 'false', style: tabStyle(st.tab === id), go: () => this.setState({ tab: id, toast: '' }) }));
-const list = st.tab === 'done' ? done : active;
+const archived = all.filter(p => p.status === 'archived');
+const tabs = [['active', 'Active', active.length], ['done', 'Completed', done.length], ['archived', 'Archived', archived.length]].map(([id, label, n]) => ({ label, n, sel: st.tab === id ? 'true' : 'false', style: tabStyle(st.tab === id), go: () => this.setState({ tab: id, toast: '' }) }));
+const list = st.tab === 'done' ? done : st.tab === 'archived' ? archived : active;
+const emptyMessage = st.tab === 'archived' ? 'No archived programs yet.' : 'Nothing here yet. Browse review centers to enroll in a program.';
 const cards = list.map(p => ({
   title: p.name, cover: p.cover, attribution: p.educator, meta: p.kind, badge: p.exam, format: p.format,
   description: p.section + ' · ' + p.instructor, progressText: p.done + ' of ' + p.total + ' lessons',
@@ -378,8 +359,8 @@ const closeUpdate = () => {
   this.setState({ update: null });
 };
 return {
-  showSidebar: !study, isList: !study && !sel, isDetail: !study && !!sel, toast: st.toast, tabs, cards, noCards: !cards.length,
-  showCards: st.tab !== 'invites', showInvites: st.tab === 'invites', invites, noInvites: !invites.length,
+  showSidebar: !study, isList: !study && !sel, isDetail: !study && !!sel, toast: st.toast, tabs, cards, noCards: !cards.length, emptyMessage,
+  showCards: true,
   diagTabStyle: sel?.needsDiagnostic ? 'padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; text-decoration: none; background: #3B3FD8; color: #FFFFFF;' : 'padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; text-decoration: none; background: transparent; color: #4A5270;', pathTabStyle: sel && !sel.needsDiagnostic ? 'padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; text-decoration: none; background: #3B3FD8; color: #FFFFFF;' : 'padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; text-decoration: none; background: transparent; color: #4A5270;',
   d, back: () => this.setState({ open: -1, requested: null, diagnosticOpen: false, diagnosticPick: null, update: null }),
   updateControls: updateItems.filter(item => sel?.hybrid && item.key === 'schedule').map(({ key, label, icon, count }) => ({
