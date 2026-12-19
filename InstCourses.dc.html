@@ -75,6 +75,38 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 .assessment-fields label{min-width:0}
 @media(max-width:1160px){.assessment-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.assessment-fields{grid-template-columns:minmax(0,1fr)}.assessment-editor>div[style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}}
+
+.welcome{background:radial-gradient(circle at 91% 100%,#14685e 0 20%,transparent 20.1%),#093f3d;color:white;border-radius:24px;display:flex;justify-content:space-between;align-items:center;padding:22px 4%;gap:20px}
+.welcome img{width:29%;max-height:148px}
+.welcome h1{font:800 clamp(30px,3.5vw,48px)/1.1 'Bricolage Grotesque',sans-serif;letter-spacing:-1.6px;margin:10px 0 20px}
+.welcome small,.program-kicker{font-size:11px;letter-spacing:1.5px;font-weight:800;text-transform:uppercase;color:#a6ede0}
+.welcome .teach-link{background:#ffffff10;border:1px solid #ffffff60;color:white;border-radius:12px;padding:12px 16px;text-decoration:none}
+.welcome .teach-link:last-child{background:#ffd05a!important;color:#102c31!important;border-color:transparent;order:-1}
+.welcome .teach-link:hover{filter:brightness(1.12)}
+.home-stats{background:white;border:1px solid #dfe6eb;display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:18px 0}
+.home-stats :is(span,a){justify-content:center;color:#44526a;font-weight:500;gap:14px}
+.home-stats b{font:800 30px 'Bricolage Grotesque',sans-serif;color:#0a665b}
+.home-stats>*+*{border-left:1px solid #dfe6eb}
+.home-stats a b{color:#b84c15}
+.home-grid{grid-template-columns:minmax(0,1.95fr) minmax(330px,1fr);gap:24px}
+.assigned-grid{grid-template-columns:1fr!important;gap:16px!important}
+.program-box{border:1px solid #dfe6eb;background:white;border-radius:20px;padding:18px;min-width:0}
+.program-top{display:grid;grid-template-columns:clamp(105px,12vw,178px) 1fr;gap:20px;align-items:center}
+.program-top img{object-fit:cover;width:100%;height:134px;border-radius:14px}
+.program-copy{display:grid;gap:10px;min-width:0}
+.program-kicker{color:#0b7465;font-size:10px}
+.program-box summary{cursor:pointer;color:#43516b;font-size:13px;font-weight:600}
+.program-box details{margin-top:14px;border-top:1px solid #edf0f5;padding-top:14px}
+.program-box details[open] summary{margin-bottom:14px}
+.program-box details>div{margin-top:10px}
+.program-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+aside.home-stack section{border-radius:20px!important;gap:16px!important}
+aside.home-stack a{text-decoration:none}
+aside.home-stack a:hover{text-decoration:underline}
+aside.home-stack label:has(:checked){opacity:.6;text-decoration:line-through}
+aside.home-stack label input{margin:0;flex:none}
+@media(max-width:1010px){.home-grid{grid-template-columns:1fr}.program-top{grid-template-columns:25% 1fr}}
+@media(max-width:740px){.instructor-main{padding:14px!important}.welcome{padding:22px 18px}.welcome img{display:none}.welcome .teach-link{font-size:12px;padding:10px}.home-stats :is(span,a){flex-direction:column;text-align:center;font-size:12px;gap:4px;padding:0 4px}.home-stats b{font-size:24px}.program-top{grid-template-columns:1fr;gap:12px}.program-top img{height:115px}.program-box{padding:14px}.home-row .teach-nav{width:100%}.home-row .teach-nav button{flex:1;min-width:0!important}}
 </style>
 </helmet>
 <div style="display: flex; flex-wrap: wrap; width: 100%; min-height: 100vh; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #10162F; position: relative">
@@ -83,11 +115,11 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 
 <!-- LIST VIEW: clean course cards -->
 <sc-if value="{{ isList }}">
-<div class="home-row">
-<div><h1 style="margin:0;font:800 34px 'Bricolage Grotesque',sans-serif">Instructor home</h1>
-<p class="teach-note">Bituin Review Hub</p></div>
+<div class="welcome"><div>
+<small>Bituin Review Hub</small>
+<h1>Welcome back, <span style="color:#ffd05a">Ana!</span></h1>
 <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="teach-link" href="InstCourses.dc.html?choose=ann">Post announcement</a><a class="teach-link" style="background:#0f6b5a;color:white" href="InstCourses.dc.html?choose=schedule">+ Schedule class</a></div>
-</div>
+</div><img src="role-teaching.svg" alt=""></div>
 <sc-if value="{{ currentHome }}">
 <div class="home-stats">
 <span><b>{{ home.students }}</b> Students</span>
@@ -95,7 +127,7 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 <a href="InstCourses.dc.html?choose=qa"><b>{{ home.unanswered }}</b> Unanswered questions ↗</a>
 </div>
 </sc-if>
-<div class="home-row"><div><h2 style="margin:0;font-size:22px">Assigned programs</h2><p class="teach-note">{{ countLabel }}</p></div>
+<div class="home-row"><h2 style="margin:0;font-size:25px">My programs <small style="font:500 13px Inter;color:#516079">{{ countLabel }}</small></h2>
 <nav class="teach-nav" style="align-self:flex-start"><button class="teach-link" style="{{ activeStyle }}" onClick="{{ activeList }}">Current</button><button class="teach-link" style="{{ archiveStyle }}" onClick="{{ archiveList }}">Archived</button></nav>
 </div>
 <sc-if value="{{ archived }}"><dc-import name="ProgramArchive" role="instructor"></dc-import></sc-if>
@@ -105,20 +137,22 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 <sc-if value="{{ emptyList }}">No current assignments.</sc-if>
 <div class="assigned-grid" style="display: grid;  gap: 20px;align-items:stretch">
 <sc-for list="{{ courses }}" as="c" hint-placeholder-count="4">
-<article class="teach-card" style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 8px rgba(16,22,47,0.04)">
-<div style="height: clamp(154px,13vw,205px); background: {{ c.banner }}; position: relative; padding: 16px 18px; box-sizing: border-box; display: flex; flex-direction: column; justify-content:flex-end"><img class="teach-photo" src="{{ c.cover }}" alt="">
-<span style="position:relative;align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.9); font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: #0F6B5A">{{ c.exam }}</span>
-<span style="position: absolute; right: 16px; top: 16px; padding: 4px 10px; border-radius: 999px; background: #10162F; color: #FFFFFF; font-size: 11px; font-weight: 700">{{ c.section }}</span>
-</div>
-<div style="padding: 18px; display: flex; flex-direction: column; gap: 12px; flex: 1">
-<div><b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px">{{ c.name }} <sc-if value="{{ c.dates.ended }}"><small style="color:#a53f10">Ended</small></sc-if></b><div style="font-size: 13px; color: #4A5270; margin-top: 2px">{{ c.students }} students · access: {{ c.scope }}</div></div>
-<span style="font-size:13px;color:#4A5270">{{ c.delivery }}</span><div style="display:flex;gap:12px 24px;flex-wrap:wrap;font-size:13px;color:#4a5270"><span>Start date <b style="display:block;color:#10162f;margin-top:3px">{{ c.dates.start }}</b></span><span>End date <b style="display:block;color:#10162f;margin-top:3px">{{ c.dates.end }}</b></span></div>
+<article class="program-box">
+<div class="program-top"><img src="{{ c.cover }}" alt=""><div class="program-copy">
+<div class="program-kicker">{{ c.section }}</div>
+<div><b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px">{{ c.name }} <sc-if value="{{ c.dates.ended }}"><small style="color:#a53f10">Ended</small></sc-if></b><div style="font-size: 13px; color: #4A5270; margin-top: 2px">{{ c.students }} students · {{ c.scope }}</div></div>
 <div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #4A5270"><span>Class progress</span><span>{{ c.pct }}%</span></div><div style="height: 7px; border-radius: 99px; background: #EEF0F5"><div style="height: 7px; width: {{ c.pct }}%; border-radius: 99px; background: #0F6B5A"></div></div></div>
 <div style="display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px; font-weight: 700">
 <span style="padding: 4px 10px; border-radius: 999px; background: #F0F2F7">{{ c.liveLabel }}</span>
 <span style="{{ c.missStyle }}">{{ c.missing }} assessments due</span>
 <span style="padding: 4px 10px; border-radius: 999px; background: #F0F2F7">{{ c.qa }} open questions</span>
 </div>
+</div></div>
+<div class="program-footer"><span style="font-size:13px;color:#4A5270">{{ c.next }}</span>
+<button type="button" onClick="{{ c.open }}" style="padding: 10px 16px; border-radius: 12px; border: 0; background: #0F6B5A; color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer">Open program →</button>
+</div>
+<details><summary>Program details · {{ c.riskCount }} students at risk</summary><p class="teach-note">{{ c.exam }}</p>
+<span style="font-size:13px;color:#4A5270">{{ c.delivery }}</span><div style="display:flex;gap:12px 24px;flex-wrap:wrap;font-size:13px;color:#4a5270"><span>Start date <b style="display:block;color:#10162f;margin-top:3px">{{ c.dates.start }}</b></span><span>End date <b style="display:block;color:#10162f;margin-top:3px">{{ c.dates.end }}</b></span></div>
 <sc-if value="{{ c.riskCount }}">
 <div class="risk-toggle">
 <span class="risk-stack"><sc-for list="{{ c.avatars }}" as="a"><button type="button" title="{{ a.name }}" aria-label="{{ a.progressLabel }}" onClick="{{ a.openProgress }}" style="background:{{ a.bg }}">{{ a.ini }}<i aria-hidden="true" style="{{ a.portrait }}"></i></button></sc-for><sc-if value="{{ c.surplus }}"><button type="button" class="risk-more" onClick="{{ c.openRisks }}">+{{ c.surplus }}</button></sc-if></span>
@@ -138,12 +172,7 @@ a{color:#0F6B5A}a:hover{color:#0B4F43}
 </div>
 </sc-if>
 </sc-if>
-<div style="display:flex;flex-wrap:wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding-top: 12px; border-top: 1px solid #EEF0F5">
-<span style="font-size: 12px; color: #4A5270">{{ c.next }}</span>
-<button type="button" onClick="{{ c.open }}" style="padding: 10px 16px; border-radius: 12px; border: 0; background: #0F6B5A; color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer">Open program →</button>
-</div>
-</div>
-</article>
+</details></article>
 </sc-for>
 </div>
 </div>

@@ -201,17 +201,17 @@ body{margin:0;background:#F5F7FB}
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px"><div><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 800">{{ c.name }}</h2><p style="margin: 4px 0 0; font-size: 14px; color: #4A5270">Assign and manage this course's instructors.</p></div><button type="button" onClick="{{ closeAssign }}" aria-label="Close" style="flex: none; width: 38px; height: 38px; border-radius: 10px; border: 1px solid #E3E7F0; background: #FFFFFF; cursor: pointer">✕</button></div>
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><b style="font-size: 16px">👥 Instructors ({{ instCount }})</b><button type="button" onClick="{{ toggleForm }}" style="padding: 8px 14px; border-radius: 10px; border: 1px solid #C4CAD9; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer">{{ formBtn }}</button></div>
 <sc-if value="{{ formOpen }}" hint-placeholder-val="{{ true }}"><div style="border: 1px solid #E3E7F0; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
-<span style="font-size: 13px; color: #4A5270">We email them a one-time code. They create their own account with that email, choose Instructor, then enter the code after signing in. They only see this course.</span>
+<span style="font-size: 13px; color: #4A5270">Instructors follow their email link to finish registration for this program. This demo generates a preview without sending email.</span>
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
 <label style="{{ lbl }}">First name<input type="text" value="{{ fn }}" onChange="{{ onFn }}" placeholder="e.g. Maria" style="{{ field }}"></label>
 <label style="{{ lbl }}">Last name<input type="text" value="{{ ln }}" onChange="{{ onLn }}" placeholder="e.g. Reyes" style="{{ field }}"></label>
 <label style="{{ lbl }} grid-column: 1 / -1">Email<input type="email" value="{{ em }}" onChange="{{ onEm }}" placeholder="instructor@example.com" style="{{ field }}"><sc-if value="{{ badEmail }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 600; color: #B4480C">Enter a valid email address.</span></sc-if><sc-if value="{{ dupEmail }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 600; color: #B4480C">This person is already an instructor here.</span></sc-if></label>
 </div>
-<button type="button" onClick="{{ sendCode }}" disabled="{{ cantSend }}" style="{{ sendStyle }}">Send code</button>
+<button type="button" onClick="{{ sendCode }}" disabled="{{ cantSend }}" style="{{ sendStyle }}">Send invitation</button>
 </div></sc-if>
 <sc-if value="{{ noInst }}" hint-placeholder-val="{{ false }}"><div style="border: 1px dashed #C4CAD9; border-radius: 16px; padding: 16px; text-align: center; font-size: 14px; color: #4A5270">No instructors yet. Invite one with their name and email.</div></sc-if>
 <sc-for list="{{ assigned }}" as="a" hint-placeholder-count="2"><div style="border: 1px solid #E3E7F0; border-radius: 16px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px">
-<span style="font-size: 15px">{{ a.name }} ({{ a.email }})<sc-if value="{{ a.pending }}" hint-placeholder-val="{{ false }}"><span style="margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: #FFF4D1; color: #6B4A00; font-size: 11px; font-weight: 800">Code sent · pending</span></sc-if></span>
+<span style="font-size: 15px">{{ a.name }} ({{ a.email }})<sc-if value="{{ a.pending }}" hint-placeholder-val="{{ false }}"><span style="margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: #FFF4D1; color: #6B4A00; font-size: 11px; font-weight: 800">Invitation pending</span> <a href="{{ a.link }}">Preview email link</a></sc-if></span>
 <button type="button" onClick="{{ a.remove }}" style="flex: none; border: 0; background: transparent; font: inherit; font-weight: 800; color: #B4480C; cursor: pointer">🗑 Remove</button>
 </div></sc-for>
 </div>
@@ -226,7 +226,8 @@ super(props);
 let c = 3, saved = false;
 try { const sp = new URLSearchParams(location.search); if (sp.get('c')) c = Number(sp.get('c')) || 0; saved = sp.get('saved') === '1'; } catch (e) {}
 const DEF = { 0: [['Ana', 'Santos', 'ana.santos@bituinreview.ph'], ['Mark', 'Reyes', 'mark.reyes@bituinreview.ph']], 2: [['Paolo', 'Cruz', 'paolo.cruz@bituinreview.ph']] };
-this.state = { c, saved, tab: 'curr', studentFormat: 'All', studentQuery: '', open: { '0-0': true }, inst: (DEF[c] || []).map(([fn, ln, em]) => ({ fn, ln, em })), assignOpen: false, formOpen: false, fn: '', ln: '', em: '', toast: '' };
+const inviting = new URLSearchParams(location.search).get('invite') === '1';
+this.state = { c, saved, tab: 'curr', studentFormat: 'All', studentQuery: '', open: { '0-0': true }, inst: (DEF[c] || []).map(([fn, ln, em]) => ({ fn, ln, em })), assignOpen: inviting, formOpen: inviting, fn: '', ln: '', em: '', toast: '' };
 }
 renderVals() {
 const st = this.state;
@@ -282,7 +283,7 @@ const COL = ['#7FD8C4', '#8E91FF', '#FFB3A7', '#FFE08A', '#C9CBFF'];
 const emailOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(st.em.trim());
 const dupEmail = emailOk && st.inst.some(x => x.em.toLowerCase() === st.em.trim().toLowerCase());
 const cantSend = !st.fn.trim() || !st.ln.trim() || !emailOk || dupEmail;
-const assigned = st.inst.map((x, i) => ({ name: x.fn + ' ' + x.ln, email: x.em, ini: (x.fn[0] + x.ln[0]).toUpperCase(), bg: COL[i % COL.length], pending: !!x.pending,
+const assigned = st.inst.map((x, i) => ({ name: x.fn + ' ' + x.ln, email: x.em, ini: (x.fn[0] + x.ln[0]).toUpperCase(), bg: COL[i % COL.length], pending: !!x.pending, link:x.link,
 remove: () => this.setState({ inst: this.state.inst.filter(y => y.em !== x.em), toast: x.fn + ' ' + x.ln + ' was removed from this course.' }) }));
 const studentQuery = st.studentQuery.trim().toLowerCase();
 const programStudents = educatorRecords.all().filter(student => student.course === st.c && (student.run||'')===c.dates.run);
@@ -318,7 +319,9 @@ toggleForm: () => this.setState({ formOpen: !this.state.formOpen, fn: '', ln: ''
 fn: st.fn, ln: st.ln, em: st.em, onFn: e => this.setState({ fn: e.target.value }), onLn: e => this.setState({ ln: e.target.value }), onEm: e => this.setState({ em: e.target.value }),
 badEmail: st.em.trim() !== '' && !emailOk, dupEmail, cantSend,
 sendStyle: 'align-self: flex-start; padding: 12px 18px; border-radius: 12px; border: 0; font: inherit; font-weight: 800; ' + (cantSend ? 'background: #E3E7F0; color: #5A6280;' : 'background: #3B3FD8; color: #FFFFFF; cursor: pointer;'),
-sendCode: () => { if (cantSend) return; const x = { fn: st.fn.trim(), ln: st.ln.trim(), em: st.em.trim(), pending: true }; this.setState({ inst: [...this.state.inst, x], fn: '', ln: '', em: '', formOpen: false, toast: 'Code sent to ' + x.em + '. ' + x.fn + ' joins this course once they enter it.' }); },
+sendCode: () => { if (cantSend) return; const x = { fn: st.fn.trim(), ln: st.ln.trim(), em: st.em.trim(), pending: true, link: 'InstructorSetup.html#'+crypto.randomUUID() };
+sessionStorage.setItem(x.link,JSON.stringify({name:x.fn+' '+x.ln,email:x.em,program:document.querySelector('h1')?.textContent || 'Assigned program'}));
+this.setState({ inst: [...this.state.inst, x], fn: '', ln: '', em: '', formOpen: false, toast: 'Invitation prepared for ' + x.em }); },
 lbl: 'display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700;',
 field: 'height: 42px; border-radius: 10px; border: 1.5px solid #C4CAD9; padding: 0 10px; font: inherit; font-weight: 500; color: #10162F; background: #FFFFFF; box-sizing: border-box; width: 100%;',
 majors, majorCount: tree.length, middleCount, lessonCount,

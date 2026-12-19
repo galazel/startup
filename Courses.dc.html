@@ -25,7 +25,30 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <dc-import name="AppToolbar" role="educator" hint-size="100%,46px"></dc-import>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between">
 <div><h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 36px">Programs</h1><p style="margin: 6px 0 0; color: #4A5270">Manage review programs and past batches.</p></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button type="button" onClick="{{ invite }}" style="font:inherit;font-weight:700;color:#3B3FD8;background:white;border:1px solid #C9CBFF;border-radius:14px;padding:12px 18px;cursor:pointer">+ Invite instructor</button>
 <a href="CourseEditor.dc.html?new=1" style="padding: 14px 20px; border-radius: 14px; background: #3B3FD8; color: #FFFFFF; font-weight: 700; text-decoration: none">+ Create program</a>
+</div>
+<dialog id="programInvite" aria-labelledby="inviteTitle" style="box-sizing:border-box;width:min(530px,94vw);max-height:92dvh;border:1px solid #dce2ef;border-radius:20px;padding:24px;color:#10162f;box-shadow:0 15px 60px #10162f33">
+<h2 id="inviteTitle" style="margin:0 0 18px">Invite instructor</h2>
+<form style="font-size:14px">
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<label style="flex:1 1 150px">First name<input name="first" required style="{{ inviteField }}"></label>
+<label style="flex:1 1 150px">Last name<input name="last" required style="{{ inviteField }}"></label>
+</div>
+<label>Email address<input name="email" type="email" required style="{{ inviteField }}"></label>
+<fieldset style="margin:4px 0;border:0;padding:0"><legend style="font-weight:700;font-size:16px;padding:0">Program access</legend>
+<p style="margin:4px 0 10px;color:#505976">Select one or more programs this instructor can access.</p>
+<sc-for list="{{ invitePrograms }}" as="program"><label style="display:flex;align-items:center;gap:12px;cursor:pointer;border-bottom:1px solid #e3e7f0;padding:11px 0;font-weight:600"><input type="checkbox" name="program" value="{{ program.name }}" style="accent-color:#393ddb;width:18px;height:18px;margin:0;flex:none">{{ program.name }}</label></sc-for>
+</fieldset>
+<p style="color:#505976">Prototype only. No email will be sent.</p>
+<div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap">
+<button type="button" onClick="{{ cancelInvite }}" style="padding:12px 16px;border:none;border-radius:10px;font:inherit;cursor:pointer">Cancel</button>
+<button style="padding:12px 16px;background:#393ddb;color:white;font:inherit;font-weight:700;border:0;border-radius:10px;cursor:pointer">Send invitation</button>
+</div></form>
+<div hidden id="inviteResult"><p role="status"></p><a style="color:#393ddb;font-weight:700">Preview email link →</a>
+<button type="button" onClick="{{ cancelInvite }}" style="display:block;margin-top:20px;padding:10px 16px;border:none;border-radius:10px;cursor:pointer">Done</button></div>
+</dialog>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
 <div role="tablist" style="display: flex; gap: 4px; background: #FFFFFF; border: 1px solid #E3E7F0; padding: 4px; border-radius: 12px">
@@ -86,7 +109,29 @@ const courses = all.filter(c => tab === 'All' || c.status === tab);
 const seg = (on) => 'padding: 8px 14px; min-height: 36px; border: 0; border-radius: 9px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; ' + (on ? 'background: #10162F; color: #FFFFFF;' : 'background: transparent; color: #4A5270;');
 const tabs = ['All', 'Published', 'Draft','Archived'].map(label => ({ label, sel: label === tab ? 'true' : 'false', pick: () => this.setState({ tab: label }), style: seg(label === tab) }));
 const archived=tab==='Archived';
-return { tabs, courses, archived,current:!archived,noCourses: !archived && courses.length === 0,
+return { inviteField:'display:block;box-sizing:border-box;width:100%;padding:12px;border:1px solid #c4cad9;border-radius:10px;font:inherit;margin:6px 0 14px',
+invite:()=>{
+ const dialog=document.getElementById('programInvite'),form=dialog.querySelector('form'),result=dialog.querySelector('#inviteResult');
+ const firstBox=form.querySelector('[name=program]');
+ form.reset();form.hidden=false;result.hidden=true;
+ form.oninput=e=>{firstBox.setCustomValidity('');e.target.setCustomValidity('')};
+ form.onsubmit=e=>{
+  e.preventDefault();
+  const data=new FormData(form),programs=data.getAll('program');
+  for(const field of ['first','last']){
+   if(!data.get(field).trim()){form.elements[field].setCustomValidity('Enter a name.');form.reportValidity();return}
+  }
+  if(!programs.length){firstBox.setCustomValidity('Select at least one program.');form.reportValidity();return}
+  const link='InstructorSetup.html#'+crypto.randomUUID();
+  const name=data.get('first').trim()+' '+data.get('last').trim();
+  sessionStorage.setItem(link,JSON.stringify({name,email:data.get('email'),programs,program:programs.join(', ')}));
+  result.querySelector('a').href=link;
+  result.querySelector('p').textContent='Invitation prepared for '+name+' — '+programs.join(', ');
+  form.hidden=true;result.hidden=false;result.querySelector('a').focus();
+ };
+ dialog.showModal();
+}, cancelInvite:()=>document.getElementById('programInvite').close(),
+invitePrograms:all.filter(c=>c.status!=='Archived'), tabs, courses, archived,current:!archived,noCourses: !archived && courses.length === 0,
 isGrid: !archived && v === 'grid', isTable: !archived && v === 'table', gridPressed: v === 'grid' ? 'true' : 'false', tablePressed: v === 'table' ? 'true' : 'false',
 gridStyle: seg(v === 'grid'), tableStyle: seg(v === 'table'), setGrid: () => this.setState({ view: 'grid' }), setTable: () => this.setState({ view: 'table' }) };
 }

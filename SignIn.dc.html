@@ -89,26 +89,11 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <h2>Choose your role</h2>
 <p>Choose how you’ll use Rebyu.</p>
 <div style="display:grid;gap:12px">
-<sc-for list="{{ roleChoices }}" as="choice" hint-placeholder-count="3">
+<sc-for list="{{ roleChoices }}" as="choice" hint-placeholder-count="2">
 <a class="role-choice" href="{{ choice.href }}"><img src="{{ choice.art }}" alt=""><span><strong>{{ choice.label }}</strong><small>{{ choice.description }}</small></span><span aria-hidden="true">→</span></a>
 </sc-for>
 </div>
 <div class="signup-login">Already have an account? <a href="SignIn.dc.html">Sign in</a></div>
-</div>
-</sc-if>
-<sc-if value="{{ showInvite }}" hint-placeholder-val="{{ false }}">
-<div style="width:100%;max-width:460px;display:grid;gap:20px">
-<a href="SignIn.dc.html?mode=signup" style="font-size:14px;font-weight:600">← Change role</a>
-<img src="who-instructor.svg" width="142" alt="">
-<h2 style="margin:0;font-size:34px">Instructor invitation</h2>
-<p style="margin:0;color:#4A5270;line-height:1.55">Review centers invite instructors by email. Open your invitation to join. If it hasn’t arrived, ask your center to resend it.</p>
-<div style="display:grid;gap:12px;padding:20px;background:#F5F7FB;border-radius:18px">
-<small style="color:#3B3FD8;font-weight:700;letter-spacing:1px">SAMPLE INVITATION</small>
-<strong style="font-size:21px">Bituin Review Hub</strong>
-<span>Ana Santos, you’re invited to teach at Bituin Review Hub.</span>
-<a href="InstCourses.dc.html" style="text-align:center;padding:15px;border-radius:14px;background:#3B3FD8;color:white;font-weight:700;text-decoration:none">Accept invitation and view courses →</a>
-</div>
-<div style="text-align:center">Already joined? <a href="SignIn.dc.html?role=instructor">Sign in</a></div>
 </div>
 </sc-if>
 <sc-if value="{{ showForm }}" hint-placeholder-val="{{ true }}">
@@ -177,10 +162,10 @@ const isRoleSelection = isSignup && !this.state.roleChosen;
 const roleChoices = [
   ['learner', 'Learner', 'Prepare for exams and track your progress.'],
   ['educator', 'Review Center', 'Build and manage review programs.'],
-  ['instructor', 'Instructor', 'Join by invitation from your review center.'],
-].map(([id, label, description]) => ({ label, description, art: 'who-' + id + '.svg', href: id === 'instructor' ? 'SignIn.dc.html?mode=invite&role=instructor' : 'SignIn.dc.html?mode=signup&role=' + id }));
-const showInvite = role === 'instructor' && new URLSearchParams(location.search).get('mode') === 'invite';
-return { showInvite, instructorSignin: !isSignup && role === 'instructor', modes, roles, roleChoices, isRoleSelection, showForm: !isRoleSelection && !showInvite, isSignup, isSignin: !isSignup, isCenter: isSignup && role === 'educator',
+
+].map(([id, label, description]) => ({ label, description, art: 'who-' + id + '.svg', href: 'SignIn.dc.html?mode=signup&role=' + id }));
+
+return { instructorSignin: !isSignup && role === 'instructor', modes, roles, roleChoices, isRoleSelection, showForm: !isRoleSelection, isSignup, isSignin: !isSignup, isCenter: isSignup && role === 'educator',
 heading: isSignup ? (role === 'educator' ? 'Register your review center' : 'Create your learner account') : 'Welcome back',
 cta: isSignup ? 'Create account' : 'Sign in',
 nextHref: isSignup && role === 'educator' ? 'ReviewCenterDocuments.html#email' : role !== 'learner' || (isSignup && !hasPurchase) ? dest[role] : learnerDestination };

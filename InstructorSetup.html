@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rebyu — Instructor registration</title>
+<style>
+body{background:#f5f7fb;color:#10162f;font:16px/1.5 system-ui;margin:0}
+main{max-width:460px;background:white;margin:4vh auto;border-radius:24px;padding:clamp(20px,5vw,40px);box-shadow:0 10px 40px #12165310}
+img{float:right;width:120px}b,a{color:#393ddb}h1{font-size:29px;line-height:1.15}p{color:#505976}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0}
+input,button{display:block;box-sizing:border-box;width:100%;padding:13px;border:1px solid #cad1e5;border-radius:12px;font:inherit;margin-top:5px}
+input:read-only{background:#f5f7fb;color:#505976}button{background:#393ddb;color:white;font-weight:bold;cursor:pointer}
+</style>
+<main><img src="who-instructor.svg" alt=""><b>Rebyu · Instructor</b>
+<h1>Finish registration</h1><p id="message">Open the invitation link from your review center to continue.</p>
+<section hidden style="background:#ededff;border-radius:16px;padding:16px;color:#292d87"><strong>Assigned programs</strong><ul style="padding-left:20px;margin:8px 0 0"></ul></section>
+<form hidden autocomplete="off">
+<label>Review center<input readonly value="Bituin Review Hub"></label>
+<label>Invited email<input readonly id="email"></label>
+<label>Full name<input required id="full"></label>
+<label>Password<input type="password" required autocomplete="new-password" id="pass"></label>
+<label>Confirm password<input type="password" required autocomplete="new-password" id="confirmPass"></label>
+<p>Prototype only. Use a sample password. No password is saved.</p>
+<button>Create instructor account</button>
+</form><p>Already registered? <a href="SignIn.dc.html?role=instructor">Sign in</a></p></main>
+<script>
+const key='InstructorSetup.html'+location.hash, data=location.hash==='#sample' ? {name:'Ana Santos',email:'ana.santos@example.com',programs:['LET Full Review 2027','LET Secondary Math Major']} : JSON.parse(sessionStorage.getItem(key)||'null');
+if(data){
+ const form=document.querySelector('form');
+ form.hidden=false;
+ document.querySelector('#message').textContent='Bituin Review Hub has invited you to teach. Set up your instructor account to get started.';
+ document.querySelector('section').hidden=false;
+ for(const title of data.programs || [data.program]){
+ const item=document.createElement('li');item.textContent=title;document.querySelector('ul').append(item);
+ }
+ document.querySelector('#email').value=data.email;
+ document.querySelector('#full').value=data.name;
+ const check=document.querySelector('#confirmPass');
+ form.oninput=()=>check.setCustomValidity('');
+ form.onsubmit=e=>{
+ e.preventDefault();
+ if(check.value!==document.querySelector('#pass').value){check.setCustomValidity('Passwords must match.');check.reportValidity();return}
+ sessionStorage.removeItem(key);location.href='InstCourses.dc.html';
+ };
+}
+</script></html>
