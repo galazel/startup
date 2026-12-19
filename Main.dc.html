@@ -13,6 +13,14 @@ redirectLegacyBlogLink();
 window.addEventListener('hashchange', redirectLegacyBlogLink);
 </script>
 <script src="./support.js"></script>
+<style>
+.home-how-guides { display: grid; gap: 48px; }
+.home-how-guide { min-width: 0; }
+.home-how-guide + .home-how-guide { border-top: 1px solid #dce1ef; padding-top: 36px; }
+.home-how-guide-title { margin: 0 0 22px; text-align: center; color: var(--how-accent); font: 800 clamp(24px, 3vw, 32px)/1.2 'Bricolage Grotesque', Inter, sans-serif; }
+.home-how-card h4 { font: 700 22px/1.2 'Bricolage Grotesque', Inter, sans-serif; margin: 0; }
+@media (max-width: 780px) { .home-how-card h4 { font-size: 20px; } }
+</style>
 </head>
 <body>
 <x-dc>
@@ -199,7 +207,7 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
   </div>
   <div class="role-deck" role="group" aria-label="Choose a role for the steps below">
     <sc-for list="{{ howTabs }}" as="t" hint-placeholder-count="3">
-      <button class="role-sheet" type="button" aria-pressed="{{ t.sel }}" aria-controls="how-panel" onClick="{{ t.pick }}">
+      <button class="role-sheet" type="button" aria-pressed="{{ t.sel }}" onClick="{{ t.pick }}">
         <span><b>{{ t.title }}</b><small>{{ t.summary }}</small></span>
         <img src="{{ t.art }}" alt="">
       </button>
@@ -211,19 +219,21 @@ a{color:#3B3FD8}a:hover{color:#272AA8}
 <section id="how" class="home-how" aria-labelledby="how-title">
 <div class="home-how-header">
 <div><span class="home-how-eyebrow">HOW IT WORKS</span><h2 id="how-title">Get started with Rebyu</h2></div>
-<div class="home-how-tabs" role="tablist" aria-label="Role" onKeyDown="{{ howKeys }}">
-<sc-for list="{{ howTabs }}" as="t" hint-placeholder-count="3"><button type="button" role="tab" id="{{ t.id }}" aria-controls="how-panel" aria-selected="{{ t.sel }}" tabindex="{{ t.tabIndex }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for>
 </div>
-</div>
-<div id="how-panel" class="home-how-panel" role="tabpanel" aria-labelledby="{{ howActiveTab }}" tabindex="0" style="--how-accent: {{ howAccent }}">
+<div class="home-how-guides">
+<sc-for list="{{ howSections }}" as="guide" hint-placeholder-count="3">
+<section id="{{ guide.id }}" class="home-how-guide" style="--how-accent: {{ guide.accent }}">
+<h3 class="home-how-guide-title">{{ guide.label }}</h3>
 <ol class="home-how-steps" role="list">
-<sc-for list="{{ howSteps }}" as="s" hint-placeholder-count="3">
+<sc-for list="{{ guide.steps }}" as="s" hint-placeholder-count="3">
 <li class="home-how-card">
   <img src="./how-{{ s.n }}.svg" alt="" width="220" height="148">
-  <div><span class="home-how-number" aria-hidden="true">STEP {{ s.n }}</span><h3>{{ s.t }}</h3><p>{{ s.x }}</p></div>
+  <div><span class="home-how-number" aria-hidden="true">STEP {{ s.n }}</span><h4>{{ s.t }}</h4><p>{{ s.x }}</p></div>
 </li>
 </sc-for>
 </ol>
+</section>
+</sc-for>
 </div>
 </section>
 
@@ -315,7 +325,7 @@ const howData = [
     ['Give feedback', 'Grade answers and use learner results to decide what to review next.']
   ] }
 ];
-const hd = howData[this.state.how];
+
 const roleCards = [
   {title:'Learners', summary:'Plan your review, take timed mock exams and get help from Rebyu Tutor.', art:'./about-books.svg'},
   {title:'Review centers and creators', summary:'Publish programs, manage enrollment and assign instructors.', art:'./role-campus.svg'},
@@ -323,25 +333,11 @@ const roleCards = [
 ];
 const howVals = {
 
-howTabs: howData.map((h, i) => ({
-  ...roleCards[i],
-  id: 'how-' + h.id, label: h.label, sel: String(i === this.state.how),
-  tabIndex: i === this.state.how ? 0 : -1, pick: () => this.setState({ how: i })
+howTabs: howData.map((h, i) => ({ ...roleCards[i], sel: String(i === this.state.how), pick: () => { this.setState({ how: i }); document.getElementById("guide-" + h.id)?.scrollIntoView({ behavior: "smooth", block: "start" }); } })),
+howSections: howData.map(h => ({ id: "guide-" + h.id,
+  label: h.label, accent: h.accent,
+  steps: h.steps.map(([t, x], i) => ({ t, x, n: '0' + (i + 1) }))
 })),
-howKeys: event => {
-  const count = howData.length;
-  const current = this.state.how;
-  const next = {
-    ArrowLeft: (current + count - 1) % count, ArrowRight: (current + 1) % count,
-    Home: 0, End: count - 1
-  }[event.key];
-  if (!Number.isInteger(next)) return;
-  event.preventDefault();
-  this.setState({ how: next });
-  event.currentTarget.querySelectorAll('[role="tab"]')[next].focus();
-},
-howActiveTab: 'how-' + hd.id, howAccent: hd.accent,
-howSteps: hd.steps.map(([t, x], i) => ({ t, x, n: '0' + (i + 1) })),
 benefits: [
   {art:'study-folder', t:'Organize your review', x:'Keep notes, reviewers and practice sets together by subject.'},
   {art:'study-focus', t:'Learn adaptively', x:'Identify weak topics from your answers and focus on the areas that need more practice.'},
